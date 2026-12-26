@@ -7,11 +7,8 @@
 // eslint-disable-next-line import/no-cycle
 import {
   decorateMain,
-} from '../../scripts/scripts.js';
-
-import {
   loadSections,
-} from '../../scripts/aem.js';
+} from '../../../scripts/scripts.js';
 
 /**
  * Loads a fragment.

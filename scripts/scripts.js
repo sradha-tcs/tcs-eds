@@ -1,15 +1,123 @@
 import {
-  loadHeader,
-  loadFooter,
+  buildBlock,
+  decorateBlock,
   decorateIcons,
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
   waitForFirstImage,
-  loadSection,
-  loadSections,
   loadCSS,
+  sampleRUM,
 } from './aem.js';
+
+/**
+ * Blocks that live in a grouping folder under /blocks.
+ * Key: block name (the block's CSS class), value: folder path relative to /blocks.
+ * Blocks not listed here are loaded from /blocks/{name}/{name}.js|css.
+ */
+const BLOCK_PATHS = {
+  header: 'tcs-structure/header',
+  footer: 'tcs-structure/footer',
+  fragment: 'tcs-containers/fragment',
+};
+
+/**
+ * Returns the folder (relative to /blocks) that holds a block's code.
+ * @param {string} blockName The block name
+ * @returns {string} The folder path
+ */
+export function getBlockPath(blockName) {
+  return BLOCK_PATHS[blockName] || blockName;
+}
+
+/**
+ * Loads JS and CSS for a block, resolving grouped block folders.
+ * Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/.
+ * @param {Element} block The block element
+ */
+export async function loadBlock(block) {
+  const status = block.dataset.blockStatus;
+  if (status !== 'loading' && status !== 'loaded') {
+    block.dataset.blockStatus = 'loading';
+    const { blockName } = block.dataset;
+    const base = `${window.hlx.codeBasePath}/blocks/${getBlockPath(blockName)}/${blockName}`;
+    try {
+      const cssLoaded = loadCSS(`${base}.css`);
+      const decorationComplete = (async () => {
+        try {
+          const mod = await import(`${base}.js`);
+          if (mod.default) await mod.default(block);
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error(`failed to load module for ${blockName}`, error);
+        }
+      })();
+      await Promise.all([cssLoaded, decorationComplete]);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`failed to load block ${blockName}`, error);
+    }
+    block.dataset.blockStatus = 'loaded';
+  }
+  return block;
+}
+
+/**
+ * Loads all blocks in a section.
+ * @param {Element} section The section element
+ * @param {Function} loadCallback Optional callback once blocks are loaded
+ */
+export async function loadSection(section, loadCallback) {
+  const status = section.dataset.sectionStatus;
+  if (!status || status === 'initialized') {
+    section.dataset.sectionStatus = 'loading';
+    const blocks = [...section.querySelectorAll('div.block')];
+    for (let i = 0; i < blocks.length; i += 1) {
+      // eslint-disable-next-line no-await-in-loop
+      await loadBlock(blocks[i]);
+    }
+    if (loadCallback) await loadCallback(section);
+    section.dataset.sectionStatus = 'loaded';
+    section.style.display = null;
+  }
+}
+
+/**
+ * Loads all sections.
+ * @param {Element} element The parent element of sections to load
+ */
+export async function loadSections(element) {
+  const sections = [...element.querySelectorAll('div.section')];
+  for (let i = 0; i < sections.length; i += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    await loadSection(sections[i]);
+    if (i === 0 && sampleRUM.enhance) {
+      sampleRUM.enhance();
+    }
+  }
+}
+
+/**
+ * Loads a block named 'header' into header
+ * @param {Element} header header element
+ */
+async function loadHeader(header) {
+  const headerBlock = buildBlock('header', '');
+  header.append(headerBlock);
+  decorateBlock(headerBlock);
+  return loadBlock(headerBlock);
+}
+
+/**
+ * Loads a block named 'footer' into footer
+ * @param {Element} footer footer element
+ */
+async function loadFooter(footer) {
+  const footerBlock = buildBlock('footer', '');
+  footer.append(footerBlock);
+  decorateBlock(footerBlock);
+  return loadBlock(footerBlock);
+}
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
