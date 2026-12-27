@@ -2,6 +2,25 @@
 
 This project is a website built with Edge Delivery Services in Adobe Experience Manager Sites as a Cloud Service. As an agent, follow the instructions in this file to deliver code based on Adobe's standards for fast, easy-to-author, and maintainable web experiences.
 
+## MANDATORY: TCS AEM EDS Coding Standards Skill
+
+Before performing any code creation, modification, deletion, refactoring, or review, read and follow the AEM EDS Coding Standards Skill: [`.claude/skills/aem-eds-coding-standards/SKILL.md`](.claude/skills/aem-eds-coding-standards/SKILL.md) and the reference documents it lists for the change.
+
+Validate the requested change against EDS architecture, E-L-D performance principles, WCAG 2.2 AA, Universal Editor compatibility, responsive design, repoless architecture, and existing project conventions.
+
+Execute applicable lint, unit, accessibility, and performance checks before reporting completion.
+
+Do not bypass the Skill or modify unrelated code.
+
+The Skill documents where this project differs from the generic boilerplate guidance below, and takes precedence where they differ. In particular:
+
+- Blocks live in TCS group folders (`blocks/tcs-{content,containers,structure,proxy}/<name>/`, enforced by the model validator), registered in `BLOCK_PATHS` in `scripts/scripts.js`, not in `blocks/{blockname}/`. What authors can insert is governed by `blocks/tcs-proxy/shared/component-governance.json`.
+- Accessibility target is WCAG 2.2 AA (not 2.1).
+- Breakpoints are `37.5rem` (600px) and `75rem` (1200px) from the TCS design system, plus `56.25rem` (900px) for the header, written as rem range queries.
+- Default content, section and page models are extended only through `blocks/tcs-proxy/` (never edit Adobe's `models/_*.json`); styles use the TCS tokens in `styles/global.css`; buttons are wrapped in `p.button-wrapper`.
+
+The Skill does not apply to authored content edits under `content/`.
+
 ## Project Overview
 
 This project is based on the https://github.com/adobe-rnd/aem-boilerplate-xwalk/ project and set up as a new project. You are expected to follow the coding style and practices established in the boilerplate, but add functionality according to the needs of the site currently developed.
