@@ -1,19 +1,20 @@
 # Display metadata for agent UIs that list Skills. Informational: discovery uses SKILL.md.
 interface:
   display_name: "TCS EDS knowledge base"
-  short_description: "Verified architecture, static/dynamic decision, component catalog and procedures for TCS.com EDS (tcs-eds) and AEM Edge Functions (tcs-edge-function)"
+  short_description: "Verified architecture, static/dynamic decision, component and function catalogs, decorator and utility skills and procedures for TCS.com EDS (tcs-eds) and AEM Edge Functions (tcs-edge-function)"
   default_prompt: "Using the tcs-eds-knowledge Skill and the aem-eds-coding-standards Skill, "
 skill:
   entry: SKILL.md
   companion_skills:
     - aem-eds-coding-standards
-  verified_revision: "1b4a531"
+  verified_revision: "b1e9c29"
   verified_revisions:
-    tcs-eds: "1b4a531"
+    tcs-eds: "b1e9c29"
     tcs-edge-function: "a84074d"
   verified_on: "2026-12-27"
   maintenance:
     regenerate: "node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs"
+    regenerate_functions: "node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs"
     self_check: "node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs"
 example_prompts:
   - "Following the tcs-eds-knowledge Skill, create a Teaser content block with image, text and CTA."
@@ -24,3 +25,6 @@ example_prompts:
   - "Using the tcs-eds-knowledge Skill, classify and plan an API-driven news listing that must be crawlable."
   - "Using the tcs-eds-knowledge Skill, design an Edge Function for a signed-in account dashboard."
   - "Using the tcs-eds-knowledge Skill, check whether this page's content is available without JavaScript."
+  - "Using the tcs-eds-knowledge Skill, explain the decoration order of a page and where to add a new page-level decorator."
+  - "Using the tcs-eds-knowledge Skill, make the Teaser decorator safe to run twice."
+  - "Using the tcs-eds-knowledge Skill, find or create a shared utility to resolve fragment paths, with a unit test."

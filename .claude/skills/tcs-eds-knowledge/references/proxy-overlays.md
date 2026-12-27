@@ -101,6 +101,25 @@ Add a manifest entry, a `blocks/tcs-proxy/proxy-<name>/` folder with a `README.m
 `proxy-<name>.model.json` (never `_*.json` in `tcs-proxy`), a registration change and an
 `ootbReplacements` entry. Follow the shared README.
 
+### 4.5 Runtime decoration of proxy components
+
+Proxies change the authoring models only. At runtime, AEM renders the same markup as for
+Adobe's component, and the same decorators handle it (verified at `b1e9c29`,
+`decorators.md`, `function-catalog.md`):
+
+| Proxy | Rendered as | Decorated by |
+|---|---|---|
+| Proxy Text, Proxy Title, Proxy Image | default content (`<p>`, `<hN>`, `<picture>`) | `decorateMain()`: `decorateIcons` (icons in text). No block JS or CSS. |
+| Proxy Button | a link in `<p>` with `<strong>` / `<em>` | `decorateButtons()` → `p.button-wrapper > a.button.primary/secondary/accent` |
+| Proxy Section | a section with `data-*` properties | Adobe `decorateSections()`, then TCS `decorateProxySections()` |
+| Proxy Page | page metadata in `<head>` | `getMetadata()` readers (header `nav`, footer `footer`, `decorateTemplateAndTheme`) |
+
+So a TCS field on a default-content proxy needs a runtime change only if it must change
+the markup or behaviour. Then the change goes into the existing page decorator for that
+content (for example `decorateButtons` for a button size class), mirrored in
+`editor-support.js` (`UE-07`), and never into `scripts/aem.js` (`CORE-01`). A TCS field
+that only stores a class (`classes_*`) needs no JavaScript: style it in CSS.
+
 ## 5. Validation
 
 | Command | Proves |
@@ -120,4 +139,8 @@ section, `proxy-section/README.md`. In short:
 - run the regression scenarios, then open a PR with the report.
 
 `scripts/aem.js` upgrades must also be merged by hand into the forked `loadBlock`,
-`loadSection` and `loadSections` in `scripts/scripts.js` (`ARCH-04`, risk R-05).
+`loadSection`, `loadSections`, `loadHeader` and `loadFooter` in `scripts/scripts.js`
+(`ARCH-04`, risk R-05). After the upgrade, run
+`node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs`: new,
+removed or re-signed Adobe functions show up in the diff of `function-catalog.md`. Re-run
+the decorator second-run check (`testing.md` section 9).

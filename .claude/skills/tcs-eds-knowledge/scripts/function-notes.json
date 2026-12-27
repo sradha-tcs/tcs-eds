@@ -1,0 +1,693 @@
+{
+  "description": "Hand-verified facts for the decorator and utility catalog (references/function-catalog.md) that can't be derived from the code. generate-function-catalog.mjs merges them with the derived facts; anything missing prints as NOT VERIFIED. Keys: '<file>#<function>'. 'files.<file>.defaults' apply to every function of that file. Ownership was checked by diffing against adobe-rnd/aem-boilerplate-xwalk at 941e2bc on 2026-12-27. Lifecycle stages were checked with a traced page load on the local preview the same day (VALIDATION-REPORT.md, round 3). Update an entry only after checking it in the repository.",
+  "verifiedOn": "2026-12-27",
+  "files": {
+    "scripts/aem.js": {
+      "summary": "Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`). Runs `init()` when imported (first module in `head.html`).",
+      "defaults": {
+        "owner": "Adobe (`scripts/aem.js`, read-only)",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous"
+      }
+    },
+    "scripts/scripts.js": {
+      "summary": "Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported.",
+      "defaults": {
+        "owner": "Adobe boilerplate, unchanged",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous"
+      }
+    },
+    "scripts/delayed.js": {
+      "summary": "Delayed phase: imported 3 s after `loadLazy()` finishes. Empty today (one comment line)."
+    },
+    "scripts/editor-support.js": {
+      "summary": "Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`.",
+      "defaults": {
+        "owner": "Adobe boilerplate with TCS changes (loader imports, Proxy Section hook)",
+        "stage": "editor only: Universal Editor content events",
+        "accessibility": "none (authoring only)",
+        "performance": "editor only; each patch re-decorates just the changed part"
+      }
+    },
+    "scripts/editor-support-rte.js": {
+      "summary": "Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Editor only.",
+      "defaults": {
+        "owner": "Adobe boilerplate, unchanged",
+        "stage": "editor only",
+        "accessibility": "none (authoring only)",
+        "performance": "editor only"
+      }
+    },
+    "blocks/tcs-containers/fragment/fragment.js": {
+      "summary": "Fragment block and the shared fragment loader. Adobe boilerplate (only the import paths changed for the grouped folder).",
+      "defaults": {
+        "owner": "Adobe boilerplate, import paths changed by TCS"
+      }
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js": {
+      "summary": "TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`.",
+      "defaults": {
+        "owner": "TCS",
+        "stage": "eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates)",
+        "blocks": "every section (page, fragment, nav, footer)",
+        "variations": "section properties: Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name"
+      }
+    },
+    "blocks/tcs-proxy/proxy-section/section-config.js": {
+      "summary": "TCS: approved section values and pure helpers. No DOM access, so Node imports it too (`section-model-check.mjs`). The reference pattern for testable utilities (`JS-13`).",
+      "defaults": {
+        "owner": "TCS",
+        "stage": "any (pure helper); used during eager section decoration",
+        "sideEffects": "none (pure)",
+        "accessibility": "none (no visible output)",
+        "performance": "pure and synchronous",
+        "tests": "indirect: `npm run check:section-model` imports this file and checks its values against the model and CSS; no unit tests (`TEST-05`)",
+        "blocks": "proxy-section"
+      }
+    },
+    "blocks/tcs-structure/header/header.js": {
+      "summary": "Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`).",
+      "defaults": {
+        "owner": "Adobe boilerplate with TCS changes",
+        "stage": "lazy: event handler of the header menu",
+        "blocks": "header",
+        "performance": "runs on user input; small"
+      }
+    },
+    "blocks/tcs-structure/footer/footer.js": {
+      "summary": "Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`).",
+      "defaults": {
+        "owner": "Adobe boilerplate, footer path changed by TCS"
+      }
+    }
+  },
+  "functions": {
+    "scripts/aem.js#sampleRUM": {
+      "purpose": "Real User Monitoring: samples page views and sends checkpoints to the `.rum/` collector. `sampleRUM.enhance()` loads the RUM enhancer once.",
+      "stage": "module load (`init()`), then checkpoints at any time; `enhance()` after the first section in `loadSections()`",
+      "sideEffects": "`window.hlx.rum`; `navigator.sendBeacon`; adds the rum-enhancer script once; dispatches a `rum` event on `document`",
+      "performance": "sampled (1 in 100 by default); enhancer loads after the first section",
+      "errors": "swallows every error (empty catch)",
+      "example": "sampleRUM('cwv')"
+    },
+    "scripts/aem.js#setup": {
+      "stage": "module load (`init()`)",
+      "sideEffects": "sets `window.hlx` (`codeBasePath`, `lighthouse`, RUM flags)",
+      "returns": "nothing",
+      "example": "setup()"
+    },
+    "scripts/aem.js#init": {
+      "stage": "module load: runs when `aem.js` is imported",
+      "sideEffects": "`setup()` and the first `sampleRUM()` call",
+      "returns": "nothing"
+    },
+    "scripts/aem.js#toClassName": {
+      "stage": "any (pure helper)",
+      "sideEffects": "none (pure)",
+      "errors": "returns `''` for non-strings",
+      "example": "toClassName('Light Canvas') // 'light-canvas'"
+    },
+    "scripts/aem.js#toCamelCase": {
+      "stage": "any (pure helper)",
+      "sideEffects": "none (pure)",
+      "example": "toCamelCase('background-color') // 'backgroundColor'"
+    },
+    "scripts/aem.js#readBlockConfig": {
+      "stage": "any; called by `decorateSections()` for `section-metadata`",
+      "sideEffects": "none (reads the DOM)",
+      "limitations": "Two-column key/value blocks only; values are link hrefs, image srcs or text. XWalk delivers section properties as data attributes on published pages, so this only reads `section-metadata` rows that are still in the HTML (local drafts, documents).",
+      "example": "const config = readBlockConfig(block)"
+    },
+    "scripts/aem.js#loadCSS": {
+      "stage": "any; used by `loadBlock()` (block CSS), `loadFonts()`, `loadLazy()`",
+      "sideEffects": "appends one `<link rel=stylesheet>` to `<head>` unless one with the same `href` exists (no duplicates)",
+      "returns": "Promise that resolves on load, rejects on error (a 404 rejects)",
+      "errors": "rejects on error: `loadBlock()` catches it",
+      "example": "await loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`)"
+    },
+    "scripts/aem.js#loadScript": {
+      "stage": "any; used by `editor-support.js` (DOMPurify)",
+      "sideEffects": "appends one classic `<script>` to `<head>` unless one with the same `src` exists",
+      "returns": "Promise that resolves on load, rejects on error",
+      "limitations": "Third-party scripts belong in `scripts/delayed.js` behind consent (`PERF-08`).",
+      "example": "await loadScript(`${window.hlx.codeBasePath}/scripts/dompurify.min.js`)"
+    },
+    "scripts/aem.js#getMetadata": {
+      "stage": "any; header and footer read `nav` / `footer`",
+      "sideEffects": "none (reads `<head>`)",
+      "returns": "string: the content of every matching meta tag joined with `, `, or `''`",
+      "example": "getMetadata('nav')"
+    },
+    "scripts/aem.js#createOptimizedPicture": {
+      "stage": "any; used by blocks and `proxy-section.js` (meaningful background image)",
+      "sideEffects": "none (returns a detached element)",
+      "accessibility": "sets `alt`; pass `''` only for decorative images",
+      "performance": "webp sources per breakpoint, `loading=lazy` unless `eager`; set `eager` only for the LCP image",
+      "limitations": "Breakpoint media queries are in px (`(min-width: 600px)` by default). Use for site media (`/media_…`) only: other hosts don't serve the `?width=` renditions.",
+      "example": "createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])"
+    },
+    "scripts/aem.js#decorateTemplateAndTheme": {
+      "stage": "eager: first call in `loadEager()`",
+      "sideEffects": "adds the `template` and `theme` metadata values as classes on `<body>`",
+      "returns": "nothing",
+      "limitations": "Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections)."
+    },
+    "scripts/aem.js#wrapTextNodes": {
+      "stage": "eager or lazy: `decorateBlock()`",
+      "sideEffects": "wraps bare text in block cells in `<p>`, moving `class` and `data-aue-*` / `data-richtext-*` to the new `<p>`",
+      "returns": "nothing"
+    },
+    "scripts/aem.js#decorateIcon": {
+      "stage": "eager: `decorateIcons()`",
+      "sideEffects": "appends `<img>` (16×16, lazy) to `span.icon-*`; skips spans that already have children (idempotent)",
+      "accessibility": "`alt` is `''` by default: icons are decorative unless an alt is passed",
+      "returns": "nothing"
+    },
+    "scripts/aem.js#decorateIcons": {
+      "stage": "eager: `decorateMain()`; editor updates",
+      "sideEffects": "see `decorateIcon`; idempotent (verified, round 3)",
+      "returns": "nothing",
+      "example": "decorateIcons(main)"
+    },
+    "scripts/aem.js#decorateSections": {
+      "stage": "eager: `decorateMain()`; editor section updates",
+      "sideEffects": "wraps section children in `.default-content-wrapper` / block wrappers; adds `.section`, `data-section-status=initialized`, `display:none`; turns `section-metadata` rows into classes (`style`) and `data-*`; removes the metadata block",
+      "returns": "nothing",
+      "accessibility": "hides sections until `loadSection()` shows them",
+      "limitations": "Only processes `main > div` without `data-section-status`, so it is idempotent (verified, round 3).",
+      "example": "decorateSections(main)"
+    },
+    "scripts/aem.js#buildBlock": {
+      "stage": "any; used by `loadHeader()` / `loadFooter()` and auto-blocking",
+      "sideEffects": "none (returns a detached element)",
+      "returns": "Element: `div.<blockName>` with rows and cells",
+      "limitations": "String content is added with `innerHTML`: never pass authored, URL or API values as strings (`SEC-01`).",
+      "example": "buildBlock('header', '')"
+    },
+    "scripts/aem.js#loadBlock": {
+      "stage": "not used: `scripts/scripts.js` has its own `loadBlock` (risk R-05)",
+      "sideEffects": "loads `/blocks/<name>/<name>.{css,js}` and runs `decorate`",
+      "limitations": "Ignores `BLOCK_PATHS`, so grouped blocks would 404. Never import it in this project; import `loadBlock` from `scripts/scripts.js`."
+    },
+    "scripts/aem.js#decorateBlock": {
+      "stage": "eager: `decorateBlocks()`; `loadHeader()` / `loadFooter()`; editor block updates",
+      "sideEffects": "adds `.block`, `data-block-name` (first class), `data-block-status=initialized`; `wrapTextNodes()`; adds `<name>-wrapper` to the parent and `<name>-container` to the section. Skips blocks that already have a status (idempotent)",
+      "returns": "nothing",
+      "example": "decorateBlock(block)"
+    },
+    "scripts/aem.js#decorateBlocks": {
+      "stage": "eager: `decorateMain()`; editor section updates",
+      "sideEffects": "`decorateBlock()` on every `div.section > div > div`",
+      "returns": "nothing",
+      "limitations": "Only direct block children of section wrappers: a block nested inside another block's cells isn't found.",
+      "example": "decorateBlocks(main)"
+    },
+    "scripts/aem.js#loadHeader": {
+      "stage": "not used: `scripts/scripts.js` has its own `loadHeader` (calls the grouped-folder `loadBlock`)",
+      "sideEffects": "none in this project (never called); upstream it does what the `scripts/scripts.js` fork does, without `BLOCK_PATHS`",
+      "limitations": "Kept because `aem.js` is read-only (`CORE-01`). Import the `scripts/scripts.js` version.",
+      "exampleText": "not used in this project"
+    },
+    "scripts/aem.js#loadFooter": {
+      "stage": "not used: `scripts/scripts.js` has its own `loadFooter`",
+      "sideEffects": "none in this project (never called); upstream it does what the `scripts/scripts.js` fork does, without `BLOCK_PATHS`",
+      "limitations": "Kept because `aem.js` is read-only (`CORE-01`). Import the `scripts/scripts.js` version.",
+      "exampleText": "not used in this project"
+    },
+    "scripts/aem.js#waitForFirstImage": {
+      "stage": "eager: callback of `loadSection()` for the first section",
+      "sideEffects": "sets `loading=eager` on the first `<img>` of the section if it isn't loaded yet",
+      "returns": "Promise that resolves when that image loads or fails (or at once if there is none)",
+      "performance": "the LCP image is requested eagerly"
+    },
+    "scripts/aem.js#loadSection": {
+      "stage": "not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`)",
+      "sideEffects": "none in this project (never called); upstream it does what the `scripts/scripts.js` fork does, without `BLOCK_PATHS`",
+      "limitations": "Kept because `aem.js` is read-only (`CORE-01`). Import the `scripts/scripts.js` version.",
+      "exampleText": "not used in this project"
+    },
+    "scripts/aem.js#loadSections": {
+      "stage": "not used: `scripts/scripts.js` has its own `loadSections`",
+      "sideEffects": "none in this project (never called); upstream it does what the `scripts/scripts.js` fork does, without `BLOCK_PATHS`",
+      "limitations": "Kept because `aem.js` is read-only (`CORE-01`). Import the `scripts/scripts.js` version.",
+      "exampleText": "not used in this project"
+    },
+    "scripts/scripts.js#getBlockPath": {
+      "owner": "TCS",
+      "stage": "any; `loadBlock()`",
+      "sideEffects": "none (pure)",
+      "returns": "string: `BLOCK_PATHS[name]` or the name itself",
+      "example": "getBlockPath('fragment') // 'tcs-containers/fragment'"
+    },
+    "scripts/scripts.js#isEditor": {
+      "owner": "TCS",
+      "stage": "lazy: `setupBlockAnimation()`",
+      "sideEffects": "none (reads the DOM)",
+      "limitations": "Module-private. Coding standards `JS-03` says to use the same selector test in blocks; exporting it would remove that duplication (not done)."
+    },
+    "scripts/scripts.js#decorateBlockAnchor": {
+      "owner": "TCS",
+      "stage": "eager or lazy: start of `loadBlock()`",
+      "sideEffects": "sets the block `id` from its `anchor-*` class (block option); first block wins, later ones log a warning",
+      "returns": "nothing",
+      "blocks": "every block with the Anchor ID option",
+      "variations": "shared block option `classes_anchor` (Additional properties tab)",
+      "accessibility": "makes `#anchor-…` links reach the block",
+      "limitations": "Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22)."
+    },
+    "scripts/scripts.js#scrollToBlockAnchor": {
+      "owner": "TCS",
+      "stage": "end of `loadBlock()`",
+      "sideEffects": "`scrollIntoView()` in the next frame when the URL hash is the block id",
+      "returns": "nothing",
+      "accessibility": "`[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header"
+    },
+    "scripts/scripts.js#getAnimationItems": {
+      "owner": "TCS",
+      "stage": "lazy: `setupBlockAnimation()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "Element[]: the block's rows, or the cells of its only row, or that row"
+    },
+    "scripts/scripts.js#setupBlockAnimation": {
+      "owner": "TCS",
+      "stage": "end of `loadBlock()`, after `decorate`",
+      "sideEffects": "adds `animate-item`, `--animation-delay`, `animate-ready`; one `IntersectionObserver` per animated block, disconnected after the first intersection; then `animate-in` and `animate-done`",
+      "returns": "nothing",
+      "variations": "shared block option `classes_animation` (`animate-*`)",
+      "accessibility": "skipped when the visitor prefers reduced motion, in the editor and for hidden blocks",
+      "performance": "no work for blocks without an animation class; guarded by `animate-ready` (idempotent)"
+    },
+    "scripts/scripts.js#loadBlock": {
+      "owner": "TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05)",
+      "stage": "eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates",
+      "sideEffects": "`data-block-status` `loading` → `loaded`; loads the block CSS (`loadCSS`) and JS (dynamic import) in parallel and awaits `decorate(block)`; `decorateBlockAnchor`, `setupBlockAnimation`, `scrollToBlockAnchor`",
+      "returns": "Promise<Element>: the block",
+      "errors": "catches and logs a failing module (`failed to load module for <name>`) and a failing CSS load; the page continues and the block keeps its authored content",
+      "performance": "blocks in one section load one after another (awaited in order)",
+      "limitations": "The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4).",
+      "example": "await loadBlock(block)"
+    },
+    "scripts/scripts.js#loadSection": {
+      "owner": "TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`)",
+      "stage": "eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`)",
+      "sideEffects": "`data-section-status` `loading` → `loaded`; loads every `div.block` in order; removes `display:none`",
+      "returns": "Promise (no value)",
+      "accessibility": "the section becomes visible only after its blocks are decorated (no flash of undecorated content)",
+      "example": "await loadSection(main.querySelector('.section'), waitForFirstImage)"
+    },
+    "scripts/scripts.js#loadSections": {
+      "owner": "TCS fork of Adobe's `loadSections` (same logic)",
+      "stage": "lazy: `loadLazy()`; `loadFragment()`; editor updates",
+      "sideEffects": "`loadSection()` for every `div.section` in order; `sampleRUM.enhance()` after the first",
+      "returns": "Promise (no value)",
+      "limitations": "Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard)."
+    },
+    "scripts/scripts.js#loadHeader": {
+      "owner": "TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`)",
+      "stage": "lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections)",
+      "sideEffects": "appends `div.header` to `<header>`, decorates and loads it"
+    },
+    "scripts/scripts.js#loadFooter": {
+      "owner": "TCS fork of Adobe's `loadFooter`",
+      "stage": "lazy: `loadLazy()`, after every section has loaded; not awaited",
+      "sideEffects": "appends `div.footer` to `<footer>`, decorates and loads it"
+    },
+    "scripts/scripts.js#moveAttributes": {
+      "stage": "any (helper)",
+      "sideEffects": "moves the named attributes (all, if none are named) from one element to another",
+      "returns": "nothing",
+      "example": "moveAttributes(from, to, ['id', 'class'])"
+    },
+    "scripts/scripts.js#moveInstrumentation": {
+      "stage": "any; inside block `decorate` when an authored element is replaced",
+      "sideEffects": "moves `data-aue-*` and `data-richtext-*` attributes to the new element",
+      "returns": "nothing",
+      "accessibility": "none (authoring)",
+      "limitations": "Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element.",
+      "example": "moveInstrumentation(img, picture.querySelector('img'))"
+    },
+    "scripts/scripts.js#loadFonts": {
+      "stage": "eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()`",
+      "sideEffects": "loads `styles/fonts.css`; sets `sessionStorage['fonts-loaded']` (not on localhost)",
+      "performance": "`loadCSS` deduplicates, so the second call costs nothing"
+    },
+    "scripts/scripts.js#buildAutoBlocks": {
+      "stage": "eager: `decorateMain()`",
+      "sideEffects": "none today (empty `try` with a TODO)",
+      "returns": "nothing",
+      "limitations": "Auto-blocking must be explicit and documented (`ARCH-08`)."
+    },
+    "scripts/scripts.js#decorateButtons": {
+      "stage": "eager: `decorateMain()`; editor updates (blocks, sections, default content)",
+      "sideEffects": "every `p a[href]` gets `title` = its text; a link alone in its paragraph and wrapped in `<strong>` / `<em>` becomes `a.button.primary` / `.secondary` (both: `.accent`) and its `<p>` becomes `p.button-wrapper`; the formatting element is removed",
+      "returns": "nothing",
+      "blocks": "all default content and blocks (runs on the whole `main`)",
+      "accessibility": "buttons stay `<a>` links (correct role for navigation); the `title` copy of the link text adds no information",
+      "limitations": "Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3).",
+      "example": "decorateButtons(main)"
+    },
+    "scripts/scripts.js#decorateMain": {
+      "owner": "Adobe boilerplate with one TCS line (`decorateProxySections`)",
+      "stage": "eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates",
+      "sideEffects": "in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `decorateButtons`",
+      "returns": "nothing",
+      "accessibility": "see the functions it calls",
+      "performance": "synchronous, before the first paint of `main` (render-blocking for LCP): keep page-level work small",
+      "limitations": "Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3).",
+      "example": "decorateMain(main)"
+    },
+    "scripts/scripts.js#loadEager": {
+      "stage": "eager",
+      "sideEffects": "`lang=\"en\"` on `<html>` (risk R-06, G-11); `decorateTemplateAndTheme`; `decorateMain`; `body.appear`; loads the first section and waits for its first image; fonts on wide screens",
+      "accessibility": "`lang` is set by JavaScript only, so it is missing from the initial HTML (G-11)",
+      "performance": "everything up to LCP happens here"
+    },
+    "scripts/scripts.js#loadLazy": {
+      "stage": "lazy",
+      "sideEffects": "`loadHeader` (not awaited), `loadSections(main)`, scroll to `#hash`, `loadFooter` (not awaited), `lazy-styles.css`, `loadFonts`",
+      "performance": "header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12)"
+    },
+    "scripts/scripts.js#loadDelayed": {
+      "stage": "delayed",
+      "sideEffects": "imports `scripts/delayed.js` after 3 s",
+      "returns": "nothing",
+      "performance": "the place for non-essential and consent-bound code (`PERF-08`)"
+    },
+    "scripts/scripts.js#loadPage": {
+      "stage": "module load: runs when `scripts.js` is imported",
+      "sideEffects": "`loadEager` → `loadLazy` → `loadDelayed`",
+      "limitations": "Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once).",
+      "purpose": "Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`.",
+      "returns": "Promise (no value)"
+    },
+    "scripts/editor-support.js#applyChanges": {
+      "purpose": "Applies one Universal Editor change: sanitises the returned HTML with DOMPurify and re-decorates only the changed `main`, block, section or default content.",
+      "sideEffects": "replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections`)",
+      "returns": "Promise<boolean>: `false` when it can't patch (the caller then reloads the page)",
+      "errors": "returns `false` for unknown shapes; the listener reloads the page",
+      "limitations": "Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`)."
+    },
+    "scripts/editor-support.js#attachEventListeners": {
+      "purpose": "Listens for the six `aue:content-*` events on `main` and applies them one after another.",
+      "sideEffects": "six listeners on `main` (and again on every replaced `main`); `window.location.reload()` when a change can't be applied",
+      "returns": "nothing"
+    },
+    "scripts/editor-support-rte.js#decorateRichtext": {
+      "sideEffects": "groups consecutive elements of one rich-text property in a `div[data-aue-type=richtext]` and removes the `data-richtext-*` attributes; idempotent (the attributes are removed)",
+      "returns": "nothing",
+      "purpose": "Groups the consecutive elements of one rich-text property into one editable `div[data-aue-type=richtext]` for Universal Editor.",
+      "performance": "editor only; one `MutationObserver` on `data-richtext-prop` re-runs it"
+    },
+    "blocks/tcs-containers/fragment/fragment.js#loadFragment": {
+      "stage": "lazy: fragment block, header, footer",
+      "sideEffects": "fetches `<path>.plain.html`; builds a detached `<main>`; fixes `./media_` URLs; `decorateMain()` and `loadSections()` on it",
+      "returns": "Promise<HTMLElement|null>: the decorated `<main>`, or `null` for an invalid path or a failed fetch",
+      "errors": "returns `null` on a non-OK response or a path that isn't site-relative (`/…`, not `//…`); a network error rejects",
+      "blocks": "fragment, header, footer",
+      "accessibility": "fragment headings keep their authored levels: they must fit the page outline",
+      "performance": "one same-origin fetch per call, no caching: two fragments with the same path fetch twice",
+      "limitations": "Fragment content isn't in the initial page HTML (G-12). Fragment sections are decorated while detached, so their Anchor Names aren't checked against the page (G-22).",
+      "example": "const fragment = await loadFragment('/references/header-references/nav')"
+    },
+    "blocks/tcs-containers/fragment/fragment.js#decorate": {
+      "purpose": "Fragment block: replaces its content with the referenced fragment.",
+      "stage": "lazy (or eager in the first section): `loadBlock()`",
+      "sideEffects": "`loadFragment()`, then replaces the block children with the fragment's sections",
+      "blocks": "fragment",
+      "variations": "shared block options only",
+      "errors": "keeps the authored link when the fragment can't be loaded",
+      "accessibility": "the authored link stays as the fallback",
+      "limitations": "Not idempotent on the same element: a second direct call reads the first link inside the loaded fragment and loads that page instead (validation R3-4). `loadBlock()`'s status guard prevents this in normal use.",
+      "exampleText": "loaded by loadBlock(); authors insert a Fragment and pick a page",
+      "performance": "one fetch per fragment; never put the LCP content in a fragment (`ARCH-09`)"
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#warn": {
+      "purpose": "Logs a `[tcs proxy section]` console warning.",
+      "stage": "eager (section decoration)",
+      "sideEffects": "`console.warn`",
+      "accessibility": "none",
+      "performance": "none",
+      "returns": "nothing"
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateAnchor": {
+      "sideEffects": "sets or removes the section `id`; removes a heading `id` equal to it; warns on duplicates and invalid names",
+      "returns": "nothing",
+      "accessibility": "`#anchor` links reach the section; `scroll-margin-top` keeps it below the header",
+      "performance": "small",
+      "limitations": "For a section that isn't in the document yet (fragment), uniqueness is checked inside the fragment only, so a fragment can repeat a page anchor (G-22, validation R3-4)."
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#imageSources": {
+      "sideEffects": "none (pure; reads `window.location`)",
+      "returns": "`{ optimized, path, narrow, wide }` or `null` for an invalid URL",
+      "accessibility": "none",
+      "performance": "site media gets 750 / 2000 px webp renditions"
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#cssUrl": {
+      "purpose": "Quotes a URL for a CSS `url()` value, encoding quotes, backslashes and line breaks.",
+      "sideEffects": "none (pure)",
+      "returns": "string: `url(\"…\")`",
+      "accessibility": "none",
+      "performance": "none"
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateBackgroundImage": {
+      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image` and maybe `no-background-overlay`",
+      "returns": "nothing",
+      "accessibility": "decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`)",
+      "performance": "the first section loads its image eagerly (possible LCP), others lazily",
+      "limitations": "Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML."
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#enhanceSection": {
+      "sideEffects": "adds `fixed-width` / `full-width`, `theme-*` and `bg-*` (only when Style Mode or a colour was saved), `rounded-edge`; background image; anchor",
+      "returns": "nothing",
+      "accessibility": "theme classes switch the colour roles, so contrast comes from the tokens",
+      "performance": "small"
+    },
+    "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateProxySections": {
+      "sideEffects": "`enhanceSection()` once per section element (`WeakSet`): calling it again does nothing (verified, round 3)",
+      "returns": "nothing",
+      "accessibility": "see `enhanceSection`",
+      "performance": "synchronous, part of `decorateMain()` before LCP",
+      "example": "decorateProxySections(main)"
+    },
+    "blocks/tcs-proxy/proxy-section/section-config.js#toAnchorId": {
+      "example": "toAnchorId('Our Services!') // 'our-services'",
+      "limitations": "Leading digits and hyphens are dropped; may return `''`."
+    },
+    "blocks/tcs-proxy/proxy-section/section-config.js#isTrue": {
+      "purpose": "True for the string or boolean `true` (case and whitespace ignored).",
+      "returns": "boolean"
+    },
+    "blocks/tcs-proxy/proxy-section/section-config.js#isFalse": {
+      "purpose": "True for the string or boolean `false` (case and whitespace ignored).",
+      "returns": "boolean"
+    },
+    "blocks/tcs-proxy/proxy-section/section-config.js#resolveSectionConfig": {
+      "returns": "`{ contentWidth, styleMode, backgroundColor, roundedEdge, image, warnings }`",
+      "errors": "never throws: invalid values fall back to the approved default and are listed in `warnings`",
+      "example": "resolveSectionConfig(section.dataset)"
+    },
+    "blocks/tcs-structure/header/header.js#closeOnEscape": {
+      "sideEffects": "closes the open dropdown (desktop) or the menu (mobile) and moves focus back",
+      "accessibility": "Escape closes the menu and returns focus (keyboard: WCAG 2.1.1; focus order: 2.4.3)",
+      "limitations": "Assumes `#nav` exists.",
+      "purpose": "Escape key handler on `window`: closes the open dropdown (desktop) or the mobile menu."
+    },
+    "blocks/tcs-structure/header/header.js#closeOnFocusLost": {
+      "sideEffects": "closes the menu or dropdowns when focus leaves the nav",
+      "accessibility": "no hidden open menu behind the focus",
+      "purpose": "`focusout` handler on the nav: closes menus when focus leaves it."
+    },
+    "blocks/tcs-structure/header/header.js#openOnKeydown": {
+      "sideEffects": "Enter / Space toggles `aria-expanded` on the focused `.nav-drop`",
+      "accessibility": "keyboard operation of dropdowns (WCAG 2.1.1)",
+      "purpose": "Keydown handler on a focused dropdown: Enter or Space toggles it."
+    },
+    "blocks/tcs-structure/header/header.js#focusNavSection": {
+      "sideEffects": "adds the `openOnKeydown` listener to the focused element (same function each time, so the browser keeps one)",
+      "purpose": "Focus handler on a dropdown: adds the `openOnKeydown` listener.",
+      "accessibility": "enables keyboard opening of dropdowns (see `openOnKeydown`)"
+    },
+    "blocks/tcs-structure/header/header.js#toggleAllNavSections": {
+      "sideEffects": "sets `aria-expanded` on every top-level nav item",
+      "accessibility": "keeps the state exposed to assistive technology"
+    },
+    "blocks/tcs-structure/header/header.js#toggleMenu": {
+      "sideEffects": "`aria-expanded` on the nav, button label, `body` overflow, `tabindex` and focus listeners on dropdowns; adds or removes the window `keydown` and nav `focusout` listeners",
+      "accessibility": "button label switches Open / Close navigation; body scroll is locked while the mobile menu is open"
+    },
+    "blocks/tcs-structure/header/header.js#decorate": {
+      "purpose": "Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds `nav#nav` with brand, sections and tools, and adds the hamburger and dropdown behaviour.",
+      "stage": "lazy: `loadHeader()` → `loadBlock()`",
+      "sideEffects": "replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item",
+      "errors": "none: crashes when the nav fragment is missing (risk R-01)",
+      "accessibility": "`aria-expanded`, `aria-controls`, `aria-label` on the button, Escape and focus-loss handling",
+      "performance": "fetches the nav fragment in the lazy phase; the header isn't in the initial HTML (G-12)",
+      "limitations": "Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). R-01: `fragment` isn't null-checked.",
+      "exampleText": "loaded by loadHeader()"
+    },
+    "blocks/tcs-structure/footer/footer.js#decorate": {
+      "purpose": "Footer block: loads the footer fragment (page metadata `footer` or `/references/footer-references/footer`) into the block.",
+      "stage": "lazy: `loadFooter()` → `loadBlock()`, after all sections",
+      "sideEffects": "replaces the block content with the fragment's sections",
+      "errors": "none: crashes when the footer fragment is missing (risk R-02)",
+      "accessibility": "the footer landmark comes from `<footer>` in the page; content comes from the fragment",
+      "performance": "fetches the footer fragment in the lazy phase; not in the initial HTML (G-12)",
+      "limitations": "R-02: `fragment` isn't null-checked.",
+      "exampleText": "loaded by loadFooter()"
+    },
+    "blocks/tcs-proxy/shared/model-composer.js#clone": {
+      "purpose": "Deep copy of JSON data (JSON round trip)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#same": {
+      "purpose": "JSON equality. Duplicated in `section-model-check.mjs` (known duplication, `utilities.md` section 5)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#rawUrl": {
+      "purpose": "raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#fetchText": {
+      "purpose": "GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#conditionVars": {
+      "purpose": "Variable names used in a Universal Editor `condition` (JSON Logic), as a Set (first path segment)."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#same": {
+      "purpose": "JSON equality. Copy of the one in `model-validator.js`."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#rawUrl": {
+      "purpose": "raw.githubusercontent.com URL of a file at a ref. Copy of the one in `model-validator.js`."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#fetchText": {
+      "purpose": "GET a URL as text; throws on a non-OK status. Simpler copy of the one in `model-validator.js`."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#conditionVars": {
+      "purpose": "Variable names used in a `condition`, as an array split at `|`. Not the same contract as the `model-validator.js` function of the same name."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#validate": {
+      "purpose": "`validate` command: the Proxy Section model, config, CSS and registration checks run by `npm run build:json`."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#compare": {
+      "purpose": "`compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#validate": {
+      "purpose": "`validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#compare": {
+      "purpose": "`compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#main": {
+      "purpose": "CLI entry: parses the command and runs it."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#isRef": {
+      "purpose": "True for a pure `{ \"...\": ref }` field reference."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#readJson": {
+      "purpose": "Reads and parses a JSON file (async)."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#sectionModel": {
+      "purpose": "The `section` model of a models document."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#proxySectionModel": {
+      "purpose": "The `proxy-section` model of a models document."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#sectionFilter": {
+      "purpose": "The `section` filter of a filters document."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#diffFields": {
+      "purpose": "Field differences between Adobe's section model and a newer one, marking TCS field names."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#extractFunction": {
+      "purpose": "Source text of a named function (used to compare `decorateSections` between `aem.js` versions)."
+    },
+    "blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs#verifyBaseline": {
+      "purpose": "`verify-baseline` command: checks the recorded Adobe baseline files against GitHub."
+    },
+    "blocks/tcs-proxy/shared/model-composer.js#CompositionError": {
+      "purpose": "Error thrown when a proxy reference can't be composed; prefixes the file name."
+    },
+    "blocks/tcs-proxy/shared/model-composer.js#isObject": {
+      "purpose": "True for a plain object (not null, not an array)."
+    },
+    "blocks/tcs-proxy/shared/model-composer.js#isPureRef": {
+      "purpose": "True for an object whose only key is the reference key `...`."
+    },
+    "blocks/tcs-proxy/shared/model-composer.js#hasGlob": {
+      "purpose": "True when a path contains glob characters."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#rel": {
+      "purpose": "Repository-relative path with forward slashes."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#abs": {
+      "purpose": "Absolute path of a repository-relative path."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#sha256": {
+      "purpose": "SHA-256 hex digest of a text (Adobe file fingerprints in the manifest)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#flattenOptions": {
+      "purpose": "Flattens nested select options (option groups) into one list."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#createReport": {
+      "purpose": "Collects PASS/FAIL check results and prints them."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#readJsonFile": {
+      "purpose": "Reads and parses a JSON file (sync)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#loadManifest": {
+      "purpose": "Reads `blocks/tcs-proxy/shared/upstream-manifest.json`."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#listFiles": {
+      "purpose": "All files under a folder, recursively."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#allDefinitions": {
+      "purpose": "Every component definition of a definitions document (all groups)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#pageOf": {
+      "purpose": "The `plugins.xwalk.page` object of a definition (or `{}`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#apiUrl": {
+      "purpose": "GitHub REST API URL for a repository path."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#fetchJson": {
+      "purpose": "GET a URL and parse it as JSON (via `fetchText`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#verifyBaseline": {
+      "purpose": "`verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#byId": {
+      "purpose": "Map of items by `id`."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#byName": {
+      "purpose": "Map of items by `name`."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#classifyFieldChange": {
+      "purpose": "Classifies a changed field property as breaking or compatible."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#parseArgs": {
+      "purpose": "Parses `--key value` command-line options."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#assertSafeOutput": {
+      "purpose": "Refuses to write a compare report into code folders or to non-.md/.json files."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#loadCandidate": {
+      "purpose": "Loads the newer Adobe model files to compare against (from `--dir` or GitHub)."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#validityLabel": {
+      "purpose": "`yes` / `NO` / `n/a` label for a validation result."
+    },
+    "blocks/tcs-proxy/shared/model-validator.js#renderMarkdown": {
+      "purpose": "Renders the upstream comparison as Markdown."
+    },
+    ".github/scripts/lint-score.mjs#summarize": {
+      "purpose": "Totals files, clean files, errors and warnings for one linter."
+    },
+    ".github/scripts/lint-score.mjs#score": {
+      "purpose": "Lint score: percentage of clean files, rounded down to one decimal (100 when no files)."
+    },
+    ".github/scripts/lint-score.mjs#line": {
+      "purpose": "Formats one row of the lint score table with padded columns."
+    },
+    ".husky/pre-commit.mjs#run": {
+      "purpose": "Runs a shell command and resolves with its stdout (pre-commit hook)."
+    }
+  }
+}

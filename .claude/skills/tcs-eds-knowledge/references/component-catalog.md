@@ -6,8 +6,10 @@ Every component folder under `blocks/tcs-*/`, with facts read from the generated
 `component-*.json`, `blocks/tcs-proxy/shared/component-governance.json`,
 `blocks/tcs-proxy/shared/upstream-manifest.json`, `BLOCK_PATHS` in `scripts/scripts.js`
 and the block files. Purpose, static/dynamic classification, crawlability, Edge Function
-dependencies, accessibility notes and limitations come from `scripts/catalog-notes.json`
-(hand-verified). Anything that could not be verified says
+dependencies, accessibility notes, limitations, lifecycle stage and decorator dependencies
+come from `scripts/catalog-notes.json` (hand-verified). Utility dependencies (row 27) and
+shared function usage (row 28) are read from the imports. Functions: `function-catalog.md`.
+Anything that could not be verified says
 **NOT VERIFIED**.
 
 `sradha-tcs/tcs-edge-function` has no TCS components yet (unmodified Adobe boilerplate;
@@ -59,6 +61,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | f681399 2026-12-27 |
 | 23 | Related components | `header`, `footer`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` → `loadFragment()`, which runs `decorateMain()` and `loadSections()` on the fragment |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
+| 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
+| 28 | Shared function usage | `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
 
 ## proxy-button
 
@@ -88,6 +94,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | b63124c 2026-12-27 |
 | 23 | Related components | `proxy-text` |
 | 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: none |
+| 25 | Lifecycle stage | eager: `decorateMain()` → `decorateButtons()`; again on editor updates |
+| 26 | Decorator dependencies | `decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent` |
+| 27 | Utility dependencies | none (no runtime JS) |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-image
 
@@ -117,6 +127,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | b63124c 2026-12-27 |
 | 23 | Related components | `proxy-section` |
 | 24 | Upstream Adobe dependencies | `models/_image.json` (last changed upstream in `986b77f`); TCS extensions: none |
+| 25 | Lifecycle stage | eager: `decorateMain()` (default content); the first image of the first section is the LCP candidate (`waitForFirstImage`) |
+| 26 | Decorator dependencies | none: the server-rendered `<picture>` is used as is; `waitForFirstImage` sets `loading=eager` on the first section's first image |
+| 27 | Utility dependencies | none (no runtime JS) |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-page
 
@@ -146,6 +160,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | 6202365 2026-12-27 |
 | 23 | Related components | none |
 | 24 | Upstream Adobe dependencies | `models/_page.json` (last changed upstream in `39837e6`); TCS extensions: none |
+| 25 | Lifecycle stage | eager: metadata in `<head>` read by `decorateTemplateAndTheme()`; lazy: header/footer read `nav` / `footer` |
+| 26 | Decorator dependencies | `decorateTemplateAndTheme`, `getMetadata` readers (`header` / `footer` `decorate`) |
+| 27 | Utility dependencies | none (no runtime JS) |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-section
 
@@ -175,6 +193,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | b101c0f 2026-12-27 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
+| 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
+| 26 | Decorator dependencies | Adobe `decorateSections` (wrappers, `data-*`), TCS `decorateProxySections` → `enhanceSection`, `decorateBackgroundImage`, `decorateAnchor` (`function-catalog.md`) |
+| 27 | Utility dependencies | `createOptimizedPicture (scripts/aem.js)`, `BACKGROUND_POSITIONS (blocks/tcs-proxy/proxy-section/section-config.js)`, `STYLE_MODES (blocks/tcs-proxy/proxy-section/section-config.js)`, `resolveSectionConfig (blocks/tcs-proxy/proxy-section/section-config.js)`, `toAnchorId (blocks/tcs-proxy/proxy-section/section-config.js)` |
+| 28 | Shared function usage | `decorateProxySections (default)` by `scripts/scripts.js`, `decorateProxySections (default)` by `scripts/editor-support.js` |
 
 ## proxy-text
 
@@ -204,6 +226,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | b63124c 2026-12-27 |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | `models/_text.json` (last changed upstream in `986b77f`); TCS extensions: none |
+| 25 | Lifecycle stage | eager: `decorateMain()` (default content, no block loading) |
+| 26 | Decorator dependencies | `decorateIcons` (icons in text), `decorateButtons` (bold/italic links alone in a paragraph); in the editor `decorateRichtext` |
+| 27 | Utility dependencies | none (no runtime JS) |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-title
 
@@ -233,6 +259,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | b63124c 2026-12-27 |
 | 23 | Related components | `proxy-text` |
 | 24 | Upstream Adobe dependencies | `models/_title.json` (last changed upstream in `986b77f`); TCS extensions: none |
+| 25 | Lifecycle stage | eager: `decorateMain()` (default content) |
+| 26 | Decorator dependencies | none: headings are not changed by any decorator (they keep their server-rendered `id`; `decorateAnchor` removes a heading `id` equal to a section anchor) |
+| 27 | Utility dependencies | none (no runtime JS) |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## footer
 
@@ -262,6 +292,10 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | 345f1d0 2026-12-27 |
 | 23 | Related components | `fragment`, `header` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()` |
+| 26 | Decorator dependencies | `buildBlock`, `decorateBlock`, `loadBlock`, its own `decorate`; the footer fragment goes through `decorateMain()` |
+| 27 | Utility dependencies | `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## header
 
@@ -291,3 +325,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 22 | Last verified revision | 68fbcff 2026-12-27 |
 | 23 | Related components | `fragment`, `footer` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: first step of `loadLazy()` (`loadHeader()`, not awaited) → `loadBlock()` → `decorate()` |
+| 26 | Decorator dependencies | `buildBlock`, `decorateBlock`, `loadBlock`, its own `decorate`; the nav fragment goes through `decorateMain()` (so `decorateButtons` runs on it; `decorate` undoes the brand-link button) |
+| 27 | Utility dependencies | `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |

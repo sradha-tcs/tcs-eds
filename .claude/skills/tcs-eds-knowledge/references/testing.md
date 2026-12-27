@@ -2,7 +2,7 @@
 
 - **Rules:** coding standards `references/testing.md` (`TEST-01` to `TEST-09`, including
   the report table) and `CORE-11` (never claim a check that didn't run).
-- **Verified:** 2026-12-27 at `635bf3c` (sections 1–4); sections 5–7 on 2026-12-27 at `1b4a531` and `tcs-edge-function` `a84074d`.
+- **Verified:** 2026-12-27 at `635bf3c` (sections 1–4); sections 5–7 on 2026-12-27 at `1b4a531` and `tcs-edge-function` `a84074d`; section 9 at `b1e9c29`.
 
 ## 1. Automated checks available
 
@@ -12,7 +12,8 @@
 | Lint score | `node .github/scripts/lint-score.mjs` | `Lint score 100/100` | also runs in CI as "Show lint score" |
 | Models + governance | `npm run build:json` | proxy/governance validator and section validator both "N/N checks passed" (counts grow; report the actual numbers) | regenerates `component-*.json`; commit them |
 | Upstream | `npm run verify:proxy-baseline`, `npm run compare:proxy-models -- --ref main`, `npm run compare:section-model` | identical; "no conflicts or breaking changes" | network |
-| Knowledge base | `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs` | all PASS | catalog current, referenced paths and npm scripts exist |
+| Knowledge base | `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs` | all PASS | both catalogs current, referenced paths and npm scripts exist |
+| Function catalog | `node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs --check` | PASS | after any JavaScript change; also run by `check-knowledge.mjs` |
 | Unit tests | none | **NOT APPLICABLE (no framework)** | if adding pure logic, use `node --test` per `TEST-05` (for example `toAnchorId`, `resolveSectionConfig` in `section-config.js`) |
 | CI | GitHub Actions "Build" on push | npm ci, lint, lint score | validators are not in CI |
 
@@ -45,7 +46,8 @@
 
 | You changed | Re-check |
 |---|---|
-| `scripts/scripts.js` | every block loads; buttons (primary, secondary, accent); block options (anchor scroll, hide, animation, spacing); fragments; header/footer; Universal Editor live update |
+| `scripts/scripts.js` | every block loads; buttons (primary, secondary, accent); block options (anchor scroll, hide, animation, spacing); fragments; header/footer; Universal Editor live update; second-run and duplicate checks (section 9) |
+| A block `decorate` or a shared helper | its consumers (`function-catalog.md` row 11); missing-property content; fresh-copy check (section 9) |
 | `scripts/editor-support*.js` | Universal Editor: edit text inline, change a block field, change a section property, add/move/remove a component, without a full reload |
 | `styles/global.css` / `default.css` | headings, text, links, buttons in both themes; sections Fixed/Full; `.highlight`; header/footer |
 | `styles/block-options.css` / `_additional-properties.json` | each option on the fragment block |
@@ -102,3 +104,44 @@ Use the `TEST-09` table (also in `templates/implementation-report.md`). Record:
 - the check counts;
 - the pages and widths checked;
 - **NOT RUN** with a reason, and **N/A** with why.
+
+## 9. Decorator and utility checks
+
+For any change to a decorator, a block `decorate` or a shared helper
+(`templates/decorator-checklist.md`, `templates/utility-checklist.md`). Verified in round 3
+(`../VALIDATION-REPORT.md`). Run the snippets in the browser console on the preview page.
+
+| Check | How | Expected |
+|---|---|---|
+| Lifecycle | snippet 1 | `[]`: every block and section `loaded`; no console errors |
+| Second run (page, section) | snippet 2 | `true`; no new entries in the network panel |
+| Second run (block) | `await s.loadBlock(block)` on a loaded block | DOM unchanged (status guard). Calling `decorate(block)` directly isn't a valid test: it bypasses the guard |
+| Fresh copy (editor) | insert a copy of the block's authored markup (before decoration), then `decorateBlock(copy)` and `await s.loadBlock(copy)` | same DOM as the original; no duplicate ids |
+| Duplicate ids | snippet 3 | `[]` (known exception: G-22) |
+| Duplicate CSS / requests | snippet 4; the network panel shows one fetch per fragment | `[]` |
+| Listeners | wrap `EventTarget.prototype.addEventListener` and `MediaQueryList.prototype.addEventListener` with a counter, then run the code under test again | no new listeners |
+| Missing properties | test content with empty rows, missing rows and invalid option values (local `drafts/`) | no exception; authored content visible; a prefixed `console.warn` for author mistakes |
+| Pure utility | `node --test test/<path>.test.mjs` (`TEST-05`) | all pass |
+| Function catalog | run `generate-function-catalog.mjs` and review the diff of `function-catalog.md` (new callers, changed signature) | only the intended change |
+
+```js
+// 1. anything not loaded
+[...document.querySelectorAll('[data-block-status],[data-section-status]')]
+  .filter((e) => (e.dataset.blockStatus || e.dataset.sectionStatus) !== 'loaded');
+
+// 2. page and section decorators a second time
+const m = document.querySelector('main');
+const before = m.innerHTML;
+const s = await import('/scripts/scripts.js');
+s.decorateMain(m);
+await s.loadSections(m);
+before === m.innerHTML;
+
+// 3. duplicate ids
+const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+ids.filter((v, i) => ids.indexOf(v) !== i);
+
+// 4. duplicate stylesheets
+const css = [...document.querySelectorAll('head link[rel=stylesheet]')].map((l) => l.getAttribute('href'));
+css.filter((v, i) => css.indexOf(v) !== i);
+```

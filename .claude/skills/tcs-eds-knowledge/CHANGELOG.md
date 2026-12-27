@@ -2,6 +2,41 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-27: decorators and shared utilities (verified at `tcs-eds` `b1e9c29`, `tcs-edge-function` `a84074d`)
+
+- **New references:**
+  - `decorators.md`: the page lifecycle (diagram, measured trace, Universal Editor
+    re-decoration), page, section and block decorator development, idempotency, static
+    HTML vs decorators, and decorators on dynamic (edge-composed) data.
+  - `utilities.md`: the reuse → extend → create decision; the inventory by category
+    A–D (runtime) plus build-time; the function standard; placement; known duplication;
+    Edge Function utilities (category E); testing; preventing breaking changes.
+  - `function-catalog.md` (generated): 69 runtime functions with 20 facts each, and
+    64 build-time functions.
+- **New scripts:** `generate-function-catalog.mjs` (with `--check` and `--stdout`) and
+  `function-notes.json`.
+- **New templates:** `decorator-checklist.md`, `utility-checklist.md`. Four new items in
+  `code-review-checklist.md`.
+- **`SKILL.md`:**
+  - 12-step workflow;
+  - routing for decorator and utility requests;
+  - new facts: the `aem.js` loaders are unused; decorate once per element; `decorateMain`
+    runs on fragments and on editor updates.
+- **Updated:** architecture, block development, block variations, section development
+  (5a: how the section decorator works), proxy overlays (4.5: runtime decoration),
+  testing (section 9: decorator and utility checks), troubleshooting, onboarding (topics
+  17–18, exercises 9–10), knowledge maintenance, repository structure, AI crawlability,
+  README, `agents/ui_metadata.yaml`.
+- **Catalog:** 28 facts per component. New: lifecycle stage, decorator dependencies,
+  utility dependencies (derived from imports) and shared function usage (derived).
+- **`check-knowledge.mjs`:**
+  - also runs the function catalog check;
+  - accepts `file:line` references;
+  - treats the proposed `scripts/dom-helpers.js` as expected-missing.
+- **Validation round 3:** scenarios R3-1 to R3-8 (`VALIDATION-REPORT.md`).
+  - One generator defect was found and fixed (JSDoc description ran into `@example`).
+  - New gaps G-22 to G-26; G-15 updated.
+
 ## 2026-12-27: two repositories, Edge Functions, crawlability, accessibility (verified at `tcs-eds` `1b4a531`, `tcs-edge-function` `a84074d`)
 
 - Decision AD-01 recorded: static code in `tcs-eds`, dynamic code in `tcs-edge-function`,

@@ -51,7 +51,13 @@ well-known/adobe/                  Cloud Manager challenge file
 .claude/skills/                    agent Skills: aem-eds-coding-standards (rules), tcs-eds-knowledge (this)
 ```
 
-Not present: `test/`, `tests/`, `drafts/`, `paths.json`, `blocks/tcs-content/`.
+Not present: `test/`, `tests/`, `drafts/`, `blocks/tcs-content/`.
+
+Added on 2026-12-27 (commits `a1516c3`, `b1e9c29`, not by this Skill): `paths.json` (AEM
+path mappings, for example `/content/tcs-eds/us/en/:/en/`, for the language sites and the
+masters) and an `origin` in `helix-sitemap.yaml`
+(`https://main--tcs-eds--sradha-tcs.aem.live`). What they change in delivery wasn't
+verified (`ai-crawlability.md`, G-15).
 
 ## 2. Package scripts (`package.json`)
 
