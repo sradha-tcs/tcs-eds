@@ -2,7 +2,8 @@ import { getMetadata } from '../../../scripts/aem.js';
 import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+// keep in sync with the desktop media query in header.css (56.25rem = 900px)
+const isDesktop = window.matchMedia('(min-width: 56.25rem)');
 
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
