@@ -251,10 +251,21 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
       const adobeTemplate = definition.plugins?.xwalk?.page?.template || {};
       const clashing = Object.keys(defaults).filter((name) => name in adobeTemplate);
       report.check(`${label} template defaults for "${id}" only add keys Adobe's template doesn't have`, !clashing.length, clashing.length ? `would change Adobe's ${clashing.join(', ')}` : JSON.stringify(defaults));
+      // approved dialog: the definition may open a TCS model derived from Adobe's (definitionModels)
+      const modelOverride = (entry.definitionModels || {})[id];
+      if (modelOverride !== undefined) {
+        const derived = (entry.derivedModels || {})[modelOverride];
+        report.check(`${label} definition "${id}" opens "${modelOverride}", a TCS model derived from Adobe's "${adobeTemplate.model}"`, 'model' in adobeTemplate && derived && derived.basedOn === adobeTemplate.model && entry.modelIds.includes(modelOverride), derived ? `based on "${derived.basedOn}"` : 'not in derivedModels');
+      }
       const expected = clone({ ...definition, id, title });
-      if (Object.keys(defaults).length) expected.plugins.xwalk.page.template = { ...adobeTemplate, ...defaults };
+      if (Object.keys(defaults).length || modelOverride !== undefined) {
+        expected.plugins.xwalk.page.template = {
+          ...adobeTemplate, ...defaults, ...(modelOverride !== undefined ? { model: modelOverride } : {}),
+        };
+      }
+      const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model'].filter(Boolean);
       const changed = effective ? Object.keys({ ...expected, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(expected[name], effective[name])) : ['missing'];
-      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${Object.keys(defaults).length ? ' and approved template defaults' : ''} changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${approved.length ? ` and ${approved.join(', ')}` : ''} changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
       report.check(`${label} definition "${id}" is titled "${title}" (manifest)`, effective && effective.title === title, effective ? `"${effective.title}"` : '');
     });
   } else if ((doc.definitions || []).length) {
@@ -268,16 +279,23 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   effectiveIds.filter((id, index) => effectiveIds.indexOf(id) !== index)
     .forEach((id) => report.check(`${label} model "${id}" is defined once`, false));
 
-  adobeModels.forEach((adobeModel) => {
-    const effective = effectiveModels.find((model) => model.id === adobeModel.id);
-    if (!report.check(`${label} Adobe model "${adobeModel.id}" is in the effective model`, effective)) return;
-    const changedKeys = Object.keys(adobeModel).filter((name) => name !== 'fields' && !same(adobeModel[name], effective[name]));
-    report.check(`${label} "${adobeModel.id}": Adobe model properties unchanged`, !changedKeys.length, changedKeys.join(', '));
+  // one model built on an Adobe model: Adobe's fields (minus approved exclusions) unchanged, TCS fields after
+  const checkBuiltOn = (adobeModel, effective, exclusions) => {
+    const { id } = effective;
+    const changedKeys = Object.keys(adobeModel).filter((name) => !['id', 'fields'].includes(name) && !same(adobeModel[name], effective[name]));
+    report.check(`${label} "${id}": Adobe model properties unchanged`, !changedKeys.length, changedKeys.join(', '));
     const tcsModelKeys = Object.keys(effective).filter((name) => !(name in adobeModel) && !MODEL_KEYS.has(name));
-    report.check(`${label} "${adobeModel.id}": no TCS model-level properties`, !tcsModelKeys.length, tcsModelKeys.join(', '));
+    report.check(`${label} "${id}": no TCS model-level properties`, !tcsModelKeys.length, tcsModelKeys.join(', '));
 
     const fields = effective.fields || [];
-    const adobeFields = adobeModel.fields || [];
+    const allAdobeFields = adobeModel.fields || [];
+    const unknownExclusions = Object.keys(exclusions).filter((name) => !allAdobeFields.some((field) => field.name === name));
+    if (unknownExclusions.length) report.warn(`${label} "${id}": excluded field(s) no longer in Adobe's model`, unknownExclusions.join(', '));
+    if (Object.keys(exclusions).length) {
+      const leaked = Object.keys(exclusions).filter((name) => fields.some((field) => field.name === name));
+      report.check(`${label} "${id}": approved Adobe field exclusions are not in the dialog`, !leaked.length, leaked.length ? leaked.join(', ') : `[${Object.keys(exclusions).join(', ')}]`);
+    }
+    const adobeFields = allAdobeFields.filter((field) => !(field.name in exclusions));
     const altered = [];
     let lastIndex = -1;
     let ordered = true;
@@ -295,10 +313,31 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
       if (index < lastIndex) ordered = false;
       lastIndex = Math.max(lastIndex, index);
     });
-    report.check(`${label} "${adobeModel.id}": all ${adobeFields.length} Adobe field(s) preserved unchanged (name, type, default, required, validation, options)`, !altered.length, altered.join('; '));
-    report.check(`${label} "${adobeModel.id}": Adobe field order preserved`, ordered);
+    report.check(`${label} "${id}": all ${adobeFields.length} Adobe "${adobeModel.id}" field(s)${Object.keys(exclusions).length ? ' not excluded' : ''} preserved unchanged (name, type, default, required, validation, options)`, !altered.length, altered.join('; '));
+    report.check(`${label} "${id}": Adobe field order preserved`, ordered);
     const firstTcs = fields.findIndex((field) => !adobeFields.some((adobeField) => adobeField.name === field.name));
-    report.check(`${label} "${adobeModel.id}": TCS fields come after the Adobe fields`, firstTcs < 0 || firstTcs >= adobeFields.length);
+    report.check(`${label} "${id}": TCS fields come after the Adobe fields`, firstTcs < 0 || firstTcs >= adobeFields.length);
+  };
+
+  const derivedModels = entry.derivedModels || {};
+  const adobeIds = new Set(adobeModels.map((model) => model.id));
+  const strayDerived = Object.keys(derivedModels).filter((id) => adobeIds.has(id) || !entry.modelIds.includes(id));
+  if (Object.keys(derivedModels).length) report.check(`${label} derived models [${Object.keys(derivedModels).join(', ')}] are TCS model ids listed in modelIds`, !strayDerived.length, strayDerived.join(', '));
+  adobeModels.forEach((adobeModel) => {
+    const effective = effectiveModels.find((model) => model.id === adobeModel.id);
+    if (!report.check(`${label} Adobe model "${adobeModel.id}" is in the effective model`, effective)) return;
+    if (Object.values(derivedModels).some((derived) => derived.basedOn === adobeModel.id)) {
+      // the TCS fields live in the derived model; Adobe's model is registered exactly as Adobe ships it
+      report.check(`${label} Adobe model "${adobeModel.id}" is registered exactly as Adobe ships it (TCS fields are in ${Object.keys(derivedModels).filter((id) => derivedModels[id].basedOn === adobeModel.id).join(', ')})`, same(effective, adobeModel), same(effective, adobeModel) ? '' : 'differs from Adobe');
+      return;
+    }
+    checkBuiltOn(adobeModel, effective, {});
+  });
+  Object.entries(derivedModels).forEach(([id, derived]) => {
+    const base = adobeModels.find((model) => model.id === derived.basedOn);
+    const effective = effectiveModels.find((model) => model.id === id);
+    if (!report.check(`${label} derived model "${id}" is in the effective model and its base "${derived.basedOn}" is an Adobe model`, base && effective, base ? '' : `Adobe has no model "${derived.basedOn}"`)) return;
+    checkBuiltOn(base, effective, derived.adobeFieldExclusions || {});
   });
 
   const tcsOrigins = origins.filter((origin) => origin.origin === 'tcs');

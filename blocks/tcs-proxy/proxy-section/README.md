@@ -29,7 +29,7 @@ Not served to the site (`.hlxignore`): `tools/`, `*.model.json`, `upstream-basel
 
 Kept byte-identical to the baseline (`npm run compare:section-model` and `verify-baseline` check this):
 
-- `models/_section.json`: section definition, model (`name`, `style`) and filter.
+- `models/_section.json`: section definition, model (`name`, `style`) and filter. Its `section` model is registered exactly as Adobe ships it.
 - `scripts/aem.js`: `decorateSections()` and `readBlockConfig()`, which turn section-metadata rows into section classes and data attributes.
 
 ## How it works
@@ -38,14 +38,25 @@ Kept byte-identical to the baseline (`npm run compare:section-model` and `verify
 
 `merge-json-cli` (the repo's existing `npm run build:json` tool) resolves a
 `"..."` reference to a JSON path, and an array step selects an item by `id` or
-`name`. The proxy model starts with:
+`name`. The proxy file registers two models:
+
+| Model | Used by | Fields |
+|---|---|---|
+| `section` | Sections that use Adobe's model (sections created before Proxy Section had its own model) | `{ "...": "../../../models/_section.json#/models/section" }`: Adobe's model, unchanged (Section Name, Style) |
+| `proxy-section` | Proxy Section (new sections) | The OOTB fields it keeps, one reference per field in upstream order, then the TCS fields |
+
+The `proxy-section` model starts with:
 
 ```json
-{ "...": "../../../models/_section.json#/models/section/fields" }
+{ "...": "../../../models/_section.json#/models/section/fields/name" }
 ```
 
-That copies every current OOTB field in its upstream order, so new Adobe fields
-appear automatically. There is no inheritance keyword; this is plain file
+The OOTB `style` field (Style: Highlight) is left out of the Proxy Section dialog on
+request. That approved exclusion is recorded under `derivedModels` in
+`../shared/upstream-manifest.json`. Without exclusions the whole list would be
+referenced (`#/models/section/fields`). With per-field references, a field Adobe adds
+later is not picked up silently: the build and `compare` report it as missing until it
+is added here or excluded. There is no inheritance keyword; this is plain file
 composition, supported by the installed tool.
 
 Registration, in place of the OOTB references:
@@ -57,9 +68,14 @@ Registration, in place of the OOTB references:
 | `models/_component-definition.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/definitions` (group TCS Proxy) |
 | `models/_component-filters.json` `main` filter | `proxy-section` (was `section`) |
 
-The model id stays `section`, and the filter id stays `section` (AEM's section component
-renders `data-aue-filter="section"`), so existing section content keeps its model and
-children. Authors see one section component, Proxy Section (`proxy-section`), in TCS Proxy. New sections are
+AEM's section component reads the dialog from the section's `model` property
+(`data-aue-model`, default `section`). The Proxy Section definition sets
+`"model": "proxy-section"` in its template (approved in `definitionModels` in
+`../shared/upstream-manifest.json`), so new sections open the TCS dialog. Sections that have
+no `model` saved, or `model` = `section`, open Adobe's dialog; their saved TCS values stay
+in the content and still render. The filter id stays `section` (AEM's section component
+renders `data-aue-filter="section"`), so every section keeps its children.
+Authors see one section component, Proxy Section (`proxy-section`), in TCS Proxy. New sections are
 created with the Section Name "Proxy Section" (approved template default
 `definitionTemplateDefaults` in `../shared/upstream-manifest.json`), so they show as Proxy Section in
 the content tree. Sections created earlier keep AEM's default label "Section" until an
@@ -80,6 +96,7 @@ proxy-section.css               ->  TCS presentation                        (thi
 | `scripts/scripts.js` `decorateMain()` | `decorateProxySections(main)` right after `decorateSections(main)` (pages and fragments) |
 | `scripts/editor-support.js` section update | `decorateProxySections(parentElement)` right after `decorateSections(parentElement)` (live editing in Universal Editor) |
 | `styles/styles.css` | `@import url('../blocks/tcs-proxy/proxy-section/proxy-section.css');`, unlayered and render-blocking, so the first section is styled before it shows |
+| `.eslintrc.js` `xwalk/max-cells` (build-time lint only) | `'proxy-section': 12`, the same allowance as `section`: section properties render as section-metadata rows, not block cells |
 
 `decorateProxySections()` is idempotent (a `WeakSet` of enhanced sections). It
 adds no event listeners. Its only observer is a one-time IntersectionObserver
@@ -89,18 +106,18 @@ that lazy-loads a decorative background image.
 
 ### Adobe OOTB properties (from `models/_section.json`, unchanged)
 
-| Field | Label | Rendering |
-|---|---|---|
-| `name` | Section Name | Content tree label only |
-| `style` | Style (Highlight) | Section class, e.g. `.highlight` (global.css) |
+| Field | Label | Adobe `section` dialog | Proxy Section dialog | Rendering |
+|---|---|---|---|---|
+| `name` | Section Name | yes | yes (new sections default to "Proxy Section") | Content tree label only |
+| `style` | Style (Highlight) | yes | no: approved exclusion | Section class `.highlight` (global.css) |
 
-### TCS properties (from `proxy-section.model.json`)
+### TCS properties (from `proxy-section.model.json`, Proxy Section dialog only)
 
 | Field | Label | Data attribute | Result |
 |---|---|---|---|
 | `contentWidth` | Content Width | `data-contentwidth` | `.fixed-width` (default) / `.full-width`; layout in global.css |
 | `styleMode` | Style Mode | `data-stylemode` | `.theme-light` / `.theme-dark`; token sets in global.css |
-| `backgroundColorLight` | Background Color, shown for Light Mode | `data-backgroundcolorlight` | `.bg-light-panel` (default) / `.bg-light-canvas` |
+| `backgroundColorLight` | Background Color, shown for Light Mode | `data-backgroundcolorlight` | `.bg-none` (transparent) / `.bg-light-panel` (default) / `.bg-light-canvas` |
 | `backgroundColorDark` | Background Color, shown for Dark Mode | `data-backgroundcolordark` | `.bg-dark-canvas` (default) / `.bg-dark-panel` |
 | `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
 | `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
@@ -119,8 +136,13 @@ Notes:
   and logs a console warning.
 - **Theme only when configured:** a section with no Style Mode saved gets no
   theme class, so it inherits (a fragment inside a dark section stays dark).
-- **Highlight:** the default White background doesn't paint over the OOTB
-  `highlight` style. Every other Background Color wins over it.
+- **Highlight:** OOTB behaviour, unchanged: the default White background doesn't paint
+  over the `highlight` style; every other Background Color wins over it. Proxy Section
+  has no Style field, so this matters only for sections on Adobe's dialog.
+- **None (Light Mode only, Proxy Section only):** no fill, so the page background (or the parent's, for
+  a fragment) shows. Light text colours still apply, so use it on light backgrounds.
+  Dark Mode has no None: dark text needs its dark background. A saved `none` in Dark
+  Mode falls back to Dark blue with a console warning.
 - **Anchor Name:** the field is named `id` because the EDS delivery pipeline
   turns a section-metadata `id` into the section id on published pages.
 

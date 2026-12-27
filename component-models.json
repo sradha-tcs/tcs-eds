@@ -138,6 +138,17 @@
             "value": "highlight"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "proxy-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Section Name",
+        "description": "The label shown for this section in the Content Tree"
       },
       {
         "component": "select",
@@ -179,10 +190,14 @@
         "component": "select",
         "name": "backgroundColorLight",
         "label": "Background Color",
-        "description": "Approved Light Mode backgrounds from the TCS style guide.",
+        "description": "Approved Light Mode backgrounds from the TCS style guide. None leaves the section transparent, so the page background shows.",
         "valueType": "string",
         "value": "light-panel",
         "options": [
+          {
+            "name": "None (transparent)",
+            "value": "none"
+          },
           {
             "name": "White (Surface Panel)",
             "value": "light-panel"
