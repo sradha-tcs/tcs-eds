@@ -6,7 +6,7 @@
     ]
   },
   {
-    "...": "./_section.json#/filters"
+    "...": "../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/filters"
   },
   {
     "...": "../blocks/**/_*.json#/filters"

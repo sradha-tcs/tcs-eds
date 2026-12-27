@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "page-metadata",
+      "fields": [
+        {
+          "...": "../../../models/_page.json#/models/page-metadata/fields"
+        }
+      ]
+    }
+  ]
+}

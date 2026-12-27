@@ -137,6 +137,15 @@
   --color-background-page: var(--color-surface-panel);
   --color-background-alt: var(--color-surface-canvas);
 
+  /* Scrim over section background images [figma: Color roles, Surface/Hero image overlay] */
+  --color-surface-image-overlay: rgb(255 255 255 / 80%);
+
+  /* Section shape [placeholder: Figma has radius tokens, no section role; xl = 24px] */
+  --section-border-radius: var(--radius-xl);
+
+  /* Fixed header height for anchor targets; 0 on pages without a header (section 7) */
+  --sticky-header-offset: 0;
+
   /* Interactive states [figma: Buttons / Link Button components] */
   --color-link: var(--color-text-primary);
   --color-link-hover: var(--color-action-primary);
@@ -287,13 +296,50 @@
 }
 
 /*
+ * Light mode roles [figma: Color roles, Light], the :root defaults restated so a
+ * light element stays light inside a dark context (e.g. a fragment in a dark section).
+ * Opt-in: add class "theme-light" (the TCS proxy section sets it for Style Mode).
+ */
+.theme-light {
+  --color-surface-canvas: var(--color-grey-050);
+  --color-surface-panel: var(--color-white);
+  --color-surface-image-overlay: rgb(255 255 255 / 80%);
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-grey-600);
+  --color-border-subtle: var(--color-grey-100);
+  --color-border-strong: var(--color-grey-600);
+  --color-action-primary: var(--color-blue-600);
+  --color-action-hover: var(--color-blue-950);
+  --color-action-pressed: var(--color-black);
+  --color-action-on-primary: var(--color-white);
+  --color-focus-ring: var(--color-blue-600);
+  --color-status-success: var(--color-blue-600);
+  --color-status-warning: var(--color-yellow-900);
+  --color-status-error: var(--color-grey-900);
+  --color-primary: var(--color-action-primary);
+  --color-background-page: var(--color-surface-panel);
+  --color-background-alt: var(--color-surface-canvas);
+  --color-link: var(--color-text-primary);
+  --color-link-hover: var(--color-action-primary);
+  --color-link-pressed: var(--color-action-pressed);
+  --color-disabled-background: var(--color-border-subtle);
+  --color-disabled-text: var(--color-text-secondary);
+  --color-secondary-hover-background: var(--color-grey-100);
+
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+}
+
+/*
  * Dark mode roles [figma: Color roles, Dark]. Opt-in only, never automatic:
- * add class "theme-dark" to any element, or set the section style "dark".
+ * add class "theme-dark" to any element (the TCS proxy section sets it for
+ * Style Mode), or set the section style "dark".
  */
 .theme-dark,
 main .section.dark {
   --color-surface-canvas: var(--color-blue-950);
   --color-surface-panel: var(--color-grey-900);
+  --color-surface-image-overlay: rgb(34 35 41 / 80%);
   --color-text-primary: var(--color-white);
   --color-text-secondary: var(--color-grey-200);
   --color-border-subtle: var(--color-grey-800);
@@ -605,18 +651,12 @@ main > .section {
 }
 
 /*
- * Section content width: the "Content Width" section property in Universal Editor.
+ * Section content width.
  *
  * Every section content wrapper (.default-content-wrapper, .{block}-wrapper) is
- * width: 100%. Fixed Width is the default (no value, or "fixed-width"): max
- * 1440px including gutters, centred. Full Width removes the cap.
- *
- * Author value -> DOM, natively, without custom JavaScript:
- *   section property contentWidth -> "section-metadata" row rendered by AEM ->
- *   decorateSections() in aem.js sets it as a data attribute on the section.
- * Both attribute spellings are matched: the row label is either the property
- * name (data-contentwidth) or the field label (data-content-width).
- * The .full-width class is the same switch for sections or blocks set in code.
+ * width: 100%. Fixed Width is the default: max 1440px including gutters,
+ * centred. The .full-width class removes the cap. The TCS proxy section
+ * (blocks/tcs-proxy/proxy-section) sets it from the "Content Width" property.
  */
 main > .section > div {
   width: 100%;
@@ -626,15 +666,14 @@ main > .section > div {
 }
 
 /* Full Width: no max-width, edge to edge (blocks handle their own inner spacing) */
-main > .section:is(.full-width, [data-contentwidth='full-width'], [data-content-width='full-width']) > div {
+main > .section.full-width > div {
   max-width: none;
   margin-inline: 0;
   padding-inline: 0;
 }
 
 /* Full Width: default text keeps the gutter so it never touches the screen edge */
-main > .section:is(.full-width, [data-contentwidth='full-width'], [data-content-width='full-width'])
-  > .default-content-wrapper {
+main > .section.full-width > .default-content-wrapper {
   padding-inline: var(--layout-gutter);
 }
 
@@ -670,6 +709,11 @@ main > .section.dark {
   margin: 0;
   padding-block: var(--section-spacing);
   background-color: var(--color-background-alt);
+}
+
+/* Anchor targets clear the fixed header; 0 on pages without one (token in section 2) */
+:root:has(body > header .nav-wrapper) {
+  --sticky-header-offset: var(--nav-height);
 }
 
 /* Alignment helpers for section metadata styles */

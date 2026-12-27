@@ -18,8 +18,9 @@
  *   2. global.css    layer "global"    TCS design system tokens and base styles
  *   3. this file     unlayered         EDS page-loading rules and legacy aliases
  *   4. block-options.css  unlayered    "Additional properties" options on every block
- *   5. block CSS     unlayered         loaded per block, always wins over 1 and 2
- *   6. lazy-styles.css                 loaded after LCP
+ *   5. proxy-section.css  unlayered    TCS section properties (blocks/tcs-proxy/proxy-section)
+ *   6. block CSS     unlayered         loaded per block, always wins over 1 and 2
+ *   7. lazy-styles.css                 loaded after LCP
  *
  * Import paths are relative, so they resolve on aem.page/aem.live, localhost
  * and AEM Author (/content/<site>.resource/styles/).
@@ -29,6 +30,7 @@
 @import url('default.css') layer(default);
 @import url('global.css') layer(global);
 @import url('block-options.css');
+@import url('../blocks/tcs-proxy/proxy-section/proxy-section.css');
 
 /*
  * Legacy token aliases: boilerplate variable names still used by block CSS

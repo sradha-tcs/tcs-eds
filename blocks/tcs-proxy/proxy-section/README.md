@@ -1,0 +1,187 @@
+# TCS proxy section
+
+TCS-specific section properties on top of Adobe's out-of-the-box (OOTB) EDS
+section, without changing Adobe's files.
+
+AEM analogy: Adobe's files are `/libs` and this folder is `/apps`. EDS has no
+overlay resolution, so the proxy is wired in explicitly: the model is composed
+at build time, and the decoration runs after the OOTB decoration at runtime.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `proxy-section.model.json` | TCS model extension: OOTB fields by reference, then the TCS fields. Also holds the effective section filter. |
+| `section-config.js` | Approved values: Content Width, Style Mode → theme class, Background Color per mode → Figma colour role, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
+| `proxy-section.js` | Runtime proxy: maps the properties to classes and adds the background image layer and the anchor id. |
+| `proxy-section.css` | Presentation of the TCS properties. Uses only tokens from `styles/global.css`. |
+| `upstream-baseline.json` | The Adobe revision this proxy is built on, plus the documented filter exclusions. |
+| `tools/section-model-check.mjs` | Validation and upstream comparison (read-only). |
+| `package.json` | Marks this folder as ES modules for Node. Not served (`.hlxignore`). |
+
+Not served to the site (`.hlxignore`): `tools/`, `*.model.json`, `upstream-baseline.json`, `*.md`, `package.json`.
+
+## Adobe OOTB baseline
+
+- Repository: https://github.com/adobe-rnd/aem-boilerplate-xwalk
+- Baseline ref: `941e2bcbf088bb3c282453eb352ef95ec47d39df` (main, 2026-12-15)
+- `models/_section.json` last changed upstream in `b8486fccca4abf3ba2e2287631f52bebd1d3be45`
+
+Kept byte-identical to the baseline (`npm run compare:section-model` and `verify-baseline` check this):
+
+- `models/_section.json`: section definition, model (`name`, `style`) and filter.
+- `scripts/aem.js`: `decorateSections()` and `readBlockConfig()`, which turn section-metadata rows into section classes and data attributes.
+
+## How it works
+
+### Authoring model (build time)
+
+`merge-json-cli` (the repo's existing `npm run build:json` tool) resolves a
+`"..."` reference to a JSON path, and an array step selects an item by `id` or
+`name`. The proxy model starts with:
+
+```json
+{ "...": "../../../models/_section.json#/models/section/fields" }
+```
+
+That copies every current OOTB field in its upstream order, so new Adobe fields
+appear automatically. There is no inheritance keyword; this is plain file
+composition, supported by the installed tool.
+
+Registration, in place of the OOTB references:
+
+| File | Reference |
+|---|---|
+| `models/_component-models.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models` |
+| `models/_component-filters.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/filters` |
+| `models/_component-definition.json` | unchanged: `./_section.json#/definitions` |
+
+The model id stays `section`, so existing section content keeps its model and
+authors see one Section component. The file name doesn't start with `_`, so the
+`blocks/**/_*.json` globs can't register it a second time.
+
+### Runtime (browser)
+
+```
+delivery pipeline / AEM author  ->  section-metadata rows
+aem.js decorateSections()       ->  .section, wrappers, data-* attributes   (OOTB, unchanged)
+proxy-section.js                ->  TCS classes, image layer, anchor id     (this folder)
+proxy-section.css               ->  TCS presentation                        (this folder)
+```
+
+| Integration point | Change |
+|---|---|
+| `scripts/scripts.js` `decorateMain()` | `decorateProxySections(main)` right after `decorateSections(main)` (pages and fragments) |
+| `scripts/editor-support.js` section update | `decorateProxySections(parentElement)` right after `decorateSections(parentElement)` (live editing in Universal Editor) |
+| `styles/styles.css` | `@import url('../blocks/tcs-proxy/proxy-section/proxy-section.css');`, unlayered and render-blocking, so the first section is styled before it shows |
+
+`decorateProxySections()` is idempotent (a `WeakSet` of enhanced sections). It
+adds no event listeners. Its only observer is a one-time IntersectionObserver
+that lazy-loads a decorative background image.
+
+## Property mapping
+
+### Adobe OOTB properties (from `models/_section.json`, unchanged)
+
+| Field | Label | Rendering |
+|---|---|---|
+| `name` | Section Name | Content tree label only |
+| `style` | Style (Highlight) | Section class, e.g. `.highlight` (global.css) |
+
+### TCS properties (from `proxy-section.model.json`)
+
+| Field | Label | Data attribute | Result |
+|---|---|---|---|
+| `contentWidth` | Content Width | `data-contentwidth` | `.fixed-width` (default) / `.full-width`; layout in global.css |
+| `styleMode` | Style Mode | `data-stylemode` | `.theme-light` / `.theme-dark`; token sets in global.css |
+| `backgroundColorLight` | Background Color, shown for Light Mode | `data-backgroundcolorlight` | `.bg-light-panel` (default) / `.bg-light-canvas` |
+| `backgroundColorDark` | Background Color, shown for Dark Mode | `data-backgroundcolordark` | `.bg-dark-canvas` (default) / `.bg-dark-panel` |
+| `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
+| `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
+| `backgroundImageDescription` | Background Image Alt Text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
+| `backgroundOverlay` | Image Overlay (default on) | `data-backgroundoverlay` | `.no-background-overlay` when off |
+| `backgroundPosition` | Image Focal Point | `data-backgroundposition` | `--section-background-position` |
+| `id` | Anchor Name | `id` (published) / `data-id` (editor) | Section `id`: normalised, unique, `scroll-margin-top` |
+
+Notes:
+
+- **Dependent Background Color:** Universal Editor can't change the options of
+  one dropdown, but it supports a JsonLogic `condition` that shows or hides a
+  field. Each mode therefore has its own field, so an incompatible pair can't be
+  saved, and the inactive mode's value is ignored. Saved values can't be
+  rewritten from the browser; an unknown value falls back to the mode default
+  and logs a console warning.
+- **Theme only when configured:** a section with no Style Mode saved gets no
+  theme class, so it inherits (a fragment inside a dark section stays dark).
+- **Highlight:** the default White background doesn't paint over the OOTB
+  `highlight` style. Every other Background Color wins over it.
+- **Anchor Name:** the field is named `id` because the EDS delivery pipeline
+  turns a section-metadata `id` into the section id on published pages.
+
+### Colour roles (Figma TCS Design System V2, "Color roles")
+
+| Value | Token | Light | Dark |
+|---|---|---|---|
+| `light-panel` | `--color-surface-panel` | White | n/a |
+| `light-canvas` | `--color-surface-canvas` | Grey 050 | n/a |
+| `dark-canvas` | `--color-surface-canvas` | n/a | Blue 950 |
+| `dark-panel` | `--color-surface-panel` | n/a | Grey 900 |
+
+Overlay: `--color-surface-image-overlay` (Figma "Surface/Hero image overlay"): 80% white, or 80% dark grey.
+
+## Validation
+
+`npm run check:section-model` runs automatically after `npm run build:json` and
+fails the build when any of these break:
+
+- OOTB fields are composed by reference, and every one is present, unchanged
+  and in order, in the generated `component-models.json`.
+- TCS field names are unique and never reuse an OOTB name (no silent overrides).
+- Component types are supported, select defaults are among their options,
+  booleans default to booleans, and conditions only reference existing fields.
+- Model options, defaults, labels and the anchor rule match `section-config.js`.
+- Every Background Color value has a `.bg-*` rule in `proxy-section.css`.
+- Registration: the proxy model and filter are registered, the OOTB definition
+  is kept, and there's exactly one section model, filter and definition.
+- The effective filter equals the OOTB filter minus the documented exclusions,
+  and every filtered component has a definition.
+
+## Upgrade procedure (adopting a newer Adobe boilerplate)
+
+1. **Baseline:** read `upstream-baseline.json`. Run
+   `node blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs verify-baseline`
+   to confirm the local OOTB files still match it.
+2. **Compare:** `npm run compare:section-model -- --ref <new sha or main> --out section-upgrade.md`.
+   It reports added, removed and changed fields (per property, including
+   defaults and options), order, definition, filter and schema changes, plus
+   changes to `decorateSections()`, `readBlockConfig()`, `toClassName()` and
+   `toCamelCase()` in `aem.js`. It exits with code 2 when a decision is needed.
+   It never modifies the models.
+3. **Decide:** for each reported conflict:
+   - An upstream field with a TCS field's name: rename or retire the TCS field.
+     Existing content stores the old name, so plan a content migration.
+   - A new filter component: add it to the proxy filter, or list it under
+     `filterExclusions` with a reason.
+   - A changed default, option or runtime function: re-test the affected TCS
+     CSS and JS.
+4. **Adopt:** replace `models/_section.json` (and `scripts/aem.js` if part of
+   the upgrade) with the upstream files, byte for byte. Never edit them locally.
+5. **Apply:** adjust only TCS files (`proxy-section.model.json`,
+   `section-config.js`, JS, CSS) to resolve the decisions.
+6. **Build and validate:** `npm run build:json` (runs the validation), then `npm run lint`.
+7. **Regression test:** run the scenarios below on the local preview.
+8. **Record:** update `ref`, `refDate`, `sectionModelLastChangedIn` and
+   `adoptedOn` in `upstream-baseline.json`, and the baseline section above.
+9. **Review:** present the comparison report and the diff for approval.
+
+New compatible Adobe fields need no TCS change: the reference picks them up on
+the next build, and the validation confirms they're present.
+
+## Regression scenarios
+
+- Light and Dark, each Background Color, with Fixed Width and Full Width.
+- Rounded Edge on and off, with and without a background image.
+- Background image, decorative and meaningful, with the overlay on and off, and each focal point.
+- Anchor Name: direct URL, in-page link, keyboard (Tab after following the link), a duplicate, and invalid input.
+- A section with no TCS properties, and the OOTB Highlight style.
+- At 375, 768, 1024, 1440, 1920 and 2560px, plus 200% zoom.

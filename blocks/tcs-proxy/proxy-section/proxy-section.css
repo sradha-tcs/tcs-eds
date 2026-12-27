@@ -1,0 +1,126 @@
+/*
+ * TCS proxy section: presentation of the TCS section properties.
+ *
+ * Loaded unlayered from styles/styles.css (after the "default" and "global"
+ * layers), so these rules win over the OOTB section layout in global.css
+ * without specificity fights, and are present before the first section shows.
+ *
+ * Only classes set by proxy-section.js are used here; global.css provides
+ * every token (themes, surfaces, overlay, radius, spacing, layout widths).
+ *
+ *   Content Width     .fixed-width | .full-width   (layout rules: global.css)
+ *   Style Mode        .theme-light | .theme-dark   (token sets: global.css)
+ *   Background Color  .bg-{value}                  (values: section-config.js)
+ *   Rounded Edge      .rounded-edge
+ *   Background Image  .has-background-image > .section-background
+ */
+
+/* Background Color: every value maps to a Color role; the role resolves per theme */
+main .section.bg-light-panel:not(.highlight) {
+  /* the page default: lets the OOTB "Highlight" style show when both are set */
+  background-color: var(--color-surface-panel);
+}
+
+main .section.bg-light-canvas {
+  background-color: var(--color-surface-canvas);
+}
+
+main .section.bg-dark-canvas {
+  background-color: var(--color-surface-canvas);
+}
+
+main .section.bg-dark-panel {
+  background-color: var(--color-surface-panel);
+}
+
+/* Sections with a visible background are bands: content padded inside, no gap between bands */
+main > .section:is(.theme-dark, .bg-light-canvas, .has-background-image):not(.rounded-edge) {
+  margin-block: 0;
+  padding-block: var(--section-spacing);
+}
+
+/*
+ * Rounded Edge: a rounded panel keeps the space around it. Fixed Width panels are
+ * as wide as the content (max 1440px, centred), Full Width panels span the screen.
+ * Only the radius is painted, nothing on the section clips, so focus rings and
+ * overlays stay visible; the image layer clips itself.
+ */
+main > .section.rounded-edge {
+  margin-block: var(--section-spacing);
+  padding-block: var(--section-spacing);
+  border-radius: var(--section-border-radius);
+}
+
+main > .section.rounded-edge:not(.full-width) {
+  max-width: var(--layout-fixed-max-width);
+  margin-inline: auto;
+}
+
+/*
+ * Background Image: a layer behind the content that never changes the layout.
+ * Decorative: CSS background set by proxy-section.js (lazy, 750px / 2000px renditions).
+ * Meaningful: <picture> with alt text inside the layer.
+ */
+main > .section.has-background-image {
+  position: relative;
+  isolation: isolate;
+}
+
+main > .section > .section-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--section-background-image, none);
+  background-position: var(--section-background-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (width >= 37.5rem) {
+  main > .section > .section-background {
+    background-image: var(--section-background-image-wide, var(--section-background-image, none));
+  }
+}
+
+main > .section > .section-background .section-background-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--section-background-position, center);
+}
+
+/* Theme overlay [figma: Surface/Hero image overlay] keeps text readable over any image */
+main > .section > .section-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-surface-image-overlay);
+}
+
+main > .section.no-background-overlay > .section-background::after {
+  content: none;
+}
+
+/*
+ * Dark Mode over an image: the overlay turns a white image area into a mid grey,
+ * where Blue 400 hover links (2.7:1) and Grey 400 borders (2.7:1) fail WCAG.
+ * The lighter approved dark roles keep 4.7:1 and 5.1:1 on any image.
+ */
+main .section:is(.theme-dark, .dark).has-background-image {
+  --color-link-hover: var(--color-action-hover);
+  --color-border-strong: var(--color-text-secondary);
+}
+
+/* Anchor Name: linked sections stop below the fixed header (--sticky-header-offset: global.css) */
+main .section[id] {
+  scroll-margin-top: var(--sticky-header-offset);
+}
