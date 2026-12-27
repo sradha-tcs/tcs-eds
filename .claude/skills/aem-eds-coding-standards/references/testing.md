@@ -32,7 +32,8 @@ CI (`.github/workflows/main.yaml`) runs `npm ci` and `npm run lint` on every pus
 
 ## TEST-02 JSON and model validation (MUST for model changes)
 - **Rule:** `npm run build:json` must end with every validator check passed. Report
-  the check counts (for example "191/191" and "79/79").
+  the actual check counts (on 2026-12-27: "203/203" and "84/84"; counts grow as
+  validators gain rules).
 - **Rule:** Generated files must be committed and up to date (the proxy validator checks
   this).
 
@@ -51,7 +52,9 @@ CI (`.github/workflows/main.yaml`) runs `npm ci` and `npm run lint` on every pus
 ## TEST-04 Regression (MUST for shared code)
 - **Rule:** When changing `scripts.js`, `styles/*`, header, footer, fragment or a proxy,
   check: a page with each existing block, header (desktop + mobile menu, Esc), footer,
-  a fragment, section styles and block options (anchor, hide, animation, spacing).
+  a fragment, sections on both models (new `proxy-section` sections, including
+  Background Color None, and older `section` sections with Highlight) and block
+  options (anchor, hide, animation, spacing).
 - **Rule:** Multi-site: `repoless.md` REPO-06.
 
 ## TEST-05 Unit tests (MUST for new non-trivial pure logic; SHOULD otherwise)

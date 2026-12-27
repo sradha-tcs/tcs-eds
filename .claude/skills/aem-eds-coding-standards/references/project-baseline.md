@@ -1,6 +1,6 @@
 # Project baseline: what this repository actually is
 
-Last verified: 2026-12-27, against GitHub `origin/main` at `e3ce502` (a workspace's
+Last verified: 2026-12-27, against GitHub `origin/main` at `aa80f3d` (a workspace's
 local `main` may be older; check `git log -1 origin/main`). Adobe documentation
 reviewed: 2026-12-27.
 
@@ -37,8 +37,10 @@ source. Never diagnose or change the content source through `fstab.yaml`.
 | Content blocks | None yet. hero, cards and columns were removed. `main` offers `proxy-section`; `section` offers `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment` | hero, cards, columns |
 | Buttons | `decorateButtons()` in `scripts.js` wraps in `p.button-wrapper`, adds `button primary\|secondary\|accent` (bold, italic, bold+italic) | `p.button-container` |
 | Section | `decorateSections()` (Adobe), then `decorateProxySections()` from `blocks/tcs-proxy/proxy-section/proxy-section.js` | Adobe only |
+| Section models (two, by design) | New sections are created by the Proxy Section definition with model **`proxy-section`** (its own dialog: Section Name defaulting to "Proxy Section", no Style field, plus the TCS fields) and filter id `section`. Sections created before this keep model **`section`** (Adobe's dialog: Section Name, Style/Highlight); their saved TCS values still render. Both must keep working. | One `section` model |
+| Section background | Background Color (Light Mode) options: `none` (transparent, `.bg-none`), `light-panel` (default), `light-canvas`. Dark Mode has no `none`; a saved `none` there falls back to dark blue with a console warning. | none |
 | Block options | "Additional properties" tab (`models/_additional-properties.json`): anchor ID, hide block, animation, padding. Styled in `styles/block-options.css`, behaviour in `scripts.js` (`decorateBlockAnchor`, `setupBlockAnimation`, `scrollToBlockAnchor`) | none |
-| Default content models | Proxied: `blocks/tcs-proxy/proxy-{button,image,page,text,title,section}/*.model.json` compose Adobe's `models/_*.json` by reference and register the `proxy-*` definitions (same resource types and model ids, so existing content keeps working) | Adobe models directly |
+| Default content models | Proxied: `blocks/tcs-proxy/proxy-{button,image,page,text,title,section}/*.model.json` compose Adobe's `models/_*.json` by reference and register the `proxy-*` definitions (same resource types; same model ids except the section's derived `proxy-section` model, so existing content keeps working). Approved deviations from Adobe are recorded in `blocks/tcs-proxy/shared/upstream-manifest.json`: `tcsExtensions`, `derivedModels` (+ `adobeFieldExclusions`), `definitionModels`, `definitionTemplateDefaults` | Adobe models directly |
 
 ### Styles
 
@@ -58,19 +60,20 @@ source. Never diagnose or change the content source through `fstab.yaml`.
 
 | Tool | Command | Notes |
 |---|---|---|
-| ESLint 8, airbnb-base, `plugin:json`, `plugin:xwalk` | `npm run lint:js` | `xwalk/max-cells`: 4 per block, 12 for section |
+| ESLint 8, airbnb-base, `plugin:json`, `plugin:xwalk` | `npm run lint:js` | `xwalk/max-cells`: 4 per block, 12 for `section` and `proxy-section` |
 | Stylelint 17, `stylelint-config-standard` | `npm run lint:css` | `blocks/**/*.css`, `styles/*.css` |
 | Model build | `npm run build:json` | `merge-json-cli`, then `postbuild:json` runs both validators |
-| Proxy and governance validator | `npm run check:proxy-models` | 191 checks passed on 2026-12-27 |
-| Section validator | `npm run check:section-model` | 79 checks passed on 2026-12-27 |
+| Proxy and governance validator | `npm run check:proxy-models` | 203 checks passed on 2026-12-27 |
+| Section validator | `npm run check:section-model` | 84 checks passed on 2026-12-27 |
 | Upstream compare | `npm run verify:proxy-baseline`, `compare:proxy-models`, `compare:section-model` | need network |
 | Pre-commit | `.husky/pre-commit.mjs` | rebuilds the component JSON when a staged file matches `_*.json` |
 | CI | `.github/workflows/main.yaml` | `npm ci` + `npm run lint` on every push (Node 24) |
 | Unit tests | **none** | no framework, no `test` script |
 | Performance / accessibility automation | **none in repo** | PSI is run manually or by the AEM PR bot if enabled |
 
-Baseline on 2026-12-27 (`e3ce502` plus this Skill): `npm run lint` passed (exit 0),
-proxy/governance validator 191/191, section validator 79/79.
+Baseline on 2026-12-27 (`aa80f3d` plus this Skill): `npm run lint` passed (exit 0),
+proxy/governance validator 203/203, section validator 84/84. Check counts grow as
+validators gain rules; report the actual numbers, not these.
 
 ### Critical path (uncompressed bytes on `main`)
 
@@ -110,7 +113,7 @@ before drawing conclusions (Adobe budget: under 100 KB before LCP).
 | R-12 | Mobile menu button: `aria-expanded` is set on `<nav>`, not on the hamburger `<button>`; the button is 1.375rem (22px) high, under the 24px minimum target (WCAG 2.5.8). | `header.js` `toggleMenu`, `header.css` `.nav-hamburger` | A11Y-03, CSS-08 |
 | R-13 | Focus/anchor offset: headings use `scroll-margin-top: var(--space-1000)` (2.5rem), less than the 4rem fixed mobile header, and the root has no `scroll-padding-top`, so focused or targeted content can sit under the header (WCAG 2.4.11). `--sticky-header-offset` already exists for this. | `styles/global.css` (headings, `:root:has(body > header .nav-wrapper)`) | A11Y-01 |
 | R-14 | Header and footer CSS predate the Skill: element-scoped selectors (`header nav …`), selectors up to ~6 compounds, legacy aliases, raw rem gaps. Grandfathered (CORE-14). | `blocks/tcs-structure/*/*.css` | CSS-01, CSS-02, CSS-07 |
-| R-11 | **Blocks new-block work.** "Adding a TCS component" in `blocks/tcs-proxy/shared/README.md` says to add the id to the section filter and to `component-governance.json`. Tested 2026-12-27 with a throwaway `teaser` block: the governance validator passed (191/191), `check:section-model` failed (78/79), because it still requires the section filter to equal Adobe's filter (proxy ids) minus `filterExclusions`. The two need reconciling in the section validator before any new block can be inserted in sections. | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs` (filter check) | UE-03 |
+| R-11 | **Blocks new-block work.** "Adding a TCS component" in `blocks/tcs-proxy/shared/README.md` says to add the id to the section filter and to `component-governance.json`. Tested 2026-12-27 with a throwaway `teaser` block, on `e3ce502` and again on `aa80f3d`: the governance validator passed (203/203 on `aa80f3d`), `check:section-model` failed (83/84), because it still requires the section filter to equal Adobe's filter (proxy ids) minus `filterExclusions`. The two need reconciling in the section validator before any new block can be inserted in sections. | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs` (filter check) | UE-03 |
 
 Fix these only when a request covers them. Do not bundle risk fixes into unrelated
 changes (CORE-14, review rule REV-02).
@@ -120,6 +123,10 @@ changes (CORE-14, review rule REV-02).
 - Merged 2026-12-27: PR #6 "Offer only TCS components in Universal Editor" (component
   governance, `proxy-*` definitions, four TCS add-menu groups) and PR #7 "Show Proxy
   titles for TCS proxy components in the add menu". Reflected in this Skill.
+- Merged 2026-12-27: PR #8 "Name new sections Proxy Section in the content tree"
+  (approved template default `name`) and PR #9 "Give Proxy Section its own dialog: no
+  Style, Background Color None" (derived `proxy-section` model, `bg-none`,
+  `max-cells` allowance). Reflected in this Skill.
 - Before changing models, registration or governance files, check open branches and PRs
   that touch `blocks/tcs-proxy/**` or `models/**` (`git ls-remote --heads origin`,
   `gh pr list`) and coordinate.

@@ -25,7 +25,7 @@ must make it possible and must not break it.
 | 1.3.4 Orientation | AA | No orientation lock. |
 | 1.3.5 Identify Input Purpose | AA | `autocomplete` on personal-data fields. |
 | 1.4.1 Use of Color | A | State and links not by colour alone (links in `main` are underlined in `global.css`). |
-| 1.4.3 Contrast (Minimum) | AA | Text 4.5:1, large text 3:1, in every theme (`.theme-dark`, section styles) and over images (use `--color-surface-image-overlay`). |
+| 1.4.3 Contrast (Minimum) | AA | Text 4.5:1, large text 3:1, in every theme (`.theme-dark`, section Style Mode and Background Color, Highlight) and over images (use `--color-surface-image-overlay`). Background Color None is transparent and keeps light-mode text colours: check contrast against whatever shows through (page or parent background). |
 | 1.4.4 Resize Text | AA | Works at 200 % text size (rem units, no fixed heights). |
 | 1.4.10 Reflow | AA | No horizontal scroll at 320 CSS px (400 % zoom), except data tables and maps. |
 | 1.4.11 Non-text Contrast | AA | Focus rings, input borders, icons that convey meaning: 3:1. |

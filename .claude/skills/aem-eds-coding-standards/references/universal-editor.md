@@ -34,6 +34,20 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   section or page, add it to the matching `blocks/tcs-proxy/proxy-*/*.model.json`
   **and** to `tcsExtensions` in `blocks/tcs-proxy/shared/upstream-manifest.json`
   (the validator requires both). Follow `blocks/tcs-proxy/shared/README.md`.
+- **Rule:** Every other deviation from Adobe is an approved manifest entry, never an
+  edit of Adobe's model:
+  - **Leave out an Adobe field:** only in a TCS model *derived* from Adobe's, recorded
+    in `derivedModels` with its base, reason and `adobeFieldExclusions`. The derived
+    model references the kept fields one by one by name, in Adobe's order (for
+    example `"../../../models/_section.json#/models/section/fields/name"`), so a field
+    Adobe adds later fails the build until it is added or excluded. Adobe's own model
+    stays registered exactly as shipped.
+  - **Point a definition at a derived model:** `definitionModels`.
+  - **Add a TCS default to Adobe's `template`:** the definition carries a full
+    `plugins` object (merge-json-cli replaces it as a whole), equal to Adobe's plus only
+    the keys approved in `definitionTemplateDefaults`.
+  - Today only Proxy Section uses these: model `proxy-section` without `style`, and
+    `template.name = "Proxy Section"`.
 - **Why:** The validator compares Adobe files with sha256 baselines and keeps upgrades
   mechanical.
 
@@ -82,9 +96,9 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   never `models/_section.json`) **and** to that container in
   `component-governance.json`; a new container block adds its own entry to
   `containers`.
-- **Constraint (verified 2026-12-27 on `origin/main` `e3ce502`, by adding a test block
-  `teaser` that way in a throwaway copy):** the governance/proxy validator passed
-  (191/191), but `check:section-model` failed (78/79): it still requires the section
+- **Constraint (verified 2026-12-27 on `origin/main` `e3ce502` and again on `aa80f3d`, by
+  adding a test block `teaser` that way in a throwaway copy):** the governance/proxy
+  validator passed (203/203), but `check:section-model` failed (83/84): it still requires the section
   filter to equal Adobe's filter with proxy ids, minus `filterExclusions` in
   `proxy-section/upstream-baseline.json`. **So a new block cannot yet be made
   insertable in sections** (risk R-11): the README procedure and the section validator
@@ -111,7 +125,9 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
 - **Rule:** Field-collapse suffixes are **Title, Type, MimeType, Alt, Text** (case
   sensitive). Do not use them for unrelated fields.
 - **Rule:** ESLint `xwalk/max-cells`: a block model may produce at most **4 cells**
-  (section: 12). Use element grouping to stay within it.
+  (`section` and `proxy-section`: 12, because section properties render as
+  section-metadata rows). Use element grouping to stay within it. Do not add per-model
+  allowances for blocks.
 - **Rule:** Include the shared Additional properties tab in every block model, after
   the block's own fields, as the fragment block does:
   ```json
@@ -162,6 +178,13 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   plan and author communication in the PR, and get approval first.
 - **Removing a block from a filter** only stops new instances; existing ones still
   render and need the code. Remove code only after content is migrated.
+- **Two section models coexist:** new sections use `proxy-section`; sections created
+  earlier keep `section` (Adobe's dialog, including Style/Highlight) and their saved TCS
+  values. Keep the `section` model registered as shipped, keep `.highlight` styling and
+  the TCS section classes working for both, and never assume every section has the
+  same fields. The filter id stays `section` for both.
+- **Content-tree labels** come from AEM: sections show their Section Name ("Proxy
+  Section" for new ones, "Section" when empty). Don't rely on menu titles for labels.
 
 ## UE-09 Validation for model changes (MUST)
 1. `npm run build:json` (runs both validators; must end with all checks passed).

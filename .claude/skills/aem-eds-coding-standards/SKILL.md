@@ -7,7 +7,7 @@ description: Mandatory TCS coding standards for this AEM Edge Delivery Services 
 
 This Skill is the **mandatory development reference** for all AI-assisted and manual
 code work in this repository. It is repository-specific: it describes how *this*
-project is built (verified against GitHub `origin/main`, commit `e3ce502`) and the
+project is built (verified against GitHub `origin/main`, commit `aa80f3d`) and the
 official Adobe and W3C guidance it follows.
 
 Rules are written as **MUST** (blocking in review), **SHOULD** (deviation needs a
