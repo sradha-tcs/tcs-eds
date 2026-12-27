@@ -64,7 +64,8 @@
               "page": {
                 "resourceType": "core/franklin/components/section/v1/section",
                 "template": {
-                  "model": "section"
+                  "model": "section",
+                  "name": "Proxy Section"
                 }
               }
             }

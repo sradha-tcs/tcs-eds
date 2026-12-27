@@ -157,6 +157,11 @@
       "definitionTitles": {
         "proxy-section": "Proxy Section"
       },
+      "definitionTemplateDefaults": {
+        "proxy-section": {
+          "name": "Proxy Section"
+        }
+      },
       "tcsExtensions": [
         "contentWidth",
         "styleMode",

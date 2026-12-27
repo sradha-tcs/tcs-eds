@@ -59,7 +59,11 @@ Registration, in place of the OOTB references:
 
 The model id stays `section`, and the filter id stays `section` (AEM's section component
 renders `data-aue-filter="section"`), so existing section content keeps its model and
-children. Authors see one section component, Proxy Section (`proxy-section`), in TCS Proxy. The file name doesn't start with `_`, so the
+children. Authors see one section component, Proxy Section (`proxy-section`), in TCS Proxy. New sections are
+created with the Section Name "Proxy Section" (approved template default
+`definitionTemplateDefaults` in `../shared/upstream-manifest.json`), so they show as Proxy Section in
+the content tree. Sections created earlier keep AEM's default label "Section" until an
+author fills in Section Name. The file name doesn't start with `_`, so the
 `blocks/**/_*.json` globs can't register it a second time.
 
 ### Runtime (browser)
@@ -145,7 +149,8 @@ fails the build when any of these break:
 - Every Background Color value has a `.bg-*` rule in `proxy-section.css`.
 - Registration: the proxy model, definition and filter are registered and the OOTB ones
   are not. There's exactly one section model and filter, and one `proxy-section`
-  definition, which equals the OOTB definition except for its id and menu title.
+  definition, which equals the OOTB definition except for its id, menu title and the
+  approved template default `name`.
 - The effective filter equals the OOTB filter with the OOTB ids replaced by their TCS
   proxies (`ootbReplacements` in `../shared/component-governance.json`), minus the
   documented exclusions. Every filtered component has a definition.

@@ -39,6 +39,7 @@ const paths = {
   filters: resolve(root, 'component-filters.json'),
   definitions: resolve(root, 'component-definition.json'),
   governance: resolve(proxyDir, '../shared/component-governance.json'),
+  manifest: resolve(proxyDir, '../shared/upstream-manifest.json'),
   aem: resolve(root, 'scripts/aem.js'),
 };
 const PROXY_DEFINITION_ID = 'proxy-section';
@@ -74,10 +75,12 @@ async function validate() {
   const results = [];
   const check = (ok, message, detail = '') => results.push({ ok: !!ok, message, detail });
 
-  const [ootb, proxy, baseline, models, filters, definitions, governance] = await Promise.all(
+  const [
+    ootb, proxy, baseline, models, filters, definitions, governance, manifest,
+  ] = await Promise.all(
     [
       paths.ootb, paths.proxyModel, paths.baseline, paths.models,
-      paths.filters, paths.definitions, paths.governance,
+      paths.filters, paths.definitions, paths.governance, paths.manifest,
     ].map(readJson),
   );
   const [registryModels, registryFilters, registryDefinitions, css] = await Promise.all(
@@ -178,12 +181,18 @@ async function validate() {
   const generatedDefinition = definitions.groups.flatMap((g) => g.components)
     .find((c) => c.id === PROXY_DEFINITION_ID);
   const proxyTitle = proxy.definitions?.[0]?.title;
+  const ootbDefinition = ootb.definitions.find((d) => d.id === 'section');
+  const templateDefaults = manifest.components.section
+    .definitionTemplateDefaults?.[PROXY_DEFINITION_ID] || {};
+  const expectedDefinition = JSON.parse(JSON.stringify({
+    ...ootbDefinition, id: PROXY_DEFINITION_ID, title: proxyTitle,
+  }));
+  const ootbTemplate = ootbDefinition.plugins.xwalk.page.template;
+  expectedDefinition.plugins.xwalk.page.template = { ...ootbTemplate, ...templateDefaults };
   check(
-    same(generatedDefinition, {
-      ...ootb.definitions.find((d) => d.id === 'section'), id: PROXY_DEFINITION_ID, title: proxyTitle,
-    }),
-    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}" and title "${proxyTitle}" `
-      + '(same resource type and template)',
+    same(generatedDefinition, expectedDefinition),
+    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}", title "${proxyTitle}" `
+      + `and template defaults ${JSON.stringify(templateDefaults)} (same resource type and model)`,
   );
 
   // 7. filter = OOTB filter, OOTB ids replaced by their TCS proxies, minus documented exclusions

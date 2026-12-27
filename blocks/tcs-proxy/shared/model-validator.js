@@ -247,8 +247,14 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
       const id = map[definition.id];
       const effective = effectiveDefinitions.find((item) => item.id === id);
       const title = (entry.definitionTitles || {})[id] || definition.title;
-      const changed = effective ? Object.keys({ ...definition, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(definition[name], effective[name])) : ['missing'];
-      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id and title changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.join(', '));
+      const defaults = (entry.definitionTemplateDefaults || {})[id] || {};
+      const adobeTemplate = definition.plugins?.xwalk?.page?.template || {};
+      const clashing = Object.keys(defaults).filter((name) => name in adobeTemplate);
+      report.check(`${label} template defaults for "${id}" only add keys Adobe's template doesn't have`, !clashing.length, clashing.length ? `would change Adobe's ${clashing.join(', ')}` : JSON.stringify(defaults));
+      const expected = clone({ ...definition, id, title });
+      if (Object.keys(defaults).length) expected.plugins.xwalk.page.template = { ...adobeTemplate, ...defaults };
+      const changed = effective ? Object.keys({ ...expected, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(expected[name], effective[name])) : ['missing'];
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${Object.keys(defaults).length ? ' and approved template defaults' : ''} changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
       report.check(`${label} definition "${id}" is titled "${title}" (manifest)`, effective && effective.title === title, effective ? `"${effective.title}"` : '');
     });
   } else if ((doc.definitions || []).length) {

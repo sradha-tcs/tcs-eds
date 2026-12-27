@@ -72,6 +72,15 @@ form:
   replaces only its `id` and menu `title` with the TCS ones. `merge-json-cli` puts the
   sibling keys in place of Adobe's; `id` and `title` are the only overrides the composer
   accepts. Both are recorded in the manifest (`definitionMap`, `definitionTitles`).
+- When a TCS default must be added to Adobe's `template`, the definition also carries a
+  `plugins` object. `merge-json-cli` merges one level only, so it replaces Adobe's
+  `plugins` as a whole. The validator requires it to equal Adobe's `plugins` plus only the
+  template keys approved in the manifest (`definitionTemplateDefaults`), and those keys
+  may not change an Adobe key. If Adobe later changes the definition, the build fails until
+  the proxy is reviewed.
+  - Today only Proxy Section uses this: `template.name = "Proxy Section"`. A section added
+    from Main is created with the Section Name "Proxy Section", which is the label AEM shows
+    in the content tree. Authors can rename it.
 - Not allowed (the validator fails): any other object with `"..."` plus other keys. `merge-json-cli`
   does not resolve references inside them and lets the other keys silently replace Adobe's
   values. Also not allowed: glob references, references to files other than the
@@ -134,7 +143,7 @@ Adobe OOTB to TCS:
 | `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
 | `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
 | `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../button/v1/button`, `button` |
-| `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section` |
+| `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section`; new sections get Section Name "Proxy Section" |
 | page (`page-metadata`) | not insertable: page properties only | `.../page/v1/page` |
 
 Availability matrix (container: what the add menu offers):
@@ -144,6 +153,14 @@ Availability matrix (container: what the add menu offers):
 | Main (`main`) | – | – | – | – | yes | – |
 | Section (`section`) | yes | yes | yes | yes | – (no nested sections) | yes |
 | Nested containers | none exist yet; each new filter must be added to the allowlist | | | | | |
+
+Content-tree labels come from AEM, not from the menu title:
+- Sections are labelled with their Section Name (Adobe's `name` field), or "Section" when
+  it is empty. That's why Proxy Section sets a default name.
+- Text, Title, Image and Button items keep AEM's labels.
+- When Universal Editor inserts a TCS component, it stores the definition id on the node
+  (`aueComponentId`, for example `proxy-section`). Content created before the change has
+  no stored id and is matched by its resource type and model.
 
 Rules the validator enforces:
 
