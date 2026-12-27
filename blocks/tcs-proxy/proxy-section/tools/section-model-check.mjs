@@ -39,10 +39,14 @@ const paths = {
   filters: resolve(root, 'component-filters.json'),
   definitions: resolve(root, 'component-definition.json'),
   governance: resolve(proxyDir, '../shared/component-governance.json'),
+  manifest: resolve(proxyDir, '../shared/upstream-manifest.json'),
   aem: resolve(root, 'scripts/aem.js'),
 };
 const PROXY_DEFINITION_ID = 'proxy-section';
-const OOTB_FIELDS_REF = '../../../models/_section.json#/models/section/fields';
+const PROXY_MODEL_ID = 'proxy-section';
+const OOTB_MODEL_REF = '../../../models/_section.json#/models/section';
+const OOTB_FIELDS_REF = `${OOTB_MODEL_REF}/fields`;
+const isRef = (f) => f && typeof f['...'] === 'string' && Object.keys(f).length === 1;
 const SUPPORTED_COMPONENTS = new Set([
   'aem-content', 'aem-content-fragment', 'aem-experience-fragment', 'aem-tag', 'boolean',
   'checkbox-group', 'container', 'date-time', 'multiselect', 'number', 'radio-group',
@@ -60,6 +64,7 @@ async function fetchText(url) {
 }
 
 const sectionModel = (doc) => doc.models?.find((m) => m.id === 'section');
+const proxySectionModel = (doc) => doc.models?.find((m) => m.id === PROXY_MODEL_ID);
 const sectionFilter = (doc) => doc.filters?.find((f) => f.id === 'section');
 const conditionVars = (node, out = []) => {
   if (Array.isArray(node)) node.forEach((n) => conditionVars(n, out));
@@ -74,10 +79,12 @@ async function validate() {
   const results = [];
   const check = (ok, message, detail = '') => results.push({ ok: !!ok, message, detail });
 
-  const [ootb, proxy, baseline, models, filters, definitions, governance] = await Promise.all(
+  const [
+    ootb, proxy, baseline, models, filters, definitions, governance, manifest,
+  ] = await Promise.all(
     [
       paths.ootb, paths.proxyModel, paths.baseline, paths.models,
-      paths.filters, paths.definitions, paths.governance,
+      paths.filters, paths.definitions, paths.governance, paths.manifest,
     ].map(readJson),
   );
   const [registryModels, registryFilters, registryDefinitions, css] = await Promise.all(
@@ -87,15 +94,30 @@ async function validate() {
 
   // 1. OOTB model and composition
   const ootbModel = sectionModel(ootb);
-  const proxyModel = sectionModel(proxy);
+  const proxyModel = proxySectionModel(proxy);
+  const sectionEntry = manifest.components.section;
   check(ootbModel, 'OOTB models/_section.json defines model "section"');
-  check(proxyModel, 'Proxy model defines model "section" (same id as OOTB, so existing content keeps working)');
-  if (!ootbModel || !proxyModel) return results;
-  const [first, ...tcsFields] = proxyModel.fields;
   check(
-    first?.['...'] === OOTB_FIELDS_REF && Object.keys(first).length === 1,
-    'Proxy model starts with the OOTB fields by reference, unmodified',
-    `expected { "...": "${OOTB_FIELDS_REF}" }`,
+    same((proxy.models || []).map((m) => (isRef(m) ? m['...'] : m.id)), [OOTB_MODEL_REF, PROXY_MODEL_ID]),
+    `Proxy file registers the OOTB "section" model by reference (unchanged, for sections that use it) and its own "${PROXY_MODEL_ID}" model`,
+    JSON.stringify((proxy.models || []).map((m) => (isRef(m) ? m['...'] : m.id))),
+  );
+  check(proxyModel, `Proxy model "${PROXY_MODEL_ID}" exists (the Proxy Section dialog)`);
+  if (!ootbModel || !proxyModel) return results;
+  // OOTB fields by reference: the whole list, or one by one in OOTB order when some are
+  // excluded (derivedModels in shared/upstream-manifest.json)
+  const exclusions = sectionEntry.derivedModels?.[PROXY_MODEL_ID]?.adobeFieldExclusions || {};
+  const keptOotbFields = ootbModel.fields.filter((f) => !(f.name in exclusions));
+  const firstTcs = proxyModel.fields.findIndex((f) => !isRef(f));
+  const refFields = proxyModel.fields.slice(0, firstTcs < 0 ? undefined : firstTcs);
+  const tcsFields = firstTcs < 0 ? [] : proxyModel.fields.slice(firstTcs);
+  const expectedRefs = Object.keys(exclusions).length
+    ? keptOotbFields.map((f) => `${OOTB_FIELDS_REF}/${f.name}`)
+    : [OOTB_FIELDS_REF];
+  check(
+    same(refFields.map((f) => f['...']), expectedRefs),
+    'Proxy model starts with the OOTB fields by reference, in OOTB order, minus approved exclusions',
+    `expected [${expectedRefs.join(', ')}], excluded [${Object.keys(exclusions).join(', ')}]`,
   );
   check(!tcsFields.some((f) => '...' in f), 'TCS fields are defined explicitly (no other references)');
 
@@ -161,12 +183,26 @@ async function validate() {
   );
 
   // 6. generated files are up to date
-  const generated = models.filter((m) => m.id === 'section');
-  check(generated.length === 1, 'component-models.json has exactly one "section" model', `${generated.length} found`);
+  const generatedOotb = models.filter((m) => m.id === 'section');
+  check(
+    generatedOotb.length === 1 && same(generatedOotb[0], ootbModel),
+    'component-models.json has the OOTB "section" model exactly as Adobe ships it (no TCS fields)',
+    `${generatedOotb.length} found`,
+  );
+  const generated = models.filter((m) => m.id === PROXY_MODEL_ID);
+  check(generated.length === 1, `component-models.json has exactly one "${PROXY_MODEL_ID}" model`, `${generated.length} found`);
   if (generated.length === 1) {
     const g = generated[0].fields;
-    check(same(g.slice(0, ootbModel.fields.length), ootbModel.fields), 'Generated model keeps every OOTB field, unchanged and in order');
-    check(same(g.slice(ootbModel.fields.length), tcsFields), 'Generated model has every TCS field (run `npm run build:json` if this fails)');
+    check(
+      same(g.slice(0, keptOotbFields.length), keptOotbFields),
+      'Generated model keeps every OOTB field that is not excluded, unchanged and in order',
+    );
+    check(
+      !g.some((f) => f.name in exclusions),
+      'Generated model has none of the excluded OOTB fields',
+      Object.keys(exclusions).join(', '),
+    );
+    check(same(g.slice(keptOotbFields.length), tcsFields), 'Generated model has every TCS field (run `npm run build:json` if this fails)');
   }
   const generatedFilter = filters.filter((f) => f.id === 'section');
   check(generatedFilter.length === 1 && same(generatedFilter[0], sectionFilter(proxy)), 'component-filters.json has the proxy section filter');
@@ -178,12 +214,21 @@ async function validate() {
   const generatedDefinition = definitions.groups.flatMap((g) => g.components)
     .find((c) => c.id === PROXY_DEFINITION_ID);
   const proxyTitle = proxy.definitions?.[0]?.title;
+  const ootbDefinition = ootb.definitions.find((d) => d.id === 'section');
+  const templateDefaults = sectionEntry.definitionTemplateDefaults?.[PROXY_DEFINITION_ID] || {};
+  const templateModel = sectionEntry.definitionModels?.[PROXY_DEFINITION_ID];
+  check(templateModel === PROXY_MODEL_ID, `The manifest approves "${PROXY_MODEL_ID}" as the Proxy Section model (definitionModels)`, String(templateModel));
+  const expectedDefinition = JSON.parse(JSON.stringify({
+    ...ootbDefinition, id: PROXY_DEFINITION_ID, title: proxyTitle,
+  }));
+  const ootbTemplate = ootbDefinition.plugins.xwalk.page.template;
+  expectedDefinition.plugins.xwalk.page.template = {
+    ...ootbTemplate, ...templateDefaults, model: PROXY_MODEL_ID,
+  };
   check(
-    same(generatedDefinition, {
-      ...ootb.definitions.find((d) => d.id === 'section'), id: PROXY_DEFINITION_ID, title: proxyTitle,
-    }),
-    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}" and title "${proxyTitle}" `
-      + '(same resource type and template)',
+    same(generatedDefinition, expectedDefinition),
+    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}", title "${proxyTitle}", `
+      + `model "${PROXY_MODEL_ID}" and template defaults ${JSON.stringify(templateDefaults)} (same resource type)`,
   );
 
   // 7. filter = OOTB filter, OOTB ids replaced by their TCS proxies, minus documented exclusions
@@ -255,7 +300,7 @@ async function compare(args) {
   const newer = JSON.parse(newerText);
   const base = await readJson(paths.ootb);
   const proxy = await readJson(paths.proxyModel);
-  const tcsNames = sectionModel(proxy).fields.slice(1).map((f) => f.name);
+  const tcsNames = proxySectionModel(proxy).fields.filter((f) => !isRef(f)).map((f) => f.name);
 
   const report = ['# Adobe section model comparison', '',
     `- Baseline: ${baseline.repository} @ ${baseline.ref} (local copy: ${baseline.sectionModelFile})`,

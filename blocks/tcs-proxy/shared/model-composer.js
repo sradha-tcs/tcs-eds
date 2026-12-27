@@ -23,7 +23,10 @@
  *
  * One explicit exception: a top-level `definitions` item may be a reference plus an `id`
  * string (and optionally a `title` string), which gives Adobe's component definition a TCS
- * id and menu title and keeps everything else (resource type, template) by reference:
+ * id and menu title and keeps everything else (resource type, template) by reference.
+ * It may also carry a `plugins` object, which replaces Adobe's as a whole (merge-json-cli
+ * merges one level only); the validator then requires it to equal Adobe's plus only the
+ * template defaults approved in the manifest (`definitionTemplateDefaults`):
  *
  *   { "definitions": [ { "...": "../../../models/_button.json#/definitions/button",
  *       "id": "proxy-button", "title": "Proxy Button" } ] }
@@ -37,7 +40,7 @@ import {
 
 export const REF_KEY = '...';
 /** Keys a proxy definition may set next to a reference to Adobe's definition. */
-export const DEFINITION_OVERRIDES = ['id', 'title'];
+export const DEFINITION_OVERRIDES = ['id', 'title', 'plugins'];
 
 export class CompositionError extends Error {
   constructor(message, file) {
@@ -137,9 +140,10 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
   function mergeIdOverride(item, file) {
     const keys = Object.keys(item);
     const extra = keys.filter((key) => key !== REF_KEY);
-    const allowed = extra.every((key) => DEFINITION_OVERRIDES.includes(key) && typeof item[key] === 'string' && item[key]);
+    const allowed = extra.every((key) => DEFINITION_OVERRIDES.includes(key)
+      && (key === 'plugins' ? isObject(item[key]) : typeof item[key] === 'string' && item[key]));
     if (!extra.includes('id') || !allowed) {
-      throw new CompositionError(`a definition reference may only add "id" (required) and "title" strings next to "..." (found: ${extra.join(', ')})`, rel(file));
+      throw new CompositionError(`a definition reference may only add "id" (required) and "title" strings and a "plugins" object next to "..." (found: ${extra.join(', ')})`, rel(file));
     }
     const { value } = resolveRef(item[REF_KEY], file);
     if (!isObject(value)) throw new CompositionError(`'${item[REF_KEY]}' must reference one definition object`, rel(file));
