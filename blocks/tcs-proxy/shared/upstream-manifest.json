@@ -146,7 +146,8 @@
         "filters"
       ],
       "modelIds": [
-        "section"
+        "section",
+        "proxy-section"
       ],
       "definitionIds": [
         "section"
@@ -160,6 +161,18 @@
       "definitionTemplateDefaults": {
         "proxy-section": {
           "name": "Proxy Section"
+        }
+      },
+      "definitionModels": {
+        "proxy-section": "proxy-section"
+      },
+      "derivedModels": {
+        "proxy-section": {
+          "basedOn": "section",
+          "reason": "TCS dialog for Proxy Section (2026-12-27). Adobe's \"section\" model stays exactly as Adobe ships it, for sections that use it.",
+          "adobeFieldExclusions": {
+            "style": "Removed from the Proxy Section dialog on request (2026-12-27). Background Color replaces the Highlight style. Saved values stay in the content and still render as a class."
+          }
         }
       },
       "tcsExtensions": [

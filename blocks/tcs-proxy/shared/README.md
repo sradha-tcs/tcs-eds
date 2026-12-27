@@ -65,6 +65,13 @@ form:
 
 - Adobe's fields are copied in Adobe's current order, unchanged. New Adobe fields appear
   automatically, and changed Adobe fields are never overridden.
+- An Adobe field can be left out only of a TCS model derived from Adobe's, never of
+  Adobe's own model. `derivedModels` in the manifest records the derived model, its Adobe
+  base, the reason and the approved `adobeFieldExclusions`. The derived model references
+  the kept fields one by one, by name, in Adobe's order; the validator checks every other
+  Adobe field is there, unchanged, and that Adobe's model is registered exactly as shipped.
+  A definition opens a derived model only when `definitionModels` approves it. Today only
+  the section has one: `proxy-section` (no `style`), opened by Proxy Section.
 - Approved TCS fields go after the reference, as literal JSON.
 - Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
   model it flows through unchanged.

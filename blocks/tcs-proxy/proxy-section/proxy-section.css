@@ -16,6 +16,11 @@
  */
 
 /* Background Color: every value maps to a Color role; the role resolves per theme */
+main .section.bg-none {
+  /* Proxy Section only: no fill, the page (or parent) background shows */
+  background-color: transparent;
+}
+
 main .section.bg-light-panel:not(.highlight) {
   /* the page default: lets the OOTB "Highlight" style show when both are set */
   background-color: var(--color-surface-panel);

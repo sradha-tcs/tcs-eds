@@ -31,6 +31,7 @@ export const BACKGROUND_COLORS = {
     field: 'backgroundColorLight',
     default: 'light-panel',
     options: {
+      none: { label: 'None (transparent)', token: null, figma: 'No fill: the page (or parent) background shows' },
       'light-panel': { label: 'White (Surface Panel)', token: '--color-surface-panel', figma: 'Surface/Panel, Light = Monochrome/White' },
       'light-canvas': { label: 'Light grey (Surface Canvas)', token: '--color-surface-canvas', figma: 'Surface/Canvas, Light = Monochrome/Grey 050' },
     },

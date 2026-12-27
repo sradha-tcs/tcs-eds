@@ -9,7 +9,7 @@
           "page": {
             "resourceType": "core/franklin/components/section/v1/section",
             "template": {
-              "model": "section",
+              "model": "proxy-section",
               "name": "Proxy Section"
             }
           }
@@ -19,10 +19,13 @@
   ],
   "models": [
     {
-      "id": "section",
+      "...": "../../../models/_section.json#/models/section"
+    },
+    {
+      "id": "proxy-section",
       "fields": [
         {
-          "...": "../../../models/_section.json#/models/section/fields"
+          "...": "../../../models/_section.json#/models/section/fields/name"
         },
         {
           "component": "select",
@@ -64,10 +67,14 @@
           "component": "select",
           "name": "backgroundColorLight",
           "label": "Background Color",
-          "description": "Approved Light Mode backgrounds from the TCS style guide.",
+          "description": "Approved Light Mode backgrounds from the TCS style guide. None leaves the section transparent, so the page background shows.",
           "valueType": "string",
           "value": "light-panel",
           "options": [
+            {
+              "name": "None (transparent)",
+              "value": "none"
+            },
             {
               "name": "White (Surface Panel)",
               "value": "light-panel"
