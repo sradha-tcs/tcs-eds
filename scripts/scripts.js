@@ -11,6 +11,8 @@ import {
 } from './aem.js';
 // TCS proxy section: TCS section properties, applied after the OOTB decorateSections()
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
+// Columns Container sections: their content wrapped in a columns-container block
+import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
 
 /**
  * Blocks that live in a grouping folder under /blocks.
@@ -21,6 +23,11 @@ const BLOCK_PATHS = {
   header: 'tcs-structure/header',
   footer: 'tcs-structure/footer',
   fragment: 'tcs-containers/fragment',
+  'columns-container': 'tcs-containers/columns-container',
+  'column-break': 'tcs-containers/column-break',
+  embed: 'tcs-containers/embed',
+  modal: 'tcs-content/modal',
+  separator: 'tcs-content/separator',
 };
 
 /**
@@ -53,7 +60,7 @@ const ANIMATION_STAGGER_MAX_ITEMS = 10;
  * True when the page is open in Universal Editor (AEM adds data-aue-* attributes).
  * @returns {boolean}
  */
-function isEditor() {
+export function isEditor() {
   return !!document.querySelector('[data-aue-resource]');
 }
 
@@ -335,6 +342,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateProxySections(main);
+  buildColumnsSections(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -364,10 +372,30 @@ async function loadEager(doc) {
 }
 
 /**
+ * Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal).
+ * One delegated listener; the modal code loads on the first such click. A click with a
+ * modifier key (open in a new tab or window) keeps the browser's behaviour.
+ * @param {Document} doc
+ */
+function autolinkModals(doc) {
+  doc.addEventListener('click', async (e) => {
+    const link = e.target.closest('a[href]');
+    if (e.defaultPrevented || !link || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || !url.pathname.includes('/modal/')) return;
+    e.preventDefault();
+    const { openModal } = await import(`${window.hlx.codeBasePath}/blocks/${getBlockPath('modal')}/modal.js`);
+    openModal(url.pathname, { opener: link });
+  });
+}
+
+/**
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
+  autolinkModals(doc);
   loadHeader(doc.querySelector('header'));
 
   const main = doc.querySelector('main');

@@ -18,7 +18,7 @@ three levels:
 | Level | Decorators | Runs on |
 |---|---|---|
 | Page | `decorateMain()` and the functions it calls; `loadEager()` page setup | `main` of the page, of every fragment, of an editor update |
-| Section | Adobe `decorateSections()`, then TCS `decorateProxySections()` | `main > div` |
+| Section | Adobe `decorateSections()`, then TCS `decorateProxySections()` and `buildColumnsSections()` (Columns Container sections) | `main > div` |
 | Block | `decorate(block)`, the default export of `blocks/<group>/<name>/<name>.js`, called by `loadBlock()` | one `div.<name>` block |
 
 ## 1. Lifecycle (verified)
@@ -41,6 +41,7 @@ loadPage()
  │   │    2 buildAutoBlocks(main)        empty today                                     │
  │   │    3 decorateSections(main)       Adobe: wrappers, .section, data-*, hidden       │ SECTION
  │   │    4 decorateProxySections(main)  TCS: width, theme, bg, rounded, image, anchor   │ SECTION
+ │   │    4b buildColumnsSections(main)  TCS: Columns Container → synthetic block        │ SECTION
  │   │    5 decorateBlocks(main)         Adobe: .block, data-block-name/status           │ BLOCK (marking only)
  │   │    6 decorateButtons(main)        Adobe boilerplate: p.button-wrapper > a.button  │
  │   │                                                                                    ┘
@@ -93,13 +94,13 @@ requested twice.
 | Question | Answer |
 |---|---|
 | What runs first? | `aem.js` `init()` (on import), then `scripts.js` `loadPage()` → `loadEager()` |
-| Who calls whom? | `loadPage` → `loadEager` → `decorateMain` → the six decorators; `loadEager`/`loadLazy` → `loadSection(s)` → `loadBlock` → block `decorate`. Full call graph: `function-catalog.md` rows 10 and 11. |
-| Global (page) decorators | `decorateTemplateAndTheme`, `decorateMain` and its six calls, `decorateButtons`, `decorateIcons` |
-| Section decorators | `decorateSections` (Adobe), `decorateProxySections` (TCS) |
+| Who calls whom? | `loadPage` → `loadEager` → `decorateMain` → the seven decorators; `loadEager`/`loadLazy` → `loadSection(s)` → `loadBlock` → block `decorate`. Full call graph: `function-catalog.md` rows 10 and 11. |
+| Global (page) decorators | `decorateTemplateAndTheme`, `decorateMain` and its seven calls, `decorateButtons`, `decorateIcons` |
+| Section decorators | `decorateSections` (Adobe), `decorateProxySections`, `buildColumnsSections` (TCS) |
 | Block decorators | `decorateBlock` (Adobe, marks the block), `loadBlock` (TCS fork: loads and calls `decorate`), each block's `decorate(block)`; block options (`decorateBlockAnchor`, `setupBlockAnimation`) |
 | When is CSS loaded? | Global CSS from `head.html` (render-blocking, includes `proxy-section.css`); block CSS in `loadBlock`, in parallel with its JS, before the block is shown; `fonts.css` eager on wide screens else lazy; `lazy-styles.css` after all sections |
 | When does the DOM change? | Synchronously in `decorateMain` (eager, before the first paint of `main`); then per block inside `loadBlock` while its section is still hidden; header and footer after their fragment fetch |
-| What can run more than once? | `decorateMain`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `decorateButtons`, `decorateIcons`, `decorateRichtext` (fragments and editor updates), `loadBlock`/`loadSection(s)` (status guards), `loadFragment` (once per fragment). Block `decorate` runs once per element, and again only on a new element (editor). |
+| What can run more than once? | `decorateMain`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `decorateButtons`, `decorateIcons`, `decorateRichtext` (fragments and editor updates), `loadBlock`/`loadSection(s)` (status guards), `loadFragment` (once per fragment). Block `decorate` runs once per element, and again only on a new element (editor). |
 | What is asynchronous? | `loadPage`, `loadEager`, `loadLazy`, `loadSection(s)`, `loadBlock`, `loadHeader`, `loadFooter`, `loadFonts`, `loadCSS`, `loadScript`, `loadFragment`, `waitForFirstImage`, the fragment/header/footer `decorate`, `applyChanges`. All `decorate*` page and section functions are synchronous. |
 | Where are blocks discovered? | `decorateBlocks(main)`: every `div.section > div > div`. The first class is the block name. |
 | Where are events registered? | Only in block `decorate` (header) and in block options (`setupBlockAnimation`: one `IntersectionObserver`); `proxy-section.js` adds one `IntersectionObserver` per decorative background image. No page-level listeners on published pages. |
@@ -116,7 +117,7 @@ decorates the new one and removes the old one:
 |---|---|
 | `main` | `decorateMain`, `decorateRichtext`, `loadSections` |
 | Block | `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock` |
-| Section | `decorateButtons`, `decorateIcons`, `decorateRichtext`, then on the parent: `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections` |
+| Section | `decorateButtons`, `decorateIcons`, `decorateRichtext`, then on the parent: `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections` |
 | Default content | `decorateButtons`, `decorateIcons`, `decorateRichtext` on the parent |
 
 Consequence: a page-level decorator added to `decorateMain` must be added to the matching
@@ -137,7 +138,7 @@ today, and `scripts/delayed.js` is empty.
 | Global events | None on published pages. If one is needed, add it once (module-level guard or `{ once: true }`), use `{ passive: true }` for scroll/touch, and clean up with an `AbortController` (`JS-05`). |
 | Configuration | `BLOCK_PATHS`, the block option constants (`ANCHOR_CLASS`, `ANIMATION_*`) at the top of `scripts.js`. No environment URLs in code: use `window.hlx.codeBasePath` and relative paths (`REPO-*`). |
 | Error handling | Page decorators have no `try/catch` today (except `buildAutoBlocks`), so an exception in `decorateMain` stops the page. Wrap new optional steps in `try/catch` with a `console.warn` (`JS-12`); never let an optional feature break LCP. |
-| Performance | Keep eager work proportional to the first section. `decorateMain` already walks `main` six times. Don't add another full-page `querySelectorAll` when the work belongs to one block. |
+| Performance | Keep eager work proportional to the first section. `decorateMain` already walks `main` six times (plus `buildColumnsSections`, which only scans `main > .section`). Don't add another full-page `querySelectorAll` when the work belongs to one block. |
 
 Rules:
 - Don't add page-wide DOM changes for one block's needs: put them in the block.

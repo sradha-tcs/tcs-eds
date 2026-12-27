@@ -1,0 +1,108 @@
+/*
+ * Columns Container: the columns of a Columns Container section, stacked on
+ * small screens and side by side from "Side by side from" (Tablet 37.5rem,
+ * Desktop 75rem). Each column holds default content and blocks as a section
+ * does. Section width, theme and background come from the Proxy Section
+ * properties (proxy-section.css, global.css); this file only lays out columns.
+ */
+.columns-container {
+  --columns-container-gap: var(--space-800);
+  --columns-container-count: 2;
+  --columns-container-template: repeat(var(--columns-container-count), minmax(0, 1fr));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--columns-container-gap);
+  align-items: start;
+}
+
+.columns-container.columns-container-1 { --columns-container-count: 1; }
+.columns-container.columns-container-2 { --columns-container-count: 2; }
+.columns-container.columns-container-3 { --columns-container-count: 3; }
+.columns-container.columns-container-4 { --columns-container-count: 4; }
+
+/* Gap */
+.columns-container.gap-none { --columns-container-gap: var(--space-0); }
+.columns-container.gap-small { --columns-container-gap: var(--space-400); }
+.columns-container.gap-large { --columns-container-gap: var(--space-1200); }
+.columns-container.gap-xlarge { --columns-container-gap: var(--space-1600); }
+
+/* Vertical alignment (side by side) */
+.columns-container.align-middle { align-items: center; }
+.columns-container.align-bottom { align-items: end; }
+.columns-container.align-stretch { align-items: stretch; }
+
+/*
+ * Full Width section: block wrappers have no gutter (global.css), so the
+ * columns take the page gutter; :where() keeps this below the block options
+ */
+:where(main > .section.full-width > .columns-container-wrapper) > .columns-container {
+  padding-inline: var(--layout-gutter);
+}
+
+/* a column: its content one under the other, as in a section */
+.columns-container .columns-container-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--component-gap);
+  min-width: 0;
+}
+
+/* blocks in a column fill the column, not the section width */
+.columns-container .columns-container-column > div {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.columns-container .columns-container-column > div > :first-child {
+  margin-block-start: 0;
+}
+
+.columns-container .columns-container-column > div > :last-child {
+  margin-block-end: 0;
+}
+
+/*
+ * editor hints, empty columns and the Column Break markers (also hidden here, so
+ * they never show before column-break.css loads): only in Universal Editor edit mode
+ */
+html:not(.adobe-ue-edit) .columns-container .column-break-wrapper,
+.columns-container .columns-container-hint,
+html:not(.adobe-ue-edit) .columns-container .columns-container-column.is-empty {
+  display: none;
+}
+
+/* a hidden column (its Column Break's Hide block): faded in the editor */
+html:not(.adobe-ue-edit) .columns-container .columns-container-column.hide-block {
+  display: none;
+}
+
+html.adobe-ue-edit .columns-container .columns-container-column.hide-block {
+  opacity: 0.45;
+}
+
+html.adobe-ue-edit .columns-container .columns-container-column {
+  min-height: 3rem;
+  outline: var(--border-width-100) dashed var(--color-border-strong);
+  outline-offset: var(--space-100);
+}
+
+html.adobe-ue-edit .columns-container .columns-container-hint {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+}
+
+@media (width >= 37.5rem) {
+  .columns-container.from-tablet {
+    grid-template-columns: var(--columns-container-template);
+  }
+}
+
+@media (width >= 75rem) {
+  .columns-container:not(.from-tablet) {
+    grid-template-columns: var(--columns-container-template);
+  }
+}

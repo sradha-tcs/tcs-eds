@@ -134,6 +134,80 @@
       "edgeFunctions": "none",
       "lifecycle": "lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()`",
       "decorators": "`buildBlock`, `decorateBlock`, `loadBlock`, its own `decorate`; the footer fragment goes through `decorateMain()`"
+    },
+    "columns-container": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet or desktop).",
+      "accessibility": "Columns are in reading order (stacked on mobile); markers and hints are hidden on the page.",
+      "limitations": "Column and container spacing options of the source were dropped (section spacing applies). The source \"large\" breakpoint maps to desktop (75rem). Column Break anchor/hide edits show after the section re-renders in the editor.",
+      "related": [
+        "column-break",
+        "proxy-section"
+      ],
+      "example": "Add > Columns Container (on the page); then Add > Column Break and components inside it.",
+      "crawlability": "In the initial HTML: the section content is server-rendered; columns are only a client-side regrouping.",
+      "lifecycle": "eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block",
+      "decorators": "`decorateProxySections`, `buildColumnsSections`, `decorateBlock` (nested blocks), its own `decorate`"
+    },
+    "column-break": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "Marks where a column of a Columns Container starts; its Column name labels the column in the editor. Anchor ID and Hide block apply to the column.",
+      "accessibility": "Hidden on the page; the label shows only in Universal Editor edit mode.",
+      "limitations": "Only inside a Columns Container (filter). Column spacing options of the source were dropped.",
+      "related": [
+        "columns-container"
+      ],
+      "example": "In a Columns Container: Add > Column Break, set Column name.",
+      "crawlability": "Not visible content (marker only).",
+      "lifecycle": "lazy: `loadBlock()` → `decorate()` inside its column",
+      "decorators": "`decorateBlock` (from `buildColumnsSections`), its own `decorate`"
+    },
+    "embed": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "Embeds a YouTube or Vimeo video or an X post from an allowlisted URL, lazily or behind a Play placeholder. Other URLs show as a plain link.",
+      "accessibility": "Named iframes (\"Content from …\"), a named Play button, focus moves into the player; reduced-motion and forced-colors handled.",
+      "limitations": "Allowlist only (no arbitrary HTML or scripts). The X widget is a third-party script and its post height isn't reserved. The page CSP has no `frame-src` (not restricted today).",
+      "related": [
+        "modal",
+        "columns-container"
+      ],
+      "example": "Add > Embed; set the URL and optionally a placeholder image with alt text.",
+      "crawlability": "The authored URL is in the initial HTML as a link; the player is client-side only.",
+      "lifecycle": "lazy: `loadBlock()` → `decorate()`; the player loads near the viewport or on Play",
+      "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
+    },
+    "modal": {
+      "classification": "static, loaded client-side (same-site fragment `.plain.html`)",
+      "edgeFunctions": "none",
+      "purpose": "A button that opens another page full screen in a native dialog. Links to a `/modal/` path open the same way (`autolinkModals`).",
+      "accessibility": "Native modal dialog: background inert, Esc and Close (44px) close it, focus returns to the opener; named by its first heading.",
+      "limitations": "Same-site pages only. Analytics of the source were dropped.",
+      "related": [
+        "fragment",
+        "embed"
+      ],
+      "example": "Add > Modal; choose the page and the button text.",
+      "crawlability": "**Not in the initial HTML:** only the link to the dialog page is delivered; that page is crawlable at its own URL (like fragments, G-12).",
+      "lifecycle": "lazy: `loadBlock()` → `decorate()`; on open `loadFragment()` and `createModal()`",
+      "decorators": "`decorateBlock`, `loadBlock`, its own `decorate`; inside the dialog every page and section decorator (`loadFragment`)"
+    },
+    "separator": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "A horizontal rule with variants, theme, line style, thickness, colour, width, alignment, decorations, spacing, per-breakpoint settings and an optional animation on view.",
+      "accessibility": "Semantic (a thematic break, optionally labelled) or decorative (hidden from assistive technology); the editor warns about a semantic separator without a line.",
+      "limitations": "With \"Respect content maximum width\" (default on) even full bleed stops at the content width (source behaviour). Analytics and generated ids of the source were dropped.",
+      "related": [
+        "columns-container",
+        "modal"
+      ],
+      "example": "Add > Separator; choose a variant, then adjust the Style and Responsive tabs.",
+      "crawlability": "In the initial HTML as the authored block; the `<hr>` is added client-side.",
+      "lifecycle": "lazy: `loadBlock()` → `decorate()`; animation on view (IntersectionObserver)",
+      "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
     }
   }
 }

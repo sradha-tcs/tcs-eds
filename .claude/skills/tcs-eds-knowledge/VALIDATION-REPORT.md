@@ -539,10 +539,10 @@ Commands (results in the implementation summary):
 
 | # | Item | Status | Owner / dependency |
 |---|---|---|---|
-| G-01 | R-11: new blocks can't be made insertable without failing `check:section-model` | Open, reproduced (scenario 1) | Agree a validator change with the user (CORE-10) |
+| G-01 | R-11: new blocks can't be made insertable without failing `check:section-model` | Resolved in the migration round (agreed check 7/7b extension) | none |
 | G-02 | Layout gutters are 16/24/80px (Figma), not the brief's 24/32/48 | Documented gap | Design decision |
-| G-03 | No automated tests (no `test/`, no runner); validation is lint + validators + manual | Open | Test-strategy decision |
-| G-04 | No content blocks, block variations, video or gallery pattern exist yet | Documented as absent, not invented | Future work |
+| G-03 | No automated tests (no `test/`, no runner); validation is lint + validators + manual | Partly resolved: `node --test test/` for the Separator config and Embed URLs (migration round); no CI step | Test-strategy decision |
+| G-04 | No content blocks, block variations, video or gallery pattern exist yet | Partly resolved: Embed (video), Modal, Separator, Columns Container (migration round); no gallery or variations yet | Future work |
 | G-05 | Universal Editor dialog/rendering checks for scenarios 1–5 | NOT RUN (branch not pushed, CORE-12) | Push with approval, open UE with `?ref=` |
 | G-06 | Select defaults in block models are not validated | Open (scenario 4) | Optional validator improvement |
 | G-07 | Placeholder tokens (secondary/accent colours, shadows, motion) marked `[placeholder]` | Documented | Design system |

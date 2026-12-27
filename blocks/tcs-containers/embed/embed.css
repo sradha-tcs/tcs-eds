@@ -1,0 +1,105 @@
+/*
+ * Embed: at most 56.25rem wide, centred. Space is reserved (16:9) before the
+ * player loads, so nothing shifts. In a Full Width section the block keeps the
+ * page gutter (a Fixed Width section already has it).
+ */
+.embed {
+  max-width: 56.25rem;
+  margin-inline: auto;
+}
+
+/* on the wrapper, so the 16:9 space reserved by the block is the player's own size */
+main > .section.full-width > .embed-wrapper {
+  padding-inline: var(--layout-gutter);
+}
+
+.embed.embed-pending,
+.embed .embed-frame,
+.embed .embed-placeholder {
+  aspect-ratio: 16 / 9;
+}
+
+.embed .embed-frame,
+.embed .embed-placeholder {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface-canvas);
+}
+
+.embed .embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed .embed-placeholder {
+  display: grid;
+  place-items: center;
+}
+
+.embed .embed-placeholder picture {
+  position: absolute;
+  inset: 0;
+}
+
+.embed .embed-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the Play button: a primary button with a play icon, 3.5rem (4.5rem from tablet) */
+.embed .embed-placeholder button.embed-play {
+  --embed-play-size: 3.5rem;
+
+  position: relative;
+  width: var(--embed-play-size);
+  height: var(--embed-play-size);
+  min-width: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.embed .embed-placeholder button.embed-play::before {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 40%;
+  margin: auto;
+  background-color: currentcolor;
+  mask: url('../../../icons/play.svg') center / contain no-repeat;
+}
+
+.embed .embed-placeholder button.embed-play:is(:hover, :focus-visible) {
+  transform: scale(1.06);
+}
+
+.embed.embed-twitter .twitter-tweet {
+  margin-inline: auto;
+}
+
+.embed .embed-fallback {
+  margin: 0;
+}
+
+@media (width >= 37.5rem) {
+  .embed .embed-placeholder button.embed-play {
+    --embed-play-size: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed .embed-placeholder button.embed-play:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .embed .embed-placeholder button.embed-play::before {
+    background-color: ButtonText;
+  }
+}

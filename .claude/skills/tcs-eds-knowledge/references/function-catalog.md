@@ -40,32 +40,72 @@ listed separately; their parent's entry names them where it matters.
 | [waitForFirstImage](#scripts-aem-js-waitforfirstimage) | `scripts/aem.js:637` | yes | yes | eager: callback of `loadSection()` for the first section | Adobe (`scripts/aem.js`, read-only) |
 | [loadSection](#scripts-aem-js-loadsection) | `scripts/aem.js:655` | yes | yes | not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`) | Adobe (`scripts/aem.js`, read-only) |
 | [loadSections](#scripts-aem-js-loadsections) | `scripts/aem.js:675` | yes | yes | not used: `scripts/scripts.js` has its own `loadSections` | Adobe (`scripts/aem.js`, read-only) |
-| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:31` | yes | no | any; `loadBlock()` | TCS |
-| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:56` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:64` | no | no | eager or lazy: start of `loadBlock()` | TCS |
-| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:80` | no | no | end of `loadBlock()` | TCS |
-| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:93` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:108` | no | no | end of `loadBlock()`, after `decorate` | TCS |
-| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:143` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
-| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:178` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
-| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:197` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
-| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:212` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
-| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:223` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
-| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:235` | yes | no | any (helper) | Adobe boilerplate, unchanged |
-| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:254` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
-| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:267` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
-| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:280` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
-| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:293` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
-| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:333` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with one TCS line (`decorateProxySections`) |
-| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:346` | no | yes | eager | Adobe boilerplate, unchanged |
-| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:370` | no | yes | lazy | Adobe boilerplate, unchanged |
-| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:390` | no | no | delayed | Adobe boilerplate, unchanged |
-| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:396` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
-| [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:19` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
-| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:105` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:38` | yes | no | any; `loadBlock()` | TCS |
+| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:63` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
+| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:71` | no | no | eager or lazy: start of `loadBlock()` | TCS |
+| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:87` | no | no | end of `loadBlock()` | TCS |
+| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:100` | no | no | lazy: `setupBlockAnimation()` | TCS |
+| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:115` | no | no | end of `loadBlock()`, after `decorate` | TCS |
+| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:150` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
+| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:185` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
+| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:204` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
+| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:219` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
+| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:230` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
+| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:242` | yes | no | any (helper) | Adobe boilerplate, unchanged |
+| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:261` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
+| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:274` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
+| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:287` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
+| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:300` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
+| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:340` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
+| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:354` | no | yes | eager | Adobe boilerplate, unchanged |
+| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:380` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:397` | no | yes | lazy | Adobe boilerplate, unchanged |
+| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:418` | no | no | delayed | Adobe boilerplate, unchanged |
+| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:424` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
+| [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:20` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:107` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
+| [readColumn](#blocks-tcs-containers-column-break-column-break-js-readcolumn) | `blocks/tcs-containers/column-break/column-break.js:18` | yes | no | `createColumn()` (columns-container) and the Column Break `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [decorate](#blocks-tcs-containers-column-break-column-break-js-decorate) | `blocks/tcs-containers/column-break/column-break.js:32` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [perRow](#blocks-tcs-containers-columns-container-columns-container-js-perrow) | `blocks/tcs-containers/columns-container/columns-container.js:36` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [createColumn](#blocks-tcs-containers-columns-container-columns-container-js-createcolumn) | `blocks/tcs-containers/columns-container/columns-container.js:46` | no | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [hint](#blocks-tcs-containers-columns-container-columns-container-js-hint) | `blocks/tcs-containers/columns-container/columns-container.js:62` | no | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [decorate](#blocks-tcs-containers-columns-container-columns-container-js-decorate) | `blocks/tcs-containers/columns-container/columns-container.js:73` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()`, after `buildColumnsSections()` created the block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [isColumnsSection](#blocks-tcs-containers-columns-container-columns-sections-js-iscolumnssection) | `blocks/tcs-containers/columns-container/columns-sections.js:37` | yes | no | eager: `buildColumnsSections()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [columnsClasses](#blocks-tcs-containers-columns-container-columns-sections-js-columnsclasses) | `blocks/tcs-containers/columns-container/columns-sections.js:48` | yes | no | eager: `buildColumnsSections()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [buildColumnsSections](#blocks-tcs-containers-columns-container-columns-sections-js-buildcolumnssections) | `blocks/tcs-containers/columns-container/columns-sections.js:62` | yes | no | eager: `decorateMain()` after `decorateProxySections()`; editor section updates (`applyChanges`) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [parseUrl](#blocks-tcs-containers-embed-embed-url-js-parseurl) | `blocks/tcs-containers/embed/embed-url.js:22` | yes | no | Embed `decorate()` and `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [youtubeId](#blocks-tcs-containers-embed-embed-url-js-youtubeid) | `blocks/tcs-containers/embed/embed-url.js:36` | yes | no | Embed `decorate()` and `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [youtubeEmbedUrl](#blocks-tcs-containers-embed-embed-url-js-youtubeembedurl) | `blocks/tcs-containers/embed/embed-url.js:50` | yes | no | Embed `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [vimeoEmbedUrl](#blocks-tcs-containers-embed-embed-url-js-vimeoembedurl) | `blocks/tcs-containers/embed/embed-url.js:66` | yes | no | Embed `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [resolveEmbed](#blocks-tcs-containers-embed-embed-url-js-resolveembed) | `blocks/tcs-containers/embed/embed-url.js:86` | yes | no | Embed `decorate()` (allowlist test) and `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [createFrame](#blocks-tcs-containers-embed-embed-js-createframe) | `blocks/tcs-containers/embed/embed.js:30` | no | no | Embed `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [createPost](#blocks-tcs-containers-embed-embed-js-createpost) | `blocks/tcs-containers/embed/embed.js:44` | no | no | Embed `loadEmbed()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [createFallback](#blocks-tcs-containers-embed-embed-js-createfallback) | `blocks/tcs-containers/embed/embed.js:56` | no | no | Embed `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadEmbed](#blocks-tcs-containers-embed-embed-js-loadembed) | `blocks/tcs-containers/embed/embed.js:72` | no | no | when the block nears the viewport (IntersectionObserver, 200px) or on Play | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
+| [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| [decorate](#blocks-tcs-content-modal-modal-js-decorate) | `blocks/tcs-content/modal/modal.js:168` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| [preset](#blocks-tcs-content-separator-separator-config-js-preset) | `blocks/tcs-content/separator/separator-config.js:38` | no | no | module load (`VARIANT_PRESETS`) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [text](#blocks-tcs-content-separator-separator-config-js-text) | `blocks/tcs-content/separator/separator-config.js:56` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [key](#blocks-tcs-content-separator-separator-config-js-key) | `blocks/tcs-content/separator/separator-config.js:57` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [pick](#blocks-tcs-content-separator-separator-config-js-pick) | `blocks/tcs-content/separator/separator-config.js:60` | yes | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [flag](#blocks-tcs-content-separator-separator-config-js-flag) | `blocks/tcs-content/separator/separator-config.js:67` | yes | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [sanitizeComponentId](#blocks-tcs-content-separator-separator-config-js-sanitizecomponentid) | `blocks/tcs-content/separator/separator-config.js:79` | yes | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [normalizeConfig](#blocks-tcs-content-separator-separator-config-js-normalizeconfig) | `blocks/tcs-content/separator/separator-config.js:90` | yes | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [validateConfig](#blocks-tcs-content-separator-separator-config-js-validateconfig) | `blocks/tcs-content/separator/separator-config.js:141` | yes | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [hasRule](#blocks-tcs-content-separator-separator-config-js-hasrule) | `blocks/tcs-content/separator/separator-config.js:149` | yes | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [decorationsOf](#blocks-tcs-content-separator-separator-config-js-decorationsof) | `blocks/tcs-content/separator/separator-config.js:152` | yes | no | Separator `renderDecorations()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [classesOf](#blocks-tcs-content-separator-separator-config-js-classesof) | `blocks/tcs-content/separator/separator-config.js:160` | yes | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| [readSeparatorConfig](#blocks-tcs-content-separator-separator-js-readseparatorconfig) | `blocks/tcs-content/separator/separator.js:27` | yes | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [ruleOf](#blocks-tcs-content-separator-separator-js-ruleof) | `blocks/tcs-content/separator/separator.js:35` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [renderDecorations](#blocks-tcs-content-separator-separator-js-renderdecorations) | `blocks/tcs-content/separator/separator.js:43` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [initializeAnimation](#blocks-tcs-content-separator-separator-js-initializeanimation) | `blocks/tcs-content/separator/separator.js:53` | no | no | Separator `decorate()`; the class change when it scrolls into view | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [decorate](#blocks-tcs-content-separator-separator-js-decorate) | `blocks/tcs-content/separator/separator.js:71` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -183,7 +223,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | {string} The class name |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | toCamelCase, readBlockConfig, decorateTemplateAndTheme, decorateSections |
+| 11 | Consumers | toCamelCase, readBlockConfig, decorateTemplateAndTheme, decorateSections, `blocks/tcs-containers/columns-container/columns-sections.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | returns `''` for non-strings |
@@ -233,7 +273,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | {object} The block config |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | `toClassName` |
-| 11 | Consumers | decorateSections |
+| 11 | Consumers | decorateSections, `blocks/tcs-content/separator/separator.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -258,7 +298,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | Promise that resolves on load, rejects on error (a 404 rejects) |
 | 9 | Side effects | appends one `<link rel=stylesheet>` to `<head>` unless one with the same `href` exists (no duplicates) |
 | 10 | Dependencies | none |
-| 11 | Consumers | loadBlock, `scripts/scripts.js` |
+| 11 | Consumers | loadBlock, `scripts/scripts.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | rejects on error: `loadBlock()` catches it |
@@ -283,7 +323,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | Promise that resolves on load, rejects on error |
 | 9 | Side effects | appends one classic `<script>` to `<head>` unless one with the same `src` exists |
 | 10 | Dependencies | none |
-| 11 | Consumers | `scripts/editor-support.js` |
+| 11 | Consumers | `scripts/editor-support.js`, `blocks/tcs-containers/embed/embed.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -365,7 +405,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:348`: `decorateTemplateAndTheme();` |
+| 18 | Usage example | `scripts/scripts.js:356`: `decorateTemplateAndTheme();` |
 | 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -483,7 +523,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | Element: `div.<blockName>` with rows and cells |
 | 9 | Side effects | none (returns a detached element) |
 | 10 | Dependencies | none |
-| 11 | Consumers | loadHeader, loadFooter, `scripts/scripts.js` |
+| 11 | Consumers | loadHeader, loadFooter, `scripts/scripts.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -533,7 +573,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | nothing |
 | 9 | Side effects | adds `.block`, `data-block-name` (first class), `data-block-status=initialized`; `wrapTextNodes()`; adds `<name>-wrapper` to the parent and `<name>-container` to the section. Skips blocks that already have a status (idempotent) |
 | 10 | Dependencies | `wrapTextNodes` |
-| 11 | Consumers | decorateBlocks, loadHeader, loadFooter, `scripts/scripts.js`, `scripts/editor-support.js` |
+| 11 | Consumers | decorateBlocks, loadHeader, loadFooter, `scripts/scripts.js`, `scripts/editor-support.js`, `blocks/tcs-containers/columns-container/columns-sections.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -640,7 +680,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the LCP image is requested eagerly |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:353`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
+| 18 | Usage example | `scripts/scripts.js:361`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -696,14 +736,14 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 1bef22d 2026-12-27.
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getBlockPath`, exported |
-| 2 | Source file | `scripts/scripts.js:31` |
+| 2 | Source file | `scripts/scripts.js:38` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Returns the folder (relative to /blocks) that holds a block's code. |
 | 5 | Ownership | TCS |
@@ -712,7 +752,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | string: `BLOCK_PATHS[name]` or the name itself |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | loadBlock |
+| 11 | Consumers | loadBlock, autolinkModals, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -721,39 +761,39 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `isEditor`, module-private |
-| 2 | Source file | `scripts/scripts.js:56` |
+| 1 | Function name | `isEditor`, exported |
+| 2 | Source file | `scripts/scripts.js:63` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page is open in Universal Editor (AEM adds data-aue-* attributes). |
 | 5 | Ownership | TCS |
-| 6 | Lifecycle stage | lazy: `setupBlockAnimation()` |
+| 6 | Lifecycle stage | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration |
 | 7 | Input parameters | none |
 | 8 | Return value | {boolean} |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | none |
-| 11 | Consumers | setupBlockAnimation |
+| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:113`: `|| isEditor()` |
-| 19 | Known limitations | Module-private. Coding standards `JS-03` says to use the same selector test in blocks; exporting it would remove that duplication (not done). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 18 | Usage example | `scripts/scripts.js:120`: `|| isEditor()` |
+| 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:64` |
+| 2 | Source file | `scripts/scripts.js:71` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it. |
 | 5 | Ownership | TCS |
@@ -769,16 +809,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | makes `#anchor-…` links reach the block |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:149`: `decorateBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:156`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scrollToBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:80` |
+| 2 | Source file | `scripts/scripts.js:87` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Scrolls to the block when the page was opened with its #anchor-… link. The browser can't do it itself because the id is set after page load. |
 | 5 | Ownership | TCS |
@@ -794,16 +834,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:167`: `scrollToBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:174`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getAnimationItems`, module-private |
-| 2 | Source file | `scripts/scripts.js:93` |
+| 2 | Source file | `scripts/scripts.js:100` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The parts of a decorated block that animate one after another: list items, rows (cards, accordion items, fragment sections) or the cells of a single row (columns). Falls back to the block's only child. |
 | 5 | Ownership | TCS |
@@ -819,16 +859,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:117`: `const items = getAnimationItems(block);` |
+| 18 | Usage example | `scripts/scripts.js:124`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupBlockAnimation`, module-private |
-| 2 | Source file | `scripts/scripts.js:108` |
+| 2 | Source file | `scripts/scripts.js:115` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation option: hides the block's items until the block scrolls into view, then plays the chosen animation, staggering repeated items. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | TCS |
@@ -844,16 +884,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | skipped when the visitor prefers reduced motion, in the editor and for hidden blocks |
 | 16 | Performance | no work for blocks without an animation class; guarded by `animate-ready` (idempotent) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:166`: `setupBlockAnimation(block);` |
+| 18 | Usage example | `scripts/scripts.js:173`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadBlock`, async, exported |
-| 2 | Source file | `scripts/scripts.js:143` |
+| 2 | Source file | `scripts/scripts.js:150` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads JS and CSS for a block, resolving grouped block folders. Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/. |
 | 5 | Ownership | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
@@ -862,7 +902,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | Promise<Element>: the block |
 | 9 | Side effects | `data-block-status` `loading` → `loaded`; loads the block CSS (`loadCSS`) and JS (dynamic import) in parallel and awaits `decorate(block)`; `decorateBlockAnchor`, `setupBlockAnimation`, `scrollToBlockAnchor` |
 | 10 | Dependencies | `getBlockPath`, `decorateBlockAnchor`, `scrollToBlockAnchor`, `setupBlockAnimation`, `loadCSS (scripts/aem.js)` |
-| 11 | Consumers | loadSection, loadHeader, loadFooter, `scripts/editor-support.js` |
+| 11 | Consumers | loadSection, loadHeader, loadFooter, `scripts/editor-support.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | catches and logs a failing module (`failed to load module for <name>`) and a failing CSS load; the page continues and the block keeps its authored content |
@@ -871,14 +911,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSection`, async, exported |
-| 2 | Source file | `scripts/scripts.js:178` |
+| 2 | Source file | `scripts/scripts.js:185` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all blocks in a section. |
 | 5 | Ownership | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
@@ -896,14 +936,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSections`, async, exported |
-| 2 | Source file | `scripts/scripts.js:197` |
+| 2 | Source file | `scripts/scripts.js:204` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all sections. |
 | 5 | Ownership | TCS fork of Adobe's `loadSections` (same logic) |
@@ -919,16 +959,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:374`: `await loadSections(main);` |
+| 18 | Usage example | `scripts/scripts.js:402`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadHeader`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:212` |
+| 2 | Source file | `scripts/scripts.js:219` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'header' into header |
 | 5 | Ownership | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
@@ -944,16 +984,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:371`: `loadHeader(doc.querySelector('header'));` |
+| 18 | Usage example | `scripts/scripts.js:399`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFooter`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:223` |
+| 2 | Source file | `scripts/scripts.js:230` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'footer' into footer |
 | 5 | Ownership | TCS fork of Adobe's `loadFooter` |
@@ -969,16 +1009,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:380`: `loadFooter(doc.querySelector('footer'));` |
+| 18 | Usage example | `scripts/scripts.js:408`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveAttributes`, exported |
-| 2 | Source file | `scripts/scripts.js:235` |
+| 2 | Source file | `scripts/scripts.js:242` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Moves all the attributes from a given elmenet to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -996,14 +1036,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveInstrumentation`, exported |
-| 2 | Source file | `scripts/scripts.js:254` |
+| 2 | Source file | `scripts/scripts.js:261` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Move instrumentation attributes from a given element to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1012,7 +1052,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | none found in the repository |
+| 11 | Consumers | `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -1021,14 +1061,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFonts`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:267` |
+| 2 | Source file | `scripts/scripts.js:274` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | load fonts.css and set a session storage flag |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1044,16 +1084,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | `loadCSS` deduplicates, so the second call costs nothing |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:359`: `loadFonts();` |
+| 18 | Usage example | `scripts/scripts.js:367`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAutoBlocks`, module-private |
-| 2 | Source file | `scripts/scripts.js:280` |
+| 2 | Source file | `scripts/scripts.js:287` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds all synthetic blocks in a container element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1069,16 +1109,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:335`: `buildAutoBlocks(main);` |
+| 18 | Usage example | `scripts/scripts.js:342`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButtons`, exported |
-| 2 | Source file | `scripts/scripts.js:293` |
+| 2 | Source file | `scripts/scripts.js:300` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates formatted links to style them as buttons. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1096,22 +1136,22 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMain`, exported |
-| 2 | Source file | `scripts/scripts.js:333` |
+| 2 | Source file | `scripts/scripts.js:340` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the main element. |
-| 5 | Ownership | Adobe boilerplate with one TCS line (`decorateProxySections`) |
+| 5 | Ownership | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
 | 6 | Lifecycle stage | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates |
 | 7 | Input parameters | `main`: {Element} main The main element |
 | 8 | Return value | nothing |
-| 9 | Side effects | in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `decorateButtons` |
-| 10 | Dependencies | `buildAutoBlocks`, `decorateButtons`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)` |
+| 9 | Side effects | in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `decorateButtons` |
+| 10 | Dependencies | `buildAutoBlocks`, `decorateButtons`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)`, `buildColumnsSections (default) (blocks/tcs-containers/columns-container/columns-sections.js)` |
 | 11 | Consumers | loadEager, `scripts/editor-support.js`, `blocks/tcs-containers/fragment/fragment.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -1121,14 +1161,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadEager`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:346` |
+| 2 | Source file | `scripts/scripts.js:354` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything needed to get to LCP. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1144,16 +1184,41 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `lang` is set by JavaScript only, so it is missing from the initial HTML (G-11) |
 | 16 | Performance | everything up to LCP happens here |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:397`: `await loadEager(document);` |
+| 18 | Usage example | `scripts/scripts.js:425`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+
+### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `autolinkModals`, module-private |
+| 2 | Source file | `scripts/scripts.js:380` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal). One delegated listener; the modal code loads on the first such click. A click with a modifier key (open in a new tab or window) keeps the browser's behaviour. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy: first call in `loadLazy()`; the listener runs on clicks |
+| 7 | Input parameters | `doc`: {Document} doc |
+| 8 | Return value | nothing |
+| 9 | Side effects | one delegated `click` listener on `document`; on a same-origin `/modal/` link: `preventDefault()`, imports the Modal block and calls `openModal()` |
+| 10 | Dependencies | `getBlockPath` |
+| 11 | Consumers | loadLazy |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab) |
+| 16 | Performance | the Modal code loads on the first such click only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `scripts/scripts.js:398`: `autolinkModals(doc);` |
+| 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadLazy`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:370` |
+| 2 | Source file | `scripts/scripts.js:397` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that doesn't need to be delayed. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1161,7 +1226,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 7 | Input parameters | `doc`: {Element} doc The container element |
 | 8 | Return value | Promise (no value) |
 | 9 | Side effects | `loadHeader` (not awaited), `loadSections(main)`, scroll to `#hash`, `loadFooter` (not awaited), `lazy-styles.css`, `loadFonts` |
-| 10 | Dependencies | `loadSections`, `loadHeader`, `loadFooter`, `loadFonts`, `loadCSS (scripts/aem.js)` |
+| 10 | Dependencies | `loadSections`, `loadHeader`, `loadFooter`, `loadFonts`, `autolinkModals`, `loadCSS (scripts/aem.js)` |
 | 11 | Consumers | loadPage |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -1169,16 +1234,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:398`: `await loadLazy(document);` |
+| 18 | Usage example | `scripts/scripts.js:426`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadDelayed`, module-private |
-| 2 | Source file | `scripts/scripts.js:390` |
+| 2 | Source file | `scripts/scripts.js:418` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that happens a lot later, without impacting the user experience. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1194,16 +1259,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the place for non-essential and consent-bound code (`PERF-08`) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:399`: `loadDelayed();` |
+| 18 | Usage example | `scripts/scripts.js:427`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPage`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:396` |
+| 2 | Source file | `scripts/scripts.js:424` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1219,9 +1284,9 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:402`: `loadPage();` |
+| 18 | Usage example | `scripts/scripts.js:430`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ## `scripts/delayed.js`
 
@@ -1231,22 +1296,22 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 1bef22d 2026-12-27.
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `applyChanges`, async, module-private |
-| 2 | Source file | `scripts/editor-support.js:19` |
+| 2 | Source file | `scripts/editor-support.js:20` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Applies one Universal Editor change: sanitises the returned HTML with DOMPurify and re-decorates only the changed `main`, block, section or default content. |
 | 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | 6 | Lifecycle stage | editor only: Universal Editor content events |
 | 7 | Input parameters | `event` |
 | 8 | Return value | Promise<boolean>: `false` when it can't patch (the caller then reloads the page) |
-| 9 | Side effects | replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections`) |
-| 10 | Dependencies | `attachEventListeners`, `decorateBlock (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `loadScript (scripts/aem.js)`, `decorateRichtext (scripts/editor-support-rte.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)`, `decorateButtons (scripts/scripts.js)`, `decorateMain (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
+| 9 | Side effects | replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections`) |
+| 10 | Dependencies | `attachEventListeners`, `decorateBlock (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `loadScript (scripts/aem.js)`, `decorateRichtext (scripts/editor-support-rte.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)`, `buildColumnsSections (default) (blocks/tcs-containers/columns-container/columns-sections.js)`, `decorateButtons (scripts/scripts.js)`, `decorateMain (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 11 | Consumers | attachEventListeners |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -1254,16 +1319,16 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; each patch re-decorates just the changed part |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:115`: `promiseChanges$ = applyChanges(event);` |
+| 18 | Usage example | `scripts/editor-support.js:117`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `attachEventListeners`, module-private |
-| 2 | Source file | `scripts/editor-support.js:105` |
+| 2 | Source file | `scripts/editor-support.js:107` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Listens for the six `aue:content-*` events on `main` and applies them one after another. |
 | 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
@@ -1279,9 +1344,9 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; each patch re-decorates just the changed part |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:53`: `attachEventListeners(newMain);` |
+| 18 | Usage example | `scripts/editor-support.js:54`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 |
+| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
 
 ## `scripts/editor-support-rte.js`
 
@@ -1308,9 +1373,504 @@ Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Edi
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; one `MutationObserver` on `data-richtext-prop` re-runs it |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:48`: `decorateRichtext(newMain);` |
+| 18 | Usage example | `scripts/editor-support.js:49`: `decorateRichtext(newMain);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
+
+## `blocks/tcs-containers/column-break/column-break.js`
+
+Column Break item of a Columns Container: marks where a column starts and labels it in the editor. Last commit: not committed.
+
+### readColumn (column-break.js) <a id="blocks-tcs-containers-column-break-column-break-js-readcolumn"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readColumn`, exported |
+| 2 | Source file | `blocks/tcs-containers/column-break/column-break.js:18` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Reads the Column name (key-value row "title", else the last cell of the first row). Kept on the element, so it can be read again after the rows are gone. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | `createColumn()` (columns-container) and the Column Break `decorate()` |
+| 7 | Input parameters | `block`: {Element} block The Column Break block |
+| 8 | Return value | {{ title: string }} |
+| 9 | Side effects | caches the name in `data-column-title` |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate, `blocks/tcs-containers/columns-container/columns-container.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | the label shows in Universal Editor edit mode only (hidden on the page) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/column-break/column-break.js:33`: `const { title } = readColumn(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (column-break.js) <a id="blocks-tcs-containers-column-break-column-break-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-containers/column-break/column-break.js:32` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | loads and decorates the block |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column) |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | replaces the rows with `p.column-break-label` (the name, else "Column {n}") |
+| 10 | Dependencies | `readColumn` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | the label shows in Universal Editor edit mode only (hidden on the page) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock(); authors insert a Column Break in a Columns Container |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-containers/columns-container/columns-container.js`
+
+Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: not committed.
+
+### perRow (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-perrow"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `perRow`, exported |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-container.js:36` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Columns per row: the chosen value, else as many as there are columns (max 4). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container |
+| 7 | Input parameters | `block`: {Element} block; `count`: {number} count The number of columns |
+| 8 | Return value | {number} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | columns are plain `div`s in reading order; Column Break labels are hidden on the page |
+| 16 | Performance | synchronous DOM moves, no fetch |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:95`: `` block.classList.add(`columns-container-${perRow(block, shown.length)}`); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### createColumn (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-createcolumn"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createColumn`, module-private |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-container.js:46` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A column element for a Column Break; moves the marker's Hide block and Anchor ID (`anchor-*`) to the column. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container |
+| 7 | Input parameters | `marker`: {Element\|null} marker The Column Break block |
+| 8 | Return value | {HTMLDivElement} |
+| 9 | Side effects | removes the `anchor-*` class (and the id it set) from the marker; sets the column id when no other element has it |
+| 10 | Dependencies | `readColumn (blocks/tcs-containers/column-break/column-break.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | columns are plain `div`s in reading order; Column Break labels are hidden on the page |
+| 16 | Performance | synchronous DOM moves, no fetch |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:79`: `if (marker || !columns.length) columns.push(createColumn(marker));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### hint (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-hint"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hint`, module-private |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-container.js:62` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | An editor hint paragraph (hidden outside Universal Editor edit mode by CSS). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container |
+| 7 | Input parameters | `text` |
+| 8 | Return value | HTMLParagraphElement (`p.columns-container-hint`) |
+| 9 | Side effects | none (creates an element) |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | columns are plain `div`s in reading order; Column Break labels are hidden on the page |
+| 16 | Performance | synchronous DOM moves, no fetch |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:90`: `column.append(hint('Add the components of this column after it.'));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-container.js:73` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | loads and decorates the block |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`, after `buildColumnsSections()` created the block |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | replaces the children with `div.columns-container-column`s (split at each Column Break); empty columns get `is-empty` and a hint; adds `columns-container-{n}` |
+| 10 | Dependencies | `perRow`, `createColumn`, `hint`, `isEditor (scripts/scripts.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | columns are plain `div`s in reading order; Column Break labels are hidden on the page |
+| 16 | Performance | synchronous DOM moves, no fetch |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section |
+| 19 | Known limitations | Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders. |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-containers/columns-container/columns-sections.js`
+
+Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only. Last commit: not committed.
+
+### isColumnsSection (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-iscolumnssection"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isColumnsSection`, exported |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-sections.js:37` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Whether a decorated section is a Columns Container: its editor model is `columns-container`, or it carries one of the Layout data attributes (published pages). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | eager: `buildColumnsSections()` |
+| 7 | Input parameters | `section`: {Element} section A decorated section |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | none (reads `dataset`) |
+| 10 | Dependencies | none |
+| 11 | Consumers | buildColumnsSections |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | synchronous, in `decorateMain()` before the first paint; a no-op for other sections |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:64`: `if (!isColumnsSection(section)) return;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### columnsClasses (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-columnsclasses"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `columnsClasses`, exported |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-sections.js:48` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The synthetic block classes: `per-row-*`, `gap-*`, `align-*`, `from-*` from the Layout tab, plus `animate-*` and `hide-block` from the section's Additional tab. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | eager: `buildColumnsSections()` |
+| 7 | Input parameters | `data`: {DOMStringMap} data The section's data attributes |
+| 8 | Return value | {string[]} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `toClassName (scripts/aem.js)` |
+| 11 | Consumers | buildColumnsSections |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | synchronous, in `decorateMain()` before the first paint; a no-op for other sections |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:70`: `block.classList.add('columns-container', ...columnsClasses(section.dataset));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### buildColumnsSections (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-buildcolumnssections"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buildColumnsSections (default export)`, exported |
+| 2 | Source file | `blocks/tcs-containers/columns-container/columns-sections.js:62` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Wraps the content of every Columns Container section in a columns-container block. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | eager: `decorateMain()` after `decorateProxySections()`; editor section updates (`applyChanges`) |
+| 7 | Input parameters | `container`: {Element} container The main element, or the parent of re-rendered sections |
+| 8 | Return value | nothing |
+| 9 | Side effects | adds `columns-container-section` to the section; appends `div > div.columns-container` (decorated with `decorateBlock` while empty); moves the section content wrappers into it (not `.section-background`); `decorateBlock` on nested block children |
+| 10 | Dependencies | `isColumnsSection`, `columnsClasses`, `decorateBlock (scripts/aem.js)` |
+| 11 | Consumers | `scripts/scripts.js`, `scripts/editor-support.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | synchronous, in `decorateMain()` before the first paint; a no-op for other sections |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);` |
+| 19 | Known limitations | Idempotent: skips a section that already has `.columns-container-wrapper` (verified, migration round). |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-containers/embed/embed-url.js`
+
+Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) and the player URLs. No DOM. Unit-tested. Last commit: not committed.
+
+### parseUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-parseurl"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `parseUrl`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed-url.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Parses an authored URL. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `decorate()` and `loadEmbed()` |
+| 7 | Input parameters | `href`: {string} href |
+| 8 | Return value | {URL\|null} the URL, when it is an https URL |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | resolveEmbed |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:87`: `const url = parseUrl(href);` |
+| 19 | Known limitations | https only; anything else returns null. |
+| 20 | Last verified revision | not committed |
+
+### youtubeId (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-youtubeid"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `youtubeId`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed-url.js:36` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The video id of a YouTube watch, share, shorts, live or embed URL. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `decorate()` and `loadEmbed()` |
+| 7 | Input parameters | `url`: {URL} url |
+| 8 | Return value | {string} '' when there is none |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | youtubeEmbedUrl |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:51`: `const id = youtubeId(url);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### youtubeEmbedUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-youtubeembedurl"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `youtubeEmbedUrl`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed-url.js:50` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The privacy-enhanced YouTube player URL (youtube-nocookie.com: no cookies until the video plays). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `loadEmbed()` |
+| 7 | Input parameters | `url`: {URL} url; `params = {}`: {Object<string, string>} [params] player parameters, e.g. { autoplay: '1' } |
+| 8 | Return value | {string} '' when the URL has no video id |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `youtubeId` |
+| 11 | Consumers | resolveEmbed |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:92`: `const src = youtubeEmbedUrl(url, params);` |
+| 19 | Known limitations | Always `youtube-nocookie.com` with `rel=0`. |
+| 20 | Last verified revision | not committed |
+
+### vimeoEmbedUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-vimeoembedurl"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `vimeoEmbedUrl`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed-url.js:66` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The Vimeo player URL (dnt: Vimeo doesn't track the session). The id is the numeric path segment; an unlisted video's hash follows it or is ?h=. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `loadEmbed()` |
+| 7 | Input parameters | `url`: {URL} url; `params = {}`: {Object<string, string>} [params] |
+| 8 | Return value | {string} '' when the URL has no video id |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | resolveEmbed |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:98`: `const src = vimeoEmbedUrl(url, params);` |
+| 19 | Known limitations | Numeric ids only; adds `dnt=1`. |
+| 20 | Last verified revision | not committed |
+
+### resolveEmbed (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-resolveembed"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `resolveEmbed`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed-url.js:86` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The embed for an authored URL. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `decorate()` (allowlist test) and `loadEmbed()` |
+| 7 | Input parameters | `href`: {string} href The authored URL; `{ autoplay = false } = {}` |
+| 8 | Return value | {{ provider: 'youtube'\|'vimeo'\|'twitter', url: URL, src: string, source: string }\|null} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `parseUrl`, `youtubeEmbedUrl`, `vimeoEmbedUrl` |
+| 11 | Consumers | `blocks/tcs-containers/embed/embed.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed.js:74`: `const embed = resolveEmbed(href, { autoplay });` |
+| 19 | Known limitations | Exact host match (no look-alike hosts); X only `/{user}/status/{id}`. A new provider is a host list and a branch here (`SEC-*`: allowlist, no arbitrary HTML). |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-containers/embed/embed.js`
+
+Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (iframe or post widget); any other URL stays a plain link. Last commit: not committed.
+
+### createFrame (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createframe"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createFrame`, module-private |
+| 2 | Source file | `blocks/tcs-containers/embed/embed.js:30` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A responsive, lazy-loaded player iframe. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `loadEmbed()` |
+| 7 | Input parameters | `embed` |
+| 8 | Return value | {HTMLDivElement} |
+| 9 | Side effects | none (creates the iframe; `loading=lazy`, `allow`, `referrerPolicy`) |
+| 10 | Dependencies | none |
+| 11 | Consumers | loadEmbed |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | iframes are named "Content from {provider}"; the Play button is a named `button`; focus moves into the player after Play |
+| 16 | Performance | no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS) |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed.js:76`: `block.replaceChildren(embed.provider === 'twitter' ? createPost(embed) : createFrame(embed));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### createPost (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createpost"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createPost`, module-private |
+| 2 | Source file | `blocks/tcs-containers/embed/embed.js:44` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | An X (Twitter) post: the post link until the widget replaces it (and if it never loads). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `loadEmbed()` |
+| 7 | Input parameters | `embed` |
+| 8 | Return value | HTMLQuoteElement (`blockquote.twitter-tweet` with the post link) |
+| 9 | Side effects | loads `https://platform.twitter.com/widgets.js` (async, once per page via `loadScript`) |
+| 10 | Dependencies | `loadScript (scripts/aem.js)` |
+| 11 | Consumers | loadEmbed |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | iframes are named "Content from {provider}"; the Play button is a named `button`; focus moves into the player after Play |
+| 16 | Performance | no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS) |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed.js:76`: `block.replaceChildren(embed.provider === 'twitter' ? createPost(embed) : createFrame(embed));` |
+| 19 | Known limitations | Third-party script; the post link stays if the widget fails. |
+| 20 | Last verified revision | not committed |
+
+### createFallback (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createfallback"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createFallback`, module-private |
+| 2 | Source file | `blocks/tcs-containers/embed/embed.js:56` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The link shown for a URL that isn't embedded. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Embed `decorate()` |
+| 7 | Input parameters | `href`; `text` |
+| 8 | Return value | HTMLParagraphElement (`p.embed-fallback > a`) |
+| 9 | Side effects | none (creates `p.embed-fallback > a`) |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | iframes are named "Content from {provider}"; the Play button is a named `button`; focus moves into the player after Play |
+| 16 | Performance | no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS) |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed.js:100`: `block.replaceChildren(createFallback(href, text));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### loadEmbed (embed.js) <a id="blocks-tcs-containers-embed-embed-js-loadembed"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `loadEmbed`, module-private |
+| 2 | Source file | `blocks/tcs-containers/embed/embed.js:72` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Replaces the block content with the player. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | when the block nears the viewport (IntersectionObserver, 200px) or on Play |
+| 7 | Input parameters | `block`: {Element} block; `href`: {string} href; `{ autoplay = false, focus = false } = {}` |
+| 8 | Return value | nothing |
+| 9 | Side effects | replaces the block content with the player; removes `embed-pending`; adds `embed-{provider}`, `embed-is-loaded`; moves focus into the player after Play |
+| 10 | Dependencies | `createFrame`, `createPost`, `resolveEmbed (blocks/tcs-containers/embed/embed-url.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | iframes are named "Content from {provider}"; the Play button is a named `button`; focus moves into the player after Play |
+| 16 | Performance | no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS) |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-containers/embed/embed.js:112`: `play.addEventListener('click', () => loadEmbed(block, href, { autoplay: true, focus: true }));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (embed.js) <a id="blocks-tcs-containers-embed-embed-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-containers/embed/embed.js:87` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | loads and decorates the block |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | no URL: empties the block; not allowlisted: a plain link; with an image: placeholder and Play button; else `embed-pending` and an IntersectionObserver |
+| 10 | Dependencies | `createFallback`, `loadEmbed`, `resolveEmbed (blocks/tcs-containers/embed/embed-url.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | iframes are named "Content from {provider}"; the Play button is a named `button`; focus moves into the player after Play |
+| 16 | Performance | no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS) |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock(); authors insert an Embed and set its URL |
+| 19 | Known limitations | Second call is a no-op (verified). The player is client-side only: the initial HTML has the authored link, not the iframe. |
+| 20 | Last verified revision | not committed |
 
 ## `blocks/tcs-containers/fragment/fragment.js`
 
@@ -1330,7 +1890,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 | 8 | Return value | Promise<HTMLElement\|null>: the decorated `<main>`, or `null` for an invalid path or a failed fetch |
 | 9 | Side effects | fetches `<path>.plain.html`; builds a detached `<main>`; fixes `./media_` URLs; `decorateMain()` and `loadSections()` on it |
 | 10 | Dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
-| 11 | Consumers | decorate, `blocks/tcs-structure/footer/footer.js`, `blocks/tcs-structure/header/header.js` |
+| 11 | Consumers | decorate, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-structure/footer/footer.js`, `blocks/tcs-structure/header/header.js` |
 | 12 | Related blocks | fragment, header, footer |
 | 13 | Related variations | none |
 | 14 | Error handling | returns `null` on a non-OK response or a path that isn't site-relative (`/…`, not `//…`); a network error rejects |
@@ -1365,6 +1925,518 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 | 18 | Usage example | loaded by loadBlock(); authors insert a Fragment and pick a page |
 | 19 | Known limitations | Not idempotent on the same element: a second direct call reads the first link inside the loaded fragment and loads that page instead (validation R3-4). `loadBlock()`'s status guard prevents this in normal use. |
 | 20 | Last verified revision | a7ab987 2026-12-26 |
+
+## `blocks/tcs-content/modal/modal.js`
+
+Modal block and the shared dialog API (`createModal`, `openModal`): shows a fragment page in a native `<dialog>`. Based on the Adobe Block Collection Modal. Last commit: not committed.
+
+### trackVisibleArea (modal.js) <a id="blocks-tcs-content-modal-modal-js-trackvisiblearea"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `trackVisibleArea`, module-private |
+| 2 | Source file | `blocks/tcs-content/modal/modal.js:38` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Keeps the dialog in the visible part of the page. In a frame taller than what shows (the page in Universal Editor) the viewport isn't what the visitor sees: the visible part is where the page intersects the screen. The dialog is hidden until measured, and wheel scrolling outside it or past its content doesn't scroll the frame's container. At the top level CSS uses the viewport. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| 6 | Lifecycle stage | `showModal()` inside a frame (Universal Editor) only |
+| 7 | Input parameters | `dialog`: {HTMLDialogElement} dialog |
+| 8 | Return value | {() => void} stops tracking |
+| 9 | Side effects | IntersectionObserver on the document; a non-passive `wheel` listener on `document` (removed on close); sets `--modal-top` / `--modal-height` on the dialog |
+| 10 | Dependencies | none |
+| 11 | Consumers | createModal |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | native modal `dialog` (page inert, Esc closes, focus returns to the opener), named by its first heading |
+| 16 | Performance | modal CSS and the fragment load on first open only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/modal/modal.js:132`: `stopTracking = trackVisibleArea(dialog);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### createModal (modal.js) <a id="blocks-tcs-content-modal-modal-js-createmodal"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createModal`, async, exported |
+| 2 | Source file | `blocks/tcs-content/modal/modal.js:73` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A modal dialog with the content nodes. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| 6 | Lifecycle stage | on demand: `openModal()` or another block |
+| 7 | Input parameters | `contentNodes`: {Node[]} contentNodes; `{ fullScreen = false } = {}` |
+| 8 | Return value | {Promise<{ block: Element, dialog: HTMLDialogElement, showModal: Function }>} |
+| 9 | Side effects | loads `modal.css`; appends a `modal` block to `main` (`decorateBlock`, `loadBlock`); `body.modal-open` while open; on close removes the block and restores focus |
+| 10 | Dependencies | `trackVisibleArea`, `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)` |
+| 11 | Consumers | openModal |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | named by the first heading (`aria-labelledby`) or "Dialog"; Close is a named 44px button; backdrop click closes |
+| 16 | Performance | modal CSS and the fragment load on first open only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/modal/modal.js:156`: `const { block, showModal } = await createModal([...fragment.childNodes], { fullScreen: true });` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### openModal (modal.js) <a id="blocks-tcs-content-modal-modal-js-openmodal"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `openModal`, async, exported |
+| 2 | Source file | `blocks/tcs-content/modal/modal.js:149` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Opens a fragment page in a full-screen modal. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| 6 | Lifecycle stage | on click: the Modal block button or `autolinkModals()` |
+| 7 | Input parameters | `fragmentUrl`: {string} fragmentUrl The page path or URL (same site); `{ opener } = {}` |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | fetches the page with `loadFragment()`; one dialog per path at a time (double-click guard) |
+| 10 | Dependencies | `createModal`, `toClassName (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | a failed fragment (null) opens nothing |
+| 15 | Accessibility | native modal `dialog` (page inert, Esc closes, focus returns to the opener), named by its first heading |
+| 16 | Performance | modal CSS and the fragment load on first open only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/modal/modal.js:190`: `button.addEventListener('click', () => openModal(href, { opener: button }));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (modal.js) <a id="blocks-tcs-content-modal-modal-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/modal/modal.js:168` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Authored Modal block: its link becomes a button opening the page in the modal. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | replaces the link with `p.button-wrapper > button.modal-open-button` (`aria-haspopup=dialog`, `moveInstrumentation`); no link: empty, plus a hint in the editor |
+| 10 | Dependencies | `openModal`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | native modal `dialog` (page inert, Esc closes, focus returns to the opener), named by its first heading |
+| 16 | Performance | modal CSS and the fragment load on first open only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock(); authors insert a Modal and choose the page it opens |
+| 19 | Known limitations | Second call is a no-op (verified). The dialog content is a separate page, not in the host page's initial HTML. |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/separator/separator-config.js`
+
+Pure configuration of the Separator: normalises authored properties against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: not committed.
+
+### preset (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-preset"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `preset`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:38` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | What a variant sets when the matching Style field is "As the variant" (empty). An extension point: a new variant is a row here and its classes in separator.css. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | module load (`VARIANT_PRESETS`) |
+| 7 | Input parameters | `lineStyle`; `thickness`; `color`; `width` |
+| 8 | Return value | Object (`{ lineStyle, thickness, color, width }`) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | module top level |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:42`: `default: preset('solid', 'thin', 'default', '100-percent'),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### text (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-text"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `text`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:56` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A value as a trimmed string (null and undefined become ""). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` via `normalizeConfig()` |
+| 7 | Input parameters | `value` |
+| 8 | Return value | string |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | key, sanitizeComponentId, normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:57`: `const key = (value) => text(value).toLowerCase().replace(/[\s_]+/g, '-');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### key (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-key"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `key`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:57` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A value as a comparison key: trimmed, lower case, spaces and underscores as hyphens. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` via `normalizeConfig()` |
+| 7 | Input parameters | `value` |
+| 8 | Return value | string |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | pick, flag |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:61`: `let v = key(value);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### pick (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-pick"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `pick`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:60` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | an allowed value, or the fallback (also for legacy spellings: "50%", "50 percent") |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` via `normalizeConfig()` |
+| 7 | Input parameters | `value`; `allowed`; `fallback` |
+| 8 | Return value | string (an allowed value, else the fallback) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `key` |
+| 11 | Consumers | normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:92`: `const variant = pick(get('variant'), VARIANTS, 'default');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### flag (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-flag"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `flag`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:67` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | a boolean property: missing or unknown values keep the fallback |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` via `normalizeConfig()` |
+| 7 | Input parameters | `value`; `fallback` |
+| 8 | Return value | boolean (the fallback for unknown values) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `key` |
+| 11 | Consumers | normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:98`: `` show: flag(get(`show${bp}`), true), `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### sanitizeComponentId (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-sanitizecomponentid"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `sanitizeComponentId`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:79` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A safe HTML id: letters, digits, - and _, starting with a letter; '' when nothing is left. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` via `normalizeConfig()` |
+| 7 | Input parameters | `value`: {string} value |
+| 8 | Return value | {string} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:108`: `componentId: sanitizeComponentId(get('componentid')),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### normalizeConfig (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-normalizeconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeConfig`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:90` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Normalizes the authored properties. |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `raw = {}`: {Object<string, string>} raw property values by lower-case name |
+| 8 | Return value | {Object} the configuration |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text`, `pick`, `flag`, `sanitizeComponentId` |
+| 11 | Consumers | `blocks/tcs-content/separator/separator.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:75`: `const config = normalizeConfig(readSeparatorConfig(block));` |
+| 19 | Known limitations | Unknown values fall back to the variant's defaults (verified: `variant neon`, colour `red;}`). |
+| 20 | Last verified revision | not committed |
+
+### validateConfig (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-validateconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `validateConfig`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:141` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Problems an author can fix (shown in the Universal Editor, never on the page). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `config`: {Object} config |
+| 8 | Return value | {string[]} warning codes |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/separator/separator.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:76`: `const warnings = validateConfig(config);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### hasRule (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-hasrule"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hasRule`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:149` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | whether anything is drawn: no rule for a decorative separator without a line |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `config` |
+| 8 | Return value | boolean (a semantic separator or a visible line) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/separator/separator.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:89`: `if (hasRule(config)) {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorationsOf (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-decorationsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorationsOf`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:152` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | decorations to render (none without a visible line) |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `renderDecorations()` |
+| 7 | Input parameters | `config` |
+| 8 | Return value | Array<[position, shape]> (none when the line style is none) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | classesOf, `blocks/tcs-content/separator/separator.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:178`: `if (decorationsOf(config).length) classes.push('decorated');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### classesOf (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-classesof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `classesOf`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator-config.js:160` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The block classes of a configuration (each from a controlled list). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `config`: {Object} config |
+| 8 | Return value | {string[]} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `decorationsOf` |
+| 11 | Consumers | `blocks/tcs-content/separator/separator.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:86`: `block.classList.add(...classesOf(config));` |
+| 19 | Known limitations | Theme, animation and motion classes are prefixed `separator-` so they never clash with the global `theme-*` and `animate-*` classes. |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/separator/separator.js`
+
+Separator block: one native `<hr>` (semantic or decorative) styled by classes; CSS does all layout and responsive behaviour. Last commit: not committed.
+
+### readSeparatorConfig (separator.js) <a id="blocks-tcs-content-separator-separator-js-readseparatorconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readSeparatorConfig`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator.js:27` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The authored properties via `aem.js` `readBlockConfig()`, re-keyed without hyphens ("lineThickness" or "Line thickness" → "linethickness") and as trimmed text: the keys `separator-config.js` expects (source contract). |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `block`: {Element} block |
+| 8 | Return value | Object<string, string> |
+| 9 | Side effects | none (reads the DOM) |
+| 10 | Dependencies | `readBlockConfig (scripts/aem.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology |
+| 16 | Performance | small and synchronous; one IntersectionObserver only when animated |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:75`: `const config = normalizeConfig(readSeparatorConfig(block));` |
+| 19 | Known limitations | Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses. |
+| 20 | Last verified revision | not committed |
+
+### ruleOf (separator.js) <a id="blocks-tcs-content-separator-separator-js-ruleof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `ruleOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator.js:35` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | one <hr>: the authored one when there is one, else a new one, without other attributes |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `block` |
+| 8 | Return value | HTMLHRElement (`hr.separator-rule`) |
+| 9 | Side effects | strips attributes from an authored `<hr>`, if any |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology |
+| 16 | Performance | small and synchronous; one IntersectionObserver only when animated |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:92`: `const rule = ruleOf(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### renderDecorations (separator.js) <a id="blocks-tcs-content-separator-separator-js-renderdecorations"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `renderDecorations`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator.js:43` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | start / center / end shapes, visual only |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Separator `decorate()` |
+| 7 | Input parameters | `line`; `config` |
+| 8 | Return value | nothing |
+| 9 | Side effects | appends `aria-hidden` shape spans to the line |
+| 10 | Dependencies | `decorationsOf (blocks/tcs-content/separator/separator-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology |
+| 16 | Performance | small and synchronous; one IntersectionObserver only when animated |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:94`: `renderDecorations(line, config);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### initializeAnimation (separator.js) <a id="blocks-tcs-content-separator-separator-js-initializeanimation"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `initializeAnimation`, module-private |
+| 2 | Source file | `blocks/tcs-content/separator/separator.js:53` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | draws or fades the line in once when it scrolls into view (never hides it otherwise) |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | Separator `decorate()`; the class change when it scrolls into view |
+| 7 | Input parameters | `block`; `config` |
+| 8 | Return value | nothing |
+| 9 | Side effects | adds `separator-animate-ready` (and `reduced-motion`); one IntersectionObserver adds `is-visible` once |
+| 10 | Dependencies | `isEditor (scripts/scripts.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | skipped in the editor and with reduced motion + static fallback; the line is never hidden if the script fails |
+| 16 | Performance | small and synchronous; one IntersectionObserver only when animated |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/separator/separator.js:116`: `initializeAnimation(block, config);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (separator.js) <a id="blocks-tcs-content-separator-separator-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/separator/separator.js:71` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | loads and decorates the block |
+| 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | sets `data-separator-ready`; the Component ID as id (unless taken: console warning); block classes; replaces the rows with `.separator-line > hr` (and the editor note) |
+| 10 | Dependencies | `readSeparatorConfig`, `ruleOf`, `renderDecorations`, `initializeAnimation`, `isEditor (scripts/scripts.js)`, `classesOf (blocks/tcs-content/separator/separator-config.js)`, `hasRule (blocks/tcs-content/separator/separator-config.js)`, `normalizeConfig (blocks/tcs-content/separator/separator-config.js)`, `validateConfig (blocks/tcs-content/separator/separator-config.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | logs with console.warn/error (derived from the code) |
+| 15 | Accessibility | semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology |
+| 16 | Performance | small and synchronous; one IntersectionObserver only when animated |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock(); authors insert a Separator and choose a variant |
+| 19 | Known limitations | Second call is a no-op (verified). |
+| 20 | Last verified revision | not committed |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
@@ -1874,10 +2946,10 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `sectionFilter` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:68` | no | The `section` filter of a filters document. | validate, compare |
 | `conditionVars` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:69` | no | Variable names used in a `condition`, as an array split at `\|`. Not the same contract as the `model-validator.js` function of the same name. | validate |
 | `validate` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:78` | no | `validate` command: the Proxy Section model, config, CSS and registration checks run by `npm run build:json`. | module top level |
-| `diffFields` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:254` | no | Field differences between Adobe's section model and a newer one, marking TCS field names. | compare |
-| `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:287` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
-| `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:294` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |
-| `verifyBaseline` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:354` | no | `verify-baseline` command: checks the recorded Adobe baseline files against GitHub. | module top level |
+| `diffFields` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:276` | no | Field differences between Adobe's section model and a newer one, marking TCS field names. | compare |
+| `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:309` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
+| `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:316` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |
+| `verifyBaseline` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:376` | no | `verify-baseline` command: checks the recorded Adobe baseline files against GitHub. | module top level |
 | `CompositionError` (class) | `blocks/tcs-proxy/shared/model-composer.js:45` | yes | Error thrown when a proxy reference can't be composed; prefixes the file name. | parseRef, findByPointer, createReader, composeProxy, `blocks/tcs-proxy/shared/model-validator.js` |
 | `isObject` | `blocks/tcs-proxy/shared/model-composer.js:52` | no | True for a plain object (not null, not an array). | isPureRef, findByPointer, composeProxy |
 | `isPureRef` | `blocks/tcs-proxy/shared/model-composer.js:53` | no | True for an object whose only key is the reference key `...`. | composeProxy |

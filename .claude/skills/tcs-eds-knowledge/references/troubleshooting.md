@@ -49,7 +49,7 @@ utilities" at `b1e9c29`); items marked (observed) happened during this project.
 | Validator: "… is unchanged since the baseline (sha256)" FAIL | An Adobe `models/_*.json` was edited | Revert it; put the change in the proxy |
 | Validator: "TCS fields match the approved extensions" FAIL | Field added without a `tcsExtensions` entry (or vice versa) | Update both |
 | Validator: "every block definition file is in an approved group folder" FAIL | `_<name>.json` in a flat `blocks/<name>/` | Move it to `blocks/tcs-content/<name>/` |
-| `check:section-model` FAIL "Proxy filter = OOTB filter …" after adding a block to `section` | Risk R-11 | `block-development.md` section 4 |
+| `check:section-model` FAIL "Proxy filter = OOTB filter …" after adding a block to `section` | The id isn't appended after the OOTB-derived ids, or the order differs from governance `containers.section.components` (check 7b; R-11 resolved) | `block-development.md` section 4 |
 | "component-*.json is up to date … run npm run build:json" FAIL | Sources changed without a rebuild (the hook skips `*.model.json`, R-07) | `npm run build:json` |
 | PR check `aem-psi-check` "provide test url" (observed) | PR body lacks the test URL | Add `URL for testing: https://<branch>--tcs-eds--sradha-tcs.aem.page/` |
 

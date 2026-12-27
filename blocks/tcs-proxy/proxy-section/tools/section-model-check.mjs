@@ -239,10 +239,32 @@ async function validate() {
   const expected = ootbComponents.filter((c) => !excluded.includes(c))
     .map((c) => replacements[c] || c);
   check(
-    same(proxyComponents, expected),
+    same(proxyComponents.slice(0, expected.length), expected),
     'Proxy filter = OOTB filter with TCS proxy ids (component-governance.json), '
       + 'minus the documented exclusions (upstream-baseline.json)',
-    `expected [${expected}], found [${proxyComponents}]`,
+    `expected [${expected}], found [${proxyComponents.slice(0, expected.length)}]`,
+  );
+
+  // 7b. after the OOTB part: exactly the TCS content/container components that
+  // component-governance.json allows in sections, in its order. Never an Adobe
+  // OOTB id, a TCS proxy or a section (those have their own rules above).
+  const governed = governance.containers?.section?.components || [];
+  const additions = governed.filter((c) => !expected.includes(c));
+  const found = proxyComponents.slice(expected.length);
+  check(
+    same(found, additions),
+    'Proxy filter adds exactly the TCS components component-governance.json allows in sections, after the OOTB part',
+    `allowed [${additions}], found [${found}]`,
+  );
+  const ootbIds = Object.keys(replacements);
+  const proxyIds = Object.values(replacements);
+  const groupOf = (id) => definitions.groups.find((g) => g.components.some((c) => c.id === id))?.id;
+  const misplaced = found.filter((c) => ootbIds.includes(c) || proxyIds.includes(c)
+    || !['tcs-containers', 'tcs-content'].includes(groupOf(c)));
+  check(
+    !misplaced.length,
+    'Added section components are TCS Containers or TCS Content components (no Adobe OOTB id, proxy or section)',
+    misplaced.join(', '),
   );
   const missing = proxyComponents.filter((c) => !definitionIds.includes(c));
   check(!missing.length, 'Every component in the section filter has a definition', missing.join(', '));

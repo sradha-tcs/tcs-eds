@@ -1,0 +1,21 @@
+/*
+ * Column Break (an item of a Columns Container): the label of its column, shown
+ * in Universal Editor edit mode only, so the column can be selected. Hidden on
+ * the page and from assistive technology (display: none).
+ */
+.column-break-wrapper:has(> .column-break),
+.column-break {
+  display: none;
+}
+
+html.adobe-ue-edit .column-break-wrapper:has(> .column-break),
+html.adobe-ue-edit .column-break {
+  display: block;
+}
+
+html.adobe-ue-edit .column-break .column-break-label {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-semibold);
+}

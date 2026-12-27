@@ -96,18 +96,13 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   never `models/_section.json`) **and** to that container in
   `component-governance.json`; a new container block adds its own entry to
   `containers`.
-- **Constraint (verified 2026-12-27 on `origin/main` `e3ce502` and again on `aa80f3d`, by
-  adding a test block `teaser` that way in a throwaway copy):** the governance/proxy
-  validator passed (203/203), but `check:section-model` failed (83/84): it still requires the section
-  filter to equal Adobe's filter with proxy ids, minus `filterExclusions` in
-  `proxy-section/upstream-baseline.json`. **So a new block cannot yet be made
-  insertable in sections** (risk R-11): the README procedure and the section validator
-  disagree.
-  - Ask the user before working around it. The compliant fix is a separate, reviewed
-    change to `section-model-check.mjs` so it also accepts the TCS components that
-    `component-governance.json` allows in `section` (CORE-10). Never disable or weaken
-    the existing check. The block's code and model can be built and previewed before
-    it is insertable.
+- **Order (risk R-11, resolved in the migration round):** `check:section-model` check 7
+  requires the section filter to *start with* Adobe's filter with proxy ids, minus
+  `filterExclusions` in `proxy-section/upstream-baseline.json`. Check 7b (the agreed
+  extension, CORE-10) requires the ids after it to be exactly the governance
+  `containers.section.components` not in that list, in the same order, each a
+  `tcs-containers` or `tcs-content` component. So append a new id at the end of both
+  lists. Never disable or weaken either check.
 
 ## UE-04 Fields and naming (MUST)
 - **Rule:** Use Adobe's field types (`text`, `richtext`, `reference`, `aem-content`,
@@ -160,9 +155,9 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
 ## UE-07 Live re-decoration (MUST)
 - **Rule:** `scripts/editor-support.js` re-runs `decorateButtons`, `decorateIcons`,
   `decorateBlock`, `decorateRichtext`, `loadBlock` on edited blocks, and
-  `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections` on
-  sections. New page-level decoration added to `decorateMain` must also be added here
-  (as `decorateProxySections` was).
+  `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`,
+  `loadSections` on sections. New page-level decoration added to `decorateMain` must also
+  be added here (as `decorateProxySections` and `buildColumnsSections` were).
 - **Rule:** Decoration is idempotent (JS-09). Editor-only differences use the
   `[data-aue-resource]` check: for example animations are skipped and hidden blocks are
   faded, not removed.

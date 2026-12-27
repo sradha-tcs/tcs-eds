@@ -90,7 +90,7 @@ Open risks touched but not fixed, NOT RUN checks and how to run them.
 
 | Request | Must also |
 |---|---|
-| Create block | Model spec in the report; `BLOCK_PATHS` entry if grouped; section filter entry only once R-11 is resolved (UE-03); test page path. |
+| Create block | Model spec in the report; `BLOCK_PATHS` entry if grouped; section filter and governance entries, appended in the same order (UE-03); test page path. |
 | Modify CSS | Widths 320–1440 checked; tokens only; no specificity escalation. If the request names a device range ("tablet"), confirm which: Figma tablet is 600–1199px, but the header switches layout at 900px. |
 | Accessibility fix | Name the SC; before/after behaviour; manual verification steps. |
 | Performance optimisation | Baseline and after numbers (PERF-12). |

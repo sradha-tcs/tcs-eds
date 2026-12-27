@@ -52,7 +52,7 @@ catalog:
 
 | Change | Files |
 |---|---|
-| Allow an existing block in `section` | `filters` in `proxy-section.model.json` **and** `containers.section.components` in `component-governance.json`. Blocked today by R-11 (`block-development.md` section 4). |
+| Allow an existing block in `section` | `filters` in `proxy-section.model.json` **and** `containers.section.components` in `component-governance.json`. Append it after the existing ids, in the same order in both (`check:section-model` 7b, `block-development.md` section 4). |
 | New container block (has its own children) | its `_<name>.json` `filters` entry + `containers.<filter-id>` in `component-governance.json` (with `definition`) |
 | Remove a component from a filter | both files. Existing instances keep rendering and still need the code (`UE-08`). |
 

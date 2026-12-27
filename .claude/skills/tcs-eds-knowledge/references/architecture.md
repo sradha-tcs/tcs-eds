@@ -82,7 +82,8 @@ Full lifecycle diagram, the traced timings and the decorator rules: `decorators.
 
 `decorateMain(main)` runs, in order: `decorateIcons`, `buildAutoBlocks` (empty),
 `decorateSections` (Adobe), `decorateProxySections` (TCS,
-`blocks/tcs-proxy/proxy-section/proxy-section.js`), `decorateBlocks` (Adobe),
+`blocks/tcs-proxy/proxy-section/proxy-section.js`), `buildColumnsSections` (TCS,
+`blocks/tcs-containers/columns-container/columns-sections.js`), `decorateBlocks` (Adobe),
 `decorateButtons` (Adobe boilerplate, unchanged; verified against the baseline in round 3).
 
 ### Block loading (forked from aem.js)
@@ -130,7 +131,7 @@ re-decorates only the changed part:
 | Changed part | Functions re-run |
 |---|---|
 | Block | `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock` |
-| Section | `decorateButtons`, `decorateIcons`, `decorateRichtext`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections` |
+| Section | `decorateButtons`, `decorateIcons`, `decorateRichtext`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections` |
 | Anything it can't patch | Full page reload |
 
 Any new page-level decoration added to `decorateMain` must also be added here (`UE-07`).
@@ -178,5 +179,6 @@ These come from the coding-standards baseline (risks R-01 to R-14). The most rel
 - **R-01, R-02:** header and footer crash when the nav or footer fragment is missing.
 - **R-05:** loaders are forked from `aem.js`.
 - **R-07:** the pre-commit hook skips `*.model.json` changes.
-- **R-11:** new blocks can't yet be added to the section filter.
+- **R-11 (resolved, migration round):** new blocks can be added to the section filter;
+  `check:section-model` 7b checks them.
 - **R-13:** anchor offset is smaller than the fixed header.

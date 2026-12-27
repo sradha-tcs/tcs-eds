@@ -29,10 +29,10 @@ references/                  detailed knowledge, one topic per file
   repository-structure.md    tree, scripts, dependencies, deployment conventions
   component-governance.md    groups, allowlist, what the validator enforces
   component-catalog.md       GENERATED: every component, 28 facts each
-  function-catalog.md        GENERATED: every tcs-eds function (69 runtime, 64 build-time), 20 facts each
+  function-catalog.md        GENERATED: every tcs-eds function (109 runtime, 64 build-time), 20 facts each
   decorators.md              decoration lifecycle (traced), page/section/block decorator skills, idempotency
   utilities.md               reuse-first utility standard, inventory by category, duplication, Edge Function utilities
-  block-development.md       20-step new-block procedure, templates, R-11
+  block-development.md       20-step new-block procedure, templates, insertable in sections
   block-variations.md        the variation mechanism and procedure
   proxy-overlays.md          proxy composition, Adobe models, manifest, upgrades
   universal-editor.md        author → content → decoration mapping, fields, filters

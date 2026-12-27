@@ -58,7 +58,10 @@ CI (`.github/workflows/main.yaml`) runs `npm ci` and `npm run lint` on every pus
 - **Rule:** Multi-site: `repoless.md` REPO-06.
 
 ## TEST-05 Unit tests (MUST for new non-trivial pure logic; SHOULD otherwise)
-- **Status:** The project has no unit test framework today.
+- **Status:** Used since the migration round: `test/blocks/tcs-content/separator/separator-config.test.mjs`
+  and `test/blocks/tcs-containers/embed/embed-url.test.mjs`, run with `node --test test/`
+  (no npm script, no dependency). The repo ESLint config ignores `test/`; lint test files
+  by path with `npx eslint --no-ignore <file>`.
 - **Standard:** Use Node's built-in test runner (`node:test` + `node:assert`), which
   adds no dependency. Tests live in `test/` (already excluded from the site by
   `.hlxignore` `test/*`), mirroring the source path, and use the `.test.mjs`

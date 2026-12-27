@@ -190,7 +190,9 @@ Adding a TCS component:
 1. Put the block under its group folder (`blocks/tcs-content/<name>/_<name>.json` etc.).
 2. Add its id to the `components` of every container that should offer it, both in that
    container's filter (for example `proxy-section.model.json` for `section`) and in
-   `component-governance.json`.
+   `component-governance.json`. For `section`, append it at the end of both lists, in the
+   same order: `check:section-model` requires the filter to start with the OOTB-derived ids
+   and the rest to match governance in order (checks 7 and 7b).
 3. If it is a container, add its filter to `containers` with its own allowed children.
 4. Run `npm run build:json`.
 

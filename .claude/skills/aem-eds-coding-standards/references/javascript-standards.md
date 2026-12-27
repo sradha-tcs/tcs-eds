@@ -48,7 +48,7 @@ Docs: [Anatomy of a project](https://www.aem.live/developer/anatomy-of-a-project
 | Class names from text | `toClassName()`, `toCamelCase()` (`aem.js`) |
 | Fragment | `loadFragment(path)` (`blocks/tcs-containers/fragment/fragment.js`) |
 | Keep UE attributes | `moveInstrumentation(from, to)` (`scripts/scripts.js`) |
-| In the editor? | `document.querySelector('[data-aue-resource]')` (same test as `isEditor()` in `scripts.js`) |
+| In the editor? | `isEditor()` (`scripts.js`, exported; the `[data-aue-resource]` test) |
 - **Avoid:** Re-implementing these helpers inside blocks.
 
 ## JS-04 DOM manipulation (MUST)

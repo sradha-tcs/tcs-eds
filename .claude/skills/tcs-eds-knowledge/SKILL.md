@@ -110,8 +110,8 @@ Verified on 2026-12-27:
 - **Generated files:** `component-*.json` come from `npm run build:json`, which also runs
   both validators.
 - **Insertion is allowlisted** by `blocks/tcs-proxy/shared/component-governance.json`.
-  R-11 means a new section child currently fails `check:section-model`
-  (`references/block-development.md` section 4).
+  A new section child is appended to the section filter and governance in the same order;
+  `check:section-model` checks it (R-11 resolved, `references/block-development.md` section 4).
 - **Two section models:** `proxy-section` (new) and Adobe's `section` (existing). Both
   must keep rendering.
 
