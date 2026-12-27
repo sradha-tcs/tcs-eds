@@ -5,7 +5,7 @@
       "id": "tcs-proxy",
       "components": [
         {
-          "title": "Text",
+          "title": "Proxy Text",
           "id": "proxy-text",
           "plugins": {
             "xwalk": {
@@ -17,7 +17,7 @@
           }
         },
         {
-          "title": "Title",
+          "title": "Proxy Title",
           "id": "proxy-title",
           "plugins": {
             "xwalk": {
@@ -31,7 +31,7 @@
           }
         },
         {
-          "title": "Image",
+          "title": "Proxy Image",
           "id": "proxy-image",
           "plugins": {
             "xwalk": {
@@ -43,7 +43,7 @@
           }
         },
         {
-          "title": "Button",
+          "title": "Proxy Button",
           "id": "proxy-button",
           "plugins": {
             "xwalk": {
@@ -57,7 +57,7 @@
           }
         },
         {
-          "title": "Section",
+          "title": "Proxy Section",
           "id": "proxy-section",
           "plugins": {
             "xwalk": {

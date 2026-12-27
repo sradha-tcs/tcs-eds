@@ -2,7 +2,8 @@
   "definitions": [
     {
       "...": "../../../models/_text.json#/definitions/text",
-      "id": "proxy-text"
+      "id": "proxy-text",
+      "title": "Proxy Text"
     }
   ],
   "models": [

@@ -55,7 +55,8 @@ form:
 
 ```json
 {
-  "definitions": [ { "...": "../../../models/_button.json#/definitions/button", "id": "proxy-button" } ],
+  "definitions": [ { "...": "../../../models/_button.json#/definitions/button",
+    "id": "proxy-button", "title": "Proxy Button" } ],
   "models": [ { "id": "button", "fields": [
     { "...": "../../../models/_button.json#/models/button/fields" }
   ] } ]
@@ -67,9 +68,10 @@ form:
 - Approved TCS fields go after the reference, as literal JSON.
 - Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
   model it flows through unchanged.
-- A definition takes Adobe's definition by reference (title, resource type, template) and
-  replaces only its `id` with the TCS id. `merge-json-cli` puts the sibling `id` in place of
-  Adobe's, which is the one override the composer accepts.
+- A definition takes Adobe's definition by reference (resource type, template) and
+  replaces only its `id` and menu `title` with the TCS ones. `merge-json-cli` puts the
+  sibling keys in place of Adobe's; `id` and `title` are the only overrides the composer
+  accepts. Both are recorded in the manifest (`definitionMap`, `definitionTitles`).
 - Not allowed (the validator fails): any other object with `"..."` plus other keys. `merge-json-cli`
   does not resolve references inside them and lets the other keys silently replace Adobe's
   values. Also not allowed: glob references, references to files other than the
@@ -119,7 +121,7 @@ Authoring groups (the add-component menu), each registered only from its own fol
 
 | Group | Folder | Components today |
 |---|---|---|
-| TCS Proxy | `blocks/tcs-proxy` | Text (`proxy-text`), Title (`proxy-title`), Image (`proxy-image`), Button (`proxy-button`), Section (`proxy-section`) |
+| TCS Proxy | `blocks/tcs-proxy` | Proxy Text (`proxy-text`), Proxy Title (`proxy-title`), Proxy Image (`proxy-image`), Proxy Button (`proxy-button`), Proxy Section (`proxy-section`) |
 | TCS Containers | `blocks/tcs-containers` | Fragment (`fragment`) |
 | TCS Content | `blocks/tcs-content` | none yet (folder doesn't exist; new blocks there are picked up automatically) |
 | TCS Structure | `blocks/tcs-structure` | none: header and footer are loaded from the nav and footer pages and are not insertable |
@@ -128,11 +130,11 @@ Adobe OOTB to TCS:
 
 | Adobe OOTB (no longer registered) | Authors insert | Same resource type and model |
 |---|---|---|
-| `text` (Text) | `proxy-text` (Text, TCS Proxy) | `core/franklin/components/text/v1/text`, no model |
-| `title` (Title) | `proxy-title` (Title, TCS Proxy) | `.../title/v1/title`, `title` |
-| `image` (Image) | `proxy-image` (Image, TCS Proxy) | `.../image/v1/image`, `image` |
-| `button` (Button) | `proxy-button` (Button, TCS Proxy) | `.../button/v1/button`, `button` |
-| `section` (Section) | `proxy-section` (Section, TCS Proxy) | `.../section/v1/section`, `section` |
+| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `core/franklin/components/text/v1/text`, no model |
+| `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
+| `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
+| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../button/v1/button`, `button` |
+| `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section` |
 | page (`page-metadata`) | not insertable: page properties only | `.../page/v1/page` |
 
 Availability matrix (container: what the add menu offers):
@@ -151,7 +153,8 @@ Rules the validator enforces:
   registered or offered by any filter. Each one is offered only as its TCS proxy in
   TCS Proxy.
 - One entry per component: no two definitions share a resource type, block name and
-  model, and no two share a title (such as "Button" and "TCS Button").
+  model, and no two share a title, ignoring a "TCS" or "Proxy" prefix (such as "Button"
+  and "Proxy Button").
 - Every filter is in the allowlist and offers exactly the allowed components. A new
   container block fails the build until its filter is added to `containers`.
 - Hierarchy:
@@ -263,5 +266,5 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
 | Text | Inline rich-text editing works. Bold, italic, lists and links persist and render as before. |
 | Title | Title and Title Type are shown. h1–h6 render as real headings, with ids and styles unchanged. |
 | Page | Page properties show Title, Description and Keywords. `<title>`, `description` and `keywords` meta persist and publish as before. |
-| Governance | Main offers only Section. Section offers Text, Title, Image, Button and Fragment, all TCS. Searching "Button", "Image", "Text" or "Title" finds one entry each, in TCS Proxy. Page is not in any add menu. Existing content stays editable and can still be moved, copied and deleted. |
+| Governance | Main offers only Section. Section offers Text, Title, Image, Button and Fragment, all TCS. Searching "Button", "Image", "Text" or "Title" finds one entry each, "Proxy …" in TCS Proxy. Page is not in any add menu. Existing content stays editable and can still be moved, copied and deleted. |
 | General | One entry per component in the add menu. No console errors. The generated component files are unchanged unless a TCS extension was added. No new requests on page load. |

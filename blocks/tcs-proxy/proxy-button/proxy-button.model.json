@@ -2,7 +2,8 @@
   "definitions": [
     {
       "...": "../../../models/_button.json#/definitions/button",
-      "id": "proxy-button"
+      "id": "proxy-button",
+      "title": "Proxy Button"
     }
   ],
   "models": [

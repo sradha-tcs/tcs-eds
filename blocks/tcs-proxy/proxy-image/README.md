@@ -39,9 +39,9 @@ pipeline; use `createOptimizedPicture()` from `scripts/aem.js` if markup must be
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/models`
 in place of Adobe's file (same position, so the generated file order is unchanged).
 
-Authors insert it as **`proxy-image`** (group TCS Proxy): `models/_component-definition.json`
+Authors insert it as **Proxy Image** (`proxy-image`, group TCS Proxy): `models/_component-definition.json`
 references `../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/definitions`. That is
-Adobe's `image` definition by reference with only the id changed, so it creates the same
+Adobe's `image` definition by reference with only the id and menu title changed, so it creates the same
 resource type and template as before. Adobe's `image` definition is no longer registered.
 The section filter offers `proxy-image` (see `../shared/README.md`, Component governance). The model id
 stays `image`, so authored content keeps its model.

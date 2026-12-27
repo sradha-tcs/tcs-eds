@@ -246,8 +246,10 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
     adobeDefinitions.filter((definition) => map[definition.id]).forEach((definition) => {
       const id = map[definition.id];
       const effective = effectiveDefinitions.find((item) => item.id === id);
-      const changed = effective ? Object.keys({ ...definition, ...effective }).filter((name) => name !== 'id' && !same(definition[name], effective[name])) : ['missing'];
-      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id changed (title, resource type, template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.join(', '));
+      const title = (entry.definitionTitles || {})[id] || definition.title;
+      const changed = effective ? Object.keys({ ...definition, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(definition[name], effective[name])) : ['missing'];
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id and title changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.join(', '));
+      report.check(`${label} definition "${id}" is titled "${title}" (manifest)`, effective && effective.title === title, effective ? `"${effective.title}"` : '');
     });
   } else if ((doc.definitions || []).length) {
     report.check(`${label} proxy defines no definitions`, false, 'add "definitions" to registers in the manifest');
@@ -356,9 +358,9 @@ export function checkGovernance(report, {
   const signatures = definitions.map((definition) => JSON.stringify([pageOf(definition).resourceType, pageOf(definition).template?.name || null, pageOf(definition).template?.model || null]));
   const duplicates = definitions.filter((definition, index) => signatures.indexOf(signatures[index]) !== index).map((definition) => definition.id);
   report.check(`${label} no two entries insert the same component (resource type, block name, model)`, !duplicates.length, duplicates.join(', '));
-  const titles = definitions.map((definition) => (definition.title || '').toLowerCase().replace(/^tcs\s+/, ''));
+  const titles = definitions.map((definition) => (definition.title || '').toLowerCase().replace(/^(tcs|proxy)\s+/, ''));
   const sameTitles = definitions.filter((definition, index) => titles.indexOf(titles[index]) !== index).map((definition) => definition.title);
-  report.check(`${label} no two entries share a title (e.g. "Button" and "TCS Button")`, !sameTitles.length, sameTitles.join(', '));
+  report.check(`${label} no two entries share a title (e.g. "Button" and "Proxy Button")`, !sameTitles.length, sameTitles.join(', '));
 
   // allowlist: every container and exactly its approved children
   report.check(`${label} every container filter is in the allowlist`, same(filters.map((filter) => filter.id).sort(), [...containerIds].sort()), `filters [${filters.map((filter) => filter.id).join(', ')}], allowlist [${containerIds.join(', ')}]`);

@@ -44,9 +44,9 @@ manifest. Prefer classes that `styles/global.css` already themes. Add
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models`
 in place of Adobe's file (same position, so the generated file order is unchanged).
 
-Authors insert it as **`proxy-button`** (group TCS Proxy): `models/_component-definition.json`
+Authors insert it as **Proxy Button** (`proxy-button`, group TCS Proxy): `models/_component-definition.json`
 references `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/definitions`. That is
-Adobe's `button` definition by reference with only the id changed, so it creates the same
+Adobe's `button` definition by reference with only the id and menu title changed, so it creates the same
 resource type and template as before. Adobe's `button` definition is no longer registered.
 The section filter offers `proxy-button` (see `../shared/README.md`, Component governance). The model id
 stays `button`, so authored content keeps its model.
