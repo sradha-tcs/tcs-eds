@@ -1,9 +1,11 @@
 # Knowledge-base validation report
 
-Two rounds:
+Three rounds:
 - **Round 1** (scenarios 1–7): the static frontend knowledge.
 - **Round 2** (scenarios R2-1 to R2-8, plus the composition run D2): the two-repository,
   Edge Function, crawlability and accessibility extension.
+- **Round 3** (scenarios R3-1 to R3-8): decorators, the page lifecycle and shared
+  utilities.
 
 ## Round 1
 
@@ -350,6 +352,189 @@ See the final run in the implementation summary. Commands:
 - `npm run lint`;
 - `npm run build:json`.
 
+## Round 3: decorators, lifecycle and shared utilities
+
+- **Validated:** 2026-12-27.
+  - `tcs-eds` `main` at `b1e9c29`, on local branch `feature/kb-decorators-utilities`
+    (uncommitted).
+  - `tcs-edge-function` `main` at `a84074d`, read-only clone; `git status` clean after
+    every scenario (no edge code was needed in this round).
+- **Method:**
+  - All scenario code ran in a throwaway copy of `tcs-eds` outside the project, served by
+    the AEM CLI with local `drafts/` pages.
+  - Browser checks used Playwright at 1280 px: a `MutationObserver` and resource timing
+    for the lifecycle trace, then DOM, computed-style and request checks.
+  - Nothing was deployed, pushed or published. No AEM, DA or EDS content was changed.
+- **Test pages (copy only):**
+  - `r3`: default content, a fragment, an `image-left` teaser with an anchor and an
+    animation, and invalid section metadata;
+  - `r3-dyn`: a composed and a fallback dynamic listing, an empty fragment, two teasers;
+  - `r3-dup` / `r3-anchorfrag`: a page section and a fragment section with the same
+    anchor.
+
+### Summary
+
+| # | Scenario | Skill references used | Result |
+|---|---|---|---|
+| R3-1 | New block decorator (Teaser) | `decorators.md` section 4, `block-development.md` | **PASS** |
+| R3-2 | Block variation: decorator unchanged | `block-variations.md` Q7, `decorators.md` section 4 | **PASS** |
+| R3-3 | Section decorator change (theme `color-scheme`) | `section-development.md` 5a, `decorators.md` section 3 | **PASS** |
+| R3-4 | Idempotency (second run, editor-style fresh copy) | `decorators.md` section 5 | **PASS** for the core decorators; 2 findings, 1 new defect (G-22) |
+| R3-5 | Shared utility instead of a duplicate | `utilities.md` sections 1, 5, 7 | **PASS**; 1 generator defect found and fixed |
+| R3-6 | Missing or invalid authored content | `decorators.md` section 4 rules | **PASS** |
+| R3-7 | Decorator on Edge-composed HTML | `decorators.md` section 7, `utilities.md` section 6 | **PASS** (0 requests from the decorator) |
+| R3-8 | Crawlability of decorated content | `decorators.md` section 6, `ai-crawlability.md` | **PASS** for page content; G-12 confirmed for the fragment; G-23 new |
+
+### R3-1: new block decorator (Teaser)
+
+- **Change (copy):** `blocks/tcs-content/teaser/` from the `block-development.md`
+  template, registered in `BLOCK_PATHS`.
+- **Lifecycle trace (r3, 1280 px), milliseconds after navigation start:**
+
+| Time | Event |
+|---|---|
+| 72–73 | `aem.js`, `scripts.js`, `styles.css` requested |
+| 90–134 | CSS `@import`s, `proxy-section.js`, `section-config.js` |
+| 166 | `decorateMain` finished (synchronous), `body.appear`, section 1 loaded |
+| 167 | `fonts.css` (viewport ≥ 900 px) |
+| 168 | header and fragment CSS/JS requested |
+| 182 | fragment and nav `.plain.html` fetched |
+| 189–193 | blocks loaded one after another, in document order |
+| 194 | footer and `lazy-styles.css` requested |
+| 408 / 426 | footer / header `data-block-status="loaded"` |
+| 3195 | `delayed.js` |
+
+- **Decorated DOM:** section 1 `fixed-width`; the teaser has `id="anchor-teaser-one"`
+  (block anchor) and `animate-ready`; buttons get primary/secondary/accent classes; the
+  inline link keeps its `title`.
+- **Checks (copy):** eslint and stylelint exit 0; `build:json` 203/203 and 84/84.
+
+### R3-2: block variation, decorator unchanged
+
+- **Change (copy):** CSS only. `.teaser.image-left` is a two-column grid from `37.5rem`.
+  `teaser.js` was not changed.
+- **Result (1280 px):** `image-left` computes `display: grid` with columns
+  `365.328px 730.672px`; the default teaser computes `display: block`.
+
+### R3-3: section decorator change (theme `color-scheme`)
+
+- **Change (copy):** `color-scheme: light` on `.theme-light` and `color-scheme: dark` on
+  `.theme-dark, main .section.dark` in `styles/global.css`. No JavaScript change; the
+  classes come from `decorateProxySections`.
+- **Result:**
+
+| Section | Classes | `color-scheme` | `color` |
+|---|---|---|---|
+| Default (no metadata) | `section fixed-width` | `normal` | `rgb(12, 12, 12)` |
+| Dark | `section full-width theme-dark bg-dark-panel rounded-edge …` | `dark` | `rgb(255, 255, 255)` |
+| Fragment section inside the dark section | `section fixed-width` (no theme class) | `dark` (inherited) | `rgb(255, 255, 255)` |
+| Light, with invalid values that fell back | `section fixed-width theme-light bg-light-panel has-background-image …` | `light` | `rgb(12, 12, 12)` |
+
+- Invalid values gave three console warnings (Content Width `huge`, Style Mode
+  `purple`, duplicate anchor `our-services`) and fell back to the approved defaults.
+  The background-image layer is `aria-hidden`.
+- **Checks (copy):** stylelint exit 0.
+
+### R3-4: idempotency
+
+**Second run on an already-decorated page.** For each item: was the DOM unchanged, and
+were extra requests made?
+
+| Run a second time | DOM unchanged | Extra requests |
+|---|---|---|
+| `decorateIcons`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `decorateButtons`, `decorateMain` | yes | none |
+| `loadBlock` / `loadSections` on every block (status guard) | yes | none |
+| Teaser `decorate` called directly | yes | none |
+| Fragment `decorate` called directly | **no**: the fragment loads the first link of the content it already loaded (`/drafts/r3`), so the page is loaded into itself | 2 fetches |
+| Header `decorate` called directly | yes | none; adds one more `matchMedia` listener (`closeOnEscape` is a named function, so it is not duplicated) |
+| CSS | no duplicate `<link>` elements | none |
+
+**Editor-style fresh copy.** The authored teaser was re-parsed from `.plain.html`, then run
+through `decorateButtons`, `decorateIcons`, `decorateBlock` and `loadBlock` (the
+`editor-support.js` sequence). The result was the same DOM as the original (ignoring the
+animation delay), with the same `id`, and no duplicate ids once the old element was
+removed.
+
+**New defect G-22.** A fragment section with the same Anchor Name as a page section
+produces a duplicate `id` (`#contact` twice). Cause: the duplicate-anchor check in the
+section decorator only sees the detached fragment `main`. This is documented in
+`section-development.md` (known issues) and `decorators.md` section 5. It is not fixed:
+fixing it is a code change.
+
+### R3-5: shared utility instead of a duplicate
+
+- **Found by the KB:** header and footer duplicate the metadata→fragment-path logic
+  (`utilities.md` section 5).
+- **Change (copy):** `blocks/tcs-containers/fragment/fragment-path.js`, a pure default
+  export `resolveFragmentPath(metaValue, fallback, base)`, now used by header and footer.
+  Test file: `test/blocks/tcs-containers/fragment/fragment-path.test.mjs`.
+- **Results:**
+  - `node --test`: 4/4 pass;
+  - eslint exit 0;
+  - header (`nav .nav-brand` present) and footer both `loaded`; no page errors.
+- **Function catalog on the copy:** the new function is listed with its source line, and
+  header and footer `decorate` list it under row 10 (Dependencies).
+- **Defects found in the generator and fixed in the KB:**
+  1. The JSDoc description ran into the `@example` lines. It now ends at the first tag.
+  2. Exit code 1 on the copy: the `function-notes.json` stale-entry guard reported 4
+     notes for files the older copy does not have (`lint-score.mjs`, `pre-commit.mjs`).
+     That is the guard working as designed, not a defect.
+
+### R3-6: missing or invalid authored content
+
+| Case | Result |
+|---|---|
+| Teaser with one plain-text row | `loaded`, no error |
+| Empty teaser | `loaded`, no error |
+| Empty fragment block (`<div class="fragment"></div>`) | `loaded`, empty, no request, no error |
+| Invalid section metadata | approved defaults plus a console warning (R3-3) |
+| Page errors during the run | 0 |
+
+### R3-7: decorator on Edge-composed HTML
+
+- **Change (copy):** the round-2 `dynamic-listing` block. Page `r3-dyn` holds one block
+  with `data-ef-status="rendered"` and a list of 2 articles, and one fallback block
+  (`source-events`).
+- **Result:**
+  - The rendered block gets `is-live` with 2 `.dynamic-listing-item`.
+  - The fallback block gets `is-fallback` and keeps the authored text.
+  - Running `loadBlock` again on all 5 blocks left `main` unchanged.
+  - Requests other than code and icons: only the nav and footer fragments (header and
+    footer). The listing decorator made **0** requests.
+  - `tcs-edge-function` clone: `git status` clean.
+
+### R3-8: crawlability of decorated content (raw HTML, no JavaScript)
+
+| Page | In the initial HTML | Not in it |
+|---|---|---|
+| `r3` | the `h1` and the authored page content | the fragment's content: only the `r3-fragment` link path is there (G-12) |
+| `r3-dyn` | the `h1`, the composed listing (`First item`), the fallback text, and the teaser text | – |
+
+- Decorators add classes, ids and wrappers only; no public text is created by JavaScript
+  in any block tested.
+- `main--tcs-eds--sradha-tcs.aem.page/`: 200.
+- `main--tcs-eds--sradha-tcs.aem.live/`: **401** `x-error: access-not-allowed` (new
+  G-23). In round 2 it answered 200.
+- `aem.page/sitemap.xml` still lists `https://undefined/…`, although `helix-sitemap.yaml`
+  now sets `origin` (b1e9c29). Whether the sitemap is regenerated after that change is
+  NOT VERIFIED (G-15).
+
+### Knowledge-base self-check (round 3)
+
+Commands (results in the implementation summary):
+- `generate-function-catalog.mjs --check`;
+- `generate-catalog.mjs --check`;
+- `check-knowledge.mjs`, with and without `TCS_EDGE_FUNCTION_DIR`;
+- `npx eslint --no-ignore` on the KB scripts;
+- `npm run lint`;
+- `npm run build:json`.
+
+**NOT RUN:**
+- Universal Editor (branch not pushed, CORE-12);
+- the edit cycle in the real editor, which was simulated with a fresh copy (R3-4);
+- PageSpeed Insights;
+- deployed Edge Functions (G-13).
+
 ## Outstanding gaps and dependencies
 
 | # | Item | Status | Owner / dependency |
@@ -368,10 +553,15 @@ See the final run in the implementation summary. Commands:
 | G-12 | Header, footer and fragment content not in the initial HTML | Open (crawl baseline) | Edge stitching of nav/footer + header/footer change in `tcs-eds` |
 | G-13 | No production domain / Adobe Managed CDN; Edge Functions entitlement and config pipeline for `p220207` unverified | **Blocks** deployed composition and production crawler checks | Platform / Adobe admin (`dynamic-edge-functions.md` section 8) |
 | G-14 | Canonical points to `*.aem.live` | Open; re-check after G-13 | Config |
-| G-15 | Sitemap host `undefined`; fragment pages in the index | Open | Production host + `helix-query.yaml` exclude (approval) |
+| G-15 | Sitemap host `undefined`; fragment pages in the index | Open. `helix-sitemap.yaml` sets `origin` since b1e9c29, but `aem.page/sitemap.xml` still lists `https://undefined/` (round 3); regeneration NOT VERIFIED | Production host + `helix-query.yaml` exclude (approval) |
 | G-16 | Home page has two `h1`; placeholder title and description | Open | Authors |
 | G-17 | No structured data | Open | Architect decision |
 | G-18 | `edgeFunctions.yaml` schema: `functions:` (boilerplate) vs `services:` (newer Adobe examples) | NOT VERIFIED | Check the Experience League schema before the first deploy |
 | G-19 | Coding standards `ARCH-01` exception wording vs AD-01 | Alignment recommended | Separate change to the coding standards Skill |
 | G-20 | Real IdP token validation for private routes | NOT RUN | IdP details |
 | G-21 | No skip link | Recommendation | `tcs-eds` header change |
+| G-22 | Duplicate `id` when a fragment section and a page section share an Anchor Name (the check only sees the fragment) | Open, reproduced (R3-4) | `tcs-eds` change to `proxy-section.js` (approval) |
+| G-23 | `main--tcs-eds--sradha-tcs.aem.live` answers 401 `access-not-allowed`; `aem.page` answers 200 | Open (R3-8); cause NOT VERIFIED (site access settings?) | Site administrator |
+| G-24 | Fragment and header `decorate` are not idempotent if called directly; the `loadBlock` status guard is the only protection | Documented (`decorators.md` section 5) | Optional guards in a separate change |
+| G-25 | Duplicated helpers: header/footer fragment path; build-time `same`, `rawUrl`, `fetchText`, `SUPPORTED_COMPONENTS` in two validators | Documented (`utilities.md` section 5); a fix shown in R3-5 (copy only) | Refactor with approval |
+| G-26 | Shared runtime helper location `scripts/dom-helpers.js` is a proposal | Not agreed | Architect decision |

@@ -34,7 +34,14 @@
 
 Other measured findings:
 - `/sitemap.xml` lists `https://undefined/…` URLs, because no production host is
-  configured.
+  configured. Commit `b1e9c29` added `origin: https://main--tcs-eds--sradha-tcs.aem.live`
+  to `helix-sitemap.yaml`, but the `*.aem.page` sitemap still showed `https://undefined/`
+  on 2026-12-27 (whether it needs regenerating is NOT VERIFIED). That origin is a `noindex`
+  host: the production domain must replace it before launch.
+- On 2026-12-27 `*.aem.live` answered `401` (`x-error: access-not-allowed`) for the home
+  page and the sitemap, while `*.aem.page` still answered `200`. The reason (site
+  authentication turned on?) is NOT VERIFIED. The Edge Function prototype fetches
+  `aem.live`, so composition needs credentials or a public origin (G-23).
 - The sitemap includes the nav and footer fragment pages (`/references/…`); fix it with an
   `exclude` in `helix-query.yaml` (G-15).
 - The page title and description are boilerplate placeholders (content).

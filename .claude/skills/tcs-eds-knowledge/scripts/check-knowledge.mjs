@@ -7,7 +7,8 @@
  *   node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs
  *
  * Fails (exit 1) when the knowledge base no longer matches the repository:
- *   1. references/component-catalog.md is out of date (generate-catalog.mjs --check)
+ *   1. references/component-catalog.md or references/function-catalog.md is out of date
+ *      (generate-catalog.mjs --check, generate-function-catalog.mjs --check)
  *   2. a repository path written in backticks doesn't exist
  *      (placeholders such as <name>, globs and documented future paths are skipped)
  *   3. an `npm run <script>` mentioned doesn't exist in package.json
@@ -36,6 +37,8 @@ const EXPECTED_MISSING = [
   /teaser/, // the hypothetical example block
   /^drafts\/?/, /^tests?\/?/, /^paths\.json$/, // documented as not present
   /^\/references\//, // AEM page paths, not files
+  /^scripts\/dom-helpers\.js$/, // proposed shared module (utilities.md section 4), not agreed
+  /^blocks\/tcs-containers\/fragment\/fragment-path\.js$/, // validation copy only (R3-5)
 ];
 const PATH_START = /^(\.github|\.husky|\.claude|\.migration|blocks|models|scripts|styles|fonts|icons|tools|well-known|references|templates|agents|\.\.)\//;
 const ROOT_FILES = /^(\.eslintrc\.js|\.eslintignore|\.stylelintrc\.json|\.hlxignore|\.editorconfig|\.renovaterc\.json|AGENTS\.md|CLAUDE\.md|head\.html|404\.html|fstab\.yaml|xwalk\.json|helix-query\.yaml|helix-sitemap\.yaml|package\.json|component-(models|definition|filters)\.json|SKILL\.md|README\.md|CHANGELOG\.md|VALIDATION-REPORT\.md)$/;
@@ -61,17 +64,22 @@ const npmScripts = new Set(Object.keys(JSON.parse(readFileSync(join(root, 'packa
 // 1. catalog
 const catalog = spawnSync('node', [join(here, 'generate-catalog.mjs'), '--check'], { encoding: 'utf-8' });
 check(catalog.status === 0, 'component catalog is up to date', catalog.stdout.trim());
+const functionCatalog = spawnSync('node', [join(here, 'generate-function-catalog.mjs'), '--check'], { encoding: 'utf-8' });
+check(functionCatalog.status === 0, 'function catalog is up to date', functionCatalog.stdout.trim());
 
 /** Resolves a path mentioned in a file of this Skill. */
 function pathExists(mention, file) {
   const clean = mention.replace(/[#?].*$/, '').replace(/[),.:;]+$/, '');
+  // `file:line` (function-catalog.md): the file must exist and have that many lines
+  const [, path, line] = clean.match(/^(.*?)(?::(\d+))?$/);
   const candidates = [
-    resolve(root, clean),
-    resolve(dirname(file), clean),
-    resolve(skillDir, clean),
-    resolve(standardsDir, clean),
+    resolve(root, path),
+    resolve(dirname(file), path),
+    resolve(skillDir, path),
+    resolve(standardsDir, path),
   ];
-  return candidates.some((candidate) => existsSync(candidate));
+  return candidates.some((candidate) => existsSync(candidate)
+    && (!line || readFileSync(candidate, 'utf-8').split('\n').length >= Number(line)));
 }
 
 // a local clone of sradha-tcs/tcs-edge-function, optional

@@ -16,14 +16,14 @@ Steps 2, 3 and 17 come from decision AD-01 (`repository-boundaries.md`).
 | 1 | Understand the requirement | Get the design (Figma frame), the content and its behaviour. Write down what authors must be able to change. |
 | 2 | Classify | Static, dynamic public or dynamic private (`templates/static-dynamic-decision.md`). Record it in the report. |
 | 3 | Select the repository | Static → everything in `tcs-eds`. Dynamic → presentation here, data and server-side HTML in `tcs-edge-function` (`html-stitching.md`). |
-| 4 | Reuse first | Check `component-catalog.md`. Ask: can a styled Proxy Section with default content (text, title, image, button) do it (`ARCH-06`)? Can an option on an existing block do it (`block-variations.md`)? Create a block only when neither works. |
+| 4 | Reuse first | Check `component-catalog.md`. Ask: can a styled Proxy Section with default content (text, title, image, button) do it (`ARCH-06`)? Can an option on an existing block do it (`block-variations.md`)? Create a block only when neither works. Then check what the page decorators already do for you (buttons, icons, block options: `decorators.md` section 4.1) and which helpers exist (`utilities.md` section 2). |
 | 5 | Choose the group | Content blocks: `blocks/tcs-content/<name>/`. Blocks that hold other components: `blocks/tcs-containers/`. Page structure (not insertable): `blocks/tcs-structure/`. Never `blocks/tcs-proxy/` (proxies only) and never flat `blocks/<name>/` (the validator rejects it). |
 | 6 | Content structure | Decide the rows and cells the block receives (`UE-02`). Every model field becomes one cell unless fields are grouped (`group_field`) or collapsed (suffixes `Title`, `Type`, `MimeType`, `Alt`, `Text`). Max 4 cells (`xwalk/max-cells`); the shared `classes_*` block options count as one. Don't end a stand-alone field name in a collapsing suffix (`no-orphan-collapsible-fields`, `universal-editor.md` section 3). Repeating items need a container plus an item model (`UE-05`). |
 | 7 | Authoring properties | The smallest set of fields, with clear labels, descriptions and defaults. Use Adobe naming (`image` + `imageAlt`, `link` + `linkText`, `title` + `titleType`, `classes` for options). Mark fields `required` only if the block can't render without them. |
 | 8 | Model file | `blocks/tcs-content/<name>/_<name>.json` with `definitions`, `models`, `filters` (template in section 2). Add the shared Additional properties tab after the block's own fields. |
 | 9 | Registration | Automatic for the model and the definition: the globs in `models/_component-models.json` and `models/_component-definition.json` pick up `_*.json` in group folders. **Runtime loading is not automatic:** add `<name>: 'tcs-content/<name>'` to `BLOCK_PATHS` in `scripts/scripts.js`. |
 | 10 | Allowed-child filters | To make the block insertable, add its id to the parent container's filter **and** to `component-governance.json`. For `section` this hits R-11 (section 4). A container block adds its own filter plus a `containers` entry. |
-| 11 | Decoration | `blocks/tcs-content/<name>/<name>.js` default export `decorate(block)`. Read rows and cells, add classes, keep authored nodes, and call `moveInstrumentation` when you replace an element (section 3). |
+| 11 | Decoration | `blocks/tcs-content/<name>/<name>.js` default export `decorate(block)`. Read rows and cells, add classes, keep authored nodes, and call `moveInstrumentation` when you replace an element (section 3). Follow the ten steps and rules in `decorators.md` section 4; `decorate` runs once per element, on a fresh copy in the editor (`decorators.md` section 5). |
 | 12 | Block CSS | `<name>.css`, every selector scoped under `.<name>` (never `.<name>-container`/`-wrapper`, which belong to sections). Always create the file, even if it's empty: `loadBlock` requests it. |
 | 13 | Design tokens | Use the semantic tokens from `styles/global.css` (`css-design-system.md`). No hex values, px font sizes or literal spacing. |
 | 14 | Responsive | Mobile first; `@media (width >= 37.5rem)` and `(width >= 75rem)`. Test at 320, 600, 900, 1200 and 1440 px. Inside Full Width sections use `.content-layout` to align with Fixed Width content. |
@@ -121,6 +121,14 @@ const BLOCK_PATHS = {
   data is missing (`ARCH-11`).
 - Images: `createOptimizedPicture(src, alt, eager, breakpoints)` from `aem.js`, as
   `proxy-section.js` uses for background images.
+- Before `decorate` runs, `decorateButtons` has already turned bold/italic links in the
+  block into `a.button` inside `p.button-wrapper`, and `wrapTextNodes` has wrapped bare
+  text in `<p>`. Plan the content contract with that in mind.
+- Block-only helpers stay module-private in the block file; shared ones follow
+  `utilities.md` section 4.
+- Verified in round 3: the Teaser template above decorates once, survives a second call
+  unchanged, and handles a block with one plain-text row or no rows without errors
+  (validation R3-1, R3-4, R3-6).
 
 ## 4. Making a new block insertable in sections (risk R-11)
 

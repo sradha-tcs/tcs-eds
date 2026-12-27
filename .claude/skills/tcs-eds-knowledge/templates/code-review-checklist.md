@@ -23,7 +23,10 @@ Use with the coding standards `references/code-review.md` (REV rules). Cite rule
 
 ## Code quality
 - [ ] Optional content guarded; failures leave content visible (`ARCH-11`).
-- [ ] Decoration idempotent.
+- [ ] Decoration idempotent: page/section decorators safe to run twice; block `decorate` works on a fresh copy and is only called through `loadBlock` (`JS-09`, `references/decorators.md` section 5).
+- [ ] No duplicate helper: existing utilities reused (`JS-03`, `references/utilities.md`); a new one has a documented reason, a contract and a test (`TEST-05`).
+- [ ] No duplicate listeners, observers, ids or requests; window/document listeners can be removed (`JS-05`, `JS-08`).
+- [ ] Function catalog regenerated and `function-notes.json` updated for changed functions.
 - [ ] CSS scoped, tokens only, rem, mobile-first; no `-container`/`-wrapper` block classes.
 - [ ] Accessibility: semantics, keyboard, focus, contrast in both themes, reduced motion (`CORE-06`).
 - [ ] No secrets; external HTML sanitised (`CORE-13`).

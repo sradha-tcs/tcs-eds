@@ -92,8 +92,19 @@ a section has the TCS fields. Moving old sections to the new dialog means changi
      `background-color`, the widths 320/600/900/1200/1440, `#anchor` navigation under the
      header, and the console warnings.
 
+## 5a. How the decorator works
+
+The section decorator's contract (how properties are read, mapped to classes, inherited by
+nested blocks, made unique as anchors and protected against repeated decoration) is in
+`decorators.md` section 3. Every function of `proxy-section.js` and `section-config.js`,
+with its side effects: `function-catalog.md`.
+
 ## 6. Known issues
 
 - R-13: heading `scroll-margin-top` is smaller than the 4rem mobile header. Section anchors
   use `--sticky-header-offset`.
 - Light Mode None keeps light text colours. Use it only on light page backgrounds.
+- G-22: a fragment section whose Anchor Name equals a page section's gets the same `id`
+  (verified in round 3). The fragment is decorated before it is inserted, so
+  `decorateAnchor` checks uniqueness inside the fragment only. Not fixed; a code change
+  needs approval.

@@ -5,25 +5,25 @@
 - Every name, path and command below exists in the repositories (checked by
   `scripts/check-knowledge.mjs`).
 - **Verified:** 2026-12-27.
-  - `tcs-eds` at `1b4a531`;
+  - `tcs-eds` at `1b4a531` (decorators and utilities at `b1e9c29`);
   - `tcs-edge-function` at `a84074d`.
 
 ## 1. Reading path by role
 
 | Role | Read first | Then |
 |---|---|---|
-| New developer | `architecture.md`, `repository-boundaries.md`, `repository-structure.md`, `static-eds-native-html.md` | `block-development.md`, `css-design-system.md`, exercises 1–3 and 7 |
-| Senior developer | `architecture.md`, `proxy-overlays.md`, `universal-editor.md`, `dynamic-edge-functions.md` | coding standards `references/code-review.md`, all exercises |
+| New developer | `architecture.md`, `repository-boundaries.md`, `repository-structure.md`, `static-eds-native-html.md`, `decorators.md` section 1 | `block-development.md`, `css-design-system.md`, `utilities.md` section 2, exercises 1–3, 7 and 9 |
+| Senior developer | `architecture.md`, `proxy-overlays.md`, `universal-editor.md`, `dynamic-edge-functions.md`, `decorators.md`, `utilities.md` | coding standards `references/code-review.md`, all exercises |
 | Technical lead | `repository-boundaries.md`, `component-governance.md`, `testing.md`, `knowledge-maintenance.md` | open gaps in `VALIDATION-REPORT.md`, coding standards `project-baseline.md` |
 | Solution architect | `architecture.md` section 1.1, `html-stitching.md`, `ai-crawlability.md`, `dynamic-edge-functions.md` section 8 | `VALIDATION-REPORT.md` (prerequisites, gaps G-11 to G-17) |
-| AI coding agent | `SKILL.md` (this Skill), then the coding standards `SKILL.md` | only the references the task needs; always `templates/static-dynamic-decision.md` first |
+| AI coding agent | `SKILL.md` (this Skill), then the coding standards `SKILL.md` | only the references the task needs; always `templates/static-dynamic-decision.md` first; `function-catalog.md` before writing any function |
 
 ## 2. Topics and where they are
 
 | # | Topic | Reference |
 |---|---|---|
 | 1 | Project architecture | `architecture.md` |
-| 2 | Repository setup | section 3 below; `repository-structure.md` |
+| 2 | Repository setup | section 4 below; `repository-structure.md` |
 | 3 | Static/dynamic decision | `repository-boundaries.md`, `templates/static-dynamic-decision.md` |
 | 4 | EDS native HTML | `static-eds-native-html.md` |
 | 5 | Universal Editor | `universal-editor.md` |
@@ -37,9 +37,11 @@
 | 13 | CSS standards | `css-design-system.md` |
 | 14 | Testing | `testing.md` |
 | 15 | Code review | `templates/code-review-checklist.md` |
-| 16 | Approval workflow | section 5 below |
+| 16 | Approval workflow | section 6 below |
+| 17 | Decorators and the decoration lifecycle | `decorators.md`, `function-catalog.md` |
+| 18 | Shared utilities | `utilities.md`, `function-catalog.md` |
 
-## 3. Essentials in twelve points
+## 3. Essentials in fourteen points
 
 1. **Two repositories.**
    - `tcs-eds`: static presentation.
@@ -65,6 +67,12 @@
 11. **WCAG 2.2 AA** for all UI and all generated HTML (`accessibility.md`).
 12. **Approval.** Nothing is committed, pushed, merged, deployed, previewed or published
     without explicit approval.
+13. **Decorators enhance, never replace.** Page decorators (`decorateMain`) and section
+    decorators run on every page, fragment and editor update and are idempotent. A block's
+    `decorate` runs once per element through `loadBlock()`; never call it directly
+    (`decorators.md`).
+14. **Reuse before creating.** Look up `function-catalog.md` and `utilities.md` before
+    writing a helper; a new one needs a reason, a contract and a test (`utilities.md`).
 
 ## 4. Setup
 
@@ -193,6 +201,37 @@ know why `*.aem.live` is `noindex`.
 With author access, open `/content/tcs-eds/index.html` in Universal Editor, select a
 section, and compare its dialog with `component-models.json` (`section` or
 `proxy-section`). Change nothing. Without access, mark it **NOT RUN**.
+
+### Exercise 9: Trace the decoration lifecycle
+
+1. Read `decorators.md` section 1 and find each step in `scripts/scripts.js`.
+2. Make a local draft page (`drafts/`, served with `--html-folder drafts`) with three
+   sections: default content with a bold link; a section with `section-metadata`
+   (`stylemode` `dark`, `id` `Our Services!`) holding a Fragment block; a section with an
+   invalid `contentwidth`.
+3. Load it and, in the network panel, put the requests in order: `scripts.js`,
+   `proxy-section.js`, the fragment CSS and JS, the fragment and nav fetches, `delayed.js`.
+4. Check the results: the bold link is `a.button.primary` in `p.button-wrapper`; the dark
+   section has `theme-dark bg-dark-canvas` and `id="our-services"`; the invalid width fell
+   back to `fixed-width` with a console warning.
+5. Run snippet 2 of `testing.md` section 9: the second run changes nothing.
+
+**Done when** you can say which function runs first, which runs per section and per
+block, when block CSS loads, and why `decorate` must not be called directly.
+
+### Exercise 10: Write a shared utility with a unit test
+
+1. Search `function-catalog.md` and `utilities.md` section 2 for an existing helper first.
+2. In a scratch copy, write a pure helper in a Node-importable module (the
+   `section-config.js` pattern), with the JSDoc template from `utilities.md` section 3.
+   Example: `resolveFragmentPath(metaValue, fallback)` for the duplicated header and footer
+   logic (`utilities.md` section 5).
+3. Write `test/<same path>.test.mjs` with `node:test`: normal input, empty input, an
+   invalid URL, a protocol-relative URL. Run `node --test <file>`.
+4. Run `generate-function-catalog.mjs --stdout` and find your function and its consumers.
+
+**Done when** the tests pass, the function has a documented contract, and you can explain
+why it isn't under `blocks/tcs-proxy/shared/`.
 
 ## 6. Code review and approval
 

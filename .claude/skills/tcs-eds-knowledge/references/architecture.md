@@ -67,6 +67,10 @@ never on published pages.
 
 ## 2. Page rendering lifecycle
 
+Full lifecycle diagram, the traced timings and the decorator rules: `decorators.md`
+(round 3, verified at `b1e9c29`). Every function with its stage and callers:
+`function-catalog.md`. Summary:
+
 `head.html` loads `scripts/aem.js`, `scripts/scripts.js` (modules, CSP nonce) and
 `styles/styles.css`. `scripts/scripts.js` `loadPage()` then runs three phases:
 
@@ -79,7 +83,7 @@ never on published pages.
 `decorateMain(main)` runs, in order: `decorateIcons`, `buildAutoBlocks` (empty),
 `decorateSections` (Adobe), `decorateProxySections` (TCS,
 `blocks/tcs-proxy/proxy-section/proxy-section.js`), `decorateBlocks` (Adobe),
-`decorateButtons` (TCS).
+`decorateButtons` (Adobe boilerplate, unchanged; verified against the baseline in round 3).
 
 ### Block loading (forked from aem.js)
 
@@ -92,7 +96,8 @@ R-05). The block's code path is
 - runs `setupBlockAnimation` and `scrollToBlockAnchor` after it;
 - catches module errors, so a broken block logs `failed to load module for <name>` and
   the page continues;
-- sets `data-block-status` to `loading`, then `loaded`.
+- sets `data-block-status` to `loading`, then `loaded`. That status is the only guard
+  against decorating a block twice (`decorators.md` section 5).
 
 `BLOCK_PATHS` today:
 

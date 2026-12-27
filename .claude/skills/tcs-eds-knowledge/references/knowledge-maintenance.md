@@ -14,6 +14,10 @@ describes.
 | Proxy Section feature or value | `section-development.md`; catalog notes for `proxy-section` |
 | Global CSS tokens, breakpoints, layers | `css-design-system.md` |
 | Reusable utility in `scripts/scripts.js` | `architecture.md` section 2; `block-development.md` section 3 |
+| Any JavaScript function added, removed, renamed or re-signed (`tcs-eds`) | Run `scripts/generate-function-catalog.mjs`; add or edit the `scripts/function-notes.json` entry (stage, side effects, owner, accessibility, performance, limitations). The script fails while a note names a function that no longer exists. |
+| Decorator added or the loading order changed | `decorators.md` section 1 (diagram, answers table) and the matching section (2 page, 3 section, 4 block); `architecture.md` section 2 summary |
+| Shared utility added, moved or a duplicate removed | `utilities.md` sections 2, 4 and 5 |
+| Function added or changed in `tcs-edge-function` | `utilities.md` section 6 (hand-written: the function catalog covers `tcs-eds` only) |
 | Governance (groups, containers, allowlist) | `component-governance.md`, `SKILL.md` section 3 |
 | Adobe boilerplate upgrade | `proxy-overlays.md` section 2 (baseline ref, models table); the "Verified against" line in every reference you re-checked |
 | Risk fixed (R-xx) | Remove it from `troubleshooting.md` and the catalog notes; the coding-standards `project-baseline.md` owns the risk table |
@@ -28,10 +32,11 @@ describes.
 
 1. Edit only the affected reference sections. Don't rewrite unrelated documentation, and
    don't overwrite an architectural decision without approval.
-2. Regenerate the catalog: `node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs`.
+2. Regenerate the catalogs: `node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs`
+   and `node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs`.
 3. Run `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs` (with
    `TCS_EDGE_FUNCTION_DIR=<clone of tcs-edge-function>` to check its paths too). It fails if:
-   - the catalog is stale;
+   - either catalog is stale;
    - a referenced repository path or `npm run` script doesn't exist;
    - a link inside the Skill is broken;
    - a `tcs-edge-function/<path>` doesn't exist in the clone.
@@ -50,5 +55,5 @@ describes.
   decision (AD-02, …) that supersedes it instead.
 - When either Skill disagrees with the code, the code is the fact. Fix the Skill, or
   report the code as a defect if it breaks a rule.
-- Hand-written facts belong in `catalog-notes.json`, never in the generated
-  `component-catalog.md`.
+- Hand-written facts belong in `catalog-notes.json` and `function-notes.json`, never in the
+  generated `component-catalog.md` or `function-catalog.md`.

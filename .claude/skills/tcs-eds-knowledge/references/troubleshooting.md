@@ -1,8 +1,8 @@
 # Troubleshooting
 
 Each entry gives the symptom, the likely cause in this repository, how to confirm it and
-the fix. Verified against the code on 2026-12-27 at `635bf3c`; items marked
-(observed) happened during this project.
+the fix. Verified against the code on 2026-12-27 at `635bf3c` (section "Decorators and
+utilities" at `b1e9c29`); items marked (observed) happened during this project.
 
 ## Blocks and loading
 
@@ -14,6 +14,19 @@ the fix. Verified against the code on 2026-12-27 at `635bf3c`; items marked
 | Block is undecorated inside a fragment | Fragment content is decorated with `decorateMain` + `loadSections` from `scripts.js`. A block that imports `loadBlock` from `aem.js` ignores `BLOCK_PATHS` | Search the imports | Import the loaders from `scripts/scripts.js` |
 | Header or footer missing; console `Cannot read properties of null` | Nav/footer fragment returned 404, or the nav has no first section (R-01, R-02) | `/references/header-references/nav.plain.html` (or the `nav` metadata path) | Publish the nav/footer page; the code fix is a separate approved change |
 | Header crashed after the nav button changed (observed, fixed in PR #5) | Brand link wrapped as a button: `p.button-wrapper` instead of `p.button-container` | n/a | `header.js` uses `closest('.button-wrapper, .button-container')`, null-safe |
+
+## Decorators and utilities
+
+| Symptom | Likely cause | Confirm | Fix |
+|---|---|---|---|
+| Block content duplicated, or a fragment shows the wrong page (observed in round 3) | A block's `decorate` was called directly a second time, bypassing `loadBlock()`'s status guard; the fragment then loads the first link inside its own content | Search for direct `decorate(` / `mod.default(` calls | Call `loadBlock(block)`; never `decorate` directly (`decorators.md` section 5) |
+| Menu toggles twice, or works on a removed nav | Header `decorate` ran twice on one element: one more `matchMedia` listener each time (observed in round 3) | Count listeners (`testing.md` section 9) | Same as above; new code uses an `AbortController` (`JS-05`) |
+| Two elements with the same `id`; `#anchor` jumps to the wrong place (observed in round 3, G-22) | A fragment section has the same Anchor Name as a page section; fragments are decorated before insertion | Duplicate-id snippet (`testing.md` section 9) | Rename one of the anchors; the code fix needs approval (`section-development.md` section 6) |
+| A page-level change works on published pages but not after an edit in Universal Editor | The step was added to `decorateMain` but not to `editor-support.js` | Edit the section in the editor; inspect the classes | Add it to the matching `applyChanges` branch (`UE-07`) |
+| Helper works locally in Node but 404s in the browser | Runtime code placed in `blocks/tcs-proxy/shared/` or a `tools/` folder, which `.hlxignore` keeps off the site | Network tab: 404 on the import | Move it to `scripts/` or the block (`utilities.md` section 4) |
+| Block decorated with the wrong path or without anchor/animation | `loadBlock` imported from `scripts/aem.js` | Search the imports | Import from `scripts/scripts.js` |
+| Buttons inside a block look wrong or the block expected plain links | `decorateButtons` ran on the block content before `decorate` | `p.button-wrapper` inside the block | Plan for it in the content contract, or undo it in `decorate` as the header does for the brand link |
+| Exception in a decorator stops the whole page | Page decorators in `decorateMain` have no `try/catch` | Console stack trace from `scripts.js` | Wrap optional page steps (`decorators.md` section 2) |
 
 ## Universal Editor
 
@@ -64,4 +77,4 @@ the fix. Verified against the code on 2026-12-27 at `635bf3c`; items marked
 | Raw markup (`&lt;…`) shown in a listing | Data contains HTML and was escaped (correct) | API payload | Ask the API owner for plain text, or an allowlisted rich-text field sanitised at the edge |
 | Crawler sees no navigation | Header and footer are fetched client-side (G-12) | `curl` shows `<header></header>` | Edge stitching of nav/footer (`html-stitching.md` section 7) |
 | Page not indexed | `*.aem.live`/`*.aem.page` are `noindex` by design; no production domain yet (G-13) | `curl -sI` → `x-robots-tag` | Configure the production domain and its robots.txt |
-| Sitemap URLs start with `https://undefined/` | No production host configured | `curl /sitemap.xml` | G-15 (`ai-crawlability.md`) |
+| Sitemap URLs start with `https://undefined/` | No production host configured. `helix-sitemap.yaml` sets `origin` since `b1e9c29`, but the `*.aem.page` sitemap still showed `undefined` on 2026-12-27 | `curl /sitemap.xml` | G-15 (`ai-crawlability.md`) |

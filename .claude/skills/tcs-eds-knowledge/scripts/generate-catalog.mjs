@@ -147,6 +147,11 @@ function variationsOf(fields) {
     });
 }
 
+const IMPORT = /import\s*(?:\{([^}]+)\}|([A-Za-z_$][\w$]*))\s*from\s*['"]([^'"]+)['"]/g;
+const importNames = (match) => (match[1]
+  ? match[1].split(',').map((name) => name.trim().split(/\s+as\s+/)[0]).filter(Boolean)
+  : [`${match[2]} (default)`]);
+
 function jsInfo(component) {
   const file = component.files.find((path) => path === `${component.folder}/${component.name}.js`)
     || component.files.find((path) => path.endsWith('.js') && !path.includes('/tools/') && !path.endsWith('-config.js'));
@@ -158,11 +163,29 @@ function jsInfo(component) {
   const source = read(file);
   const imports = [...source.matchAll(/import\s+(?:[^'"]+?\s+from\s+)?['"]([^'"]+)['"]/g)]
     .map((match) => rel(resolve(root, dirname(file), match[1])));
+  const importedNames = [...source.matchAll(IMPORT)].flatMap((match) => {
+    const from = rel(resolve(root, dirname(file), match[3]));
+    return importNames(match).map((name) => `${name} (${from})`);
+  });
   const aria = [...new Set([...source.matchAll(/\b(aria-[a-z]+|role)\b/g)].map((match) => match[1]))];
   const fetches = [...new Set([...source.matchAll(/\bfetch\(([^)]*)\)/g)].map((match) => match[1].trim()))];
   return {
-    file, imports, aria, fetches,
+    file, imports, importedNames, aria, fetches,
   };
+}
+
+// runtime JavaScript that may import from a component (for "shared function usage")
+const runtimeJs = [
+  ...['scripts/scripts.js', 'scripts/editor-support.js'].filter((file) => existsSync(join(root, file))),
+  ...blockFiles.filter((file) => file.endsWith('.js') && !/\/(tools|shared)\//.test(file)),
+];
+function sharedUsage(component) {
+  const own = component.files.filter((file) => file.endsWith('.js') && !file.includes('/tools/'));
+  const others = runtimeJs.filter((file) => !own.includes(file));
+  const uses = others.flatMap((file) => [...read(file).matchAll(IMPORT)]
+    .filter((match) => own.includes(rel(resolve(root, dirname(file), match[3]))))
+    .flatMap((match) => importNames(match).map((name) => `${code(name)} by ${code(file)}`)));
+  return [...new Set(uses)];
 }
 
 function cssInfo(component) {
@@ -196,8 +219,10 @@ const lines = [
   '`component-*.json`, `blocks/tcs-proxy/shared/component-governance.json`,',
   '`blocks/tcs-proxy/shared/upstream-manifest.json`, `BLOCK_PATHS` in `scripts/scripts.js`',
   'and the block files. Purpose, static/dynamic classification, crawlability, Edge Function',
-  'dependencies, accessibility notes and limitations come from `scripts/catalog-notes.json`',
-  '(hand-verified). Anything that could not be verified says',
+  'dependencies, accessibility notes, limitations, lifecycle stage and decorator dependencies',
+  'come from `scripts/catalog-notes.json` (hand-verified). Utility dependencies (row 27) and',
+  'shared function usage (row 28) are read from the imports. Functions: `function-catalog.md`.',
+  'Anything that could not be verified says',
   `**${NV}**.`,
   '',
   '`sradha-tcs/tcs-edge-function` has no TCS components yet (unmodified Adobe boilerplate;',
@@ -280,6 +305,10 @@ components.forEach((component) => {
     `| 22 | Last verified revision | ${revision(component.folder)} |`,
     `| 23 | Related components | ${note.related ? list(note.related.map(code)) : NV} |`,
     `| 24 | Upstream Adobe dependencies | ${upstream} |`,
+    `| 25 | Lifecycle stage | ${note.lifecycle || NV} |`,
+    `| 26 | Decorator dependencies | ${note.decorators || NV} |`,
+    `| 27 | Utility dependencies | ${js.file ? list(js.importedNames.map(code), 'none') : 'none (no runtime JS)'} |`,
+    `| 28 | Shared function usage | ${list(sharedUsage(component), 'none: nothing imports from this component')} |`,
   );
 });
 lines.push('');

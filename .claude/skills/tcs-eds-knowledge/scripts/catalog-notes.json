@@ -1,5 +1,5 @@
 {
-  "description": "Hand-verified facts for the component catalog that can't be derived from the code (purpose, limitations, accessibility notes, related components). generate-catalog.mjs merges them with the generated facts. Anything not listed here is printed as NOT VERIFIED. Update an entry only after checking it in the repository.",
+  "description": "Hand-verified facts for the component catalog that can't be derived from the code (purpose, limitations, accessibility notes, related components, lifecycle stage, decorator dependencies). generate-catalog.mjs merges them with the generated facts. Anything not listed here is printed as NOT VERIFIED. Update an entry only after checking it in the repository.",
   "verifiedOn": "2026-12-27",
   "components": {
     "proxy-text": {
@@ -13,7 +13,9 @@
       "example": "Select a section > Add > TCS Proxy > Proxy Text, then type in the page.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: authored rich text is server-rendered default content.",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: `decorateMain()` (default content, no block loading)",
+      "decorators": "`decorateIcons` (icons in text), `decorateButtons` (bold/italic links alone in a paragraph); in the editor `decorateRichtext`"
     },
     "proxy-title": {
       "purpose": "Heading with a selectable level. Proxy of Adobe's Title default-content component.",
@@ -25,7 +27,9 @@
       "example": "Select a section > Add > TCS Proxy > Proxy Title; set Type (h1-h6) in the properties panel.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: headings are server-rendered with `id`s. Authors must keep one `h1` per page (the home page has two, G-16).",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: `decorateMain()` (default content)",
+      "decorators": "none: headings are not changed by any decorator (they keep their server-rendered `id`; `decorateAnchor` removes a heading `id` equal to a section anchor)"
     },
     "proxy-image": {
       "purpose": "Single image with alt text. Proxy of Adobe's Image default-content component.",
@@ -37,7 +41,9 @@
       "example": "Select a section > Add > TCS Proxy > Proxy Image; pick an asset and fill Alt Text.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: `<picture>` / `<img>` with the authored `imageAlt`.",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: `decorateMain()` (default content); the first image of the first section is the LCP candidate (`waitForFirstImage`)",
+      "decorators": "none: the server-rendered `<picture>` is used as is; `waitForFirstImage` sets `loading=eager` on the first section's first image"
     },
     "proxy-button": {
       "purpose": "Link styled as a button (default, primary, secondary). Proxy of Adobe's Button default-content component.",
@@ -49,7 +55,9 @@
       "example": "Select a section > Add > TCS Proxy > Proxy Button; set Link, Text and Type.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: an authored `<a href>`; `decorateButtons` only adds classes and `p.button-wrapper`.",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: `decorateMain()` → `decorateButtons()`; again on editor updates",
+      "decorators": "`decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent`"
     },
     "proxy-section": {
       "purpose": "Page section: groups content and sets its layout and theme (Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name).",
@@ -65,7 +73,9 @@
       "example": "Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "Section text is in the initial HTML; properties arrive as `data-*` attributes and become classes in JavaScript. A meaningful background image (with alt text) is built by JavaScript (`decorateBackgroundImage`), so it is **not** in the initial HTML. Put meaningful images in a Proxy Image instead when crawlers must see them.",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update",
+      "decorators": "Adobe `decorateSections` (wrappers, `data-*`), TCS `decorateProxySections` → `enhanceSection`, `decorateBackgroundImage`, `decorateAnchor` (`function-catalog.md`)"
     },
     "proxy-page": {
       "purpose": "Page properties (title, description, keywords) shown when the page itself is selected in Universal Editor. Proxy of Adobe's page-metadata model.",
@@ -75,7 +85,9 @@
       "example": "In Universal Editor select the page (no component selected) and open the properties panel.",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "Page metadata becomes `<title>`, `description`, Open Graph and Twitter `<meta>` in the initial `<head>`. The canonical currently points to `*.aem.live` (G-14).",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "eager: metadata in `<head>` read by `decorateTemplateAndTheme()`; lazy: header/footer read `nav` / `footer`",
+      "decorators": "`decorateTemplateAndTheme`, `getMetadata` readers (`header` / `footer` `decorate`)"
     },
     "fragment": {
       "purpose": "Includes the sections of another page (a fragment) in the current page. Also the shared loader (loadFragment) used by header and footer.",
@@ -89,7 +101,9 @@
       "example": "Select a section > Add > TCS Containers > Fragment; set Reference to a page path.",
       "classification": "static, loaded client-side (same-site `.plain.html`)",
       "crawlability": "**Not in the initial HTML:** only the authored link is delivered; the included sections load with JavaScript (`ARCH-09`). Don't rely on fragments for content that must be indexed on the host page.",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "lazy (eager in the first section): `loadBlock()` → `decorate()` → `loadFragment()`, which runs `decorateMain()` and `loadSections()` on the fragment",
+      "decorators": "`decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator"
     },
     "header": {
       "purpose": "Site header and navigation built from the nav fragment page (/references/header-references/nav, or the page's `nav` metadata).",
@@ -102,7 +116,9 @@
       "example": "Loaded automatically on every page by loadHeader() in scripts/scripts.js. Author the nav page in AEM.",
       "classification": "static, loaded client-side (nav fragment)",
       "crawlability": "**Not in the initial HTML:** `<header></header>` is empty until `loadHeader` fetches `/references/header-references/nav`, so crawlers without JavaScript see no navigation links (G-12; fix: edge stitching, `html-stitching.md` section 7).",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "lazy: first step of `loadLazy()` (`loadHeader()`, not awaited) → `loadBlock()` → `decorate()`",
+      "decorators": "`buildBlock`, `decorateBlock`, `loadBlock`, its own `decorate`; the nav fragment goes through `decorateMain()` (so `decorateButtons` runs on it; `decorate` undoes the brand-link button)"
     },
     "footer": {
       "purpose": "Site footer built from the footer fragment page (/references/footer-references/footer, or the page's `footer` metadata).",
@@ -115,7 +131,9 @@
       "example": "Loaded automatically on every page by loadFooter() in scripts/scripts.js. Author the footer page in AEM.",
       "classification": "static, loaded client-side (footer fragment)",
       "crawlability": "**Not in the initial HTML:** `<footer></footer>` is empty until `loadFooter` fetches `/references/footer-references/footer` (G-12).",
-      "edgeFunctions": "none"
+      "edgeFunctions": "none",
+      "lifecycle": "lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()`",
+      "decorators": "`buildBlock`, `decorateBlock`, `loadBlock`, its own `decorate`; the footer fragment goes through `decorateMain()`"
     }
   }
 }

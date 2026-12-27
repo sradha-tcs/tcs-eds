@@ -1,6 +1,6 @@
 ---
 name: tcs-eds-knowledge
-description: TCS.com Reimagination knowledge base. Verified architecture, the static/dynamic decision, repository boundaries (tcs-eds for static EDS presentation, tcs-edge-function for AEM Edge Functions), component catalog and step-by-step procedures. Load it to plan or carry out work on blocks, variations, TCS proxy components, Universal Editor models/definitions/filters, the Proxy Section, global CSS, EDS native HTML, Edge Functions, server-side HTML composition, AI crawlability, WCAG 2.2 AA accessibility, testing, troubleshooting, Adobe boilerplate upgrades or developer onboarding. Use together with the aem-eds-coding-standards Skill (the rules); this Skill holds the how-to and the inventory.
+description: TCS.com Reimagination knowledge base. Verified architecture, the static/dynamic decision, repository boundaries (tcs-eds for static EDS presentation, tcs-edge-function for AEM Edge Functions), component catalog and step-by-step procedures. Load it to plan or carry out work on blocks, variations, TCS proxy components, Universal Editor models/definitions/filters, the Proxy Section, page/section/block decorators and the decoration lifecycle, shared utility functions, global CSS, EDS native HTML, Edge Functions, server-side HTML composition, AI crawlability, WCAG 2.2 AA accessibility, testing, troubleshooting, Adobe boilerplate upgrades or developer onboarding. Use together with the aem-eds-coding-standards Skill (the rules); this Skill holds the how-to and the inventory.
 ---
 
 # TCS.com Reimagination knowledge base
@@ -18,7 +18,7 @@ was verified against and marks what couldn't be verified as **NOT VERIFIED**.
 - **Accessibility:** WCAG 2.2 AA for all code, including HTML generated at the edge.
 
 Verified on 2026-12-27:
-- `tcs-eds` `main` at `1b4a531` (references first written at `635bf3c`; each records its
+- `tcs-eds` `main` at `b1e9c29` (references first written at `635bf3c`; each records its
   own revision);
 - `tcs-edge-function` `main` at `a84074d`;
 - Adobe baseline `adobe-rnd/aem-boilerplate-xwalk` at
@@ -29,25 +29,31 @@ Verified on 2026-12-27:
 1. **Understand** the requirement: content, authors, design, data source.
 2. **Classify** it as static, dynamic public or dynamic private
    (`templates/static-dynamic-decision.md`).
-3. **Route** it to the repository (`references/repository-boundaries.md`):
+3. **Select the repository** (`references/repository-boundaries.md`):
    - static → `tcs-eds`;
    - API, secrets, server-side HTML → `tcs-edge-function`.
-4. **Discover:** read only the references the table in section 2 names, then the code
-   they point to. The code is the fact; summaries are not.
-5. **Reuse:** the catalog first; prefer default content, then a variation, then a new
-   block (`ARCH-06`, `ARCH-07`).
-6. **Design** the smallest compatible change. Don't refactor unrelated code (`CORE-14`).
-7. **Implement** in the routed repository, following the reference and its checklist in
-   `templates/`.
-8. **Validate:**
-   - functional, accessibility, security, responsive and crawler checks
-     (`references/testing.md`);
-   - anything not run is reported as **NOT RUN** with the reason.
-9. **Document:** catalog, references and `CHANGELOG.md`
-   (`references/knowledge-maintenance.md`).
-10. **Report** with `templates/implementation-report.md`: changed files per repository.
-11. **Approval:** the following happen only when the user explicitly asks in the current
-    message (`CORE-12`):
+4. **Inspect existing blocks:** `references/component-catalog.md`; prefer default content,
+   then a variation, then a new block (`ARCH-06`, `ARCH-07`).
+5. **Inspect existing decorators:** `references/decorators.md` (lifecycle) and
+   `references/function-catalog.md` (every function, its stage and callers).
+6. **Inspect existing utilities:** `references/utilities.md` section 2 (what exists) and
+   section 5 (known duplication).
+7. **Identify reusable functionality.** Reuse before creating. A new decorator or utility
+   needs a documented technical reason.
+8. **Decide whether new decoration is needed:** none, an extension of an existing decorator,
+   or a new one at the right level (page, section or block, `references/decorators.md`).
+9. **Implement the smallest compatible change** in the selected repository, following the
+   reference and its checklist in `templates/`. Don't refactor unrelated code (`CORE-14`).
+   The code is the fact; summaries are not.
+10. **Validate:**
+    - functional, idempotency, accessibility, security, responsive and crawler checks
+      (`references/testing.md`);
+    - anything not run is reported as **NOT RUN** with the reason.
+11. **Update the knowledge:** catalogs, notes, references and `CHANGELOG.md`
+    (`references/knowledge-maintenance.md`).
+12. **Present the changes for approval** with `templates/implementation-report.md`
+    (changed files per repository). The following happen only when the user explicitly asks
+    in the current message (`CORE-12`):
     - commit, push, or open or merge a PR;
     - deploy an Edge Function or run a pipeline;
     - preview, publish, or change AEM content.
@@ -60,6 +66,8 @@ Verified on 2026-12-27:
 | Which components exist, where they can go | `references/component-catalog.md` (generated), `references/component-governance.md` | |
 | New static block | `references/block-development.md`, `references/static-eds-native-html.md`, `references/universal-editor.md`, `references/css-design-system.md` | `templates/new-block-checklist.md` |
 | Change an existing block | `references/component-catalog.md`, `references/block-development.md` (section 5) | `templates/code-review-checklist.md` |
+| Decorator (page, section or block), loading order, "runs twice" | `references/decorators.md`, `references/function-catalog.md` (generated) | `templates/decorator-checklist.md` |
+| Helper or utility function, duplicate logic | `references/utilities.md`, `references/function-catalog.md` | `templates/utility-checklist.md` |
 | Block variation | `references/block-variations.md` | `templates/variation-checklist.md` |
 | Proxy component or Adobe field change | `references/proxy-overlays.md` | `templates/proxy-checklist.md` |
 | Authoring field, definition, filter, allowed children | `references/universal-editor.md`, `references/component-governance.md` | |
@@ -89,7 +97,13 @@ Verified on 2026-12-27:
 - **Header, footer and fragments load client-side**, so their links aren't in the initial
   HTML (gap G-12).
 - **Grouped blocks need `BLOCK_PATHS`** in `scripts/scripts.js`. Import the loaders from
-  `scripts/scripts.js`, not `scripts/aem.js`.
+  `scripts/scripts.js`, not `scripts/aem.js` (the `aem.js` loaders are never called here).
+- **A block's `decorate` runs once per element.** `loadBlock()`'s status guard is the only
+  guard: never call `decorate` directly (the fragment and header aren't idempotent,
+  `references/decorators.md` section 5). Page and section decorators are idempotent.
+- **`decorateMain()` runs on every fragment and editor update too,** synchronously before
+  the first paint. A page-level step added there must also go into `editor-support.js`
+  (`UE-07`).
 - **Adobe files are read-only:** `models/_{button,image,page,section,text,title}.json` and
   `scripts/aem.js`. Approved deviations are in
   `blocks/tcs-proxy/shared/upstream-manifest.json`.
@@ -103,10 +117,12 @@ Verified on 2026-12-27:
 
 ## 4. Keep it current
 
-When a change touches blocks, models, filters, proxies, global CSS, Edge Functions,
+When a change touches blocks, decorators, utilities, models, filters, proxies, global CSS, Edge Functions,
 composition or crawl-relevant delivery, follow `references/knowledge-maintenance.md`:
 
-- run `node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs`;
+- run `node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs` and
+  `node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs` (after any
+  JavaScript change; add or update the entry in `scripts/function-notes.json`);
 - run `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs`. Set
   `TCS_EDGE_FUNCTION_DIR` to a local clone to also check the `tcs-edge-function/…` paths;
 - add a line to `CHANGELOG.md`.
