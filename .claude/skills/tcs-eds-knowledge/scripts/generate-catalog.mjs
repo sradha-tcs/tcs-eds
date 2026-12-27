@@ -150,12 +150,19 @@ function variationsOf(fields) {
 function jsInfo(component) {
   const file = component.files.find((path) => path === `${component.folder}/${component.name}.js`)
     || component.files.find((path) => path.endsWith('.js') && !path.includes('/tools/') && !path.endsWith('-config.js'));
-  if (!file) return { file: null, imports: [], aria: [] };
+  if (!file) {
+    return {
+      file: null, imports: [], aria: [], fetches: [],
+    };
+  }
   const source = read(file);
   const imports = [...source.matchAll(/import\s+(?:[^'"]+?\s+from\s+)?['"]([^'"]+)['"]/g)]
     .map((match) => rel(resolve(root, dirname(file), match[1])));
   const aria = [...new Set([...source.matchAll(/\b(aria-[a-z]+|role)\b/g)].map((match) => match[1]))];
-  return { file, imports, aria };
+  const fetches = [...new Set([...source.matchAll(/\bfetch\(([^)]*)\)/g)].map((match) => match[1].trim()))];
+  return {
+    file, imports, aria, fetches,
+  };
 }
 
 function cssInfo(component) {
@@ -188,9 +195,13 @@ const lines = [
   'Every component folder under `blocks/tcs-*/`, with facts read from the generated',
   '`component-*.json`, `blocks/tcs-proxy/shared/component-governance.json`,',
   '`blocks/tcs-proxy/shared/upstream-manifest.json`, `BLOCK_PATHS` in `scripts/scripts.js`',
-  'and the block files. Purpose, accessibility notes and limitations come from',
-  '`scripts/catalog-notes.json` (hand-verified). Anything that could not be verified says',
+  'and the block files. Purpose, static/dynamic classification, crawlability, Edge Function',
+  'dependencies, accessibility notes and limitations come from `scripts/catalog-notes.json`',
+  '(hand-verified). Anything that could not be verified says',
   `**${NV}**.`,
+  '',
+  '`sradha-tcs/tcs-edge-function` has no TCS components yet (unmodified Adobe boilerplate;',
+  'see `dynamic-edge-functions.md`).',
   '',
   `Adobe baseline: ${code(manifest.upstream.repository)} at ${code(manifest.upstream.ref)} (${manifest.upstream.refDate.slice(0, 10)}).`,
   '',
@@ -247,24 +258,28 @@ components.forEach((component) => {
     '|---|---|---|',
     `| 1 | Component name | ${component.registered ? `${component.registered.definition.title} (${code(component.definitionId)})` : code(component.name)} |`,
     `| 2 | Component group | ${component.groupConfig ? `${component.groupConfig.title} (${code(component.groupConfig.id)})` : NV} |`,
-    `| 3 | Repository path | ${code(`${component.folder}/`)}${component.definitionFile ? `; model file ${code(component.definitionFile)}` : ''} |`,
-    `| 4 | Business purpose | ${note.purpose || NV} |`,
-    `| 5 | Authoring properties | ${properties} |`,
-    `| 6 | Default values | ${list(defaults)}${component.template.name && component.proxy ? `; template default Section Name ${code(component.template.name)}` : ''} |`,
-    `| 7 | Available variations | ${variations.length ? variations.join('; ') : 'none (no `classes` field)'}${sharedOptions ? '; shared block options (anchor, hide, animation, padding, margin) are not variations' : ''} |`,
-    `| 8 | Allowed parent containers | ${component.definitionId ? list(parents.map(code), 'none (not insertable)') : 'none (not insertable)'} |`,
-    `| 9 | Allowed child components | ${children ? `filter ${code(children.filterId)}: ${list(children.components.map(code))}` : 'none'} |`,
-    `| 10 | JavaScript dependencies | ${js.file ? `${code(js.file)} imports ${list(js.imports.map(code))}` : 'none (no runtime JS)'} |`,
-    `| 11 | CSS dependencies | ${css.file ? `${code(css.file)}${css.empty ? ' (empty file, kept because loadBlock requests it)' : ''}` : 'none (styled by styles/global.css)'} |`,
-    `| 12 | Global design tokens used | ${css.file ? list(css.tokens.map(code)) : 'n/a'}${css.legacy?.length ? `; legacy aliases (styles/styles.css): ${css.legacy.map(code).join(', ')}` : ''}${css.local?.length ? `; block-local custom properties: ${css.local.map(code).join(', ')}` : ''} |`,
-    `| 13 | Responsive behaviour | ${responsive} |`,
-    `| 14 | Accessibility requirements | ${note.accessibility || NV}${js.aria.length ? ` (JS sets: ${js.aria.map(code).join(', ')})` : ''} |`,
-    '| 15 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |',
-    `| 16 | Known limitations | ${note.limitations || NV} |`,
-    `| 17 | Example usage | ${note.example || NV} |`,
-    `| 18 | Related components | ${note.related ? list(note.related.map(code)) : NV} |`,
-    `| 19 | Upstream Adobe dependencies | ${upstream} |`,
-    `| 20 | Last verified revision | ${revision(component.folder)} |`,
+    '| 3 | Repository | `sradha-tcs/tcs-eds` |',
+    `| 4 | Folder path | ${code(`${component.folder}/`)}${component.definitionFile ? `; model file ${code(component.definitionFile)}` : ''} |`,
+    `| 5 | Static or dynamic | ${note.classification || NV} |`,
+    `| 6 | Business purpose | ${note.purpose || NV} |`,
+    `| 7 | Authoring properties | ${properties} |`,
+    `| 8 | Default values | ${list(defaults)}${component.template.name && component.proxy ? `; template default Section Name ${code(component.template.name)}` : ''} |`,
+    `| 9 | Variations | ${variations.length ? variations.join('; ') : 'none (no `classes` field)'}${sharedOptions ? '; shared block options (anchor, hide, animation, padding, margin) are not variations' : ''} |`,
+    `| 10 | Allowed parents | ${component.definitionId ? list(parents.map(code), 'none (not insertable)') : 'none (not insertable)'} |`,
+    `| 11 | Allowed children | ${children ? `filter ${code(children.filterId)}: ${list(children.components.map(code))}` : 'none'} |`,
+    `| 12 | JavaScript dependencies | ${js.file ? `${code(js.file)} imports ${list(js.imports.map(code))}` : 'none (no runtime JS)'} |`,
+    `| 13 | CSS dependencies | ${css.file ? `${code(css.file)}${css.empty ? ' (empty file, kept because loadBlock requests it)' : ''}` : 'none (styled by styles/global.css)'}; global tokens: ${css.file ? list(css.tokens.map(code)) : 'n/a'}${css.legacy?.length ? `; legacy aliases (styles/styles.css): ${css.legacy.map(code).join(', ')}` : ''}${css.local?.length ? `; block-local custom properties: ${css.local.map(code).join(', ')}` : ''} |`,
+    `| 14 | Edge Function dependencies | ${note.edgeFunctions || NV} |`,
+    `| 15 | API dependencies | ${js.fetches.length ? `same-site only: ${js.fetches.map((call) => (call.includes('`') ? `\`\` fetch(${call}) \`\`` : code(`fetch(${call})`))).join(', ')}` : 'none'} |`,
+    `| 16 | Responsive behaviour | ${responsive} |`,
+    `| 17 | Accessibility requirements | ${note.accessibility || NV}${js.aria.length ? ` (JS sets: ${js.aria.map(code).join(', ')})` : ''} |`,
+    `| 18 | Crawlability | ${note.crawlability || NV} |`,
+    '| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |',
+    `| 20 | Known limitations | ${note.limitations || NV} |`,
+    `| 21 | Example usage | ${note.example || NV} |`,
+    `| 22 | Last verified revision | ${revision(component.folder)} |`,
+    `| 23 | Related components | ${note.related ? list(note.related.map(code)) : NV} |`,
+    `| 24 | Upstream Adobe dependencies | ${upstream} |`,
   );
 });
 lines.push('');

@@ -7,6 +7,7 @@ Use with the coding standards `references/code-review.md` (REV rules). Cite rule
 - [ ] Feature branch; no direct commits to `main` (`CORE-12`).
 
 ## Architecture
+- [ ] Static/dynamic classification recorded; code in the right repository (`references/repository-boundaries.md`): no API calls or secrets in `tcs-eds`, no presentation code in `tcs-edge-function`.
 - [ ] `scripts/aem.js` and Adobe `models/_*.json` unchanged (`CORE-01`; validator sha256 checks pass).
 - [ ] No new runtime dependency, bundler, framework or `head.html` addition (`CORE-02`, `CORE-04`).
 - [ ] Block in a TCS group folder and in `BLOCK_PATHS` (`CORE-08`).
@@ -26,6 +27,9 @@ Use with the coding standards `references/code-review.md` (REV rules). Cite rule
 - [ ] CSS scoped, tokens only, rem, mobile-first; no `-container`/`-wrapper` block classes.
 - [ ] Accessibility: semantics, keyboard, focus, contrast in both themes, reduced motion (`CORE-06`).
 - [ ] No secrets; external HTML sanitised (`CORE-13`).
+- [ ] Edge code: input allowlisted, timeouts, fallback, escaping, cache lifetime ≤ freshest data, private routes `private, no-store` + `noindex` (`templates/edge-function-checklist.md`).
+- [ ] Public content present in the initial HTML (`templates/crawlability-checklist.md`).
+- [ ] WCAG 2.2 AA for UI and for edge-generated HTML (`references/accessibility.md`).
 
 ## Evidence
 - [ ] `npm run lint` and `npm run build:json` results with counts.

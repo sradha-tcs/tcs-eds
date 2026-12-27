@@ -22,6 +22,42 @@ AEM as a Cloud Service author (/content/tcs-eds)        GitHub sradha-tcs/tcs-ed
 | Multi-field | enabled | `xwalk.json` |
 | Indexing | `query-index.json` from all pages (`lastModified`, `robots`); `sitemap.xml` from it | `helix-query.yaml`, `helix-sitemap.yaml` |
 
+### 1.1 Two repositories and the delivery flow
+
+Added 2026-12-27, at `tcs-eds` `1b4a531` and `tcs-edge-function` `a84074d`. Details:
+`repository-boundaries.md`, `html-stitching.md`.
+
+| Repository | Role | Today |
+|---|---|---|
+| `sradha-tcs/tcs-eds` | static presentation: blocks, models, CSS, semantic HTML decoration | in production use on `*.aem.page` / `*.aem.live` |
+| `sradha-tcs/tcs-edge-function` | dynamic: APIs, secrets, server-side HTML, composition at the CDN | unmodified Adobe boilerplate; not deployed (NOT VERIFIED) |
+
+**Delivery today** (verified): there's no production domain and no Adobe Managed CDN
+configuration for this site.
+
+```
+Author (Universal Editor) ─► AEM author ─► EDS  main--tcs-eds--sradha-tcs.aem.page / .aem.live
+                                                  │  HTML with all authored main content
+                                                  ▼  (noindex on these hosts)
+                                             Browser: scripts.js decorates; header, footer, fragments fetched client-side
+```
+
+**Target** (decision AD-01; the mechanism is verified in Adobe's example and locally, not
+deployed):
+
+```
+Browser / crawler ─► Adobe Managed CDN (production domain, cache)
+                        │ HTML paths, cache miss: originSelectors → edgefunction-<name>
+                        ▼
+                     Edge Function (tcs-edge-function) ──► external APIs (secrets, timeouts)
+                        │ fetches the page from main--tcs-eds--sradha-tcs.aem.live
+                        │ renders escaped semantic HTML, fills <div class="dynamic-listing source-…">
+                        ▼
+                     composed page (merged Surrogate-Key, short TTL) ─► CDN cache ─► browser / crawler
+                                                                            │
+                                                           scripts.js decorates; no API calls
+```
+
 How Universal Editor gets its configuration (seen in the HTML the author renders for a
 page): `<script type="application/vnd.adobe.aue.component+json" src="/content/tcs-eds.resource/component-definition.json">`,
 the same for `component-models.json` and `component-filters.json`, plus `scripts/aem.js`,

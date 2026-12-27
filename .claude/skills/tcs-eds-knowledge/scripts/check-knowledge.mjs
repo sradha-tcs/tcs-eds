@@ -14,6 +14,8 @@
  *   4. a cited rule id (CORE-01, UE-03, ...) isn't defined in the
  *      aem-eds-coding-standards Skill
  *   5. a Markdown link to a local file is broken
+ *   6. a `tcs-edge-function/<path>` doesn't exist in the clone named by
+ *      TCS_EDGE_FUNCTION_DIR (skipped, with a note, when the variable isn't set)
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -72,6 +74,11 @@ function pathExists(mention, file) {
   return candidates.some((candidate) => existsSync(candidate));
 }
 
+// a local clone of sradha-tcs/tcs-edge-function, optional
+const edgeEnv = process.env.TCS_EDGE_FUNCTION_DIR;
+const edgeDir = edgeEnv ? resolve(edgeEnv) : null;
+let edgeUnchecked = 0;
+
 markdownFiles(skillDir).forEach((file) => {
   const name = rel(file);
   const text = readFileSync(file, 'utf-8');
@@ -83,6 +90,15 @@ markdownFiles(skillDir).forEach((file) => {
     .filter((span) => !EXPECTED_MISSING.some((pattern) => pattern.test(span)));
   const missingPaths = [...new Set(paths.filter((span) => !pathExists(span, file)))];
   check(!missingPaths.length, `${name}: ${paths.length} path reference(s) exist`, missingPaths.join(', '));
+
+  // 6. paths in the tcs-edge-function repository (written `tcs-edge-function/<path>`)
+  const edgePaths = [...new Set(spans.filter((span) => /^tcs-edge-function\/[\w./-]+$/.test(span)))];
+  if (edgePaths.length && edgeDir) {
+    const missingEdge = edgePaths.filter((span) => !existsSync(resolve(edgeDir, span.slice('tcs-edge-function/'.length))));
+    check(!missingEdge.length, `${name}: ${edgePaths.length} tcs-edge-function path(s) exist`, missingEdge.join(', '));
+  } else {
+    edgeUnchecked += edgePaths.length;
+  }
 
   // 3. npm scripts
   const scripts = [...text.matchAll(/npm run (?:-s )?([a-z][\w:-]*)/g)].map((match) => match[1]);
@@ -101,6 +117,9 @@ markdownFiles(skillDir).forEach((file) => {
   check(!broken.length, `${name}: ${links.length} local link(s) resolve`, broken.join(', '));
 });
 
+if (edgeUnchecked) {
+  console.log(`NOTE ${edgeUnchecked} tcs-edge-function path(s) not checked: set TCS_EDGE_FUNCTION_DIR to a local clone`);
+}
 results.forEach((result) => console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.name}${!result.ok && result.detail ? ` - ${result.detail}` : ''}`));
 const failed = results.filter((result) => !result.ok).length;
 console.log(`\n${results.length - failed}/${results.length} checks passed`);
