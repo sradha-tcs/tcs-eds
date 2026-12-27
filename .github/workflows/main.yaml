@@ -12,3 +12,7 @@ jobs:
         node-version: 24
     - run: npm ci
     - run: npm run lint
+    - name: Show lint score
+      # runs even when lint fails, so the score is always reported
+      if: ${{ !cancelled() }}
+      run: node .github/scripts/lint-score.mjs
