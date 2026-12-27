@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-27: Columns Container defaults to Tablet (verified on branch `fix/columns-default-tablet` from `tcs-eds` `95cbb9f`)
+
+- **`columns-container`:** "Side by side from" now defaults to Tablet (37.5rem) for new
+  containers and when no value is set; Desktop (and the source value "large") keep 75rem.
+  Catalog purpose and limitations updated.
+
 ## 2026-12-27: migrated blocks from tcs-corp (verified on branch `feature/migrate-tcs-corp-blocks` from `tcs-eds` `bd0d4a5`, source `tcs-corp` `e160bec`)
 
 - **New components** (catalog and notes): `columns-container` (a section type), `column-break`,

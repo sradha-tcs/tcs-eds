@@ -107,7 +107,7 @@
                   "columnsPerRow": "auto",
                   "columnsGap": "medium",
                   "columnsAlign": "top",
-                  "columnsFrom": "desktop"
+                  "columnsFrom": "tablet"
                 }
               }
             }

@@ -1,7 +1,7 @@
 /*
  * Columns Container: the columns of a Columns Container section, stacked on
- * small screens and side by side from "Side by side from" (Tablet 37.5rem,
- * Desktop 75rem). Each column holds default content and blocks as a section
+ * small screens and side by side from "Side by side from" (Tablet 37.5rem, the
+ * default; Desktop 75rem). Each column holds default content and blocks as a section
  * does. Section width, theme and background come from the Proxy Section
  * properties (proxy-section.css, global.css); this file only lays out columns.
  */
@@ -95,14 +95,16 @@ html.adobe-ue-edit .columns-container .columns-container-hint {
   font-size: var(--font-size-body-3);
 }
 
+/* Side by side from Tablet: the default (also when no value is set) */
 @media (width >= 37.5rem) {
-  .columns-container.from-tablet {
+  .columns-container:not(.from-desktop, .from-large) {
     grid-template-columns: var(--columns-container-template);
   }
 }
 
+/* Side by side from Desktop ("large": the tcs-corp value for desktop) */
 @media (width >= 75rem) {
-  .columns-container:not(.from-tablet) {
+  .columns-container:is(.from-desktop, .from-large) {
     grid-template-columns: var(--columns-container-template);
   }
 }
