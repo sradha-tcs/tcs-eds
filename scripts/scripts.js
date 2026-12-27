@@ -30,6 +30,109 @@ export function getBlockPath(blockName) {
   return BLOCK_PATHS[blockName] || blockName;
 }
 
+/*
+ * Block options from the "Additional properties" tab
+ * (models/_additional-properties.json). Universal Editor renders them as
+ * block classes; styles/block-options.css styles them, the code below adds
+ * the behaviour (anchor id and animation).
+ */
+const ANCHOR_CLASS = /^anchor-[a-z0-9]+(-[a-z0-9]+)*$/;
+const ANIMATION_TYPES = [
+  'animate-fade-in', 'animate-fade-up', 'animate-fade-down', 'animate-fade-left',
+  'animate-fade-right', 'animate-slide-up', 'animate-slide-down', 'animate-slide-left',
+  'animate-slide-right', 'animate-scale-in',
+];
+// keep in sync with --animation-duration in styles/block-options.css
+const ANIMATION_DURATION_MS = 600;
+const ANIMATION_STAGGER_MS = 100;
+const ANIMATION_STAGGER_MAX_ITEMS = 10;
+
+/**
+ * True when the page is open in Universal Editor (AEM adds data-aue-* attributes).
+ * @returns {boolean}
+ */
+function isEditor() {
+  return !!document.querySelector('[data-aue-resource]');
+}
+
+/**
+ * Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it.
+ * @param {Element} block The block element
+ */
+function decorateBlockAnchor(block) {
+  const anchor = [...block.classList].find((name) => ANCHOR_CLASS.test(name));
+  if (!anchor || block.id === anchor) return;
+  if (document.getElementById(anchor)) {
+    // eslint-disable-next-line no-console
+    console.warn(`Anchor ID "${anchor}" is used by more than one block; only the first one gets it.`);
+    return;
+  }
+  block.id = anchor;
+}
+
+/**
+ * Scrolls to the block when the page was opened with its #anchor-… link.
+ * The browser can't do it itself because the id is set after page load.
+ * @param {Element} block The block element
+ */
+function scrollToBlockAnchor(block) {
+  if (block.id && window.location.hash === `#${block.id}`) {
+    requestAnimationFrame(() => block.scrollIntoView());
+  }
+}
+
+/**
+ * The parts of a decorated block that animate one after another:
+ * list items, rows (cards, accordion items, fragment sections) or the cells of a
+ * single row (columns). Falls back to the block's only child.
+ * @param {Element} block The decorated block element
+ * @returns {Element[]}
+ */
+function getAnimationItems(block) {
+  const children = [...block.children];
+  if (children.length > 1) return children;
+  const [only] = children;
+  if (!only) return [];
+  if (only.children.length > 1) return [...only.children];
+  return [only];
+}
+
+/**
+ * Animation option: hides the block's items until the block scrolls into view,
+ * then plays the chosen animation, staggering repeated items.
+ * Skipped in the editor and when the visitor prefers reduced motion.
+ * @param {Element} block The decorated block element
+ */
+function setupBlockAnimation(block) {
+  const type = ANIMATION_TYPES.find((name) => block.classList.contains(name));
+  if (!type
+    || block.classList.contains('animate-ready')
+    || block.classList.contains('hide-block')
+    || isEditor()
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || !('IntersectionObserver' in window)) return;
+
+  const items = getAnimationItems(block);
+  if (!items.length) return;
+  items.forEach((item, i) => {
+    item.classList.add('animate-item');
+    const delay = Math.min(i, ANIMATION_STAGGER_MAX_ITEMS) * ANIMATION_STAGGER_MS;
+    item.style.setProperty('--animation-delay', `${delay}ms`);
+  });
+  block.classList.add('animate-ready');
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    block.classList.add('animate-in');
+    const lastIndex = Math.min(items.length - 1, ANIMATION_STAGGER_MAX_ITEMS);
+    const lastDelay = lastIndex * ANIMATION_STAGGER_MS;
+    // lifts the overflow clip that prevents sideways scrolling during the animation
+    setTimeout(() => block.classList.add('animate-done'), ANIMATION_DURATION_MS + lastDelay + 50);
+  }, { rootMargin: '0px 0px -10% 0px' });
+  observer.observe(block);
+}
+
 /**
  * Loads JS and CSS for a block, resolving grouped block folders.
  * Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/.
@@ -41,6 +144,7 @@ export async function loadBlock(block) {
     block.dataset.blockStatus = 'loading';
     const { blockName } = block.dataset;
     const base = `${window.hlx.codeBasePath}/blocks/${getBlockPath(blockName)}/${blockName}`;
+    decorateBlockAnchor(block);
     try {
       const cssLoaded = loadCSS(`${base}.css`);
       const decorationComplete = (async () => {
@@ -57,6 +161,8 @@ export async function loadBlock(block) {
       // eslint-disable-next-line no-console
       console.error(`failed to load block ${blockName}`, error);
     }
+    setupBlockAnimation(block);
+    scrollToBlockAnchor(block);
     block.dataset.blockStatus = 'loaded';
   }
   return block;

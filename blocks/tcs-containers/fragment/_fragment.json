@@ -24,6 +24,9 @@
           "component": "aem-content",
           "name": "reference",
           "label": "Reference"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
         }
       ]
     }
