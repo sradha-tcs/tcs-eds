@@ -1,0 +1,20 @@
+# Display metadata for agent UIs that list Skills. Informational: discovery uses SKILL.md.
+interface:
+  display_name: "TCS EDS knowledge base"
+  short_description: "Verified architecture, component catalog and how-to procedures for the TCS.com EDS (XWalk) frontend"
+  default_prompt: "Using the tcs-eds-knowledge Skill and the aem-eds-coding-standards Skill, "
+skill:
+  entry: SKILL.md
+  companion_skills:
+    - aem-eds-coding-standards
+  verified_revision: "635bf3c"
+  verified_on: "2026-12-27"
+  maintenance:
+    regenerate: "node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs"
+    self_check: "node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs"
+example_prompts:
+  - "Following the tcs-eds-knowledge Skill, create a Teaser content block with image, text and CTA."
+  - "Using the tcs-eds-knowledge Skill, add an 'image-left' variation to the Teaser block."
+  - "Using the tcs-eds-knowledge Skill, add a 'Button Size' property to Proxy Button."
+  - "Using the tcs-eds-knowledge Skill, troubleshoot why my new block renders unstyled."
+  - "Using the tcs-eds-knowledge Skill, compare the latest Adobe boilerplate with our proxies."

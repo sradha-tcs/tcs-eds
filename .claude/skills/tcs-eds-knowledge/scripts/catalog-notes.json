@@ -1,0 +1,69 @@
+{
+  "description": "Hand-verified facts for the component catalog that can't be derived from the code (purpose, limitations, accessibility notes, related components). generate-catalog.mjs merges them with the generated facts. Anything not listed here is printed as NOT VERIFIED. Update an entry only after checking it in the repository.",
+  "verifiedOn": "2026-12-27",
+  "components": {
+    "proxy-text": {
+      "purpose": "Rich text (paragraphs, lists, links, inline formatting) authored inline in Universal Editor. Proxy of Adobe's Text default-content component.",
+      "accessibility": "Authors own heading order and link text. Links formatted bold/italic become buttons (decorateButtons in scripts/scripts.js).",
+      "limitations": "No dialog fields: Adobe ships no Text model, so `richtext` is edited inline (data-richtext-model=\"text\"). TCS has no Text extensions yet.",
+      "related": ["proxy-title", "proxy-button"],
+      "example": "Select a section > Add > TCS Proxy > Proxy Text, then type in the page."
+    },
+    "proxy-title": {
+      "purpose": "Heading with a selectable level. Proxy of Adobe's Title default-content component.",
+      "accessibility": "Pick the heading level for document structure (one h1 per page), not for size.",
+      "limitations": "No TCS extensions yet.",
+      "related": ["proxy-text"],
+      "example": "Select a section > Add > TCS Proxy > Proxy Title; set Type (h1-h6) in the properties panel."
+    },
+    "proxy-image": {
+      "purpose": "Single image with alt text. Proxy of Adobe's Image default-content component.",
+      "accessibility": "Alt text is required for meaningful images; leave it empty only for decorative images.",
+      "limitations": "No TCS extensions yet. Renders as default content (no block CSS or JS).",
+      "related": ["proxy-section"],
+      "example": "Select a section > Add > TCS Proxy > Proxy Image; pick an asset and fill Alt Text."
+    },
+    "proxy-button": {
+      "purpose": "Link styled as a button (default, primary, secondary). Proxy of Adobe's Button default-content component.",
+      "accessibility": "Link text must describe the destination. Styles come from styles/global.css button rules (focus ring included).",
+      "limitations": "No TCS extensions yet. Button styling depends on decorateButtons() in scripts/scripts.js.",
+      "related": ["proxy-text"],
+      "example": "Select a section > Add > TCS Proxy > Proxy Button; set Link, Text and Type."
+    },
+    "proxy-section": {
+      "purpose": "Page section: groups content and sets its layout and theme (Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name).",
+      "accessibility": "Decorative background images are aria-hidden CSS backgrounds; filling the alt text renders a `<picture>` with that alt. Anchor ids are normalised and unique. Light Mode None keeps light text colours, so use it on light page backgrounds only.",
+      "limitations": "Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11).",
+      "related": ["proxy-text", "proxy-title", "proxy-image", "proxy-button", "fragment"],
+      "example": "Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children."
+    },
+    "proxy-page": {
+      "purpose": "Page properties (title, description, keywords) shown when the page itself is selected in Universal Editor. Proxy of Adobe's page-metadata model.",
+      "accessibility": "Title and description become the page `<title>` and meta description.",
+      "limitations": "Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels).",
+      "related": [],
+      "example": "In Universal Editor select the page (no component selected) and open the properties panel."
+    },
+    "fragment": {
+      "purpose": "Includes the sections of another page (a fragment) in the current page. Also the shared loader (loadFragment) used by header and footer.",
+      "accessibility": "Included content keeps its own heading structure; check it fits the host page.",
+      "limitations": "Only same-site paths starting with /. On a failed fetch the block keeps its authored link (decorate) and loadFragment returns null; header and footer don't handle null yet (risk R-01).",
+      "related": ["header", "footer", "proxy-section"],
+      "example": "Select a section > Add > TCS Containers > Fragment; set Reference to a page path."
+    },
+    "header": {
+      "purpose": "Site header and navigation built from the nav fragment page (/references/header-references/nav, or the page's `nav` metadata).",
+      "accessibility": "Mobile menu toggle, Escape closes, keyboard opening of dropdowns. Known gaps: aria-expanded on `<nav>` instead of the button, hamburger target under 24px (risk R-12).",
+      "limitations": "Throws when the nav fragment is missing or has no first section (risks R-01, R-02). Desktop layout from 56.25rem (900px), unlike the 600/1200 design breakpoints.",
+      "related": ["fragment", "footer"],
+      "example": "Loaded automatically on every page by loadHeader() in scripts/scripts.js. Author the nav page in AEM."
+    },
+    "footer": {
+      "purpose": "Site footer built from the footer fragment page (/references/footer-references/footer, or the page's `footer` metadata).",
+      "accessibility": "Footer content is authored; check link text and heading order on the footer page.",
+      "limitations": "Throws when the footer fragment is missing (risk R-01).",
+      "related": ["fragment", "header"],
+      "example": "Loaded automatically on every page by loadFooter() in scripts/scripts.js. Author the footer page in AEM."
+    }
+  }
+}
