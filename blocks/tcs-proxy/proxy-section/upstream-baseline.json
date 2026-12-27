@@ -1,0 +1,15 @@
+{
+  "description": "Adobe OOTB baseline the TCS proxy section is built on. Updated only through the upgrade procedure in README.md.",
+  "repository": "https://github.com/adobe-rnd/aem-boilerplate-xwalk",
+  "ref": "941e2bcbf088bb3c282453eb352ef95ec47d39df",
+  "refDate": "2026-12-15T08:19:33Z",
+  "sectionModelFile": "models/_section.json",
+  "sectionModelLastChangedIn": "b8486fccca4abf3ba2e2287631f52bebd1d3be45",
+  "adoptedOn": "2026-12-27",
+  "localCopy": "models/_section.json (byte-identical to the upstream file at ref)",
+  "filterExclusions": {
+    "hero": "Block not shipped in this project (removed on request).",
+    "cards": "Block not shipped in this project (removed on request).",
+    "columns": "Block not shipped in this project (removed on request)."
+  }
+}

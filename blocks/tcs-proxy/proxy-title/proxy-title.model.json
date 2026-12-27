@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "title",
+      "fields": [
+        {
+          "...": "../../../models/_title.json#/models/title/fields"
+        }
+      ]
+    }
+  ]
+}

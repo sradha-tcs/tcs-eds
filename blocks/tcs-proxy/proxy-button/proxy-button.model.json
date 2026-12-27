@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "button",
+      "fields": [
+        {
+          "...": "../../../models/_button.json#/models/button/fields"
+        }
+      ]
+    }
+  ]
+}

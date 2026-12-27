@@ -9,6 +9,8 @@ import {
   loadCSS,
   sampleRUM,
 } from './aem.js';
+// TCS proxy section: TCS section properties, applied after the OOTB decorateSections()
+import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
 
 /**
  * Blocks that live in a grouping folder under /blocks.
@@ -332,6 +334,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateProxySections(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

@@ -6,3 +6,12 @@ package.json
 package-lock.json
 test/*
 _*
+
+# TCS proxy section: authoring-time files, not site code
+blocks/tcs-proxy/proxy-section/tools/*
+blocks/tcs-proxy/proxy-section/*.model.json
+blocks/tcs-proxy/proxy-section/upstream-baseline.json
+
+# TCS proxy components: authoring-time model files and build tools, not site code
+blocks/tcs-proxy/*/*.model.json
+blocks/tcs-proxy/shared/*

@@ -1,21 +1,21 @@
 [
   {
-    "...": "./_page.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-page/proxy-page.model.json#/models"
   },
   {
-    "...": "./_image.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/models"
   },
   {
-    "...": "./_title.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-title/proxy-title.model.json#/models"
   },
   {
-    "...": "./_text.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models"
   },
   {
-    "...": "./_button.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models"
   },
   {
-    "...": "./_section.json#/models"
+    "...": "../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models"
   },
   {
     "...": "../blocks/**/_*.json#/models"

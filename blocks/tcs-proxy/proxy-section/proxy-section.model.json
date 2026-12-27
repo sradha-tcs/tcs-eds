@@ -1,0 +1,204 @@
+{
+  "models": [
+    {
+      "id": "section",
+      "fields": [
+        {
+          "...": "../../../models/_section.json#/models/section/fields"
+        },
+        {
+          "component": "select",
+          "name": "contentWidth",
+          "label": "Content Width",
+          "description": "Fixed Width centres the content at up to 1440px. Full Width uses the whole screen width.",
+          "valueType": "string",
+          "value": "fixed-width",
+          "options": [
+            {
+              "name": "Fixed Width",
+              "value": "fixed-width"
+            },
+            {
+              "name": "Full Width",
+              "value": "full-width"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "styleMode",
+          "label": "Style Mode",
+          "description": "Colour theme of this section only: text, links, buttons and backgrounds follow the selected mode.",
+          "valueType": "string",
+          "value": "light",
+          "options": [
+            {
+              "name": "Light Mode",
+              "value": "light"
+            },
+            {
+              "name": "Dark Mode",
+              "value": "dark"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "backgroundColorLight",
+          "label": "Background Color",
+          "description": "Approved Light Mode backgrounds from the TCS style guide.",
+          "valueType": "string",
+          "value": "light-panel",
+          "options": [
+            {
+              "name": "White (Surface Panel)",
+              "value": "light-panel"
+            },
+            {
+              "name": "Light grey (Surface Canvas)",
+              "value": "light-canvas"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "styleMode"
+              },
+              "dark"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "backgroundColorDark",
+          "label": "Background Color",
+          "description": "Approved Dark Mode backgrounds from the TCS style guide.",
+          "valueType": "string",
+          "value": "dark-canvas",
+          "options": [
+            {
+              "name": "Dark blue (Surface Canvas)",
+              "value": "dark-canvas"
+            },
+            {
+              "name": "Dark grey (Surface Panel)",
+              "value": "dark-panel"
+            }
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "styleMode"
+              },
+              "dark"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "roundedEdge",
+          "label": "Rounded Edge",
+          "description": "Rounds the corners of the section background.",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "component": "reference",
+          "name": "backgroundImage",
+          "label": "Background Image",
+          "description": "Shown behind the section content, cropped to fill the section. The background color stays as a fallback.",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "name": "backgroundImageDescription",
+          "label": "Background Image Alt Text",
+          "description": "Describe the image only if it adds information. Leave empty for a decorative image, so screen readers skip it.",
+          "valueType": "string",
+          "condition": {
+            "!!": [
+              {
+                "var": "backgroundImage"
+              }
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "backgroundOverlay",
+          "label": "Image Overlay",
+          "description": "Tints the image with the theme overlay so text stays readable. Turn off only if you have checked the text contrast over the whole image.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "!!": [
+              {
+                "var": "backgroundImage"
+              }
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "backgroundPosition",
+          "label": "Image Focal Point",
+          "description": "The part of the image that stays visible when it is cropped.",
+          "valueType": "string",
+          "value": "center",
+          "options": [
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Top",
+              "value": "top"
+            },
+            {
+              "name": "Bottom",
+              "value": "bottom"
+            },
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ],
+          "condition": {
+            "!!": [
+              {
+                "var": "backgroundImage"
+              }
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "id",
+          "label": "Anchor Name",
+          "description": "Unique name for links to this section, e.g. our-services; link to it with #our-services. Lowercase letters, numbers and hyphens.",
+          "valueType": "string",
+          "validation": {
+            "regExp": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "customErrorMsg": "Start with a letter and use only lowercase letters, numbers and single hyphens, e.g. our-services."
+          }
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "section",
+      "components": [
+        "text",
+        "image",
+        "button",
+        "title",
+        "fragment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "image",
+      "fields": [
+        {
+          "...": "../../../models/_image.json#/models/image/fields"
+        }
+      ]
+    }
+  ]
+}
