@@ -18,10 +18,11 @@ models/_component-models.json      ─┐ registration (references)
 models/_component-definition.json   ├─ merge-json-cli ──> component-models.json
 models/_component-filters.json     ─┘  (npm run build:json)  component-definition.json
                                                                component-filters.json  (GENERATED)
-  references ──> models/_{button,image,page,section,text,title}.json   Adobe: NEVER EDIT
-             ──> blocks/tcs-proxy/proxy-*/proxy-*.model.json            TCS extensions of Adobe models
+  references ──> models/_{button,image,page,section,text,title}.json   Adobe: NEVER EDIT (composed by reference)
+             ──> blocks/tcs-proxy/proxy-*/proxy-*.model.json            TCS proxies: models + proxy-* definitions
              ──> models/_additional-properties.json                     TCS "Additional properties" tab
-             ──> blocks/**/_*.json                                      block definitions/models/filters
+             ──> blocks/tcs-{containers,content,structure}/**/_*.json   block definitions/models/filters
+  governance ──> blocks/tcs-proxy/shared/component-governance.json      groups, insert allowlist per container
 postbuild:json ──> model-validator.js validate + section-model-check.mjs validate
 ```
 
@@ -64,27 +65,35 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   `template.name` is set ("If either the resource type or block name are missing, the
   block will not render"). No custom AEM components ("projects must not change the
   components and must not use custom components").
-- **Rule:** File name `_<block>.json` in the block folder (picked up by
-  `../blocks/**/_*.json`). Exception: `blocks/tcs-proxy/` uses `*.model.json` and must
-  never contain `_*.json`.
-- **Rule:** The effective section filter is `filters` in
-  `blocks/tcs-proxy/proxy-section/proxy-section.model.json`, never `models/_section.json`.
-- **Constraint (verified on `main`, 2026-12-27):** `npm run check:section-model` (part of
-  `build:json`) requires that filter to equal Adobe's section filter minus the
-  `filterExclusions` in `proxy-section/upstream-baseline.json`. **Adding a new TCS block
-  to the section filter therefore fails the build today.** There is no approved
-  mechanism for TCS additions on `main` yet (risk R-11).
-  - Branch `feature/tcs-component-governance` (not merged) introduces
-    `blocks/tcs-proxy/shared/component-governance.json` to govern which components can
-    be inserted where, renames the default-content definitions to `proxy-*`, and plans
-    a `blocks/tcs-content/` group. If it is merged, follow its README instead of this
-    paragraph and update this Skill.
-  - Until then, ask the user which option to take: (a) wait for that branch, or
-    (b) first extend the section validator with a documented, approved mechanism for
-    TCS filter additions (for example a `filterAdditions` list with reasons in
-    `upstream-baseline.json`, mirroring `filterExclusions`), as its own reviewed change
-    (CORE-10). Never disable or weaken the existing check. The block's code and model
-    can be built and previewed before it is insertable.
+- **Rule:** File name `_<block>.json` in the block folder. The definition must sit in
+  one of the four TCS group folders, each registered as its own add-menu group in
+  `models/_component-definition.json`: `blocks/tcs-content/` (content blocks),
+  `blocks/tcs-containers/`, `blocks/tcs-structure/` (not insertable), and
+  `blocks/tcs-proxy/` (proxies, which use `*.model.json` and must never contain
+  `_*.json`). The proxy validator fails the build for a block definition anywhere else
+  (for example a flat `blocks/<name>/`).
+- **Rule:** Which components authors can insert where is governed by
+  `blocks/tcs-proxy/shared/component-governance.json` (allowlist per container) and
+  the filters. Authors insert `proxy-text`, `proxy-title`, `proxy-image`,
+  `proxy-button` and `proxy-section`; Adobe ids (`text`, `title`, `image`, `button`,
+  `section`) must never be registered or offered. Follow "Adding a TCS component" in
+  `blocks/tcs-proxy/shared/README.md`: add the id to the container's filter (for
+  `section`: `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json`,
+  never `models/_section.json`) **and** to that container in
+  `component-governance.json`; a new container block adds its own entry to
+  `containers`.
+- **Constraint (verified 2026-12-27 on `origin/main` `e3ce502`, by adding a test block
+  `teaser` that way in a throwaway copy):** the governance/proxy validator passed
+  (191/191), but `check:section-model` failed (78/79): it still requires the section
+  filter to equal Adobe's filter with proxy ids, minus `filterExclusions` in
+  `proxy-section/upstream-baseline.json`. **So a new block cannot yet be made
+  insertable in sections** (risk R-11): the README procedure and the section validator
+  disagree.
+  - Ask the user before working around it. The compliant fix is a separate, reviewed
+    change to `section-model-check.mjs` so it also accepts the TCS components that
+    `component-governance.json` allows in `section` (CORE-10). Never disable or weaken
+    the existing check. The block's code and model can be built and previewed before
+    it is insertable.
 
 ## UE-04 Fields and naming (MUST)
 - **Rule:** Use Adobe's field types (`text`, `richtext`, `reference`, `aem-content`,
@@ -116,7 +125,9 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
 ## UE-05 Container blocks and items (MUST)
 - **Rule:** Repeating items (cards, slides, tabs) use a container block with an item
   model and a filter: block definition with `"filter": "<block>"`, item definition
-  `<block>-item`, filter `{ "id": "<block>", "components": ["<block>-item"] }`.
+  `<block>-item`, filter `{ "id": "<block>", "components": ["<block>-item"] }`. Add the
+  filter to `containers` in `component-governance.json` with the same components, or
+  the build fails. A container must not allow itself or sections.
 - **Rule:** Key-value configuration blocks use `"key-value": true`.
 - **Note:** Multi-field is enabled (`xwalk.json`): multi-value fields render as
   `<ul><li>` (or `<hr>`-separated for composite fields). Code must parse that markup.

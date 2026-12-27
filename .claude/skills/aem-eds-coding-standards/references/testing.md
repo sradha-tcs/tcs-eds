@@ -32,7 +32,7 @@ CI (`.github/workflows/main.yaml`) runs `npm ci` and `npm run lint` on every pus
 
 ## TEST-02 JSON and model validation (MUST for model changes)
 - **Rule:** `npm run build:json` must end with every validator check passed. Report
-  the check counts (for example "136/136").
+  the check counts (for example "191/191" and "79/79").
 - **Rule:** Generated files must be committed and up to date (the proxy validator checks
   this).
 

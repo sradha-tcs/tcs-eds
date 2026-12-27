@@ -7,7 +7,7 @@ description: Mandatory TCS coding standards for this AEM Edge Delivery Services 
 
 This Skill is the **mandatory development reference** for all AI-assisted and manual
 code work in this repository. It is repository-specific: it describes how *this*
-project is built (verified against GitHub `origin/main`, commit `dcff5b9`) and the
+project is built (verified against GitHub `origin/main`, commit `e3ce502`) and the
 official Adobe and W3C guidance it follows.
 
 Rules are written as **MUST** (blocking in review), **SHOULD** (deviation needs a
@@ -56,13 +56,13 @@ Follow `references/agent-workflow.md` in full. In short:
 | CORE-05 | Every change states its loading phase (eager, lazy, delayed) and its LCP/CLS/INP impact. |
 | CORE-06 | Every interactive change is checked against WCAG 2.2 AA, keyboard included. Automated tools are never proof of conformance. |
 | CORE-07 | Existing authored content must keep rendering. Field names, model ids, block names and option classes are a contract. See `references/universal-editor.md`. |
-| CORE-08 | Blocks in a grouped folder (`blocks/tcs-*/<name>/`) MUST be registered in `BLOCK_PATHS` in `scripts/scripts.js`, or they will not load. |
+| CORE-08 | Blocks live in a TCS group folder (`blocks/tcs-{content,containers,structure,proxy}/<name>/`; the model validator enforces it) and MUST be registered in `BLOCK_PATHS` in `scripts/scripts.js`, or they will not load. Authors can insert only what `blocks/tcs-proxy/shared/component-governance.json` allows. |
 | CORE-09 | Block CSS uses the semantic tokens from `styles/global.css`, rem units and mobile-first `min-width` media queries. No hard-coded colours, fonts or spacing. |
 | CORE-10 | `npm run lint` and, for model changes, `npm run build:json` (which runs both model validators) must pass. Never relax lint rules or validators to make a change pass. Extending a validator to support a new, documented mechanism is allowed only as its own reviewed change, agreed with the user. |
 | CORE-11 | Never claim a check passed unless it ran in this task. Never invent measurements. |
 | CORE-12 | Commit on a feature branch, never on `main`. Pushing a branch, opening or merging a PR, EDS preview or publish (admin API), and any change to site configuration, DA or AEM Author content happen **only when the user asks in the current message**. Without a push, checks that need the branch URL (PSI, Universal Editor `?ref=`, PR test URL) are reported **NOT RUN (branch not pushed)**; local-preview checks still apply. |
-| CORE-14 | Existing code that predates this Skill (notably header and footer CSS/JS) is grandfathered: apply the standards to the lines you add or change, and do not rewrite surrounding code to comply unless the request asks for it (REV-02). Report notable violations you saw as follow-ups. |
 | CORE-13 | No credentials, tokens or secrets in code, commits or client-side files. |
+| CORE-14 | Existing code that predates this Skill (notably header and footer CSS/JS) is grandfathered: apply the standards to the lines you add or change, and do not rewrite surrounding code to comply unless the request asks for it (REV-02). Report notable violations you saw as follow-ups. |
 
 ## 4. Reference index
 
@@ -87,7 +87,7 @@ Follow `references/agent-workflow.md` in full. In short:
 
 | Request | Extra steps beyond the workflow |
 |---|---|
-| **Create** a block | Content model first (`universal-editor.md` UE-02), then JS/CSS. Register in `BLOCK_PATHS`. Adding it to the section filter currently fails `check:section-model` (risk R-11, UE-03): resolve that with the user first. Provide a test page path. |
+| **Create** a block | Content model first (`universal-editor.md` UE-02), then JS/CSS in `blocks/tcs-content/<name>/` (ARCH-03). Register in `BLOCK_PATHS`. Making it insertable (section filter + `component-governance.json`) currently fails `check:section-model` (risk R-11, UE-03): resolve that with the user first. Provide a test page path. |
 | **Update** a block, style or script | Find every page and block that uses it (grep class names and imports). Preserve the content contract. |
 | **Update** an authoring model | Additive changes only unless a migration is agreed. Run `npm run build:json`. Check Universal Editor. |
 | **Delete** code or a block | Prove it is unused (code search, filters, `BLOCK_PATHS`, authored content where accessible). Keep any file the runtime requests even if empty (`styles/fonts.css`, `styles/lazy-styles.css`, every block's `.css`/`.js`): `loadCSS` rejects on 404. Name the files and the reason before deleting. Removing a block from a filter does not remove existing instances: say so. |

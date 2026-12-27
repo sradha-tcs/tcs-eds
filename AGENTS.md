@@ -14,7 +14,7 @@ Do not bypass the Skill or modify unrelated code.
 
 The Skill documents where this project differs from the generic boilerplate guidance below, and takes precedence where they differ. In particular:
 
-- Blocks may live in grouped folders (`blocks/tcs-*/<name>/`) registered in `BLOCK_PATHS` in `scripts/scripts.js`, not only `blocks/{blockname}/`.
+- Blocks live in TCS group folders (`blocks/tcs-{content,containers,structure,proxy}/<name>/`, enforced by the model validator), registered in `BLOCK_PATHS` in `scripts/scripts.js`, not in `blocks/{blockname}/`. What authors can insert is governed by `blocks/tcs-proxy/shared/component-governance.json`.
 - Accessibility target is WCAG 2.2 AA (not 2.1).
 - Breakpoints are `37.5rem` (600px) and `75rem` (1200px) from the TCS design system, plus `56.25rem` (900px) for the header, written as rem range queries.
 - Default content, section and page models are extended only through `blocks/tcs-proxy/` (never edit Adobe's `models/_*.json`); styles use the TCS tokens in `styles/global.css`; buttons are wrapped in `p.button-wrapper`.
