@@ -1,12 +1,12 @@
 {
   "groups": [
     {
-      "title": "Default Content",
-      "id": "default",
+      "title": "TCS Proxy",
+      "id": "tcs-proxy",
       "components": [
         {
           "title": "Text",
-          "id": "text",
+          "id": "proxy-text",
           "plugins": {
             "xwalk": {
               "page": {
@@ -18,7 +18,7 @@
         },
         {
           "title": "Title",
-          "id": "title",
+          "id": "proxy-title",
           "plugins": {
             "xwalk": {
               "page": {
@@ -32,7 +32,7 @@
         },
         {
           "title": "Image",
-          "id": "image",
+          "id": "proxy-image",
           "plugins": {
             "xwalk": {
               "page": {
@@ -44,7 +44,7 @@
         },
         {
           "title": "Button",
-          "id": "button",
+          "id": "proxy-button",
           "plugins": {
             "xwalk": {
               "page": {
@@ -55,16 +55,10 @@
               }
             }
           }
-        }
-      ]
-    },
-    {
-      "title": "Sections",
-      "id": "sections",
-      "components": [
+        },
         {
           "title": "Section",
-          "id": "section",
+          "id": "proxy-section",
           "plugins": {
             "xwalk": {
               "page": {
@@ -79,8 +73,8 @@
       ]
     },
     {
-      "title": "Blocks",
-      "id": "blocks",
+      "title": "TCS Containers",
+      "id": "tcs-containers",
       "components": [
         {
           "title": "Fragment",
@@ -98,6 +92,16 @@
           }
         }
       ]
+    },
+    {
+      "title": "TCS Content",
+      "id": "tcs-content",
+      "components": []
+    },
+    {
+      "title": "TCS Structure",
+      "id": "tcs-structure",
+      "components": []
     }
   ]
 }

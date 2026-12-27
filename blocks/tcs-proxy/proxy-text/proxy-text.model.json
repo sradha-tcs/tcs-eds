@@ -1,4 +1,10 @@
 {
+  "definitions": [
+    {
+      "...": "../../../models/_text.json#/definitions/text",
+      "id": "proxy-text"
+    }
+  ],
   "models": [
     {
       "...": "../../../models/_text.json#/models"

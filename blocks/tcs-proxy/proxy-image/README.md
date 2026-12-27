@@ -7,7 +7,7 @@ Proxy for Adobe's Image (`models/_image.json`), a **default content component**
 
 | File | Purpose |
 |---|---|
-| `proxy-image.model.json` | Effective `image` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
+| `proxy-image.model.json` | `proxy-image` definition (Adobe's `image` definition, TCS id) and the effective `image` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
 
 No JavaScript or CSS. Image optimisation and responsive renditions stay with Edge
 Delivery and AEM, and nothing here duplicates them.
@@ -37,7 +37,13 @@ pipeline; use `createOptimizedPicture()` from `scripts/aem.js` if markup must be
 ## Registration
 
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/models`
-in place of Adobe's file (same position, so the generated file order is unchanged). The model id
+in place of Adobe's file (same position, so the generated file order is unchanged).
+
+Authors insert it as **`proxy-image`** (group TCS Proxy): `models/_component-definition.json`
+references `../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/definitions`. That is
+Adobe's `image` definition by reference with only the id changed, so it creates the same
+resource type and template as before. Adobe's `image` definition is no longer registered.
+The section filter offers `proxy-image` (see `../shared/README.md`, Component governance). The model id
 stays `image`, so authored content keeps its model.
 
 ## Validation
