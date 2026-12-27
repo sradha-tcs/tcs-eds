@@ -7,7 +7,7 @@ Proxy for Adobe's Title (`models/_title.json`), a **default content component**
 
 | File | Purpose |
 |---|---|
-| `proxy-title.model.json` | Effective `title` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
+| `proxy-title.model.json` | `proxy-title` definition (Adobe's `title` definition, TCS id) and the effective `title` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
 
 No JavaScript or CSS. Heading styles come from `styles/global.css`.
 
@@ -36,7 +36,13 @@ heading level or replace headings with `div`s.
 ## Registration
 
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-title/proxy-title.model.json#/models`
-in place of Adobe's file (same position, so the generated file order is unchanged). The model id
+in place of Adobe's file (same position, so the generated file order is unchanged).
+
+Authors insert it as **Proxy Title** (`proxy-title`, group TCS Proxy): `models/_component-definition.json`
+references `../blocks/tcs-proxy/proxy-title/proxy-title.model.json#/definitions`. That is
+Adobe's `title` definition by reference with only the id and menu title changed, so it creates the same
+resource type and template as before. Adobe's `title` definition is no longer registered.
+The section filter offers `proxy-title` (see `../shared/README.md`, Component governance). The model id
 stays `title`, so authored content keeps its model.
 
 ## Validation

@@ -11,7 +11,7 @@ at build time, and the decoration runs after the OOTB decoration at runtime.
 
 | File | Purpose |
 |---|---|
-| `proxy-section.model.json` | TCS model extension: OOTB fields by reference, then the TCS fields. Also holds the effective section filter. |
+| `proxy-section.model.json` | `proxy-section` definition (OOTB definition by reference, TCS id), the TCS model extension (OOTB fields by reference, then the TCS fields) and the effective section filter. |
 | `section-config.js` | Approved values: Content Width, Style Mode → theme class, Background Color per mode → Figma colour role, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
 | `proxy-section.js` | Runtime proxy: maps the properties to classes and adds the background image layer and the anchor id. |
 | `proxy-section.css` | Presentation of the TCS properties. Uses only tokens from `styles/global.css`. |
@@ -54,10 +54,12 @@ Registration, in place of the OOTB references:
 |---|---|
 | `models/_component-models.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models` |
 | `models/_component-filters.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/filters` |
-| `models/_component-definition.json` | unchanged: `./_section.json#/definitions` |
+| `models/_component-definition.json` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/definitions` (group TCS Proxy) |
+| `models/_component-filters.json` `main` filter | `proxy-section` (was `section`) |
 
-The model id stays `section`, so existing section content keeps its model and
-authors see one Section component. The file name doesn't start with `_`, so the
+The model id stays `section`, and the filter id stays `section` (AEM's section component
+renders `data-aue-filter="section"`), so existing section content keeps its model and
+children. Authors see one section component, Proxy Section (`proxy-section`), in TCS Proxy. The file name doesn't start with `_`, so the
 `blocks/**/_*.json` globs can't register it a second time.
 
 ### Runtime (browser)
@@ -141,10 +143,12 @@ fails the build when any of these break:
   booleans default to booleans, and conditions only reference existing fields.
 - Model options, defaults, labels and the anchor rule match `section-config.js`.
 - Every Background Color value has a `.bg-*` rule in `proxy-section.css`.
-- Registration: the proxy model and filter are registered, the OOTB definition
-  is kept, and there's exactly one section model, filter and definition.
-- The effective filter equals the OOTB filter minus the documented exclusions,
-  and every filtered component has a definition.
+- Registration: the proxy model, definition and filter are registered and the OOTB ones
+  are not. There's exactly one section model and filter, and one `proxy-section`
+  definition, which equals the OOTB definition except for its id and menu title.
+- The effective filter equals the OOTB filter with the OOTB ids replaced by their TCS
+  proxies (`ootbReplacements` in `../shared/component-governance.json`), minus the
+  documented exclusions. Every filtered component has a definition.
 
 ## Upgrade procedure (adopting a newer Adobe boilerplate)
 

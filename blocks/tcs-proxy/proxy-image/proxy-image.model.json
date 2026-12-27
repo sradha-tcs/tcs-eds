@@ -1,4 +1,11 @@
 {
+  "definitions": [
+    {
+      "...": "../../../models/_image.json#/definitions/image",
+      "id": "proxy-image",
+      "title": "Proxy Image"
+    }
+  ],
   "models": [
     {
       "id": "image",

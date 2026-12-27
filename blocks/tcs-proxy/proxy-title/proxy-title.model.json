@@ -1,4 +1,11 @@
 {
+  "definitions": [
+    {
+      "...": "../../../models/_title.json#/definitions/title",
+      "id": "proxy-title",
+      "title": "Proxy Title"
+    }
+  ],
   "models": [
     {
       "id": "title",

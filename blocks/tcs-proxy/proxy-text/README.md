@@ -7,7 +7,7 @@ Proxy for Adobe's Text (`models/_text.json`), a **default content component**
 
 | File | Purpose |
 |---|---|
-| `proxy-text.model.json` | Passes Adobe's `models` through unchanged (today an empty list). |
+| `proxy-text.model.json` | `proxy-text` definition (Adobe's `text` definition, TCS id), and Adobe's `models` passed through unchanged (today an empty list). |
 
 No JavaScript or CSS. Typography comes from `styles/global.css`.
 
@@ -40,6 +40,12 @@ features the editor doesn't support.
 
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models`
 in place of Adobe's file (same position, so the generated file order is unchanged).
+
+Authors insert it as **Proxy Text** (`proxy-text`, group TCS Proxy): `models/_component-definition.json`
+references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/definitions`. That is
+Adobe's `text` definition by reference with only the id and menu title changed, so it creates the same
+resource type and template as before. Adobe's `text` definition is no longer registered.
+The section filter offers `proxy-text` (see `../shared/README.md`, Component governance).
 
 ## Validation
 

@@ -20,7 +20,8 @@ blocks/tcs-proxy/
   shared/
     model-composer.js       deterministic composition, same rules as the build
     model-validator.js      validate | verify-baseline | compare (read-only)
-    upstream-manifest.json  Adobe baseline, hashes, approved TCS extensions
+    upstream-manifest.json  Adobe baseline, hashes, approved TCS extensions, TCS definition ids
+    component-governance.json  insertable components: groups, allowlist per container, hierarchy
     package.json            marks this folder as ES modules for Node
 ```
 
@@ -33,14 +34,14 @@ None of these files are served to the site (`.hlxignore`): `*.model.json`, `shar
 
 ## What each Adobe model is
 
-| Proxy | Adobe file | Adobe role | Model id | Definition | How it renders |
+| Proxy | Adobe file | Adobe role | Model id | Insertable as (TCS definition) | How it renders |
 |---|---|---|---|---|---|
-| button | `models/_button.json` | Default content component `core/franklin/components/button/v1/button` | `button` | `button` (template model `button`) | AEM writes `<p><strong\|em><a>`. `decorateButtons()` in `scripts/scripts.js` adds `button primary\|secondary\|accent` and `p.button-wrapper`. Styled in `styles/global.css`. |
-| image | `models/_image.json` | Default content component `core/franklin/components/image/v1/image` | `image` | `image` | AEM writes `<picture>` with `imageAlt` as `alt`; Edge Delivery serves the optimized renditions. No project code. |
-| text | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | `text` | Rich text edited inline (`data-richtext-model="text"`); AEM writes the stored HTML. No project code. |
-| title | `models/_title.json` | Default content component `core/franklin/components/title/v1/title` | `title` | `title` (template model `title`) | AEM writes `<h1>`–`<h6>` from `titleType` (h1 when empty). Styled in `styles/global.css`. |
-| page | `models/_page.json` | Page-level model, shown when the page is selected (`<body data-aue-model="page-metadata">`) | `page-metadata` | none | AEM writes `jcr:title`, `jcr:description`, `keywords` to `<head>`. Not a component or block. |
-| section | `models/_section.json` | Section container | `section` | `section` | `decorateSections()`, then the TCS proxy. See `proxy-section/README.md`. |
+| button | `models/_button.json` | Default content component `core/franklin/components/button/v1/button` | `button` | `proxy-button` (Adobe `button`, template model `button`) | AEM writes `<p><strong\|em><a>`. `decorateButtons()` in `scripts/scripts.js` adds `button primary\|secondary\|accent` and `p.button-wrapper`. Styled in `styles/global.css`. |
+| image | `models/_image.json` | Default content component `core/franklin/components/image/v1/image` | `image` | `proxy-image` (Adobe `image`) | AEM writes `<picture>` with `imageAlt` as `alt`; Edge Delivery serves the optimized renditions. No project code. |
+| text | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | `proxy-text` (Adobe `text`) | Rich text edited inline (`data-richtext-model="text"`); AEM writes the stored HTML. No project code. |
+| title | `models/_title.json` | Default content component `core/franklin/components/title/v1/title` | `title` | `proxy-title` (Adobe `title`, template model `title`) | AEM writes `<h1>`–`<h6>` from `titleType` (h1 when empty). Styled in `styles/global.css`. |
+| page | `models/_page.json` | Page-level model, shown when the page is selected (`<body data-aue-model="page-metadata">`) | `page-metadata` | none: never insertable | AEM writes `jcr:title`, `jcr:description`, `keywords` to `<head>`. Not a component or block. |
+| section | `models/_section.json` | Section container | `section` | `proxy-section` (Adobe `section`) | `decorateSections()`, then the TCS proxy. See `proxy-section/README.md`. |
 
 None of the five new proxies is an EDS block: none has a `blocks/<name>/<name>.js`
 lifecycle, and none is decorated by `decorateBlocks()`.
@@ -53,9 +54,13 @@ array selects the item whose `id` or `name` matches. Each proxy model file uses 
 form:
 
 ```json
-{ "models": [ { "id": "button", "fields": [
-  { "...": "../../../models/_button.json#/models/button/fields" }
-] } ] }
+{
+  "definitions": [ { "...": "../../../models/_button.json#/definitions/button",
+    "id": "proxy-button", "title": "Proxy Button" } ],
+  "models": [ { "id": "button", "fields": [
+    { "...": "../../../models/_button.json#/models/button/fields" }
+  ] } ]
+}
 ```
 
 - Adobe's fields are copied in Adobe's current order, unchanged. New Adobe fields appear
@@ -63,7 +68,11 @@ form:
 - Approved TCS fields go after the reference, as literal JSON.
 - Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
   model it flows through unchanged.
-- Not allowed (the validator fails): objects with `"..."` plus other keys. `merge-json-cli`
+- A definition takes Adobe's definition by reference (resource type, template) and
+  replaces only its `id` and menu `title` with the TCS ones. `merge-json-cli` puts the
+  sibling keys in place of Adobe's; `id` and `title` are the only overrides the composer
+  accepts. Both are recorded in the manifest (`definitionMap`, `definitionTitles`).
+- Not allowed (the validator fails): any other object with `"..."` plus other keys. `merge-json-cli`
   does not resolve references inside them and lets the other keys silently replace Adobe's
   values. Also not allowed: glob references, references to files other than the
   component's Adobe file, and `_*.json` file names under `blocks/tcs-proxy/` (the
@@ -79,7 +88,7 @@ against a newer Adobe model before adopting it.
 Universal Editor reads the generated `component-models.json`, `component-definition.json`
 and `component-filters.json`. Files in `blocks/tcs-proxy/` are not discovered
 automatically. The proxies are registered by replacing the Adobe reference, so each model
-exists once:
+and each authoring entry exists once:
 
 | File | Before | After |
 |---|---|---|
@@ -90,20 +99,76 @@ exists once:
 | | `./_button.json#/models` | `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models` |
 | | `./_section.json#/models` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models` (earlier change) |
 | `models/_component-filters.json` | `./_section.json#/filters` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/filters` (earlier change) |
-| `models/_component-definition.json` | unchanged | Adobe definitions stay registered from Adobe's files |
+| | `main`: `section` | `main`: `proxy-section` |
+| `models/_component-definition.json` | groups Default Content (`./_text.json`, `./_title.json`, `./_image.json`, `./_button.json`), Sections (`./_section.json`), Blocks (`../blocks/**/_*.json`) | groups TCS Proxy (the five `proxy-*.model.json#/definitions`), TCS Containers (`../blocks/tcs-containers/**/_*.json`), TCS Content (`../blocks/tcs-content/**/_*.json`), TCS Structure (`../blocks/tcs-structure/**/_*.json`) |
 
-The order of the entries is unchanged, so the generated files keep the same order. Model
-ids, definition ids, resource types and persisted field names (`link`, `linkText`,
-`linkTitle`, `linkType`, `image`, `imageAlt`, `title`, `titleType`, `jcr:title`,
-`jcr:description`, `keywords`) are Adobe's. Authored content needs no migration, and
-authors see one entry per component.
+The order of the model entries is unchanged, so `component-models.json` is unchanged.
+Model ids, resource types and persisted field names (`link`, `linkText`, `linkTitle`,
+`linkType`, `image`, `imageAlt`, `title`, `titleType`, `jcr:title`, `jcr:description`,
+`keywords`) are Adobe's. Only the authoring entries (definition ids) are TCS ids, and
+content never stores those: AEM stores `sling:resourceType`, and its components emit the
+model id themselves (`data-aue-model="button"`, `data-richtext-model="text"`). Authored
+content needs no migration.
 
-Definitions stay with Adobe because AEM's components emit the model id themselves
-(`data-aue-model="button"`, `data-richtext-model="text"`). A TCS change that needs a
-different definition (for example a TCS default in `template`) is a registration change:
-add `definitions` to the proxy file, add `"definitions"` to `registers` in the manifest,
-and switch the reference in `models/_component-definition.json`. The validator enforces
-all three together.
+## Component governance (what authors can insert)
+
+`component-governance.json` is the allowlist. Universal Editor offers a component in a
+container only when the container's filter (`data-aue-filter`) lists its definition id.
+Folder names don't control this; definition ids and filters do. So the validator checks
+the generated files against the allowlist on every build.
+
+Authoring groups (the add-component menu), each registered only from its own folder:
+
+| Group | Folder | Components today |
+|---|---|---|
+| TCS Proxy | `blocks/tcs-proxy` | Proxy Text (`proxy-text`), Proxy Title (`proxy-title`), Proxy Image (`proxy-image`), Proxy Button (`proxy-button`), Proxy Section (`proxy-section`) |
+| TCS Containers | `blocks/tcs-containers` | Fragment (`fragment`) |
+| TCS Content | `blocks/tcs-content` | none yet (folder doesn't exist; new blocks there are picked up automatically) |
+| TCS Structure | `blocks/tcs-structure` | none: header and footer are loaded from the nav and footer pages and are not insertable |
+
+Adobe OOTB to TCS:
+
+| Adobe OOTB (no longer registered) | Authors insert | Same resource type and model |
+|---|---|---|
+| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `core/franklin/components/text/v1/text`, no model |
+| `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
+| `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
+| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../button/v1/button`, `button` |
+| `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section` |
+| page (`page-metadata`) | not insertable: page properties only | `.../page/v1/page` |
+
+Availability matrix (container: what the add menu offers):
+
+| Container (filter id) | Proxy Text | Proxy Title | Proxy Image | Proxy Button | Proxy Section | Fragment |
+|---|---|---|---|---|---|---|
+| Main (`main`) | – | – | – | – | yes | – |
+| Section (`section`) | yes | yes | yes | yes | – (no nested sections) | yes |
+| Nested containers | none exist yet; each new filter must be added to the allowlist | | | | | |
+
+Rules the validator enforces:
+
+- The definition groups are exactly the four TCS groups. Each group registers only its
+  own folder, and every block `_*.json` with definitions sits in one of those folders.
+- No Adobe OOTB definition id (`text`, `title`, `image`, `button`, `section`) is
+  registered or offered by any filter. Each one is offered only as its TCS proxy in
+  TCS Proxy.
+- One entry per component: no two definitions share a resource type, block name and
+  model, and no two share a title, ignoring a "TCS" or "Proxy" prefix (such as "Button"
+  and "Proxy Button").
+- Every filter is in the allowlist and offers exactly the allowed components. A new
+  container block fails the build until its filter is added to `containers`.
+- Hierarchy:
+  - sections only in `main`, and `main` offers only sections;
+  - no container can be added inside itself;
+  - `page-metadata` is never an insertable component.
+
+Adding a TCS component:
+1. Put the block under its group folder (`blocks/tcs-content/<name>/_<name>.json` etc.).
+2. Add its id to the `components` of every container that should offer it, both in that
+   container's filter (for example `proxy-section.model.json` for `section`) and in
+   `component-governance.json`.
+3. If it is a container, add its filter to `containers` with its own allowed children.
+4. Run `npm run build:json`.
 
 ## Validation
 
@@ -135,6 +200,8 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
 - No duplicate model, definition or filter ids. Each generated proxy model equals its
   composition. Adobe definitions are unchanged. Every `template.model` and every filter
   component exists.
+
+- Component governance (see above).
 
 `npm run check:proxy-models` runs the same check on its own.
 
@@ -199,4 +266,5 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
 | Text | Inline rich-text editing works. Bold, italic, lists and links persist and render as before. |
 | Title | Title and Title Type are shown. h1–h6 render as real headings, with ids and styles unchanged. |
 | Page | Page properties show Title, Description and Keywords. `<title>`, `description` and `keywords` meta persist and publish as before. |
+| Governance | Main offers only Section. Section offers Text, Title, Image, Button and Fragment, all TCS. Searching "Button", "Image", "Text" or "Title" finds one entry each, "Proxy …" in TCS Proxy. Page is not in any add menu. Existing content stays editable and can still be moved, copied and deleted. |
 | General | One entry per component in the add menu. No console errors. The generated component files are unchanged unless a TCS extension was added. No new requests on page load. |

@@ -39,7 +39,10 @@ runtime with `getMetadata()` from `scripts/aem.js`. Don't add a page decoration 
 ## Registration
 
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-page/proxy-page.model.json#/models`
-in place of Adobe's file (same position, so the generated file order is unchanged). The model id
+in place of Adobe's file (same position, so the generated file order is unchanged).
+
+Page has no definition, so it is never in an add menu. The validator fails if any
+definition uses `page-metadata` (`pageLevelModels` in `../shared/component-governance.json`). The model id
 stays `page-metadata`, so authored content keeps its model.
 
 ## Validation

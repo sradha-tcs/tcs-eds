@@ -12,6 +12,7 @@
     "definitions": "models/_component-definition.json",
     "filters": "models/_component-filters.json"
   },
+  "governance": "blocks/tcs-proxy/shared/component-governance.json",
   "components": {
     "button": {
       "role": "Default content component (AEM core/franklin/components/button/v1/button). Not an EDS block.",
@@ -19,9 +20,22 @@
       "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
       "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
       "proxyModel": "blocks/tcs-proxy/proxy-button/proxy-button.model.json",
-      "registers": ["models"],
-      "modelIds": ["button"],
-      "definitionIds": ["button"],
+      "registers": [
+        "models",
+        "definitions"
+      ],
+      "modelIds": [
+        "button"
+      ],
+      "definitionIds": [
+        "button"
+      ],
+      "definitionMap": {
+        "button": "proxy-button"
+      },
+      "definitionTitles": {
+        "proxy-button": "Proxy Button"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
@@ -32,9 +46,22 @@
       "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
       "sha256": "f3dece08862e8ab98692945a8f00c16c4d05b5557f4c67e58bd8d3f8fada4f7b",
       "proxyModel": "blocks/tcs-proxy/proxy-image/proxy-image.model.json",
-      "registers": ["models"],
-      "modelIds": ["image"],
-      "definitionIds": ["image"],
+      "registers": [
+        "models",
+        "definitions"
+      ],
+      "modelIds": [
+        "image"
+      ],
+      "definitionIds": [
+        "image"
+      ],
+      "definitionMap": {
+        "image": "proxy-image"
+      },
+      "definitionTitles": {
+        "proxy-image": "Proxy Image"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders a <picture> with imageAlt as alt; Edge Delivery serves the optimized renditions. No project decoration."
@@ -45,9 +72,20 @@
       "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
       "sha256": "e78f616e857ade777386c0ee1a90d8409459570cf91f8b88f790b81e1cb69d9a",
       "proxyModel": "blocks/tcs-proxy/proxy-text/proxy-text.model.json",
-      "registers": ["models"],
+      "registers": [
+        "models",
+        "definitions"
+      ],
       "modelIds": [],
-      "definitionIds": ["text"],
+      "definitionIds": [
+        "text"
+      ],
+      "definitionMap": {
+        "text": "proxy-text"
+      },
+      "definitionTitles": {
+        "proxy-text": "Proxy Text"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders the stored rich-text HTML (p, lists, links, strong/em) with data-richtext-model=\"text\". No project decoration."
@@ -58,9 +96,22 @@
       "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
       "sha256": "51d322624b6ea03fab3fa353ea6a09ac011b3653a7461d32b28cf7a34e2c10c3",
       "proxyModel": "blocks/tcs-proxy/proxy-title/proxy-title.model.json",
-      "registers": ["models"],
-      "modelIds": ["title"],
-      "definitionIds": ["title"],
+      "registers": [
+        "models",
+        "definitions"
+      ],
+      "modelIds": [
+        "title"
+      ],
+      "definitionIds": [
+        "title"
+      ],
+      "definitionMap": {
+        "title": "proxy-title"
+      },
+      "definitionTitles": {
+        "proxy-title": "Proxy Title"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders <h1>-<h6> from titleType (h1 when empty). styles/global.css styles the headings."
@@ -71,8 +122,12 @@
       "upstreamLastChangedIn": "39837e663eb20511f40c982f6c24f4df2cf1c3f0",
       "sha256": "6f18809d7399041a840aacb2bb025f03a9acd40ce99122ddf60a17e04e40931e",
       "proxyModel": "blocks/tcs-proxy/proxy-page/proxy-page.model.json",
-      "registers": ["models"],
-      "modelIds": ["page-metadata"],
+      "registers": [
+        "models"
+      ],
+      "modelIds": [
+        "page-metadata"
+      ],
       "definitionIds": [],
       "tcsExtensions": [],
       "runtimeFiles": [],
@@ -85,9 +140,23 @@
       "sha256": "276f2dd7ae8273d0336a3cec1184ecdcf1d4c6aaee6d2b6212a10674a808e834",
       "proxyModel": "blocks/tcs-proxy/proxy-section/proxy-section.model.json",
       "proxyBaseline": "blocks/tcs-proxy/proxy-section/upstream-baseline.json",
-      "registers": ["models", "filters"],
-      "modelIds": ["section"],
-      "definitionIds": ["section"],
+      "registers": [
+        "models",
+        "definitions",
+        "filters"
+      ],
+      "modelIds": [
+        "section"
+      ],
+      "definitionIds": [
+        "section"
+      ],
+      "definitionMap": {
+        "section": "proxy-section"
+      },
+      "definitionTitles": {
+        "proxy-section": "Proxy Section"
+      },
       "tcsExtensions": [
         "contentWidth",
         "styleMode",
@@ -100,7 +169,11 @@
         "backgroundPosition",
         "id"
       ],
-      "runtimeFiles": ["proxy-section.js", "proxy-section.css", "section-config.js"],
+      "runtimeFiles": [
+        "proxy-section.js",
+        "proxy-section.css",
+        "section-config.js"
+      ],
       "rendering": "Adobe decorateSections(), then decorateProxySections() from proxy-section.js."
     }
   }

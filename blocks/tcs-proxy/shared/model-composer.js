@@ -20,6 +20,15 @@
  * an object whose only key is "..." placed inside an array. merge-json-cli does not resolve
  * references nested next to a "..." key and lets sibling keys silently replace the
  * referenced values, so mixed objects are rejected instead of composed.
+ *
+ * One explicit exception: a top-level `definitions` item may be a reference plus an `id`
+ * string (and optionally a `title` string), which gives Adobe's component definition a TCS
+ * id and menu title and keeps everything else (resource type, template) by reference:
+ *
+ *   { "definitions": [ { "...": "../../../models/_button.json#/definitions/button",
+ *       "id": "proxy-button", "title": "Proxy Button" } ] }
+ *
+ * The override is returned in `overrides`, so the validator can check it.
  */
 import { readFileSync } from 'node:fs';
 import {
@@ -27,6 +36,8 @@ import {
 } from 'node:path';
 
 export const REF_KEY = '...';
+/** Keys a proxy definition may set next to a reference to Adobe's definition. */
+export const DEFINITION_OVERRIDES = ['id', 'title'];
 
 export class CompositionError extends Error {
   constructor(message, file) {
@@ -99,10 +110,12 @@ export function createReader(overrides = new Map()) {
  *   refs: every reference used ({ ref, file (repo-relative), pointer, from })
  *   origins: one entry per composed model field
  *     ({ key, modelId, name, origin: 'adobe' | 'tcs', file })
+ *   overrides: one entry per definition override ({ ref, from, adobeId, id, keys })
  */
 export function composeProxy(proxyFile, { root, read = createReader() }) {
   const refs = [];
   const origins = [];
+  const overrides = [];
   const rel = (abs) => relative(root, abs).split('\\').join('/');
 
   function resolveRef(ref, fromFile) {
@@ -119,13 +132,37 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
     return { value: walk(findByPointer(read(target), pointer, ref), target), file: rel(target) };
   }
 
-  function walk(node, file) {
+  // Same result as merge-json-cli's mergeObject(): the referenced keys take the position of
+  // "...", and a sibling key replaces the referenced key of the same name in place.
+  function mergeIdOverride(item, file) {
+    const keys = Object.keys(item);
+    const extra = keys.filter((key) => key !== REF_KEY);
+    const allowed = extra.every((key) => DEFINITION_OVERRIDES.includes(key) && typeof item[key] === 'string' && item[key]);
+    if (!extra.includes('id') || !allowed) {
+      throw new CompositionError(`a definition reference may only add "id" (required) and "title" strings next to "..." (found: ${extra.join(', ')})`, rel(file));
+    }
+    const { value } = resolveRef(item[REF_KEY], file);
+    if (!isObject(value)) throw new CompositionError(`'${item[REF_KEY]}' must reference one definition object`, rel(file));
+    const position = keys.indexOf(REF_KEY);
+    const entries = [
+      ...keys.slice(0, position).map((key) => [key, item[key]]),
+      ...Object.entries(value),
+      ...keys.slice(position + 1).map((key) => [key, item[key]]),
+    ];
+    overrides.push({
+      ref: item[REF_KEY], from: rel(file), adobeId: value.id, id: item.id, keys: extra,
+    });
+    return Object.fromEntries(entries);
+  }
+
+  function walk(node, file, allowIdOverride = false) {
     if (Array.isArray(node)) {
       return node.flatMap((item) => {
         if (isPureRef(item)) {
           const { value } = resolveRef(item[REF_KEY], file);
           return Array.isArray(value) ? value : [value];
         }
+        if (allowIdOverride && isObject(item) && REF_KEY in item) return [mergeIdOverride(item, file)];
         return [walk(item, file)];
       });
     }
@@ -174,6 +211,10 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
   if (!isObject(source)) throw new CompositionError('a proxy model file must contain a JSON object', rel(proxyFile));
   trace(source.models, proxyFile, 'models');
   refs.length = 0; // trace() and walk() resolve the same references; keep one list
-  const doc = walk(source, proxyFile);
-  return { doc, refs, origins };
+  if (REF_KEY in source) throw new CompositionError('a proxy model file cannot be a reference', rel(proxyFile));
+  const doc = Object.fromEntries(Object.entries(source)
+    .map(([key, value]) => [key, walk(value, proxyFile, key === 'definitions')]));
+  return {
+    doc, refs, origins, overrides,
+  };
 }
