@@ -177,9 +177,13 @@ async function validate() {
   );
   const generatedDefinition = definitions.groups.flatMap((g) => g.components)
     .find((c) => c.id === PROXY_DEFINITION_ID);
+  const proxyTitle = proxy.definitions?.[0]?.title;
   check(
-    same(generatedDefinition, { ...ootb.definitions.find((d) => d.id === 'section'), id: PROXY_DEFINITION_ID }),
-    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}" (same title, resource type and template)`,
+    same(generatedDefinition, {
+      ...ootb.definitions.find((d) => d.id === 'section'), id: PROXY_DEFINITION_ID, title: proxyTitle,
+    }),
+    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}" and title "${proxyTitle}" `
+      + '(same resource type and template)',
   );
 
   // 7. filter = OOTB filter, OOTB ids replaced by their TCS proxies, minus documented exclusions

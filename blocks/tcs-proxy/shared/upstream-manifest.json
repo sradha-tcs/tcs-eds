@@ -33,6 +33,9 @@
       "definitionMap": {
         "button": "proxy-button"
       },
+      "definitionTitles": {
+        "proxy-button": "Proxy Button"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
@@ -56,6 +59,9 @@
       "definitionMap": {
         "image": "proxy-image"
       },
+      "definitionTitles": {
+        "proxy-image": "Proxy Image"
+      },
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders a <picture> with imageAlt as alt; Edge Delivery serves the optimized renditions. No project decoration."
@@ -76,6 +82,9 @@
       ],
       "definitionMap": {
         "text": "proxy-text"
+      },
+      "definitionTitles": {
+        "proxy-text": "Proxy Text"
       },
       "tcsExtensions": [],
       "runtimeFiles": [],
@@ -99,6 +108,9 @@
       ],
       "definitionMap": {
         "title": "proxy-title"
+      },
+      "definitionTitles": {
+        "proxy-title": "Proxy Title"
       },
       "tcsExtensions": [],
       "runtimeFiles": [],
@@ -141,6 +153,9 @@
       ],
       "definitionMap": {
         "section": "proxy-section"
+      },
+      "definitionTitles": {
+        "proxy-section": "Proxy Section"
       },
       "tcsExtensions": [
         "contentWidth",

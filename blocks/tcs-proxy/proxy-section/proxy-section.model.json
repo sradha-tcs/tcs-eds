@@ -2,7 +2,8 @@
   "definitions": [
     {
       "...": "../../../models/_section.json#/definitions/section",
-      "id": "proxy-section"
+      "id": "proxy-section",
+      "title": "Proxy Section"
     }
   ],
   "models": [

@@ -22,10 +22,11 @@
  * referenced values, so mixed objects are rejected instead of composed.
  *
  * One explicit exception: a top-level `definitions` item may be a reference plus an `id`
- * string, which gives Adobe's component definition a TCS id and keeps everything else
- * (title, resource type, template) by reference:
+ * string (and optionally a `title` string), which gives Adobe's component definition a TCS
+ * id and menu title and keeps everything else (resource type, template) by reference:
  *
- *   { "definitions": [ { "...": "../../../models/_button.json#/definitions/button", "id": "proxy-button" } ] }
+ *   { "definitions": [ { "...": "../../../models/_button.json#/definitions/button",
+ *       "id": "proxy-button", "title": "Proxy Button" } ] }
  *
  * The override is returned in `overrides`, so the validator can check it.
  */
@@ -35,6 +36,8 @@ import {
 } from 'node:path';
 
 export const REF_KEY = '...';
+/** Keys a proxy definition may set next to a reference to Adobe's definition. */
+export const DEFINITION_OVERRIDES = ['id', 'title'];
 
 export class CompositionError extends Error {
   constructor(message, file) {
@@ -107,7 +110,7 @@ export function createReader(overrides = new Map()) {
  *   refs: every reference used ({ ref, file (repo-relative), pointer, from })
  *   origins: one entry per composed model field
  *     ({ key, modelId, name, origin: 'adobe' | 'tcs', file })
- *   overrides: one entry per definition id override ({ ref, from, adobeId, id })
+ *   overrides: one entry per definition override ({ ref, from, adobeId, id, keys })
  */
 export function composeProxy(proxyFile, { root, read = createReader() }) {
   const refs = [];
@@ -134,8 +137,9 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
   function mergeIdOverride(item, file) {
     const keys = Object.keys(item);
     const extra = keys.filter((key) => key !== REF_KEY);
-    if (extra.length !== 1 || extra[0] !== 'id' || typeof item.id !== 'string' || !item.id) {
-      throw new CompositionError(`a definition reference may only add an "id" string next to "..." (found: ${extra.join(', ')})`, rel(file));
+    const allowed = extra.every((key) => DEFINITION_OVERRIDES.includes(key) && typeof item[key] === 'string' && item[key]);
+    if (!extra.includes('id') || !allowed) {
+      throw new CompositionError(`a definition reference may only add "id" (required) and "title" strings next to "..." (found: ${extra.join(', ')})`, rel(file));
     }
     const { value } = resolveRef(item[REF_KEY], file);
     if (!isObject(value)) throw new CompositionError(`'${item[REF_KEY]}' must reference one definition object`, rel(file));
@@ -146,7 +150,7 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
       ...keys.slice(position + 1).map((key) => [key, item[key]]),
     ];
     overrides.push({
-      ref: item[REF_KEY], from: rel(file), adobeId: value.id, id: item.id,
+      ref: item[REF_KEY], from: rel(file), adobeId: value.id, id: item.id, keys: extra,
     });
     return Object.fromEntries(entries);
   }
