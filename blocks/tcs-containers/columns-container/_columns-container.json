@@ -14,7 +14,7 @@
               "columnsPerRow": "auto",
               "columnsGap": "medium",
               "columnsAlign": "top",
-              "columnsFrom": "desktop"
+              "columnsFrom": "tablet"
             }
           }
         }
@@ -86,9 +86,9 @@
           "component": "select",
           "name": "columnsFrom",
           "label": "Side by side from",
-          "description": "The screen width from which the columns sit side by side; on smaller screens they stack in reading order. Tablet: 600px. Desktop: 1200px.",
+          "description": "The screen width from which the columns sit side by side; on smaller screens they stack in reading order. Tablet: 600px (default). Desktop: 1200px, so Columns per row shows only on screens or editor canvases at least 1200px wide.",
           "valueType": "string",
-          "value": "desktop",
+          "value": "tablet",
           "options": [
             { "name": "Tablet", "value": "tablet" },
             { "name": "Desktop", "value": "desktop" }

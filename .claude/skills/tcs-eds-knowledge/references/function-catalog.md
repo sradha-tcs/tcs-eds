@@ -736,7 +736,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -761,7 +761,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -786,7 +786,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:120`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -811,7 +811,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:156`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -836,7 +836,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:174`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -861,7 +861,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:124`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -886,7 +886,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:173`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -911,7 +911,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -936,7 +936,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -961,7 +961,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:402`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -986,7 +986,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:399`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1011,7 +1011,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:408`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1036,7 +1036,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1061,7 +1061,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1086,7 +1086,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:367`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1111,7 +1111,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:342`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1136,7 +1136,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1161,7 +1161,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1186,7 +1186,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:425`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1211,7 +1211,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:398`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1236,7 +1236,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1261,7 +1261,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:427`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1286,7 +1286,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:430`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `scripts/delayed.js`
 
@@ -1296,7 +1296,7 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: deb1e63 2026-12-27.
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
@@ -1321,7 +1321,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:117`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
@@ -1346,7 +1346,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:54`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `scripts/editor-support-rte.js`
 
@@ -1379,7 +1379,7 @@ Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Edi
 
 ## `blocks/tcs-containers/column-break/column-break.js`
 
-Column Break item of a Columns Container: marks where a column starts and labels it in the editor. Last commit: not committed.
+Column Break item of a Columns Container: marks where a column starts and labels it in the editor. Last commit: deb1e63 2026-12-27.
 
 ### readColumn (column-break.js) <a id="blocks-tcs-containers-column-break-column-break-js-readcolumn"></a>
 
@@ -1404,7 +1404,7 @@ Column Break item of a Columns Container: marks where a column starts and labels
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/column-break/column-break.js:33`: `const { title } = readColumn(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorate (column-break.js) <a id="blocks-tcs-containers-column-break-column-break-js-decorate"></a>
 
@@ -1429,11 +1429,11 @@ Column Break item of a Columns Container: marks where a column starts and labels
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Column Break in a Columns Container |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-containers/columns-container/columns-container.js`
 
-Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: not committed.
+Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
 
 ### perRow (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-perrow"></a>
 
@@ -1458,7 +1458,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:95`: `` block.classList.add(`columns-container-${perRow(block, shown.length)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### createColumn (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-createcolumn"></a>
 
@@ -1483,7 +1483,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:79`: `if (marker || !columns.length) columns.push(createColumn(marker));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### hint (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-hint"></a>
 
@@ -1508,7 +1508,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:90`: `column.append(hint('Add the components of this column after it.'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### decorate (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-decorate"></a>
 
@@ -1533,11 +1533,11 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section |
 | 19 | Known limitations | Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ## `blocks/tcs-containers/columns-container/columns-sections.js`
 
-Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only. Last commit: not committed.
+Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only. Last commit: deb1e63 2026-12-27.
 
 ### isColumnsSection (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-iscolumnssection"></a>
 
@@ -1562,7 +1562,7 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:64`: `if (!isColumnsSection(section)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### columnsClasses (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-columnsclasses"></a>
 
@@ -1587,7 +1587,7 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:70`: `block.classList.add('columns-container', ...columnsClasses(section.dataset));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### buildColumnsSections (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-buildcolumnssections"></a>
 
@@ -1612,11 +1612,11 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);` |
 | 19 | Known limitations | Idempotent: skips a section that already has `.columns-container-wrapper` (verified, migration round). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-containers/embed/embed-url.js`
 
-Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) and the player URLs. No DOM. Unit-tested. Last commit: not committed.
+Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) and the player URLs. No DOM. Unit-tested. Last commit: deb1e63 2026-12-27.
 
 ### parseUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-parseurl"></a>
 
@@ -1641,7 +1641,7 @@ Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) 
 | 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:87`: `const url = parseUrl(href);` |
 | 19 | Known limitations | https only; anything else returns null. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### youtubeId (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-youtubeid"></a>
 
@@ -1666,7 +1666,7 @@ Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) 
 | 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:51`: `const id = youtubeId(url);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### youtubeEmbedUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-youtubeembedurl"></a>
 
@@ -1691,7 +1691,7 @@ Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) 
 | 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:92`: `const src = youtubeEmbedUrl(url, params);` |
 | 19 | Known limitations | Always `youtube-nocookie.com` with `rel=0`. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### vimeoEmbedUrl (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-vimeoembedurl"></a>
 
@@ -1716,7 +1716,7 @@ Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) 
 | 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed-url.js:98`: `const src = vimeoEmbedUrl(url, params);` |
 | 19 | Known limitations | Numeric ids only; adds `dnt=1`. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### resolveEmbed (embed-url.js) <a id="blocks-tcs-containers-embed-embed-url-js-resolveembed"></a>
 
@@ -1741,11 +1741,11 @@ Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) 
 | 17 | Existing tests | `test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed.js:74`: `const embed = resolveEmbed(href, { autoplay });` |
 | 19 | Known limitations | Exact host match (no look-alike hosts); X only `/{user}/status/{id}`. A new provider is a host list and a branch here (`SEC-*`: allowlist, no arbitrary HTML). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-containers/embed/embed.js`
 
-Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (iframe or post widget); any other URL stays a plain link. Last commit: not committed.
+Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (iframe or post widget); any other URL stays a plain link. Last commit: deb1e63 2026-12-27.
 
 ### createFrame (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createframe"></a>
 
@@ -1770,7 +1770,7 @@ Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (ifram
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed.js:76`: `block.replaceChildren(embed.provider === 'twitter' ? createPost(embed) : createFrame(embed));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### createPost (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createpost"></a>
 
@@ -1795,7 +1795,7 @@ Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (ifram
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed.js:76`: `block.replaceChildren(embed.provider === 'twitter' ? createPost(embed) : createFrame(embed));` |
 | 19 | Known limitations | Third-party script; the post link stays if the widget fails. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### createFallback (embed.js) <a id="blocks-tcs-containers-embed-embed-js-createfallback"></a>
 
@@ -1820,7 +1820,7 @@ Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (ifram
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed.js:100`: `block.replaceChildren(createFallback(href, text));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadEmbed (embed.js) <a id="blocks-tcs-containers-embed-embed-js-loadembed"></a>
 
@@ -1845,7 +1845,7 @@ Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (ifram
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/embed/embed.js:112`: `play.addEventListener('click', () => loadEmbed(block, href, { autoplay: true, focus: true }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorate (embed.js) <a id="blocks-tcs-containers-embed-embed-js-decorate"></a>
 
@@ -1870,7 +1870,7 @@ Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (ifram
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert an Embed and set its URL |
 | 19 | Known limitations | Second call is a no-op (verified). The player is client-side only: the initial HTML has the authored link, not the iframe. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-containers/fragment/fragment.js`
 
@@ -1928,7 +1928,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/modal/modal.js`
 
-Modal block and the shared dialog API (`createModal`, `openModal`): shows a fragment page in a native `<dialog>`. Based on the Adobe Block Collection Modal. Last commit: not committed.
+Modal block and the shared dialog API (`createModal`, `openModal`): shows a fragment page in a native `<dialog>`. Based on the Adobe Block Collection Modal. Last commit: deb1e63 2026-12-27.
 
 ### trackVisibleArea (modal.js) <a id="blocks-tcs-content-modal-modal-js-trackvisiblearea"></a>
 
@@ -1953,7 +1953,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/modal/modal.js:132`: `stopTracking = trackVisibleArea(dialog);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### createModal (modal.js) <a id="blocks-tcs-content-modal-modal-js-createmodal"></a>
 
@@ -1978,7 +1978,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/modal/modal.js:156`: `const { block, showModal } = await createModal([...fragment.childNodes], { fullScreen: true });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### openModal (modal.js) <a id="blocks-tcs-content-modal-modal-js-openmodal"></a>
 
@@ -2003,7 +2003,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/modal/modal.js:190`: `button.addEventListener('click', () => openModal(href, { opener: button }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorate (modal.js) <a id="blocks-tcs-content-modal-modal-js-decorate"></a>
 
@@ -2028,11 +2028,11 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Modal and choose the page it opens |
 | 19 | Known limitations | Second call is a no-op (verified). The dialog content is a separate page, not in the host page's initial HTML. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 
-Pure configuration of the Separator: normalises authored properties against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: not committed.
+Pure configuration of the Separator: normalises authored properties against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: deb1e63 2026-12-27.
 
 ### preset (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-preset"></a>
 
@@ -2057,7 +2057,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:42`: `default: preset('solid', 'thin', 'default', '100-percent'),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### text (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-text"></a>
 
@@ -2082,7 +2082,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:57`: `const key = (value) => text(value).toLowerCase().replace(/[\s_]+/g, '-');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### key (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-key"></a>
 
@@ -2107,7 +2107,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:61`: `let v = key(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### pick (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-pick"></a>
 
@@ -2132,7 +2132,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:92`: `const variant = pick(get('variant'), VARIANTS, 'default');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### flag (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-flag"></a>
 
@@ -2157,7 +2157,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:98`: `` show: flag(get(`show${bp}`), true), `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### sanitizeComponentId (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-sanitizecomponentid"></a>
 
@@ -2182,7 +2182,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:108`: `componentId: sanitizeComponentId(get('componentid')),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### normalizeConfig (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-normalizeconfig"></a>
 
@@ -2207,7 +2207,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:75`: `const config = normalizeConfig(readSeparatorConfig(block));` |
 | 19 | Known limitations | Unknown values fall back to the variant's defaults (verified: `variant neon`, colour `red;}`). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### validateConfig (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-validateconfig"></a>
 
@@ -2232,7 +2232,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:76`: `const warnings = validateConfig(config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### hasRule (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-hasrule"></a>
 
@@ -2257,7 +2257,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:89`: `if (hasRule(config)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorationsOf (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-decorationsof"></a>
 
@@ -2282,7 +2282,7 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator-config.js:178`: `if (decorationsOf(config).length) classes.push('decorated');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### classesOf (separator-config.js) <a id="blocks-tcs-content-separator-separator-config-js-classesof"></a>
 
@@ -2307,11 +2307,11 @@ Pure configuration of the Separator: normalises authored properties against allo
 | 17 | Existing tests | `test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:86`: `block.classList.add(...classesOf(config));` |
 | 19 | Known limitations | Theme, animation and motion classes are prefixed `separator-` so they never clash with the global `theme-*` and `animate-*` classes. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-content/separator/separator.js`
 
-Separator block: one native `<hr>` (semantic or decorative) styled by classes; CSS does all layout and responsive behaviour. Last commit: not committed.
+Separator block: one native `<hr>` (semantic or decorative) styled by classes; CSS does all layout and responsive behaviour. Last commit: deb1e63 2026-12-27.
 
 ### readSeparatorConfig (separator.js) <a id="blocks-tcs-content-separator-separator-js-readseparatorconfig"></a>
 
@@ -2336,7 +2336,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:75`: `const config = normalizeConfig(readSeparatorConfig(block));` |
 | 19 | Known limitations | Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### ruleOf (separator.js) <a id="blocks-tcs-content-separator-separator-js-ruleof"></a>
 
@@ -2361,7 +2361,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:92`: `const rule = ruleOf(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### renderDecorations (separator.js) <a id="blocks-tcs-content-separator-separator-js-renderdecorations"></a>
 
@@ -2386,7 +2386,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:94`: `renderDecorations(line, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### initializeAnimation (separator.js) <a id="blocks-tcs-content-separator-separator-js-initializeanimation"></a>
 
@@ -2411,7 +2411,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/separator/separator.js:116`: `initializeAnimation(block, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorate (separator.js) <a id="blocks-tcs-content-separator-separator-js-decorate"></a>
 
@@ -2436,7 +2436,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Separator and choose a variant |
 | 19 | Known limitations | Second call is a no-op (verified). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 

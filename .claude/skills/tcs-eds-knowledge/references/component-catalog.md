@@ -21,16 +21,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
-| [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | not committed |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | not committed |
-| [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | not committed |
+| [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | deb1e63 2026-12-27 (+ uncommitted changes) |
+| [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | not committed |
-| [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | not committed |
+| [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
+| [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | b101c0f 2026-12-27 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | deb1e63 2026-12-27 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | not insertable | none | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 345f1d0 2026-12-27 |
@@ -61,7 +61,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Only inside a Columns Container (filter). Column spacing options of the source were dropped. |
 | 21 | Example usage | In a Columns Container: Add > Column Break, set Column name. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | deb1e63 2026-12-27 |
 | 23 | Related components | `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()` inside its column |
@@ -78,9 +78,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-containers/columns-container/`; model file `blocks/tcs-containers/columns-container/_columns-container.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet or desktop). |
-| 7 | Authoring properties | model `columns-container` (tabs: Section, Layout, Additional properties): `name`, text, "Section Name"; `contentWidth`, select, "Content Width", options `fixed-width` / `full-width`, default `"fixed-width"`; `styleMode`, select, "Style Mode", options `light` / `dark`, default `"light"`; `backgroundColorLight`, select, "Background Color", options `none` / `light-panel` / `light-canvas`, default `"light-panel"`, conditional; `backgroundColorDark`, select, "Background Color", options `dark-canvas` / `dark-panel`, default `"dark-canvas"`, conditional; `roundedEdge`, boolean, "Rounded Edge", default `false`; `backgroundImage`, reference, "Background Image"; `backgroundImageDescription`, text, "Background Image Alt Text", conditional; `backgroundOverlay`, boolean, "Image Overlay", default `true`, conditional; `backgroundPosition`, select, "Image Focal Point", options `center` / `top` / `bottom` / `left` / `right`, default `"center"`, conditional; `id`, text, "Anchor Name", validated; `columnsPerRow`, select, "Columns per row", options `auto` / `1` / `2` / `3` / `4`, default `"auto"`; `columnsGap`, select, "Gap", options `none` / `small` / `medium` / `large` / `xlarge`, default `"medium"`; `columnsAlign`, select, "Vertical alignment", options `top` / `middle` / `bottom` / `stretch`, default `"top"`; `columnsFrom`, select, "Side by side from", options `tablet` / `desktop`, default `"desktop"`; `containerAnimation`, select, "Animation type", options `animate-none` / `animate-fade-in` / `animate-fade-up` / `animate-fade-down` / `animate-fade-left` / `animate-fade-right` / `animate-slide-up` / `animate-slide-down` / `animate-slide-left` / `animate-slide-right` / `animate-scale-in`, default `"animate-none"`; `containerHide`, boolean, "Hide columns", default `false` |
-| 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"desktop"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
+| 6 | Business purpose | A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet (37.5rem, the default for new containers) or desktop (75rem)). |
+| 7 | Authoring properties | model `columns-container` (tabs: Section, Layout, Additional properties): `name`, text, "Section Name"; `contentWidth`, select, "Content Width", options `fixed-width` / `full-width`, default `"fixed-width"`; `styleMode`, select, "Style Mode", options `light` / `dark`, default `"light"`; `backgroundColorLight`, select, "Background Color", options `none` / `light-panel` / `light-canvas`, default `"light-panel"`, conditional; `backgroundColorDark`, select, "Background Color", options `dark-canvas` / `dark-panel`, default `"dark-canvas"`, conditional; `roundedEdge`, boolean, "Rounded Edge", default `false`; `backgroundImage`, reference, "Background Image"; `backgroundImageDescription`, text, "Background Image Alt Text", conditional; `backgroundOverlay`, boolean, "Image Overlay", default `true`, conditional; `backgroundPosition`, select, "Image Focal Point", options `center` / `top` / `bottom` / `left` / `right`, default `"center"`, conditional; `id`, text, "Anchor Name", validated; `columnsPerRow`, select, "Columns per row", options `auto` / `1` / `2` / `3` / `4`, default `"auto"`; `columnsGap`, select, "Gap", options `none` / `small` / `medium` / `large` / `xlarge`, default `"medium"`; `columnsAlign`, select, "Vertical alignment", options `top` / `middle` / `bottom` / `stretch`, default `"top"`; `columnsFrom`, select, "Side by side from", options `tablet` / `desktop`, default `"tablet"`; `containerAnimation`, select, "Animation type", options `animate-none` / `animate-fade-in` / `animate-fade-up` / `animate-fade-down` / `animate-fade-left` / `animate-fade-right` / `animate-slide-up` / `animate-slide-down` / `animate-slide-left` / `animate-slide-right` / `animate-scale-in`, default `"animate-none"`; `containerHide`, boolean, "Hide columns", default `false` |
+| 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
 | 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator` |
@@ -92,9 +92,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 17 | Accessibility requirements | Columns are in reading order (stacked on mobile); markers and hints are hidden on the page. |
 | 18 | Crawlability | In the initial HTML: the section content is server-rendered; columns are only a client-side regrouping. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Column Break anchor/hide edits show after the section re-renders in the editor. |
+| 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -127,7 +127,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Allowlist only (no arbitrary HTML or scripts). The X widget is a third-party script and its post height isn't reserved. The page CSP has no `frame-src` (not restricted today). |
 | 21 | Example usage | Add > Embed; set the URL and optionally a placeholder image with alt text. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | deb1e63 2026-12-27 |
 | 23 | Related components | `modal`, `columns-container` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the player loads near the viewport or on Play |
@@ -193,7 +193,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Same-site pages only. Analytics of the source were dropped. |
 | 21 | Example usage | Add > Modal; choose the page and the button text. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | deb1e63 2026-12-27 |
 | 23 | Related components | `fragment`, `embed` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; on open `loadFragment()` and `createModal()` |
@@ -226,7 +226,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | With "Respect content maximum width" (default on) even full bleed stops at the content width (source behaviour). Analytics and generated ids of the source were dropped. |
 | 21 | Example usage | Add > Separator; choose a variant, then adjust the Style and Responsive tabs. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | deb1e63 2026-12-27 |
 | 23 | Related components | `columns-container`, `modal` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; animation on view (IntersectionObserver) |
@@ -358,7 +358,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 22 | Last verified revision | deb1e63 2026-12-27 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

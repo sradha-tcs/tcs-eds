@@ -138,9 +138,9 @@
     "columns-container": {
       "classification": "static (class 1, `repository-boundaries.md`)",
       "edgeFunctions": "none",
-      "purpose": "A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet or desktop).",
+      "purpose": "A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet (37.5rem, the default for new containers) or desktop (75rem)).",
       "accessibility": "Columns are in reading order (stacked on mobile); markers and hints are hidden on the page.",
-      "limitations": "Column and container spacing options of the source were dropped (section spacing applies). The source \"large\" breakpoint maps to desktop (75rem). Column Break anchor/hide edits show after the section re-renders in the editor.",
+      "limitations": "Column and container spacing options of the source were dropped (section spacing applies). The source \"large\" breakpoint maps to desktop (75rem). Containers saved with \"Side by side from: Desktop\" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor.",
       "related": [
         "column-break",
         "proxy-section"
