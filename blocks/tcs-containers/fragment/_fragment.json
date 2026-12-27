@@ -21,6 +21,11 @@
       "id": "fragment",
       "fields": [
         {
+          "component": "tab",
+          "label": "Content",
+          "name": "content"
+        },
+        {
           "component": "aem-content",
           "name": "reference",
           "label": "Reference"
