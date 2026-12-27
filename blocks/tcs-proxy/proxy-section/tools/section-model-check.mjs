@@ -38,8 +38,10 @@ const paths = {
   models: resolve(root, 'component-models.json'),
   filters: resolve(root, 'component-filters.json'),
   definitions: resolve(root, 'component-definition.json'),
+  governance: resolve(proxyDir, '../shared/component-governance.json'),
   aem: resolve(root, 'scripts/aem.js'),
 };
+const PROXY_DEFINITION_ID = 'proxy-section';
 const OOTB_FIELDS_REF = '../../../models/_section.json#/models/section/fields';
 const SUPPORTED_COMPONENTS = new Set([
   'aem-content', 'aem-content-fragment', 'aem-experience-fragment', 'aem-tag', 'boolean',
@@ -72,9 +74,11 @@ async function validate() {
   const results = [];
   const check = (ok, message, detail = '') => results.push({ ok: !!ok, message, detail });
 
-  const [ootb, proxy, baseline, models, filters, definitions] = await Promise.all(
-    [paths.ootb, paths.proxyModel, paths.baseline, paths.models, paths.filters, paths.definitions]
-      .map(readJson),
+  const [ootb, proxy, baseline, models, filters, definitions, governance] = await Promise.all(
+    [
+      paths.ootb, paths.proxyModel, paths.baseline, paths.models,
+      paths.filters, paths.definitions, paths.governance,
+    ].map(readJson),
   );
   const [registryModels, registryFilters, registryDefinitions, css] = await Promise.all(
     [paths.registryModels, paths.registryFilters, paths.registryDefinitions, paths.proxyCss].map((p) => readFile(p, 'utf-8')),
@@ -150,7 +154,11 @@ async function validate() {
     registryFilters.includes('proxy-section.model.json#/filters') && !registryFilters.includes('_section.json#/filters'),
     'models/_component-filters.json registers the proxy filter',
   );
-  check(registryDefinitions.includes('_section.json#/definitions'), 'models/_component-definition.json keeps the OOTB definition');
+  check(
+    registryDefinitions.includes('proxy-section.model.json#/definitions')
+      && !registryDefinitions.includes('_section.json#/definitions'),
+    'models/_component-definition.json registers the proxy section definition instead of the OOTB one',
+  );
 
   // 6. generated files are up to date
   const generated = models.filter((m) => m.id === 'section');
@@ -163,18 +171,28 @@ async function validate() {
   const generatedFilter = filters.filter((f) => f.id === 'section');
   check(generatedFilter.length === 1 && same(generatedFilter[0], sectionFilter(proxy)), 'component-filters.json has the proxy section filter');
   const definitionIds = definitions.groups.flatMap((g) => g.components.map((c) => c.id));
-  check(definitionIds.filter((id) => id === 'section').length === 1, 'component-definition.json has exactly one "section" definition');
-  const generatedDefinition = definitions.groups.flatMap((g) => g.components).find((c) => c.id === 'section');
-  check(same(generatedDefinition, ootb.definitions.find((d) => d.id === 'section')), 'Section definition is the unchanged OOTB definition');
+  check(
+    definitionIds.filter((id) => id === PROXY_DEFINITION_ID).length === 1 && !definitionIds.includes('section'),
+    `component-definition.json has exactly one "${PROXY_DEFINITION_ID}" definition and no OOTB "section" definition`,
+  );
+  const generatedDefinition = definitions.groups.flatMap((g) => g.components)
+    .find((c) => c.id === PROXY_DEFINITION_ID);
+  check(
+    same(generatedDefinition, { ...ootb.definitions.find((d) => d.id === 'section'), id: PROXY_DEFINITION_ID }),
+    `Section definition is the OOTB definition with id "${PROXY_DEFINITION_ID}" (same title, resource type and template)`,
+  );
 
-  // 7. filter = OOTB filter minus documented exclusions, all components exist
+  // 7. filter = OOTB filter, OOTB ids replaced by their TCS proxies, minus documented exclusions
   const ootbComponents = sectionFilter(ootb)?.components || [];
   const proxyComponents = sectionFilter(proxy)?.components || [];
   const excluded = Object.keys(baseline.filterExclusions || {});
-  const expected = ootbComponents.filter((c) => !excluded.includes(c));
+  const replacements = governance.ootbReplacements || {};
+  const expected = ootbComponents.filter((c) => !excluded.includes(c))
+    .map((c) => replacements[c] || c);
   check(
     same(proxyComponents, expected),
-    'Proxy filter = OOTB filter minus the documented exclusions (upstream-baseline.json)',
+    'Proxy filter = OOTB filter with TCS proxy ids (component-governance.json), '
+      + 'minus the documented exclusions (upstream-baseline.json)',
     `expected [${expected}], found [${proxyComponents}]`,
   );
   const missing = proxyComponents.filter((c) => !definitionIds.includes(c));

@@ -1,38 +1,50 @@
 {
   "groups": [
     {
-      "title": "Default Content",
-      "id": "default",
+      "title": "TCS Proxy",
+      "id": "tcs-proxy",
       "components": [
         {
-          "...": "./_text.json#/definitions"
+          "...": "../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/definitions"
         },
         {
-          "...": "./_title.json#/definitions"
+          "...": "../blocks/tcs-proxy/proxy-title/proxy-title.model.json#/definitions"
         },
         {
-          "...": "./_image.json#/definitions"
+          "...": "../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/definitions"
         },
         {
-          "...": "./_button.json#/definitions"
+          "...": "../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/definitions"
+        },
+        {
+          "...": "../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/definitions"
         }
       ]
     },
     {
-      "title": "Sections",
-      "id": "sections",
+      "title": "TCS Containers",
+      "id": "tcs-containers",
       "components": [
         {
-          "...": "./_section.json#/definitions"
+          "...": "../blocks/tcs-containers/**/_*.json#/definitions"
         }
       ]
     },
     {
-      "title": "Blocks",
-      "id": "blocks",
+      "title": "TCS Content",
+      "id": "tcs-content",
       "components": [
         {
-          "...": "../blocks/**/_*.json#/definitions"
+          "...": "../blocks/tcs-content/**/_*.json#/definitions"
+        }
+      ]
+    },
+    {
+      "title": "TCS Structure",
+      "id": "tcs-structure",
+      "components": [
+        {
+          "...": "../blocks/tcs-structure/**/_*.json#/definitions"
         }
       ]
     }

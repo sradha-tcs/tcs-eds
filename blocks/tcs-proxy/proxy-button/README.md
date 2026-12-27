@@ -7,7 +7,7 @@ Proxy for Adobe's Button (`models/_button.json`), a **default content component*
 
 | File | Purpose |
 |---|---|
-| `proxy-button.model.json` | Effective `button` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
+| `proxy-button.model.json` | `proxy-button` definition (Adobe's `button` definition, TCS id) and the effective `button` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
 
 No JavaScript or CSS: Button needs no runtime behaviour beyond Adobe's.
 
@@ -42,7 +42,13 @@ manifest. Prefer classes that `styles/global.css` already themes. Add
 ## Registration
 
 `models/_component-models.json` references `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models`
-in place of Adobe's file (same position, so the generated file order is unchanged). The model id
+in place of Adobe's file (same position, so the generated file order is unchanged).
+
+Authors insert it as **`proxy-button`** (group TCS Proxy): `models/_component-definition.json`
+references `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/definitions`. That is
+Adobe's `button` definition by reference with only the id changed, so it creates the same
+resource type and template as before. Adobe's `button` definition is no longer registered.
+The section filter offers `proxy-button` (see `../shared/README.md`, Component governance). The model id
 stays `button`, so authored content keeps its model.
 
 ## Validation

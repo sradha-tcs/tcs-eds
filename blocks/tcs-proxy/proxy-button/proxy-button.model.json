@@ -1,4 +1,10 @@
 {
+  "definitions": [
+    {
+      "...": "../../../models/_button.json#/definitions/button",
+      "id": "proxy-button"
+    }
+  ],
   "models": [
     {
       "id": "button",

@@ -1,4 +1,10 @@
 {
+  "definitions": [
+    {
+      "...": "../../../models/_section.json#/definitions/section",
+      "id": "proxy-section"
+    }
+  ],
   "models": [
     {
       "id": "section",
@@ -193,10 +199,10 @@
     {
       "id": "section",
       "components": [
-        "text",
-        "image",
-        "button",
-        "title",
+        "proxy-text",
+        "proxy-image",
+        "proxy-button",
+        "proxy-title",
         "fragment"
       ]
     }

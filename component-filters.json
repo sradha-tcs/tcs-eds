@@ -2,16 +2,16 @@
   {
     "id": "main",
     "components": [
-      "section"
+      "proxy-section"
     ]
   },
   {
     "id": "section",
     "components": [
-      "text",
-      "image",
-      "button",
-      "title",
+      "proxy-text",
+      "proxy-image",
+      "proxy-button",
+      "proxy-title",
       "fragment"
     ]
   }

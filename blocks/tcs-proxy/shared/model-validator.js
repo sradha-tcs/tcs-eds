@@ -217,7 +217,9 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
     report.check(`${label} proxy model composes`, false, error instanceof CompositionError ? error.message : String(error));
     return null;
   }
-  const { doc, refs, origins } = composed;
+  const {
+    doc, refs, origins, overrides,
+  } = composed;
   report.check(`${label} proxy model composes`, true, `${refs.length} reference(s)`);
 
   const extraKeys = Object.keys(doc).filter((name) => !PROXY_TOP_LEVEL_KEYS.has(name));
@@ -231,6 +233,25 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
 
   const again = composeProxy(abs(entry.proxyModel), { root, read });
   report.check(`${label} composition is deterministic`, same(again.doc, doc));
+
+  // definitions: Adobe's definition by reference, with only the id replaced by the TCS id
+  if (entry.registers.includes('definitions')) {
+    const adobeDefinitions = adobeDoc.definitions || [];
+    const effectiveDefinitions = doc.definitions || [];
+    const map = entry.definitionMap || {};
+    const unmapped = adobeDefinitions.filter((definition) => !map[definition.id]).map((definition) => definition.id);
+    report.check(`${label} every Adobe definition has a TCS id in the manifest`, !unmapped.length, unmapped.join(', '));
+    report.check(`${label} proxy definitions are exactly [${Object.values(map).join(', ')}]`, same(effectiveDefinitions.map((definition) => definition.id).sort(), Object.values(map).sort()), `[${effectiveDefinitions.map((definition) => definition.id).join(', ')}]`);
+    report.check(`${label} every proxy definition is Adobe's by reference (no copied definitions)`, overrides.length === effectiveDefinitions.length && overrides.every((override) => map[override.adobeId] === override.id), overrides.map((override) => `${override.adobeId} -> ${override.id}`).join(', '));
+    adobeDefinitions.filter((definition) => map[definition.id]).forEach((definition) => {
+      const id = map[definition.id];
+      const effective = effectiveDefinitions.find((item) => item.id === id);
+      const changed = effective ? Object.keys({ ...definition, ...effective }).filter((name) => name !== 'id' && !same(definition[name], effective[name])) : ['missing'];
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id changed (title, resource type, template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.join(', '));
+    });
+  } else if ((doc.definitions || []).length) {
+    report.check(`${label} proxy defines no definitions`, false, 'add "definitions" to registers in the manifest');
+  }
 
   const effectiveModels = doc.models || [];
   const adobeModels = adobeDoc.models || [];
@@ -288,6 +309,89 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   return { doc, refs, origins };
 }
 
+/* ---------------------------------------------------------------- governance */
+
+const pageOf = (definition) => definition.plugins?.xwalk?.page || {};
+
+/**
+ * Component governance: only TCS components are insertable, only where the allowlist says.
+ * Works on the generated files, so it covers every block, not only the proxies.
+ */
+export function checkGovernance(report, {
+  manifest, governance, registration, definitionsDoc, filters, models,
+}) {
+  const label = '[governance]';
+  const groups = definitionsDoc.groups || [];
+  const definitions = allDefinitions(definitionsDoc);
+  const definitionIds = definitions.map((definition) => definition.id);
+  const containerIds = Object.keys(governance.containers);
+
+  // authoring groups: exactly the approved TCS groups, each fed only from its own folder
+  report.check(`${label} component groups are exactly the approved TCS groups`, same(groups.map((group) => [group.id, group.title]), governance.groups.map((group) => [group.id, group.title])), groups.map((group) => group.id).join(', '));
+  governance.groups.forEach((group) => {
+    const registered = (registration.groups || []).find((item) => item.id === group.id);
+    const refs = registered ? registrationRefs(registered.components) : [];
+    const outside = refs.filter((ref) => !ref.startsWith(`../${group.folder}/`));
+    report.check(`${label} group "${group.id}" registers only ${group.folder}/`, registered && !outside.length, outside.join(', ') || `${refs.length} reference(s)`);
+  });
+  const blockFiles = listFiles(resolve(root, 'blocks')).map(rel)
+    .filter((file) => basename(file).startsWith('_') && file.endsWith('.json'))
+    .filter((file) => Array.isArray(readJsonFile(abs(file)).definitions));
+  const stray = blockFiles.filter((file) => !governance.groups.some((group) => file.startsWith(`${group.folder}/`)));
+  report.check(`${label} every block definition file is in an approved group folder`, !stray.length, stray.length ? `${stray.join(', ')} would not be offered to authors` : `${blockFiles.length} file(s)`);
+
+  // Adobe OOTB components: never registered, never offered; each one has its TCS proxy
+  const ootbIds = Object.keys(governance.ootbReplacements);
+  const exposed = ootbIds.filter((id) => definitionIds.includes(id));
+  report.check(`${label} no Adobe OOTB definition is registered (${ootbIds.join(', ')})`, !exposed.length, exposed.join(', '));
+  const offered = filters.flatMap((filter) => (filter.components || []).filter((id) => ootbIds.includes(id)).map((id) => `${filter.id}: ${id}`));
+  report.check(`${label} no container offers an Adobe OOTB id`, !offered.length, offered.join(', '));
+  Object.entries(governance.ootbReplacements).forEach(([ootb, proxy]) => {
+    const group = groups.find((item) => (item.components || []).some((definition) => definition.id === proxy));
+    const entry = Object.values(manifest.components).find((item) => item.definitionMap && item.definitionMap[ootb]);
+    report.check(`${label} Adobe "${ootb}" is offered only as "${proxy}" (TCS Proxy)`, group && group.id === 'tcs-proxy' && entry && entry.definitionMap[ootb] === proxy, group ? group.id : 'not registered');
+  });
+
+  // one entry per component
+  const signatures = definitions.map((definition) => JSON.stringify([pageOf(definition).resourceType, pageOf(definition).template?.name || null, pageOf(definition).template?.model || null]));
+  const duplicates = definitions.filter((definition, index) => signatures.indexOf(signatures[index]) !== index).map((definition) => definition.id);
+  report.check(`${label} no two entries insert the same component (resource type, block name, model)`, !duplicates.length, duplicates.join(', '));
+  const titles = definitions.map((definition) => (definition.title || '').toLowerCase().replace(/^tcs\s+/, ''));
+  const sameTitles = definitions.filter((definition, index) => titles.indexOf(titles[index]) !== index).map((definition) => definition.title);
+  report.check(`${label} no two entries share a title (e.g. "Button" and "TCS Button")`, !sameTitles.length, sameTitles.join(', '));
+
+  // allowlist: every container and exactly its approved children
+  report.check(`${label} every container filter is in the allowlist`, same(filters.map((filter) => filter.id).sort(), [...containerIds].sort()), `filters [${filters.map((filter) => filter.id).join(', ')}], allowlist [${containerIds.join(', ')}]`);
+  containerIds.forEach((id) => {
+    const filter = filters.find((item) => item.id === id);
+    const expected = governance.containers[id].components;
+    report.check(`${label} "${id}" offers exactly [${expected.join(', ')}]`, filter && same([...filter.components].sort(), [...expected].sort()), filter ? `registered [${filter.components.join(', ')}]` : 'filter missing');
+    const unknown = expected.filter((component) => !definitionIds.includes(component));
+    report.check(`${label} "${id}": every allowed component is a registered TCS component`, !unknown.length, unknown.join(', '));
+  });
+
+  // hierarchy
+  const sectionIds = definitions.filter((definition) => /\/section\/v\d+\/section$/.test(pageOf(definition).resourceType || '')).map((definition) => definition.id);
+  const misplaced = filters.filter((filter) => !governance.sectionContainers.includes(filter.id) && (filter.components || []).some((id) => sectionIds.includes(id))).map((filter) => filter.id);
+  report.check(`${label} sections can only be added to [${governance.sectionContainers.join(', ')}]`, !misplaced.length, misplaced.join(', '));
+  governance.sectionContainers.forEach((id) => {
+    const filter = filters.find((item) => item.id === id);
+    const other = (filter?.components || []).filter((component) => !sectionIds.includes(component));
+    report.check(`${label} "${id}" offers only sections`, filter && !other.length, other.join(', '));
+  });
+  const recursive = [
+    ...containerIds.filter((id) => governance.containers[id].definition && filters.find((filter) => filter.id === id)?.components.includes(governance.containers[id].definition)),
+    ...definitions.filter((definition) => pageOf(definition).template?.filter && filters.find((filter) => filter.id === pageOf(definition).template.filter)?.components.includes(definition.id)).map((definition) => definition.id),
+  ];
+  report.check(`${label} no container can be added inside itself`, !recursive.length, recursive.join(', '));
+  const containerDefinitions = containerIds.map((id) => governance.containers[id].definition).filter(Boolean).filter((id) => !definitionIds.includes(id));
+  report.check(`${label} every container definition in the allowlist exists`, !containerDefinitions.length, containerDefinitions.join(', '));
+  governance.pageLevelModels.forEach((modelId) => {
+    const asComponent = definitions.filter((definition) => definition.id === modelId || pageOf(definition).template?.model === modelId).map((definition) => definition.id);
+    report.check(`${label} page-level model "${modelId}" exists and is not an insertable component`, models.some((model) => model.id === modelId) && !asComponent.length, asComponent.join(', '));
+  });
+}
+
 /* ---------------------------------------------------------------- validate */
 
 async function validate() {
@@ -307,7 +411,7 @@ async function validate() {
   // JSON syntax of every file the composition and registration read
   const jsonFiles = [
     ...components.flatMap(([, entry]) => [entry.upstreamFile, entry.proxyModel, entry.proxyBaseline]),
-    ...Object.values(manifest.registration), ...Object.values(GENERATED),
+    ...Object.values(manifest.registration), ...Object.values(GENERATED), manifest.governance,
   ].filter(Boolean);
   const parsed = new Map();
   jsonFiles.forEach((file) => {
@@ -395,8 +499,17 @@ async function validate() {
   report.check(`${GENERATED.definitions}: ${definitionIds.length} definitions, no duplicate authoring entries`, !duplicateDefinitions.length, duplicateDefinitions.join(', '));
   components.forEach(([key, entry]) => {
     const adobeDefinitions = parsed.get(entry.upstreamFile).definitions || [];
-    report.check(`[${key}] definition ids match the manifest`, same(adobeDefinitions.map((definition) => definition.id).sort(), [...entry.definitionIds].sort()));
-    adobeDefinitions.forEach((definition) => report.check(`[${key}] definition "${definition.id}" is Adobe's, unchanged`, same(definitions.find((item) => item.id === definition.id), definition)));
+    report.check(`[${key}] Adobe definition ids match the manifest`, same(adobeDefinitions.map((definition) => definition.id).sort(), [...entry.definitionIds].sort()));
+    adobeDefinitions.forEach((definition) => {
+      if (!entry.registers.includes('definitions')) {
+        report.check(`[${key}] definition "${definition.id}" is Adobe's, unchanged`, same(definitions.find((item) => item.id === definition.id), definition));
+        return;
+      }
+      const id = (entry.definitionMap || {})[definition.id];
+      const composedDefinition = (effectiveByComponent.get(key)?.doc.definitions || []).find((item) => item.id === id);
+      report.check(`[${key}] Adobe definition "${definition.id}" is not registered (authors insert "${id}")`, !definitionIds.includes(definition.id));
+      report.check(`[${key}] generated definition "${id}" equals the composed proxy definition`, composedDefinition && same(definitions.find((item) => item.id === id), composedDefinition));
+    });
   });
   const missingModels = definitions.map((definition) => definition.plugins?.xwalk?.page?.template?.model)
     .filter((model) => model && !modelIds.includes(model));
@@ -410,6 +523,15 @@ async function validate() {
   const unknownComponents = filters.flatMap((filter) => (filter.components || [])
     .filter((component) => !definitionIds.includes(component)).map((component) => `${filter.id}: ${component}`));
   report.check('every filter component has a definition', !unknownComponents.length, unknownComponents.join(', '));
+
+  checkGovernance(report, {
+    manifest,
+    governance: parsed.get(manifest.governance),
+    registration: parsed.get(manifest.registration.definitions),
+    definitionsDoc: parsed.get(GENERATED.definitions),
+    filters,
+    models: generatedModels,
+  });
 
   report.print();
   return report.failed.length ? 1 : 0;

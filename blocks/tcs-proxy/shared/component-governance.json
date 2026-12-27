@@ -1,0 +1,58 @@
+{
+  "description": "TCS component governance: the only components authors can insert, where they can insert them, and the Adobe OOTB ids that must never be insertable. Checked by model-validator.js on every build.",
+  "groups": [
+    {
+      "id": "tcs-proxy",
+      "title": "TCS Proxy",
+      "folder": "blocks/tcs-proxy"
+    },
+    {
+      "id": "tcs-containers",
+      "title": "TCS Containers",
+      "folder": "blocks/tcs-containers"
+    },
+    {
+      "id": "tcs-content",
+      "title": "TCS Content",
+      "folder": "blocks/tcs-content"
+    },
+    {
+      "id": "tcs-structure",
+      "title": "TCS Structure",
+      "folder": "blocks/tcs-structure"
+    }
+  ],
+  "ootbReplacements": {
+    "text": "proxy-text",
+    "title": "proxy-title",
+    "image": "proxy-image",
+    "button": "proxy-button",
+    "section": "proxy-section"
+  },
+  "containers": {
+    "main": {
+      "description": "Main content area of a page (AEM root component, data-aue-filter=\"main\").",
+      "definition": null,
+      "components": [
+        "proxy-section"
+      ]
+    },
+    "section": {
+      "description": "Section (AEM section component renders data-aue-filter=\"section\"). Filter defined in proxy-section.model.json.",
+      "definition": "proxy-section",
+      "components": [
+        "proxy-text",
+        "proxy-image",
+        "proxy-button",
+        "proxy-title",
+        "fragment"
+      ]
+    }
+  },
+  "sectionContainers": [
+    "main"
+  ],
+  "pageLevelModels": [
+    "page-metadata"
+  ]
+}
