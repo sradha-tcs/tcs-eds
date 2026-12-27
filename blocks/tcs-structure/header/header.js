@@ -135,7 +135,9 @@ export default async function decorate(block) {
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    // decorateButtons() wraps buttons in p.button-wrapper (older code used .button-container)
+    const wrapper = brandLink.closest('.button-wrapper, .button-container');
+    if (wrapper) wrapper.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
