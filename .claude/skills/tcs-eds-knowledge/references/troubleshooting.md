@@ -52,3 +52,16 @@ the fix. Verified against the code on 2026-12-27 at `635bf3c`; items marked
 | Anchor target hidden under the header | Heading `scroll-margin-top` (2.5rem) is smaller than the 4rem header (R-13) | Navigate to `#id` | Sections use `--sticky-header-offset`; the fix for headings is a separate change |
 | Text flashes in Arial | Inter isn't self-hosted (R-04) | Network: no Inter font request | Not fixed; needs a design decision |
 | Image blurry | Rendition smaller than display size × DPR | `currentSrc` and natural width | Larger breakpoints in `createOptimizedPicture`, or a larger asset |
+
+## Dynamic content, composition and crawlability
+
+| Symptom | Likely cause | Confirm | Fix |
+|---|---|---|---|
+| Dynamic listing missing on `*.aem.page` / `*.aem.live` / in Universal Editor | Expected: composition runs only on the production domain behind the Adobe Managed CDN | `data-ef-status` absent; fallback shown | Test on the production domain or with a local function serve (`html-stitching.md` section 2) |
+| Listing missing on production | Origin selector doesn't match the path, the function isn't deployed, or the source failed | `data-ef-status` absent (not routed) vs `fallback` (source failed); `aio aem edge-functions tail-logs <name>` | Fix the `cdn.yaml` condition, or the source (timeout, auth, shape) |
+| Listing stale for hours | Composed page inherited the origin's `Surrogate-Control` (up to 172800 s) | `curl -sI` the page | Set `Surrogate-Control` ≤ the shortest source ttl; purge `listing-<id>` (CDN) and `purge-cache` (function) |
+| `Requested backend named '…' does not exist` | More than 32 backend requests, or the origin isn't declared | count the fetches per execution | Fewer sources per page; declare `origins:` |
+| Raw markup (`&lt;…`) shown in a listing | Data contains HTML and was escaped (correct) | API payload | Ask the API owner for plain text, or an allowlisted rich-text field sanitised at the edge |
+| Crawler sees no navigation | Header and footer are fetched client-side (G-12) | `curl` shows `<header></header>` | Edge stitching of nav/footer (`html-stitching.md` section 7) |
+| Page not indexed | `*.aem.live`/`*.aem.page` are `noindex` by design; no production domain yet (G-13) | `curl -sI` → `x-robots-tag` | Configure the production domain and its robots.txt |
+| Sitemap URLs start with `https://undefined/` | No production host configured | `curl /sitemap.xml` | G-15 (`ai-crawlability.md`) |

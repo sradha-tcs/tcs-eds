@@ -1,134 +1,206 @@
 # Developer onboarding
 
-For new and senior frontend developers, technical leads, solution architects and AI
-coding agents. Every name, path and command below exists in the repository (checked by
-`scripts/check-knowledge.mjs`). Verified 2026-12-27 at `635bf3c`.
+- **Audience:** new and senior developers, technical leads, solution architects and AI
+  coding agents.
+- Every name, path and command below exists in the repositories (checked by
+  `scripts/check-knowledge.mjs`).
+- **Verified:** 2026-12-27.
+  - `tcs-eds` at `1b4a531`;
+  - `tcs-edge-function` at `a84074d`.
 
 ## 1. Reading path by role
 
 | Role | Read first | Then |
 |---|---|---|
-| New frontend developer | `architecture.md`, `repository-structure.md`, `css-design-system.md` | `block-development.md`, the exercises |
-| Senior frontend developer | `architecture.md`, `proxy-overlays.md`, `universal-editor.md` | the coding-standards Skill `references/code-review.md` |
-| Technical lead | `component-governance.md`, `testing-standards.md`, `knowledge-maintenance.md` | the open risks (coding standards `project-baseline.md`) |
-| Solution architect | `architecture.md` sections 1, 5, 6; `dynamic-integrations.md`; `proxy-overlays.md` section 6 | `VALIDATION-REPORT.md` gaps |
-| AI coding agent | `SKILL.md` (this Skill), then the coding-standards `SKILL.md` | only the references the task needs |
+| New developer | `architecture.md`, `repository-boundaries.md`, `repository-structure.md`, `static-eds-native-html.md` | `block-development.md`, `css-design-system.md`, exercises 1–3 and 7 |
+| Senior developer | `architecture.md`, `proxy-overlays.md`, `universal-editor.md`, `dynamic-edge-functions.md` | coding standards `references/code-review.md`, all exercises |
+| Technical lead | `repository-boundaries.md`, `component-governance.md`, `testing.md`, `knowledge-maintenance.md` | open gaps in `VALIDATION-REPORT.md`, coding standards `project-baseline.md` |
+| Solution architect | `architecture.md` section 1.1, `html-stitching.md`, `ai-crawlability.md`, `dynamic-edge-functions.md` section 8 | `VALIDATION-REPORT.md` (prerequisites, gaps G-11 to G-17) |
+| AI coding agent | `SKILL.md` (this Skill), then the coding standards `SKILL.md` | only the references the task needs; always `templates/static-dynamic-decision.md` first |
 
-## 2. Essentials in ten points
+## 2. Topics and where they are
 
-1. **Platform.** EDS with AEM Universal Editor (XWalk). Content lives in AEM
-   (`/content/tcs-eds`); code lives here; AEM Code Sync deploys the code.
-2. **Rendering.** AEM renders semantic HTML. `scripts/scripts.js` decorates it in three
-   phases: eager, lazy, delayed.
-3. **No build step.** Vanilla ES modules and plain CSS, with no runtime dependencies. The
-   only build is `npm run build:json` for the authoring JSON.
-4. **Grouped blocks.** Blocks live in `blocks/tcs-{proxy,containers,content,structure}/`.
-   They load through `BLOCK_PATHS`.
-5. **Adobe files are untouched.** `scripts/aem.js` and Adobe's `models/_*.json` are never
-   edited; TCS changes go through the proxies (`blocks/tcs-proxy/`).
-6. **Allowlisted insertion.** Authors insert only the components in
-   `component-governance.json`: `main` gets `proxy-section`; `section` gets `proxy-text`,
-   `proxy-title`, `proxy-image`, `proxy-button` and `fragment`.
-7. **Sections.** Sections carry the layout and theme: Content Width, Style Mode,
-   Background Color, Rounded Edge, Background Image, Anchor Name.
-8. **Tokens.** Styles use the tokens in `styles/global.css` (from Figma). Block CSS is
-   unlayered and always wins over global.
-9. **Checks.** Run `npm run lint` and `npm run build:json` before you report work done.
-10. **Approval.** Nothing is committed, pushed, merged, previewed or published without
-    explicit approval.
+| # | Topic | Reference |
+|---|---|---|
+| 1 | Project architecture | `architecture.md` |
+| 2 | Repository setup | section 3 below; `repository-structure.md` |
+| 3 | Static/dynamic decision | `repository-boundaries.md`, `templates/static-dynamic-decision.md` |
+| 4 | EDS native HTML | `static-eds-native-html.md` |
+| 5 | Universal Editor | `universal-editor.md` |
+| 6 | TCS component groups | `component-governance.md`, `component-catalog.md` |
+| 7 | Proxy architecture | `proxy-overlays.md` |
+| 8 | Block development | `block-development.md` |
+| 9 | Variation development | `block-variations.md` |
+| 10 | Edge Functions | `dynamic-edge-functions.md` |
+| 11 | Server-side HTML composition | `html-stitching.md`, `examples/edge-composition-prototype.md` |
+| 12 | AI crawlability | `ai-crawlability.md` |
+| 13 | CSS standards | `css-design-system.md` |
+| 14 | Testing | `testing.md` |
+| 15 | Code review | `templates/code-review-checklist.md` |
+| 16 | Approval workflow | section 5 below |
 
-## 3. Setup
+## 3. Essentials in twelve points
 
-1. Clone `sradha-tcs/tcs-eds`, then run `npm ci` (this also installs the husky
-   pre-commit hook).
-2. Start the preview with `npx -y @adobe/aem-cli up --no-open --forward-browser-logs`. It
-   serves `http://localhost:3000` with content from the EDS preview.
+1. **Two repositories.**
+   - `tcs-eds`: static presentation.
+   - `tcs-edge-function`: APIs, secrets, server-side HTML.
+   - Never mix them (`repository-boundaries.md`).
+2. **Classify first.** Static, dynamic public or dynamic private. Write the decision down
+   before any code.
+3. **HTML first.** Public content must be in the initial HTML. Blocks decorate; they never
+   fetch business data from APIs.
+4. **Platform.** EDS with AEM Universal Editor (XWalk). Content lives in AEM
+   (`/content/tcs-eds`); AEM Code Sync deploys `tcs-eds`.
+5. **Rendering.** `scripts/scripts.js` decorates the server HTML in three phases: eager,
+   lazy, delayed.
+6. **No build step** in `tcs-eds`. The only build is `npm run build:json` for the
+   authoring JSON.
+7. **Grouped blocks.** `blocks/tcs-{proxy,containers,content,structure}/`, loaded through
+   `BLOCK_PATHS`.
+8. **Adobe files are untouched.** TCS changes go through the proxies
+   (`blocks/tcs-proxy/`).
+9. **Allowlisted insertion.** Governed by `component-governance.json`.
+10. **Sections carry the layout and theme.** Content Width, Style Mode, Background Color,
+    Rounded Edge, Background Image, Anchor Name.
+11. **WCAG 2.2 AA** for all UI and all generated HTML (`accessibility.md`).
+12. **Approval.** Nothing is committed, pushed, merged, deployed, previewed or published
+    without explicit approval.
+
+## 4. Setup
+
+**`tcs-eds`:**
+1. Clone it, then run `npm ci` (this also installs the husky pre-commit hook).
+2. Start the preview with `npx -y @adobe/aem-cli up --no-open --forward-browser-logs`
+   (`http://localhost:3000`).
 3. Run `npm run lint` and `npm run build:json`. Both must pass on a clean `main`.
 4. Create a branch: `git checkout -b feature/<topic>`.
 
-## 4. Exercises
+**`tcs-edge-function`** (`dynamic-edge-functions.md` section 4):
+1. Clone it and run `npm install`.
+2. Install `@adobe/aio-cli` and `@adobe/aio-cli-plugin-aem-edge-functions`, then run
+   `aio login` and `aio aem edge-functions setup`. Deployment needs the AEM Administrator
+   profile; local work doesn't.
+3. Run `npm test` (2 passing on `main`) and `aio aem edge-functions serve`
+   (`http://127.0.0.1:7676`, routes `/hello-world`, `/weather`).
 
-Use a branch. Don't commit exercise work unless it's agreed, and never change production
-content.
+## 5. Exercises
 
-### Exercise 1: Inspect an existing block (Fragment)
+Work on a branch, or in a scratch copy. Don't commit exercise work unless it's agreed.
+Never change production content, and never deploy.
 
-1. Read `blocks/tcs-containers/fragment/_fragment.json`. Note:
-   - the definition (resource type, `template.name`, `template.model`);
-   - the model: a Content tab, `reference`, and the Additional properties reference.
-2. Read `fragment.js`: `loadFragment()` fetches `<path>.plain.html`, then runs
-   `decorateMain` and `loadSections`.
-3. Find `fragment` in `BLOCK_PATHS` (`scripts/scripts.js`) and in the `section` filter
-   (`component-filters.json`).
-4. Look the block up in `component-catalog.md`.
+### Exercise 1: Create a static EDS content block
 
-**Done when** you can explain why the block would not load without its `BLOCK_PATHS` entry.
+1. **Inspect first:** read `blocks/tcs-containers/fragment/_fragment.json` (definition,
+   model, the Additional properties reference) and `fragment.js`. Find `fragment` in
+   `BLOCK_PATHS` and in `component-filters.json`.
+2. Classify the Teaser (static, class 1) with `templates/static-dynamic-decision.md`.
+3. Follow `block-development.md` with the Teaser template:
+   - create `blocks/tcs-content/teaser/` (`_teaser.json`, `teaser.js`, `teaser.css`);
+   - add the `BLOCK_PATHS` entry.
+4. Run `npm run build:json`. Optionally add the block to the section filter and observe
+   R-11, then revert that step.
+5. `curl` the test page's `.plain.html`: the Teaser text is already there before
+   JavaScript runs.
 
-### Exercise 2: Add a safe variation (dry run)
+**Done when** the block decorates on the preview, the build passes, and you can explain
+why it wouldn't load without `BLOCK_PATHS`.
 
-There's no content block with variations yet, so practise on the shared options.
-1. In a scratch copy of the page DOM (in the browser), add `padding-top-800` to a block
-   element.
-2. See which `styles/block-options.css` rule applies.
-3. Then read `block-variations.md` and write (don't commit) a `classes` field with one
-   option for a hypothetical block.
+### Exercise 2: Add a block variation
+
+1. Add the `classes` select from `block-variations.md` (`image-left` / `image-right`) to
+   the Teaser.
+2. Add CSS in a `min-width: 37.5rem` query.
+3. Regenerate the catalog: the variation appears in row 9.
+4. Remember that all `classes*` fields together count as one cell.
 
 **Done when** you can name the four places a variation touches: model, block CSS,
 optional JS, and validation.
 
-### Exercise 3: Create a sample content block (on a branch, not merged)
+### Exercise 3: Inspect a TCS proxy component
 
-1. Follow `block-development.md` with the Teaser template: create
-   `blocks/tcs-content/teaser/` (`_teaser.json`, `teaser.js`, `teaser.css`) and add the
-   `BLOCK_PATHS` entry.
-2. Run `npm run build:json`: Teaser now appears in the TCS Content group of
-   `component-definition.json`.
-3. Optionally add it to the section filter and governance. Observe the R-11 failure in
-   `check:section-model`, then revert that step.
-4. Preview it with test HTML in `drafts/`.
+1. Read `blocks/tcs-proxy/proxy-button/proxy-button.model.json` and its entry in
+   `blocks/tcs-proxy/shared/upstream-manifest.json`.
+2. Run `npm run check:proxy-models`, then `npm run compare:proxy-models -- --ref main`.
+3. In a scratch copy, add a field to `proxy-button.model.json`. The build fails until
+   `tcsExtensions` lists it.
+4. Editing `models/_button.json` instead fails the sha256 check.
 
-**Done when** the block decorates on the preview and the build passes without the filter
-change.
+**Done when** you can explain how a TCS field is added without touching Adobe's file
+(`proxy-overlays.md` 4.1).
 
-### Exercise 4: Inspect a proxy component (Proxy Button)
+### Exercise 4: Create a sample Edge Function
 
-1. Read `blocks/tcs-proxy/proxy-button/proxy-button.model.json`: definition by reference
-   with `id`/`title` overrides; model fields by reference.
-2. Find the `button` entry in `blocks/tcs-proxy/shared/upstream-manifest.json`.
-3. Run `npm run check:proxy-models`, then `npm run compare:proxy-models -- --ref main`.
+In a scratch copy of `tcs-edge-function`:
+1. Add a route `/api/sample` in `src/index.js` that returns JSON from a mock backend
+   declared in `fastly.toml` `[local_server.backends]`.
+2. Give it:
+   - a timeout;
+   - `GET` only (405 otherwise);
+   - `Cache-Control: public, max-age=60`.
+3. Read a secret through `SecretStoreManager.getSecret('API_TOKEN')` (the local value is
+   in `fastly.toml`).
+4. Add a mocha test that stubs `fastly:*` with `registerHooks`
+   (`examples/edge-composition-prototype.md`).
 
-**Done when** you can explain what fails if `models/_button.json` is edited (sha256 check)
-and how a TCS field would be added (`proxy-overlays.md` 4.1).
+**Done when** `npm test` passes and `curl -i http://127.0.0.1:7676/api/sample` shows the
+JSON, the cache header and a 405 for `POST`.
 
-### Exercise 5: Validate Universal Editor authoring
+### Exercise 5: Generate dynamic semantic HTML
 
-1. Read `universal-editor.md` section 1.
-2. With author access, open `/content/tcs-eds/index.html` in Universal Editor, select a
-   section, and compare its dialog with `component-models.json` (`section` or
-   `proxy-section`, according to the section's model).
-3. Change nothing.
+1. Copy `compose.js`, `sources.js` and the tests from
+   `examples/edge-composition-prototype.md` into the scratch copy.
+2. Point the `eds` backend at a mock page that contains
+   `<div class="dynamic-listing source-news">…fallback…</div>`.
+3. Serve it, and check:
+   - the list is composed;
+   - a `<script>` title is escaped;
+   - a `javascript:` URL is dropped;
+   - a failing source keeps the fallback with `data-ef-status="fallback"`.
+4. Check the cache headers: `Surrogate-Control` ≤ the source ttl, and a merged
+   `Surrogate-Key`.
 
-Without access, do the same with the author's JSON rendering (read-only), or mark it
-**NOT RUN**.
+**Done when** all the checks in `testing.md` section 6 pass locally.
 
-**Done when** you can tell from a section's `model` value which dialog opens.
+### Exercise 6: Validate the final page HTML without JavaScript
 
-### Exercise 6: Responsive and accessibility checks
+1. Run `curl -s <page URL> | sed -n '/<main>/,/<\/main>/p'` on:
+   - the live home page;
+   - your local composed page.
+2. Open both in a browser with JavaScript disabled. Compare headings, links and text.
+3. Note the gaps you see on the live page (empty `<header>`, no `lang`): G-11 and G-12 in
+   `ai-crawlability.md`.
+
+**Done when** you have filled in `templates/crawlability-checklist.md` sections A–C and
+know why `*.aem.live` is `noindex`.
+
+### Exercise 7: Run accessibility and responsive tests
 
 1. On the home page preview, check at 320, 600, 900, 1200 and 1440 px:
    - the section `max-width`;
    - `padding-inline` (16/24/80px);
-   - the header switching at 900px.
-2. Keyboard through the header (Tab, Enter, Escape).
-3. Turn on reduced motion and check that nothing animates.
-4. Run Lighthouse accessibility, and record that automated results don't prove
-   conformance (`CORE-06`).
+   - the header switching at 900px;
+   - no horizontal scroll (use the console one-liner in `troubleshooting.md`).
+2. Keyboard through the header (Tab, Enter, Escape). Focus must be visible and not hidden.
+3. Emulate reduced motion, and zoom to 200 %.
+4. Check the composed list from exercise 5 against `accessibility.md` section 4.
+5. Optionally run Lighthouse or axe manually; automated results don't prove conformance
+   (`CORE-06`).
 
-**Done when** you have written results in the `TEST-09` table format.
+**Done when** your results are in the `TEST-09` table format.
 
-## 5. Code review and approval
+### Optional exercise 8: Validate Universal Editor authoring
+
+With author access, open `/content/tcs-eds/index.html` in Universal Editor, select a
+section, and compare its dialog with `component-models.json` (`section` or
+`proxy-section`). Change nothing. Without access, mark it **NOT RUN**.
+
+## 6. Code review and approval
 
 - Review with `templates/code-review-checklist.md` and the coding standards
   `references/code-review.md`.
-- PRs go to `main` with `URL for testing:` and the branch preview URL.
-- Merges, previews, publishes and content changes happen only when explicitly requested.
+- **PRs:**
+  - `tcs-eds` PRs go to `main` with `URL for testing:` and the branch preview URL;
+  - `tcs-edge-function` PRs include the local test evidence, because nothing can be
+    previewed until it is deployed.
+- **Approval:** merges, deploys, pipeline runs, previews, publishes and content changes
+  happen only when explicitly requested.

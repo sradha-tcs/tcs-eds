@@ -1,8 +1,8 @@
-# Testing standards (repository-specific)
+# Testing (repository-specific)
 
 - **Rules:** coding standards `references/testing.md` (`TEST-01` to `TEST-09`, including
   the report table) and `CORE-11` (never claim a check that didn't run).
-- **Verified:** 2026-12-27 at `635bf3c`.
+- **Verified:** 2026-12-27 at `635bf3c` (sections 1–4); sections 5–7 on 2026-12-27 at `1b4a531` and `tcs-edge-function` `a84074d`.
 
 ## 1. Automated checks available
 
@@ -61,7 +61,41 @@ These need the branch pushed (user approval) and author access:
 opened in Universal Editor. Otherwise report **NOT RUN (branch not pushed / no author
 access)**.
 
-## 5. Reporting
+## 5. Accessibility
+
+Follow `accessibility.md` section 5 for every UI change, and for Edge-generated HTML.
+Report each check as passed, failed or **NOT RUN** with the reason.
+
+## 6. Edge Function checks (`tcs-edge-function`)
+
+| Check | Command | Expected |
+|---|---|---|
+| Unit tests | `npm test` (mocha; stub `fastly:*` with `registerHooks`) | all pass. Boilerplate today: 2 passing. Composition prototype: 9 passing |
+| Build | `aio aem edge-functions build` (or `npx js-compute-runtime src/index.js bin/main.wasm`) | wasm under 100 MB |
+| Local run | `aio aem edge-functions serve` (or `viceroy -C fastly.toml bin/main.wasm`) with `[local_server.backends]` pointing at a mock origin and, read-only, at `https://main--tcs-eds--sradha-tcs.aem.live` | see below |
+| Composition | `curl -s http://127.0.0.1:7676/<page>` | dynamic items in `<main>`; `data-ef-status="rendered"` |
+| Escaping | API mock returns `<script>`, `onerror` and `javascript:` values | rendered as text; the link dropped |
+| Failure | mock timeout, 500 and an unknown id | page 200; fallback kept; `data-ef-status="fallback"`; `Surrogate-Control: max-age=60` |
+| Passthrough | 404 page, CSS asset, a page without insertion points | unchanged (byte-identical for the real origin) |
+| Cache headers | `curl -sI` | `Surrogate-Control` ≤ the shortest source ttl; merged `Surrogate-Key` with `listing-<id>` |
+| Private route | without and with a token | 401 / 200, both `private, no-store`, `noindex`, no `Surrogate-Key` |
+| Methods | `POST` | 405 |
+| Deployed | the same checks against the production domain | **NOT RUN** until gap G-13 is closed (`dynamic-edge-functions.md` section 8) |
+
+## 7. Crawler checks
+
+Run `ai-crawlability.md` section 2 for any change to public content delivery:
+- raw `curl`;
+- headers;
+- a JavaScript-disabled browser;
+- structure;
+- mobile;
+- failure;
+- private.
+
+Use `templates/crawlability-checklist.md`.
+
+## 8. Reporting
 
 Use the `TEST-09` table (also in `templates/implementation-report.md`). Record:
 - the exact commands and their exit codes;

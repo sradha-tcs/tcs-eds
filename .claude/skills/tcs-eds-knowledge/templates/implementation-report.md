@@ -1,6 +1,7 @@
 # Implementation report
 
 **Request:** <one sentence>
+**Classification:** static / dynamic public / dynamic private (`static-dynamic-decision.md`)   **Repositories:** `tcs-eds` / `tcs-edge-function`
 **Type:** new block / existing block / variation / proxy extension / section / authoring / CSS / integration / troubleshooting
 **Branch:** `feature/<topic>` (not pushed / pushed on request)  **Base:** `main` at `<sha>`
 
@@ -8,9 +9,9 @@
 <what changed and why, 3-6 lines; the reuse decision (why not a variation / default content)>
 
 ## Modified files
-| File | Change | Outside `blocks/`? (integration, documented where) |
-|---|---|---|
-| | | |
+| Repository | File | Change | Outside `blocks/`? (integration, documented where) |
+|---|---|---|---|
+| | | | |
 
 ## Loading and performance
 Phase: eager / lazy / delayed. LCP/CLS/INP impact: <reasoned statement or measurement>.

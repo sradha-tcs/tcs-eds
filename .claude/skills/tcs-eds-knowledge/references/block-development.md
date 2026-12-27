@@ -2,31 +2,37 @@
 
 Procedure for creating or changing an EDS block in this repository.
 - **Rules:** coding standards `ARCH-01` to `ARCH-13`, `UE-02` to `UE-06`, `JS-*`, `CSS-*`, `A11Y-*`.
-- **Checklist:** `templates/block-development-checklist.md`.
+- **Checklist:** `templates/new-block-checklist.md`.
 - **Verified:** 2026-12-27 at `635bf3c`. No content block exists yet, so the TCS Content
   group is empty and the examples below use a hypothetical `teaser`. `fragment` is the only
   authorable block in the repo; use it as the working reference.
 
-## 1. The 16 steps
+## 1. The 20 steps
+
+Steps 2, 3 and 17 come from decision AD-01 (`repository-boundaries.md`).
 
 | # | Step | How, in this repo |
 |---|---|---|
 | 1 | Understand the requirement | Get the design (Figma frame), the content and its behaviour. Write down what authors must be able to change. |
-| 2 | Reuse first | Check `component-catalog.md`. Ask: can a styled Proxy Section with default content (text, title, image, button) do it (`ARCH-06`)? Can an option on an existing block do it (`block-variations.md`)? Create a block only when neither works. |
-| 3 | Choose the group | Content blocks: `blocks/tcs-content/<name>/`. Blocks that hold other components: `blocks/tcs-containers/`. Page structure (not insertable): `blocks/tcs-structure/`. Never `blocks/tcs-proxy/` (proxies only) and never flat `blocks/<name>/` (the validator rejects it). |
-| 4 | Content structure | Decide the rows and cells the block receives (`UE-02`). Every model field becomes one cell unless fields are grouped (`group_field`) or collapsed (suffixes `Title`, `Type`, `MimeType`, `Alt`, `Text`). Max 4 cells (`xwalk/max-cells`); the shared `classes_*` block options count as one. Don't end a stand-alone field name in a collapsing suffix (`no-orphan-collapsible-fields`, `universal-editor.md` section 3). Repeating items need a container plus an item model (`UE-05`). |
-| 5 | Authoring properties | The smallest set of fields, with clear labels, descriptions and defaults. Use Adobe naming (`image` + `imageAlt`, `link` + `linkText`, `title` + `titleType`, `classes` for options). Mark fields `required` only if the block can't render without them. |
-| 6 | Model file | `blocks/tcs-content/<name>/_<name>.json` with `definitions`, `models`, `filters` (template in section 2). Add the shared Additional properties tab after the block's own fields. |
-| 7 | Registration | Automatic for the model and the definition: the globs in `models/_component-models.json` and `models/_component-definition.json` pick up `_*.json` in group folders. **Runtime loading is not automatic:** add `<name>: 'tcs-content/<name>'` to `BLOCK_PATHS` in `scripts/scripts.js`. |
-| 8 | Allowed-child filters | To make the block insertable, add its id to the parent container's filter **and** to `component-governance.json`. For `section` this hits R-11 (section 4). A container block adds its own filter plus a `containers` entry. |
-| 9 | Decoration | `blocks/tcs-content/<name>/<name>.js` default export `decorate(block)`. Read rows and cells, add classes, keep authored nodes, and call `moveInstrumentation` when you replace an element (section 3). |
-| 10 | Block CSS | `<name>.css`, every selector scoped under `.<name>` (never `.<name>-container`/`-wrapper`, which belong to sections). Always create the file, even if it's empty: `loadBlock` requests it. |
-| 11 | Design tokens | Use the semantic tokens from `styles/global.css` (`css-design-system.md`). No hex values, px font sizes or literal spacing. |
-| 12 | Responsive | Mobile first; `@media (width >= 37.5rem)` and `(width >= 75rem)`. Test at 320, 600, 900, 1200 and 1440 px. Inside Full Width sections use `.content-layout` to align with Fixed Width content. |
-| 13 | Accessibility | Semantic elements, one heading level per role, focus visible (global focus tokens), keyboard operable, 24 px targets, `prefers-reduced-motion` respected (`A11Y-*`). |
-| 14 | Universal Editor | On the branch (`?ref=<branch>`): the block is in the add menu where expected, every field edits and re-renders without a reload, existing instances still render (`UE-09`). Report **NOT RUN** without author access. |
-| 15 | Test | `npm run build:json` (all checks), `npm run lint`, preview checks (`testing-standards.md`). |
-| 16 | Document | A JSDoc header in `<name>.js` (content contract, options). Run the catalog generator, add a `catalog-notes.json` entry and a `CHANGELOG.md` line (`knowledge-maintenance.md`). |
+| 2 | Classify | Static, dynamic public or dynamic private (`templates/static-dynamic-decision.md`). Record it in the report. |
+| 3 | Select the repository | Static → everything in `tcs-eds`. Dynamic → presentation here, data and server-side HTML in `tcs-edge-function` (`html-stitching.md`). |
+| 4 | Reuse first | Check `component-catalog.md`. Ask: can a styled Proxy Section with default content (text, title, image, button) do it (`ARCH-06`)? Can an option on an existing block do it (`block-variations.md`)? Create a block only when neither works. |
+| 5 | Choose the group | Content blocks: `blocks/tcs-content/<name>/`. Blocks that hold other components: `blocks/tcs-containers/`. Page structure (not insertable): `blocks/tcs-structure/`. Never `blocks/tcs-proxy/` (proxies only) and never flat `blocks/<name>/` (the validator rejects it). |
+| 6 | Content structure | Decide the rows and cells the block receives (`UE-02`). Every model field becomes one cell unless fields are grouped (`group_field`) or collapsed (suffixes `Title`, `Type`, `MimeType`, `Alt`, `Text`). Max 4 cells (`xwalk/max-cells`); the shared `classes_*` block options count as one. Don't end a stand-alone field name in a collapsing suffix (`no-orphan-collapsible-fields`, `universal-editor.md` section 3). Repeating items need a container plus an item model (`UE-05`). |
+| 7 | Authoring properties | The smallest set of fields, with clear labels, descriptions and defaults. Use Adobe naming (`image` + `imageAlt`, `link` + `linkText`, `title` + `titleType`, `classes` for options). Mark fields `required` only if the block can't render without them. |
+| 8 | Model file | `blocks/tcs-content/<name>/_<name>.json` with `definitions`, `models`, `filters` (template in section 2). Add the shared Additional properties tab after the block's own fields. |
+| 9 | Registration | Automatic for the model and the definition: the globs in `models/_component-models.json` and `models/_component-definition.json` pick up `_*.json` in group folders. **Runtime loading is not automatic:** add `<name>: 'tcs-content/<name>'` to `BLOCK_PATHS` in `scripts/scripts.js`. |
+| 10 | Allowed-child filters | To make the block insertable, add its id to the parent container's filter **and** to `component-governance.json`. For `section` this hits R-11 (section 4). A container block adds its own filter plus a `containers` entry. |
+| 11 | Decoration | `blocks/tcs-content/<name>/<name>.js` default export `decorate(block)`. Read rows and cells, add classes, keep authored nodes, and call `moveInstrumentation` when you replace an element (section 3). |
+| 12 | Block CSS | `<name>.css`, every selector scoped under `.<name>` (never `.<name>-container`/`-wrapper`, which belong to sections). Always create the file, even if it's empty: `loadBlock` requests it. |
+| 13 | Design tokens | Use the semantic tokens from `styles/global.css` (`css-design-system.md`). No hex values, px font sizes or literal spacing. |
+| 14 | Responsive | Mobile first; `@media (width >= 37.5rem)` and `(width >= 75rem)`. Test at 320, 600, 900, 1200 and 1440 px. Inside Full Width sections use `.content-layout` to align with Fixed Width content. |
+| 15 | Accessibility | WCAG 2.2 AA (`accessibility.md` section 3). Semantic elements, one heading level per role, focus visible (global focus tokens), keyboard operable, 24 px targets, `prefers-reduced-motion` respected (`A11Y-*`). |
+| 16 | Validate authoring and rendering | On the branch (`?ref=<branch>`): the block is in the add menu where expected, every field edits and re-renders without a reload, existing instances still render (`UE-09`). Report **NOT RUN** without author access. |
+| 17 | Edge integration (dynamic only) | Implement the integration contract in `tcs-edge-function` (`html-stitching.md` section 3, `templates/edge-function-checklist.md`). The block decorates composed markup and keeps the authored fallback; it never calls the API. |
+| 18 | Regression tests | `npm run build:json` (all checks), `npm run lint`, preview checks, crawler checks (`testing.md` sections 2, 7). |
+| 19 | Document | A JSDoc header in `<name>.js` (content contract, options). Run the catalog generator, add a `catalog-notes.json` entry and a `CHANGELOG.md` line (`knowledge-maintenance.md`). |
+| 20 | Report and wait | `templates/implementation-report.md` with changed files per repository; no commit, push or PR without approval (`CORE-12`). |
 
 ## 2. Starting templates (adapt; check the Fragment block for a working example)
 
@@ -145,4 +151,4 @@ What to do:
    to it; don't rename (`UE-08`).
 3. Header and footer CSS/JS predate the standards. Change only the lines you need
    (`CORE-14`).
-4. Regression: `testing-standards.md` section 3.
+4. Regression: `testing.md` section 3.

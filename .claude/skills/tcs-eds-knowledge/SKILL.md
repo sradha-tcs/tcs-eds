@@ -1,84 +1,112 @@
 ---
 name: tcs-eds-knowledge
-description: TCS.com EDS knowledge base. Verified repository architecture, component catalog and step-by-step procedures for this AEM Edge Delivery Services (XWalk / Universal Editor) project. Load it to plan or carry out work on blocks, block variations, TCS proxy components, Universal Editor models/definitions/filters, the Proxy Section, global CSS, dynamic integrations, troubleshooting, Adobe boilerplate upgrades or developer onboarding. Use together with the aem-eds-coding-standards Skill (the rules); this Skill holds the how-to and the inventory.
+description: TCS.com Reimagination knowledge base. Verified architecture, the static/dynamic decision, repository boundaries (tcs-eds for static EDS presentation, tcs-edge-function for AEM Edge Functions), component catalog and step-by-step procedures. Load it to plan or carry out work on blocks, variations, TCS proxy components, Universal Editor models/definitions/filters, the Proxy Section, global CSS, EDS native HTML, Edge Functions, server-side HTML composition, AI crawlability, WCAG 2.2 AA accessibility, testing, troubleshooting, Adobe boilerplate upgrades or developer onboarding. Use together with the aem-eds-coding-standards Skill (the rules); this Skill holds the how-to and the inventory.
 ---
 
-# TCS.com EDS knowledge base
+# TCS.com Reimagination knowledge base
 
-How this repository is built and how to change it safely. Every fact here was read from
-the repository. It records the revision it was verified against and marks what it couldn't
-verify as **NOT VERIFIED**.
+How the two repositories are built and how to change them safely. Every fact here was
+read from the repositories or from Adobe's documentation. Each reference records what it
+was verified against and marks what couldn't be verified as **NOT VERIFIED**.
 
 - **Rules** (MUST/SHOULD, rule ids such as `UE-03`, `ARCH-07`):
-  `.claude/skills/aem-eds-coding-standards/`. Load that Skill first. It wins any conflict.
-- **This Skill:** the procedures, inventory, checklists and onboarding that apply those rules
-  to this codebase.
+  `.claude/skills/aem-eds-coding-standards/`. Load that Skill first.
+- **Architecture decisions:** recorded in `references/repository-boundaries.md` (AD-01:
+  static code in `tcs-eds`, dynamic code in `tcs-edge-function`, public content in the
+  initial HTML).
+- **This Skill:** the procedures, inventory, checklists and onboarding.
+- **Accessibility:** WCAG 2.2 AA for all code, including HTML generated at the edge.
 
-Verified against `main` at `635bf3c` (2026-12-27). Adobe baseline:
-`adobe-rnd/aem-boilerplate-xwalk` at `941e2bcbf088bb3c282453eb352ef95ec47d39df`.
+Verified on 2026-12-27:
+- `tcs-eds` `main` at `1b4a531` (references first written at `635bf3c`; each records its
+  own revision);
+- `tcs-edge-function` `main` at `a84074d`;
+- Adobe baseline `adobe-rnd/aem-boilerplate-xwalk` at
+  `941e2bcbf088bb3c282453eb352ef95ec47d39df`.
 
 ## 1. Workflow for every request
 
-1. **Understand.** Classify the request with the table in section 2.
-2. **Discover.** Read the references that table names, and only those. Then open the
-   repository files they point to: never trust a summary over the code.
-3. **Analyze.** Find the existing implementation, what you can reuse, the dependencies,
-   the impacted files and any conflicts. The component catalog shows what exists.
-4. **Design.** Plan the smallest compatible change. Prefer a variation over a new block,
-   and default content over a block (`ARCH-06`, `ARCH-07`).
-5. **Implement.** Follow the procedure in the reference and its checklist in `templates/`.
-6. **Validate.** Run the checks in `references/testing-standards.md`. Report anything not
-   run as **NOT RUN**, with the reason.
-7. **Report.** Use `templates/implementation-report.md`.
-8. **Approval.** Commit, push, open or merge a PR, preview or publish, change AEM content,
-   change a backend, or migrate content only when the user explicitly asks in the
-   current message (`CORE-12`).
-9. **Maintain.** Check whether this knowledge base needs an update
+1. **Understand** the requirement: content, authors, design, data source.
+2. **Classify** it as static, dynamic public or dynamic private
+   (`templates/static-dynamic-decision.md`).
+3. **Route** it to the repository (`references/repository-boundaries.md`):
+   - static → `tcs-eds`;
+   - API, secrets, server-side HTML → `tcs-edge-function`.
+4. **Discover:** read only the references the table in section 2 names, then the code
+   they point to. The code is the fact; summaries are not.
+5. **Reuse:** the catalog first; prefer default content, then a variation, then a new
+   block (`ARCH-06`, `ARCH-07`).
+6. **Design** the smallest compatible change. Don't refactor unrelated code (`CORE-14`).
+7. **Implement** in the routed repository, following the reference and its checklist in
+   `templates/`.
+8. **Validate:**
+   - functional, accessibility, security, responsive and crawler checks
+     (`references/testing.md`);
+   - anything not run is reported as **NOT RUN** with the reason.
+9. **Document:** catalog, references and `CHANGELOG.md`
    (`references/knowledge-maintenance.md`).
+10. **Report** with `templates/implementation-report.md`: changed files per repository.
+11. **Approval:** the following happen only when the user explicitly asks in the current
+    message (`CORE-12`):
+    - commit, push, or open or merge a PR;
+    - deploy an Edge Function or run a pipeline;
+    - preview, publish, or change AEM content.
 
 ## 2. What to load
 
 | Request | Load | Checklist |
 |---|---|---|
-| Anything (first time in this repo) | `references/architecture.md`, `references/repository-structure.md` | |
-| Which components exist, where they can be inserted | `references/component-catalog.md` (generated), `references/component-governance.md` | |
-| New block | `references/block-development.md`, `references/universal-editor.md`, `references/css-design-system.md` | `templates/block-development-checklist.md` |
+| Anything (first time) | `references/architecture.md`, `references/repository-boundaries.md`, `references/repository-structure.md` | `templates/static-dynamic-decision.md` |
+| Which components exist, where they can go | `references/component-catalog.md` (generated), `references/component-governance.md` | |
+| New static block | `references/block-development.md`, `references/static-eds-native-html.md`, `references/universal-editor.md`, `references/css-design-system.md` | `templates/new-block-checklist.md` |
 | Change an existing block | `references/component-catalog.md`, `references/block-development.md` (section 5) | `templates/code-review-checklist.md` |
 | Block variation | `references/block-variations.md` | `templates/variation-checklist.md` |
-| Proxy component (text, title, image, button, section, page) or Adobe field change | `references/proxy-overlays.md` | `templates/proxy-extension-checklist.md` |
+| Proxy component or Adobe field change | `references/proxy-overlays.md` | `templates/proxy-checklist.md` |
 | Authoring field, definition, filter, allowed children | `references/universal-editor.md`, `references/component-governance.md` | |
-| Section layout, theme, background, anchor | `references/section-development.md` | `templates/proxy-extension-checklist.md` |
+| Section layout, theme, background, anchor | `references/section-development.md` | `templates/proxy-checklist.md` |
 | CSS, tokens, responsive, media | `references/css-design-system.md` | |
-| API, query index, spreadsheet, fetch | `references/dynamic-integrations.md` | |
+| API data, dynamic listing, live content | `references/dynamic-edge-functions.md`, `references/html-stitching.md`, `references/examples/edge-composition-prototype.md` | `templates/edge-function-checklist.md`, `templates/crawlability-checklist.md` |
+| Signed-in or personalised content | `references/dynamic-edge-functions.md` (section 6) | `templates/edge-function-checklist.md` |
+| SEO, GEO, AI crawlers, "works without JavaScript" | `references/ai-crawlability.md` | `templates/crawlability-checklist.md` |
+| Accessibility | `references/accessibility.md` | |
 | Something is broken | `references/troubleshooting.md` | |
-| Tests, regression, review | `references/testing-standards.md` | `templates/code-review-checklist.md` |
-| Adobe boilerplate update | `references/proxy-overlays.md` (section 6), `references/testing-standards.md` | |
+| Tests, regression, review | `references/testing.md` | `templates/code-review-checklist.md` |
+| Adobe boilerplate update | `references/proxy-overlays.md` (section 6), `references/testing.md` | |
 | Onboarding a person or agent | `references/developer-onboarding.md` | |
 
 ## 3. Facts that most often go wrong
 
-- **Grouped blocks need `BLOCK_PATHS`.** Blocks live in `blocks/tcs-{proxy,containers,content,structure}/<name>/`
-  and load only if they're listed in `BLOCK_PATHS` in `scripts/scripts.js`. Import
-  `loadBlock`/`loadSection(s)` from `scripts/scripts.js`, not from `scripts/aem.js`.
-- **Adobe files are read-only.** Never edit Adobe's `models/_{button,image,page,section,text,title}.json`
-  or `scripts/aem.js`. Proxies compose Adobe's models by reference. Approved deviations are
-  recorded in `blocks/tcs-proxy/shared/upstream-manifest.json`.
-- **Generated files.** `component-*.json` are generated by `npm run build:json`, which also
-  runs both validators. Never hand-edit them.
-- **Insertion is allowlisted.** Authors insert only what
-  `blocks/tcs-proxy/shared/component-governance.json` allows: `main` gets `proxy-section`;
-  `section` gets `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title` and `fragment`.
-- **Two section models.** New sections use model `proxy-section`; older sections use
-  Adobe's `section`. Both must keep rendering.
-- **R-11 blocks new section children.** Adding a new block to the section filter currently
-  fails `check:section-model`. Agree the validator change with the user first
+- **No API calls in blocks.**
+  - Public dynamic content is fetched, rendered and composed into the page by an Edge
+    Function (`references/html-stitching.md`).
+  - The block only decorates it and shows the authored fallback.
+- **Composition happens only on the production domain** behind the Adobe Managed CDN.
+  `*.aem.page`, `*.aem.live`, Universal Editor and local preview show the fallback.
+  **No production CDN is configured yet** (gap G-13).
+- **`tcs-edge-function` is still the unmodified Adobe boilerplate.** There is no TCS
+  dynamic feature to copy yet; the validated pattern is in
+  `references/examples/edge-composition-prototype.md`.
+- **Header, footer and fragments load client-side**, so their links aren't in the initial
+  HTML (gap G-12).
+- **Grouped blocks need `BLOCK_PATHS`** in `scripts/scripts.js`. Import the loaders from
+  `scripts/scripts.js`, not `scripts/aem.js`.
+- **Adobe files are read-only:** `models/_{button,image,page,section,text,title}.json` and
+  `scripts/aem.js`. Approved deviations are in
+  `blocks/tcs-proxy/shared/upstream-manifest.json`.
+- **Generated files:** `component-*.json` come from `npm run build:json`, which also runs
+  both validators.
+- **Insertion is allowlisted** by `blocks/tcs-proxy/shared/component-governance.json`.
+  R-11 means a new section child currently fails `check:section-model`
   (`references/block-development.md` section 4).
+- **Two section models:** `proxy-section` (new) and Adobe's `section` (existing). Both
+  must keep rendering.
 
 ## 4. Keep it current
 
-When a change touches blocks, models, filters, proxies, global CSS or shared utilities,
-follow `references/knowledge-maintenance.md`:
+When a change touches blocks, models, filters, proxies, global CSS, Edge Functions,
+composition or crawl-relevant delivery, follow `references/knowledge-maintenance.md`:
 
 - run `node .claude/skills/tcs-eds-knowledge/scripts/generate-catalog.mjs`;
-- run `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs`;
+- run `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs`. Set
+  `TCS_EDGE_FUNCTION_DIR` to a local clone to also check the `tcs-edge-function/…` paths;
 - add a line to `CHANGELOG.md`.

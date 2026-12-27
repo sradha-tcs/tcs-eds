@@ -75,7 +75,7 @@ so they are recorded in `filterExclusions` in `proxy-section/upstream-baseline.j
 5. Run `npm run build:json` and `npm run lint`, then the regression scenario for the
    component (shared README).
 
-Checklist: `templates/proxy-extension-checklist.md`.
+Checklist: `templates/proxy-checklist.md`.
 
 ### 4.2 Leave an Adobe field out of a TCS dialog
 
