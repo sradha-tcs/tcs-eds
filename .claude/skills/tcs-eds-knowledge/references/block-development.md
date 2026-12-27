@@ -22,7 +22,7 @@ Steps 2, 3 and 17 come from decision AD-01 (`repository-boundaries.md`).
 | 7 | Authoring properties | The smallest set of fields, with clear labels, descriptions and defaults. Use Adobe naming (`image` + `imageAlt`, `link` + `linkText`, `title` + `titleType`, `classes` for options). Mark fields `required` only if the block can't render without them. |
 | 8 | Model file | `blocks/tcs-content/<name>/_<name>.json` with `definitions`, `models`, `filters` (template in section 2). Add the shared Additional properties tab after the block's own fields. |
 | 9 | Registration | Automatic for the model and the definition: the globs in `models/_component-models.json` and `models/_component-definition.json` pick up `_*.json` in group folders. **Runtime loading is not automatic:** add `<name>: 'tcs-content/<name>'` to `BLOCK_PATHS` in `scripts/scripts.js`. |
-| 10 | Allowed-child filters | To make the block insertable, add its id to the parent container's filter **and** to `component-governance.json`. For `section` this hits R-11 (section 4). A container block adds its own filter plus a `containers` entry. |
+| 10 | Allowed-child filters | To make the block insertable, add its id to the parent container's filter **and** to `component-governance.json`. For `section` append it after the existing ids, in the same order in both (section 4). A container block adds its own filter plus a `containers` entry. |
 | 11 | Decoration | `blocks/tcs-content/<name>/<name>.js` default export `decorate(block)`. Read rows and cells, add classes, keep authored nodes, and call `moveInstrumentation` when you replace an element (section 3). Follow the ten steps and rules in `decorators.md` section 4; `decorate` runs once per element, on a fresh copy in the editor (`decorators.md` section 5). |
 | 12 | Block CSS | `<name>.css`, every selector scoped under `.<name>` (never `.<name>-container`/`-wrapper`, which belong to sections). Always create the file, even if it's empty: `loadBlock` requests it. |
 | 13 | Design tokens | Use the semantic tokens from `styles/global.css` (`css-design-system.md`). No hex values, px font sizes or literal spacing. |
@@ -130,26 +130,27 @@ const BLOCK_PATHS = {
   unchanged, and handles a block with one plain-text row or no rows without errors
   (validation R3-1, R3-4, R3-6).
 
-## 4. Making a new block insertable in sections (risk R-11)
+## 4. Making a new block insertable in sections (risk R-11, resolved)
 
-The README procedure says: add the id to the section filter (`proxy-section.model.json`) and
-to `containers.section.components` in `component-governance.json`. On 2026-12-27 at
-`635bf3c` the result was:
-- the governance validator **passes**;
-- `check:section-model` **fails** one check: "Proxy filter = OOTB filter with TCS proxy
-  ids ... minus the documented exclusions". It still requires the section filter to equal
-  Adobe's filter.
+The README procedure: add the id to the section filter (`proxy-section.model.json`) and
+to `containers.section.components` in `component-governance.json`.
 
-This is re-verified by validation scenario 1 in `../VALIDATION-REPORT.md`.
+Until the migration round (branch `feature/migrate-tcs-corp-blocks`), `check:section-model`
+failed that procedure (R-11, reproduced by validation scenario 1 in
+`../VALIDATION-REPORT.md`): it required the section filter to equal Adobe's filter. The
+user agreed an extension of check 7 (`CORE-10`), so it now checks, in
+`blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs`:
+- 7: the filter **starts with** the OOTB-derived list (proxy ids, minus the documented
+  exclusions), unchanged;
+- 7b: the ids after it are exactly the governance `containers.section.components` that
+  aren't in that list, **in the same order**, and each is a TCS component in the
+  `tcs-containers` or `tcs-content` group (never an OOTB id, a proxy or a section).
 
 What to do:
-1. Build and preview the block first: code, model, `BLOCK_PATHS` and test content. It
-   needs no filter change.
-2. Ask the user to approve a separate, reviewed change to
-   `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs`, so the filter check also
-   accepts the TCS components that `component-governance.json` allows in `section`. Never
-   weaken or delete the existing check (`CORE-10`).
-3. Then add the filter entries and run `npm run build:json`.
+1. Build and preview the block first: code, model, `BLOCK_PATHS` and test content.
+2. Append its id to the end of the section filter and to the end of
+   `containers.section.components`, in the same order in both.
+3. Run `npm run build:json` (both validators). First used for `embed`, `modal`, `separator`.
 
 ## 5. Changing an existing block
 

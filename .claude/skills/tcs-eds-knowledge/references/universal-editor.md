@@ -17,7 +17,7 @@ EDS content              block: <div class="<name> <classes…>"> rows/cells
                          section: properties → section-metadata rows (style → class; others → data-*)
                          page: <head> meta from page-metadata
         │  scripts/scripts.js decorateMain + loadBlock
-Component decoration     decorateSections → decorateProxySections → decorateBlocks → decorateButtons → block decorate()
+Component decoration     decorateSections → decorateProxySections → buildColumnsSections → decorateBlocks → decorateButtons → block decorate()
         │
 Rendered HTML/CSS        classes styled by styles/global.css, block-options.css, proxy-section.css, block CSS
 ```

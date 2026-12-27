@@ -113,7 +113,7 @@ before drawing conclusions (Adobe budget: under 100 KB before LCP).
 | R-12 | Mobile menu button: `aria-expanded` is set on `<nav>`, not on the hamburger `<button>`; the button is 1.375rem (22px) high, under the 24px minimum target (WCAG 2.5.8). | `header.js` `toggleMenu`, `header.css` `.nav-hamburger` | A11Y-03, CSS-08 |
 | R-13 | Focus/anchor offset: headings use `scroll-margin-top: var(--space-1000)` (2.5rem), less than the 4rem fixed mobile header, and the root has no `scroll-padding-top`, so focused or targeted content can sit under the header (WCAG 2.4.11). `--sticky-header-offset` already exists for this. | `styles/global.css` (headings, `:root:has(body > header .nav-wrapper)`) | A11Y-01 |
 | R-14 | Header and footer CSS predate the Skill: element-scoped selectors (`header nav …`), selectors up to ~6 compounds, legacy aliases, raw rem gaps. Grandfathered (CORE-14). | `blocks/tcs-structure/*/*.css` | CSS-01, CSS-02, CSS-07 |
-| R-11 | **Blocks new-block work.** "Adding a TCS component" in `blocks/tcs-proxy/shared/README.md` says to add the id to the section filter and to `component-governance.json`. Tested 2026-12-27 with a throwaway `teaser` block, on `e3ce502` and again on `aa80f3d`: the governance validator passed (203/203 on `aa80f3d`), `check:section-model` failed (83/84), because it still requires the section filter to equal Adobe's filter (proxy ids) minus `filterExclusions`. The two need reconciling in the section validator before any new block can be inserted in sections. | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs` (filter check) | UE-03 |
+| R-11 | **Resolved (migration round, branch `feature/migrate-tcs-corp-blocks`).** Was: the README procedure for making a block insertable in `section` failed `check:section-model`, which required the section filter to equal Adobe's filter. Fixed by the agreed extension of check 7 (CORE-10): check 7 now requires the filter to start with the OOTB-derived list, check 7b requires the ids after it to equal the governance `containers.section.components` not in that list, in order, each a `tcs-containers`/`tcs-content` component. First used by `embed`, `modal`, `separator`. | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs` (checks 7, 7b) | UE-03 |
 
 Fix these only when a request covers them. Do not bundle risk fixes into unrelated
 changes (CORE-14, review rule REV-02).
@@ -127,6 +127,10 @@ changes (CORE-14, review rule REV-02).
   (approved template default `name`) and PR #9 "Give Proxy Section its own dialog: no
   Style, Background Color None" (derived `proxy-section` model, `bg-none`,
   `max-cells` allowance). Reflected in this Skill.
+- In review (branch `feature/migrate-tcs-corp-blocks`, not merged): migration of Columns
+  Container, Column Break, Embed, Modal and Separator from `sradha-tcs/tcs-corp`; resolves
+  R-11; adds the first unit tests (`test/`, `node --test`) and a `columns-container`
+  `xwalk/max-cells` limit (17) in `.eslintrc.js`.
 - Before changing models, registration or governance files, check open branches and PRs
   that touch `blocks/tcs-proxy/**` or `models/**` (`git ls-remote --heads origin`,
   `gh pr list`) and coordinate.

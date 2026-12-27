@@ -222,7 +222,10 @@
         "proxy-image",
         "proxy-button",
         "proxy-title",
-        "fragment"
+        "fragment",
+        "embed",
+        "modal",
+        "separator"
       ]
     }
   ]

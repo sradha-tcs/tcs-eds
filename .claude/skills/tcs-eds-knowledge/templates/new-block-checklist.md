@@ -13,7 +13,7 @@ Block: `<name>`  Group: `tcs-content` / `tcs-containers` / `tcs-structure`  Bran
 - [ ] Definition: `core/franklin/components/block/v1/block`, `template.name`, `template.model` (`UE-03`).
 - [ ] Model includes `{ "...": "../../../models/_additional-properties.json#/fields" }` last.
 - [ ] `BLOCK_PATHS` entry in `scripts/scripts.js`.
-- [ ] Insertable? Filter + `component-governance.json` updated, **or** R-11 raised with the user (`block-development.md` §4).
+- [ ] Insertable? Id appended to the filter and `component-governance.json` in the same order (`block-development.md` §4).
 - [ ] `decorate(block)`: keeps authored nodes, guards optional fields, `moveInstrumentation` on replaced elements, idempotent.
 - [ ] Imports from `../../../scripts/aem.js` / `../../../scripts/scripts.js` (loaders from `scripts.js`).
 - [ ] CSS scoped to `.<name>`, role tokens only, rem, mobile-first `37.5rem` / `75rem`.

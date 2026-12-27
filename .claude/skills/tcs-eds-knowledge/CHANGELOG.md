@@ -2,6 +2,22 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-27: migrated blocks from tcs-corp (verified on branch `feature/migrate-tcs-corp-blocks` from `tcs-eds` `bd0d4a5`, source `tcs-corp` `e160bec`)
+
+- **New components** (catalog and notes): `columns-container` (a section type), `column-break`,
+  `embed` (tcs-containers); `modal`, `separator` (tcs-content). `function-catalog.md` now
+  lists 109 runtime functions (was 69) with notes for every new one.
+- **R-11 resolved:** the agreed `check:section-model` 7/7b extension. Updated
+  `block-development.md` section 4, `SKILL.md`, architecture, component governance,
+  troubleshooting, onboarding, the new-block checklist, `VALIDATION-REPORT.md` (G-01, and
+  G-03/G-04 partly resolved), and in the coding-standards Skill: `SKILL.md`,
+  `project-baseline.md`, `universal-editor.md`, `agent-workflow.md`.
+- **`isEditor()` exported** from `scripts.js`: `utilities.md` (inventory and duplication)
+  and `javascript-standards.md` JS-03.
+- **First unit tests** (`node --test test/`): `testing.md` in both Skills.
+- **`decorateMain()` / `applyChanges()`** call `buildColumnsSections()` (notes updated);
+  **`autolinkModals()`** is new in `loadLazy()`.
+
 ## 2026-12-27: decorators and shared utilities (verified at `tcs-eds` `b1e9c29`, `tcs-edge-function` `a84074d`)
 
 - **New references:**

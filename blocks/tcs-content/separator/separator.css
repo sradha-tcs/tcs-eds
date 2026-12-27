@@ -1,0 +1,514 @@
+/*
+ * Separator: one rule (.separator-rule, a native <hr>) in .separator-line,
+ * styled by the block classes of separator.js (separator-config.js). All layout
+ * and responsive behaviour is CSS, mobile first:
+ *   mobile < 37.5rem, tablet 37.5rem–75rem, desktop >= 75rem (TCS breakpoints).
+ * Per-breakpoint settings (mobile-*, tablet-*, desktop-*) set --separator-{m,t,d}-*
+ * variables; each range falls back to the general setting when its own is unset.
+ * Colours come from the TCS colour roles, so Theme "Automatic" follows Light and
+ * Dark sections; "Light" and "Dark" force the roles of that mode (values of
+ * global.css .theme-light / .theme-dark). In a Full Width section the line takes
+ * the page gutter; Full bleed runs edge to edge.
+ */
+.separator {
+  /* line colours: the TCS roles (they change with the section's Style Mode) */
+  --separator-default: var(--color-border-subtle);
+  --separator-subtle: color-mix(in srgb, var(--color-border-subtle) 60%, transparent);
+  --separator-neutral: var(--color-text-secondary);
+  --separator-strong: var(--color-border-strong);
+  --separator-primary: var(--color-action-primary);
+  --separator-secondary: var(--color-secondary);
+  --separator-accent: var(--color-accent);
+  --separator-inverse: var(--color-white);
+
+  /* "no limit" for the min() of the line's maximum width */
+  --separator-unbounded: 999rem;
+
+  /* general settings (set by the classes below) */
+  --separator-color: var(--separator-default);
+  --separator-style: solid;
+  --separator-thickness: var(--border-width-100);
+  --separator-opacity: 1;
+  --separator-width: 100%;
+  --separator-bleed: 0;
+  --separator-cap: var(--separator-unbounded);
+  --separator-max: var(--separator-unbounded);
+  --separator-limit: var(--separator-unbounded);
+  --separator-justify: center;
+  --separator-inset: var(--space-0);
+  --separator-space-top: var(--space-600);
+  --separator-space-bottom: var(--space-600);
+
+  /*
+   * the gutter the section doesn't give (Fixed Width: none) and the section padding a bleed covers.
+   * Both are used in calc() with lengths, so zero is written 0rem: --space-0 is a unitless 0,
+   * which makes calc(100% + 0) invalid (the line would collapse to no width).
+   */
+  --separator-gutter: 0rem;
+  --separator-section-padding: var(--layout-gutter);
+
+  /* effective values: mobile (overridden for tablet and desktop below) */
+  --separator-e-width: var(--separator-m-width, var(--separator-width));
+  --separator-e-bleed: var(--separator-m-bleed, var(--separator-bleed));
+  --separator-e-cap: var(--separator-m-cap, var(--separator-cap));
+  --separator-e-thickness: var(--separator-m-thickness, var(--separator-thickness));
+
+  display: var(--separator-m-display, flex);
+  justify-content: var(--separator-m-justify, var(--separator-justify));
+  padding-block: var(--separator-m-top, var(--separator-space-top)) var(--separator-m-bottom, var(--separator-space-bottom));
+  padding-inline: calc(var(--separator-gutter) * (1 - var(--separator-e-bleed)));
+}
+
+/* inside a column or a dialog the line never leaves its container */
+:is(.columns-container, .modal) .separator {
+  --separator-gutter: 0rem;
+  --separator-section-padding: 0rem;
+}
+
+/* Full Width section: block wrappers have no gutter (global.css) */
+main > .section.full-width > .separator-wrapper > .separator {
+  --separator-gutter: var(--layout-gutter);
+  --separator-section-padding: 0rem;
+}
+
+.separator .separator-line {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--separator-e-width) + var(--separator-e-bleed) * 2 * var(--separator-section-padding));
+  max-width: min(var(--separator-max), var(--separator-e-cap), var(--separator-limit));
+  margin-inline: calc(var(--separator-e-bleed) * -1 * var(--separator-section-padding));
+  padding-inline: var(--separator-inset);
+  opacity: var(--separator-opacity);
+}
+
+.separator .separator-rule {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-block-start: var(--separator-e-thickness) var(--separator-style) var(--separator-color);
+}
+
+/* Theme: Light and Dark force that mode's roles; Brand uses the brand colour */
+.separator.separator-theme-light {
+  --separator-default: var(--color-grey-100);
+  --separator-subtle: color-mix(in srgb, var(--color-grey-100) 60%, transparent);
+  --separator-neutral: var(--color-grey-600);
+  --separator-strong: var(--color-grey-600);
+  --separator-primary: var(--color-blue-600);
+  --separator-secondary: var(--color-blue-950);
+}
+
+.separator.separator-theme-dark {
+  --separator-default: var(--color-grey-800);
+  --separator-subtle: color-mix(in srgb, var(--color-grey-800) 60%, transparent);
+  --separator-neutral: var(--color-grey-200);
+  --separator-strong: var(--color-grey-400);
+  --separator-primary: var(--color-blue-400);
+}
+
+/* on dark (automatic or forced) the secondary and inverse colours flip */
+.separator.separator-theme-dark,
+:where(.theme-dark, main .section.dark) .separator.separator-theme-auto {
+  --separator-secondary: var(--color-blue-200);
+  --separator-inverse: var(--color-black);
+}
+
+.separator.separator-theme-brand {
+  --separator-default: var(--color-action-primary);
+  --separator-subtle: color-mix(in srgb, var(--color-action-primary) 40%, transparent);
+  --separator-strong: var(--color-action-hover);
+  --separator-primary: var(--color-action-primary);
+}
+
+/* line colour, opacity, style and thickness */
+.separator.color-default { --separator-color: var(--separator-default); }
+.separator.color-subtle { --separator-color: var(--separator-subtle); }
+.separator.color-neutral { --separator-color: var(--separator-neutral); }
+.separator.color-strong { --separator-color: var(--separator-strong); }
+.separator.color-primary { --separator-color: var(--separator-primary); }
+.separator.color-secondary { --separator-color: var(--separator-secondary); }
+.separator.color-accent { --separator-color: var(--separator-accent); }
+.separator.color-inverse { --separator-color: var(--separator-inverse); }
+.separator.contrast-high { --separator-color: var(--separator-strong); }
+.separator.opacity-25 { --separator-opacity: 0.25; }
+.separator.opacity-50 { --separator-opacity: 0.5; }
+.separator.opacity-75 { --separator-opacity: 0.75; }
+.separator.line-dashed { --separator-style: dashed; }
+.separator.line-dotted { --separator-style: dotted; }
+.separator.thickness-thin { --separator-thickness: var(--border-width-100); }
+.separator.thickness-medium { --separator-thickness: var(--border-width-200); }
+.separator.thickness-thick { --separator-thickness: var(--border-width-300); }
+
+/* gradient: the colour fading out at both ends */
+.separator.line-gradient .separator-rule {
+  height: var(--separator-e-thickness);
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--separator-color) 20%, var(--separator-color) 80%, transparent);
+}
+
+/* none: the spacing only (a semantic break stays for assistive technologies) */
+.separator.line-none .separator-rule {
+  border: 0;
+}
+
+/* width (share of the container), maximum width and alignment */
+.separator.width-25-percent { --separator-width: 25%; }
+.separator.width-50-percent { --separator-width: 50%; }
+.separator.width-75-percent { --separator-width: 75%; }
+.separator.width-content-width { --separator-cap: var(--layout-content-max-width); }
+.separator.width-full-bleed { --separator-bleed: 1; }
+
+/* fixed sizes of the Maximum width setting (no layout token for them) */
+.separator.max-small { --separator-max: 20rem; }
+.separator.max-medium { --separator-max: 40rem; }
+.separator.max-large { --separator-max: 60rem; }
+.separator.max-extra-large { --separator-max: 80rem; }
+.separator.max-content-container { --separator-max: var(--layout-content-max-width); }
+.separator.respect-max { --separator-limit: var(--layout-content-max-width); }
+.separator.align-start { --separator-justify: start; }
+.separator.align-end { --separator-justify: end; }
+
+/* variants not covered by the line settings */
+.separator.variant-inset { --separator-inset: var(--space-1000); }
+
+/* Use section padding: no own spacing above and below */
+.separator.section-padding {
+  --separator-space-top: var(--space-0);
+  --separator-space-bottom: var(--space-0);
+}
+
+/* the line fills its container whatever the width settings */
+.separator.stretch .separator-line {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* decorations: start, center and end shapes on the line, visual only */
+.separator .separator-decoration {
+  --separator-shape-size: calc(var(--separator-e-thickness) * 3 + 0.375rem);
+
+  position: absolute;
+  top: 50%;
+  width: var(--separator-shape-size);
+  height: var(--separator-shape-size);
+  background: var(--separator-color);
+  translate: 0 -50%;
+}
+
+.separator .separator-decoration-start { inset-inline-start: var(--separator-inset); }
+.separator .separator-decoration-end { inset-inline-end: var(--separator-inset); }
+
+.separator .separator-decoration-center {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.separator .separator-decoration-dot { border-radius: var(--radius-full); }
+
+.separator .separator-decoration-diamond {
+  transform: rotate(45deg) scale(0.8);
+}
+
+/* hidden everywhere: nothing on the page; selectable with a note in the editor */
+.separator.hidden-all {
+  display: none;
+}
+
+html.adobe-ue-edit .separator.hidden-all {
+  display: block;
+  outline: var(--border-width-100) dashed var(--color-border-strong);
+}
+
+.separator .separator-editor-note {
+  margin: var(--space-200) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  text-align: center;
+}
+
+/* animation on view (only once the script has prepared it, so a failure never hides it) */
+.separator[class*='separator-animate-'] .separator-line {
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-standard),
+    transform var(--motion-duration-slow) var(--motion-easing-standard);
+}
+
+.separator.separator-animate-draw-from-start .separator-line {
+  transform-origin: left center;
+}
+
+.separator.separator-animate-draw-from-start:dir(rtl) .separator-line {
+  transform-origin: right center;
+}
+
+.separator.separator-animate-ready:not(.is-visible) .separator-line {
+  opacity: 0;
+}
+
+.separator.separator-animate-draw-from-start.separator-animate-ready:not(.is-visible, .reduced-motion) .separator-line,
+.separator.separator-animate-draw-from-center.separator-animate-ready:not(.is-visible, .reduced-motion) .separator-line {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+/* mobile settings (--separator-m-*, used in the mobile range below) */
+.separator.hide-mobile { --separator-m-display: none; }
+
+.separator.mobile-width-auto {
+  --separator-m-width: 100%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-width-100-percent {
+  --separator-m-width: 100%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-width-25-percent {
+  --separator-m-width: 25%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-width-50-percent {
+  --separator-m-width: 50%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-width-75-percent {
+  --separator-m-width: 75%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-width-content-width {
+  --separator-m-width: 100%;
+  --separator-m-bleed: 0;
+  --separator-m-cap: var(--layout-content-max-width);
+}
+
+.separator.mobile-width-full-bleed {
+  --separator-m-width: 100%;
+  --separator-m-bleed: 1;
+  --separator-m-cap: var(--separator-unbounded);
+}
+
+.separator.mobile-thickness-thin { --separator-m-thickness: var(--border-width-100); }
+.separator.mobile-thickness-medium { --separator-m-thickness: var(--border-width-200); }
+.separator.mobile-thickness-thick { --separator-m-thickness: var(--border-width-300); }
+.separator.mobile-align-start { --separator-m-justify: start; }
+.separator.mobile-align-center { --separator-m-justify: center; }
+.separator.mobile-align-end { --separator-m-justify: end; }
+.separator.mobile-top-none { --separator-m-top: var(--space-0); }
+.separator.mobile-top-2xs { --separator-m-top: var(--space-100); }
+.separator.mobile-top-xs { --separator-m-top: var(--space-200); }
+.separator.mobile-top-small { --separator-m-top: var(--space-400); }
+.separator.mobile-top-medium { --separator-m-top: var(--space-600); }
+.separator.mobile-top-large { --separator-m-top: var(--space-1000); }
+.separator.mobile-top-xl { --separator-m-top: var(--space-1600); }
+.separator.mobile-top-2xl { --separator-m-top: var(--space-2000); }
+.separator.mobile-bottom-none { --separator-m-bottom: var(--space-0); }
+.separator.mobile-bottom-2xs { --separator-m-bottom: var(--space-100); }
+.separator.mobile-bottom-xs { --separator-m-bottom: var(--space-200); }
+.separator.mobile-bottom-small { --separator-m-bottom: var(--space-400); }
+.separator.mobile-bottom-medium { --separator-m-bottom: var(--space-600); }
+.separator.mobile-bottom-large { --separator-m-bottom: var(--space-1000); }
+.separator.mobile-bottom-xl { --separator-m-bottom: var(--space-1600); }
+.separator.mobile-bottom-2xl { --separator-m-bottom: var(--space-2000); }
+
+/* tablet settings (--separator-t-*, used in the tablet range below) */
+.separator.hide-tablet { --separator-t-display: none; }
+
+.separator.tablet-width-auto {
+  --separator-t-width: 100%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-width-100-percent {
+  --separator-t-width: 100%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-width-25-percent {
+  --separator-t-width: 25%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-width-50-percent {
+  --separator-t-width: 50%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-width-75-percent {
+  --separator-t-width: 75%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-width-content-width {
+  --separator-t-width: 100%;
+  --separator-t-bleed: 0;
+  --separator-t-cap: var(--layout-content-max-width);
+}
+
+.separator.tablet-width-full-bleed {
+  --separator-t-width: 100%;
+  --separator-t-bleed: 1;
+  --separator-t-cap: var(--separator-unbounded);
+}
+
+.separator.tablet-thickness-thin { --separator-t-thickness: var(--border-width-100); }
+.separator.tablet-thickness-medium { --separator-t-thickness: var(--border-width-200); }
+.separator.tablet-thickness-thick { --separator-t-thickness: var(--border-width-300); }
+.separator.tablet-align-start { --separator-t-justify: start; }
+.separator.tablet-align-center { --separator-t-justify: center; }
+.separator.tablet-align-end { --separator-t-justify: end; }
+.separator.tablet-top-none { --separator-t-top: var(--space-0); }
+.separator.tablet-top-2xs { --separator-t-top: var(--space-100); }
+.separator.tablet-top-xs { --separator-t-top: var(--space-200); }
+.separator.tablet-top-small { --separator-t-top: var(--space-400); }
+.separator.tablet-top-medium { --separator-t-top: var(--space-600); }
+.separator.tablet-top-large { --separator-t-top: var(--space-1000); }
+.separator.tablet-top-xl { --separator-t-top: var(--space-1600); }
+.separator.tablet-top-2xl { --separator-t-top: var(--space-2000); }
+.separator.tablet-bottom-none { --separator-t-bottom: var(--space-0); }
+.separator.tablet-bottom-2xs { --separator-t-bottom: var(--space-100); }
+.separator.tablet-bottom-xs { --separator-t-bottom: var(--space-200); }
+.separator.tablet-bottom-small { --separator-t-bottom: var(--space-400); }
+.separator.tablet-bottom-medium { --separator-t-bottom: var(--space-600); }
+.separator.tablet-bottom-large { --separator-t-bottom: var(--space-1000); }
+.separator.tablet-bottom-xl { --separator-t-bottom: var(--space-1600); }
+.separator.tablet-bottom-2xl { --separator-t-bottom: var(--space-2000); }
+
+/* desktop settings (--separator-d-*, used in the desktop range below) */
+.separator.hide-desktop { --separator-d-display: none; }
+
+.separator.desktop-width-auto {
+  --separator-d-width: 100%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-width-100-percent {
+  --separator-d-width: 100%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-width-25-percent {
+  --separator-d-width: 25%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-width-50-percent {
+  --separator-d-width: 50%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-width-75-percent {
+  --separator-d-width: 75%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-width-content-width {
+  --separator-d-width: 100%;
+  --separator-d-bleed: 0;
+  --separator-d-cap: var(--layout-content-max-width);
+}
+
+.separator.desktop-width-full-bleed {
+  --separator-d-width: 100%;
+  --separator-d-bleed: 1;
+  --separator-d-cap: var(--separator-unbounded);
+}
+
+.separator.desktop-thickness-thin { --separator-d-thickness: var(--border-width-100); }
+.separator.desktop-thickness-medium { --separator-d-thickness: var(--border-width-200); }
+.separator.desktop-thickness-thick { --separator-d-thickness: var(--border-width-300); }
+.separator.desktop-align-start { --separator-d-justify: start; }
+.separator.desktop-align-center { --separator-d-justify: center; }
+.separator.desktop-align-end { --separator-d-justify: end; }
+.separator.desktop-top-none { --separator-d-top: var(--space-0); }
+.separator.desktop-top-2xs { --separator-d-top: var(--space-100); }
+.separator.desktop-top-xs { --separator-d-top: var(--space-200); }
+.separator.desktop-top-small { --separator-d-top: var(--space-400); }
+.separator.desktop-top-medium { --separator-d-top: var(--space-600); }
+.separator.desktop-top-large { --separator-d-top: var(--space-1000); }
+.separator.desktop-top-xl { --separator-d-top: var(--space-1600); }
+.separator.desktop-top-2xl { --separator-d-top: var(--space-2000); }
+.separator.desktop-bottom-none { --separator-d-bottom: var(--space-0); }
+.separator.desktop-bottom-2xs { --separator-d-bottom: var(--space-100); }
+.separator.desktop-bottom-xs { --separator-d-bottom: var(--space-200); }
+.separator.desktop-bottom-small { --separator-d-bottom: var(--space-400); }
+.separator.desktop-bottom-medium { --separator-d-bottom: var(--space-600); }
+.separator.desktop-bottom-large { --separator-d-bottom: var(--space-1000); }
+.separator.desktop-bottom-xl { --separator-d-bottom: var(--space-1600); }
+.separator.desktop-bottom-2xl { --separator-d-bottom: var(--space-2000); }
+
+@media (width >= 37.5rem) {
+  .separator {
+    --separator-e-width: var(--separator-t-width, var(--separator-width));
+    --separator-e-bleed: var(--separator-t-bleed, var(--separator-bleed));
+    --separator-e-cap: var(--separator-t-cap, var(--separator-cap));
+    --separator-e-thickness: var(--separator-t-thickness, var(--separator-thickness));
+
+    display: var(--separator-t-display, flex);
+    justify-content: var(--separator-t-justify, var(--separator-justify));
+    padding-block: var(--separator-t-top, var(--separator-space-top)) var(--separator-t-bottom, var(--separator-space-bottom));
+  }
+}
+
+@media (width >= 75rem) {
+  .separator {
+    --separator-e-width: var(--separator-d-width, var(--separator-width));
+    --separator-e-bleed: var(--separator-d-bleed, var(--separator-bleed));
+    --separator-e-cap: var(--separator-d-cap, var(--separator-cap));
+    --separator-e-thickness: var(--separator-d-thickness, var(--separator-thickness));
+
+    display: var(--separator-d-display, flex);
+    justify-content: var(--separator-d-justify, var(--separator-justify));
+    padding-block: var(--separator-d-top, var(--separator-space-top)) var(--separator-d-bottom, var(--separator-space-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .separator .separator-line {
+    transform: none;
+  }
+}
+
+/* Windows high contrast: the system text colour */
+@media (forced-colors: active) {
+  .separator .separator-rule {
+    border-color: CanvasText;
+  }
+
+  .separator.line-gradient .separator-rule,
+  .separator .separator-decoration {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .separator.print-hide {
+    display: none;
+  }
+
+  .separator .separator-line {
+    opacity: 1;
+    transform: none;
+    print-color-adjust: exact;
+  }
+}

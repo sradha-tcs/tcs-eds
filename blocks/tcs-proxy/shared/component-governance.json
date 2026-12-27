@@ -34,7 +34,8 @@
       "description": "Main content area of a page (AEM root component, data-aue-filter=\"main\").",
       "definition": null,
       "components": [
-        "proxy-section"
+        "proxy-section",
+        "columns-container"
       ]
     },
     "section": {
@@ -45,7 +46,25 @@
         "proxy-image",
         "proxy-button",
         "proxy-title",
-        "fragment"
+        "fragment",
+        "embed",
+        "modal",
+        "separator"
+      ]
+    },
+    "columns-container": {
+      "description": "Columns Container section (blocks/tcs-containers/columns-container): its Column Breaks and the components of each column. Filter defined in _columns-container.json.",
+      "definition": "columns-container",
+      "components": [
+        "column-break",
+        "proxy-text",
+        "proxy-title",
+        "proxy-image",
+        "proxy-button",
+        "fragment",
+        "embed",
+        "modal",
+        "separator"
       ]
     }
   },

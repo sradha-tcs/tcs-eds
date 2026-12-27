@@ -87,7 +87,7 @@ Follow `references/agent-workflow.md` in full. In short:
 
 | Request | Extra steps beyond the workflow |
 |---|---|
-| **Create** a block | Content model first (`universal-editor.md` UE-02), then JS/CSS in `blocks/tcs-content/<name>/` (ARCH-03). Register in `BLOCK_PATHS`. Making it insertable (section filter + `component-governance.json`) currently fails `check:section-model` (risk R-11, UE-03): resolve that with the user first. Provide a test page path. |
+| **Create** a block | Content model first (`universal-editor.md` UE-02), then JS/CSS in `blocks/tcs-content/<name>/` (ARCH-03). Register in `BLOCK_PATHS`. Making it insertable: append its id to the section filter and to `component-governance.json`, in the same order (UE-03; `check:section-model` 7b checks it, R-11 resolved). Provide a test page path. |
 | **Update** a block, style or script | Find every page and block that uses it (grep class names and imports). Preserve the content contract. |
 | **Update** an authoring model | Additive changes only unless a migration is agreed. Run `npm run build:json`. Check Universal Editor. |
 | **Delete** code or a block | Prove it is unused (code search, filters, `BLOCK_PATHS`, authored content where accessible). Keep any file the runtime requests even if empty (`styles/fonts.css`, `styles/lazy-styles.css`, every block's `.css`/`.js`): `loadCSS` rejects on 404. Name the files and the reason before deleting. Removing a block from a filter does not remove existing instances: say so. |

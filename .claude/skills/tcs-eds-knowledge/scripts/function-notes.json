@@ -80,6 +80,72 @@
       "defaults": {
         "owner": "Adobe boilerplate, footer path changed by TCS"
       }
+    },
+    "blocks/tcs-containers/columns-container/columns-sections.js": {
+      "summary": "Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "none (no visible output)",
+        "performance": "synchronous, in `decorateMain()` before the first paint; a no-op for other sections"
+      }
+    },
+    "blocks/tcs-containers/columns-container/columns-container.js": {
+      "summary": "Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "columns are plain `div`s in reading order; Column Break labels are hidden on the page",
+        "performance": "synchronous DOM moves, no fetch"
+      }
+    },
+    "blocks/tcs-containers/column-break/column-break.js": {
+      "summary": "Column Break item of a Columns Container: marks where a column starts and labels it in the editor.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "the label shows in Universal Editor edit mode only (hidden on the page)",
+        "performance": "small and synchronous"
+      }
+    },
+    "blocks/tcs-containers/embed/embed-url.js": {
+      "summary": "Pure URL helpers of the Embed block: the provider allowlist (YouTube, Vimeo, X) and the player URLs. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-containers/embed/embed-url.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-containers/embed/embed.js": {
+      "summary": "Embed block: an allowlisted YouTube, Vimeo or X URL becomes a lazy player (iframe or post widget); any other URL stays a plain link.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "iframes are named \"Content from {provider}\"; the Play button is a named `button`; focus moves into the player after Play",
+        "performance": "no third-party request before the block is near the viewport (200px) or Play is pressed; 16:9 space reserved (no CLS)"
+      }
+    },
+    "blocks/tcs-content/modal/modal.js": {
+      "summary": "Modal block and the shared dialog API (`createModal`, `openModal`): shows a fragment page in a native `<dialog>`. Based on the Adobe Block Collection Modal.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin)",
+        "accessibility": "native modal `dialog` (page inert, Esc closes, focus returns to the opener), named by its first heading",
+        "performance": "modal CSS and the fragment load on first open only"
+      }
+    },
+    "blocks/tcs-content/separator/separator-config.js": {
+      "summary": "Pure configuration of the Separator: normalises authored properties against allowed values and returns the block classes. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed)",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/separator/separator.js": {
+      "summary": "Separator block: one native `<hr>` (semantic or decorative) styled by classes; CSS does all layout and responsive behaviour.",
+      "defaults": {
+        "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+        "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
+        "performance": "small and synchronous; one IntersectionObserver only when animated"
+      }
     }
   },
   "functions": {
@@ -242,9 +308,9 @@
     },
     "scripts/scripts.js#isEditor": {
       "owner": "TCS",
-      "stage": "lazy: `setupBlockAnimation()`",
+      "stage": "lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration",
       "sideEffects": "none (reads the DOM)",
-      "limitations": "Module-private. Coding standards `JS-03` says to use the same selector test in blocks; exporting it would remove that duplication (not done)."
+      "limitations": "Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes."
     },
     "scripts/scripts.js#decorateBlockAnchor": {
       "owner": "TCS",
@@ -348,9 +414,9 @@
       "example": "decorateButtons(main)"
     },
     "scripts/scripts.js#decorateMain": {
-      "owner": "Adobe boilerplate with one TCS line (`decorateProxySections`)",
+      "owner": "Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`)",
       "stage": "eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates",
-      "sideEffects": "in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `decorateBlocks`, `decorateButtons`",
+      "sideEffects": "in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `decorateButtons`",
       "returns": "nothing",
       "accessibility": "see the functions it calls",
       "performance": "synchronous, before the first paint of `main` (render-blocking for LCP): keep page-level work small",
@@ -383,7 +449,7 @@
     },
     "scripts/editor-support.js#applyChanges": {
       "purpose": "Applies one Universal Editor change: sanitises the returned HTML with DOMPurify and re-decorates only the changed `main`, block, section or default content.",
-      "sideEffects": "replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `decorateBlocks`, `loadSections`)",
+      "sideEffects": "replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections`)",
       "returns": "Promise<boolean>: `false` when it can't patch (the caller then reloads the page)",
       "errors": "returns `false` for unknown shapes; the listener reloads the page",
       "limitations": "Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`)."
@@ -688,6 +754,212 @@
     },
     ".husky/pre-commit.mjs#run": {
       "purpose": "Runs a shell command and resolves with its stdout (pre-commit hook)."
+    },
+    "scripts/scripts.js#autolinkModals": {
+      "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
+      "stage": "lazy: first call in `loadLazy()`; the listener runs on clicks",
+      "sideEffects": "one delegated `click` listener on `document`; on a same-origin `/modal/` link: `preventDefault()`, imports the Modal block and calls `openModal()`",
+      "accessibility": "the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab)",
+      "performance": "the Modal code loads on the first such click only",
+      "limitations": "Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page."
+    },
+    "blocks/tcs-containers/columns-container/columns-sections.js#isColumnsSection": {
+      "purpose": "Whether a decorated section is a Columns Container: its editor model is `columns-container`, or it carries one of the Layout data attributes (published pages).",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (reads `dataset`)"
+    },
+    "blocks/tcs-containers/columns-container/columns-sections.js#columnsClasses": {
+      "purpose": "The synthetic block classes: `per-row-*`, `gap-*`, `align-*`, `from-*` from the Layout tab, plus `animate-*` and `hide-block` from the section's Additional tab.",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-containers/columns-container/columns-sections.js#buildColumnsSections": {
+      "stage": "eager: `decorateMain()` after `decorateProxySections()`; editor section updates (`applyChanges`)",
+      "sideEffects": "adds `columns-container-section` to the section; appends `div > div.columns-container` (decorated with `decorateBlock` while empty); moves the section content wrappers into it (not `.section-background`); `decorateBlock` on nested block children",
+      "limitations": "Idempotent: skips a section that already has `.columns-container-wrapper` (verified, migration round).",
+      "returns": "nothing",
+      "exampleText": "`scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);`"
+    },
+    "blocks/tcs-containers/columns-container/columns-container.js#perRow": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-containers/columns-container/columns-container.js#createColumn": {
+      "purpose": "A column element for a Column Break; moves the marker's Hide block and Anchor ID (`anchor-*`) to the column.",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
+      "sideEffects": "removes the `anchor-*` class (and the id it set) from the marker; sets the column id when no other element has it"
+    },
+    "blocks/tcs-containers/columns-container/columns-container.js#hint": {
+      "purpose": "An editor hint paragraph (hidden outside Universal Editor edit mode by CSS).",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
+      "sideEffects": "none (creates an element)",
+      "returns": "HTMLParagraphElement (`p.columns-container-hint`)"
+    },
+    "blocks/tcs-containers/columns-container/columns-container.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`, after `buildColumnsSections()` created the block",
+      "sideEffects": "replaces the children with `div.columns-container-column`s (split at each Column Break); empty columns get `is-empty` and a hint; adds `columns-container-{n}`",
+      "limitations": "Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders.",
+      "exampleText": "loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section"
+    },
+    "blocks/tcs-containers/column-break/column-break.js#readColumn": {
+      "stage": "`createColumn()` (columns-container) and the Column Break `decorate()`",
+      "sideEffects": "caches the name in `data-column-title`"
+    },
+    "blocks/tcs-containers/column-break/column-break.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column)",
+      "sideEffects": "replaces the rows with `p.column-break-label` (the name, else \"Column {n}\")",
+      "exampleText": "loaded by loadBlock(); authors insert a Column Break in a Columns Container"
+    },
+    "blocks/tcs-containers/embed/embed-url.js#parseUrl": {
+      "stage": "Embed `decorate()` and `loadEmbed()`",
+      "sideEffects": "none (pure)",
+      "limitations": "https only; anything else returns null."
+    },
+    "blocks/tcs-containers/embed/embed-url.js#youtubeId": {
+      "stage": "Embed `decorate()` and `loadEmbed()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-containers/embed/embed-url.js#youtubeEmbedUrl": {
+      "stage": "Embed `loadEmbed()`",
+      "sideEffects": "none (pure)",
+      "limitations": "Always `youtube-nocookie.com` with `rel=0`."
+    },
+    "blocks/tcs-containers/embed/embed-url.js#vimeoEmbedUrl": {
+      "stage": "Embed `loadEmbed()`",
+      "sideEffects": "none (pure)",
+      "limitations": "Numeric ids only; adds `dnt=1`."
+    },
+    "blocks/tcs-containers/embed/embed-url.js#resolveEmbed": {
+      "stage": "Embed `decorate()` (allowlist test) and `loadEmbed()`",
+      "sideEffects": "none (pure)",
+      "limitations": "Exact host match (no look-alike hosts); X only `/{user}/status/{id}`. A new provider is a host list and a branch here (`SEC-*`: allowlist, no arbitrary HTML)."
+    },
+    "blocks/tcs-containers/embed/embed.js#createFrame": {
+      "stage": "Embed `loadEmbed()`",
+      "sideEffects": "none (creates the iframe; `loading=lazy`, `allow`, `referrerPolicy`)"
+    },
+    "blocks/tcs-containers/embed/embed.js#createPost": {
+      "stage": "Embed `loadEmbed()`",
+      "sideEffects": "loads `https://platform.twitter.com/widgets.js` (async, once per page via `loadScript`)",
+      "limitations": "Third-party script; the post link stays if the widget fails.",
+      "returns": "HTMLQuoteElement (`blockquote.twitter-tweet` with the post link)"
+    },
+    "blocks/tcs-containers/embed/embed.js#createFallback": {
+      "stage": "Embed `decorate()`",
+      "sideEffects": "none (creates `p.embed-fallback > a`)",
+      "returns": "HTMLParagraphElement (`p.embed-fallback > a`)"
+    },
+    "blocks/tcs-containers/embed/embed.js#loadEmbed": {
+      "stage": "when the block nears the viewport (IntersectionObserver, 200px) or on Play",
+      "sideEffects": "replaces the block content with the player; removes `embed-pending`; adds `embed-{provider}`, `embed-is-loaded`; moves focus into the player after Play"
+    },
+    "blocks/tcs-containers/embed/embed.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "no URL: empties the block; not allowlisted: a plain link; with an image: placeholder and Play button; else `embed-pending` and an IntersectionObserver",
+      "limitations": "Second call is a no-op (verified). The player is client-side only: the initial HTML has the authored link, not the iframe.",
+      "exampleText": "loaded by loadBlock(); authors insert an Embed and set its URL"
+    },
+    "blocks/tcs-content/modal/modal.js#trackVisibleArea": {
+      "stage": "`showModal()` inside a frame (Universal Editor) only",
+      "sideEffects": "IntersectionObserver on the document; a non-passive `wheel` listener on `document` (removed on close); sets `--modal-top` / `--modal-height` on the dialog"
+    },
+    "blocks/tcs-content/modal/modal.js#createModal": {
+      "stage": "on demand: `openModal()` or another block",
+      "sideEffects": "loads `modal.css`; appends a `modal` block to `main` (`decorateBlock`, `loadBlock`); `body.modal-open` while open; on close removes the block and restores focus",
+      "accessibility": "named by the first heading (`aria-labelledby`) or \"Dialog\"; Close is a named 44px button; backdrop click closes"
+    },
+    "blocks/tcs-content/modal/modal.js#openModal": {
+      "stage": "on click: the Modal block button or `autolinkModals()`",
+      "sideEffects": "fetches the page with `loadFragment()`; one dialog per path at a time (double-click guard)",
+      "errors": "a failed fragment (null) opens nothing"
+    },
+    "blocks/tcs-content/modal/modal.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "replaces the link with `p.button-wrapper > button.modal-open-button` (`aria-haspopup=dialog`, `moveInstrumentation`); no link: empty, plus a hint in the editor",
+      "limitations": "Second call is a no-op (verified). The dialog content is a separate page, not in the host page's initial HTML.",
+      "exampleText": "loaded by loadBlock(); authors insert a Modal and choose the page it opens"
+    },
+    "blocks/tcs-content/separator/separator-config.js#preset": {
+      "stage": "module load (`VARIANT_PRESETS`)",
+      "sideEffects": "none (pure)",
+      "returns": "Object (`{ lineStyle, thickness, color, width }`)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#text": {
+      "stage": "Separator `decorate()` via `normalizeConfig()`",
+      "sideEffects": "none (pure)",
+      "purpose": "A value as a trimmed string (null and undefined become \"\").",
+      "returns": "string"
+    },
+    "blocks/tcs-content/separator/separator-config.js#key": {
+      "stage": "Separator `decorate()` via `normalizeConfig()`",
+      "sideEffects": "none (pure)",
+      "purpose": "A value as a comparison key: trimmed, lower case, spaces and underscores as hyphens.",
+      "returns": "string"
+    },
+    "blocks/tcs-content/separator/separator-config.js#pick": {
+      "stage": "Separator `decorate()` via `normalizeConfig()`",
+      "sideEffects": "none (pure)",
+      "returns": "string (an allowed value, else the fallback)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#flag": {
+      "stage": "Separator `decorate()` via `normalizeConfig()`",
+      "sideEffects": "none (pure)",
+      "returns": "boolean (the fallback for unknown values)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#sanitizeComponentId": {
+      "stage": "Separator `decorate()` via `normalizeConfig()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#normalizeConfig": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "none (pure)",
+      "limitations": "Unknown values fall back to the variant's defaults (verified: `variant neon`, colour `red;}`)."
+    },
+    "blocks/tcs-content/separator/separator-config.js#validateConfig": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#hasRule": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "boolean (a semantic separator or a visible line)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#decorationsOf": {
+      "stage": "Separator `renderDecorations()`",
+      "sideEffects": "none (pure)",
+      "returns": "Array<[position, shape]> (none when the line style is none)"
+    },
+    "blocks/tcs-content/separator/separator-config.js#classesOf": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "none (pure)",
+      "limitations": "Theme, animation and motion classes are prefixed `separator-` so they never clash with the global `theme-*` and `animate-*` classes."
+    },
+    "blocks/tcs-content/separator/separator.js#ruleOf": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "strips attributes from an authored `<hr>`, if any",
+      "returns": "HTMLHRElement (`hr.separator-rule`)"
+    },
+    "blocks/tcs-content/separator/separator.js#renderDecorations": {
+      "stage": "Separator `decorate()`",
+      "sideEffects": "appends `aria-hidden` shape spans to the line"
+    },
+    "blocks/tcs-content/separator/separator.js#initializeAnimation": {
+      "stage": "Separator `decorate()`; the class change when it scrolls into view",
+      "sideEffects": "adds `separator-animate-ready` (and `reduced-motion`); one IntersectionObserver adds `is-visible` once",
+      "accessibility": "skipped in the editor and with reduced motion + static fallback; the line is never hidden if the script fails"
+    },
+    "blocks/tcs-content/separator/separator.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "sets `data-separator-ready`; the Component ID as id (unless taken: console warning); block classes; replaces the rows with `.separator-line > hr` (and the editor note)",
+      "limitations": "Second call is a no-op (verified).",
+      "exampleText": "loaded by loadBlock(); authors insert a Separator and choose a variant"
+    },
+    "blocks/tcs-content/separator/separator.js#readSeparatorConfig": {
+      "purpose": "The authored properties via `aem.js` `readBlockConfig()`, re-keyed without hyphens (\"lineThickness\" or \"Line thickness\" → \"linethickness\") and as trimmed text: the keys `separator-config.js` expects (source contract).",
+      "stage": "Separator `decorate()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "Object<string, string>",
+      "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
     }
   }
 }

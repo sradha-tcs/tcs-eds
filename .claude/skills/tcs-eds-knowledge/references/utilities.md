@@ -46,7 +46,7 @@ is needed to use them.
 | A. DOM | Wrap bare text in cells | `wrapTextNodes(block)` (already done by `decorateBlock`) | `scripts/aem.js` |
 | A. DOM | Move attributes / editor instrumentation to a replacement element | `moveAttributes(from, to, names)`, `moveInstrumentation(from, to)` | `scripts/scripts.js` |
 | A. DOM | Icons | `decorateIcons(element, prefix)` | `scripts/aem.js` |
-| A. DOM | In the editor? | `document.querySelector('[data-aue-resource]')` (same test as the private `isEditor()`; `JS-03`) | `scripts/scripts.js` |
+| A. DOM | In the editor? | `isEditor()` (exported in the migration round; same test as `document.querySelector('[data-aue-resource]')`, `JS-03`) | `scripts/scripts.js` |
 | A. DOM | Load CSS / a classic script once | `loadCSS(href)`, `loadScript(src, attrs)`; both skip duplicates | `scripts/aem.js` |
 | B. Content | Key/value block config | `readBlockConfig(block)` | `scripts/aem.js` |
 | B. Content | Page metadata | `getMetadata(name)` | `scripts/aem.js` |
@@ -139,7 +139,7 @@ match the categories in section 2. Never put runtime code in `blocks/tcs-proxy/s
 | `same`, `rawUrl`, `fetchText`, `SUPPORTED_COMPONENTS` | `model-validator.js` and `section-model-check.mjs` | Identical or near-identical build-time helpers. `model-validator.js` already exports `SUPPORTED_COMPONENTS`. A refactor is optional and needs its own reviewed change (`CORE-10`: validators). |
 | `conditionVars` | same two files | Same name, **different contract** (Set of the first `.` segment versus array split at `\|`). Not a duplicate: don't merge them blindly. |
 | Fragment path from metadata | `header.js` and `footer.js` | `getMetadata(x)` → `new URL(meta, location).pathname` → fallback path. A `resolveFragmentPath(name, fallback)` helper would serve both; header and footer predate the standards (`CORE-14`). |
-| Editor check | private `isEditor()` in `scripts.js`; `JS-03` tells blocks to repeat the selector | Exporting `isEditor` would remove the repetition. |
+| Editor check | `isEditor()` in `scripts.js` (exported in the migration round, used by Columns Container, Modal, Separator); older code may still repeat the selector | Use `isEditor()` in new code. Resolved for new code. |
 | Anchor rules | `ANCHOR_CLASS` (block option, `anchor-*`) in `scripts.js` and `ANCHOR_PATTERN` / `toAnchorId` (section) in `section-config.js` | Two features, two rules, on purpose. Don't mix them. |
 | `loadHeader`, `loadFooter`, `loadSection(s)`, `loadBlock` | `aem.js` and `scripts.js` | Accepted fork (R-05, `ARCH-04`). Re-diff on every `aem.js` upgrade. |
 | Rendition URLs | `imageSources()` in `proxy-section.js` and `createOptimizedPicture()` | Justified: a CSS background needs URLs, not a `<picture>`. Keep the widths in sync (750 / 2000). |

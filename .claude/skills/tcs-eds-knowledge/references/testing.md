@@ -14,7 +14,7 @@
 | Upstream | `npm run verify:proxy-baseline`, `npm run compare:proxy-models -- --ref main`, `npm run compare:section-model` | identical; "no conflicts or breaking changes" | network |
 | Knowledge base | `node .claude/skills/tcs-eds-knowledge/scripts/check-knowledge.mjs` | all PASS | both catalogs current, referenced paths and npm scripts exist |
 | Function catalog | `node .claude/skills/tcs-eds-knowledge/scripts/generate-function-catalog.mjs --check` | PASS | after any JavaScript change; also run by `check-knowledge.mjs` |
-| Unit tests | none | **NOT APPLICABLE (no framework)** | if adding pure logic, use `node --test` per `TEST-05` (for example `toAnchorId`, `resolveSectionConfig` in `section-config.js`) |
+| Unit tests | `node --test test/` | all pass | `TEST-05`; pure logic only (Separator config, Embed URLs). Lint them with `npx eslint --no-ignore <file>` (the repo config ignores `test/`) |
 | CI | GitHub Actions "Build" on push | npm ci, lint, lint score | validators are not in CI |
 
 ## 2. Preview checks (local server)

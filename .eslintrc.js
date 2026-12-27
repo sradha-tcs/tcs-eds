@@ -19,7 +19,10 @@ module.exports = {
     'linebreak-style': ['error', 'unix'], // enforce unix linebreaks
     'no-param-reassign': [2, { props: false }], // allow modifying properties of param
     // section properties render as key/value section metadata rows, not block cells
-    // (proxy-section: the TCS Proxy Section dialog, blocks/tcs-proxy/proxy-section)
-    'xwalk/max-cells': ['error', { '*': 4, section: 12, 'proxy-section': 12 }],
+    // (proxy-section: the TCS Proxy Section dialog, blocks/tcs-proxy/proxy-section;
+    // columns-container: the Columns Container section, the Proxy Section fields + Layout)
+    'xwalk/max-cells': ['error', {
+      '*': 4, section: 12, 'proxy-section': 12, 'columns-container': 17,
+    }],
   },
 };

@@ -105,8 +105,8 @@ Never change production content, and never deploy.
 3. Follow `block-development.md` with the Teaser template:
    - create `blocks/tcs-content/teaser/` (`_teaser.json`, `teaser.js`, `teaser.css`);
    - add the `BLOCK_PATHS` entry.
-4. Run `npm run build:json`. Optionally add the block to the section filter and observe
-   R-11, then revert that step.
+4. Run `npm run build:json`. Optionally make it insertable (`block-development.md`
+   section 4) and see `check:section-model` 7b check the order, then revert that step.
 5. `curl` the test page's `.plain.html`: the Teaser text is already there before
    JavaScript runs.
 

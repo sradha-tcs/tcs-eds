@@ -2,7 +2,8 @@
   {
     "id": "main",
     "components": [
-      "proxy-section"
+      "proxy-section",
+      "columns-container"
     ]
   },
   {
@@ -12,7 +13,24 @@
       "proxy-image",
       "proxy-button",
       "proxy-title",
-      "fragment"
+      "fragment",
+      "embed",
+      "modal",
+      "separator"
+    ]
+  },
+  {
+    "id": "columns-container",
+    "components": [
+      "column-break",
+      "proxy-text",
+      "proxy-title",
+      "proxy-image",
+      "proxy-button",
+      "fragment",
+      "embed",
+      "modal",
+      "separator"
     ]
   }
 ]

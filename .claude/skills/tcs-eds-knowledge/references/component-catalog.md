@@ -21,17 +21,119 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
-| [fragment](#fragment) | TCS Containers | `section` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section` | `button` | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-image](#proxy-image) | TCS Proxy | `section` | `image` | n/a (default content) | b63124c 2026-12-27 |
+| [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | not committed |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | not committed |
+| [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | not committed |
+| [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | not committed |
+| [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | not committed |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
+| [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | b101c0f 2026-12-27 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section` | none | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-title](#proxy-title) | TCS Proxy | `section` | `title` | n/a (default content) | b63124c 2026-12-27 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | b101c0f 2026-12-27 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
+| [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | not insertable | none | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 345f1d0 2026-12-27 |
 | [header](#header) | TCS Structure | not insertable | none | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 68fbcff 2026-12-27 |
 
-Groups with no components yet: TCS Content (`blocks/tcs-content`).
+## column-break
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Column Break (`column-break`) |
+| 2 | Component group | TCS Containers (`tcs-containers`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-containers/column-break/`; model file `blocks/tcs-containers/column-break/_column-break.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | Marks where a column of a Columns Container starts; its Column name labels the column in the editor. Anchor ID and Hide block apply to the column. |
+| 7 | Authoring properties | model `column-break` (tabs: Content, Additional properties): `title`, text, "Column name"; plus the 2 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | none |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `columns-container` |
+| 11 | Allowed children | none |
+| 12 | JavaScript dependencies | `blocks/tcs-containers/column-break/column-break.js` imports none |
+| 13 | CSS dependencies | `blocks/tcs-containers/column-break/column-break.css`; global tokens: `--color-text-secondary`, `--font-size-body-3`, `--font-weight-semibold` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | no media queries (fluid) |
+| 17 | Accessibility requirements | Hidden on the page; the label shows only in Universal Editor edit mode. |
+| 18 | Crawlability | Not visible content (marker only). |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Only inside a Columns Container (filter). Column spacing options of the source were dropped. |
+| 21 | Example usage | In a Columns Container: Add > Column Break, set Column name. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `columns-container` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()` inside its column |
+| 26 | Decorator dependencies | `decorateBlock` (from `buildColumnsSections`), its own `decorate` |
+| 27 | Utility dependencies | none |
+| 28 | Shared function usage | `readColumn` by `blocks/tcs-containers/columns-container/columns-container.js` |
+
+## columns-container
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Columns Container (`columns-container`) |
+| 2 | Component group | TCS Containers (`tcs-containers`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-containers/columns-container/`; model file `blocks/tcs-containers/columns-container/_columns-container.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet or desktop). |
+| 7 | Authoring properties | model `columns-container` (tabs: Section, Layout, Additional properties): `name`, text, "Section Name"; `contentWidth`, select, "Content Width", options `fixed-width` / `full-width`, default `"fixed-width"`; `styleMode`, select, "Style Mode", options `light` / `dark`, default `"light"`; `backgroundColorLight`, select, "Background Color", options `none` / `light-panel` / `light-canvas`, default `"light-panel"`, conditional; `backgroundColorDark`, select, "Background Color", options `dark-canvas` / `dark-panel`, default `"dark-canvas"`, conditional; `roundedEdge`, boolean, "Rounded Edge", default `false`; `backgroundImage`, reference, "Background Image"; `backgroundImageDescription`, text, "Background Image Alt Text", conditional; `backgroundOverlay`, boolean, "Image Overlay", default `true`, conditional; `backgroundPosition`, select, "Image Focal Point", options `center` / `top` / `bottom` / `left` / `right`, default `"center"`, conditional; `id`, text, "Anchor Name", validated; `columnsPerRow`, select, "Columns per row", options `auto` / `1` / `2` / `3` / `4`, default `"auto"`; `columnsGap`, select, "Gap", options `none` / `small` / `medium` / `large` / `xlarge`, default `"medium"`; `columnsAlign`, select, "Vertical alignment", options `top` / `middle` / `bottom` / `stretch`, default `"top"`; `columnsFrom`, select, "Side by side from", options `tablet` / `desktop`, default `"desktop"`; `containerAnimation`, select, "Animation type", options `animate-none` / `animate-fade-in` / `animate-fade-up` / `animate-fade-down` / `animate-fade-left` / `animate-fade-right` / `animate-slide-up` / `animate-slide-down` / `animate-slide-left` / `animate-slide-right` / `animate-scale-in`, default `"animate-none"`; `containerHide`, boolean, "Hide columns", default `false` |
+| 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"desktop"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
+| 9 | Variations | none (no `classes` field) |
+| 10 | Allowed parents | `main` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator` |
+| 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
+| 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)` |
+| 17 | Accessibility requirements | Columns are in reading order (stacked on mobile); markers and hints are hidden on the page. |
+| 18 | Crawlability | In the initial HTML: the section content is server-rendered; columns are only a client-side regrouping. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Column Break anchor/hide edits show after the section re-renders in the editor. |
+| 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `column-break`, `proxy-section` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
+| 26 | Decorator dependencies | `decorateProxySections`, `buildColumnsSections`, `decorateBlock` (nested blocks), its own `decorate` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `readColumn (blocks/tcs-containers/column-break/column-break.js)` |
+| 28 | Shared function usage | `buildColumnsSections (default)` by `scripts/scripts.js`, `buildColumnsSections (default)` by `scripts/editor-support.js` |
+
+## embed
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Embed (`embed`) |
+| 2 | Component group | TCS Containers (`tcs-containers`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-containers/embed/`; model file `blocks/tcs-containers/embed/_embed.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | Embeds a YouTube or Vimeo video or an X post from an allowlisted URL, lazily or behind a Play placeholder. Other URLs show as a plain link. |
+| 7 | Authoring properties | model `embed` (tabs: Content, Additional properties): `embed_placeholder`, reference, "Placeholder image"; `embed_placeholderAlt`, text, "Placeholder image alt text"; `embed_uri`, text, "URL", required; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | none |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | none |
+| 12 | JavaScript dependencies | `blocks/tcs-containers/embed/embed.js` imports `scripts/aem.js`, `blocks/tcs-containers/embed/embed-url.js` |
+| 13 | CSS dependencies | `blocks/tcs-containers/embed/embed.css`; global tokens: `--layout-gutter`, `--radius-m`, `--color-surface-canvas`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`; block-local custom properties: `--embed-play-size` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
+| 17 | Accessibility requirements | Named iframes ("Content from …"), a named Play button, focus moves into the player; reduced-motion and forced-colors handled. (JS sets: `aria-label`) |
+| 18 | Crawlability | The authored URL is in the initial HTML as a link; the player is client-side only. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Allowlist only (no arbitrary HTML or scripts). The X widget is a third-party script and its post height isn't reserved. The page CSP has no `frame-src` (not restricted today). |
+| 21 | Example usage | Add > Embed; set the URL and optionally a placeholder image with alt text. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `modal`, `columns-container` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the player loads near the viewport or on Play |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), its own `decorate` |
+| 27 | Utility dependencies | `loadScript (scripts/aem.js)`, `resolveEmbed (blocks/tcs-containers/embed/embed-url.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## fragment
 
@@ -46,7 +148,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 7 | Authoring properties | model `fragment` (tabs: Content, Additional properties): `reference`, aem-content, "Reference"; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section` |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/fragment/fragment.js` imports `scripts/scripts.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/fragment/fragment.css` (empty file, kept because loadBlock requests it); global tokens: none |
@@ -64,7 +166,73 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` → `loadFragment()`, which runs `decorateMain()` and `loadSections()` on the fragment |
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
-| 28 | Shared function usage | `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+| 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## modal
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Modal (`modal`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/modal/`; model file `blocks/tcs-content/modal/_modal.json` |
+| 5 | Static or dynamic | static, loaded client-side (same-site fragment `.plain.html`) |
+| 6 | Business purpose | A button that opens another page full screen in a native dialog. Links to a `/modal/` path open the same way (`autolinkModals`). |
+| 7 | Authoring properties | model `modal` (tabs: Content, Additional properties): `link`, aem-content, "Modal content", required; `linkText`, text, "Button text"; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | none |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | none |
+| 12 | JavaScript dependencies | `blocks/tcs-content/modal/modal.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-containers/fragment/fragment.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/modal/modal.css`; global tokens: `--space-600`, `--layout-gutter`, `--radius-l`, `--color-background-page`, `--color-text-primary`, `--shadow-l`, `--color-surface-image-overlay`, `--space-200`, `--radius-full`, `--icon-size-m`, `--space-400`, `--layout-fixed-max-width`, `--color-text-secondary`, `--font-size-body-3`, `--space-1000`, `--space-800`, `--border-width-100`; block-local custom properties: `--modal-top`, `--modal-height`, `--modal-gap` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(forced-colors: active)` |
+| 17 | Accessibility requirements | Native modal dialog: background inert, Esc and Close (44px) close it, focus returns to the opener; named by its first heading. (JS sets: `aria-labelledby`, `aria-label`, `aria-haspopup`) |
+| 18 | Crawlability | **Not in the initial HTML:** only the link to the dialog page is delivered; that page is crawlable at its own URL (like fragments, G-12). |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Same-site pages only. Analytics of the source were dropped. |
+| 21 | Example usage | Add > Modal; choose the page and the button text. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `fragment`, `embed` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; on open `loadFragment()` and `createModal()` |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock`, its own `decorate`; inside the dialog every page and section decorator (`loadFragment`) |
+| 27 | Utility dependencies | `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `toClassName (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
+
+## separator
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Separator (`separator`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/separator/`; model file `blocks/tcs-content/separator/_separator.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A horizontal rule with variants, theme, line style, thickness, colour, width, alignment, decorations, spacing, per-breakpoint settings and an optional animation on view. |
+| 7 | Authoring properties | model `separator` (tabs: General, Style, Additional properties): `componentId`, text, "Component ID", conditional, validated; `accessibilityMode`, select, "Accessibility mode", options `decorative` / `semantic`, default `"decorative"`; `accessibleLabel`, text, "Accessible label", conditional; `variant`, select, "Separator variant", options `default` / `subtle` / `strong` / `inset` / `full-width` / `dotted` / `dashed` / `gradient` / `branded`, default `"default"`; `theme`, select, "Theme", options `auto` / `light` / `dark` / `brand`, default `"auto"`; `lineStyle`, select, "Line style", options `(empty)` / `solid` / `dashed` / `dotted` / `gradient` / `none`, default `""`; `lineThickness`, select, "Line thickness", options `(empty)` / `thin` / `medium` / `thick`, default `""`; `lineColor`, select, "Line colour", options `(empty)` / `default` / `subtle` / `neutral` / `strong` / `primary` / `secondary` / `accent` / `inverse`, default `""`; `lineOpacity`, select, "Line opacity", options `25` / `50` / `75` / `100`, default `"100"`; `width`, select, "Separator width", options `(empty)` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `""`; `maxWidth`, select, "Maximum width", options `none` / `small` / `medium` / `large` / `extra-large` / `content-container`, default `"none"`; `alignment`, select, "Alignment", options `start` / `center` / `end`, default `"center"`; `startDecoration`, select, "Start decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `centerDecoration`, select, "Center decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `endDecoration`, select, "End decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `contrastMode`, select, "Background contrast", options `standard` / `high`, default `"standard"`, conditional; `showDesktop`, boolean, "Show on desktop", default `true`; `showTablet`, boolean, "Show on tablet", default `true`; `showMobile`, boolean, "Show on mobile", default `true`; `desktopWidth`, select, "Desktop width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `desktopThickness`, select, "Desktop thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `desktopAlignment`, select, "Desktop alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `tabletWidth`, select, "Tablet width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `tabletThickness`, select, "Tablet thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `tabletAlignment`, select, "Tablet alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `mobileWidth`, select, "Mobile width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `mobileThickness`, select, "Mobile thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `mobileAlignment`, select, "Mobile alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `desktopTopSpacing`, select, "Desktop top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `desktopBottomSpacing`, select, "Desktop bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `tabletTopSpacing`, select, "Tablet top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `tabletBottomSpacing`, select, "Tablet bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `mobileTopSpacing`, select, "Mobile top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `mobileBottomSpacing`, select, "Mobile bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `useSectionPadding`, boolean, "Use section padding", default `false`; `stretchToContainer`, boolean, "Stretch to container width", default `false`, conditional; `respectMaxWidth`, boolean, "Respect content maximum width", default `true`; `animateOnView`, select, "Animate on view", options `none` / `fade` / `draw-from-start` / `draw-from-center`, default `"none"`; `reducedMotionFallback`, select, "Reduced motion fallback", options `static` / `fade`, default `"static"`, conditional; `printVisibility`, select, "Print", options `show` / `hide`, default `"show"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `accessibilityMode` = `"decorative"`, `variant` = `"default"`, `theme` = `"auto"`, `lineStyle` = `""`, `lineThickness` = `""`, `lineColor` = `""`, `lineOpacity` = `"100"`, `width` = `""`, `maxWidth` = `"none"`, `alignment` = `"center"`, `startDecoration` = `"none"`, `centerDecoration` = `"none"`, `endDecoration` = `"none"`, `contrastMode` = `"standard"`, `showDesktop` = `true`, `showTablet` = `true`, `showMobile` = `true`, `desktopWidth` = `"inherit"`, `desktopThickness` = `"inherit"`, `desktopAlignment` = `"inherit"`, `tabletWidth` = `"inherit"`, `tabletThickness` = `"inherit"`, `tabletAlignment` = `"inherit"`, `mobileWidth` = `"inherit"`, `mobileThickness` = `"inherit"`, `mobileAlignment` = `"inherit"`, `desktopTopSpacing` = `"default"`, `desktopBottomSpacing` = `"default"`, `tabletTopSpacing` = `"default"`, `tabletBottomSpacing` = `"default"`, `mobileTopSpacing` = `"default"`, `mobileBottomSpacing` = `"default"`, `useSectionPadding` = `false`, `stretchToContainer` = `false`, `respectMaxWidth` = `true`, `animateOnView` = `"none"`, `reducedMotionFallback` = `"static"`, `printVisibility` = `"show"` |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | none |
+| 12 | JavaScript dependencies | `blocks/tcs-content/separator/separator.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/separator/separator-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/separator/separator.css`; global tokens: `--color-border-subtle`, `--color-text-secondary`, `--color-border-strong`, `--color-action-primary`, `--color-secondary`, `--color-accent`, `--color-white`, `--border-width-100`, `--space-0`, `--space-600`, `--layout-gutter`, `--color-grey-100`, `--color-grey-600`, `--color-blue-600`, `--color-blue-950`, `--color-grey-800`, `--color-grey-200`, `--color-grey-400`, `--color-blue-400`, `--color-blue-200`, `--color-black`, `--color-action-hover`, `--border-width-200`, `--border-width-300`, `--layout-content-max-width`, `--space-1000`, `--radius-full`, `--space-200`, `--font-size-body-3`, `--motion-duration-slow`, `--motion-easing-standard`, `--space-100`, `--space-400`, `--space-1600`, `--space-2000`; block-local custom properties: `--separator-default`, `--separator-unbounded`, `--separator-m-width`, `--separator-width`, `--separator-m-bleed`, `--separator-bleed`, `--separator-m-cap`, `--separator-cap`, `--separator-m-thickness`, `--separator-thickness`, `--separator-m-display`, `--separator-m-justify`, `--separator-justify`, `--separator-m-top`, `--separator-space-top`, `--separator-m-bottom`, `--separator-space-bottom`, `--separator-gutter`, `--separator-e-bleed`, `--separator-e-width`, `--separator-section-padding`, `--separator-max`, `--separator-e-cap`, `--separator-limit`, `--separator-inset`, `--separator-opacity`, `--separator-e-thickness`, `--separator-style`, `--separator-color`, `--separator-subtle`, `--separator-neutral`, `--separator-strong`, `--separator-primary`, `--separator-secondary`, `--separator-accent`, `--separator-inverse`, `--separator-shape-size`, `--separator-t-width`, `--separator-t-bleed`, `--separator-t-cap`, `--separator-t-thickness`, `--separator-t-display`, `--separator-t-justify`, `--separator-t-top`, `--separator-t-bottom`, `--separator-d-width`, `--separator-d-bleed`, `--separator-d-cap`, `--separator-d-thickness`, `--separator-d-display`, `--separator-d-justify`, `--separator-d-top`, `--separator-d-bottom` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)`, `(prefers-reduced-motion: reduce)`, `(forced-colors: active)`, `print` |
+| 17 | Accessibility requirements | Semantic (a thematic break, optionally labelled) or decorative (hidden from assistive technology); the editor warns about a semantic separator without a line. (JS sets: `aria-hidden`, `aria-label`) |
+| 18 | Crawlability | In the initial HTML as the authored block; the `<hr>` is added client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | With "Respect content maximum width" (default on) even full bleed stops at the content width (source behaviour). Analytics and generated ids of the source were dropped. |
+| 21 | Example usage | Add > Separator; choose a variant, then adjust the Style and Responsive tabs. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `columns-container`, `modal` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; animation on view (IntersectionObserver) |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), its own `decorate` |
+| 27 | Utility dependencies | `readBlockConfig (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `classesOf (blocks/tcs-content/separator/separator-config.js)`, `decorationsOf (blocks/tcs-content/separator/separator-config.js)`, `hasRule (blocks/tcs-content/separator/separator-config.js)`, `normalizeConfig (blocks/tcs-content/separator/separator-config.js)`, `validateConfig (blocks/tcs-content/separator/separator-config.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-button
 
@@ -79,7 +247,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 7 | Authoring properties | model `button`: `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `linkType`, select, "Type", options `(empty)` / `primary` / `secondary` |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section` |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -112,7 +280,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 7 | Authoring properties | model `image`: `image`, reference, "Image"; `imageAlt`, text, "Alt Text" |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section` |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -179,7 +347,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -190,7 +358,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | b101c0f 2026-12-27 |
+| 22 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
@@ -211,7 +379,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 7 | Authoring properties | none (no dialog model) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section` |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -244,7 +412,7 @@ Groups with no components yet: TCS Content (`blocks/tcs-content`).
 | 7 | Authoring properties | model `title`: `title`, text, "Title"; `titleType`, select, "Title Type", options `h1` / `h2` / `h3` / `h4` / `h5` / `h6` |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section` |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |

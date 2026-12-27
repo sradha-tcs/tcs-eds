@@ -2,7 +2,8 @@
   {
     "id": "main",
     "components": [
-      "proxy-section"
+      "proxy-section",
+      "columns-container"
     ]
   },
   {
