@@ -1,0 +1,13 @@
+{
+  "sites": {
+    "tcs-eds": {
+      "previewOrg": "sradha-tcs",
+      "previewSite": "tcs-eds",
+      "contentHostUrl": "author-p220207-e2271469.adobeaemcloud.com",
+      "aemSitePath": "/content/tcs-eds",
+      "aemAssetsFolderPath": "/content/dam/tcs-eds",
+      "aemSiteName": "tcs-eds",
+      "aemSiteTitle": "TCS EDS"
+    }
+  }
+}
