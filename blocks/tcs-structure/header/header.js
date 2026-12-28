@@ -5,9 +5,16 @@ import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
 // keep in sync with the desktop media query in header.css (56.25rem = 900px)
 const isDesktop = window.matchMedia('(min-width: 56.25rem)');
 
+// Headers placed in a page section (not the site header): their navs and a running count,
+// for unique ids and landmark labels
+const sectionNavs = new WeakSet();
+let sectionNavCount = 0;
+
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
+    // the menu that has focus (a Header can also sit in a section), else the site header's
+    const nav = document.activeElement?.closest('.header nav') || document.getElementById('nav');
+    if (!nav) return;
     const navSections = nav.querySelector('.nav-sections');
     if (!navSections) return;
     const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
@@ -75,7 +82,10 @@ function toggleAllNavSections(sections, expanded = false) {
 function toggleMenu(nav, navSections, forceExpanded = null) {
   const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
   const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
+  // only the site header's full-screen mobile menu locks page scrolling
+  if (!sectionNavs.has(nav)) {
+    document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
+  }
   nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
   toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
   button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
@@ -114,15 +124,30 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
+  // A Header in a fragment (for example on the navigation page itself) would load the nav
+  // fragment inside itself again and again. Fragments are decorated before they are
+  // attached to the page, so a detached Header renders nothing.
+  if (!block.isConnected) return;
+  const inSection = !block.closest('header');
+
   // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/references/header-references/nav';
   const fragment = await loadFragment(navPath);
+  if (!fragment) return;
 
   // decorate nav DOM
   block.textContent = '';
   const nav = document.createElement('nav');
-  nav.id = 'nav';
+  if (inSection) {
+    // a copy of the site navigation: its own id and a landmark label that tells it apart
+    sectionNavCount += 1;
+    nav.id = `nav-section-${sectionNavCount}`;
+    nav.setAttribute('aria-label', sectionNavCount > 1 ? `Site navigation ${sectionNavCount}` : 'Site navigation');
+    sectionNavs.add(nav);
+  } else {
+    nav.id = 'nav';
+  }
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
   const classes = ['brand', 'sections', 'tools'];
@@ -132,7 +157,7 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand?.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
     // decorateButtons() wraps buttons in p.button-wrapper (older code used .button-container)
@@ -157,7 +182,7 @@ export default async function decorate(block) {
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
+  hamburger.innerHTML = `<button type="button" aria-controls="${nav.id}" aria-label="Open navigation">
       <span class="nav-hamburger-icon"></span>
     </button>`;
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));

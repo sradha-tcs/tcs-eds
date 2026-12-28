@@ -49,7 +49,9 @@
         "fragment",
         "embed",
         "modal",
-        "separator"
+        "separator",
+        "header",
+        "footer"
       ]
     },
     "columns-container": {
@@ -64,7 +66,9 @@
         "fragment",
         "embed",
         "modal",
-        "separator"
+        "separator",
+        "header",
+        "footer"
       ]
     }
   },

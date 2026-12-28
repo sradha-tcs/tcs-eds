@@ -101,7 +101,7 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   `filterExclusions` in `proxy-section/upstream-baseline.json`. Check 7b (the agreed
   extension, CORE-10) requires the ids after it to be exactly the governance
   `containers.section.components` not in that list, in the same order, each a
-  `tcs-containers` or `tcs-content` component. So append a new id at the end of both
+  `tcs-containers`, `tcs-content` or `tcs-structure` component. So append a new id at the end of both
   lists. Never disable or weaken either check.
 
 ## UE-04 Fields and naming (MUST)

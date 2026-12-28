@@ -225,7 +225,9 @@
         "fragment",
         "embed",
         "modal",
-        "separator"
+        "separator",
+        "header",
+        "footer"
       ]
     }
   ]

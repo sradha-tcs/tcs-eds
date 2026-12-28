@@ -117,14 +117,14 @@ listed separately; their parent's entry names them where it matters.
 | [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:85` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:86` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:96` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections | Adobe boilerplate, footer path changed by TCS |
-| [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:8` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:26` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [openOnKeydown](#blocks-tcs-structure-header-header-js-openonkeydown) | `blocks/tcs-structure/header/header.js:42` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [focusNavSection](#blocks-tcs-structure-header-header-js-focusnavsection) | `blocks/tcs-structure/header/header.js:53` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [toggleAllNavSections](#blocks-tcs-structure-header-header-js-toggleallnavsections) | `blocks/tcs-structure/header/header.js:62` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [toggleMenu](#blocks-tcs-structure-header-header-js-togglemenu) | `blocks/tcs-structure/header/header.js:75` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [decorate](#blocks-tcs-structure-header-header-js-decorate) | `blocks/tcs-structure/header/header.js:116` | yes | yes | lazy: `loadHeader()` → `loadBlock()` | Adobe boilerplate with TCS changes |
+| [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
+| [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [openOnKeydown](#blocks-tcs-structure-header-header-js-openonkeydown) | `blocks/tcs-structure/header/header.js:49` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [focusNavSection](#blocks-tcs-structure-header-header-js-focusnavsection) | `blocks/tcs-structure/header/header.js:60` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [toggleAllNavSections](#blocks-tcs-structure-header-header-js-toggleallnavsections) | `blocks/tcs-structure/header/header.js:69` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [toggleMenu](#blocks-tcs-structure-header-header-js-togglemenu) | `blocks/tcs-structure/header/header.js:82` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [decorate](#blocks-tcs-structure-header-header-js-decorate) | `blocks/tcs-structure/header/header.js:126` | yes | yes | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) | Adobe boilerplate with TCS changes |
 
 Runtime files with no functions: `scripts/delayed.js`.
 
@@ -1433,7 +1433,7 @@ Column Break item of a Columns Container: marks where a column starts and labels
 
 ## `blocks/tcs-containers/columns-container/columns-container.js`
 
-Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: 0ec8e14 2026-12-27.
 
 ### perRow (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-perrow"></a>
 
@@ -1458,7 +1458,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:95`: `` block.classList.add(`columns-container-${perRow(block, shown.length)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 0ec8e14 2026-12-27 |
 
 ### createColumn (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-createcolumn"></a>
 
@@ -1483,7 +1483,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:79`: `if (marker || !columns.length) columns.push(createColumn(marker));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 0ec8e14 2026-12-27 |
 
 ### hint (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-hint"></a>
 
@@ -1508,7 +1508,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:90`: `column.append(hint('Add the components of this column after it.'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 0ec8e14 2026-12-27 |
 
 ### decorate (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-decorate"></a>
 
@@ -1533,7 +1533,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section |
 | 19 | Known limitations | Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 0ec8e14 2026-12-27 |
 
 ## `blocks/tcs-containers/columns-container/columns-sections.js`
 
@@ -2723,7 +2723,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-structure/footer/footer.js`
 
-Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`). Last commit: af054e8 2026-12-26.
+Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`). Last commit: af054e8 2026-12-26 (+ uncommitted changes).
 
 ### decorate (footer.js) <a id="blocks-tcs-structure-footer-footer-js-decorate"></a>
 
@@ -2732,9 +2732,9 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 | 1 | Function name | `decorate (default export)`, async, exported |
 | 2 | Source file | `blocks/tcs-structure/footer/footer.js:8` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Footer block: loads the footer fragment (page metadata `footer` or `/references/footer-references/footer`) into the block. |
+| 4 | Purpose | Footer block: loads the footer fragment (page metadata `footer` or `/references/footer-references/footer`) into the block, in the site footer or in a page section. |
 | 5 | Ownership | Adobe boilerplate, footer path changed by TCS |
-| 6 | Lifecycle stage | lazy: `loadFooter()` → `loadBlock()`, after all sections |
+| 6 | Lifecycle stage | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section |
 | 7 | Input parameters | `block`: {Element} block The footer block element |
 | 8 | Return value | Promise (no value) |
 | 9 | Side effects | replaces the block content with the fragment's sections |
@@ -2742,24 +2742,24 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | none: crashes when the footer fragment is missing (risk R-02) |
-| 15 | Accessibility | the footer landmark comes from `<footer>` in the page; content comes from the fragment |
+| 14 | Error handling | none: renders nothing when the footer fragment is missing or when the block isn't attached to the page, i.e. inside a fragment (loop guard) |
+| 15 | Accessibility | the footer landmark comes from `<footer>` in the page; a Footer in a section is no landmark; content comes from the fragment |
 | 16 | Performance | fetches the footer fragment in the lazy phase; not in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadFooter() |
-| 19 | Known limitations | R-02: `fragment` isn't null-checked. |
-| 20 | Last verified revision | af054e8 2026-12-26 |
+| 19 | Known limitations | A Footer inside a fragment (footer page, Fragment block, modal) renders nothing. |
+| 20 | Last verified revision | af054e8 2026-12-26 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/header/header.js`
 
-Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`). Last commit: 68fbcff 2026-12-27.
+Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`). Last commit: 68fbcff 2026-12-27 (+ uncommitted changes).
 
 ### closeOnEscape (header.js) <a id="blocks-tcs-structure-header-header-js-closeonescape"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `closeOnEscape`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:8` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:13` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Escape key handler on `window`: closes the open dropdown (desktop) or the mobile menu. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2771,20 +2771,20 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 11 | Consumers | toggleMenu |
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
+| 14 | Error handling | optional chaining (derived from the code) |
 | 15 | Accessibility | Escape closes the menu and returns focus (keyboard: WCAG 2.1.1; focus order: 2.4.3) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:103`: `window.addEventListener('keydown', closeOnEscape);` |
-| 19 | Known limitations | Assumes `#nav` exists. |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:113`: `window.addEventListener('keydown', closeOnEscape);` |
+| 19 | Known limitations | Acts on the nav that contains the focus, else `#nav`; does nothing if neither exists. |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### closeOnFocusLost (header.js) <a id="blocks-tcs-structure-header-header-js-closeonfocuslost"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `closeOnFocusLost`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:26` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:33` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | `focusout` handler on the nav: closes menus when focus leaves it. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2800,16 +2800,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | no hidden open menu behind the focus |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:105`: `nav.addEventListener('focusout', closeOnFocusLost);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:115`: `nav.addEventListener('focusout', closeOnFocusLost);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### openOnKeydown (header.js) <a id="blocks-tcs-structure-header-header-js-openonkeydown"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openOnKeydown`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:42` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:49` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Keydown handler on a focused dropdown: Enter or Space toggles it. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2825,16 +2825,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | keyboard operation of dropdowns (WCAG 2.1.1) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:54`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:61`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### focusNavSection (header.js) <a id="blocks-tcs-structure-header-header-js-focusnavsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `focusNavSection`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:53` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:60` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Focus handler on a dropdown: adds the `openOnKeydown` listener. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2850,16 +2850,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | enables keyboard opening of dropdowns (see `openOnKeydown`) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:89`: `drop.addEventListener('focus', focusNavSection);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:99`: `drop.addEventListener('focus', focusNavSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### toggleAllNavSections (header.js) <a id="blocks-tcs-structure-header-header-js-toggleallnavsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toggleAllNavSections`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:62` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Toggles all nav sections |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2875,16 +2875,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | keeps the state exposed to assistive technology |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:16`: `toggleAllNavSections(navSections);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:23`: `toggleAllNavSections(navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### toggleMenu (header.js) <a id="blocks-tcs-structure-header-header-js-togglemenu"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toggleMenu`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:75` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:82` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Toggles the entire nav |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2897,23 +2897,23 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | button label switches Open / Close navigation; body scroll is locked while the mobile menu is open |
+| 15 | Accessibility | button label switches Open / Close navigation; body scroll is locked while the site header's mobile menu is open (not for a Header in a section, whose menu opens inline) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:20`: `toggleMenu(nav, navSections);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:27`: `toggleMenu(nav, navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ### decorate (header.js) <a id="blocks-tcs-structure-header-header-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, async, exported |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:116` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:126` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds `nav#nav` with brand, sections and tools, and adds the hamburger and dropdown behaviour. |
+| 4 | Purpose | Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label "Site navigation" ("Site navigation N" from the second), no scroll lock and inline styling. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
-| 6 | Lifecycle stage | lazy: `loadHeader()` → `loadBlock()` |
+| 6 | Lifecycle stage | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) |
 | 7 | Input parameters | `block`: {Element} block The header block element |
 | 8 | Return value | Promise (no value) |
 | 9 | Side effects | replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item |
@@ -2921,13 +2921,13 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
-| 14 | Error handling | none: crashes when the nav fragment is missing (risk R-01) |
+| 14 | Error handling | none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard) |
 | 15 | Accessibility | `aria-expanded`, `aria-controls`, `aria-label` on the button, Escape and focus-loss handling |
 | 16 | Performance | fetches the nav fragment in the lazy phase; the header isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadHeader() |
-| 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). R-01: `fragment` isn't null-checked. |
-| 20 | Last verified revision | 68fbcff 2026-12-27 |
+| 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number. |
+| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ## Build-time (Node only, not served)
 
