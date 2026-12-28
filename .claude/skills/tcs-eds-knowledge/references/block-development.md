@@ -144,7 +144,7 @@ user agreed an extension of check 7 (`CORE-10`), so it now checks, in
   exclusions), unchanged;
 - 7b: the ids after it are exactly the governance `containers.section.components` that
   aren't in that list, **in the same order**, and each is a TCS component in the
-  `tcs-containers` or `tcs-content` group (never an OOTB id, a proxy or a section).
+  `tcs-containers`, `tcs-content` or `tcs-structure` group (never an OOTB id, a proxy or a section).
 
 What to do:
 1. Build and preview the block first: code, model, `BLOCK_PATHS` and test content.

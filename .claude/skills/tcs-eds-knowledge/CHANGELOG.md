@@ -2,6 +2,18 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-28: Header and Footer insertable in sections (verified on branch `feature/structure-blocks-in-sections` from `tcs-eds` `5552fc6`)
+
+- **`header`, `footer`** (TCS Structure) are allowed in `section` and `columns-container`
+  (governance, both filters, new `_header.json` / `_footer.json`). Loop guard (a detached
+  block, i.e. inside a fragment, renders nothing), null-checked fragments (R-01, R-02
+  resolved), section Header with its own nav id, landmark label, inline menu, no scroll
+  lock; Escape acts on the focused menu. Header CSS scoped to `.header` (site header
+  unchanged, verified by computed-style comparison).
+- **`check:section-model` 7b** (agreed, CORE-10) also accepts `tcs-structure`
+  components: `block-development.md` section 4, `universal-editor.md`.
+- Catalog and function notes updated; `project-baseline.md` R-01 / R-02 resolved.
+
 ## 2026-12-27: Columns Container defaults to Tablet (verified on branch `fix/columns-default-tablet` from `tcs-eds` `95cbb9f`)
 
 - **`columns-container`:** "Side by side from" now defaults to Tablet (37.5rem) for new

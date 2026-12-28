@@ -100,8 +100,8 @@ before drawing conclusions (Adobe budget: under 100 KB before LCP).
 
 | ID | Risk | Where | Standard |
 |---|---|---|---|
-| R-01 | Header and footer throw if the nav or footer fragment returns 404 (`fragment` is `null`). The whole header/footer is then missing. | `blocks/tcs-structure/header/header.js` (`while (fragment.firstElementChild)`), `footer.js` | JS-07 |
-| R-02 | Header throws if the nav page has no first section (`navBrand` is `null`). | `header.js` (`navBrand.querySelector`) | JS-07 |
+| R-01 | **Resolved (branch `feature/structure-blocks-in-sections`): both render nothing.** Was: header and footer throw if the nav or footer fragment returns 404 (`fragment` is `null`). The whole header/footer is then missing. | `blocks/tcs-structure/header/header.js` (`while (fragment.firstElementChild)`), `footer.js` | JS-07 |
+| R-02 | **Resolved (branch `feature/structure-blocks-in-sections`).** Was: header throws if the nav page has no first section (`navBrand` is `null`). | `header.js` (`navBrand.querySelector`) | JS-07 |
 | R-03 | `styles.css` `@import`s four files. Imports are discovered only after `styles.css` downloads, creating a render-blocking request chain before first paint. | `styles/styles.css` | PERF-03 |
 | R-04 | The design system uses Inter (`--font-family-primary: inter, inter-fallback, …`) but `fonts.css` only declares Roboto, which no CSS references any more. Inter is not self-hosted, so visitors without a local Inter see the Arial-based fallback. (Browsers skip unused `@font-face` files, so the Roboto woff2 files are not downloaded; only the `fonts.css` request is wasted.) | `styles/fonts.css`, `fonts/` | PERF-06, CSS-10 |
 | R-05 | `loadBlock`/`loadSection`/`loadSections` are copies of `aem.js` logic. `aem.js` upgrades must be merged into them by hand. | `scripts/scripts.js` | ARCH-04 |

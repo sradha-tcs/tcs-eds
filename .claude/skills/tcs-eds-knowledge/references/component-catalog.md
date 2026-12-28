@@ -22,7 +22,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | deb1e63 2026-12-27 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 0ec8e14 2026-12-27 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
@@ -30,11 +30,11 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | deb1e63 2026-12-27 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | deb1e63 2026-12-27 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
-| [footer](#footer) | TCS Structure | not insertable | none | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 345f1d0 2026-12-27 |
-| [header](#header) | TCS Structure | not insertable | none | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 68fbcff 2026-12-27 |
+| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 345f1d0 2026-12-27 (+ uncommitted changes) |
+| [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 68fbcff 2026-12-27 (+ uncommitted changes) |
 
 ## column-break
 
@@ -83,7 +83,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -94,7 +94,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 22 | Last verified revision | 0ec8e14 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -347,7 +347,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -358,7 +358,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | deb1e63 2026-12-27 |
+| 22 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
@@ -436,16 +436,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Component name | `footer` |
+| 1 | Component name | Footer (`footer`) |
 | 2 | Component group | TCS Structure (`tcs-structure`) |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Folder path | `blocks/tcs-structure/footer/` |
+| 4 | Folder path | `blocks/tcs-structure/footer/`; model file `blocks/tcs-structure/footer/_footer.json` |
 | 5 | Static or dynamic | static, loaded client-side (footer fragment) |
-| 6 | Business purpose | Site footer built from the footer fragment page (/references/footer-references/footer, or the page's `footer` metadata). |
-| 7 | Authoring properties | none (no dialog model) |
+| 6 | Business purpose | Site footer built from the footer fragment page (/references/footer-references/footer, or the page's `footer` metadata). Authors can also add it to a Section or Columns Container (TCS Structure), where it shows a copy of the site footer with the footer background. |
+| 7 | Authoring properties | model `footer` (tabs: Additional properties): none; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
-| 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | none (not insertable) |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-structure/footer/footer.js` imports `scripts/aem.js`, `blocks/tcs-containers/fragment/fragment.js` |
 | 13 | CSS dependencies | `blocks/tcs-structure/footer/footer.css`; global tokens: `--layout-fixed-max-width`, `--space-1000`, `--layout-gutter`, `--space-600`; legacy aliases (styles/styles.css): `--light-color`, `--body-font-size-xs` |
@@ -455,9 +455,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 17 | Accessibility requirements | Footer content is authored; check link text and heading order on the footer page. |
 | 18 | Crawlability | **Not in the initial HTML:** `<footer></footer>` is empty until `loadFooter` fetches `/references/footer-references/footer` (G-12). |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Throws when the footer fragment is missing (risk R-01). |
-| 21 | Example usage | Loaded automatically on every page by loadFooter() in scripts/scripts.js. Author the footer page in AEM. |
-| 22 | Last verified revision | 345f1d0 2026-12-27 |
+| 20 | Known limitations | Renders nothing when the footer fragment is missing (R-01 resolved). In a fragment (the footer page itself, a Fragment block, a modal) a Footer renders nothing, which stops the footer loading itself. A section Footer loads after its section, so content below it moves (CLS). |
+| 21 | Example usage | Loaded automatically on every page by loadFooter() in scripts/scripts.js. Author the footer page in AEM. In a page: select a section > Add > TCS Structure > Footer. |
+| 22 | Last verified revision | 345f1d0 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `fragment`, `header` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()` |
@@ -469,28 +469,28 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Component name | `header` |
+| 1 | Component name | Header (`header`) |
 | 2 | Component group | TCS Structure (`tcs-structure`) |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Folder path | `blocks/tcs-structure/header/` |
+| 4 | Folder path | `blocks/tcs-structure/header/`; model file `blocks/tcs-structure/header/_header.json` |
 | 5 | Static or dynamic | static, loaded client-side (nav fragment) |
-| 6 | Business purpose | Site header and navigation built from the nav fragment page (/references/header-references/nav, or the page's `nav` metadata). |
-| 7 | Authoring properties | none (no dialog model) |
+| 6 | Business purpose | Site header and navigation built from the nav fragment page (/references/header-references/nav, or the page's `nav` metadata). Authors can also add it to a Section or Columns Container (TCS Structure), where it shows a copy of the site navigation in the page flow. |
+| 7 | Authoring properties | model `header` (tabs: Additional properties): none; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
-| 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | none (not insertable) |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-structure/header/header.js` imports `scripts/aem.js`, `blocks/tcs-containers/fragment/fragment.js` |
-| 13 | CSS dependencies | `blocks/tcs-structure/header/header.css`; global tokens: `--layout-fixed-max-width`, `--layout-gutter`; legacy aliases (styles/styles.css): `--background-color`, `--nav-height`, `--body-font-family`, `--heading-font-size-s`, `--body-font-size-s`, `--light-color` |
+| 13 | CSS dependencies | `blocks/tcs-structure/header/header.css`; global tokens: `--layout-fixed-max-width`, `--layout-gutter`, `--z-index-dropdown`; legacy aliases (styles/styles.css): `--background-color`, `--nav-height`, `--body-font-family`, `--heading-font-size-s`, `--body-font-size-s`, `--light-color` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(width >= 56.25rem)` |
-| 17 | Accessibility requirements | Mobile menu toggle, Escape closes, keyboard opening of dropdowns. Known gaps: aria-expanded on `<nav>` instead of the button, hamburger target under 24px (risk R-12). (JS sets: `aria-expanded`, `aria-label`, `aria-controls`) |
+| 17 | Accessibility requirements | Mobile menu toggle, Escape closes, keyboard opening of dropdowns. A Header in a section has its own nav id and the landmark label "Site navigation" (numbered from the second), Escape acts on the focused menu, no scroll lock. Known gaps: aria-expanded on `<nav>` instead of the button, hamburger target under 24px (risk R-12); the site header's nav has no label. (JS sets: `aria-expanded`, `aria-label`, `aria-controls`) |
 | 18 | Crawlability | **Not in the initial HTML:** `<header></header>` is empty until `loadHeader` fetches `/references/header-references/nav`, so crawlers without JavaScript see no navigation links (G-12; fix: edge stitching, `html-stitching.md` section 7). |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Throws when the nav fragment is missing or has no first section (risks R-01, R-02). Desktop layout from 56.25rem (900px), unlike the 600/1200 design breakpoints. |
-| 21 | Example usage | Loaded automatically on every page by loadHeader() in scripts/scripts.js. Author the nav page in AEM. |
-| 22 | Last verified revision | 68fbcff 2026-12-27 |
+| 20 | Known limitations | Renders nothing when the nav fragment is missing (R-01, R-02 resolved). In a fragment (the nav page itself, a Fragment block, a modal) a Header renders nothing, which stops the nav loading itself. A section Header loads after its section, so content below it moves (CLS). In the editor the nav copy's components belong to the nav page. Desktop layout from 56.25rem (900px), unlike the 600/1200 design breakpoints. |
+| 21 | Example usage | Loaded automatically on every page by loadHeader() in scripts/scripts.js. Author the nav page in AEM. In a page: select a section > Add > TCS Structure > Header. |
+| 22 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `fragment`, `footer` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: first step of `loadLazy()` (`loadHeader()`, not awaited) → `loadBlock()` → `decorate()` |
