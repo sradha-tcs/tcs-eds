@@ -2,6 +2,18 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
+
+- **`styles/global.css`** regenerated from the nine Figma V2 variable collections
+  (260 variables, 506 mode values; 475 implemented, 31 not CSS values or unresolved) in
+  17 numbered sections. 288 custom properties (was 152): none removed, old names kept
+  (section 17 aliases). Intended visible changes: Dark Surface/Panel Blue/950 (was Grey 900),
+  `--spacing-large` 20/40/40px (no consumers), Heading 5 tablet 22/26px, -0.2px.
+- **`styles/block-options.css`**: header maps the "Additional Properties" worksheet;
+  `--animation-easing` uses `--motion-easing-standard` (same value). "Slide In" not
+  implemented (no definition, no model option).
+- `css-design-system.md` updated.
+
 ## 2026-12-28: Header and Footer insertable in sections (verified on branch `feature/structure-blocks-in-sections` from `tcs-eds` `5552fc6`)
 
 - **`header`, `footer`** (TCS Structure) are allowed in `section` and `columns-container`

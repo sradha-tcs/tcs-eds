@@ -4,12 +4,23 @@
  * as a block class (field names start with classes_), so the block's own
  * content and JS are untouched.
  *
- *   Anchor ID      anchor-*        scripts.js sets it as the block id
- *   Hide block     .hide-block     hidden on the page, faded in the editor
- *   Animation      .animate-*      scripts.js runs it when the block scrolls into view
- *   Padding/Margin .padding-{side}-{token}, .margin-{side}-{token}
- *                  {token} is the style guide spacing scale (--space-* in global.css).
- *                  *-default adds nothing, so the block keeps its own spacing.
+ * Mapping to the "Additional Properties" worksheet:
+ *   Anchor ID         text field     anchor-*        scripts.js sets it as the block id;
+ *                                                    scroll-margin keeps it clear of the header
+ *   Hide Block        checkbox (No)  .hide-block     hidden on the page, faded in the editor
+ *   Animation Type    dropdown       .animate-*      scripts.js runs it when the block scrolls
+ *                                                    into view; motion tokens from global.css
+ *   Padding Left / Right / Top / Bottom
+ *   Margin Left / Right / Top / Bottom
+ *                     dropdowns      .padding-{side}-{N}, .margin-{side}-{N}
+ *                     "As per style guide": N is the Figma spacing scale Space/N
+ *                     (--space-N in global.css, section 05). *-default adds nothing,
+ *                     so the block keeps its own spacing. Values are the same in
+ *                     every breakpoint (the worksheet defines no responsive values).
+ *
+ * Not implemented, needs design and authoring approval (no CSS without a model option):
+ *   "Slide In" (worksheet) has no definition and no model option.
+ * Kept although not in the worksheet: "Scale In" (existing authored content may use it).
  *
  * Unlayered and imported after global.css. Spacing and hide use !important
  * on purpose: an option the author picked must win over any block's own CSS.
@@ -31,8 +42,8 @@
 
 /* Animation: classes added by scripts.js (setupBlockAnimation) */
 .block.animate-ready {
-  --animation-duration: 600ms;
-  --animation-easing: cubic-bezier(0.2, 0, 0, 1);
+  --animation-duration: 600ms; /* keep in sync with ANIMATION_DURATION_MS in scripts/scripts.js */
+  --animation-easing: var(--motion-easing-standard);
   --animation-fade-distance: var(--space-800);
   --animation-slide-distance: 100%;
   --animation-scale: 0.9;
