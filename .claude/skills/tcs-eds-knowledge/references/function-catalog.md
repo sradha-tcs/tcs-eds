@@ -2723,7 +2723,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-structure/footer/footer.js`
 
-Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`). Last commit: af054e8 2026-12-26 (+ uncommitted changes).
+Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`). Last commit: 87a72c7 2026-12-28.
 
 ### decorate (footer.js) <a id="blocks-tcs-structure-footer-footer-js-decorate"></a>
 
@@ -2748,11 +2748,11 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadFooter() |
 | 19 | Known limitations | A Footer inside a fragment (footer page, Fragment block, modal) renders nothing. |
-| 20 | Last verified revision | af054e8 2026-12-26 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ## `blocks/tcs-structure/header/header.js`
 
-Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`). Last commit: 68fbcff 2026-12-27 (+ uncommitted changes).
+Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`). Last commit: 87a72c7 2026-12-28.
 
 ### closeOnEscape (header.js) <a id="blocks-tcs-structure-header-header-js-closeonescape"></a>
 
@@ -2777,7 +2777,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:113`: `window.addEventListener('keydown', closeOnEscape);` |
 | 19 | Known limitations | Acts on the nav that contains the focus, else `#nav`; does nothing if neither exists. |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### closeOnFocusLost (header.js) <a id="blocks-tcs-structure-header-header-js-closeonfocuslost"></a>
 
@@ -2802,7 +2802,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:115`: `nav.addEventListener('focusout', closeOnFocusLost);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### openOnKeydown (header.js) <a id="blocks-tcs-structure-header-header-js-openonkeydown"></a>
 
@@ -2827,7 +2827,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:61`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### focusNavSection (header.js) <a id="blocks-tcs-structure-header-header-js-focusnavsection"></a>
 
@@ -2852,7 +2852,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:99`: `drop.addEventListener('focus', focusNavSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### toggleAllNavSections (header.js) <a id="blocks-tcs-structure-header-header-js-toggleallnavsections"></a>
 
@@ -2877,7 +2877,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:23`: `toggleAllNavSections(navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### toggleMenu (header.js) <a id="blocks-tcs-structure-header-header-js-togglemenu"></a>
 
@@ -2902,7 +2902,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:27`: `toggleMenu(nav, navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ### decorate (header.js) <a id="blocks-tcs-structure-header-header-js-decorate"></a>
 
@@ -2927,7 +2927,7 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadHeader() |
 | 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number. |
-| 20 | Last verified revision | 68fbcff 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 87a72c7 2026-12-28 |
 
 ## Build-time (Node only, not served)
 

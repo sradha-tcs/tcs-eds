@@ -1,33 +1,40 @@
 /*
- * global.css: TCS.com global design system
+ * global.css: TCS.com global design system (TCS Design System V2)
  *
- * Source of truth: Figma "TCS Design System V2" (file SEMTwPjjpp6tDJihN9Majl).
- *   Breakpoints 2:80 · Color 2:67 · Spacing 2:76 · Typography 2:72
- *   Buttons component set 1:621 · Link Button component set 1:791
- * Values are taken from the bound Figma variables, not the written labels.
+ * Source of truth: Figma "TCS Design System V2" (file SEMTwPjjpp6tDJihN9Majl),
+ * the nine local variable collections, read with the Figma Variables API:
+ *   Breakpoints 7871:18679 · Breakpoints Primitives 2:51 · Color Primitives 2:4
+ *   Color roles 2:25 · Padding & spacing 6:52 · Sizing 7803:903 · Spacing 2:40
+ *   Typography 2:827 · Typography Primitives 8996:17477
+ * Token values are generated from that data; each declaration names its Figma
+ * variable. The full Figma-to-CSS mapping is in the design token inventory.
  *
- * Token status markers:
- *   [figma]       value comes directly from a Figma variable
- *   [derived]     calculated from Figma values (e.g. 1280 = 1440 - 2 x 80)
- *   [placeholder] not defined in Figma; needs UI team confirmation
+ * Three token levels:
+ *   primitive  raw Figma values (colours, spacing, type scale, sizing)
+ *   semantic   the purpose of a value (text, surface, spacing, text styles);
+ *              references a primitive wherever Figma aliases one
+ *   component  values Figma defines for one component (carousel, footer, ...)
+ * Blocks use semantic and component tokens; primitives only when no role fits.
  *
- * Loaded in the "global" cascade layer (see styles/styles.css). Every unlayered
- * rule, including all block CSS, overrides this file, so blocks never have to
- * fight global specificity.
+ * Token status markers in comments:
+ *   Figma: <variable>  value comes from that Figma variable
+ *   [extension]        not a Figma variable; engineering value kept for
+ *                      compatibility or behaviour (documented in place)
  *
- * Units: all lengths are rem (1rem = 16px at the browser default), so layout,
- * spacing and type scale with the user's font-size setting and zoom. Pixel
- * values in comments are references at the 16px default.
+ * Modes: Mobile is the default (:root); Tablet from 37.5rem (600px) and
+ * Desktop from 75rem (1200px) override only what changes (section 15). Colour
+ * roles: Light is the default; Dark is opt-in (.theme-dark, section 02).
  *
- * Breakpoints [figma]: mobile 0-599px, tablet 600-1199px, desktop >= 1200px,
- * written as rem in media queries: 37.5rem (600px) and 75rem (1200px).
- * In media queries rem is always the browser default size (never the page's
- * html font-size), so breakpoints also follow the user's font-size setting.
- * CSS custom properties can't be used inside media queries, so the
- * breakpoint values are written literally in the @media rules below.
+ * Loaded in the "global" cascade layer (styles/styles.css): every unlayered
+ * rule, including all block CSS, overrides this file.
+ *
+ * Units: lengths are rem (1rem = 16px at the browser default) so layout,
+ * spacing and type follow the user's font-size setting and zoom; pixel values
+ * in comments are references at 16px. Media queries are written with literal
+ * rem values (custom properties can't be used in @media).
  */
 
-/* Inter metric-matched fallback, prevents layout shift while Inter loads */
+/* Inter metric-matched fallback, prevents layout shift while Inter loads [extension] */
 @font-face {
   font-family: inter-fallback;
   src: local('Arial');
@@ -37,208 +44,265 @@
   line-gap-override: 0%;
 }
 
-/* =========================================================================
-   1. Primitive tokens: raw values. Prefer the semantic tokens in section 2.
-   ========================================================================= */
 :root {
-  /* Colour primitives [figma] — 5 blues, 5 yellows, 10 monochromes */
-  --color-blue-025: #edf3fa;
-  --color-blue-200: #a7c8f1;
-  --color-blue-400: #6196d6;
-  --color-blue-600: #1853a0;
-  --color-blue-950: #0a2132;
-  --color-yellow-100: #fcf4e0;
-  --color-yellow-300: #f5dfa2;
-  --color-yellow-500: #e8b931;
-  --color-yellow-700: #a6801b;
-  --color-yellow-900: #685316;
-  --color-black: #0c0c0c;
-  --color-grey-900: #242424;
-  --color-grey-800: #383838;
-  --color-grey-700: #525252;
-  --color-grey-600: #626262;
-  --color-grey-400: #949494;
-  --color-grey-200: #cdcdcd;
-  --color-grey-100: #e6e6e6;
-  --color-grey-050: #f5f5f5;
-  --color-white: #fff;
-
-  /* Space primitives [figma] — fixed values shared by all device modes */
-  --space-0: 0;
-  --space-100: 0.25rem; /* 4px */
-  --space-200: 0.5rem; /* 8px */
-  --space-300: 0.75rem; /* 12px */
-  --space-400: 1rem; /* 16px */
-  --space-500: 1.25rem; /* 20px */
-  --space-600: 1.5rem; /* 24px */
-  --space-800: 2rem; /* 32px */
-  --space-1000: 2.5rem; /* 40px */
-  --space-1200: 3rem; /* 48px */
-  --space-1600: 4rem; /* 64px */
-  --space-2000: 5rem; /* 80px */
-  --space-2400: 6rem; /* 96px */
-  --space-3000: 7.5rem; /* 120px */
-  --space-4000: 10rem; /* 160px */
-  --space-5000: 12.5rem; /* 200px */
-  --space-6000: 15rem; /* 240px */
-
-  /* Negative space [figma] — intentional overlap only, never padding */
-  --space-negative-100: -0.25rem;
-  --space-negative-200: -0.5rem;
-  --space-negative-300: -0.75rem;
-  --space-negative-400: -1rem;
-  --space-negative-600: -1.5rem;
-
-  /* Radius [figma: Sizing collection, not part of the linked style guide] */
-  --radius-s: 0.25rem;
-  --radius-m: 0.5rem;
-  --radius-l: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-full: 624.9375rem;
-
-  /* Border width [figma: Sizing collection] */
-  --border-width-100: 0.0625rem;
-  --border-width-200: 0.125rem;
-  --border-width-300: 0.1875rem;
-  --border-width-500: 0.3125rem;
-
-  /* Icon size [figma: Sizing collection] */
-  --icon-size-s: 1.5rem; /* 24px */
-  --icon-size-m: 2rem; /* 32px */
-  --icon-size-l: 2.5rem; /* 40px */
+  /* =======================================================================
+     01. Color Primitives [Figma: Color Primitives 2:4]
+     ======================================================================= */
+  --color-white: #fff; /* Figma: Monochrome/White */
+  --color-grey-050: #f5f5f5; /* Figma: Monochrome/Grey 050 */
+  --color-grey-100: #e6e6e6; /* Figma: Monochrome/Grey 100 */
+  --color-grey-200: #cdcdcd; /* Figma: Monochrome/Grey 200 */
+  --color-grey-400: #949494; /* Figma: Monochrome/Grey 400 */
+  --color-grey-600: #626262; /* Figma: Monochrome/Grey 600 */
+  --color-grey-700: #525252; /* Figma: Monochrome/Grey 700 */
+  --color-grey-800: #383838; /* Figma: Monochrome/Grey 800 */
+  --color-grey-900: #242424; /* Figma: Monochrome/Grey 900 */
+  --color-black: #0c0c0c; /* Figma: Monochrome/Black */
+  --color-blue-025: #edf3fa; /* Figma: Blue/025 */
+  --color-blue-200: #a7c8f1; /* Figma: Blue/200 */
+  --color-blue-400: #6196d6; /* Figma: Blue/400 */
+  --color-blue-600: #1853a0; /* Figma: Blue/600 */
+  --color-blue-950: #0a2132; /* Figma: Blue/950 */
+  --color-yellow-100: #fcf4e0; /* Figma: Yellow/100 */
+  --color-yellow-300: #f5dfa2; /* Figma: Yellow/300 */
+  --color-yellow-500: #e8b931; /* Figma: Yellow/500 */
+  --color-yellow-700: #a6801b; /* Figma: Yellow/700 */
+  --color-yellow-900: #685316; /* Figma: Yellow/900 */
+  --color-teal-pastel: #b8efe4; /* Figma: Teal/Pastel */
 
   /* =======================================================================
-     2. Semantic tokens: use these in blocks.
+     02. Semantic Color Roles [Figma: Color roles 2:25, mode Light]
+     Dark mode values: .theme-dark below. References are Figma aliases.
      ======================================================================= */
+  --color-surface-canvas: var(--color-grey-050); /* Figma: Surface/Canvas */
+  --color-surface-panel: var(--color-white); /* Figma: Surface/Panel */
+  --color-text-primary: var(--color-black); /* Figma: Text/Primary */
+  --color-text-secondary: var(--color-grey-600); /* Figma: Text/Secondary */
+  --color-border-subtle: var(--color-grey-100); /* Figma: Border/Subtle */
+  --color-border-strong: var(--color-grey-600); /* Figma: Border/Strong */
+  --color-action-primary: var(--color-blue-600); /* Figma: Action/Primary */
+  --color-action-hover: var(--color-blue-950); /* Figma: Action/Hover */
+  --color-action-pressed: var(--color-black); /* Figma: Action/Pressed */
+  --color-action-on-primary: var(--color-white); /* Figma: Action/On-primary */
+  --color-focus-ring: var(--color-blue-600); /* Figma: Focus/Ring */
+  --color-status-success: var(--color-blue-600); /* Figma: Status/Success */
+  --color-status-warning: var(--color-yellow-900); /* Figma: Status/Warning */
+  --color-status-error: var(--color-grey-900); /* Figma: Status/Error */
+  --color-surface-image-overlay: rgb(255 255 255 / 80%); /* Figma: Surface/Hero image overlay; no primitive alias in Figma */
+  --color-text-hero-accent: var(--color-blue-950); /* Figma: Text/Hero accent */
+  --color-border-default: var(--color-grey-100); /* Figma: Border/Default/Default */
+  --color-text-testimonial-quote: var(--color-blue-600); /* Figma: Text/Testimonial quote */
+  --color-text-on-media: var(--color-white); /* Figma: Text/On media */
+  --color-surface-media-metadata: var(--color-grey-900); /* Figma: Surface/Media metadata */
+  --color-text-section-supporting: var(--color-grey-700); /* Figma: Text/Section supporting */
+  --color-icon-muted: var(--color-grey-600); /* Figma: Icon/Muted */
+  --color-text-statistic-accent: var(--color-blue-600); /* Figma: Text/Statistic accent */
+  --color-surface-presentation: #dfe8f3; /* Figma: Surface/Presentation; no primitive alias in Figma */
+  --color-media-protection-tint: rgb(0 0 0 / 60%); /* Figma: Media/Protection tint; no primitive alias in Figma */
 
-  /* Colour roles, Light mode [figma: Color roles] */
-  --color-surface-canvas: var(--color-grey-050);
-  --color-surface-panel: var(--color-white);
-  --color-text-primary: var(--color-black);
-  --color-text-secondary: var(--color-grey-600);
-  --color-border-subtle: var(--color-grey-100);
-  --color-border-strong: var(--color-grey-600);
-  --color-action-primary: var(--color-blue-600);
-  --color-action-hover: var(--color-blue-950);
-  --color-action-pressed: var(--color-black);
-  --color-action-on-primary: var(--color-white);
-  --color-focus-ring: var(--color-blue-600);
-  --color-status-success: var(--color-blue-600);
-  --color-status-warning: var(--color-yellow-900);
-  --color-status-error: var(--color-grey-900); /* palette has no red/green: pair status colours with text or icons */
+  /* Component colour roles [Figma: Color roles 2:25, mode Light] */
+  --footer-pill-background: rgb(255 255 255 / 40%); /* Figma: Surface/Footer pill; no primitive alias in Figma */
+  --ai-pillars-section-background: rgb(255 255 255 / 80%); /* Figma: Surface/AI Pillars section; no primitive alias in Figma */
+  --ai-pillars-canvas-background: var(--color-white); /* Figma: Surface/AI Pillars canvas */
+  --ai-pillars-chip-background: rgb(255 255 255 / 15%); /* Figma: Surface/AI Pillars chip; no primitive alias in Figma */
+  --ai-pillars-outline-color: var(--color-grey-600); /* Figma: Border/AI Pillars outline */
+  --ai-pillars-accent-color: var(--color-blue-600); /* Figma: Accent/AI Pillars */
+  --ai-pillars-neutral-white: var(--color-white); /* Figma: AI Pillars/Neutral/White */
+  --ai-pillars-icon-on-brand: var(--color-white); /* Figma: AI Pillars/Icon/Brand/On Brand */
+  --form-legacy-brand-background: #1853a0; /* Figma: Form/Legacy/Background/Brand/Default; no primitive alias in Figma */
+  --autonomy-panel-background: var(--color-white); /* Figma: Surface/Autonomy panel */
+  --autonomy-canvas-background: rgb(255 255 255 / 80%); /* Figma: Surface/Autonomy canvas; no primitive alias in Figma */
+  --autonomy-outline-color: var(--color-grey-600); /* Figma: Border/Autonomy outline */
+  --careers-photo-backing: var(--color-black); /* Figma: Surface/Careers photo backing */
+  --prompt-bar-close-icon-color: var(--color-white); /* Figma: Prompt bar/Close icon */
+  --prompt-bar-microphone-icon-color: var(--color-grey-600); /* Figma: Prompt bar/Microphone icon */
 
-  /* Brand aliases */
-  --color-primary: var(--color-action-primary); /* [figma] Blue 600 */
-  --color-secondary: var(--color-blue-950); /* [placeholder] Figma defines no "secondary brand" role */
-  --color-accent: var(--color-yellow-500); /* [placeholder] yellow palette exists, accent role not assigned */
-  --color-accent-subtle: var(--color-yellow-100); /* [placeholder] */
+  /* =======================================================================
+     03. Typography Primitives [Figma: Typography Primitives 8996:17477]
+     Font style names (Style/*) are not CSS values: use font-style: italic
+     with the matching weight.
+     ======================================================================= */
+  --font-family-sans: inter, inter-fallback, arial, sans-serif; /* Figma: Family/Family Sans; Figma "Inter"; fallbacks added (metric-matched inter-fallback, then system fonts) */
+  --font-size-scale-0: 0.5rem; /* 8px; Figma: Size/Scale 0 */
+  --font-size-scale-1: 0.75rem; /* 12px; Figma: Size/Scale 1 */
+  --font-size-scale-2: 0.875rem; /* 14px; Figma: Size/Scale 2 */
+  --font-size-scale-3: 1rem; /* 16px; Figma: Size/Scale 3 */
+  --font-size-scale-4: 1.125rem; /* 18px; Figma: Size/Scale 4 */
+  --font-size-scale-5: 1.25rem; /* 20px; Figma: Size/Scale 5 */
+  --font-size-scale-6: 1.5rem; /* 24px; Figma: Size/Scale 6 */
+  --font-size-scale-7: 1.75rem; /* 28px; Figma: Size/Scale 7 */
+  --font-size-scale-8: 2rem; /* 32px; Figma: Size/Scale 8 */
+  --font-size-scale-9: 2.25rem; /* 36px; Figma: Size/Scale 9 */
+  --font-size-scale-10: 2.5rem; /* 40px; Figma: Size/Scale 10 */
+  --font-size-scale-11: 2.75rem; /* 44px; Figma: Size/Scale 11 */
+  --font-size-scale-12: 3rem; /* 48px; Figma: Size/Scale 12 */
+  --font-size-scale-13: 3.125rem; /* 50px; Figma: Size/Scale 13 */
+  --font-size-scale-14: 3.25rem; /* 52px; Figma: Size/Scale 14 */
+  --font-size-scale-15: 4rem; /* 64px; Figma: Size/Scale 15 */
+  --font-size-scale-16: 5rem; /* 80px; Figma: Size/Scale 16 */
+  --font-size-scale-17: 6rem; /* 96px; Figma: Size/Scale 17 */
+  --font-size-scale-18: 7.5rem; /* 120px; Figma: Size/Scale 18 */
+  --font-weight-thin: 100; /* Figma: Weight/Weight Thin */
+  --font-weight-extra-light: 200; /* Figma: Weight/Weight Extra Light */
+  --font-weight-light: 300; /* Figma: Weight/Weight Light */
+  --font-weight-regular: 400; /* Figma: Weight/Weight Regular */
+  --font-weight-medium: 500; /* Figma: Weight/Weight Medium */
+  --font-weight-semibold: 600; /* Figma: Weight/Weight Semibold */
+  --font-weight-bold: 700; /* Figma: Weight/Weight Bold */
+  --font-weight-extra-bold: 800; /* Figma: Weight/Weight Extra Bold */
+  --font-weight-black: 900; /* Figma: Weight/Weight Black */
+  --font-family-mono: ui-monospace, 'SFMono-Regular', menlo, consolas, monospace; /* [extension] code samples */
 
-  /* Backgrounds [figma: page examples use Surface/Panel for the page] */
-  --color-background-page: var(--color-surface-panel);
-  --color-background-alt: var(--color-surface-canvas);
+  /* =======================================================================
+     04. Semantic Typography [Figma: Typography 2:827, mode Mobile]
+     Sizes reference the type scale where the value matches (Figma itself
+     has no alias). Line heights are unitless ratios: Figma line height /
+     font size of the same mode, so they scale with the text. Letter spacing
+     is em when Figma keeps the ratio in every mode, otherwise the exact
+     Figma value per mode.
+     ======================================================================= */
+  --font-size-display-1: var(--font-size-scale-11); /* Figma: Typography/Size/Display 1 */
+  --font-family-heading: var(--font-family-sans); /* Figma: Display/Display 1/Font family (+7) */
+  --font-weight-display-1: var(--font-weight-medium); /* Figma: Display/Display 1/Font weight */
+  --line-height-display-1: 1.2; /* Figma: Display/Display 1/Line height */
+  --letter-spacing-display-1: -0.0625rem; /* -1px; Figma: Display/Display 1/Letter spacing */
+  --font-size-display-2: var(--font-size-scale-8); /* Figma: Typography/Size/Display 2 */
+  --font-weight-display-2: var(--font-weight-medium); /* Figma: Display/Display 2/Font weight */
+  --line-height-display-2: 1.2; /* Figma: Display/Display 2/Line height */
+  --letter-spacing-display-2: -0.0625rem; /* -1px; Figma: Display/Display 2/Letter spacing */
+  --font-size-display-3: var(--font-size-scale-6); /* Figma: Typography/Size/Display 3 */
+  --font-weight-display-3: var(--font-weight-medium); /* Figma: Display/Display 3/Font weight */
+  --line-height-display-3: 1.2; /* Figma: Display/Display 3/Line height */
+  --letter-spacing-display-3: -0.0625rem; /* -1px; Figma: Display/Display 3/Letter spacing */
+  --font-size-heading-1: var(--font-size-scale-8); /* Figma: Heading/Heading 1/Font size */
+  --font-weight-heading-1: var(--font-weight-semibold); /* Figma: Heading/Heading 1/Font weight */
+  --line-height-heading-1: 1.2; /* Figma: Heading/Heading 1/Line height */
+  --letter-spacing-heading-1: -0.03em; /* Figma: Heading/Heading 1/Letter spacing */
+  --font-size-heading-2: var(--font-size-scale-7); /* Figma: Heading/Heading 2/Font size */
+  --font-weight-heading-2: var(--font-weight-semibold); /* Figma: Heading/Heading 2/Font weight */
+  --line-height-heading-2: 1.2; /* Figma: Heading/Heading 2/Line height */
+  --letter-spacing-heading-2: -0.025em; /* Figma: Heading/Heading 2/Letter spacing */
+  --font-size-heading-3: var(--font-size-scale-6); /* Figma: Heading/Heading 3/Font size */
+  --font-weight-heading-3: var(--font-weight-semibold); /* Figma: Heading/Heading 3/Font weight */
+  --line-height-heading-3: 1.2; /* Figma: Heading/Heading 3/Line height */
+  --letter-spacing-heading-3: -0.02em; /* Figma: Heading/Heading 3/Letter spacing */
+  --font-size-heading-4: var(--font-size-scale-5); /* Figma: Heading/Heading 4/Font size */
+  --font-weight-heading-4: var(--font-weight-semibold); /* Figma: Heading/Heading 4/Font weight */
+  --line-height-heading-4: 1.2; /* Figma: Heading/Heading 4/Line height */
+  --letter-spacing-heading-4: -0.015em; /* Figma: Heading/Heading 4/Letter spacing */
+  --font-size-heading-5: var(--font-size-scale-4); /* Figma: Heading/Heading 5/Font size */
+  --font-weight-heading-5: var(--font-weight-semibold); /* Figma: Heading/Heading 5/Font weight */
+  --line-height-heading-5: 1.2; /* Figma: Heading/Heading 5/Line height */
+  --letter-spacing-heading-5: -0.01em; /* Figma: Heading/Heading 5/Letter spacing */
+  --font-size-body-1: var(--font-size-scale-4); /* Figma: Body/Body 1/Font size */
+  --font-family-body: var(--font-family-sans); /* Figma: Body/Body 1/Font family (+3) */
+  --font-weight-body-1: var(--font-weight-medium); /* Figma: Body/Body 1/Font weight */
+  --line-height-body-1: 1.4; /* Figma: Body/Body 1/Line height */
+  --letter-spacing-body-1: 0; /* Figma: Body/Body 1/Letter spacing */
+  --font-size-body-2: var(--font-size-scale-3); /* Figma: Body/Body 2/Font size */
+  --font-weight-body-2: var(--font-weight-medium); /* Figma: Body/Body 2/Font weight */
+  --line-height-body-2: 1.375; /* Figma: Body/Body 2/Line height */
+  --letter-spacing-body-2: -0.005em; /* Figma: Body/Body 2/Letter spacing */
+  --font-size-body-3: var(--font-size-scale-2); /* Figma: Body/Body 3/Font size */
+  --font-weight-body-3: var(--font-weight-medium); /* Figma: Body/Body 3/Font weight */
+  --line-height-body-3: 1.6; /* Figma: Body/Body 3/Line height */
+  --letter-spacing-body-3: 0.01em; /* Figma: Body/Body 3/Letter spacing */
+  --font-size-label-1: var(--font-size-scale-3); /* Figma: Label/Label 1/Font size */
+  --font-weight-label-1: var(--font-weight-medium); /* Figma: Label/Label 1/Font weight */
+  --line-height-label-1: 1.4; /* Figma: Label/Label 1/Line height */
+  --letter-spacing-label-1: 0; /* Figma: Label/Label 1/Letter spacing */
 
-  /* Scrim over section background images [figma: Color roles, Surface/Hero image overlay] */
-  --color-surface-image-overlay: rgb(255 255 255 / 80%);
+  /* =======================================================================
+     05. Spacing Primitives [Figma: Spacing 2:40]
+     Negative space is for intentional overlap only, never padding.
+     ======================================================================= */
+  --space-0: 0; /* Figma: Space/0 */
+  --space-100: 0.25rem; /* 4px; Figma: Space/100 */
+  --space-200: 0.5rem; /* 8px; Figma: Space/200 */
+  --space-300: 0.75rem; /* 12px; Figma: Space/300 */
+  --space-400: 1rem; /* 16px; Figma: Space/400 */
+  --space-500: 1.25rem; /* 20px; Figma: Space/500 */
+  --space-600: 1.5rem; /* 24px; Figma: Space/600 */
+  --space-800: 2rem; /* 32px; Figma: Space/800 */
+  --space-1000: 2.5rem; /* 40px; Figma: Space/1000 */
+  --space-1200: 3rem; /* 48px; Figma: Space/1200 */
+  --space-1600: 4rem; /* 64px; Figma: Space/1600 */
+  --space-2000: 5rem; /* 80px; Figma: Space/2000 */
+  --space-2400: 6rem; /* 96px; Figma: Space/2400 */
+  --space-3000: 7.5rem; /* 120px; Figma: Space/3000 */
+  --space-4000: 10rem; /* 160px; Figma: Space/4000 */
+  --space-5000: 12.5rem; /* 200px; Figma: Space/5000 */
+  --space-6000: 15rem; /* 240px; Figma: Space/6000 */
+  --space-negative-100: -0.25rem; /* -4px; Figma: Space/Negative 100 */
+  --space-negative-200: -0.5rem; /* -8px; Figma: Space/Negative 200 */
+  --space-negative-300: -0.75rem; /* -12px; Figma: Space/Negative 300 */
+  --space-negative-400: -1rem; /* -16px; Figma: Space/Negative 400 */
+  --space-negative-600: -1.5rem; /* -24px; Figma: Space/Negative 600 */
 
-  /* Section shape [placeholder: Figma has radius tokens, no section role; xl = 24px] */
-  --section-border-radius: var(--radius-xl);
+  /* =======================================================================
+     06. Semantic Spacing [Figma: Padding & spacing 6:52, mode Mobile]
+     ======================================================================= */
+  --spacing-xlarge: var(--space-2000); /* Figma: XLarge-Spacing */
+  --spacing-large: var(--space-500); /* Figma: Large-Spacing */
+  --spacing-medium: var(--space-600); /* Figma: Medium-Spacing */
+  --spacing-small: var(--space-400); /* Figma: Small-Spacing */
+  --spacing-xsmall: var(--space-300); /* Figma: XSmall-Spacing */
 
-  /* Fixed header height for anchor targets; 0 on pages without a header (section 7) */
-  --sticky-header-offset: 0;
+  /* =======================================================================
+     07. Padding Tokens [Figma: Padding & spacing 6:52, mode Mobile]
+     LR = page gutter (inline), TB = section spacing (block).
+     ======================================================================= */
+  --padding-lr: var(--space-400); /* Figma: LR Padding */
+  --padding-tb: var(--space-1000); /* Figma: TB Padding */
 
-  /* Interactive states [figma: Buttons / Link Button components] */
-  --color-link: var(--color-text-primary);
-  --color-link-hover: var(--color-action-primary);
-  --color-link-pressed: var(--color-action-pressed);
-  --color-disabled-background: var(--color-border-subtle);
-  --color-disabled-text: var(--color-text-secondary);
-  --color-secondary-hover-background: var(--color-grey-100);
+  /* =======================================================================
+     08. Sizing Tokens [Figma: Sizing 7803:903]
+     ======================================================================= */
+  --radius-s: 0.25rem; /* 4px; Figma: Radius/S */
+  --radius-m: 0.5rem; /* 8px; Figma: Radius/M */
+  --radius-l: 1rem; /* 16px; Figma: Radius/L */
+  --radius-xl: 1.5rem; /* 24px; Figma: Radius/XL */
+  --radius-full: 624.9375rem; /* 9999px; Figma: Radius/Full */
+  --border-width-100: 0.0625rem; /* 1px; Figma: Border width/100 */
+  --border-width-200: 0.125rem; /* 2px; Figma: Border width/200 */
+  --border-width-300: 0.1875rem; /* 3px; Figma: Border width/300 */
+  --border-width-500: 0.3125rem; /* 5px; Figma: Border width/500 */
+  --icon-size-s: 1.5rem; /* 24px; Figma: Icon/S */
+  --icon-size-m: 2rem; /* 32px; Figma: Icon/M */
+  --icon-size-l: 2.5rem; /* 40px; Figma: Icon/L */
+  --blur-100: 0.25rem; /* 4px; Figma: Blur/100 */
+  --depth-0: 0; /* Figma: Depth/0 */
+  --depth-025: 0.0625rem; /* 1px; Figma: Depth/025 */
+  --depth-100: 0.25rem; /* 4px; Figma: Depth/100 */
+  --depth-200: 0.5rem; /* 8px; Figma: Depth/200 */
+  --depth-400: 1rem; /* 16px; Figma: Depth/400 */
+  --depth-800: 2rem; /* 32px; Figma: Depth/800 */
+  --depth-1200: 3rem; /* 48px; Figma: Depth/1200 */
+  --depth-negative-025: -0.0625rem; /* -1px; Figma: Depth/Negative 025 */
+  --depth-negative-100: -0.25rem; /* -4px; Figma: Depth/Negative 100 */
+  --depth-negative-200: -0.5rem; /* -8px; Figma: Depth/Negative 200 */
+  --depth-negative-400: -1rem; /* -16px; Figma: Depth/Negative 400 */
+  --depth-negative-800: -2rem; /* -32px; Figma: Depth/Negative 800 */
+  --depth-negative-1200: -3rem; /* -48px; Figma: Depth/Negative 1200 */
 
-  /* Focus [figma: 3px outside stroke] */
-  --focus-ring-width: var(--border-width-300);
-  --focus-ring-offset: 0;
-
-  /* Font families [figma: Inter for every text style] */
-  --font-family-primary: inter, inter-fallback, arial, sans-serif;
-  --font-family-heading: var(--font-family-primary);
-  --font-family-secondary: var(--font-family-primary); /* [placeholder] Figma defines only Inter */
-  --font-family-mono: ui-monospace, 'SFMono-Regular', menlo, consolas, monospace;
-
-  /* Font weights */
-  --font-weight-regular: 400; /* [derived] used by the Figma style metrics labels */
-  --font-weight-medium: 500; /* [figma] Display, Body, Label */
-  --font-weight-semibold: 600; /* [figma] Heading */
-  --font-weight-bold: 700; /* [placeholder] for <strong> */
-
-  /* Type scale: Mobile mode [figma]. Sizes in rem so text scales with user settings. */
-  --font-size-display-1: 2.75rem; /* 44px */
-  --font-size-display-2: 2rem; /* 32px */
-  --font-size-display-3: 1.5rem; /* 24px */
-  --font-size-heading-1: 2rem; /* 32px */
-  --font-size-heading-2: 1.75rem; /* 28px */
-  --font-size-heading-3: 1.5rem; /* 24px */
-  --font-size-heading-4: 1.25rem; /* 20px */
-  --font-size-heading-5: 1.125rem; /* 18px */
-  --font-size-heading-6: 1.125rem; /* [placeholder] no Heading 6 in Figma, matches mobile Heading 5 */
-  --font-size-body-1: 1.125rem; /* 18px, all modes */
-  --font-size-body-2: 1rem; /* 16px, all modes */
-  --font-size-body-3: 0.875rem; /* 14px, all modes */
-  --font-size-label-1: 1rem; /* 16px, all modes */
-
-  /* Line heights [figma, as ratios] */
-  --line-height-display: 1.2;
-  --line-height-heading: 1.2;
-  --line-height-body-1: 1.4;
-  --line-height-body-2: 1.375;
-  --line-height-body-3: 1.6;
-  --line-height-label-1: 1.4;
-
-  /* Letter spacing [figma, as em so it scales with size] */
-  --letter-spacing-display: -0.0625rem; /* -1px in every mode */
-  --letter-spacing-heading-1: -0.03em;
-  --letter-spacing-heading-2: -0.025em;
-  --letter-spacing-heading-3: -0.02em;
-  --letter-spacing-heading-4: -0.015em;
-  --letter-spacing-heading-5: -0.01em;
-  --letter-spacing-body-1: 0;
-  --letter-spacing-body-2: -0.005em;
-  --letter-spacing-body-3: 0.01em;
-  --letter-spacing-label-1: 0;
-
-  /* Responsive spacing aliases: Mobile mode [figma: Padding & spacing] */
-  --spacing-xsmall: var(--space-300); /* 12 */
-  --spacing-small: var(--space-400); /* 16 */
-  --spacing-medium: var(--space-600); /* 24 */
-  --spacing-large: var(--space-1000); /* 40 */
-  --spacing-xlarge: var(--space-2000); /* 80 */
-  --section-spacing: var(--space-1000); /* "TB Padding" 40 */
-  --component-gap: var(--spacing-small);
-
-  /*
-   * Layout widths and gutters: the single source for every container width.
-   * Gutter values are the Figma "LR Padding" aliases (16 / 24 / 80px).
-   */
-  --layout-fixed-max-width: 90rem; /* 1440px incl. gutters [figma] desktop "standard-width" frame */
-  --layout-content-max-width: 80rem; /* 1280px [derived] 1440 - 2 x 80; Figma "Header body text lockup/width" */
+  /* Layout widths [extension unless noted] */
+  --layout-fixed-max-width: 90rem; /* 1440px incl. gutters; the Figma desktop "standard-width" frame (not a variable) */
+  --layout-content-max-width: var(--header-lockup-width); /* 1280px; Figma: Header body text lockup/width */
   --layout-media-max-width: 120rem; /* 1920px, opt-in cap for media (.media-constrained) */
-  --layout-gutter-mobile: var(--space-400); /* 16px */
-  --layout-gutter-tablet: var(--space-600); /* 24px, from 600px */
-  --layout-gutter-desktop: var(--space-2000); /* 80px, from 1200px */
-  --layout-gutter: var(--layout-gutter-mobile);
 
-  /* Shadows [placeholder] Figma has depth offsets (Depth/100-1200) but no shadow styles */
+  /* Shadows [extension] built from the Figma Depth tokens; Figma has no shadow styles */
   --shadow-color: rgb(12 12 12 / 12%);
-  --shadow-s: 0 var(--space-100) var(--space-200) var(--shadow-color);
-  --shadow-m: 0 var(--space-200) var(--space-400) var(--shadow-color);
-  --shadow-l: 0 var(--space-400) var(--space-800) var(--shadow-color);
+  --shadow-s: 0 var(--depth-100) var(--depth-200) var(--shadow-color);
+  --shadow-m: 0 var(--depth-200) var(--depth-400) var(--shadow-color);
+  --shadow-l: 0 var(--depth-400) var(--depth-800) var(--shadow-color);
 
-  /* Motion [placeholder] not in Figma. Block CSS should always use these tokens. */
+  /* Motion [extension] not in Figma. Block CSS should always use these tokens. */
   --motion-duration-fast: 150ms;
   --motion-duration-base: 250ms;
   --motion-duration-slow: 400ms;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Z-index scale [placeholder] engineering convention */
+  /* Z-index scale [extension] engineering convention */
   --z-index-base: 0;
   --z-index-raised: 1;
   --z-index-dropdown: 100;
@@ -247,63 +311,92 @@
   --z-index-overlay: 400;
   --z-index-modal: 500;
   --z-index-toast: 600;
-}
 
-/* Tablet: 600-1199px [figma] */
-@media (width >= 37.5rem) {
-  :root {
-    --font-size-display-1: 4rem; /* 64 */
-    --font-size-display-2: 3.125rem; /* 50 */
-    --font-size-display-3: 2.25rem; /* 36 */
-    --font-size-heading-1: 2.5rem; /* 40 */
-    --font-size-heading-2: 2rem; /* 32 */
-    --font-size-heading-3: 1.75rem; /* 28 */
-    --font-size-heading-4: 1.5rem; /* 24 */
-    --font-size-heading-5: 1.375rem; /* 22 */
-    --spacing-medium: var(--space-1000); /* 40 */
-    --spacing-large: var(--space-2000); /* 80 */
-    --spacing-xlarge: var(--space-4000); /* 160 */
-    --layout-gutter: var(--layout-gutter-tablet);
-    --section-spacing: var(--space-2000); /* 80 */
-  }
-}
+  /* -----------------------------------------------------------------------
+     Component tokens (level 3)
+     Figma component values (Breakpoints 7871:18679, Padding & spacing 6:52,
+     Typography 2:827, Sizing 7803:903), mode Mobile. Boolean and text
+     variables (show / hide, layout names) are component behaviour, not CSS
+     values: the component applies them per breakpoint.
+     ----------------------------------------------------------------------- */
+  --card-tag-font-size: var(--font-size-scale-2); /* Figma: Label/Card Tag/Font size */
+  --form-font-weight: var(--font-weight-regular); /* Figma: Form/Weight/Regular */
+  --editorial-section-heading-line-height: 2.45rem; /* 39.2px; Figma: Editorial/Section heading/Line height */
+  --editorial-body-line-height: 2.1rem; /* 33.6px; Figma: Editorial/Body/Line height */
+  --editorial-body-letter-spacing: -0.0225rem; /* -0.36px; Figma: Editorial/Body/Letter spacing */
+  --statistic-label-line-height: 1.75rem; /* 28px; Figma: Statistic/Label/Line height */
+  --footer-top-inset: 3.5rem; /* 56px; Figma: Footer/Top inset */
+  --footer-heading-gap: 4rem; /* 64px; Figma: Footer/Heading gap */
+  --footer-prompt-max-width: 42.1875rem; /* 675px; Figma: Footer/Prompt max width */
+  --footer-prompt-controls-gap: 0.5rem; /* 8px; Figma: Footer/Prompt controls gap */
+  --form-grid-columns: 12; /* Figma: Grid/Form columns */
+  --header-lockup-width: 80rem; /* 1280px; Figma: Header body text lockup/width */
+  --header-lockup-text-min-width: 16rem; /* 256px; Figma: Header body text lockup/text min width */
+  --careers-content-max-width: 37.5rem; /* 600px; Figma: Careers/Content max width */
+  --careers-collage-min-width: 64rem; /* 1024px; Figma: Careers/Collage min width */
+  --columns-2-min-width: 18rem; /* 288px; Figma: 2-column-component-min-width */
+  --columns-3-min-width: 18rem; /* 288px; Figma: 3-column-component-min-width */
+  --carousel-gap: var(--space-400); /* Figma: Carousel/Gap */
+  --carousel-card-width-4: 23.125rem; /* 370px; Figma: Carousel/4-card-width */
+  --carousel-card-width-3: 21.4375rem; /* 343px; Figma: Carousel/3-card-width */
+  --text-image-overlap-overlap: -12.75rem; /* -204px; Figma: Text-Image-Overlap/overlap */
+  --text-image-overlap-lr: 0; /* Figma: Text-Image-Overlap/lr */
+  --text-image-overlap-top: 0; /* Figma: Text-Image-Overlap/top */
+  --text-image-overlap-bottom: 0.75rem; /* 12px; Figma: Text-Image-Overlap/bottom */
+  --text-image-overlap-image-inset: 0; /* Figma: Text-Image-Overlap/imageInset */
+  --text-image-overlap-image-height: 24.375rem; /* 390px; Figma: Text-Image-Overlap/imageHeight */
+  --text-image-overlap-quote-left: 0.75rem; /* 12px; Figma: Text-Image-Overlap/quoteLeft */
+  --text-image-overlap-quote-inset: 0.75rem; /* 12px; Figma: Text-Image-Overlap/quoteInset */
+  --text-image-overlap-card-bottom-clearance: 0; /* Figma: Text-Image-Overlap/cardBottomClearance */
+  --text-image-overlap-card-x: 1rem; /* 16px; Figma: Text-Image-Overlap/cardX */
+  --text-image-overlap-card-y: 1rem; /* 16px; Figma: Text-Image-Overlap/cardY */
+  --text-image-overlap-leading: 1.5625rem; /* 25px; Figma: Text-Image-Overlap/leading */
+  --text-image-overlap-attribution-clearance: 5.625rem; /* 90px; Figma: Text-Image-Overlap/attributionClearance */
+  --text-image-overlap-trailing: 1.5625rem; /* 25px; Figma: Text-Image-Overlap/trailing */
 
-/* Desktop: >= 1200px [figma] */
-@media (width >= 75rem) {
-  :root {
-    --font-size-display-1: 6rem; /* 96 */
-    --font-size-display-2: 4rem; /* 64 */
-    --font-size-display-3: 3rem; /* 48 */
-    --font-size-heading-1: 3rem; /* 48 */
-    --font-size-heading-2: 2.5rem; /* 40 */
-    --font-size-heading-3: 2rem; /* 32 */
-    --font-size-heading-4: 1.75rem; /* 28 */
-    --font-size-heading-5: 1.5rem; /* 24 */
-    --spacing-small: var(--space-600); /* 24 */
-    --spacing-xlarge: var(--space-5000); /* 200 */
-    --layout-gutter: var(--layout-gutter-desktop);
-    --section-spacing: var(--space-3000); /* 120 */
-  }
-}
+  /* Buttons [Figma: Button component set 1:621 uses these primitives] */
+  --button-gap: var(--space-200);
+  --button-padding-block: var(--space-300);
+  --button-padding-inline: var(--space-600);
+  --button-padding-inline-tertiary: var(--space-200);
+  --button-border-width: var(--border-width-100);
+  --button-radius: var(--radius-full);
 
-/* Reduced motion: motion tokens collapse so token-based animation stops */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --motion-duration-fast: 0ms;
-    --motion-duration-base: 0ms;
-    --motion-duration-slow: 0ms;
-  }
+  /* Focus [Figma: 3px outside stroke] */
+  --focus-ring-width: var(--border-width-300);
+  --focus-ring-offset: 0;
+
+  /* Sections [extension: Figma has radius tokens, no section role; XL = 24px] */
+  --section-border-radius: var(--radius-xl);
+
+  /* Fixed header height for anchor targets; 0 on pages without a header (section 13) */
+  --sticky-header-offset: 0;
+
+  /* =======================================================================
+     09. Breakpoint Documentation [Figma: Breakpoints Primitives 2:51]
+     Mobile 0-599px · Tablet 600-1199px · Desktop >= 1200px. Write media
+     queries mobile first with these literal values:
+       @media (width >= 37.5rem) { ... }   Tablet and up
+       @media (width >= 75rem) { ... }     Desktop
+     rem in a media query is always the browser default size (never the
+     page's html font-size), so breakpoints follow the user's text setting.
+     The per-mode component values of the Figma Breakpoints collection
+     (7871:18679) are the component tokens above.
+     ======================================================================= */
+  --breakpoint-mobile: 0; /* Figma: Mobile; reference only, @media uses the literal value */
+  --breakpoint-tablet: 37.5rem; /* 600px; Figma: Tablet; reference only, @media uses the literal value */
+  --breakpoint-desktop: 75rem; /* 1200px; Figma: Desktop; reference only, @media uses the literal value */
 }
 
 /*
- * Light mode roles [figma: Color roles, Light], the :root defaults restated so a
- * light element stays light inside a dark context (e.g. a fragment in a dark section).
- * Opt-in: add class "theme-light" (the TCS proxy section sets it for Style Mode).
+ * Light roles [Figma: Color roles 2:25, Light]: the defaults restated, so a light
+ * element stays light inside a dark context (e.g. a fragment in a dark section).
+ * Opt-in: class "theme-light" (the TCS proxy section sets it for Style Mode).
+ * Tokens that reference a role are redeclared too: var() resolves where declared.
  */
 .theme-light {
   --color-surface-canvas: var(--color-grey-050);
   --color-surface-panel: var(--color-white);
-  --color-surface-image-overlay: rgb(255 255 255 / 80%);
   --color-text-primary: var(--color-black);
   --color-text-secondary: var(--color-grey-600);
   --color-border-subtle: var(--color-grey-100);
@@ -316,6 +409,26 @@
   --color-status-success: var(--color-blue-600);
   --color-status-warning: var(--color-yellow-900);
   --color-status-error: var(--color-grey-900);
+  --footer-pill-background: rgb(255 255 255 / 40%);
+  --color-surface-image-overlay: rgb(255 255 255 / 80%);
+  --color-text-hero-accent: var(--color-blue-950);
+  --color-border-default: var(--color-grey-100);
+  --color-text-testimonial-quote: var(--color-blue-600);
+  --ai-pillars-section-background: rgb(255 255 255 / 80%);
+  --ai-pillars-canvas-background: var(--color-white);
+  --ai-pillars-outline-color: var(--color-grey-600);
+  --ai-pillars-accent-color: var(--color-blue-600);
+  --color-text-section-supporting: var(--color-grey-700);
+  --autonomy-panel-background: var(--color-white);
+  --autonomy-canvas-background: rgb(255 255 255 / 80%);
+  --autonomy-outline-color: var(--color-grey-600);
+  --color-icon-muted: var(--color-grey-600);
+  --color-text-statistic-accent: var(--color-blue-600);
+  --color-surface-presentation: #dfe8f3;
+  --careers-photo-backing: var(--color-black);
+  --prompt-bar-microphone-icon-color: var(--color-grey-600);
+
+  /* Tokens that reference a role, redeclared so they resolve to this theme */
   --color-primary: var(--color-action-primary);
   --color-background-page: var(--color-surface-panel);
   --color-background-alt: var(--color-surface-canvas);
@@ -324,22 +437,21 @@
   --color-link-pressed: var(--color-action-pressed);
   --color-disabled-background: var(--color-border-subtle);
   --color-disabled-text: var(--color-text-secondary);
-  --color-secondary-hover-background: var(--color-grey-100);
+  --color-secondary-hover-background: var(--color-grey-100); /* [extension] */
 
   background-color: var(--color-surface-panel);
   color: var(--color-text-primary);
 }
 
 /*
- * Dark mode roles [figma: Color roles, Dark]. Opt-in only, never automatic:
- * add class "theme-dark" to any element (the TCS proxy section sets it for
- * Style Mode), or set the section style "dark".
+ * Dark roles [Figma: Color roles 2:25, Dark]. Opt-in only, never automatic:
+ * class "theme-dark" on any element (the TCS proxy section sets it for Style
+ * Mode), or the section style "dark".
  */
 .theme-dark,
 main .section.dark {
   --color-surface-canvas: var(--color-blue-950);
-  --color-surface-panel: var(--color-grey-900);
-  --color-surface-image-overlay: rgb(34 35 41 / 80%);
+  --color-surface-panel: var(--color-blue-950);
   --color-text-primary: var(--color-white);
   --color-text-secondary: var(--color-grey-200);
   --color-border-subtle: var(--color-grey-800);
@@ -352,8 +464,26 @@ main .section.dark {
   --color-status-success: var(--color-blue-200);
   --color-status-warning: var(--color-yellow-300);
   --color-status-error: var(--color-white);
+  --footer-pill-background: rgb(255 255 255 / 26%);
+  --color-surface-image-overlay: rgb(34 35 41 / 80%);
+  --color-text-hero-accent: var(--color-blue-200);
+  --color-border-default: var(--color-grey-800);
+  --color-text-testimonial-quote: var(--color-blue-200);
+  --ai-pillars-section-background: var(--color-grey-900);
+  --ai-pillars-canvas-background: var(--color-blue-950);
+  --ai-pillars-outline-color: var(--color-grey-200);
+  --ai-pillars-accent-color: var(--color-blue-200);
+  --color-text-section-supporting: var(--color-grey-200);
+  --autonomy-panel-background: var(--color-blue-950);
+  --autonomy-canvas-background: var(--color-grey-900);
+  --autonomy-outline-color: var(--color-grey-200);
+  --color-icon-muted: var(--color-grey-200);
+  --color-text-statistic-accent: var(--color-blue-200);
+  --color-surface-presentation: #344c63;
+  --careers-photo-backing: var(--color-grey-900);
+  --prompt-bar-microphone-icon-color: var(--color-white);
 
-  /* Tokens that reference roles must be redeclared, var() resolves where declared */
+  /* Tokens that reference a role, redeclared so they resolve to this theme */
   --color-primary: var(--color-action-primary);
   --color-background-page: var(--color-surface-panel);
   --color-background-alt: var(--color-surface-canvas);
@@ -362,25 +492,41 @@ main .section.dark {
   --color-link-pressed: var(--color-action-pressed);
   --color-disabled-background: var(--color-border-subtle);
   --color-disabled-text: var(--color-text-secondary);
-  --color-secondary-hover-background: var(--color-grey-800); /* [placeholder] */
+  --color-secondary-hover-background: var(--color-grey-800); /* [extension] */
 
   background-color: var(--color-surface-canvas);
   color: var(--color-text-primary);
 }
 
 /* =========================================================================
-   3. Base typography
+   10. Global Reset
+   The browser reset is styles/default.css (cascade layer "default", below
+   this file). This file adds no reset of its own.
+   ========================================================================= */
+
+/* =========================================================================
+   11. Global Base Styles
    ========================================================================= */
 body {
   background-color: var(--color-background-page);
   color: var(--color-text-primary);
-  font-family: var(--font-family-primary);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-body-1);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-body-1);
   line-height: var(--line-height-body-1);
   letter-spacing: var(--letter-spacing-body-1);
 }
 
+/* Form controls take the page typography and colour (Figma defines no field styles) */
+:where(input, select, textarea, button) {
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+/* =========================================================================
+   12. Global Typography [Figma: Typography 2:827]
+   ========================================================================= */
 h1,
 h2,
 h3,
@@ -389,40 +535,51 @@ h5,
 h6 {
   margin-block: var(--spacing-medium) 0;
   font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-heading);
   scroll-margin-top: var(--space-1000);
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--font-size-heading-1);
+  font-weight: var(--font-weight-heading-1);
+  line-height: var(--line-height-heading-1);
   letter-spacing: var(--letter-spacing-heading-1);
 }
 
 h2 {
   font-size: var(--font-size-heading-2);
+  font-weight: var(--font-weight-heading-2);
+  line-height: var(--line-height-heading-2);
   letter-spacing: var(--letter-spacing-heading-2);
 }
 
 h3 {
   font-size: var(--font-size-heading-3);
+  font-weight: var(--font-weight-heading-3);
+  line-height: var(--line-height-heading-3);
   letter-spacing: var(--letter-spacing-heading-3);
 }
 
 h4 {
   font-size: var(--font-size-heading-4);
+  font-weight: var(--font-weight-heading-4);
+  line-height: var(--line-height-heading-4);
   letter-spacing: var(--letter-spacing-heading-4);
 }
 
 h5 {
   font-size: var(--font-size-heading-5);
+  font-weight: var(--font-weight-heading-5);
+  line-height: var(--line-height-heading-5);
   letter-spacing: var(--letter-spacing-heading-5);
 }
 
+/* Figma has no Heading 6: the Heading 5 style at the mobile size [extension] */
 h6 {
   font-size: var(--font-size-heading-6);
-  letter-spacing: var(--letter-spacing-heading-5);
+  font-weight: var(--font-weight-heading-5);
+  line-height: var(--line-height-heading-6);
+  letter-spacing: var(--letter-spacing-heading-6);
 }
 
 p,
@@ -457,7 +614,7 @@ small {
   letter-spacing: var(--letter-spacing-body-3);
 }
 
-/* [placeholder] Figma has no quote style; "Text/Testimonial quote" belongs to a block */
+/* [extension] Figma has no quote style; "Text/Testimonial quote" belongs to a block */
 blockquote {
   margin-inline: 0;
   padding-inline-start: var(--spacing-small);
@@ -479,166 +636,12 @@ pre {
 }
 
 /* =========================================================================
-   4. Links [figma: Link Button component]
-   ========================================================================= */
-a:any-link {
-  color: var(--color-link);
-  text-decoration: none;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: var(--border-width-100);
-}
-
-a:focus-visible {
-  border-radius: var(--radius-s);
-}
-
-/*
- * Links in page content are underlined: they share the body text colour, so
- * the underline is what identifies them (WCAG 1.4.1). Header and footer links
- * get their identification from context, so they're not underlined.
- */
-main a:any-link {
-  text-decoration-line: underline;
-}
-
-a:any-link:hover {
-  color: var(--color-link-hover);
-  text-decoration-line: underline;
-}
-
-a:any-link:active {
-  color: var(--color-link-pressed);
-}
-
-/* Visited links keep the default colour (Figma defines no visited state). */
-
-/* =========================================================================
-   5. Focus: visible for keyboard users only, never removed
-   ========================================================================= */
-:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-/* =========================================================================
-   6. Buttons [figma: Button component set]
-   Class-based only: authored links decorated by decorateButtons()
-   (a.button.primary / .secondary / .accent) and opt-in <button class="button">.
-   Plain <button> elements are never styled here.
-   ========================================================================= */
-p.button-wrapper {
-  margin-block: var(--spacing-small) 0;
-}
-
-a.button:any-link,
-button.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-200);
-  max-width: 100%;
-  margin: 0;
-  padding: var(--space-300) var(--space-600);
-  border: var(--border-width-100) solid transparent;
-  border-radius: var(--radius-full);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-label-1);
-  letter-spacing: var(--letter-spacing-label-1);
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--motion-duration-fast) var(--motion-easing-standard),
-    border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    color var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-/* Primary (accent = bold + italic in authoring; no separate Figma variant yet) */
-a.button.primary,
-a.button.accent,
-button.button.primary,
-button.button.accent {
-  border-color: var(--color-action-primary);
-  background-color: var(--color-action-primary);
-  color: var(--color-action-on-primary);
-}
-
-a.button.primary:hover,
-a.button.accent:hover,
-button.button.primary:hover,
-button.button.accent:hover {
-  background-color: var(--color-action-hover);
-  color: var(--color-action-on-primary);
-}
-
-a.button.primary:active,
-a.button.accent:active,
-button.button.primary:active,
-button.button.accent:active {
-  border-color: var(--color-action-pressed);
-  background-color: var(--color-action-pressed);
-}
-
-/* Primary uses a text-coloured ring, a blue ring would not show on a blue button */
-a.button.primary:focus-visible,
-a.button.accent:focus-visible,
-button.button.primary:focus-visible,
-button.button.accent:focus-visible {
-  outline-color: var(--color-text-primary);
-}
-
-/* Secondary */
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--color-border-strong);
-  background-color: var(--color-surface-canvas);
-  color: var(--color-text-primary);
-}
-
-a.button.secondary:hover,
-button.button.secondary:hover {
-  background-color: var(--color-secondary-hover-background);
-  color: var(--color-text-primary);
-}
-
-/* Tertiary */
-a.button.tertiary,
-button.button.tertiary {
-  padding-inline: var(--space-200);
-  border-color: transparent;
-  background-color: transparent;
-  color: var(--color-text-primary);
-}
-
-a.button.tertiary:hover,
-button.button.tertiary:hover {
-  color: var(--color-text-secondary);
-}
-
-/* Disabled (all variants) */
-a.button[aria-disabled='true'],
-button.button:disabled {
-  border-color: transparent;
-  background-color: var(--color-disabled-background);
-  color: var(--color-disabled-text);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-a.button.tertiary[aria-disabled='true'],
-button.button.tertiary:disabled {
-  background-color: transparent;
-}
-
-/* =========================================================================
-   7. Layout: EDS sections
+   13. Global Layout: EDS sections
    ========================================================================= */
 
 /* Undecorated sections (before scripts run): reserve space, avoid layout shift */
 main > div {
-  margin: var(--section-spacing) var(--layout-gutter);
+  margin: var(--padding-tb) var(--padding-lr);
 }
 
 /*
@@ -647,7 +650,7 @@ main > div {
  * margin in their own CSS: main > .section.hero-container:first-of-type.
  */
 main > .section {
-  margin: var(--section-spacing) 0;
+  margin: var(--padding-tb) 0;
 }
 
 /*
@@ -662,7 +665,7 @@ main > .section > div {
   width: 100%;
   max-width: var(--layout-fixed-max-width);
   margin-inline: auto;
-  padding-inline: var(--layout-gutter);
+  padding-inline: var(--padding-lr);
 }
 
 /* Full Width: no max-width, edge to edge (blocks handle their own inner spacing) */
@@ -674,7 +677,7 @@ main > .section.full-width > div {
 
 /* Full Width: default text keeps the gutter so it never touches the screen edge */
 main > .section.full-width > .default-content-wrapper {
-  padding-inline: var(--layout-gutter);
+  padding-inline: var(--padding-lr);
 }
 
 /*
@@ -687,7 +690,7 @@ main > .section.full-width > .default-content-wrapper {
   width: 100%;
   max-width: var(--layout-fixed-max-width);
   margin-inline: auto;
-  padding-inline: var(--layout-gutter);
+  padding-inline: var(--padding-lr);
 }
 
 .content-layout.full-width {
@@ -707,11 +710,11 @@ main > .section.highlight,
 main > .section.light,
 main > .section.dark {
   margin: 0;
-  padding-block: var(--section-spacing);
+  padding-block: var(--padding-tb);
   background-color: var(--color-background-alt);
 }
 
-/* Anchor targets clear the fixed header; 0 on pages without one (token in section 2) */
+/* Anchor targets clear the fixed header; 0 on pages without one (section 08) */
 :root:has(body > header .nav-wrapper) {
   --sticky-header-offset: var(--nav-height);
 }
@@ -720,10 +723,6 @@ main > .section.dark {
 main > .section.center > div {
   text-align: center;
 }
-
-/* =========================================================================
-   8. Media and icons
-   ========================================================================= */
 
 /*
  * Default media: never wider than its container, intrinsic aspect ratio kept
@@ -787,8 +786,258 @@ main img {
 }
 
 /* =========================================================================
-   9. Accessibility utilities
+   14. Interactive Elements
    ========================================================================= */
+
+/* Links [Figma: Link Button component set 1:791] */
+a:any-link {
+  color: var(--color-link);
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: var(--border-width-100);
+}
+
+a:focus-visible {
+  border-radius: var(--radius-s);
+}
+
+/*
+ * Links in page content are underlined: they share the body text colour, so
+ * the underline is what identifies them (WCAG 1.4.1). Header and footer links
+ * get their identification from context, so they're not underlined.
+ */
+main a:any-link {
+  text-decoration-line: underline;
+}
+
+a:any-link:hover {
+  color: var(--color-link-hover);
+  text-decoration-line: underline;
+}
+
+a:any-link:active {
+  color: var(--color-link-pressed);
+}
+
+/* Visited links keep the default colour (Figma defines no visited state). */
+
+/*
+ * Buttons [Figma: Button component set 1:621]
+ * Class-based only: authored links decorated by decorateButtons()
+ * (a.button.primary / .secondary / .accent) and opt-in <button class="button">.
+ * Plain <button> elements are never styled here.
+ */
+p.button-wrapper {
+  margin-block: var(--spacing-small) 0;
+}
+
+a.button:any-link,
+button.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  border: var(--button-border-width) solid transparent;
+  border-radius: var(--button-radius);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* Primary (accent = bold + italic in authoring; no separate Figma variant yet) */
+a.button.primary,
+a.button.accent,
+button.button.primary,
+button.button.accent {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+a.button.primary:hover,
+a.button.accent:hover,
+button.button.primary:hover,
+button.button.accent:hover {
+  background-color: var(--color-action-hover);
+  color: var(--color-action-on-primary);
+}
+
+a.button.primary:active,
+a.button.accent:active,
+button.button.primary:active,
+button.button.accent:active {
+  border-color: var(--color-action-pressed);
+  background-color: var(--color-action-pressed);
+}
+
+/* Primary uses a text-coloured ring, a blue ring would not show on a blue button */
+a.button.primary:focus-visible,
+a.button.accent:focus-visible,
+button.button.primary:focus-visible,
+button.button.accent:focus-visible {
+  outline-color: var(--color-text-primary);
+}
+
+/* Secondary */
+a.button.secondary,
+button.button.secondary {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+}
+
+a.button.secondary:hover,
+button.button.secondary:hover {
+  background-color: var(--color-secondary-hover-background);
+  color: var(--color-text-primary);
+}
+
+/* Tertiary */
+a.button.tertiary,
+button.button.tertiary {
+  padding-inline: var(--button-padding-inline-tertiary);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+a.button.tertiary:hover,
+button.button.tertiary:hover {
+  color: var(--color-text-secondary);
+}
+
+/* Disabled (all variants) */
+a.button[aria-disabled='true'],
+button.button:disabled {
+  border-color: transparent;
+  background-color: var(--color-disabled-background);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+a.button.tertiary[aria-disabled='true'],
+button.button.tertiary:disabled {
+  background-color: transparent;
+}
+
+/* =========================================================================
+   15. Responsive Styles: Figma modes Tablet and Desktop
+   Only the tokens whose value changes from the previous mode.
+   ========================================================================= */
+
+/* Tablet: 600-1199px [Figma: mode Tablet] */
+@media (width >= 37.5rem) {
+  :root {
+    --font-size-display-1: var(--font-size-scale-15);
+    --font-size-display-2: var(--font-size-scale-13);
+    --font-size-display-3: var(--font-size-scale-9);
+    --font-size-heading-1: var(--font-size-scale-10);
+    --font-size-heading-2: var(--font-size-scale-8);
+    --font-size-heading-3: var(--font-size-scale-7);
+    --font-size-heading-4: var(--font-size-scale-6);
+    --font-size-heading-5: 1.375rem; /* 22px */
+    --line-height-heading-5: calc(26 / 22);
+    --letter-spacing-heading-5: -0.0125rem; /* -0.2px */
+    --editorial-section-heading-line-height: 2.8rem; /* 44.8px */
+    --padding-lr: var(--space-600);
+    --padding-tb: var(--space-2000);
+    --spacing-xlarge: var(--space-4000);
+    --spacing-large: var(--space-1000);
+    --spacing-medium: var(--space-1000);
+    --footer-top-inset: 5rem; /* 80px */
+    --footer-prompt-max-width: 37.4375rem; /* 599px */
+    --footer-prompt-controls-gap: 0.75rem; /* 12px */
+    --columns-2-min-width: 25.625rem; /* 410px */
+    --columns-3-min-width: 22.5rem; /* 360px */
+    --carousel-card-width-4: 22rem; /* 352px */
+    --carousel-card-width-3: 30rem; /* 480px */
+    --text-image-overlap-overlap: -11.25rem; /* -180px */
+    --text-image-overlap-lr: 1.5rem; /* 24px */
+    --text-image-overlap-top: 2.5rem; /* 40px */
+    --text-image-overlap-bottom: 1.5rem; /* 24px */
+    --text-image-overlap-image-height: 27.5rem; /* 440px */
+    --text-image-overlap-quote-left: 0;
+    --text-image-overlap-quote-inset: 0;
+    --text-image-overlap-card-x: 1.5rem; /* 24px */
+    --text-image-overlap-card-y: 1.5rem; /* 24px */
+    --text-image-overlap-leading: 1.75rem; /* 28px */
+    --text-image-overlap-attribution-clearance: 5rem; /* 80px */
+    --text-image-overlap-trailing: 1.75rem; /* 28px */
+  }
+}
+
+/* Desktop: >= 1200px [Figma: mode Desktop] */
+@media (width >= 75rem) {
+  :root {
+    --font-size-display-1: var(--font-size-scale-17);
+    --font-size-display-2: var(--font-size-scale-15);
+    --font-size-display-3: var(--font-size-scale-12);
+    --font-size-heading-1: var(--font-size-scale-12);
+    --font-size-heading-2: var(--font-size-scale-10);
+    --font-size-heading-3: var(--font-size-scale-8);
+    --font-size-heading-4: var(--font-size-scale-7);
+    --font-size-heading-5: var(--font-size-scale-6);
+    --line-height-heading-5: 1.2;
+    --letter-spacing-heading-5: -0.01em;
+    --editorial-section-heading-line-height: 3.5rem; /* 56px */
+    --padding-lr: var(--space-2000);
+    --padding-tb: var(--space-3000);
+    --spacing-xlarge: var(--space-5000);
+    --spacing-small: var(--space-600);
+    --footer-top-inset: 7.5rem; /* 120px */
+    --footer-heading-gap: 5rem; /* 80px */
+    --columns-2-min-width: 30rem; /* 480px */
+    --columns-3-min-width: 18.75rem; /* 300px */
+    --carousel-gap: var(--space-600);
+    --carousel-card-width-4: 18.875rem; /* 302px */
+    --carousel-card-width-3: 25.6667rem; /* 410.67px */
+    --text-image-overlap-overlap: -42.8125rem; /* -685px */
+    --text-image-overlap-lr: 5rem; /* 80px */
+    --text-image-overlap-top: 7.5rem; /* 120px */
+    --text-image-overlap-bottom: 7.5rem; /* 120px */
+    --text-image-overlap-image-inset: 36.125rem; /* 578px */
+    --text-image-overlap-image-height: 54.3125rem; /* 869px */
+    --text-image-overlap-quote-inset: 31.125rem; /* 498px */
+    --text-image-overlap-card-bottom-clearance: 11.4375rem; /* 183px */
+    --text-image-overlap-card-x: 2.5rem; /* 40px */
+    --text-image-overlap-leading: 4.125rem; /* 66px */
+    --text-image-overlap-attribution-clearance: 5.625rem; /* 90px */
+    --text-image-overlap-trailing: 2.875rem; /* 46px */
+  }
+}
+
+/* =========================================================================
+   16. Accessibility
+   ========================================================================= */
+
+/* Focus: visible for keyboard users only, never removed */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Reduced motion: motion tokens collapse so token-based animation stops */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+}
+
 .visually-hidden:not(:focus, :focus-within) {
   position: absolute;
   inline-size: 0.0625rem;
@@ -796,4 +1045,50 @@ main img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* =========================================================================
+   17. Compatibility Aliases
+   Names used by existing block CSS and authored classes. They point to the
+   Figma tokens above; prefer those names in new code. Declared on html (the
+   same element as :root) so this section can stay last in the file.
+   ========================================================================= */
+html {
+  /* Page gutter and section spacing [Figma: LR Padding, TB Padding] */
+  --layout-gutter: var(--padding-lr);
+  --layout-gutter-mobile: var(--space-400); /* LR Padding, Mobile */
+  --layout-gutter-tablet: var(--space-600); /* LR Padding, Tablet */
+  --layout-gutter-desktop: var(--space-2000); /* LR Padding, Desktop */
+  --section-spacing: var(--padding-tb);
+  --component-gap: var(--spacing-small);
+
+  /* Font families */
+  --font-family-primary: var(--font-family-body);
+  --font-family-secondary: var(--font-family-body); /* [extension] Figma defines only Inter */
+
+  /* Text styles shared by a group (Figma values are the same for each member) */
+  --line-height-display: var(--line-height-display-1);
+  --line-height-heading: var(--line-height-heading-1);
+  --letter-spacing-display: var(--letter-spacing-display-1);
+  --font-size-heading-6: 1.125rem; /* [extension] no Heading 6 in Figma: mobile Heading 5 (18px), all modes */
+  --line-height-heading-6: 1.2; /* [extension] mobile Heading 5 line height, all modes */
+  --letter-spacing-heading-6: -0.01em; /* [extension] mobile Heading 5 letter spacing, all modes */
+
+  /* Brand aliases (Light; restated in the theme blocks) */
+  --color-primary: var(--color-action-primary); /* Figma: Action/Primary */
+  --color-secondary: var(--color-blue-950); /* [extension] Figma defines no "secondary brand" role */
+  --color-accent: var(--color-yellow-500); /* [extension] yellow palette exists, no accent role */
+  --color-accent-subtle: var(--color-yellow-100); /* [extension] */
+
+  /* Page backgrounds [Figma: page examples use Surface/Panel for the page] */
+  --color-background-page: var(--color-surface-panel);
+  --color-background-alt: var(--color-surface-canvas);
+
+  /* Interactive states [Figma: Buttons / Link Button components] */
+  --color-link: var(--color-text-primary);
+  --color-link-hover: var(--color-action-primary);
+  --color-link-pressed: var(--color-action-pressed);
+  --color-disabled-background: var(--color-border-subtle);
+  --color-disabled-text: var(--color-text-secondary);
+  --color-secondary-hover-background: var(--color-grey-100);
 }

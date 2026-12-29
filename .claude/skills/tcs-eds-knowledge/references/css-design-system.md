@@ -2,10 +2,15 @@
 
 - **Rules:** coding standards `references/css-standards.md` (`CSS-*`) and
   `references/performance.md`.
-- **Source of truth for values:** `styles/global.css`, built from the Figma
-  "TCS Design System V2" file. Each token is marked `[figma]`, `[derived]` or
-  `[placeholder]`; placeholder tokens still need UI team confirmation.
-- **Verified:** 2026-12-27 at `635bf3c`.
+- **Source of truth for values:** `styles/global.css`, generated from the nine local
+  variable collections of the Figma "TCS Design System V2" file (SEMTwPjjpp6tDJihN9Majl).
+  Each Figma token names its variable (`Figma: <variable>`); values that aren't Figma
+  variables are marked `[extension]`.
+- **Structure:** 17 numbered sections (01 Color Primitives … 09 Breakpoints in `:root`,
+  then 10 Reset … 16 Accessibility, 17 Compatibility Aliases). Three levels: primitive,
+  semantic, component. Mobile and Light are the defaults; Tablet/Desktop overrides are
+  in section 15, Dark roles in `.theme-dark`.
+- **Verified:** 2026-12-29 on branch `feature/tcs-design-system-v2-styleguide` (from `ae87e57`).
 
 ## 1. Files and cascade
 
@@ -27,21 +32,24 @@ Keep block selectors short and scoped (`.teaser .teaser-media`).
 
 | Category | Use in block CSS | Primitives behind them (don't use directly) |
 |---|---|---|
-| Colour roles | `--color-surface-canvas`, `--color-surface-panel`, `--color-text-primary`, `--color-text-secondary`, `--color-border-subtle`, `--color-border-strong`, `--color-action-primary`, `--color-action-hover`, `--color-action-pressed`, `--color-action-on-primary`, `--color-focus-ring`, `--color-status-*`, `--color-link(-hover/-pressed)`, `--color-disabled-*`, `--color-background-page/-alt`, `--color-surface-image-overlay` | `--color-blue-025…950`, `--color-yellow-100…900`, `--color-black`, `--color-grey-050…900`, `--color-white` |
-| Brand aliases | `--color-primary` [figma]; `--color-secondary`, `--color-accent(-subtle)` [placeholder] | |
-| Typography | `--font-family-primary/-heading/-mono`; `--font-weight-regular/medium/semibold/bold`; `--font-size-display-1…3`, `--font-size-heading-1…6`, `--font-size-body-1…3`, `--font-size-label-1`; `--line-height-*`; `--letter-spacing-*` (sizes change at the breakpoints) | |
-| Spacing | responsive `--spacing-xsmall/small/medium/large/xlarge`, `--section-spacing`, `--component-gap`; fixed `--space-0…6000` (4px … 240px); `--space-negative-*` (overlap only) | |
-| Layout | `--layout-fixed-max-width` 90rem (1440px), `--layout-content-max-width` 80rem, `--layout-media-max-width` 120rem (1920px), `--layout-gutter` (16/24/80px) | |
-| Shape | `--radius-s/m/l/xl/full`, `--border-width-100…500`, `--section-border-radius` | |
-| Elevation | `--shadow-s/m/l` [placeholder] | |
-| Motion | `--motion-duration-fast/base/slow`, `--motion-easing-standard` [placeholder]; collapse to 0ms under `prefers-reduced-motion` | |
+| Colour roles | `--color-surface-canvas/-panel/-presentation/-media-metadata/-image-overlay`, `--color-text-primary/-secondary/-section-supporting/-hero-accent/-testimonial-quote/-statistic-accent/-on-media`, `--color-border-subtle/-strong/-default`, `--color-icon-muted`, `--color-media-protection-tint`, `--color-action-primary/-hover/-pressed/-on-primary`, `--color-focus-ring`, `--color-status-*`, `--color-link(-hover/-pressed)`, `--color-disabled-*`, `--color-background-page/-alt` | `--color-blue-025…950`, `--color-yellow-100…900`, `--color-black`, `--color-grey-050…900`, `--color-white`, `--color-teal-pastel` |
+| Brand aliases | `--color-primary` (= Action/Primary); `--color-secondary`, `--color-accent(-subtle)` [extension] | |
+| Typography | `--font-family-heading/-body` (Inter), `--font-family-mono` [extension]; per text style `--font-size-*`, `--font-weight-*`, `--line-height-*`, `--letter-spacing-*` for `display-1…3`, `heading-1…5`, `body-1…3`, `label-1` (sizes change at the breakpoints); `heading-6` [extension]; scale `--font-size-scale-0…18`, weights `--font-weight-thin…black` | |
+| Spacing | `--padding-lr` (gutter 16/24/80px), `--padding-tb` (section 40/80/120px); `--spacing-xsmall/small/medium/large/xlarge`; fixed `--space-0…6000` (4px … 240px); `--space-negative-*` (overlap only) | |
+| Layout | `--layout-fixed-max-width` 90rem (1440px) [extension], `--layout-content-max-width` (= `--header-lockup-width`, 1280px), `--layout-media-max-width` 120rem [extension] | |
+| Shape | `--radius-s/m/l/xl/full`, `--border-width-100…500`, `--blur-100`, `--depth-*`, `--section-border-radius` | |
+| Elevation | `--shadow-s/m/l` [extension, built from the depth tokens] | |
+| Motion | `--motion-duration-fast/base/slow`, `--motion-easing-standard` [extension]; collapse to 0ms under `prefers-reduced-motion` | |
+| Component | Figma component values: `--columns-2/3-min-width`, `--carousel-gap`, `--carousel-card-width-3/4`, `--text-image-overlap-*`, `--footer-*`, `--header-lockup-*`, `--careers-*`, `--card-tag-font-size`, `--editorial-*`, `--statistic-label-line-height`, `--form-*`, component colours (`--ai-pillars-*`, `--autonomy-*`, `--prompt-bar-*`, `--footer-pill-background`, `--careers-photo-backing`) | |
+| Compatibility | section 17: `--layout-gutter(-mobile/-tablet/-desktop)`, `--section-spacing`, `--component-gap`, `--font-family-primary/-secondary`, `--line-height-display/-heading`, `--letter-spacing-display` point to the tokens above; prefer the new names in new code | |
 | Layers | `--z-index-base/raised/dropdown/sticky/header/overlay/modal/toast` | |
 | Focus | `--focus-ring-width` (3px), `--focus-ring-offset`, `--color-focus-ring` | |
 | Icons | `--icon-size-s/m/l` (24/32/40px) | |
 | Anchors | `--sticky-header-offset` (= `--nav-height` when a header exists) | |
 
 Themes:
-- `.theme-light` and `.theme-dark` (and `main .section.dark`) redeclare every role, so
+- `.theme-light` and `.theme-dark` (and `main .section.dark`) redeclare every role whose
+  Light and Dark values differ (Dark Surface/Panel is Blue/950), so
   any block inside a themed section adapts with no extra CSS.
 - Tokens that reference roles are redeclared too: `var()` resolves where it is declared.
 
