@@ -24,13 +24,6 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   field is for, "If empty, the page Title will be used as a fallback", "Site setting: set
   it on the site's home page only"); developer notes removed. Names, types and defaults
   unchanged.
-- **`proxy-page` tabs:** the page properties are grouped in eight tabs (General with
-  Adobe's Title, Description, Keywords plus Tags and Canonical URL; Teaser; Open Graph;
-  Twitter; Categories; Robots; References; Configurations). Validator change (agreed,
-  `CORE-10`): TCS tabs, which store nothing, may go before or between Adobe's fields;
-  every TCS field that stores a value must still follow the last Adobe field (checked
-  both ways by hand). Tab names are in `tcsExtensions`. Shared README, `proxy-overlays.md`
-  and `UE-01` updated.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 

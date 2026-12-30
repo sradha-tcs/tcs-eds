@@ -31,19 +31,20 @@ page and written as page metadata, `<meta name="<field name>">`; read it at runt
 `getMetadata('<field name>')` from `scripts/aem.js`. Nothing in the code reads them yet,
 except `nav` and `footer` (header and footer already load their fragment from them).
 
-Universal Editor shows the page properties in eight tabs (tab fields: `general-tab`, …,
-`configurations-tab`; layout only, they store nothing):
-
-| Tab | Fields (label: name) |
+| Group | Fields (label: name) |
 |---|---|
-| General | Adobe's Title, Description (multi-line), Keywords; Tags: `tags` (aem-tag, multi), Canonical URL: `canonical-url` |
+| SEO | Tags: `tags` (aem-tag, multi), Canonical URL: `canonical-url` |
 | Teaser | Teaser Title: `teaser-title`, Teaser Description: `teaser-desc`, Teaser Image: `teaser-image` |
 | Open Graph | OG Title: `og-title`, OG Description: `og-desc`, OG Image: `og-image` |
 | Twitter | Twitter Card: `twitter-card` (default Summary Large Image), Twitter Title: `twitter-title`, Twitter Description: `twitter-desc`, Twitter Image: `twitter-image` |
-| Categories | Page Type: `page-type`, Content Type: `content-type` |
+| Classification | Page Type: `page-type`, Content Type: `content-type` |
 | Robots | Robots Directive: `robots-directive` (default index, follow), Max Image Preview: `max-image-preview` (default large), No Snippet: `no-snippet`, No Image Index: `no-image-index` |
-| References | Navigation Path: `nav`, Footer Path: `footer`, 404 Path: `error-page`; Hide in Nav: `hide-in-nav`, Hide Header: `hide-header`, Hide Footer: `hide-footer`, Hide Canvas: `hide-canvas` |
-| Configurations | Author ID: `author-list` (multi), Publish Date: `publish-date` (date), Audio File Path: `audio-file-path`, Reading Time: `reading-time`, Region: `region`, Country: `country`, Language: `language` (one placeholder option each until the approved lists exist), Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority`, AEP DC SDK Script: `aep-dc-script` |
+| Site structure | Navigation Path: `nav`, Footer Path: `footer`, 404 Path: `error-page` |
+| Visibility | Hide in Nav: `hide-in-nav`, Hide Header: `hide-header`, Hide Footer: `hide-footer`, Hide Canvas: `hide-canvas` |
+| Integrations | AEP DC SDK Script: `aep-dc-script` |
+| Authoring | Author ID: `author-list` (multi), Publish Date: `publish-date` (date), Audio File Path: `audio-file-path`, Reading Time: `reading-time` |
+| Locale | Region: `region`, Country: `country`, Language: `language` (one placeholder option each until the approved lists exist) |
+| Listings | Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority` |
 
 Rules for these fields:
 - Field names are stored on every page: never rename them, add new ones instead (`UE-08`).
