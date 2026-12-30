@@ -9,7 +9,7 @@
         "label": "Title"
       },
       {
-        "component": "text",
+        "component": "textarea",
         "valueType": "string",
         "name": "jcr:description",
         "label": "Description"
@@ -20,6 +20,461 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "aem-tag",
+        "valueType": "string",
+        "name": "tags",
+        "label": "Tags",
+        "multi": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "canonical-url",
+        "label": "Canonical URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "teaser-title",
+        "label": "Teaser Title",
+        "description": "If empty, use page Title."
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "teaser-desc",
+        "label": "Teaser Description",
+        "description": "If empty, use page Description."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "teaser-image",
+        "label": "Teaser Image"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "og-title",
+        "label": "OG Title",
+        "description": "If empty, use page Title."
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "og-desc",
+        "label": "OG Description",
+        "description": "If empty, use page Description."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "og-image",
+        "label": "OG Image"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "twitter-card",
+        "label": "Twitter Card",
+        "value": "summary_large_image",
+        "options": [
+          {
+            "name": "Summary",
+            "value": "summary"
+          },
+          {
+            "name": "Summary Large Image",
+            "value": "summary_large_image"
+          },
+          {
+            "name": "Player",
+            "value": "player"
+          },
+          {
+            "name": "App",
+            "value": "app"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "twitter-title",
+        "label": "Twitter Title",
+        "description": "If empty, use page Title."
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "twitter-desc",
+        "label": "Twitter Description",
+        "description": "If empty, use page Description."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "twitter-image",
+        "label": "Twitter Image"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "page-type",
+        "label": "Page Type",
+        "description": "Also used as OG type; mapping must be implemented by page metadata logic.",
+        "options": [
+          {
+            "name": "Home",
+            "value": "home"
+          },
+          {
+            "name": "Landing",
+            "value": "landing"
+          },
+          {
+            "name": "Listing",
+            "value": "listing"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "Press Release",
+            "value": "press-release"
+          },
+          {
+            "name": "Profile",
+            "value": "profile"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content-type",
+        "label": "Content Type",
+        "options": [
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "Whitepaper",
+            "value": "whitepaper"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Case Study",
+            "value": "case-study"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          },
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Analyst Report",
+            "value": "analyst-report"
+          },
+          {
+            "name": "Testimonial",
+            "value": "testimonial"
+          },
+          {
+            "name": "Research",
+            "value": "research"
+          },
+          {
+            "name": "News Alert",
+            "value": "news-alert"
+          },
+          {
+            "name": "Press Release",
+            "value": "press-release"
+          },
+          {
+            "name": "Collection",
+            "value": "collection"
+          },
+          {
+            "name": "Careers",
+            "value": "careers"
+          },
+          {
+            "name": "Products",
+            "value": "products"
+          },
+          {
+            "name": "Who We Are",
+            "value": "who-we-are"
+          },
+          {
+            "name": "Investors",
+            "value": "investors"
+          },
+          {
+            "name": "Industry",
+            "value": "industry"
+          },
+          {
+            "name": "Services",
+            "value": "services"
+          },
+          {
+            "name": "What We Do",
+            "value": "what-we-do"
+          },
+          {
+            "name": "News & Events",
+            "value": "news-and-events"
+          },
+          {
+            "name": "Author",
+            "value": "author"
+          },
+          {
+            "name": "Home",
+            "value": "home"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "robots-directive",
+        "label": "Robots Directive",
+        "value": "index, follow",
+        "options": [
+          {
+            "name": "Index, Follow",
+            "value": "index, follow"
+          },
+          {
+            "name": "No Index, Follow",
+            "value": "noindex, follow"
+          },
+          {
+            "name": "Index, No Follow",
+            "value": "index, nofollow"
+          },
+          {
+            "name": "No Index, No Follow",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "max-image-preview",
+        "label": "Max Image Preview",
+        "value": "large",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Standard",
+            "value": "standard"
+          },
+          {
+            "name": "Large",
+            "value": "large"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "no-snippet",
+        "label": "No Snippet",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "no-image-index",
+        "label": "No Image Index",
+        "value": false
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "nav",
+        "label": "Navigation Path",
+        "description": "Home page only."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "footer",
+        "label": "Footer Path",
+        "description": "Home page only."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "error-page",
+        "label": "404 Path",
+        "description": "Home page only."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-in-nav",
+        "label": "Hide in Nav",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-header",
+        "label": "Hide Header",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-footer",
+        "label": "Hide Footer",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-canvas",
+        "label": "Hide Canvas",
+        "description": "Current model label: Hide Conversation Canvas.",
+        "value": false
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "aep-dc-script",
+        "label": "AEP DC SDK Script",
+        "description": "Home page only."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author-list",
+        "label": "Author ID",
+        "multi": true
+      },
+      {
+        "component": "date-time",
+        "valueType": "date",
+        "name": "publish-date",
+        "label": "Publish Date"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "audio-file-path",
+        "label": "Audio File Path"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "reading-time",
+        "label": "Reading Time"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "region",
+        "label": "Region",
+        "description": "Home page only. Populate options from approved region taxonomy.",
+        "options": [
+          {
+            "name": "Global",
+            "value": "global"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "country",
+        "label": "Country",
+        "description": "Home page only. Populate options from approved country taxonomy.",
+        "options": [
+          {
+            "name": "United States",
+            "value": "us"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "language",
+        "label": "Language",
+        "description": "Home page only. Populate options from approved locale taxonomy.",
+        "options": [
+          {
+            "name": "English",
+            "value": "en"
+          }
+        ]
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "card-priority",
+        "label": "Card Priority"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "featured",
+        "label": "Featured",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "feature-type",
+        "label": "Feature Type",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Top",
+            "value": "top"
+          },
+          {
+            "name": "Bottom",
+            "value": "bottom"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "featured-image",
+        "label": "Featured Image",
+        "description": "If empty, use Teaser Image."
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "featured-priority",
+        "label": "Featured Priority"
       }
     ]
   },

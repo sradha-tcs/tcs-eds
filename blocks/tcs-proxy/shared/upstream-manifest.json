@@ -129,9 +129,58 @@
         "page-metadata"
       ],
       "definitionIds": [],
-      "tcsExtensions": [],
+      "tcsExtensions": [
+        "tags",
+        "canonical-url",
+        "teaser-title",
+        "teaser-desc",
+        "teaser-image",
+        "og-title",
+        "og-desc",
+        "og-image",
+        "twitter-card",
+        "twitter-title",
+        "twitter-desc",
+        "twitter-image",
+        "page-type",
+        "content-type",
+        "robots-directive",
+        "max-image-preview",
+        "no-snippet",
+        "no-image-index",
+        "nav",
+        "footer",
+        "error-page",
+        "hide-in-nav",
+        "hide-header",
+        "hide-footer",
+        "hide-canvas",
+        "aep-dc-script",
+        "author-list",
+        "publish-date",
+        "audio-file-path",
+        "reading-time",
+        "region",
+        "country",
+        "language",
+        "card-priority",
+        "featured",
+        "feature-type",
+        "featured-image",
+        "featured-priority"
+      ],
+      "adobeFieldOverrides": {
+        "page-metadata": {
+          "jcr:description": {
+            "values": {
+              "component": "textarea"
+            },
+            "reason": "Multi-line Description box in page properties (requested 2026-12-30). Same property (jcr:description), value type and label: stored and rendered exactly as before."
+          }
+        }
+      },
       "runtimeFiles": [],
-      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta). No project decoration."
+      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta). The TCS fields are written as page metadata (<meta name=\"<field name>\">), read with getMetadata(). No project decoration."
     },
     "section": {
       "role": "Section container (AEM core/franklin/components/section/v1/section). Proxy: blocks/tcs-proxy/proxy-section (own README and checks).",

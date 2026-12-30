@@ -78,9 +78,9 @@
       "decorators": "Adobe `decorateSections` (wrappers, `data-*`), TCS `decorateProxySections` → `enhanceSection`, `decorateBackgroundImage`, `decorateAnchor` (`function-catalog.md`)"
     },
     "proxy-page": {
-      "purpose": "Page properties (title, description, keywords) shown when the page itself is selected in Universal Editor. Proxy of Adobe's page-metadata model.",
+      "purpose": "Page properties shown when the page itself is selected in Universal Editor: Adobe's Title, Description (multi-line, approved override) and Keywords, plus 38 TCS fields (SEO, Open Graph, Twitter, robots, nav/footer/404 paths, visibility, authoring, locale, listing priorities). Proxy of Adobe's page-metadata model.",
       "accessibility": "Title and description become the page `<title>` and meta description.",
-      "limitations": "Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels).",
+      "limitations": "Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels). Only `nav` and `footer` are read by code today; the other TCS fields are stored as page metadata for later use. Region, Country and Language have one placeholder option each.",
       "related": [],
       "example": "In Universal Editor select the page (no component selected) and open the properties panel.",
       "classification": "static (class 1, `repository-boundaries.md`)",

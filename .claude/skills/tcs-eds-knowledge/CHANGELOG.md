@@ -2,6 +2,25 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-30: page properties (verified on branch `feature/page-property` from `tcs-eds` `5254426`)
+
+- **Validator extension (agreed with the user, `CORE-10`): `adobeFieldOverrides`.** A proxy
+  may change how an Adobe field is shown (`component`, `label`, `description`,
+  `placeholder`), never how it is stored (`name`, `valueType`, `multi`): a field reference
+  plus those keys (`model-composer.js` `FIELD_OVERRIDE_KEYS`), approved per model and field
+  with a reason in the manifest. The validator fails on unapproved, unused or storage
+  overrides and warns when Adobe ships the same value. Negative cases checked by hand (no
+  unit-test harness for the validator). Documented in the shared README, `proxy-overlays.md`
+  (4.2a), `proxy-checklist.md` and the coding standards (`UE-01`, project baseline).
+- **`proxy-page`:** Description is a multi-line `textarea` (first `adobeFieldOverrides`
+  entry); 38 TCS page fields added (`tcsExtensions`) from the requested list, renamed to
+  lower case with hyphens as in tcs-corp (`nav`, `footer`, `error-page`, `page-type`,
+  `hide-header`, …): the requested `teaserTitle`, `ogTitle`, `twitterTitle`, `pageType`,
+  `contentType`, `featureType` broke `xwalk/no-orphan-collapsible-fields`. `text-area` →
+  `textarea` and `date` → `date-time` (`valueType: date`), the supported field types.
+  Region, Country, Language: one placeholder option each. Page README and catalog notes
+  updated; catalogs regenerated.
+
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
 - **`styles/global.css`** regenerated from the nine Figma V2 variable collections
