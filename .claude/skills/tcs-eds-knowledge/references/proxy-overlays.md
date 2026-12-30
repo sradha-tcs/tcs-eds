@@ -56,6 +56,7 @@ so they are recorded in `filterExclusions` in `proxy-section/upstream-baseline.j
 | `modelIds`, `definitionIds`, `definitionMap`, `definitionTitles` | expected ids; Adobe definition id → TCS id; menu titles |
 | `tcsExtensions` | approved TCS field names (must equal the TCS fields in the proxy) |
 | `derivedModels` (+ `basedOn`, `reason`, `adobeFieldExclusions`) | a TCS model built on an Adobe model, with Adobe fields left out by approval |
+| `adobeFieldOverrides` (model id → field name → `values`, `reason`) | approved display changes of an Adobe field (`component`, `label`, `description`, `placeholder`), never its storage (`name`, `valueType`, `multi`) |
 | `definitionModels` | the definition opens a derived model instead of Adobe's |
 | `definitionTemplateDefaults` | extra `template` keys (for example `name`) that may not clash with Adobe's keys |
 | `runtimeFiles` | the only `.js`/`.css`/`.mjs` allowed in the proxy folder |
@@ -89,6 +90,17 @@ Use this only through a derived model (as the section does for `style`):
 Consequence: content saved with the old model id keeps Adobe's dialog. Today that applies
 to every section created before PR #9. Decide with the user whether that's acceptable
 before you start. Content migration is never done without approval.
+
+### 4.2a Change how an Adobe field is shown
+
+Only display keys (`component`, `label`, `description`, `placeholder`), never how the value
+is stored (`name`, `valueType`, `multi`). Added 2026-12-30 for the page Description.
+1. Get approval. In the proxy, reference Adobe's fields one by one by name, and add the
+   changed keys next to the field's reference:
+   `{ "...": "../../../models/_page.json#/models/page-metadata/fields/jcr:description", "component": "textarea" }`.
+2. Record it in `adobeFieldOverrides` with the same `values` and a `reason`.
+3. Run `npm run build:json`. When Adobe later ships the same value, the validator warns:
+   remove the override.
 
 ### 4.3 Add a default to Adobe's template
 

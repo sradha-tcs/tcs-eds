@@ -72,6 +72,18 @@ form:
   Adobe field is there, unchanged, and that Adobe's model is registered exactly as shipped.
   A definition opens a derived model only when `definitionModels` approves it. Today only
   the section has one: `proxy-section` (no `style`), opened by Proxy Section.
+- An Adobe field's display can change only by approval, never how it is stored. The proxy
+  references the field by name and adds the changed display keys next to the reference
+  (`component`, `label`, `description`, `placeholder`; never `name`, `valueType` or
+  `multi`), for example
+  `{ "...": "../../../models/_page.json#/models/page-metadata/fields/jcr:description", "component": "textarea" }`.
+  `adobeFieldOverrides` in the manifest records each one (model id → field name →
+  `values` and `reason`). The validator requires the used overrides to equal the approved
+  ones, compares the field with Adobe's plus the approved values, and warns when Adobe
+  ships the same value (remove the override then). A model that overrides a field
+  references Adobe's fields one by one, so a field Adobe adds later fails the build until
+  it is added. Today only the page has one: Description (`jcr:description`) as a
+  multi-line `textarea`.
 - Approved TCS fields go after the reference, as literal JSON.
 - Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
   model it flows through unchanged.
