@@ -4,6 +4,11 @@
       "id": "page-metadata",
       "fields": [
         {
+          "component": "tab",
+          "name": "general-tab",
+          "label": "General"
+        },
+        {
           "...": "../../../models/_page.json#/models/page-metadata/fields/jcr:title"
         },
         {
@@ -27,6 +32,11 @@
           "label": "Canonical URL"
         },
         {
+          "component": "tab",
+          "name": "teaser-tab",
+          "label": "Teaser"
+        },
+        {
           "component": "text",
           "valueType": "string",
           "name": "teaser-title",
@@ -47,6 +57,11 @@
           "label": "Teaser Image"
         },
         {
+          "component": "tab",
+          "name": "open-graph-tab",
+          "label": "Open Graph"
+        },
+        {
           "component": "text",
           "valueType": "string",
           "name": "og-title",
@@ -65,6 +80,11 @@
           "valueType": "string",
           "name": "og-image",
           "label": "OG Image"
+        },
+        {
+          "component": "tab",
+          "name": "twitter-tab",
+          "label": "Twitter"
         },
         {
           "component": "select",
@@ -110,6 +130,11 @@
           "valueType": "string",
           "name": "twitter-image",
           "label": "Twitter Image"
+        },
+        {
+          "component": "tab",
+          "name": "categories-tab",
+          "label": "Categories"
         },
         {
           "component": "select",
@@ -241,6 +266,11 @@
           ]
         },
         {
+          "component": "tab",
+          "name": "robots-tab",
+          "label": "Robots"
+        },
+        {
           "component": "select",
           "valueType": "string",
           "name": "robots-directive",
@@ -301,6 +331,11 @@
           "value": false
         },
         {
+          "component": "tab",
+          "name": "references-tab",
+          "label": "References"
+        },
+        {
           "component": "aem-content",
           "valueType": "string",
           "name": "nav",
@@ -351,11 +386,9 @@
           "value": false
         },
         {
-          "component": "textarea",
-          "valueType": "string",
-          "name": "aep-dc-script",
-          "label": "AEP DC SDK Script",
-          "description": "Site setting: set it on the site's home page only. The Adobe Experience Platform Data Collection (Tags) script of the site."
+          "component": "tab",
+          "name": "configurations-tab",
+          "label": "Configurations"
         },
         {
           "component": "text",
@@ -467,6 +500,13 @@
           "valueType": "number",
           "name": "featured-priority",
           "label": "Featured Priority"
+        },
+        {
+          "component": "textarea",
+          "valueType": "string",
+          "name": "aep-dc-script",
+          "label": "AEP DC SDK Script",
+          "description": "Site setting: set it on the site's home page only. The Adobe Experience Platform Data Collection (Tags) script of the site."
         }
       ]
     }
