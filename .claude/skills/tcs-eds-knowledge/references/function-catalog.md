@@ -2974,27 +2974,27 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `listFiles` | `blocks/tcs-proxy/shared/model-validator.js:198` | no | All files under a folder, recursively. | checkGovernance, validate |
 | `allDefinitions` | `blocks/tcs-proxy/shared/model-validator.js:205` | no | Every component definition of a definitions document (all groups). | checkGovernance, validate |
 | `checkComponent` | `blocks/tcs-proxy/shared/model-validator.js:211` | yes | Composes one component's proxy and compares it with the Adobe document. Shared by `validate` (local Adobe file) and `compare` (newer Adobe file). | validate, compare |
-| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:385` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
-| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:391` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
-| `validate` | `blocks/tcs-proxy/shared/model-validator.js:468` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
-| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:613` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
-| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:614` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:616` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:623` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
-| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
-| `byId` | `blocks/tcs-proxy/shared/model-validator.js:650` | no | Map of items by `id`. | diffAdobeDocs |
-| `byName` | `blocks/tcs-proxy/shared/model-validator.js:651` | no | Map of items by `name`. | diffAdobeDocs |
-| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:655` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
-| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:667` | yes | Differences between two Adobe documents of one component. | compare |
-| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
-| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:758` | no | Parses `--key value` command-line options. | main |
-| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:768` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
-| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:780` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
-| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:808` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
-| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:832` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
-| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:837` | no | Renders the upstream comparison as Markdown. | compare |
-| `compare` | `blocks/tcs-proxy/shared/model-validator.js:869` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
-| `main` | `blocks/tcs-proxy/shared/model-validator.js:920` | no | CLI entry: parses the command and runs it. | module top level |
+| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:389` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
+| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:395` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
+| `validate` | `blocks/tcs-proxy/shared/model-validator.js:472` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
+| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:617` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
+| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:618` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:620` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
+| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:631` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
+| `byId` | `blocks/tcs-proxy/shared/model-validator.js:654` | no | Map of items by `id`. | diffAdobeDocs |
+| `byName` | `blocks/tcs-proxy/shared/model-validator.js:655` | no | Map of items by `name`. | diffAdobeDocs |
+| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:659` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
+| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:671` | yes | Differences between two Adobe documents of one component. | compare |
+| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:748` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
+| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:762` | no | Parses `--key value` command-line options. | main |
+| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:772` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
+| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:784` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
+| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:812` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
+| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:836` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
+| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:841` | no | Renders the upstream comparison as Markdown. | compare |
+| `compare` | `blocks/tcs-proxy/shared/model-validator.js:873` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
+| `main` | `blocks/tcs-proxy/shared/model-validator.js:924` | no | CLI entry: parses the command and runs it. | module top level |
 | `runReport` | `.github/scripts/lint-score.mjs:29` | no | Runs one package.json lint script with a JSON report file and returns the parsed report. | module top level |
 | `summarize` | `.github/scripts/lint-score.mjs:38` | no | Totals files, clean files, errors and warnings for one linter. | module top level |
 | `score` | `.github/scripts/lint-score.mjs:76` | no | Lint score: percentage of clean files, rounded down to one decimal (100 when no files). | module top level |

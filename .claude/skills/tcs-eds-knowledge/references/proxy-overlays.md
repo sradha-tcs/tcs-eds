@@ -67,7 +67,8 @@ so they are recorded in `filterExclusions` in `proxy-section/upstream-baseline.j
 
 1. Get approval. Pick a name Adobe doesn't use, because it is stored on the content.
 2. Add the field after the Adobe reference in `proxy-<name>.model.json` (for the section,
-   after the Adobe fields in the `proxy-section` model).
+   after the Adobe fields in the `proxy-section` model). TCS tabs may go anywhere, also
+   before the Adobe fields (the page's General tab); list tab names in `tcsExtensions` too.
 3. Add the name to `tcsExtensions` in the manifest. The validator fails if the two
    differ.
 4. Rendering: if global CSS can't do it, add `proxy-<name>.js`/`.css`, list them in
