@@ -29,7 +29,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | a138ed3 2026-12-30 (+ uncommitted changes) |
+| [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | d43a0b2 2026-12-30 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
@@ -325,7 +325,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels). Only `nav` and `footer` are read by code today; the other TCS fields are stored as page metadata for later use. Region, Country and Language have one placeholder option each. |
 | 21 | Example usage | In Universal Editor select the page (no component selected) and open the properties panel. |
-| 22 | Last verified revision | a138ed3 2026-12-30 (+ uncommitted changes) |
+| 22 | Last verified revision | d43a0b2 2026-12-30 |
 | 23 | Related components | none |
 | 24 | Upstream Adobe dependencies | `models/_page.json` (last changed upstream in `39837e6`); TCS extensions: `tags`, `canonical-url`, `teaser-title`, `teaser-desc`, `teaser-image`, `og-title`, `og-desc`, `og-image`, `twitter-card`, `twitter-title`, `twitter-desc`, `twitter-image`, `page-type`, `content-type`, `robots-directive`, `max-image-preview`, `no-snippet`, `no-image-index`, `nav`, `footer`, `error-page`, `hide-in-nav`, `hide-header`, `hide-footer`, `hide-canvas`, `aep-dc-script`, `author-list`, `publish-date`, `audio-file-path`, `reading-time`, `region`, `country`, `language`, `card-priority`, `featured`, `feature-type`, `featured-image`, `featured-priority` |
 | 25 | Lifecycle stage | eager: metadata in `<head>` read by `decorateTemplateAndTheme()`; lazy: header/footer read `nav` / `footer` |

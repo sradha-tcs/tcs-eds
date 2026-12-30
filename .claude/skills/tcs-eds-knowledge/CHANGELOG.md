@@ -24,6 +24,10 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   field is for, "If empty, the page Title will be used as a fallback", "Site setting: set
   it on the site's home page only"); developer notes removed. Names, types and defaults
   unchanged.
+- **`proxy-page` tabs tried and reverted:** grouping the page properties in eight tabs
+  (with a validator rule letting TCS tabs come before Adobe's fields) was reverted on
+  request: Universal Editor shows that many tabs as a dropdown, one group at a time, and
+  authors should see every page field in one panel. Page properties stay without tabs.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
