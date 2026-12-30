@@ -31,14 +31,14 @@
           "valueType": "string",
           "name": "teaser-title",
           "label": "Teaser Title",
-          "description": "If empty, use page Title."
+          "description": "The title shown when this page is promoted in cards and lists. If empty, the page Title will be used as a fallback."
         },
         {
           "component": "textarea",
           "valueType": "string",
           "name": "teaser-desc",
           "label": "Teaser Description",
-          "description": "If empty, use page Description."
+          "description": "The short text shown when this page is promoted in cards and lists. If empty, the page Description will be used as a fallback."
         },
         {
           "component": "aem-content",
@@ -51,14 +51,14 @@
           "valueType": "string",
           "name": "og-title",
           "label": "OG Title",
-          "description": "If empty, use page Title."
+          "description": "The title shown when this page is shared on social media (Open Graph). If empty, the page Title will be used as a fallback."
         },
         {
           "component": "textarea",
           "valueType": "string",
           "name": "og-desc",
           "label": "OG Description",
-          "description": "If empty, use page Description."
+          "description": "The text shown when this page is shared on social media (Open Graph). If empty, the page Description will be used as a fallback."
         },
         {
           "component": "aem-content",
@@ -96,14 +96,14 @@
           "valueType": "string",
           "name": "twitter-title",
           "label": "Twitter Title",
-          "description": "If empty, use page Title."
+          "description": "The title shown when this page is shared on X (Twitter). If empty, the page Title will be used as a fallback."
         },
         {
           "component": "textarea",
           "valueType": "string",
           "name": "twitter-desc",
           "label": "Twitter Description",
-          "description": "If empty, use page Description."
+          "description": "The text shown when this page is shared on X (Twitter). If empty, the page Description will be used as a fallback."
         },
         {
           "component": "aem-content",
@@ -116,7 +116,7 @@
           "valueType": "string",
           "name": "page-type",
           "label": "Page Type",
-          "description": "Also used as OG type; mapping must be implemented by page metadata logic.",
+          "description": "The kind of page, e.g. Home, Article or Press Release. Also used as the Open Graph type when the page is shared on social media.",
           "options": [
             {
               "name": "Home",
@@ -305,21 +305,21 @@
           "valueType": "string",
           "name": "nav",
           "label": "Navigation Path",
-          "description": "Home page only."
+          "description": "Site setting: set it on the site's home page only. The navigation fragment shown in the page header."
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "footer",
           "label": "Footer Path",
-          "description": "Home page only."
+          "description": "Site setting: set it on the site's home page only. The footer fragment shown at the bottom of the page."
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "error-page",
           "label": "404 Path",
-          "description": "Home page only."
+          "description": "Site setting: set it on the site's home page only. The page shown when a page can't be found (404)."
         },
         {
           "component": "boolean",
@@ -347,7 +347,7 @@
           "valueType": "boolean",
           "name": "hide-canvas",
           "label": "Hide Canvas",
-          "description": "Current model label: Hide Conversation Canvas.",
+          "description": "Hides the conversation canvas on this page.",
           "value": false
         },
         {
@@ -355,7 +355,7 @@
           "valueType": "string",
           "name": "aep-dc-script",
           "label": "AEP DC SDK Script",
-          "description": "Home page only."
+          "description": "Site setting: set it on the site's home page only. The Adobe Experience Platform Data Collection (Tags) script of the site."
         },
         {
           "component": "text",
@@ -387,7 +387,7 @@
           "valueType": "string",
           "name": "region",
           "label": "Region",
-          "description": "Home page only. Populate options from approved region taxonomy.",
+          "description": "Site setting: set it on the site's home page only. The region the site is for.",
           "options": [
             {
               "name": "Global",
@@ -400,7 +400,7 @@
           "valueType": "string",
           "name": "country",
           "label": "Country",
-          "description": "Home page only. Populate options from approved country taxonomy.",
+          "description": "Site setting: set it on the site's home page only. The country the site is for.",
           "options": [
             {
               "name": "United States",
@@ -413,7 +413,7 @@
           "valueType": "string",
           "name": "language",
           "label": "Language",
-          "description": "Home page only. Populate options from approved locale taxonomy.",
+          "description": "Site setting: set it on the site's home page only. The language of the site's content.",
           "options": [
             {
               "name": "English",
@@ -460,7 +460,7 @@
           "valueType": "string",
           "name": "featured-image",
           "label": "Featured Image",
-          "description": "If empty, use Teaser Image."
+          "description": "The image shown when this page is featured. If empty, the Teaser Image will be used as a fallback."
         },
         {
           "component": "number",

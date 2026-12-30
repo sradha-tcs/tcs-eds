@@ -20,6 +20,10 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   `textarea` and `date` → `date-time` (`valueType: date`), the supported field types.
   Region, Country, Language: one placeholder option each. Page README and catalog notes
   updated; catalogs regenerated.
+- **`proxy-page` help texts:** the 16 field descriptions rewritten for authors (what the
+  field is for, "If empty, the page Title will be used as a fallback", "Site setting: set
+  it on the site's home page only"); developer notes removed. Names, types and defaults
+  unchanged.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
