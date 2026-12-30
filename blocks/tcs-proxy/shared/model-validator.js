@@ -339,12 +339,8 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
     });
     report.check(`${label} "${id}": all ${adobeFields.length} Adobe "${adobeModel.id}" field(s)${Object.keys(exclusions).length ? ' not excluded' : ''} preserved unchanged (name, type, default, required, validation, options)${approvedOverrides[id] ? ', except the approved display overrides' : ''}`, !altered.length, altered.join('; '));
     report.check(`${label} "${id}": Adobe field order preserved`, ordered);
-    // TCS tabs (layout only, they store nothing) may go anywhere, e.g. a first tab that holds
-    // Adobe's fields; every TCS field that stores a value comes after the last Adobe field
-    const isAdobe = (field) => adobeFields.some((adobeField) => adobeField.name === field.name);
-    const lastAdobe = fields.reduce((last, field, index) => (isAdobe(field) ? index : last), -1);
-    const early = fields.slice(0, lastAdobe + 1).filter((field) => !isAdobe(field) && field.component !== 'tab');
-    report.check(`${label} "${id}": TCS fields come after the Adobe fields (TCS tabs may go anywhere)`, !early.length, early.map((field) => field.name).join(', '));
+    const firstTcs = fields.findIndex((field) => !adobeFields.some((adobeField) => adobeField.name === field.name));
+    report.check(`${label} "${id}": TCS fields come after the Adobe fields`, firstTcs < 0 || firstTcs >= adobeFields.length);
   };
 
   const derivedModels = entry.derivedModels || {};

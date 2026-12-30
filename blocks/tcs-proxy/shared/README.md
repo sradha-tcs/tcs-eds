@@ -84,10 +84,7 @@ form:
   references Adobe's fields one by one, so a field Adobe adds later fails the build until
   it is added. Today only the page has one: Description (`jcr:description`) as a
   multi-line `textarea`.
-- Approved TCS fields go after the reference, as literal JSON. TCS tabs (`component: tab`,
-  layout only: they store nothing) may go anywhere, so a first tab can hold Adobe's fields
-  (the page's General tab); every TCS field that stores a value still comes after the last
-  Adobe field. Tab names are listed in `tcsExtensions` like other TCS fields.
+- Approved TCS fields go after the reference, as literal JSON.
 - Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
   model it flows through unchanged.
 - A definition takes Adobe's definition by reference (resource type, template) and
@@ -224,7 +221,7 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
   - every Adobe model is present with its model-level properties unchanged;
   - every Adobe field is present and deep-equal (name, type, default, required,
     validation, options, condition);
-  - Adobe's field order is kept, and TCS fields come after Adobe's (TCS tabs may go anywhere).
+  - Adobe's field order is kept, and TCS fields come after Adobe's.
 - TCS fields:
   - no reused Adobe names, no duplicates;
   - exactly the approved `tcsExtensions` in the manifest;

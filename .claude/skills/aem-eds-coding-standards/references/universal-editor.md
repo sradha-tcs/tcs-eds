@@ -33,9 +33,7 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
   `_section.json`, `_text.json`, `_title.json`. To add a field to a default component,
   section or page, add it to the matching `blocks/tcs-proxy/proxy-*/*.model.json`
   **and** to `tcsExtensions` in `blocks/tcs-proxy/shared/upstream-manifest.json`
-  (the validator requires both). Fields that store a value come after Adobe's; TCS tabs
-  (layout only) may go anywhere, e.g. a first tab around Adobe's fields. Follow
-  `blocks/tcs-proxy/shared/README.md`.
+  (the validator requires both). Follow `blocks/tcs-proxy/shared/README.md`.
 - **Rule:** Every other deviation from Adobe is an approved manifest entry, never an
   edit of Adobe's model:
   - **Leave out an Adobe field:** only in a TCS model *derived* from Adobe's, recorded
