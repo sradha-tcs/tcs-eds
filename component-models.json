@@ -105,102 +105,8 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "content-type-home",
+        "name": "content-type",
         "label": "Content Type",
-        "description": "Home is the only content type for Home pages. Shown only when Page Type is Home.",
-        "value": "home",
-        "options": [
-          {
-            "name": "Home",
-            "value": "home"
-          }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "home"
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "content-type-landing",
-        "label": "Content Type",
-        "description": "The kind of content on this Landing page. Shown only when Page Type is Landing.",
-        "options": [
-          {
-            "name": "Careers",
-            "value": "careers"
-          },
-          {
-            "name": "Products",
-            "value": "products"
-          },
-          {
-            "name": "Who We Are",
-            "value": "who-we-are"
-          },
-          {
-            "name": "Investors",
-            "value": "investors"
-          },
-          {
-            "name": "Industry",
-            "value": "industry"
-          },
-          {
-            "name": "Services",
-            "value": "services"
-          },
-          {
-            "name": "What We Do",
-            "value": "what-we-do"
-          },
-          {
-            "name": "News & Events",
-            "value": "news-and-events"
-          }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "landing"
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "content-type-listing",
-        "label": "Content Type",
-        "description": "Collection is the only content type for Listing pages. Shown only when Page Type is Listing.",
-        "value": "collection",
-        "options": [
-          {
-            "name": "Collection",
-            "value": "collection"
-          }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "listing"
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "content-type-article",
-        "label": "Content Type",
-        "description": "The kind of content on this Article page. Shown only when Page Type is Article.",
         "options": [
           {
             "name": "Article",
@@ -241,60 +147,56 @@
           {
             "name": "News Alert",
             "value": "news-alert"
-          }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "article"
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "content-type-press-release",
-        "label": "Content Type",
-        "description": "Press Release is the only content type for Press Release pages. Shown only when Page Type is Press Release.",
-        "value": "press-release",
-        "options": [
+          },
           {
             "name": "Press Release",
             "value": "press-release"
-          }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "press-release"
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "content-type-profile",
-        "label": "Content Type",
-        "description": "Author is the only content type for Profile pages. Shown only when Page Type is Profile.",
-        "value": "author",
-        "options": [
+          },
+          {
+            "name": "Collection",
+            "value": "collection"
+          },
+          {
+            "name": "Careers",
+            "value": "careers"
+          },
+          {
+            "name": "Products",
+            "value": "products"
+          },
+          {
+            "name": "Who We Are",
+            "value": "who-we-are"
+          },
+          {
+            "name": "Investors",
+            "value": "investors"
+          },
+          {
+            "name": "Industry",
+            "value": "industry"
+          },
+          {
+            "name": "Services",
+            "value": "services"
+          },
+          {
+            "name": "What We Do",
+            "value": "what-we-do"
+          },
+          {
+            "name": "News & Events",
+            "value": "news-and-events"
+          },
           {
             "name": "Author",
             "value": "author"
+          },
+          {
+            "name": "Home",
+            "value": "home"
           }
-        ],
-        "condition": {
-          "===": [
-            {
-              "var": "page-type"
-            },
-            "profile"
-          ]
-        }
+        ]
       },
       {
         "component": "multiselect",

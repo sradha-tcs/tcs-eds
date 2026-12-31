@@ -36,7 +36,7 @@ except `nav` and `footer` (header and footer already load their fragment from th
 | SEO | Tags: `tags` (aem-tag, multi), Canonical URL: `canonical-url` |
 | Teaser | Teaser Title: `teaser-title`, Teaser Description: `teaser-desc`, Teaser Image: `teaser-image` |
 | Social sharing | Share Image: `image` (reference), Share Image Alt Text: `image-alt` |
-| Classification | Page Type: `page-type`; Content Type: one dropdown per Page Type, shown only for that Page Type (condition `page-type === <value>`): `content-type-home` (Home, preselected), `content-type-landing` (Careers, Products, Who We Are, Investors, Industry, Services, What We Do, News & Events), `content-type-listing` (Collection, preselected), `content-type-article` (Article, Whitepaper, Blog, Case Study, Event, News, Analyst Report, Testimonial, Research, News Alert), `content-type-press-release` (Press Release, preselected), `content-type-profile` (Author, preselected). Two fields can't share a name, so each Page Type saves its Content Type under its own name and the page outputs that name as metadata; code that needs "the" content type reads `content-type-<page-type>`. A value saved before the Page Type changed stays stored and still renders |
+| Classification | Page Type: `page-type`, Content Type: `content-type` |
 | Robots | Robots: `robots` (multiselect: noindex, nofollow, nosnippet, noimageindex, max-image-preview:large/standard/none; default max-image-preview:large) |
 | Site structure | Navigation Path: `nav`, Footer Path: `footer`, 404 Path: `error-page` |
 | Visibility | Hide in Nav: `hide-in-nav`, Hide Header: `hide-header`, Hide Footer: `hide-footer`, Hide Canvas: `hide-canvas` |

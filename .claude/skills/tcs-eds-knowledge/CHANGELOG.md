@@ -2,18 +2,6 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
-## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `c04ebd1`)
-
-- **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition
-  `featured === true` (commit `6e338c6`). Content Type became six dropdowns, one per Page
-  Type (`content-type-home`, `-landing`, `-listing`, `-article`, `-press-release`,
-  `-profile`), each with the condition `page-type === <value>` and only the content types
-  approved for that Page Type; the one-option dropdowns are preselected. Universal Editor
-  conditions only show or hide a field; a `select` can't filter its options, and field
-  names must be unique, so each Page Type saves under its own name. Hidden fields keep
-  saved values and still render as metadata. 35 TCS fields. Not checked in Universal
-  Editor from here (needs a push and an author session).
-
 ## 2026-12-31: page properties mapped to standard tags (verified on branch `feature/page-property` from `tcs-eds` `e56daa0`)
 
 - **`proxy-page`:** the four robots fields became one `robots` multiselect (written by
