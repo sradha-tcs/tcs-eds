@@ -44,7 +44,6 @@
       "components": [
         "proxy-text",
         "proxy-image",
-        "proxy-button",
         "proxy-title",
         "fragment",
         "embed",
@@ -53,7 +52,8 @@
         "header",
         "footer",
         "video",
-        "history-timeline"
+        "history-timeline",
+        "cta-button"
       ]
     },
     "columns-container": {
@@ -64,7 +64,6 @@
         "proxy-text",
         "proxy-title",
         "proxy-image",
-        "proxy-button",
         "fragment",
         "embed",
         "modal",
@@ -72,7 +71,8 @@
         "header",
         "footer",
         "video",
-        "history-timeline"
+        "history-timeline",
+        "cta-button"
       ]
     },
     "history-timeline": {

@@ -1,0 +1,120 @@
+/*
+ * CTA Button. The Button and Icon views reuse the site's button styles
+ * (styles/global.css, Figma Button 1:621): primary, secondary and tertiary in
+ * every state and theme. Added here: Figma's trailing 24px arrow, the icon-only
+ * circle, the text-link view (Figma Link Button 1:791: label + 16px chevron),
+ * alignment and the underline option.
+ */
+.cta-button {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cta-button.cta-button-align-center {
+  justify-content: center;
+}
+
+.cta-button.cta-button-align-right {
+  justify-content: flex-end;
+}
+
+.cta-button .button-wrapper {
+  max-inline-size: 100%;
+}
+
+/* Button: 24px before the label, 16px after the arrow (Figma) */
+.cta-button a.button:any-link {
+  padding-inline-end: var(--space-400);
+}
+
+.cta-button a.button.tertiary:any-link {
+  padding-inline-end: var(--button-padding-inline-tertiary);
+}
+
+/* Icon only: a 50px circle, as tall as the Figma button */
+.cta-button a.button.cta-button-icon-only:any-link {
+  padding: var(--space-300);
+}
+
+.cta-button .cta-button-icon {
+  flex: none;
+  inline-size: var(--space-600);
+  block-size: var(--space-600);
+  background-color: currentcolor;
+  mask: var(--cta-button-icon) center / contain no-repeat;
+}
+
+.cta-button .cta-button-icon-arrow-right {
+  --cta-button-icon: url('../../../icons/arrow-right.svg');
+}
+
+.cta-button .cta-button-icon-chevron-right {
+  --cta-button-icon: url('../../../icons/chevron-right.svg');
+}
+
+.cta-button .cta-button-icon-chevron-down {
+  --cta-button-icon: url('../../../icons/chevron-down.svg');
+}
+
+.cta-button .cta-button-icon-search {
+  --cta-button-icon: url('../../../icons/search.svg');
+}
+
+/* Link: label and a 16px chevron, 4px apart (Figma Link Button) */
+.cta-button a.cta-button-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  max-inline-size: 100%;
+  color: var(--color-link);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  text-decoration-line: none;
+}
+
+.cta-button a.cta-button-link .cta-button-icon {
+  inline-size: var(--space-400);
+  block-size: var(--space-400);
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.cta-button a.cta-button-link:any-link:hover {
+  color: var(--color-link);
+}
+
+/* Figma: the chevron turns blue on hover */
+.cta-button a.cta-button-link:hover .cta-button-icon {
+  color: var(--color-link-hover);
+}
+
+.cta-button.cta-button-underline .cta-button-label {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-100);
+  text-underline-offset: 0.15em;
+}
+
+.cta-button .cta-button-empty {
+  margin: 0;
+  padding: var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  color: var(--color-text-section-supporting);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-button a.cta-button-link .cta-button-icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cta-button .cta-button-icon {
+    background-color: LinkText;
+  }
+
+  .cta-button a.button .cta-button-icon {
+    background-color: ButtonText;
+  }
+}

@@ -220,7 +220,6 @@
       "components": [
         "proxy-text",
         "proxy-image",
-        "proxy-button",
         "proxy-title",
         "fragment",
         "embed",
@@ -229,7 +228,8 @@
         "header",
         "footer",
         "video",
-        "history-timeline"
+        "history-timeline",
+        "cta-button"
       ]
     }
   ]

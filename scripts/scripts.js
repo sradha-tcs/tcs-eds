@@ -30,6 +30,7 @@ const BLOCK_PATHS = {
   separator: 'tcs-content/separator',
   video: 'tcs-content/video',
   'history-timeline': 'tcs-content/history-timeline',
+  'cta-button': 'tcs-content/cta-button',
 };
 
 /**

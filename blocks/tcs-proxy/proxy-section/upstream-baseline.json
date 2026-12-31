@@ -10,6 +10,7 @@
   "filterExclusions": {
     "hero": "Block not shipped in this project (removed on request).",
     "cards": "Block not shipped in this project (removed on request).",
-    "columns": "Block not shipped in this project (removed on request)."
+    "columns": "Block not shipped in this project (removed on request).",
+    "button": "Replaced by CTA Button (cta-button) on request: Adobe's button can carry only link, text, title and bold/italic. Proxy Button stays registered, so existing buttons render and stay editable."
   }
 }

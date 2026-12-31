@@ -3,6 +3,11 @@
 Proxy for Adobe's Button (`models/_button.json`), a **default content component**
 (`core/franklin/components/button/v1/button`), not an EDS block.
 
+**Not insertable any more.** Authors add buttons with CTA Button
+(`blocks/tcs-content/cta-button`): views, styles, icons, alignment, new window and modal,
+which a default content button can't carry to the page. Proxy Button stays registered so
+existing buttons render and stay editable.
+
 ## Files
 
 | File | Purpose |
