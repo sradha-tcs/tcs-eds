@@ -20,7 +20,6 @@ import {
   normalizeCta,
   normalizeKey,
   pick,
-  toBoolean,
 } from '../../../../blocks/tcs-content/image-composition/image-composition-config.js';
 
 /*
@@ -44,20 +43,18 @@ describe('normalizeKey / isConfigKey', () => {
     assert.equal(isConfigKey('black-white'), false);
     assert.equal(isConfigKey(''), false);
   });
+
+  it('still recognises removed properties, so they never become items', () => {
+    ['eyebrow', 'Eyebrow', 'titleHidden', 'showDescription', 'primaryCtaBackground', 'primaryCtaShape', 'secondaryCtaBackground', 'secondaryCtaShape']
+      .forEach((key) => assert.equal(isConfigKey(key), true, key));
+  });
 });
 
-describe('pick / toBoolean', () => {
+describe('pick', () => {
   it('accepts only allowed values, trimmed and case-insensitive', () => {
     assert.equal(pick(' H3 ', ['h2', 'h3'], 'h2'), 'h3');
     assert.equal(pick('h9', ['h2', 'h3'], 'h2'), 'h2');
     assert.equal(pick(undefined, ['', 'x'], 'x'), '');
-  });
-
-  it('reads true / false and falls back otherwise', () => {
-    assert.equal(toBoolean('TRUE', false), true);
-    assert.equal(toBoolean('false', true), false);
-    assert.equal(toBoolean('', true), true);
-    assert.equal(toBoolean(undefined, false), false);
   });
 });
 
@@ -147,8 +144,6 @@ describe('normalizeCta / hasCta / ctaClassesOf', () => {
       newWindow: false,
       variant: 'primary',
       arrow: true,
-      background: '',
-      shape: '',
     });
     assert.deepEqual(ctaClassesOf(cta), ['button', 'primary']);
   });
@@ -160,22 +155,26 @@ describe('normalizeCta / hasCta / ctaClassesOf', () => {
       secondaryctalinktext: 'https://example.com',
       secondaryctatarget: 'new-window',
       secondaryctastyle: 'secondary-no-arrow',
-      secondaryctabackground: 'button-bg-translucent',
-      secondaryctashape: 'button-rectangle',
     }, 'secondary', 'secondary');
     assert.equal(cta.text, 'Contact us');
     assert.equal(cta.newWindow, true);
-    assert.deepEqual(
-      ctaClassesOf(cta),
-      ['button', 'secondary', 'no-arrow', 'button-bg-translucent', 'button-rectangle'],
-    );
+    assert.deepEqual(ctaClassesOf(cta), ['button', 'secondary', 'no-arrow']);
   });
 
   it('replaces unknown options with defaults', () => {
-    const cta = normalizeCta({ primaryctastyle: 'ghost', primaryctabackground: 'red' }, 'primary', 'primary');
+    const cta = normalizeCta({ primaryctastyle: 'ghost' }, 'primary', 'primary');
     assert.equal(cta.variant, 'primary');
     assert.equal(cta.arrow, true);
-    assert.equal(cta.background, '');
+  });
+
+  it('ignores a background or shape saved before those options were removed', () => {
+    const cta = normalizeCta({
+      primarycta: '/a',
+      primaryctatext: 'Go',
+      primaryctabackground: 'button-bg-white',
+      primaryctashape: 'button-rectangle',
+    }, 'primary', 'primary');
+    assert.deepEqual(ctaClassesOf(cta), ['button', 'primary']);
   });
 
   it('renders only with a safe link and a name', () => {
@@ -190,8 +189,6 @@ describe('normalizeConfig / blockClassesOf', () => {
   it('fills every default from an empty block', () => {
     const config = normalizeConfig({});
     assert.equal(config.titleType, 'h2');
-    assert.equal(config.titleHidden, false);
-    assert.equal(config.showDescription, true);
     assert.equal(config.backgroundColor, '');
     assert.equal(config.imageAnimation, '');
     assert.equal(config.imageColour, '');
@@ -202,7 +199,7 @@ describe('normalizeConfig / blockClassesOf', () => {
 
   it('reads authored values', () => {
     const config = normalizeConfig({
-      eyebrow: ' Our work ',
+      eyebrow: 'Saved before the eyebrow was removed',
       title: 'Built to last',
       titlehidden: 'true',
       showdescription: 'false',
@@ -212,10 +209,10 @@ describe('normalizeConfig / blockClassesOf', () => {
       imageanimation: 'images-zigzag-parallax',
       imagecolour: 'images-black-white',
     }, { cellHeading: 'H1' });
-    assert.equal(config.eyebrow, 'Our work');
+    assert.equal(config.title, 'Built to last');
     assert.equal(config.titleType, 'h1');
-    assert.equal(config.titleHidden, true);
-    assert.equal(config.showDescription, false);
+    // hide title and show description were removed: saved values are ignored
+    ['eyebrow', 'titleHidden', 'showDescription'].forEach((key) => assert.equal(key in config, false, key));
     assert.equal(config.titleWeight, 'title-semibold');
     assert.equal(config.descriptionSize, 'title-18');
     assert.deepEqual(

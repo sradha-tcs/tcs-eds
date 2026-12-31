@@ -316,11 +316,6 @@
 
 /* ================================================== 12 Universal Editor */
 
-/* Shown in the editor only: a hidden title or description, faded. */
-.image-composition .is-hidden-in-page {
-  opacity: 0.5;
-}
-
 /* Items that cannot be shown on the page: a list below the content, above the photos. */
 .image-composition .image-composition-unplaced {
   position: relative;

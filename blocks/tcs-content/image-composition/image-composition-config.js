@@ -16,8 +16,6 @@ export const DEFAULT_HEADING = 'h2';
 
 export const CTA_TARGETS = ['', 'new-window'];
 export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondary-no-arrow'];
-export const CTA_BACKGROUNDS = ['', 'button-bg-white', 'button-bg-blue', 'button-bg-translucent'];
-export const CTA_SHAPES = ['', 'button-rectangle'];
 
 export const TITLE_WEIGHTS = ['', 'title-regular', 'title-semibold'];
 export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
@@ -33,14 +31,23 @@ export const DEFAULT_TREATMENT = 'black-white';
  * whose key is not listed is not a property: it is read as a Collage image item.
  */
 export const CONFIG_KEYS = [
-  'eyebrow', 'title', 'titletype', 'titlehidden', 'description', 'showdescription',
+  'title', 'titletype', 'description',
   'primaryctatext', 'primarycta', 'primaryctatarget', 'primaryctastyle',
-  'primaryctabackground', 'primaryctashape',
   'secondaryctatext', 'secondarycta', 'secondaryctatarget', 'secondaryctastyle',
-  'secondaryctabackground', 'secondaryctashape',
   'titleweight', 'descriptionsize', 'backgroundcolor',
   'backgroundimage', 'backgroundimagealt', 'textureimage',
   'imageanimation', 'imagecolour',
+];
+
+/**
+ * Properties removed from the model (eyebrow, hide title, show description, CTA
+ * background, CTA shape). Content saved before the removal may still deliver them:
+ * they are recognised, so they are not mistaken for Collage image items, and ignored.
+ */
+export const RETIRED_KEYS = [
+  'eyebrow', 'titlehidden', 'showdescription',
+  'primaryctabackground', 'primaryctashape',
+  'secondaryctabackground', 'secondaryctashape',
 ];
 
 /* ======================================================= parsing helpers */
@@ -61,7 +68,8 @@ export function normalizeKey(name) {
  * @returns {boolean}
  */
 export function isConfigKey(name) {
-  return CONFIG_KEYS.includes(normalizeKey(name));
+  const key = normalizeKey(name);
+  return CONFIG_KEYS.includes(key) || RETIRED_KEYS.includes(key);
 }
 
 /* ========================================= validation and normalization */
@@ -77,19 +85,6 @@ export function isConfigKey(name) {
 export function pick(value, allowed, fallback) {
   const normalized = String(value ?? '').trim().toLowerCase();
   return allowed.includes(normalized) ? normalized : fallback;
-}
-
-/**
- * An authored boolean ("true" / "false", any case); anything else gives the fallback.
- * @param {string|boolean|undefined} value
- * @param {boolean} fallback
- * @returns {boolean}
- */
-export function toBoolean(value, fallback) {
-  const normalized = String(value ?? '').trim().toLowerCase();
-  if (normalized === 'true') return true;
-  if (normalized === 'false') return false;
-  return fallback;
 }
 
 /** Link protocols a CTA may use; relative links resolve to the base below (https:). */
@@ -186,7 +181,7 @@ export function headingLevel(titleType, cellHeading = '') {
  * @param {'primary'|'secondary'} prefix Which CTA
  * @param {string} defaultStyle The model default of its style
  * @returns {object} href, text, newWindow, variant ('primary' or 'secondary', the
- *   global button class), arrow (false for the "no arrow" styles), background, shape
+ *   global button class), arrow (false for the "no arrow" styles)
  */
 export function normalizeCta(raw, prefix, defaultStyle) {
   const style = pick(raw[`${prefix}ctastyle`], CTA_STYLES, defaultStyle);
@@ -198,8 +193,6 @@ export function normalizeCta(raw, prefix, defaultStyle) {
     newWindow: pick(raw[`${prefix}ctatarget`], CTA_TARGETS, '') === 'new-window',
     variant: style.startsWith('secondary') ? 'secondary' : 'primary',
     arrow: !style.endsWith('-no-arrow'),
-    background: pick(raw[`${prefix}ctabackground`], CTA_BACKGROUNDS, ''),
-    shape: pick(raw[`${prefix}ctashape`], CTA_SHAPES, ''),
   };
 }
 
@@ -213,14 +206,12 @@ export function hasCta(cta) {
 }
 
 /**
- * The classes of a CTA link: the global button classes plus the block-level
- * no-arrow, background and shape modifiers.
+ * The classes of a CTA link: the global button classes plus the no-arrow modifier.
  * @param {object} cta From normalizeCta
  * @returns {string[]}
  */
 export function ctaClassesOf(cta) {
-  return ['button', cta.variant, cta.arrow ? '' : 'no-arrow', cta.background, cta.shape]
-    .filter(Boolean);
+  return ['button', cta.variant, cta.arrow ? '' : 'no-arrow'].filter(Boolean);
 }
 
 /**
@@ -231,11 +222,8 @@ export function ctaClassesOf(cta) {
  */
 export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
   return {
-    eyebrow: String(raw.eyebrow ?? '').trim(),
     title: String(raw.title ?? '').trim(),
     titleType: headingLevel(raw.titletype, cellHeading),
-    titleHidden: toBoolean(raw.titlehidden, false),
-    showDescription: toBoolean(raw.showdescription, true),
     titleWeight: pick(raw.titleweight, TITLE_WEIGHTS, ''),
     descriptionSize: pick(raw.descriptionsize, DESCRIPTION_SIZES, ''),
     primaryCta: normalizeCta(raw, 'primary', 'primary'),

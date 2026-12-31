@@ -1,8 +1,8 @@
 /*
  * Image Composition (tcs-content/image-composition)
- * A full-width band (Light, Dark or Navy background): centred eyebrow, title,
- * description and up to two calls to action, with up to nine Collage Image Items
- * placed around them.
+ * A full-width band (Light, Dark or Navy background): centred title, description
+ * and up to two calls to action, with up to nine Collage Image Items placed around
+ * them.
  *
  * Authoring contract (_image-composition.json): a key-value block. Rows whose first
  * cell names a block property are settings; every other row is a Collage Image Item
@@ -42,7 +42,7 @@ const ITEM_MODEL = 'image-collage-item';
  * reused, or its Universal Editor instrumentation moves to the element that shows it.
  */
 const ELEMENT_KEYS = [
-  'eyebrow', 'title', 'description',
+  'title', 'description',
   'primaryctatext', 'primarycta', 'secondaryctatext', 'secondarycta',
   'backgroundimage', 'textureimage',
 ];
@@ -270,54 +270,31 @@ function buildBackdrop(cells, config) {
 /* ================================================== 7. content and CTAs */
 
 /**
- * The eyebrow line, or null when not authored. Keeps the field's instrumentation, so
- * authors can edit it on the canvas.
- * @param {object} config
- * @param {Element} cell The authored eyebrow cell
- * @returns {HTMLElement|null}
- */
-function buildEyebrow(config, cell) {
-  if (!config.eyebrow) return null;
-  const eyebrow = element('p', 'image-composition-eyebrow', config.eyebrow);
-  adoptInstrumentation(cell, eyebrow);
-  return eyebrow;
-}
-
-/**
- * The title heading, or null when not authored. A hidden title stays in the
- * accessibility tree (visually hidden); the editor shows it, marked.
+ * The title heading, or null when not authored.
  * @param {object} config
  * @param {Element} cell The authored title cell
- * @param {boolean} editor
  * @returns {HTMLElement|null}
  */
-function buildTitle(config, cell, editor) {
+function buildTitle(config, cell) {
   if (!config.title) return null;
   const classes = ['image-composition-title', config.titleWeight];
   const heading = element(config.titleType, classes, config.title);
   adoptInstrumentation(cell, heading);
-  if (config.titleHidden) {
-    heading.classList.add(editor ? 'is-hidden-in-page' : 'visually-hidden');
-  }
   return heading;
 }
 
 /**
  * The description, built from the authored rich text nodes (nothing re-parsed as
- * HTML; images inside it stay there). Show description off removes it from the
- * page; the editor shows it, marked.
+ * HTML; images inside it stay there), or null when empty.
  * @param {object} config
  * @param {Element} cell The authored description cell
- * @param {boolean} editor
  * @returns {HTMLElement|null}
  */
-function buildDescription(config, cell, editor) {
+function buildDescription(config, cell) {
   if (!cell || !(textOf(cell) || cell.querySelector('picture, img'))) return null;
-  if (!config.showDescription && !editor) return null;
   const description = element('div', ['image-composition-description', config.descriptionSize]);
   adoptInstrumentation(cell, description);
   description.append(...cell.childNodes);
-  if (!config.showDescription) description.classList.add('is-hidden-in-page');
   return description;
 }
 
@@ -353,19 +330,17 @@ function buildCta(cta, cell, textCell) {
 }
 
 /**
- * The text column: eyebrow, title and description, then the CTA row.
+ * The text column: title and description, then the CTA row.
  * @param {object} config
  * @param {Object<string, Element>} cells
- * @param {boolean} editor
  * @returns {HTMLElement}
  */
-function buildContent(config, cells, editor) {
+function buildContent(config, cells) {
   const content = element('div', 'image-composition-content');
   const text = element('div', 'image-composition-text');
   text.append(...[
-    buildEyebrow(config, cells.eyebrow),
-    buildTitle(config, cells.title, editor),
-    buildDescription(config, cells.description, editor),
+    buildTitle(config, cells.title),
+    buildDescription(config, cells.description),
   ].filter(Boolean));
   if (text.childElementCount) content.append(text);
 
@@ -482,7 +457,7 @@ export default function decorate(block) {
   const config = normalizeConfig(raw, { cellHeading });
 
   const { backdrop, hasBackgroundImage } = buildBackdrop(cells, config);
-  const content = buildContent(config, cells, editor);
+  const content = buildContent(config, cells);
   const { collage, unplaced, photoCount } = buildCollage(items, editor);
   applyTreatments(collage, config);
 

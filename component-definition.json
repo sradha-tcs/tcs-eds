@@ -162,8 +162,6 @@
                   "filter": "image-composition",
                   "key-value": true,
                   "titleType": "h2",
-                  "titleHidden": false,
-                  "showDescription": true,
                   "primaryCtaStyle": "primary",
                   "secondaryCtaStyle": "secondary"
                 }

@@ -13,8 +13,6 @@
               "filter": "image-composition",
               "key-value": true,
               "titleType": "h2",
-              "titleHidden": false,
-              "showDescription": true,
               "primaryCtaStyle": "primary",
               "secondaryCtaStyle": "secondary"
             }
@@ -48,14 +46,6 @@
           "component": "tab",
           "name": "contentTab",
           "label": "Content"
-        },
-
-        {
-          "component": "text",
-          "name": "eyebrow",
-          "label": "Eyebrow",
-          "description": "Optional. A short line above the title, e.g. the topic or category.",
-          "valueType": "string"
         },
 
         {
@@ -102,29 +92,11 @@
         },
 
         {
-          "component": "boolean",
-          "name": "titleHidden",
-          "label": "Hide title visually",
-          "description": "On: the title is not shown but screen readers still announce it.",
-          "valueType": "boolean",
-          "value": false
-        },
-
-        {
           "component": "richtext",
           "name": "description",
           "label": "Description",
           "description": "Optional. The text under the title.",
           "valueType": "string"
-        },
-
-        {
-          "component": "boolean",
-          "name": "showDescription",
-          "label": "Show description",
-          "description": "Off: the description is not shown on the page.",
-          "valueType": "boolean",
-          "value": true
         },
 
         {
@@ -192,55 +164,6 @@
         },
 
         {
-          "component": "select",
-          "name": "primaryCtaBackground",
-          "label": "Primary CTA background",
-          "description": "Default: the colours of the chosen style.",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Default",
-              "value": ""
-            },
-
-            {
-              "name": "White",
-              "value": "button-bg-white"
-            },
-
-            {
-              "name": "Blue",
-              "value": "button-bg-blue"
-            },
-
-            {
-              "name": "Translucent white",
-              "value": "button-bg-translucent"
-            }
-          ]
-        },
-
-        {
-          "component": "select",
-          "name": "primaryCtaShape",
-          "label": "Primary CTA shape",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Pill",
-              "value": ""
-            },
-
-            {
-              "name": "Rectangle",
-              "value": "button-rectangle"
-            }
-          ]
-        },
-
-        {
           "component": "text",
           "name": "secondaryCtaText",
           "label": "Secondary CTA text",
@@ -300,55 +223,6 @@
             {
               "name": "Secondary Button (no arrow)",
               "value": "secondary-no-arrow"
-            }
-          ]
-        },
-
-        {
-          "component": "select",
-          "name": "secondaryCtaBackground",
-          "label": "Secondary CTA background",
-          "description": "Default: the colours of the chosen style.",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Default",
-              "value": ""
-            },
-
-            {
-              "name": "White",
-              "value": "button-bg-white"
-            },
-
-            {
-              "name": "Blue",
-              "value": "button-bg-blue"
-            },
-
-            {
-              "name": "Translucent white",
-              "value": "button-bg-translucent"
-            }
-          ]
-        },
-
-        {
-          "component": "select",
-          "name": "secondaryCtaShape",
-          "label": "Secondary CTA shape",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Pill",
-              "value": ""
-            },
-
-            {
-              "name": "Rectangle",
-              "value": "button-rectangle"
             }
           ]
         },
