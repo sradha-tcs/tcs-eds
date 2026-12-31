@@ -82,7 +82,8 @@ export function normalizeConfig(raw = {}) {
 }
 
 /**
- * The block classes for a configuration.
+ * The block classes for a configuration: layout and motion. The background is
+ * not here: it belongs to the quote card only (cardClassesOf).
  * @param {typeof DEFAULTS} config from normalizeConfig()
  * @param {{ hasImage?: boolean }} [state]
  * @returns {string[]}
@@ -92,12 +93,47 @@ export function classesOf(config, { hasImage = false } = {}) {
     hasImage ? 'quote-has-image' : 'quote-no-image',
     `quote-image-${config.imagePosition}`,
     `quote-image-mobile-${config.imagePositionMobile}`,
-    config.bgColor,
-    BACKGROUNDS[config.bgColor],
   ];
   if (config.motionSpeed) classes.push(config.motionSpeed);
   if (config.animationTrigger) classes.push(config.animationTrigger);
   return classes;
+}
+
+/**
+ * The quote card classes: BG Color and the global theme that matches it, so
+ * the card's text keeps its contrast while the block itself stays transparent.
+ * @param {typeof DEFAULTS} config from normalizeConfig()
+ * @param {{ hasText?: boolean }} [state] hasText: the quote has text (shows the quotation marks)
+ * @returns {string[]}
+ */
+export function cardClassesOf(config, { hasText = false } = {}) {
+  const classes = [config.bgColor, BACKGROUNDS[config.bgColor]];
+  if (hasText) classes.push('quote-has-text');
+  return classes;
+}
+
+/** double quotation marks an author may type around a quote (the card adds its own) */
+const QUOTE_MARKS = '"\u201C\u201D\u201E\u201F\u00AB\u00BB\u275D\u275E\u301D\u301E\u301F';
+const LEADING_MARKS = new RegExp(`^(\\s*)[${QUOTE_MARKS}]+\\s*`);
+const TRAILING_MARKS = new RegExp(`\\s*[${QUOTE_MARKS}]+(\\s*)$`);
+
+/**
+ * Text without the double quotation marks an author typed at its start.
+ * Single quotes and apostrophes are kept.
+ * @param {string} text the first text of the quote
+ * @returns {string}
+ */
+export function trimLeadingQuoteMarks(text) {
+  return String(text ?? '').replace(LEADING_MARKS, '$1');
+}
+
+/**
+ * Text without the double quotation marks an author typed at its end.
+ * @param {string} text the last text of the quote
+ * @returns {string}
+ */
+export function trimTrailingQuoteMarks(text) {
+  return String(text ?? '').replace(TRAILING_MARKS, '$1');
 }
 
 /**

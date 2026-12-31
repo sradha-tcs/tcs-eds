@@ -212,9 +212,9 @@
     "quote": {
       "classification": "static (class 1, `repository-boundaries.md`)",
       "edgeFunctions": "none",
-      "purpose": "A rich-text quote with author name, designation and an optional image; the quote panel overlaps the image (left or right) from desktop, stacks above or below it on smaller screens. BG Color White, Grey or Dark. Resource: Madhumita.",
-      "accessibility": "`figure > blockquote + figcaption`; DOM order follows the mobile image position; authored alt or empty (decorative), never the file name; text on every background meets WCAG AA (measured 6.1:1 and above).",
-      "limitations": "BG Color Dark Green and Navy are not offered yet (no design tokens). Desktop layout from 75rem (1200px), not the 1024px of the requirement sheet. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. Motion Speed and Animation Trigger are Quote-only and listed after the shared Additional properties fields.",
+      "purpose": "A quote card (optional rich-text quote with Figma quotation marks, author name and designation) overlapping an optional image: Figma \"Text & Image Overlap\" (7813:14136). Desktop: image left or right, card overlapping it; tablet and mobile: card over the image's bottom (or top, Image Position (Mobile) Bottom). BG Color White, Grey or Dark on the card only. Resource: Madhumita.",
+      "accessibility": "`figure > blockquote + figcaption` in a card; quotation marks are CSS and not read aloud; typed marks are not repeated; DOM order follows the mobile image position; authored alt or empty (decorative), never the file name; text and marks on every card background meet WCAG AA.",
+      "limitations": "BG Color Dark Green and Navy are not offered (no Figma tokens). Figma's mobile image is edge to edge; here it keeps the section margin. Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet.",
       "related": [
         "proxy-section",
         "columns-container"

@@ -5,7 +5,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BACKGROUNDS, DEFAULTS, classesOf, isFileNameAlt, normalizeConfig, normalizeKey, settingOf,
+  BACKGROUNDS, DEFAULTS, cardClassesOf, classesOf, isFileNameAlt, normalizeConfig, normalizeKey,
+  settingOf, trimLeadingQuoteMarks, trimTrailingQuoteMarks,
 } from '../../../../blocks/tcs-content/quote/quote-config.js';
 
 const config = (raw) => normalizeConfig(raw).config;
@@ -75,20 +76,20 @@ describe('values', () => {
   });
 });
 
-describe('classes', () => {
+describe('block classes (layout and motion)', () => {
   it('defaults with an image', () => {
     assert.deepEqual(classesOf(DEFAULTS, { hasImage: true }), [
-      'quote-has-image', 'quote-image-right', 'quote-image-mobile-top', 'bg-white', 'theme-light',
+      'quote-has-image', 'quote-image-right', 'quote-image-mobile-top',
     ]);
   });
   it('without an image', () => {
     assert.equal(classesOf(DEFAULTS)[0], 'quote-no-image');
   });
-  it('theme per background', () => {
-    assert.ok(classesOf(config({ bgColor: 'bg-grey' })).includes('theme-light'));
-    const dark = classesOf(config({ bgColor: 'bg-dark' }));
-    assert.ok(dark.includes('bg-dark') && dark.includes('theme-dark'));
-    assert.ok(!dark.includes('theme-light'));
+  it('the background is never on the block', () => {
+    Object.keys(BACKGROUNDS).forEach((bg) => {
+      const c = classesOf(config({ bgColor: bg }), { hasImage: true });
+      assert.ok(!c.includes(bg) && !c.some((name) => name.startsWith('theme-')), bg);
+    });
   });
   it('motion classes only when chosen', () => {
     assert.ok(!classesOf(DEFAULTS).some((name) => name.startsWith('motion-')));
@@ -96,14 +97,47 @@ describe('classes', () => {
     assert.ok(c.includes('motion-slow') && c.includes('motion-on-load'));
   });
   it('never reuses the global block option classes', () => {
-    const all = classesOf(config({
+    const all = [...classesOf(config({
       imagePosition: 'left',
       imagePositionMobile: 'bottom',
       bgColor: 'bg-dark',
       motionSpeed: 'motion-fast',
       animationTrigger: 'motion-on-load',
-    }), { hasImage: true });
+    }), { hasImage: true }), ...cardClassesOf(config({ bgColor: 'bg-dark' }), { hasText: true })];
     assert.ok(!all.some((name) => /^(anchor-|hide-block|animate-|padding-|margin-)/.test(name)));
+  });
+});
+
+describe('card classes (BG Color and quotation marks)', () => {
+  it('white and grey use the light theme, dark the dark theme', () => {
+    assert.deepEqual(cardClassesOf(DEFAULTS), ['bg-white', 'theme-light']);
+    assert.deepEqual(cardClassesOf(config({ bgColor: 'bg-grey' })), ['bg-grey', 'theme-light']);
+    assert.deepEqual(cardClassesOf(config({ bgColor: 'bg-dark' })), ['bg-dark', 'theme-dark']);
+  });
+  it('quotation marks only when the quote has text', () => {
+    assert.ok(!cardClassesOf(DEFAULTS).includes('quote-has-text'));
+    assert.ok(cardClassesOf(DEFAULTS, { hasText: true }).includes('quote-has-text'));
+  });
+});
+
+describe('typed quotation marks', () => {
+  it('removes double marks the author typed at the start and end', () => {
+    assert.equal(trimLeadingQuoteMarks('\u201CInnovation begins'), 'Innovation begins');
+    assert.equal(trimTrailingQuoteMarks('with curiosity.\u201D'), 'with curiosity.');
+    assert.equal(trimLeadingQuoteMarks('"Innovation'), 'Innovation');
+    assert.equal(trimTrailingQuoteMarks('curiosity." '), 'curiosity. ');
+    assert.equal(trimLeadingQuoteMarks('\u00AB Bonjour'), 'Bonjour');
+    assert.equal(trimLeadingQuoteMarks('\u201E\u201CDoppelt'), 'Doppelt');
+  });
+  it('keeps leading whitespace, inner marks, single quotes and apostrophes', () => {
+    assert.equal(trimLeadingQuoteMarks('  \u201CHi'), '  Hi');
+    assert.equal(trimLeadingQuoteMarks('She said \u201Cyes\u201D'), 'She said \u201Cyes\u201D');
+    assert.equal(trimTrailingQuoteMarks("the students'"), "the students'");
+    assert.equal(trimLeadingQuoteMarks("'Tis"), "'Tis");
+  });
+  it('text without marks is unchanged; empty input is safe', () => {
+    assert.equal(trimLeadingQuoteMarks('Innovation begins with curiosity.'), 'Innovation begins with curiosity.');
+    assert.equal(trimTrailingQuoteMarks(undefined), '');
   });
 });
 

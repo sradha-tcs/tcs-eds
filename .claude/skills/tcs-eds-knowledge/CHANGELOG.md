@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Quote block matched to Figma (verified on branch `feature/quote` at `1914bed`, not committed)
+
+- **`quote`** follows Figma "Text & Image Overlap" (7813:14136) and its
+  `Breakpoints/Text-Image-Overlap` variables: card (`div.quote-card`) with CSS quotation
+  marks (Display 1, Text/Testimonial quote; typed marks not repeated), Heading 3 quote and
+  Heading 4 attribution at weight 500; image heights 390/440/869 and overlaps 204/180/204.
+  BG Color now styles the card only (block transparent). Quote field optional; Content tab
+  descriptions rewritten. Shared Additional properties unchanged.
+
 ## 2026-12-31: Quote block (verified on branch `feature/quote` from `tcs-eds` `develop` `219eb7b`, not committed)
 
 - **New component `quote`** (TCS Content, resource: Madhumita): key-value block with the

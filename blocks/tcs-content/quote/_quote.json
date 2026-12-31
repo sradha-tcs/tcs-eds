@@ -34,29 +34,28 @@
           "valueType": "string",
           "name": "quote",
           "label": "Quote",
-          "description": "The quote. Bold, italic and links are kept; long quotes wrap.",
-          "required": true
+          "description": "Enter the quote text to display in the quote card."
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "authorName",
           "label": "Quote Author Name",
-          "description": "Optional. Shown on the first line below the quote."
+          "description": "Enter the name of the person who said the quote."
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "authorDesignation",
           "label": "Quote Author Designation",
-          "description": "Optional. Shown below the author name, e.g. Chief Executive Officer."
+          "description": "Enter the author's designation or job title."
         },
         {
           "component": "reference",
           "valueType": "string",
           "name": "image",
           "label": "Image",
-          "description": "Optional. Without an image only the quote is shown.",
+          "description": "Select an image to display alongside the quote.",
           "multi": false
         },
         {
@@ -64,14 +63,14 @@
           "valueType": "string",
           "name": "imageAlt",
           "label": "Image Alt Text",
-          "description": "Describes the image for screen readers. Leave empty when the image is decorative."
+          "description": "Describe the image for accessibility. Leave empty if the image is decorative."
         },
         {
           "component": "select",
           "valueType": "string",
           "name": "imagePosition",
           "label": "Image Position (Desktop)",
-          "description": "Where the image sits on large screens (1200px and wider); the quote overlaps it.",
+          "description": "Choose whether the image appears on the left or right of the quote on desktop.",
           "value": "right",
           "options": [
             {
@@ -89,7 +88,7 @@
           "valueType": "string",
           "name": "imagePositionMobile",
           "label": "Image Position (Mobile)",
-          "description": "Image above or below the quote on smaller screens (below 1200px).",
+          "description": "Choose whether the image appears above or below the quote on mobile and tablet.",
           "value": "top",
           "options": [
             {
@@ -107,7 +106,7 @@
           "valueType": "string",
           "name": "bgColor",
           "label": "BG Color",
-          "description": "Background of the quote. Dark switches the text to light colours.",
+          "description": "Choose the background color of the quote card.",
           "value": "bg-white",
           "options": [
             {

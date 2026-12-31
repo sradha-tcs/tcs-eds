@@ -1000,10 +1000,26 @@
       "returns": "string[]: `quote-has-image|quote-no-image`, `quote-image-{right|left}`, `quote-image-mobile-{top|bottom}`, `bg-*`, `theme-light|theme-dark`, optional `motion-*`",
       "limitations": "Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`)."
     },
+    "blocks/tcs-content/quote/quote-config.js#cardClassesOf": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string[]: `bg-*`, `theme-light|theme-dark`, optional `quote-has-text` (shows the quotation marks)",
+      "limitations": "BG Color goes on the quote card only; the block stays transparent."
+    },
     "blocks/tcs-content/quote/quote-config.js#isFileNameAlt": {
       "stage": "Quote `buildMedia()`",
       "sideEffects": "none (pure)",
       "returns": "boolean: the alt is only the image file name"
+    },
+    "blocks/tcs-content/quote/quote-config.js#trimLeadingQuoteMarks": {
+      "stage": "Quote `trimTypedQuoteMarks()`",
+      "sideEffects": "none (pure)",
+      "returns": "string without leading double quotation marks (single quotes and apostrophes kept)"
+    },
+    "blocks/tcs-content/quote/quote-config.js#trimTrailingQuoteMarks": {
+      "stage": "Quote `trimTypedQuoteMarks()`",
+      "sideEffects": "none (pure)",
+      "returns": "string without trailing double quotation marks"
     },
     "blocks/tcs-content/quote/quote.js#readRows": {
       "stage": "Quote `decorate()`",
@@ -1014,6 +1030,10 @@
       "stage": "Quote `buildMedia()`, `buildQuote()`",
       "sideEffects": "none (pure)"
     },
+    "blocks/tcs-content/quote/quote.js#trimTypedQuoteMarks": {
+      "stage": "Quote `buildQuote()`, published pages only (not in the editor)",
+      "sideEffects": "edits the first and last text nodes of the displayed quote: removes typed double quotation marks so they don't repeat the card's own marks; the authored content is unchanged"
+    },
     "blocks/tcs-content/quote/quote.js#buildMedia": {
       "stage": "Quote `decorate()`",
       "sideEffects": "moves the authored picture and its instrumentation into `div.quote-media`; sets the img alt",
@@ -1022,7 +1042,7 @@
     "blocks/tcs-content/quote/quote.js#buildQuote": {
       "stage": "Quote `decorate()`",
       "sideEffects": "moves the rich-text nodes and instrumentation (`moveInstrumentation`) into `blockquote`; builds `figcaption` spans with `textContent`",
-      "returns": "HTMLElement|null (`figure.quote-content`)"
+      "returns": "Object|null (`{ figure, hasText }`: `figure.quote-content`, and whether the quote has text)"
     },
     "blocks/tcs-content/quote/quote.js#playOnLoad": {
       "stage": "after Quote `decorate()`, when its section is loaded (MutationObserver on `data-section-status`)",
@@ -1031,8 +1051,8 @@
     },
     "blocks/tcs-content/quote/quote.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "replaces the key-value rows with the image and the quote figure; adds the option classes; logs invalid option values",
-      "limitations": "Second call is a no-op. Desktop overlap from 75rem (design system), not the 1024px of the requirement sheet.",
+      "sideEffects": "replaces the key-value rows with the image and `div.quote-card > figure.quote-content`; layout and motion classes on the block, BG Color and theme on the card; logs invalid option values",
+      "limitations": "Second call is a no-op. Layout from the Figma \"Text-Image-Overlap\" variables; tablet 37.5rem, desktop 75rem (design system).",
       "exampleText": "loaded by loadBlock(); authors insert a Quote and fill the Content tab"
     }
   }

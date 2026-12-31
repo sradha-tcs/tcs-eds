@@ -1,18 +1,22 @@
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  classesOf, isFileNameAlt, normalizeConfig, normalizeKey, settingOf,
+  cardClassesOf, classesOf, isFileNameAlt, normalizeConfig, normalizeKey, settingOf,
+  trimLeadingQuoteMarks, trimTrailingQuoteMarks,
 } from './quote-config.js';
 
 /*
  * Quote: a rich-text quote with its attribution (author name, designation) and
- * an optional image. Rendered as
- *   [div.quote-media > picture] + figure.quote-content > blockquote + figcaption
+ * an optional image (Figma "Text & Image Overlap"). Rendered as
+ *   [div.quote-media > picture]
+ *   + div.quote-card > figure.quote-content > blockquote + figcaption
  * in the reading order of the mobile layout (Image Position (Mobile)); CSS
- * places the image left or right on desktop (75rem) with the quote overlapping it.
- * The options become block classes (quote-config.js): image positions, BG Color
- * with the matching global theme (theme-light / theme-dark), and the Quote-only
- * animation options Motion Speed and Animation Trigger, which tune the shared
- * Animation type of the Additional properties tab (scripts.js setupBlockAnimation).
+ * overlaps the card on the image at every breakpoint. The card shows the
+ * quotation marks (CSS, only when the quote has text) and carries BG Color
+ * with the matching global theme (theme-light / theme-dark); the block itself
+ * stays transparent. Block classes (quote-config.js): image positions and the
+ * Quote-only animation options Motion Speed and Animation Trigger, which tune
+ * the shared Animation type of the Additional properties tab
+ * (scripts.js setupBlockAnimation).
  *
  * Content contract: a key-value block (one row per property: name | value).
  * Rows: quote (rich text), authorName, authorDesignation, image (picture; its
@@ -65,9 +69,28 @@ function buildMedia(cell, altCell) {
 }
 
 /**
+ * Removes the double quotation marks an author typed around the quote, so they
+ * don't repeat the card's own marks. Only the displayed text changes, and not in
+ * the editor (the authored content is saved as typed).
+ * @param {Element} blockquote
+ */
+function trimTypedQuoteMarks(blockquote) {
+  const walker = document.createTreeWalker(blockquote, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.trim()) texts.push(walker.currentNode);
+  }
+  if (!texts.length) return;
+  const first = texts[0];
+  first.textContent = trimLeadingQuoteMarks(first.textContent);
+  const last = texts[texts.length - 1];
+  last.textContent = trimTrailingQuoteMarks(last.textContent);
+}
+
+/**
  * The quote and its attribution.
  * @param {Object<string, Element>} cells
- * @returns {HTMLElement|null} null when there is nothing to show
+ * @returns {{ figure: HTMLElement, hasText: boolean }|null} null when there is nothing to show
  */
 function buildQuote(cells) {
   const figure = document.createElement('figure');
@@ -87,6 +110,7 @@ function buildQuote(cells) {
       p.append(...quoteCell.childNodes);
       blockquote.append(p);
     }
+    if (hasQuote && !isEditor()) trimTypedQuoteMarks(blockquote);
     figure.append(blockquote);
   }
 
@@ -108,7 +132,7 @@ function buildQuote(cells) {
     figure.append(caption);
   }
 
-  return figure.children.length ? figure : null;
+  return figure.children.length ? { figure, hasText: hasQuote } : null;
 }
 
 /**
@@ -141,15 +165,22 @@ function playOnLoad(block) {
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  if (block.querySelector(':scope > :is(.quote-content, .quote-media)')) return;
+  if (block.querySelector(':scope > :is(.quote-card, .quote-media)')) return;
   const { raw, cells } = readRows(block);
   const { config, warnings } = normalizeConfig(raw);
   // eslint-disable-next-line no-console
   warnings.forEach((warning) => console.warn(warning));
 
   const media = buildMedia(cells.image, cells.imagealt);
-  const quote = buildQuote(cells);
-  const parts = config.imagePositionMobile === 'bottom' ? [quote, media] : [media, quote];
+  const content = buildQuote(cells);
+  let card = null;
+  if (content) {
+    card = document.createElement('div');
+    card.className = 'quote-card';
+    card.classList.add(...cardClassesOf(config, { hasText: content.hasText }));
+    card.append(content.figure);
+  }
+  const parts = config.imagePositionMobile === 'bottom' ? [card, media] : [media, card];
   block.replaceChildren(...parts.filter(Boolean));
   block.classList.add(...classesOf(config, { hasImage: !!media }));
 
