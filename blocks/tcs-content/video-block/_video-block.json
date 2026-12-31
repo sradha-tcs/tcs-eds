@@ -1,0 +1,291 @@
+{
+  "definitions": [
+    {
+      "title": "Video Block",
+      "id": "video-block",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Video Block",
+              "model": "video-block",
+              "key-value": true,
+              "privacyMode": true,
+              "playback": "click",
+              "muted": false,
+              "loop": false,
+              "controls": true,
+              "openInModal": false,
+              "pauseOffscreen": true,
+              "aspectRatio": "16:9",
+              "alignment": "center",
+              "roundedCorners": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "video-block",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "content",
+          "label": "Content"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoURL",
+          "label": "Video",
+          "description": "A YouTube or Vimeo address (https://…), or an MP4 or WebM video file. Other addresses are shown as a link, not played.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "videoName",
+          "label": "Title",
+          "description": "Names the video for screen readers, the Play button (\"Play video: …\") and the transcript link. Not shown on the page."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "videoPosterImage",
+          "label": "Poster image",
+          "description": "Shown under a dark tint with the Play button until the video plays. Recommended: the same aspect ratio as the video.",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "videoPosterImageAlt",
+          "label": "Poster image alt text",
+          "description": "Describes the poster image. Leave empty when the title already says what the video shows."
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "videoCaption",
+          "label": "Caption",
+          "description": "Optional text shown below the video."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoTranscript",
+          "label": "Transcript",
+          "description": "Optional. A page or document with the video's transcript; a link to it is shown below the video."
+        },
+        {
+          "component": "tab",
+          "name": "captions",
+          "label": "Captions"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoCaptionFile",
+          "label": "Captions file (WebVTT)",
+          "description": "For MP4 and WebM files only: a .vtt captions file. YouTube and Vimeo show the captions added on their site."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "captionsLanguage",
+          "label": "Captions language",
+          "description": "The language code of the captions, e.g. en or de. Empty: the page language.",
+          "validation": {
+            "regExp": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+            "customErrorMsg": "Use a language code such as en, de or en-GB."
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "captionsName",
+          "label": "Captions name",
+          "description": "The name of the captions in the player's menu, e.g. English. Empty: the language code."
+        },
+        {
+          "component": "tab",
+          "name": "playbackTab",
+          "label": "Playback"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "playback",
+          "label": "Playback",
+          "description": "Autoplay and background videos always play muted. In the editor, and for visitors who prefer reduced motion, they show the Play button instead.",
+          "value": "click",
+          "options": [
+            {
+              "name": "Play button (on the poster image)",
+              "value": "click"
+            },
+            {
+              "name": "Autoplay when in view (muted)",
+              "value": "autoplay"
+            },
+            {
+              "name": "Background video (muted, looping, no controls)",
+              "value": "background"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "openInModal",
+          "label": "Play the video in a modal",
+          "description": "The Play button opens the video in a dialog over the page.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "playback"
+              },
+              "click"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "muted",
+          "label": "Muted",
+          "description": "Starts without sound after the Play button is pressed.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "playback"
+              },
+              "click"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "loop",
+          "label": "Loop",
+          "description": "Starts again at the end.",
+          "value": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "playback"
+              },
+              "background"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "controls",
+          "label": "Show player controls",
+          "description": "Without controls a Pause / Play button is shown on the video.",
+          "value": true,
+          "condition": {
+            "!==": [
+              {
+                "var": "playback"
+              },
+              "background"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "pauseOffscreen",
+          "label": "Pause when out of view",
+          "description": "MP4 and WebM files pause when scrolled out of view and continue when back (unless the visitor paused them).",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "privacyMode",
+          "label": "Privacy-enhanced mode",
+          "description": "YouTube: no cookies until the video plays (youtube-nocookie.com). Vimeo: the session is not tracked.",
+          "value": true
+        },
+        {
+          "component": "tab",
+          "name": "layout",
+          "label": "Layout"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "aspectRatio",
+          "label": "Aspect ratio",
+          "value": "16:9",
+          "options": [
+            {
+              "name": "16:9 (widescreen)",
+              "value": "16:9"
+            },
+            {
+              "name": "4:3",
+              "value": "4:3"
+            },
+            {
+              "name": "1:1 (square)",
+              "value": "1:1"
+            },
+            {
+              "name": "21:9 (cinema)",
+              "value": "21:9"
+            },
+            {
+              "name": "9:16 (vertical)",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "alignment",
+          "label": "Alignment",
+          "description": "Where square and vertical videos sit in the section; wider videos use the full width. For an edge-to-edge video, as in the design, set the section's Content Width to Full Width.",
+          "value": "center",
+          "options": [
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "roundedCorners",
+          "label": "Rounded corners",
+          "description": "Off by default: the design uses square corners.",
+          "value": false
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

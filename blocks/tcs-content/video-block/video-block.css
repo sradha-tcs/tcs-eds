@@ -1,0 +1,231 @@
+/*
+ * Video Block (Figma "Video and image blocks", node 7813:14126).
+ * The frame fills the section's content width (edge to edge in a Full Width
+ * section, as in Figma) at the authored aspect ratio, reserved before anything
+ * loads so nothing shifts. The poster sits under the media protection tint and
+ * the play circle: a 40px white disc with a 2px navy ring and an outlined play
+ * icon (Figma "Play circle"), centred; the whole frame is the Play button.
+ * Square and vertical videos are narrower and follow the Alignment setting.
+ */
+.video-block {
+  /* the play circle sits on media in every theme, so its colours are fixed */
+  --video-block-control-surface: var(--color-white);
+  --video-block-control-ink: var(--color-blue-950);
+  --video-block-control-size: var(--icon-size-l);
+  --video-block-radius: 0;
+}
+
+.video-block.video-block-rounded {
+  --video-block-radius: var(--radius-l);
+}
+
+.video-block .video-block-figure {
+  margin: 0;
+}
+
+.video-block.video-block-ratio-1-1 .video-block-figure {
+  max-width: 40rem;
+}
+
+.video-block.video-block-ratio-9-16 .video-block-figure {
+  max-width: 25rem;
+}
+
+.video-block.video-block-align-center .video-block-figure {
+  margin-inline: auto;
+}
+
+.video-block.video-block-align-right .video-block-figure {
+  margin-inline-start: auto;
+}
+
+.video-block .video-block-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--video-block-radius);
+  background-color: var(--color-surface-media-metadata);
+}
+
+.video-block.video-block-ratio-4-3 .video-block-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.video-block.video-block-ratio-1-1 .video-block-frame {
+  aspect-ratio: 1;
+}
+
+.video-block.video-block-ratio-21-9 .video-block-frame {
+  aspect-ratio: 21 / 9;
+}
+
+.video-block.video-block-ratio-9-16 .video-block-frame {
+  aspect-ratio: 9 / 16;
+}
+
+/* the poster under the media protection tint */
+.video-block .video-block-poster {
+  position: absolute;
+  inset: 0;
+}
+
+.video-block .video-block-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-media-protection-tint);
+}
+
+.video-block .video-block-poster picture,
+.video-block .video-block-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-block .video-block-poster img {
+  object-fit: cover;
+}
+
+/* the player covers the poster */
+.video-block .video-block-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--color-surface-media-metadata);
+  object-fit: contain;
+}
+
+/* the Play button: the whole frame, with the play circle in the centre */
+.video-block .video-block-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-block .video-block-play::before,
+.video-block .video-block-toggle::before {
+  content: '';
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: var(--video-block-control-size);
+  height: var(--video-block-control-size);
+  border: var(--border-width-200) solid var(--video-block-control-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--video-block-control-surface);
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.video-block .video-block-play::after,
+.video-block .video-block-toggle::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--video-block-control-size);
+  height: var(--video-block-control-size);
+  background-color: var(--video-block-control-ink);
+  mask: url('../../../icons/play-outline.svg') center / contain no-repeat;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.video-block .video-block-play:is(:hover, :focus-visible)::before,
+.video-block .video-block-play:is(:hover, :focus-visible)::after {
+  transform: scale(1.1);
+}
+
+/* on the tinted poster: a white ring inside the frame, visible on any image */
+.video-block .video-block-play:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-text-on-media);
+  outline-offset: calc(-2 * var(--focus-ring-width));
+}
+
+/* Pause / Play for players without controls: a 48px target in the corner */
+.video-block .video-block-toggle {
+  position: absolute;
+  inset-block-end: var(--space-400);
+  inset-inline-end: var(--space-400);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-block .video-block-toggle:not(.is-paused)::after {
+  mask-image: url('../../../icons/pause.svg');
+}
+
+.video-block .video-block-toggle:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-text-on-media);
+  outline-offset: 0;
+  border-radius: var(--radius-full);
+}
+
+/* caption and transcript link under the video */
+.video-block .video-block-meta {
+  display: grid;
+  gap: var(--space-200);
+  margin-block-start: var(--space-400);
+  color: var(--color-text-secondary);
+}
+
+.video-block .video-block-caption > :first-child {
+  margin-block-start: 0;
+}
+
+.video-block .video-block-caption > :last-child,
+.video-block .video-block-transcript {
+  margin-block-end: 0;
+}
+
+.video-block .video-block-transcript {
+  margin-block-start: 0;
+}
+
+/* in a Full Width section the text keeps the page gutter; the video stays edge to edge */
+main > .section.full-width > .video-block-wrapper .video-block-meta {
+  padding-inline: var(--layout-gutter);
+}
+
+.video-block .video-block-fallback {
+  margin: 0;
+}
+
+/* in the Modal block's dialog: the frame fills the dialog's content width */
+.video-block.video-block-in-modal .video-block-frame {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-block .video-block-play:is(:hover, :focus-visible)::before,
+  .video-block .video-block-play:is(:hover, :focus-visible)::after {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .video-block .video-block-play::before,
+  .video-block .video-block-toggle::before {
+    border-color: ButtonText;
+    background-color: ButtonFace;
+  }
+
+  .video-block .video-block-play::after,
+  .video-block .video-block-toggle::after {
+    background-color: ButtonText;
+  }
+}

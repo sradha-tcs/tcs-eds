@@ -191,6 +191,32 @@
               }
             }
           }
+        },
+        {
+          "title": "Video Block",
+          "id": "video-block",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Video Block",
+                  "model": "video-block",
+                  "key-value": true,
+                  "privacyMode": true,
+                  "playback": "click",
+                  "muted": false,
+                  "loop": false,
+                  "controls": true,
+                  "openInModal": false,
+                  "pauseOffscreen": true,
+                  "aspectRatio": "16:9",
+                  "alignment": "center",
+                  "roundedCorners": false
+                }
+              }
+            }
+          }
         }
       ]
     },
