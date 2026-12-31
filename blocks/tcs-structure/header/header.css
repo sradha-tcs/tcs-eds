@@ -331,8 +331,10 @@ header:has(> .header-standard) {
   height: var(--header-bar-height);
 }
 
+/* out of the flow, so the first section's top margin can't collapse through it and push the bar down */
 header:has(> .header-overlay) {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   height: 0;
 }
 

@@ -122,9 +122,10 @@ listed separately; their parent's entry names them where it matters.
 | [keyOf](#blocks-tcs-structure-header-header-config-js-keyof) | `blocks/tcs-structure/header/header-config.js:39` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
 | [isBrandBar](#blocks-tcs-structure-header-header-config-js-isbrandbar) | `blocks/tcs-structure/header/header-config.js:48` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
 | [safeHref](#blocks-tcs-structure-header-header-config-js-safehref) | `blocks/tcs-structure/header/header-config.js:59` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
-| [menuDepthOf](#blocks-tcs-structure-header-header-config-js-menudepthof) | `blocks/tcs-structure/header/header-config.js:66` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
-| [normalizeHeaderConfig](#blocks-tcs-structure-header-header-config-js-normalizeheaderconfig) | `blocks/tcs-structure/header/header-config.js:83` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
-| [classesOf](#blocks-tcs-structure-header-header-config-js-classesof) | `blocks/tcs-structure/header/header-config.js:108` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [isNavPage](#blocks-tcs-structure-header-header-config-js-isnavpage) | `blocks/tcs-structure/header/header-config.js:73` | yes | no | Header `decorate()` | TCS |
+| [menuDepthOf](#blocks-tcs-structure-header-header-config-js-menudepthof) | `blocks/tcs-structure/header/header-config.js:81` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [normalizeHeaderConfig](#blocks-tcs-structure-header-header-config-js-normalizeheaderconfig) | `blocks/tcs-structure/header/header-config.js:98` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [classesOf](#blocks-tcs-structure-header-header-config-js-classesof) | `blocks/tcs-structure/header/header-config.js:123` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
 | [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:27` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:47` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [openOnKeydown](#blocks-tcs-structure-header-header-js-openonkeydown) | `blocks/tcs-structure/header/header.js:63` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
@@ -2763,7 +2764,7 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 
 ## `blocks/tcs-structure/header/header-config.js`
 
-Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: not committed.
+Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: 02e6aa1 2026-12-31 (+ uncommitted changes).
 
 ### text (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-text"></a>
 
@@ -2779,7 +2780,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 8 | Return value | string |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | keyOf, safeHref, menuDepthOf, normalizeHeaderConfig |
+| 11 | Consumers | keyOf, safeHref, isNavPage, menuDepthOf, normalizeHeaderConfig |
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -2788,7 +2789,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header-config.js:40`: `return text(name).toLowerCase().replace(/[^a-z0-9]/g, '');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### keyOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-keyof"></a>
 
@@ -2813,7 +2814,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:145`: `if (name && value) rows[keyOf(name.textContent)] = value;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### isBrandBar (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isbrandbar"></a>
 
@@ -2838,7 +2839,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:234`: `if (isBrandBar(ownRows)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### safeHref (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-safehref"></a>
 
@@ -2861,16 +2862,41 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 15 | Accessibility | default logo alt texts |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:88`: `tcsLogoLink: safeHref(raw.tcslogolink),` |
+| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:103`: `tcsLogoLink: safeHref(raw.tcslogolink),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
+
+### isNavPage (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isnavpage"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isNavPage`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:73` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Whether the current page is the navigation page (delivered path, or the AEM path with .html in the editor); the site header then shows no second logo bar. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` |
+| 7 | Input parameters | `pagePath`: {string} pagePath the current page's pathname; `navPath`: {string} navPath the navigation page's path |
+| 8 | Return value | boolean |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | `blocks/tcs-structure/header/header.js` |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:250`: `if (!inSection && isNavPage(window.location.pathname, navPath)) return;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### menuDepthOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-menudepthof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `menuDepthOf`, exported |
-| 2 | Source file | `blocks/tcs-structure/header/header-config.js:66` |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:81` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The menu depth clamped to 1-3; invalid or empty: 3. |
 | 5 | Ownership | TCS |
@@ -2886,16 +2912,16 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 15 | Accessibility | default logo alt texts |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:97`: `menu: { rootPath: safeHref(raw.menurootpath), depth: menuDepthOf(raw.menudepth) },` |
+| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:112`: `menu: { rootPath: safeHref(raw.menurootpath), depth: menuDepthOf(raw.menudepth) },` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### normalizeHeaderConfig (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-normalizeheaderconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeHeaderConfig`, exported |
-| 2 | Source file | `blocks/tcs-structure/header/header-config.js:83` |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:98` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The normalised logo bar configuration with defaults. |
 | 5 | Ownership | TCS |
@@ -2913,14 +2939,14 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:191`: `const config = normalizeHeaderConfig(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### classesOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-classesof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `classesOf`, exported |
-| 2 | Source file | `blocks/tcs-structure/header/header-config.js:108` |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:123` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The block classes: header-brand-bar, style; for the site header also display and header-sticky-<breakpoint>. |
 | 5 | Ownership | TCS |
@@ -2938,11 +2964,11 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:216`: `block.classList.add(...classesOf(config, { siteHeader }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/header/header.js`
 
-Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`). Last commit: 87a72c7 2026-12-28 (+ uncommitted changes).
+Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`). Last commit: 02e6aa1 2026-12-31 (+ uncommitted changes).
 
 ### closeOnEscape (header.js) <a id="blocks-tcs-structure-header-header-js-closeonescape"></a>
 
@@ -2967,7 +2993,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:127`: `window.addEventListener('keydown', closeOnEscape);` |
 | 19 | Known limitations | Acts on the nav that contains the focus, else `#nav`; does nothing if neither exists. |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### closeOnFocusLost (header.js) <a id="blocks-tcs-structure-header-header-js-closeonfocuslost"></a>
 
@@ -2992,7 +3018,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:129`: `nav.addEventListener('focusout', closeOnFocusLost);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### openOnKeydown (header.js) <a id="blocks-tcs-structure-header-header-js-openonkeydown"></a>
 
@@ -3017,7 +3043,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:75`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### focusNavSection (header.js) <a id="blocks-tcs-structure-header-header-js-focusnavsection"></a>
 
@@ -3042,7 +3068,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:113`: `drop.addEventListener('focus', focusNavSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### toggleAllNavSections (header.js) <a id="blocks-tcs-structure-header-header-js-toggleallnavsections"></a>
 
@@ -3067,7 +3093,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:37`: `toggleAllNavSections(navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### toggleMenu (header.js) <a id="blocks-tcs-structure-header-header-js-togglemenu"></a>
 
@@ -3092,7 +3118,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:41`: `toggleMenu(nav, navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### rowsOf (header.js) <a id="blocks-tcs-structure-header-header-js-rowsof"></a>
 
@@ -3117,7 +3143,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:233`: `const ownRows = rowsOf(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### logoOf (header.js) <a id="blocks-tcs-structure-header-header-js-logoof"></a>
 
@@ -3142,7 +3168,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:196`: `logoOf(rows.tcslogo, { alt: config.tcsLogoAlt, href: config.tcsLogoLink, name: 'tcs' }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### themeOf (header.js) <a id="blocks-tcs-structure-header-header-js-themeof"></a>
 
@@ -3167,7 +3193,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:213`: `` bar.className = `header-bar theme-${themeOf(block, siteHeader, config.display)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### renderBrandBar (header.js) <a id="blocks-tcs-structure-header-header-js-renderbrandbar"></a>
 
@@ -3192,7 +3218,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:235`: `renderBrandBar(block, ownRows, !inSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (header.js) <a id="blocks-tcs-structure-header-header-js-decorate"></a>
 
@@ -3201,13 +3227,13 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 1 | Function name | `decorate (default export)`, async, exported |
 | 2 | Source file | `blocks/tcs-structure/header/header.js:224` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Header block. A Header with logo bar settings (its own rows, or the first Header with settings on the nav page) renders the logo bar (`renderBrandBar`). Otherwise: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label "Site navigation" ("Site navigation N" from the second), no scroll lock and inline styling. |
+| 4 | Purpose | Header block. A Header with logo bar settings (its own rows, or the first Header with settings on the nav page) renders the logo bar (`renderBrandBar`); on the navigation page itself the site header renders nothing, so its own Header is the only bar (`isNavPage`). Otherwise: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label "Site navigation" ("Site navigation N" from the second), no scroll lock and inline styling. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
 | 6 | Lifecycle stage | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) |
 | 7 | Input parameters | `block`: {Element} block The header block element |
 | 8 | Return value | Promise (no value) |
 | 9 | Side effects | replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item |
-| 10 | Dependencies | `toggleAllNavSections`, `toggleMenu`, `rowsOf`, `renderBrandBar`, `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)`, `isBrandBar (blocks/tcs-structure/header/header-config.js)` |
+| 10 | Dependencies | `toggleAllNavSections`, `toggleMenu`, `rowsOf`, `renderBrandBar`, `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)`, `isBrandBar (blocks/tcs-structure/header/header-config.js)`, `isNavPage (blocks/tcs-structure/header/header-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
@@ -3217,7 +3243,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadHeader() |
 | 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number. |
-| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 20 | Last verified revision | 02e6aa1 2026-12-31 (+ uncommitted changes) |
 
 ## Build-time (Node only, not served)
 

@@ -62,6 +62,21 @@ export function safeHref(value) {
   return /^https?:\/\/[^\s/]+/i.test(href) ? href : '';
 }
 
+/**
+ * Whether the current page is the navigation page. In Universal Editor the page path
+ * is the AEM path ("/content/tcs-eds/references/header-references/nav.html"), on the
+ * site the delivered path ("/references/header-references/nav").
+ * @param {string} pagePath the current page's pathname
+ * @param {string} navPath the navigation page's path
+ * @returns {boolean}
+ */
+export function isNavPage(pagePath, navPath) {
+  const strip = (path) => text(path).replace(/\.html$/, '').replace(/\/$/, '');
+  const page = strip(pagePath);
+  const nav = strip(navPath);
+  return !!nav && (page === nav || page.endsWith(nav.startsWith('/') ? nav : `/${nav}`));
+}
+
 /** the menu depth from 1 to 3; empty or invalid: 3 */
 export function menuDepthOf(value) {
   const depth = Number.parseInt(text(value), 10);

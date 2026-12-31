@@ -5,7 +5,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  classesOf, isBrandBar, keyOf, menuDepthOf, normalizeHeaderConfig, safeHref,
+  classesOf, isBrandBar, isNavPage, keyOf, menuDepthOf, normalizeHeaderConfig, safeHref,
 } from '../../../../blocks/tcs-structure/header/header-config.js';
 
 describe('keyOf', () => {
@@ -87,6 +87,22 @@ describe('safeHref', () => {
     ['javascript:alert(1)', 'data:text/html,x', '//evil.example', 'tata.com', 'https://', ''].forEach((href) => {
       assert.equal(safeHref(href), '');
     });
+  });
+});
+
+describe('isNavPage', () => {
+  const nav = '/references/header-references/nav';
+  it('the navigation page on the site and in the editor', () => {
+    assert.equal(isNavPage('/references/header-references/nav', nav), true);
+    assert.equal(isNavPage('/content/tcs-eds/references/header-references/nav.html', nav), true);
+    assert.equal(isNavPage('/content/tcs-eds/references/header-references/nav.html', '/content/tcs-eds/references/header-references/nav.html'), true);
+  });
+  it('any other page', () => {
+    assert.equal(isNavPage('/', nav), false);
+    assert.equal(isNavPage('/en/about', nav), false);
+    assert.equal(isNavPage('/references/header-references/subnav', nav), false);
+    assert.equal(isNavPage('/references/header-references/nav-old', nav), false);
+    assert.equal(isNavPage('/en/', ''), false);
   });
 });
 

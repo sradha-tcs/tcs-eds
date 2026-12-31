@@ -1,7 +1,7 @@
 import { getMetadata } from '../../../scripts/aem.js';
 import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
 import {
-  classesOf, isBrandBar, keyOf, normalizeHeaderConfig,
+  classesOf, isBrandBar, isNavPage, keyOf, normalizeHeaderConfig,
 } from './header-config.js';
 
 /*
@@ -245,6 +245,9 @@ export default async function decorate(block) {
   // the navigation page's Header with logo bar settings, if any, replaces the nav
   const brandRows = [...fragment.querySelectorAll('div.header')].map(rowsOf).find(isBrandBar);
   if (brandRows) {
+    // On the navigation page itself its own Header block shows the logo bar (and is the
+    // one authors edit); a second bar in the site header would overlap it.
+    if (!inSection && isNavPage(window.location.pathname, navPath)) return;
     renderBrandBar(block, brandRows, !inSection);
     return;
   }

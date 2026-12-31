@@ -10,6 +10,8 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   on the nav page (or the block's own settings in a section); without settings the nav
   renders as before. Menu button is a placeholder (no panel); Menu fields not used yet.
   Pure config in `header-config.js`, unit-tested.
+- Fix: Overlay header out of the flow (a first section's top margin pushed the bar down);
+  the navigation page shows only its own Header bar, not a second one in the site header.
 - Catalog and function notes updated.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
