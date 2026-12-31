@@ -40,28 +40,28 @@ listed separately; their parent's entry names them where it matters.
 | [waitForFirstImage](#scripts-aem-js-waitforfirstimage) | `scripts/aem.js:637` | yes | yes | eager: callback of `loadSection()` for the first section | Adobe (`scripts/aem.js`, read-only) |
 | [loadSection](#scripts-aem-js-loadsection) | `scripts/aem.js:655` | yes | yes | not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`) | Adobe (`scripts/aem.js`, read-only) |
 | [loadSections](#scripts-aem-js-loadsections) | `scripts/aem.js:675` | yes | yes | not used: `scripts/scripts.js` has its own `loadSections` | Adobe (`scripts/aem.js`, read-only) |
-| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:39` | yes | no | any; `loadBlock()` | TCS |
-| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:64` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
-| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:72` | no | no | eager or lazy: start of `loadBlock()` | TCS |
-| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:88` | no | no | end of `loadBlock()` | TCS |
-| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:101` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:116` | no | no | end of `loadBlock()`, after `decorate` | TCS |
-| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:151` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
-| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:186` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
-| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:205` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
-| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:220` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
-| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:231` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
-| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:243` | yes | no | any (helper) | Adobe boilerplate, unchanged |
-| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:262` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
-| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:275` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
-| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:288` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
-| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:301` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
-| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:341` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
-| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:355` | no | yes | eager | Adobe boilerplate, unchanged |
-| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:381` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:398` | no | yes | lazy | Adobe boilerplate, unchanged |
-| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:419` | no | no | delayed | Adobe boilerplate, unchanged |
-| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:425` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
+| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:38` | yes | no | any; `loadBlock()` | TCS |
+| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:63` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
+| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:71` | no | no | eager or lazy: start of `loadBlock()` | TCS |
+| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:87` | no | no | end of `loadBlock()` | TCS |
+| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:100` | no | no | lazy: `setupBlockAnimation()` | TCS |
+| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:115` | no | no | end of `loadBlock()`, after `decorate` | TCS |
+| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:150` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
+| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:185` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
+| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:204` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
+| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:219` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
+| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:230` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
+| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:242` | yes | no | any (helper) | Adobe boilerplate, unchanged |
+| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:261` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
+| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:274` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
+| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:287` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
+| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:300` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
+| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:340` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
+| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:354` | no | yes | eager | Adobe boilerplate, unchanged |
+| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:380` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:397` | no | yes | lazy | Adobe boilerplate, unchanged |
+| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:418` | no | no | delayed | Adobe boilerplate, unchanged |
+| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:424` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
 | [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:20` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:107` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
@@ -86,68 +86,6 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [byDomOrder](#blocks-tcs-content-conversation-canvas-canvas-controller-js-bydomorder) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:43` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [isActive](#blocks-tcs-content-conversation-canvas-canvas-controller-js-isactive) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:47` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [openingSection](#blocks-tcs-content-conversation-canvas-canvas-controller-js-openingsection) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [coveredByMedia](#blocks-tcs-content-conversation-canvas-canvas-controller-js-coveredbymedia) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [measureBands](#blocks-tcs-content-conversation-canvas-canvas-controller-js-measurebands) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:71` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [release](#blocks-tcs-content-conversation-canvas-canvas-controller-js-release) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:96` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [measure](#blocks-tcs-content-conversation-canvas-canvas-controller-js-measure) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:107` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [inWindow](#blocks-tcs-content-conversation-canvas-canvas-controller-js-inwindow) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:171` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [handOver](#blocks-tcs-content-conversation-canvas-canvas-controller-js-handover) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:177` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setState](#blocks-tcs-content-conversation-canvas-canvas-controller-js-setstate) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:201` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [apply](#blocks-tcs-content-conversation-canvas-canvas-controller-js-apply) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:207` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [applyTones](#blocks-tcs-content-conversation-canvas-canvas-controller-js-applytones) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:256` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [update](#blocks-tcs-content-conversation-canvas-canvas-controller-js-update) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:273` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [schedule](#blocks-tcs-content-conversation-canvas-canvas-controller-js-schedule) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:294` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [remeasure](#blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasure) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:298` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [remeasureSettled](#blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasuresettled) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:304` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [listen](#blocks-tcs-content-conversation-canvas-canvas-controller-js-listen) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:309` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [registerCanvas](#blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:345` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isAllowedTransition](#blocks-tcs-content-conversation-canvas-canvas-journey-js-isallowedtransition) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:51` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [assignRoles](#blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:63` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [resolveJourney](#blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:94` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [label](#blocks-tcs-content-conversation-canvas-canvas-labels-js-label) | `blocks/tcs-content/conversation-canvas/canvas-labels.js:35` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [item](#blocks-tcs-content-conversation-canvas-canvas-nav-js-item) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:18` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [iconButton](#blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:30` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildNavigation](#blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isMeaningful](#blocks-tcs-content-conversation-canvas-canvas-prompt-js-ismeaningful) | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:17` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [validatePrompt](#blocks-tcs-content-conversation-canvas-canvas-prompt-js-validateprompt) | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:30` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [shareValue](#blocks-tcs-content-conversation-canvas-canvas-search-js-sharevalue) | `blocks/tcs-content/conversation-canvas/canvas-search.js:27` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [rotatePrompts](#blocks-tcs-content-conversation-canvas-canvas-search-js-rotateprompts) | `blocks/tcs-content/conversation-canvas/canvas-search.js:44` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setupVoice](#blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice) | `blocks/tcs-content/conversation-canvas/canvas-search.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildSearchForm](#blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform) | `blocks/tcs-content/conversation-canvas/canvas-search.js:117` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseColor](#blocks-tcs-content-conversation-canvas-canvas-tone-js-parsecolor) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:19` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [luminance](#blocks-tcs-content-conversation-canvas-canvas-tone-js-luminance) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:36` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isDark](#blocks-tcs-content-conversation-canvas-canvas-tone-js-isdark) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:45` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [toneOf](#blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:56` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [toneAt](#blocks-tcs-content-conversation-canvas-canvas-tone-js-toneat) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:77` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizePath](#blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:13` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:24` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isHidden](#blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:32` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:42` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [findNode](#blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:75` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isWithin](#blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:92` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [openingLevel](#blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:105` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalize](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-normalize) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:41` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [textOf](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:42` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [iconBase](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-iconbase) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:43` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [readBlock](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-readblock) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:52` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [hrefOf](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-hrefof) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:66` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [imageOf](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-imageof) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:75` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildAction](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:101` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildActions](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:147` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [revealTitle](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-revealtitle) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:174` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildIntro](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:203` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [menuSettings](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-menusettings) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:238` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [searchSettings](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-searchsettings) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:250` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildMenuToggle](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenutoggle) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:275` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildSearchRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:292` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildDock](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [applySpacing](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setupMotion](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:381` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:417` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:445` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -285,7 +223,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | {string} The class name |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | toCamelCase, readBlockConfig, decorateTemplateAndTheme, decorateSections, `blocks/tcs-containers/columns-container/columns-sections.js`, `blocks/tcs-content/conversation-canvas/conversation-canvas.js`, `blocks/tcs-content/modal/modal.js` |
+| 11 | Consumers | toCamelCase, readBlockConfig, decorateTemplateAndTheme, decorateSections, `blocks/tcs-containers/columns-container/columns-sections.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | returns `''` for non-strings |
@@ -467,7 +405,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:357`: `decorateTemplateAndTheme();` |
+| 18 | Usage example | `scripts/scripts.js:356`: `decorateTemplateAndTheme();` |
 | 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -742,7 +680,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the LCP image is requested eagerly |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:362`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
+| 18 | Usage example | `scripts/scripts.js:361`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -798,14 +736,14 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 5cd2648 2026-12-31.
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getBlockPath`, exported |
-| 2 | Source file | `scripts/scripts.js:39` |
+| 2 | Source file | `scripts/scripts.js:38` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Returns the folder (relative to /blocks) that holds a block's code. |
 | 5 | Ownership | TCS |
@@ -823,14 +761,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isEditor`, exported |
-| 2 | Source file | `scripts/scripts.js:64` |
+| 2 | Source file | `scripts/scripts.js:63` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page is open in Universal Editor (AEM adds data-aue-* attributes). |
 | 5 | Ownership | TCS |
@@ -839,23 +777,23 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | {boolean} |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | none |
-| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/conversation-canvas/canvas-controller.js`, `blocks/tcs-content/conversation-canvas/conversation-canvas.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js` |
+| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
+| 18 | Usage example | `scripts/scripts.js:120`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:72` |
+| 2 | Source file | `scripts/scripts.js:71` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it. |
 | 5 | Ownership | TCS |
@@ -871,16 +809,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | makes `#anchor-…` links reach the block |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:156`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scrollToBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:88` |
+| 2 | Source file | `scripts/scripts.js:87` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Scrolls to the block when the page was opened with its #anchor-… link. The browser can't do it itself because the id is set after page load. |
 | 5 | Ownership | TCS |
@@ -896,16 +834,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:174`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getAnimationItems`, module-private |
-| 2 | Source file | `scripts/scripts.js:101` |
+| 2 | Source file | `scripts/scripts.js:100` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The parts of a decorated block that animate one after another: list items, rows (cards, accordion items, fragment sections) or the cells of a single row (columns). Falls back to the block's only child. |
 | 5 | Ownership | TCS |
@@ -921,16 +859,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
+| 18 | Usage example | `scripts/scripts.js:124`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupBlockAnimation`, module-private |
-| 2 | Source file | `scripts/scripts.js:116` |
+| 2 | Source file | `scripts/scripts.js:115` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation option: hides the block's items until the block scrolls into view, then plays the chosen animation, staggering repeated items. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | TCS |
@@ -946,16 +884,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | skipped when the visitor prefers reduced motion, in the editor and for hidden blocks |
 | 16 | Performance | no work for blocks without an animation class; guarded by `animate-ready` (idempotent) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
+| 18 | Usage example | `scripts/scripts.js:173`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadBlock`, async, exported |
-| 2 | Source file | `scripts/scripts.js:151` |
+| 2 | Source file | `scripts/scripts.js:150` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads JS and CSS for a block, resolving grouped block folders. Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/. |
 | 5 | Ownership | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
@@ -973,14 +911,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSection`, async, exported |
-| 2 | Source file | `scripts/scripts.js:186` |
+| 2 | Source file | `scripts/scripts.js:185` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all blocks in a section. |
 | 5 | Ownership | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
@@ -998,14 +936,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSections`, async, exported |
-| 2 | Source file | `scripts/scripts.js:205` |
+| 2 | Source file | `scripts/scripts.js:204` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all sections. |
 | 5 | Ownership | TCS fork of Adobe's `loadSections` (same logic) |
@@ -1021,16 +959,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
+| 18 | Usage example | `scripts/scripts.js:402`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadHeader`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:220` |
+| 2 | Source file | `scripts/scripts.js:219` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'header' into header |
 | 5 | Ownership | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
@@ -1046,16 +984,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
+| 18 | Usage example | `scripts/scripts.js:399`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFooter`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:231` |
+| 2 | Source file | `scripts/scripts.js:230` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'footer' into footer |
 | 5 | Ownership | TCS fork of Adobe's `loadFooter` |
@@ -1071,16 +1009,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
+| 18 | Usage example | `scripts/scripts.js:408`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveAttributes`, exported |
-| 2 | Source file | `scripts/scripts.js:243` |
+| 2 | Source file | `scripts/scripts.js:242` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Moves all the attributes from a given elmenet to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1098,14 +1036,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveInstrumentation`, exported |
-| 2 | Source file | `scripts/scripts.js:262` |
+| 2 | Source file | `scripts/scripts.js:261` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Move instrumentation attributes from a given element to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1114,7 +1052,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js`, `blocks/tcs-content/modal/modal.js` |
+| 11 | Consumers | `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -1123,14 +1061,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFonts`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:275` |
+| 2 | Source file | `scripts/scripts.js:274` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | load fonts.css and set a session storage flag |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1146,16 +1084,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | `loadCSS` deduplicates, so the second call costs nothing |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
+| 18 | Usage example | `scripts/scripts.js:367`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAutoBlocks`, module-private |
-| 2 | Source file | `scripts/scripts.js:288` |
+| 2 | Source file | `scripts/scripts.js:287` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds all synthetic blocks in a container element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1171,16 +1109,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
+| 18 | Usage example | `scripts/scripts.js:342`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButtons`, exported |
-| 2 | Source file | `scripts/scripts.js:301` |
+| 2 | Source file | `scripts/scripts.js:300` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates formatted links to style them as buttons. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1198,14 +1136,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMain`, exported |
-| 2 | Source file | `scripts/scripts.js:341` |
+| 2 | Source file | `scripts/scripts.js:340` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the main element. |
 | 5 | Ownership | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
@@ -1223,14 +1161,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadEager`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:355` |
+| 2 | Source file | `scripts/scripts.js:354` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything needed to get to LCP. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1246,16 +1184,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `lang` is set by JavaScript only, so it is missing from the initial HTML (G-11) |
 | 16 | Performance | everything up to LCP happens here |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
+| 18 | Usage example | `scripts/scripts.js:425`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `autolinkModals`, module-private |
-| 2 | Source file | `scripts/scripts.js:381` |
+| 2 | Source file | `scripts/scripts.js:380` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal). One delegated listener; the modal code loads on the first such click. A click with a modifier key (open in a new tab or window) keeps the browser's behaviour. |
 | 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -1271,16 +1209,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab) |
 | 16 | Performance | the Modal code loads on the first such click only |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
+| 18 | Usage example | `scripts/scripts.js:398`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadLazy`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:398` |
+| 2 | Source file | `scripts/scripts.js:397` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that doesn't need to be delayed. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1296,16 +1234,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
+| 18 | Usage example | `scripts/scripts.js:426`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadDelayed`, module-private |
-| 2 | Source file | `scripts/scripts.js:419` |
+| 2 | Source file | `scripts/scripts.js:418` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that happens a lot later, without impacting the user experience. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1321,16 +1259,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the place for non-essential and consent-bound code (`PERF-08`) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
+| 18 | Usage example | `scripts/scripts.js:427`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPage`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:425` |
+| 2 | Source file | `scripts/scripts.js:424` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1346,9 +1284,9 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
+| 18 | Usage example | `scripts/scripts.js:430`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
+| 20 | Last verified revision | deb1e63 2026-12-27 |
 
 ## `scripts/delayed.js`
 
@@ -1987,1592 +1925,6 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 | 18 | Usage example | loaded by loadBlock(); authors insert a Fragment and pick a page |
 | 19 | Known limitations | Not idempotent on the same element: a second direct call reads the first link inside the loaded fragment and loads that page instead (validation R3-4). `loadBlock()`'s status guard prevents this in normal use. |
 | 20 | Last verified revision | a7ab987 2026-12-26 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### byDomOrder (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-bydomorder"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `byDomOrder`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:43` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `a`; `b` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | measure |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:118`: `const live = entries.filter((e) => e.block.isConnected && isActive(e)).sort(byDomOrder);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### isActive (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-isactive"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isActive`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:47` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A hidden Canvas (Hide block, or in a hidden section or tab) takes no part. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `entry` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | measure |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:118`: `const live = entries.filter((e) => e.block.isConnected && isActive(e)).sort(byDomOrder);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### openingSection (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-openingsection"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `openingSection`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:51` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The first section of the page that shows something (hidden blocks don't count). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)` |
-| 11 | Consumers | measure |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:124`: `const opener = openingSection();` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### coveredByMedia (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-coveredbymedia"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `coveredByMedia`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:61` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `element`; `box`; `style` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | measureBands |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:78`: `const media = coveredByMedia(element, box, style);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### measureBands (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measurebands"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `measureBands`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:71` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The tone of each page band, in document coordinates. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `scrollY` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `coveredByMedia`, `toneOf (blocks/tcs-content/conversation-canvas/canvas-tone.js)` |
-| 11 | Consumers | measure |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:162`: `bands: measureBands(scrollY),` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### release (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-release"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `release`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:96` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Lets go of a bar: back in its place, usable, no floating classes. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `entry` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | measure, update |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:114`: `release(entry);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### measure (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measure"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `measure`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:107` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `byDomOrder`, `isActive`, `openingSection`, `measureBands`, `release`, `assignRoles (blocks/tcs-content/conversation-canvas/canvas-journey.js)`, `LIGHT (blocks/tcs-content/conversation-canvas/canvas-tone.js)`, `toneOf (blocks/tcs-content/conversation-canvas/canvas-tone.js)` |
-| 11 | Consumers | update |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:276`: `if (dirty) measure();` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### inWindow (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-inwindow"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `inWindow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:171` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The box of a bar when it is entirely in the window, else null. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `row` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | apply |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:210`: `const from = was ? inWindow(was.entry.row) : null;` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### handOver (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-handover"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `handOver`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:177` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Glides a bar from where the visitor last saw a bar to its new place (FLIP). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `row`; `from`; `sameRow = false` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `prefersReducedMotion (scripts/utils.js)` |
-| 11 | Consumers | apply |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:244`: `handOver(now.entry.row, from, now.entry === was.entry);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### setState (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-setstate"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `setState`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:201` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `state` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | apply, update |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:252`: `setState(result.state);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### apply (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-apply"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `apply`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:207` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `result` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `inWindow`, `handOver`, `setState`, `isEditor (scripts/scripts.js)` |
-| 11 | Consumers | update |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:282`: `if (Object.keys(result).some((key) => result[key] !== previous[key])) apply(result);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### applyTones (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-applytones"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `applyTones`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:256` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Light or dark glass for the floating bar, from the band behind its middle. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `result` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `toneAt (blocks/tcs-content/conversation-canvas/canvas-tone.js)` |
-| 11 | Consumers | update |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:283`: `applyTones(result);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### update (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-update"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `update`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:273` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `release`, `measure`, `setState`, `apply`, `applyTones`, `resolveJourney (blocks/tcs-content/conversation-canvas/canvas-journey.js)` |
-| 11 | Consumers | schedule, listen |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | has try/catch, optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:295`: `if (!frame) frame = requestAnimationFrame(update);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### schedule (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-schedule"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `schedule`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:294` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `update` |
-| 11 | Consumers | remeasure, listen |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:301`: `schedule();` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### remeasure (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasure"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `remeasure`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:298` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `schedule` |
-| 11 | Consumers | remeasureSettled, listen, registerCanvas |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:306`: `settleTimer = setTimeout(remeasure, RESIZE_SETTLE_MS);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### remeasureSettled (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasuresettled"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `remeasureSettled`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:304` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `remeasure` |
-| 11 | Consumers | listen |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:333`: `new ResizeObserver(remeasureSettled).observe(document.body);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### listen (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-listen"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `listen`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:309` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `update`, `schedule`, `remeasure`, `remeasureSettled` |
-| 11 | Consumers | registerCanvas |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:349`: `if (!listening) listen();` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### registerCanvas (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `registerCanvas (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:345` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Adds a Canvas to the page's floating journey. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `entry`: {Object} entry |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `remeasure`, `listen` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-journey.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### isAllowedTransition (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-isallowedtransition"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isAllowedTransition`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-journey.js:51` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Whether continuous scrolling may go from one state to another. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `from`: {string} from A state; `to`: {string} to A state |
-| 8 | Return value | {boolean} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | none found in the repository |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### assignRoles (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `assignRoles`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-journey.js:63` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Gives each Canvas its role from its placement. - Primary: no role (null). - The last non-Primary Canvas in the footer: footer. - Any Canvas in the header, or the first one when it is in the opening section: header. - Every other Canvas: section. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `canvases` |
-| 8 | Return value | {Array<string\|null>} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-controller.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:125`: `const roles = assignRoles(live.map((e) => ({` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### resolveJourney (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `resolveJourney`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-journey.js:94` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Works out which search bar floats, which one is docked and the journey state. Canvases are in DOM order. `top` and `bottom` are document coordinates of a search bar's slot (null for Primary, which has no slot). The dock line is the viewport y of the top of a floating bar: `viewportHeight - offset - rowHeight`. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ scrollY, viewportHeight: vh, documentHeight, offset = 0, footerTop = null, suppressed = false, focused = -1, canvases, }`: {Array<{ primary: boolean, floats: boolean, role: string\|null, top: number\|null, |
-| 8 | Return value | {{ state: string, owner: number, docked: number, approaching: number, |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-controller.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:279`: `const result = resolveJourney({` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-labels.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### label (canvas-labels.js) <a id="blocks-tcs-content-conversation-canvas-canvas-labels-js-label"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `label`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-labels.js:35` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A label with its {placeholders} filled in. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `key`: {string} key A key of LABELS; `values = {}`: {Object} [values] e.g. { label: 'Services' } |
-| 8 | Return value | {string} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | none found in the repository |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-nav.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
-
-### item (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-item"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `item`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:18` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Creates one list item. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `...children`: {...Node} children |
-| 8 | Return value | {HTMLLIElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildNavigation |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:71`: `items.push(item(home));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### iconButton (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `iconButton`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:30` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A button that shows only an icon, named for screen readers. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `className`: {string} className; `name`: {string} name |
-| 8 | Return value | {HTMLButtonElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildNavigation |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:74`: `const back = iconButton('conversation-canvas-nav-back', label('back', { label: parent.title || LABELS.home }));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildNavigation (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildNavigation (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:47` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Builds the navigation. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ id, root, depth, name, }` |
-| 8 | Return value | {{ element: HTMLElement, load: () => Promise<void>, reset: () => void }} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `item`, `iconButton`, `fetchQueryIndex (scripts/utils.js)`, `pageLink (scripts/utils.js)`, `toSitePath (scripts/utils.js)`, `buildMenuTree (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `findNode (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `isWithin (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `openingLevel (blocks/tcs-content/conversation-canvas/canvas-tree.js)` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-## `blocks/tcs-content/conversation-canvas/canvas-prompt.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### isMeaningful (canvas-prompt.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompt-js-ismeaningful"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isMeaningful`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:17` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | True when a question has some meaning: at least one letter and, unless it is written in an ideographic script, at least two different letters or digits. "A", "123", "?" and "aaaa" are not meaningful; "AI", "5G" and "云" are. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `prompt`: {string} prompt |
-| 8 | Return value | {boolean} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | validatePrompt |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:34`: `if (!isMeaningful(text)) return 'unclear';` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### validatePrompt (canvas-prompt.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompt-js-validateprompt"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `validatePrompt`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:30` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Why a question can't be sent. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `prompt`: {string} prompt |
-| 8 | Return value | {''\|'empty'\|'too-long'\|'unclear'} '' when it can be sent |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isMeaningful` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-search.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:204`: `const problem = validatePrompt(query);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-search.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### shareValue (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-sharevalue"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `shareValue`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:27` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Copies a field's value to the other Canvas fields on the page. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `source`: {HTMLInputElement} source |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildSearchForm |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:192`: `if (event.bubbles) shareValue(input);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### rotatePrompts (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-rotateprompts"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `rotatePrompts`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:44` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Shows the prompts one after another in the empty field, once, then the first again. Stops while the field is in use; skipped when the visitor prefers reduced motion. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `input`: {HTMLInputElement} input; `prompts`: {string[]} prompts |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `prefersReducedMotion (scripts/utils.js)` |
-| 11 | Consumers | buildSearchForm |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:234`: `rotatePrompts(input, prompts);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### setupVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `setupVoice`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:61` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Lets the visitor dictate the question (Web Speech API). Hidden where it isn't supported. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `button`: {HTMLButtonElement} button; `input`: {HTMLInputElement} input |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildSearchForm |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | has try/catch, optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:233`: `setupVoice(audio, input);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildSearchForm (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:117` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Builds the search form of one Canvas. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ id, placeholder, audioIcon, audioLabel, submitType, submitLabel, submitIcon, searchPage, iconBase, }` |
-| 8 | Return value | {HTMLFormElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `shareValue`, `rotatePrompts`, `setupVoice`, `isSafeUrl (scripts/utils.js)`, `MAX_PROMPT_LENGTH (blocks/tcs-content/conversation-canvas/canvas-prompt.js)`, `validatePrompt (blocks/tcs-content/conversation-canvas/canvas-prompt.js)` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31.
-
-### parseColor (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-parsecolor"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `parseColor`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tone.js:19` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Reads a computed `rgb()` / `rgba()` colour (comma or space separated). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `value`: {string} value |
-| 8 | Return value | {{ r: number, g: number, b: number, a: number }\|null} null for other values |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | toneOf |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:58`: `const text = parseColor(textColor);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### luminance (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-luminance"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `luminance`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tone.js:36` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The relative luminance of a colour (WCAG 2 formula). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ r, g, b }` |
-| 8 | Return value | {number} 0 (black) to 1 (white) |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | isDark |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:45`: `export const isDark = (color) => luminance(color) < DARK_BELOW;` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### isDark (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-isdark"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isDark`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tone.js:45` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | True when white text contrasts better than black text on the colour. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `color` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `luminance` |
-| 11 | Consumers | toneOf |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:60`: `return isDark(text) ? LIGHT : DARK;` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### toneOf (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `toneOf`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tone.js:56` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The tone of one page band. A picture is read by the text designed for it: dark text means a light picture. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ backgroundColor, media = false, textColor = '' }` |
-| 8 | Return value | {string\|null} LIGHT, DARK, or null when the band has no tone of its own |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `parseColor`, `isDark` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-controller.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:80`: `const tone = toneOf({` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-### toneAt (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneat"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `toneAt`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tone.js:77` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The tone at a point: the last band (the innermost) that contains it, else the base. Edges are half-open (top/left inside, bottom/right outside) so touching bands don't overlap. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `bands`; `x`: {number} x; `y`: {number} y; `base = LIGHT`: {string} [base] The page tone |
-| 8 | Return value | {string} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-controller.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:265`: `const tone = middle === null ? '' : toneAt(bands, viewportWidth / 2, middle, base);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 |
-
-## `blocks/tcs-content/conversation-canvas/canvas-tree.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
-
-### normalizePath (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `normalizePath`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:13` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A page path without `.html` and without a trailing slash (`/` for the site root). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `path`: {string} path |
-| 8 | Return value | {string} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildMenuTree, findNode |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:43`: `const base = normalizePath(root) === '/' ? '' : normalizePath(root);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### menuTitle (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `menuTitle`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:24` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The menu label of a page: its title without a "\| suffix", else its last path segment as words with a capital first letter (`what-we-do` becomes "What we do"). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `title`: {string} title; `path`: {string} path |
-| 8 | Return value | {string} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildMenuTree |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:59`: `path, title: menuTitle(title, path), level: levelOf(path), parent, children: [],` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### isHidden (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isHidden`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:32` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Pages a menu must not list: robots noindex (helix-query.yaml `robots`). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `row` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildMenuTree |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:51`: `.filter((row) => typeof row.path === 'string' && !isHidden(row))` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildMenuTree (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildMenuTree`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:42` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Builds the menu tree of the pages below a root, down to a depth. A page whose parent page isn't in the index is left out. Children are sorted by title. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `rows`; `root`: {string} root The menu root path, e.g. `/en`; `depth`: {number} depth 1 to 3 levels below the root |
-| 8 | Return value | {Object} The root node |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalizePath`, `menuTitle`, `isHidden` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:112`: `tree = buildMenuTree(rows, root, depth);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### findNode (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `findNode`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:75` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The node of a page in the tree. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `tree`: {Object} tree; `path`: {string} path |
-| 8 | Return value | {Object\|null} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalizePath` |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:113`: `current = findNode(tree, toSitePath(window.location.pathname));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### isWithin (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isWithin`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:92` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | True when a node is the ancestor (or the node itself): marks the current branch. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `node`: {Object\|null} node; `ancestor`: {Object} ancestor |
-| 8 | Return value | {boolean} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:84`: `else if (isWithin(current, child)) link.classList.add('conversation-canvas-nav-current');` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### openingLevel (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `openingLevel`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:105` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The level a menu opens on for the current page: the root on the home page (or a page outside the tree); the page's own sub-pages for a first-level page; the page and its siblings deeper down or when it has no sub-pages. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `tree`: {Object} tree; `current`: {Object\|null} current |
-| 8 | Return value | {Object} The node whose children are listed |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:104`: `if (tree) render(openingLevel(tree, current));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
-
-NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
-
-### normalize (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-normalize"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `normalize`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:41` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `text` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `toClassName (scripts/aem.js)` |
-| 11 | Consumers | readBlock, searchSettings, decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:57`: `const key = cells.length === 2 ? normalize(cells[0].textContent) : '';` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### textOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `textOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:42` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `cell` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | hrefOf, buildAction, buildIntro, menuSettings, searchSettings, decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:66`: `const hrefOf = (cell) => cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### iconBase (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-iconbase"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `iconBase`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:43` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | none |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | searchSettings |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:265`: `iconBase: iconBase(),` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### readBlock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readblock"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `readBlock`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:52` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Reads the key-value rows and the button item rows. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block`: {Element} block |
-| 8 | Return value | {{ config: Object<string, Element>, buttonRows: Element[] }} config: value cells |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalize` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:446`: `const { config, buttonRows } = readBlock(block);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### hrefOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-hrefof"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `hrefOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:66` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The href of a link field (an <a>, or the path as text). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `cell` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `textOf` |
-| 11 | Consumers | imageOf, menuSettings, searchSettings |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:79`: `const src = hrefOf(cell);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### imageOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-imageof"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `imageOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:75` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The image of an image field: the delivered <picture>/<img> (moved), or an <img> built from a link or URL. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `cell`: {Element\|undefined} cell; `alt = ''`: {string} [alt] Alt text; '' keeps an authored alt, else sets alt="" |
-| 8 | Return value | {Element\|null} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `hrefOf`, `isSafeUrl (scripts/utils.js)` |
-| 11 | Consumers | buildIntro, searchSettings, decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:206`: `const icon = imageOf(config.icon, textOf(config.iconalt));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildAction`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:101` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | One quick action: a pill, a button, an icon button or a text link. View and type come from the item's cells, else from the link formatting (bold = primary, italic = secondary); defaults Button and Primary. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `row`: {Element} row A button item row; `pills`: {boolean} pills True when the quick actions show as pills |
-| 8 | Return value | {HTMLLIElement\|null} null when the item has no (safe) link yet |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `textOf`, `moveInstrumentation (scripts/scripts.js)`, `isSafeUrl (scripts/utils.js)` |
-| 11 | Consumers | buildActions |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:151`: `const li = buildAction(row, pills);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildActions`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:147` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The quick actions list. In Universal Editor an item without a link yet is shown as a selectable hint, so authors can find it. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block`: {Element} block; `rows`: {Element[]} rows Button item rows |
-| 8 | Return value | {HTMLUListElement\|null} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `buildAction`, `moveInstrumentation (scripts/scripts.js)` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:496`: `const actions = buildActions(block, buttonRows);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### revealTitle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-revealtitle"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `revealTitle`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:174` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Lets the title appear word by word when it scrolls into view. A title already in view when the page opens is shown as it is (no delay for LCP). Skipped in the editor and when the visitor prefers reduced motion. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `title`: {HTMLHeadingElement} title |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `prefersReducedMotion (scripts/utils.js)` |
-| 11 | Consumers | buildIntro |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:223`: `revealTitle(title);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildIntro`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:203` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Icon, eyebrow, title (always an h2) and text; each only when authored. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `config`: {Object<string, Element>} config |
-| 8 | Return value | {HTMLDivElement\|null} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `textOf`, `imageOf`, `revealTitle` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:480`: `const intro = buildIntro(config);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### menuSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-menusettings"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `menuSettings`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:238` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The settings of the site navigation (menu root and depth). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `config` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `textOf`, `hrefOf`, `localeRoot (scripts/utils.js)`, `toSitePath (scripts/utils.js)` |
-| 11 | Consumers | buildSearchRow, buildDock |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:295`: `` const navigation = buildNavigation({ id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu }); `` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### searchSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-searchsettings"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `searchSettings`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:250` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The search form settings from the authored fields. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `config`; `id` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalize`, `textOf`, `iconBase`, `hrefOf`, `imageOf` |
-| 11 | Consumers | buildSearchRow, buildDock |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:331`: `row.append(toggle, menu, buildSearchForm(searchSettings(config, id)));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildMenuToggle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenutoggle"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildMenuToggle`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:275` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The button that shows or hides a navigation (desktop only, see the CSS). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `controls`: {string} controls Id of the navigation; `expanded`: {boolean} expanded |
-| 8 | Return value | {HTMLButtonElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildSearchRow, buildDock |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:299`: `const toggle = buildMenuToggle(menu.id, false);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildSearchRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildSearchRow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:292` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The search bar of Default and Secondary: menu button, site menu and search form. The menu closes on Escape, a click outside, focus leaving the bar, and scrolling. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `config`: {Object<string, Element>} config; `id`: {string} id |
-| 8 | Return value | {HTMLDivElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:485`: `const row = buildSearchRow(config, id);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### buildDock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildDock`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Primary (sticky): the search bar and the site navigation, fixed at the bottom. The navigation shows from 1200px; it loads only then. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `config`: {Object<string, Element>} config; `id`: {string} id |
-| 8 | Return value | {HTMLDivElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:460`: `const dock = buildDock(config, id);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### applySpacing (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `applySpacing`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Padding and margin options (pl-400 …): only in the page content. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:455`: `applySpacing(block);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### setupMotion (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `setupMotion`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:381` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Animation options: the content (motion-*) and the background (bg-motion-*) appear when the block scrolls into view, or at once with motion-on-load. Skipped in the editor and when the visitor prefers reduced motion. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `prefersReducedMotion (scripts/utils.js)` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:500`: `setupMotion(block);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `setConversationCanvasFilters`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:417` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Fills the suggestion list of a Secondary Canvas (for a personalisation script). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block`: {Element} block The Canvas block; `tags = []` |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isSafeUrl (scripts/utils.js)` |
-| 11 | Consumers | none found in the repository |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
-
-### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:445` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Loads and decorates the Conversation Canvas. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `block`: {Element} block The block element |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalize`, `textOf`, `readBlock`, `imageOf`, `buildActions`, `buildIntro`, `buildSearchRow`, `buildDock`, `applySpacing`, `setupMotion`, `toClassName (scripts/aem.js)`, `uniqueId (scripts/utils.js)`, `registerCanvas (default) (blocks/tcs-content/conversation-canvas/canvas-controller.js)` |
-| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | NOT VERIFIED |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

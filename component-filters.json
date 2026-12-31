@@ -18,8 +18,7 @@
       "modal",
       "separator",
       "header",
-      "footer",
-      "conversation-canvas"
+      "footer"
     ]
   },
   {
@@ -35,14 +34,7 @@
       "modal",
       "separator",
       "header",
-      "footer",
-      "conversation-canvas"
-    ]
-  },
-  {
-    "id": "conversation-canvas",
-    "components": [
-      "conversation-canvas-button"
+      "footer"
     ]
   }
 ]

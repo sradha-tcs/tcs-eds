@@ -227,8 +227,7 @@
         "modal",
         "separator",
         "header",
-        "footer",
-        "conversation-canvas"
+        "footer"
       ]
     }
   ]
