@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "carousel"
     ]
   },
   {
@@ -35,6 +36,12 @@
       "separator",
       "header",
       "footer"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "carousel-slide"
     ]
   }
 ]

@@ -25,12 +25,13 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [carousel](#carousel) | TCS Content | `section` | `carousel` | loadBlock() via BLOCK_PATHS `tcs-content/carousel` | not committed |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -167,6 +168,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## carousel
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Carousel (`carousel`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/carousel/`; model file `blocks/tcs-content/carousel/_carousel.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | Hero-style slides (image, heading, text, button) shown one at a time, with previous/next buttons, dot indicators, native touch swipe (CSS scroll snap) and optional automatic rotation (5, 8 or 12 seconds) with a pause button. |
+| 7 | Authoring properties | model `carousel` (tabs: Settings, Additional properties): `classes_autoplay`, select, "Automatic rotation", options `autoplay-off` / `autoplay-5s` / `autoplay-8s` / `autoplay-12s`, default `"autoplay-off"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `classes_autoplay` = `"autoplay-off"` |
+| 9 | Variations | `classes_autoplay`: `autoplay-off` / `autoplay-5s` / `autoplay-8s` / `autoplay-12s`; shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section` |
+| 11 | Allowed children | filter `carousel`: `carousel-slide` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/carousel/carousel.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/carousel/carousel-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/carousel/carousel.css`; global tokens: `--space-400`, `--radius-m`, `--color-surface-panel`, `--color-text-primary`, `--space-300`, `--space-600`, `--space-200`, `--border-width-100`, `--color-border-strong`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--color-background-alt`, `--space-100`, `--border-width-200`, `--color-action-primary`, `--color-action-hover`, `--shadow-m`, `--space-1000` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)` |
+| 17 | Accessibility requirements | WAI-ARIA APG carousel: region with aria-roledescription "carousel", slides are groups "n of m", hidden slides are inert (not in the editor); named buttons, dots with aria-current, 24px+ targets; rotation pauses on hover and off screen, stops on keyboard focus, never starts for reduced motion; manual changes are announced in a polite live region; heading level chosen by the author. (JS sets: `aria-roledescription`, `aria-hidden`, `aria-label`, `role`, `aria-controls`, `aria-live`, `aria-atomic`, `aria-current`) |
+| 18 | Crawlability | In the initial HTML as the authored block (every slide); controls are added client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Control labels are hard-coded English until placeholders exist (JS-11 TODO). The carousel accessible name is the generic "Carousel". Not insertable in a Columns Container yet. `canOptimizeImage` repeats the image-URL rule of `imageSources()` in proxy-section.js. Universal Editor not checked (no author access when built). |
+| 21 | Example usage | Add > Carousel in a section; add Slides; choose Automatic rotation in Settings. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `proxy-section`, `columns-container` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy (eager in the first section; first slide image eager): `loadBlock()` → `decorate()`; rotation timer and an IntersectionObserver only when rotation is chosen |
+| 26 | Decorator dependencies | `decorateBlock`, `decorateButtons` (slide buttons), `loadBlock` (block options), its own `decorate` |
+| 27 | Utility dependencies | `createOptimizedPicture (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `LABELS (blocks/tcs-content/carousel/carousel-config.js)`, `autoplayInterval (blocks/tcs-content/carousel/carousel-config.js)`, `canOptimizeImage (blocks/tcs-content/carousel/carousel-config.js)`, `shouldAutoplay (blocks/tcs-content/carousel/carousel-config.js)`, `wrapIndex (blocks/tcs-content/carousel/carousel-config.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## modal
 
@@ -347,7 +381,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `carousel` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -358,7 +392,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

@@ -2,16 +2,17 @@
 
 Source of truth: `blocks/tcs-proxy/shared/component-governance.json`, enforced on every
 `npm run build:json` by `checkGovernance()` in `blocks/tcs-proxy/shared/model-validator.js`.
-Rules: coding standards `CORE-08`, `UE-03`, `UE-05`. Verified 2026-12-27 at `635bf3c`.
+Rules: coding standards `CORE-08`, `UE-03`, `UE-05`. Verified 2026-12-27 at `635bf3c`;
+sections 1 and 2 re-checked 2026-12-31 on branch `feature/carousel` (from `develop` `6fee746`).
 
 ## 1. The four groups
 
 | Group (add menu title) | Folder | Today | Registered in `models/_component-definition.json` by |
 |---|---|---|---|
 | TCS Proxy | `blocks/tcs-proxy` | proxy-text, proxy-title, proxy-image, proxy-button, proxy-section (+ proxy-page, page model, not insertable) | one explicit reference per proxy `*.model.json#/definitions` |
-| TCS Containers | `blocks/tcs-containers` | fragment | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
-| TCS Content | `blocks/tcs-content` | none (folder not created) | glob `../blocks/tcs-content/**/_*.json#/definitions` |
-| TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
+| TCS Containers | `blocks/tcs-containers` | fragment, columns-container (a section type), column-break, embed | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
+| TCS Content | `blocks/tcs-content` | modal, separator, carousel (+ its item carousel-slide) | glob `../blocks/tcs-content/**/_*.json#/definitions` |
+| TCS Structure | `blocks/tcs-structure` | header, footer (site header/footer loaded by `loadHeader`/`loadFooter`; also insertable in sections) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
 
 The folder name decides the add-menu group only through those registration globs. Loading
 is decided separately by `BLOCK_PATHS`. Insertion is decided by the filters plus the
@@ -22,8 +23,10 @@ invisible, unloaded or not insertable.
 
 | Container | Allowed (filter = allowlist) | Defined in |
 |---|---|---|
-| `main` (page root, `data-aue-filter="main"`) | `proxy-section` | `models/_component-filters.json` |
-| `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
+| `main` (page root, `data-aue-filter="main"`) | `proxy-section`, `columns-container` | `models/_component-filters.json` |
+| `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `carousel` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
+| `columns-container` | `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` | `filters` in `blocks/tcs-containers/columns-container/_columns-container.json` |
+| `carousel` | `carousel-slide` | `filters` in `blocks/tcs-content/carousel/_carousel.json` |
 
 `sectionContainers: ["main"]` means sections can be added only to `main`.
 `pageLevelModels: ["page-metadata"]` means the page model is never an insertable component.

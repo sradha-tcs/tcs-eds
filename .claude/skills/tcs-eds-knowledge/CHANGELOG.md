@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Carousel block (verified on branch `feature/gen-carousel` from `tcs-eds` `develop` `219eb7b`)
+
+- **New component** `carousel` (TCS Content, container block) with item `carousel-slide`
+  (image + alt, heading + level, text, button link): previous/next, dots, scroll-snap swipe,
+  optional automatic rotation (`classes_autoplay`: off, 5, 8, 12 s) with pause (WCAG 2.2.2,
+  APG carousel pattern). Insertable in `section` (appended to the section filter and
+  governance); governance `containers.carousel` allows `carousel-slide`. `BLOCK_PATHS` entry.
+- Pure logic in `carousel-config.js`, 13 unit tests. Catalog and function notes added;
+  `component-governance.md` sections 1-2 brought up to date (they predated the migration round).
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

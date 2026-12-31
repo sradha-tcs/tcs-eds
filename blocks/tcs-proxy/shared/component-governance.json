@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "carousel"
       ]
     },
     "columns-container": {
@@ -69,6 +70,13 @@
         "separator",
         "header",
         "footer"
+      ]
+    },
+    "carousel": {
+      "description": "Carousel block (blocks/tcs-content/carousel): its slides. Filter defined in _carousel.json.",
+      "definition": "carousel",
+      "components": [
+        "carousel-slide"
       ]
     }
   },
