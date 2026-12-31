@@ -150,6 +150,104 @@
       "id": "tcs-content",
       "components": [
         {
+          "title": "List",
+          "id": "list",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "List",
+                  "model": "list",
+                  "filter": "list",
+                  "key-value": true,
+                  "titleType": "h2",
+                  "source": "fixed",
+                  "parentUseCurrentPage": true,
+                  "childDepth": 1,
+                  "tagsUseCurrentPage": true,
+                  "tagMatch": "any",
+                  "includeDescendants": true,
+                  "maxDepth": 0,
+                  "orderBy": "manual",
+                  "sortOrder": "ascending",
+                  "showAllFilters": false,
+                  "filterMultiSelect": false,
+                  "paginationMode": false,
+                  "maxItems": 4,
+                  "itemsPerPage": 12,
+                  "paginationStyle": "loadMore",
+                  "cardStyle": "image",
+                  "imageRatio": "16-9",
+                  "panelHeight": "portrait",
+                  "hoverEffect": "none",
+                  "featureFirst": false,
+                  "featureShowAuthor": true,
+                  "linkItems": true,
+                  "openInNewTab": false,
+                  "showImage": true,
+                  "showEyebrow": true,
+                  "showTags": true,
+                  "showDescription": true,
+                  "showContentLabel": true,
+                  "showCta": true,
+                  "imageLazyLoading": true,
+                  "showDate": true,
+                  "dateFormat": "dd-mmm-yy",
+                  "desktopMode": "grid",
+                  "desktopColumns": 4,
+                  "desktopGap": 24,
+                  "desktopVisible": 4.2,
+                  "desktopCardWidth": 0,
+                  "desktopControls": false,
+                  "desktopIndicator": false,
+                  "tabletMode": "grid",
+                  "tabletColumns": 4,
+                  "tabletGap": 24,
+                  "tabletVisible": 3.3,
+                  "tabletCardWidth": 0,
+                  "tabletControls": false,
+                  "tabletIndicator": false,
+                  "mobileMode": "grid",
+                  "mobileColumns": 1,
+                  "mobileGap": 16,
+                  "mobileVisible": 1.2,
+                  "mobileCardWidth": 0,
+                  "mobileControls": false,
+                  "mobileIndicator": true,
+                  "equalHeight": false,
+                  "stretchCards": true,
+                  "loop": false,
+                  "initialIndex": 0,
+                  "emptyBehavior": "message",
+                  "hideBlock": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "List Item",
+          "id": "list-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "List Item",
+                  "model": "list-item",
+                  "titleHidden": false,
+                  "showDescription": true,
+                  "showImage": true,
+                  "showEyebrow": true,
+                  "showLabel": true,
+                  "showActionLabel": true
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Modal",
           "id": "modal",
           "plugins": {

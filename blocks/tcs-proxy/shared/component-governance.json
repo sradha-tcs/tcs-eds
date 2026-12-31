@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "list"
       ]
     },
     "columns-container": {
@@ -68,7 +69,15 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "list"
+      ]
+    },
+    "list": {
+      "description": "List block (blocks/tcs-content/list): its List Items, the hand-written cards. Filter defined in _list.json.",
+      "definition": "list",
+      "components": [
+        "list-item"
       ]
     }
   },

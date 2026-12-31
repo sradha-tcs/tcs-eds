@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "list"
     ]
   },
   {
@@ -34,7 +35,14 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "list"
+    ]
+  },
+  {
+    "id": "list",
+    "components": [
+      "list-item"
     ]
   }
 ]

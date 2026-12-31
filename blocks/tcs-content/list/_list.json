@@ -1,0 +1,3232 @@
+{
+  "definitions": [
+    {
+      "title": "List",
+      "id": "list",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "List",
+              "model": "list",
+              "filter": "list",
+              "key-value": true,
+              "titleType": "h2",
+              "source": "fixed",
+              "parentUseCurrentPage": true,
+              "childDepth": 1,
+              "tagsUseCurrentPage": true,
+              "tagMatch": "any",
+              "includeDescendants": true,
+              "maxDepth": 0,
+              "orderBy": "manual",
+              "sortOrder": "ascending",
+              "showAllFilters": false,
+              "filterMultiSelect": false,
+              "paginationMode": false,
+              "maxItems": 4,
+              "itemsPerPage": 12,
+              "paginationStyle": "loadMore",
+              "cardStyle": "image",
+              "imageRatio": "16-9",
+              "panelHeight": "portrait",
+              "hoverEffect": "none",
+              "featureFirst": false,
+              "featureShowAuthor": true,
+              "linkItems": true,
+              "openInNewTab": false,
+              "showImage": true,
+              "showEyebrow": true,
+              "showTags": true,
+              "showDescription": true,
+              "showContentLabel": true,
+              "showCta": true,
+              "imageLazyLoading": true,
+              "showDate": true,
+              "dateFormat": "dd-mmm-yy",
+              "desktopMode": "grid",
+              "desktopColumns": 4,
+              "desktopGap": 24,
+              "desktopVisible": 4.2,
+              "desktopCardWidth": 0,
+              "desktopControls": false,
+              "desktopIndicator": false,
+              "tabletMode": "grid",
+              "tabletColumns": 4,
+              "tabletGap": 24,
+              "tabletVisible": 3.3,
+              "tabletCardWidth": 0,
+              "tabletControls": false,
+              "tabletIndicator": false,
+              "mobileMode": "grid",
+              "mobileColumns": 1,
+              "mobileGap": 16,
+              "mobileVisible": 1.2,
+              "mobileCardWidth": 0,
+              "mobileControls": false,
+              "mobileIndicator": true,
+              "equalHeight": false,
+              "stretchCards": true,
+              "loop": false,
+              "initialIndex": 0,
+              "emptyBehavior": "message",
+              "hideBlock": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "List Item",
+      "id": "list-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "List Item",
+              "model": "list-item",
+              "titleHidden": false,
+              "showDescription": true,
+              "showImage": true,
+              "showEyebrow": true,
+              "showLabel": true,
+              "showActionLabel": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "list",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "description": "The heading of the cards, e.g. Related to Agentic AI.",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "Heading type",
+          "description": "How the title looks and which heading it is: H2 to H6, Display 1 to 3 or Body 1 to 3. Default H2.",
+          "valueType": "string",
+          "value": "h2",
+          "options": [
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            },
+            {
+              "name": "Display 1",
+              "value": "display1"
+            },
+            {
+              "name": "Display 2",
+              "value": "display2"
+            },
+            {
+              "name": "Display 3",
+              "value": "display3"
+            },
+            {
+              "name": "Body 1",
+              "value": "body1"
+            },
+            {
+              "name": "Body 2",
+              "value": "body2"
+            },
+            {
+              "name": "Body 3",
+              "value": "body3"
+            }
+          ]
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description",
+          "description": "Text below the title.",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "CTA link",
+          "description": "A link for the whole list, e.g. View all insights: a page of the site or a URL. Empty: no call to action.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "linkText",
+          "label": "CTA text",
+          "description": "The words on the link, e.g. View all.",
+          "valueType": "string",
+          "condition": {
+            "!!": {
+              "var": "link"
+            }
+          }
+        },
+        {
+          "component": "select",
+          "name": "linkType",
+          "label": "CTA style",
+          "description": "How the link looks.",
+          "valueType": "string",
+          "value": "",
+          "condition": {
+            "!!": {
+              "var": "link"
+            }
+          },
+          "options": [
+            {
+              "name": "Text link",
+              "value": ""
+            },
+            {
+              "name": "Primary button",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary button",
+              "value": "secondary"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "listLabel",
+          "label": "Accessible list label",
+          "description": "Names the cards for screen readers when there is no title.",
+          "valueType": "string",
+          "condition": {
+            "!": {
+              "var": "title"
+            }
+          }
+        },
+        {
+          "component": "select",
+          "name": "source",
+          "label": "List source",
+          "description": "Child pages: the pages below a page. Fixed list: the List Items added to the block (pages of the site or external links), in their order. Tagged pages: pages with the chosen tags.",
+          "valueType": "string",
+          "value": "fixed",
+          "required": true,
+          "options": [
+            {
+              "name": "Child pages",
+              "value": "parent"
+            },
+            {
+              "name": "Fixed list",
+              "value": "fixed"
+            },
+            {
+              "name": "Tagged pages",
+              "value": "tags"
+            }
+          ]
+        },
+        {
+          "component": "container",
+          "name": "pageItems",
+          "label": "Pages",
+          "description": "The pages shown as cards, in this order; each card takes its title, description and image from its page. Empty: the List Items are shown instead.",
+          "multi": true,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "fixed"
+            ]
+          },
+          "fields": [
+            {
+              "component": "aem-content",
+              "name": "page",
+              "label": "Page",
+              "valueType": "string"
+            }
+          ]
+        },
+        {
+          "component": "aem-content",
+          "name": "parentPath",
+          "label": "Parent page",
+          "description": "The page whose child pages are listed. Empty: see Use the current page when empty.",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "parent"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "parentUseCurrentPage",
+          "label": "Use the current page when empty",
+          "description": "On: with Parent page empty, the page the list is on is the parent.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "parent"
+            ]
+          }
+        },
+        {
+          "component": "number",
+          "name": "childDepth",
+          "label": "Child depth",
+          "description": "How many levels below the parent page are listed: 1 = its direct children, 2 = also their children, and so on.",
+          "valueType": "number",
+          "value": 1,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "parent"
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 10
+          }
+        },
+        {
+          "component": "aem-content",
+          "name": "rootPath",
+          "label": "Search root",
+          "description": "Pages below this page are searched. Empty: see Use the current page when empty.",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "tags"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "tagsUseCurrentPage",
+          "label": "Use the current page when empty",
+          "description": "On: with Search root empty, the pages below the page the list is on are searched. The page itself is never listed.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "tags"
+            ]
+          }
+        },
+        {
+          "component": "aem-tag",
+          "name": "tags",
+          "label": "Tags",
+          "description": "Pages with these tags are listed; a tag also matches its child tags (Topic › AI matches Topic › AI › GenAI).",
+          "valueType": "string",
+          "multi": true,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "tags"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "tagMatch",
+          "label": "Match",
+          "valueType": "string",
+          "value": "any",
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "tags"
+            ]
+          },
+          "options": [
+            {
+              "name": "Any of the tags",
+              "value": "any"
+            },
+            {
+              "name": "All of the tags",
+              "value": "all"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "name": "includeDescendants",
+          "label": "Include descendant pages",
+          "description": "Off: only the children of the search root.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "===": [
+              {
+                "var": "source"
+              },
+              "tags"
+            ]
+          }
+        },
+        {
+          "component": "number",
+          "name": "maxDepth",
+          "label": "Maximum search depth",
+          "description": "0: no limit.",
+          "valueType": "number",
+          "value": 0,
+          "condition": {
+            "and": [
+              {
+                "===": [
+                  {
+                    "var": "source"
+                  },
+                  "tags"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "includeDescendants"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 10
+          }
+        },
+        {
+          "component": "select",
+          "name": "orderBy",
+          "label": "Order by",
+          "description": "Manual: the List Items' order (Fixed list) or the page order (Child and Tagged pages). Title: A to Z. Last modified: oldest first (Descending: newest first).",
+          "valueType": "string",
+          "value": "manual",
+          "options": [
+            {
+              "name": "Manual",
+              "value": "manual"
+            },
+            {
+              "name": "Title",
+              "value": "title"
+            },
+            {
+              "name": "Last modified",
+              "value": "lastModified"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "sortOrder",
+          "label": "Sort order",
+          "valueType": "string",
+          "value": "ascending",
+          "condition": {
+            "!==": [
+              {
+                "var": "orderBy"
+              },
+              "manual"
+            ]
+          },
+          "options": [
+            {
+              "name": "Ascending",
+              "value": "ascending"
+            },
+            {
+              "name": "Descending",
+              "value": "descending"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "name": "showAllFilters",
+          "label": "Show filters",
+          "description": "On: visitors can filter the cards; the filter fields below appear.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "in": [
+              {
+                "var": "source"
+              },
+              [
+                "parent",
+                "tags"
+              ]
+            ]
+          }
+        },
+        {
+          "component": "multiselect",
+          "name": "filterContentTypes",
+          "label": "Filter Types",
+          "description": "The filter groups shown to visitors, in this order.",
+          "valueType": "string",
+          "condition": {
+            "and": [
+              {
+                "in": [
+                  {
+                    "var": "source"
+                  },
+                  [
+                    "parent",
+                    "tags"
+                  ]
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "showAllFilters"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "Content Type",
+              "value": "contentType"
+            },
+            {
+              "name": "Language",
+              "value": "language"
+            },
+            {
+              "name": "Publish Date",
+              "value": "publishDate"
+            },
+            {
+              "name": "Market",
+              "value": "market"
+            },
+            {
+              "name": "Sector",
+              "value": "sector"
+            },
+            {
+              "name": "Topic",
+              "value": "topic"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "name": "filterMultiSelect",
+          "label": "Allow multi select",
+          "description": "On: visitors can select several values of a filter.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "and": [
+              {
+                "in": [
+                  {
+                    "var": "source"
+                  },
+                  [
+                    "parent",
+                    "tags"
+                  ]
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "showAllFilters"
+                  },
+                  true
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "paginationMode",
+          "label": "Pagination Mode",
+          "description": "On: the cards are shown a page at a time, with Load more or page numbers.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "and": [
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": "source"
+                      },
+                      "fixed"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "showAllFilters"
+                      },
+                      false
+                    ]
+                  }
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "desktopMode"
+                  },
+                  "grid"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "tabletMode"
+                  },
+                  "grid"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "mobileMode"
+                  },
+                  "grid"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "number",
+          "name": "maxItems",
+          "label": "Maximum items",
+          "description": "0: all of them.",
+          "valueType": "number",
+          "value": 4,
+          "condition": {
+            "and": [
+              {
+                "or": [
+                  {
+                    "===": [
+                      {
+                        "var": "source"
+                      },
+                      "fixed"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "showAllFilters"
+                      },
+                      false
+                    ]
+                  }
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "paginationMode"
+                  },
+                  false
+                ]
+              }
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 200
+          }
+        },
+        {
+          "component": "number",
+          "name": "itemsPerPage",
+          "label": "Items per page",
+          "description": "Cards on each page, or added by each Load more.",
+          "valueType": "number",
+          "value": 12,
+          "condition": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "in": [
+                      {
+                        "var": "source"
+                      },
+                      [
+                        "parent",
+                        "tags"
+                      ]
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "showAllFilters"
+                      },
+                      true
+                    ]
+                  }
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "paginationMode"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 48
+          }
+        },
+        {
+          "component": "select",
+          "name": "paginationStyle",
+          "label": "Pagination Type",
+          "description": "Load more: a button adds the next cards. Numbered pages: page links (1, 2, 3).",
+          "valueType": "string",
+          "value": "loadMore",
+          "condition": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "in": [
+                      {
+                        "var": "source"
+                      },
+                      [
+                        "parent",
+                        "tags"
+                      ]
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "showAllFilters"
+                      },
+                      true
+                    ]
+                  }
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "paginationMode"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "Load more",
+              "value": "loadMore"
+            },
+            {
+              "name": "Numbered pages",
+              "value": "numbered"
+            }
+          ]
+        },
+        {
+          "component": "tab",
+          "name": "displayTab",
+          "label": "Display"
+        },
+        {
+          "component": "select",
+          "name": "cardStyle",
+          "label": "Card style",
+          "description": "Applies to every card; a List Item's own Card style wins. Mixed: each card's own style, else its page's card-style metadata, else automatic (Report pages: report; no image: panel; otherwise image).",
+          "valueType": "string",
+          "value": "image",
+          "options": [
+            {
+              "name": "Image card",
+              "value": "image"
+            },
+            {
+              "name": "Half image",
+              "value": "half-image"
+            },
+            {
+              "name": "Panel",
+              "value": "panel"
+            },
+            {
+              "name": "Report",
+              "value": "report"
+            },
+            {
+              "name": "Statistic",
+              "value": "stat"
+            },
+            {
+              "name": "Mixed",
+              "value": "mixed"
+            },
+            {
+              "name": "Links",
+              "value": "links"
+            },
+            {
+              "name": "Compact statistic title",
+              "value": "stat-compact"
+            },
+            {
+              "name": "Impact cards (proven impact and outcomes)",
+              "value": "impact-cards"
+            },
+            {
+              "name": "Elevated cards (white card, shadow, left-aligned)",
+              "value": "elevated-cards"
+            },
+            {
+              "name": "Elevated cards, grey (logos, awards)",
+              "value": "elevated-grey"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cardTheme",
+          "label": "Card colour",
+          "description": "Panel, report and statistic cards (image cards keep their image). A colour here applies to every card (an item's own Card colour still wins). Default for the style: the card's own colour, else (List) the page's card-theme metadata, else the style's colour.",
+          "valueType": "string",
+          "value": "",
+          "condition": {
+            "in": [
+              {
+                "var": "cardStyle"
+              },
+              [
+                "panel",
+                "report",
+                "stat",
+                "stat-compact",
+                "mixed"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "name": "Default for the style",
+              "value": ""
+            },
+            {
+              "name": "Monochrome/Grey",
+              "value": "surfaceCanvas"
+            },
+            {
+              "name": "Monochrome White",
+              "value": "surfacePanel"
+            },
+            {
+              "name": "White (40% Op)",
+              "value": "surfaceFooterPill"
+            },
+            {
+              "name": "White (80% Op)",
+              "value": "surfaceHomeImageOverlay"
+            },
+            {
+              "name": "Light Grayish Blue",
+              "value": "surfacePresentation"
+            },
+            {
+              "name": "Monochrome Black",
+              "value": "surfaceCareerPhoto"
+            },
+            {
+              "name": "Blue 950",
+              "value": "darkSurfaceCanvas"
+            },
+            {
+              "name": "White (26% Op)",
+              "value": "darkSurfaceFooterPill"
+            },
+            {
+              "name": "Raisin Black (80% Op)",
+              "value": "darkSurfaceHomeImageOverlay"
+            },
+            {
+              "name": "Very Dark Desaturated Blue",
+              "value": "darkSurfacePresentation"
+            },
+            {
+              "name": "Monochrome/Grey 900",
+              "value": "darkSurfaceCareerPhoto"
+            },
+            {
+              "name": "Grey gradient",
+              "value": "gradient"
+            },
+            {
+              "name": "Image background",
+              "value": "image"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "imageRatio",
+          "label": "Image ratio",
+          "description": "The shape of card images.",
+          "valueType": "string",
+          "value": "16-9",
+          "condition": {
+            "in": [
+              {
+                "var": "cardStyle"
+              },
+              [
+                "image",
+                "half-image",
+                "mixed",
+                "impact-cards",
+                "elevated-cards",
+                "elevated-grey"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "name": "16:9",
+              "value": "16-9"
+            },
+            {
+              "name": "1:1",
+              "value": "1-1"
+            },
+            {
+              "name": "4:3",
+              "value": "4-3"
+            },
+            {
+              "name": "3:2",
+              "value": "3-2"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "panelHeight",
+          "label": "Panel height",
+          "description": "Panel, report and statistic cards.",
+          "valueType": "string",
+          "value": "portrait",
+          "condition": {
+            "in": [
+              {
+                "var": "cardStyle"
+              },
+              [
+                "panel",
+                "report",
+                "stat",
+                "stat-compact",
+                "mixed"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "name": "Portrait (2:3)",
+              "value": "portrait"
+            },
+            {
+              "name": "Compact",
+              "value": "compact"
+            },
+            {
+              "name": "Content",
+              "value": "auto"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "hoverEffect",
+          "label": "Card hover effect",
+          "description": "Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own.",
+          "valueType": "string",
+          "value": "none",
+          "condition": {
+            "in": [
+              {
+                "var": "cardStyle"
+              },
+              [
+                "panel",
+                "mixed"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "name": "None",
+              "value": "none"
+            },
+            {
+              "name": "Reveal on hover",
+              "value": "reveal"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "name": "featureFirst",
+          "label": "First card as feature",
+          "description": "The first card as a large spotlight above the others.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "cardStyle"
+              },
+              "links"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "featureShowAuthor",
+          "label": "Show author on feature card",
+          "description": "The author of the feature card's page (photo, name and designation from the Authors sheet). Off: the feature card without its author; the other cards don't change.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "and": [
+              {
+                "!==": [
+                  {
+                    "var": "cardStyle"
+                  },
+                  "links"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "featureFirst"
+                  },
+                  true
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "linkItems",
+          "label": "Link items",
+          "description": "On: each card links to its page or link. Off: cards without links (e.g. statistics).",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "openInNewTab",
+          "label": "Open links in a new tab",
+          "description": "The default for the items.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "linkItems"
+              },
+              true
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "showImage",
+          "label": "Show image",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showEyebrow",
+          "label": "Show eyebrow",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showTags",
+          "label": "Show tags",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showDescription",
+          "label": "Show description",
+          "description": "On image cards and link rows; panel, report and statistic cards always show theirs.",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showContentLabel",
+          "label": "Show content type",
+          "description": "Image cards: the content type of the card's page (e.g. Case Study): its content type tag below the image and its content-type label next to the date. Off: image cards without either (the other tags and the date stay); the page metadata and the other card styles don't change.",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "in": [
+              {
+                "var": "cardStyle"
+              },
+              [
+                "image",
+                "mixed"
+              ]
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "showCta",
+          "label": "Show call to action",
+          "description": "Child pages with Card style Panel: the Explore call to action on every card. Not shown for other sources or card styles (their cards keep their call to action; Fixed list: each List Item's Show Action Label).",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "and": [
+              {
+                "===": [
+                  {
+                    "var": "source"
+                  },
+                  "parent"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "cardStyle"
+                  },
+                  "panel"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "imageLazyLoading",
+          "label": "Image Lazy loading",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showDate",
+          "label": "Show date",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "select",
+          "name": "dateFormat",
+          "label": "Date format",
+          "valueType": "string",
+          "value": "dd-mmm-yy",
+          "condition": {
+            "===": [
+              {
+                "var": "showDate"
+              },
+              true
+            ]
+          },
+          "options": [
+            {
+              "name": "dd-mmm-yy",
+              "value": "dd-mmm-yy"
+            },
+            {
+              "name": "dd-mm-yyyy",
+              "value": "dd-mm-yyyy"
+            },
+            {
+              "name": "mm-dd-yyyy",
+              "value": "mm-dd-yyyy"
+            },
+            {
+              "name": "mmm-d-yyyy",
+              "value": "mmm-d-yyyy"
+            },
+            {
+              "name": "dd/mm/yy",
+              "value": "dd/mm/yy"
+            },
+            {
+              "name": "dd-mmmm-yyyy",
+              "value": "dd-mmmm-yyyy"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "desktopMode",
+          "label": "Desktop display",
+          "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card.",
+          "valueType": "string",
+          "value": "grid",
+          "options": [
+            {
+              "name": "Grid",
+              "value": "grid"
+            },
+            {
+              "name": "Horizontal scroll",
+              "value": "horizontal-scroll"
+            },
+            {
+              "name": "Carousel (buttons on the cards)",
+              "value": "carousel"
+            }
+          ]
+        },
+        {
+          "component": "number",
+          "name": "desktopColumns",
+          "label": "Desktop columns",
+          "valueType": "number",
+          "value": 4,
+          "condition": {
+            "in": [
+              {
+                "var": "desktopMode"
+              },
+              [
+                "grid",
+                "carousel"
+              ]
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 6
+          }
+        },
+        {
+          "component": "number",
+          "name": "desktopGap",
+          "label": "Desktop gap (px)",
+          "description": "Space between the cards.",
+          "valueType": "number",
+          "value": 24,
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 120
+          }
+        },
+        {
+          "component": "number",
+          "name": "desktopVisible",
+          "label": "Desktop items visible",
+          "description": "Cards in view, e.g. 4.2 shows 4 and a part of the next one.",
+          "valueType": "number",
+          "value": 4.2,
+          "condition": {
+            "===": [
+              {
+                "var": "desktopMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 8
+          }
+        },
+        {
+          "component": "number",
+          "name": "desktopCardWidth",
+          "label": "Desktop card width (px)",
+          "description": "A fixed card width (120 or more); 0 uses Items visible.",
+          "valueType": "number",
+          "value": 0,
+          "condition": {
+            "===": [
+              {
+                "var": "desktopMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 1200
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "desktopControls",
+          "label": "Previous / next buttons on desktop",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "desktopMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "desktopIndicator",
+          "label": "Scroll indicator on desktop",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "desktopMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "tabletMode",
+          "label": "Tablet display",
+          "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card.",
+          "valueType": "string",
+          "value": "grid",
+          "options": [
+            {
+              "name": "Grid",
+              "value": "grid"
+            },
+            {
+              "name": "Horizontal scroll",
+              "value": "horizontal-scroll"
+            },
+            {
+              "name": "Carousel (buttons on the cards)",
+              "value": "carousel"
+            }
+          ]
+        },
+        {
+          "component": "number",
+          "name": "tabletColumns",
+          "label": "Tablet columns",
+          "valueType": "number",
+          "value": 4,
+          "condition": {
+            "in": [
+              {
+                "var": "tabletMode"
+              },
+              [
+                "grid",
+                "carousel"
+              ]
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 6
+          }
+        },
+        {
+          "component": "number",
+          "name": "tabletGap",
+          "label": "Tablet gap (px)",
+          "description": "Space between the cards.",
+          "valueType": "number",
+          "value": 24,
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 120
+          }
+        },
+        {
+          "component": "number",
+          "name": "tabletVisible",
+          "label": "Tablet items visible",
+          "description": "Cards in view, e.g. 4.2 shows 4 and a part of the next one.",
+          "valueType": "number",
+          "value": 3.3,
+          "condition": {
+            "===": [
+              {
+                "var": "tabletMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 8
+          }
+        },
+        {
+          "component": "number",
+          "name": "tabletCardWidth",
+          "label": "Tablet card width (px)",
+          "description": "A fixed card width (120 or more); 0 uses Items visible.",
+          "valueType": "number",
+          "value": 0,
+          "condition": {
+            "===": [
+              {
+                "var": "tabletMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 1200
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "tabletControls",
+          "label": "Previous / next buttons on tablet",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "tabletMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "tabletIndicator",
+          "label": "Scroll indicator on tablet",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "tabletMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "mobileMode",
+          "label": "Mobile display",
+          "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card.",
+          "valueType": "string",
+          "value": "grid",
+          "options": [
+            {
+              "name": "Grid",
+              "value": "grid"
+            },
+            {
+              "name": "Horizontal scroll",
+              "value": "horizontal-scroll"
+            },
+            {
+              "name": "Carousel (buttons on the cards)",
+              "value": "carousel"
+            }
+          ]
+        },
+        {
+          "component": "number",
+          "name": "mobileColumns",
+          "label": "Mobile columns",
+          "valueType": "number",
+          "value": 1,
+          "condition": {
+            "in": [
+              {
+                "var": "mobileMode"
+              },
+              [
+                "grid",
+                "carousel"
+              ]
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 6
+          }
+        },
+        {
+          "component": "number",
+          "name": "mobileGap",
+          "label": "Mobile gap (px)",
+          "description": "Space between the cards.",
+          "valueType": "number",
+          "value": 16,
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 120
+          }
+        },
+        {
+          "component": "number",
+          "name": "mobileVisible",
+          "label": "Mobile items visible",
+          "description": "Cards in view, e.g. 4.2 shows 4 and a part of the next one.",
+          "valueType": "number",
+          "value": 1.2,
+          "condition": {
+            "===": [
+              {
+                "var": "mobileMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 1,
+            "numberMax": 8
+          }
+        },
+        {
+          "component": "number",
+          "name": "mobileCardWidth",
+          "label": "Mobile card width (px)",
+          "description": "A fixed card width (120 or more); 0 uses Items visible.",
+          "valueType": "number",
+          "value": 0,
+          "condition": {
+            "===": [
+              {
+                "var": "mobileMode"
+              },
+              "horizontal-scroll"
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 1200
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "mobileControls",
+          "label": "Previous / next buttons on mobile",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "mobileMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "mobileIndicator",
+          "label": "Scroll indicator on mobile",
+          "valueType": "boolean",
+          "value": true,
+          "condition": {
+            "===": [
+              {
+                "var": "mobileMode"
+              },
+              "horizontal-scroll"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "equalHeight",
+          "label": "Equal card height",
+          "description": "All rows as tall as the tallest card.",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "component": "boolean",
+          "name": "stretchCards",
+          "label": "Stretch cards to row height",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "loop",
+          "label": "Loop",
+          "description": "Next at the end goes back to the start.",
+          "valueType": "boolean",
+          "value": false,
+          "condition": {
+            "or": [
+              {
+                "===": [
+                  {
+                    "var": "desktopMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "tabletMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "mobileMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "desktopMode"
+                  },
+                  "carousel"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "tabletMode"
+                  },
+                  "carousel"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "mobileMode"
+                  },
+                  "carousel"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "number",
+          "name": "initialIndex",
+          "label": "Initial item index",
+          "description": "The card shown first (0: the first).",
+          "valueType": "number",
+          "value": 0,
+          "condition": {
+            "or": [
+              {
+                "===": [
+                  {
+                    "var": "desktopMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "tabletMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "mobileMode"
+                  },
+                  "horizontal-scroll"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "desktopMode"
+                  },
+                  "carousel"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "tabletMode"
+                  },
+                  "carousel"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "mobileMode"
+                  },
+                  "carousel"
+                ]
+              }
+            ]
+          },
+          "validation": {
+            "numberMin": 0,
+            "numberMax": 200
+          }
+        },
+        {
+          "component": "select",
+          "name": "emptyBehavior",
+          "label": "When there are no items",
+          "description": "Fallback: the List Items of the block (for Child pages and Tagged pages).",
+          "valueType": "string",
+          "value": "message",
+          "options": [
+            {
+              "name": "Hide the list",
+              "value": "hide"
+            },
+            {
+              "name": "Show a message",
+              "value": "message"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "emptyMessage",
+          "label": "Empty message",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "emptyBehavior"
+              },
+              "message"
+            ]
+          }
+        },
+        {
+          "component": "tab",
+          "name": "additionalTab",
+          "label": "Additional"
+        },
+        {
+          "component": "text",
+          "name": "anchorID",
+          "label": "Anchor ID",
+          "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+          "valueType": "string",
+          "valueFormat": "regexp",
+          "validation": {
+            "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+            "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "hideBlock",
+          "label": "Hide block",
+          "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "component": "select",
+          "name": "animationType",
+          "label": "Animation Type",
+          "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "Fade in",
+              "value": "animate-fade-in"
+            },
+            {
+              "name": "Fade up",
+              "value": "animate-fade-up"
+            },
+            {
+              "name": "Fade down",
+              "value": "animate-fade-down"
+            },
+            {
+              "name": "Fade left",
+              "value": "animate-fade-left"
+            },
+            {
+              "name": "Fade right",
+              "value": "animate-fade-right"
+            },
+            {
+              "name": "Slide up",
+              "value": "animate-slide-up"
+            },
+            {
+              "name": "Slide down",
+              "value": "animate-slide-down"
+            },
+            {
+              "name": "Slide left",
+              "value": "animate-slide-left"
+            },
+            {
+              "name": "Slide right",
+              "value": "animate-slide-right"
+            },
+            {
+              "name": "Scale in",
+              "value": "animate-scale-in"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "motionSpeed",
+          "label": "Motion Speed",
+          "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+          "valueType": "string",
+          "value": "",
+          "condition": {
+            "and": [
+              {
+                "!!": {
+                  "var": "classes_animation"
+                }
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  ""
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "Medium",
+              "value": ""
+            },
+            {
+              "name": "Fast",
+              "value": "motion-fast"
+            },
+            {
+              "name": "Slow",
+              "value": "motion-slow"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "animationTrigger",
+          "label": "Animation Trigger",
+          "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+          "valueType": "string",
+          "value": "",
+          "condition": {
+            "and": [
+              {
+                "!!": {
+                  "var": "classes_animation"
+                }
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  ""
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "On Scroll / Viewport Entry",
+              "value": ""
+            },
+            {
+              "name": "On Page Load",
+              "value": "motion-on-load"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "padLeftVal",
+          "label": "Padding left",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "padding-left-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "padding-left-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "padding-left-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "padding-left-300"
+            },
+            {
+              "name": "1rem",
+              "value": "padding-left-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "padding-left-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "padding-left-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "padding-left-700"
+            },
+            {
+              "name": "2rem",
+              "value": "padding-left-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "padding-left-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "padding-left-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "padding-left-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "padding-left-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "padding-left-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "padding-left-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "padding-left-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "padding-left-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "padding-left-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "padding-left-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "padRightVal",
+          "label": "Padding right",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "padding-right-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "padding-right-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "padding-right-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "padding-right-300"
+            },
+            {
+              "name": "1rem",
+              "value": "padding-right-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "padding-right-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "padding-right-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "padding-right-700"
+            },
+            {
+              "name": "2rem",
+              "value": "padding-right-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "padding-right-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "padding-right-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "padding-right-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "padding-right-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "padding-right-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "padding-right-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "padding-right-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "padding-right-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "padding-right-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "padding-right-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "padTopVal",
+          "label": "Padding top",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "padding-top-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "padding-top-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "padding-top-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "padding-top-300"
+            },
+            {
+              "name": "1rem",
+              "value": "padding-top-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "padding-top-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "padding-top-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "padding-top-700"
+            },
+            {
+              "name": "2rem",
+              "value": "padding-top-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "padding-top-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "padding-top-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "padding-top-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "padding-top-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "padding-top-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "padding-top-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "padding-top-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "padding-top-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "padding-top-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "padding-top-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "padBottomVal",
+          "label": "Padding bottom",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "padding-bottom-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "padding-bottom-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "padding-bottom-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "padding-bottom-300"
+            },
+            {
+              "name": "1rem",
+              "value": "padding-bottom-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "padding-bottom-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "padding-bottom-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "padding-bottom-700"
+            },
+            {
+              "name": "2rem",
+              "value": "padding-bottom-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "padding-bottom-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "padding-bottom-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "padding-bottom-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "padding-bottom-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "padding-bottom-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "padding-bottom-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "padding-bottom-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "padding-bottom-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "padding-bottom-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "padding-bottom-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "marLeftVal",
+          "label": "Margin left",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "margin-left-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "margin-left-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "margin-left-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "margin-left-300"
+            },
+            {
+              "name": "1rem",
+              "value": "margin-left-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "margin-left-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "margin-left-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "margin-left-700"
+            },
+            {
+              "name": "2rem",
+              "value": "margin-left-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "margin-left-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "margin-left-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "margin-left-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "margin-left-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "margin-left-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "margin-left-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "margin-left-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "margin-left-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "margin-left-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "margin-left-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "marRightVal",
+          "label": "Margin right",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "margin-right-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "margin-right-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "margin-right-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "margin-right-300"
+            },
+            {
+              "name": "1rem",
+              "value": "margin-right-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "margin-right-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "margin-right-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "margin-right-700"
+            },
+            {
+              "name": "2rem",
+              "value": "margin-right-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "margin-right-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "margin-right-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "margin-right-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "margin-right-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "margin-right-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "margin-right-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "margin-right-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "margin-right-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "margin-right-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "margin-right-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "marTopVal",
+          "label": "Margin top",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "margin-top-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "margin-top-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "margin-top-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "margin-top-300"
+            },
+            {
+              "name": "1rem",
+              "value": "margin-top-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "margin-top-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "margin-top-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "margin-top-700"
+            },
+            {
+              "name": "2rem",
+              "value": "margin-top-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "margin-top-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "margin-top-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "margin-top-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "margin-top-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "margin-top-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "margin-top-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "margin-top-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "margin-top-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "margin-top-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "margin-top-6000"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "marBottomVal",
+          "label": "Margin bottom",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "0rem",
+              "value": "margin-bottom-0"
+            },
+            {
+              "name": "0.25rem",
+              "value": "margin-bottom-100"
+            },
+            {
+              "name": "0.5rem",
+              "value": "margin-bottom-200"
+            },
+            {
+              "name": "0.75rem",
+              "value": "margin-bottom-300"
+            },
+            {
+              "name": "1rem",
+              "value": "margin-bottom-400"
+            },
+            {
+              "name": "1.25rem",
+              "value": "margin-bottom-500"
+            },
+            {
+              "name": "1.5rem",
+              "value": "margin-bottom-600"
+            },
+            {
+              "name": "1.75rem",
+              "value": "margin-bottom-700"
+            },
+            {
+              "name": "2rem",
+              "value": "margin-bottom-800"
+            },
+            {
+              "name": "2.25rem",
+              "value": "margin-bottom-900"
+            },
+            {
+              "name": "2.5rem",
+              "value": "margin-bottom-1000"
+            },
+            {
+              "name": "3rem",
+              "value": "margin-bottom-1200"
+            },
+            {
+              "name": "4rem",
+              "value": "margin-bottom-1600"
+            },
+            {
+              "name": "5rem",
+              "value": "margin-bottom-2000"
+            },
+            {
+              "name": "6rem",
+              "value": "margin-bottom-2400"
+            },
+            {
+              "name": "7.5rem",
+              "value": "margin-bottom-3000"
+            },
+            {
+              "name": "10rem",
+              "value": "margin-bottom-4000"
+            },
+            {
+              "name": "12.5rem",
+              "value": "margin-bottom-5000"
+            },
+            {
+              "name": "15rem",
+              "value": "margin-bottom-6000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "list-item",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "linkTab",
+          "label": "Link"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link",
+          "description": "A page of the site or https://…; empty: the card isn't linked.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "linkText",
+          "label": "Link text",
+          "description": "The title when the card has none.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "ctaLabel",
+          "label": "Call to action label",
+          "description": "Shows a call to action (the card's one link); empty: the title is the link.",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "newTab",
+          "label": "Open in a new tab",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "As the block",
+              "value": ""
+            },
+            {
+              "name": "Yes",
+              "value": "true"
+            },
+            {
+              "name": "No",
+              "value": "false"
+            }
+          ]
+        },
+        {
+          "component": "aem-content",
+          "name": "cta1",
+          "label": "CTA 1 Link",
+          "description": "A button at the bottom of the card, e.g. Find out more; empty: no button.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "cta1Text",
+          "label": "CTA 1 Title",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "cta1Style",
+          "label": "CTA 1 Style",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Secondary Button",
+              "value": ""
+            },
+            {
+              "name": "Secondary Button (no arrow)",
+              "value": "secondary-no-arrow"
+            },
+            {
+              "name": "Primary Button",
+              "value": "primary"
+            },
+            {
+              "name": "Primary Button (no arrow)",
+              "value": "primary-no-arrow"
+            },
+            {
+              "name": "Text link",
+              "value": "tertiary"
+            },
+            {
+              "name": "Download",
+              "value": "download"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cta1Target",
+          "label": "CTA 1 Open in a new tab",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Open in New Window",
+              "value": "new-window"
+            }
+          ]
+        },
+        {
+          "component": "aem-content",
+          "name": "cta2",
+          "label": "CTA 2 Link",
+          "description": "A second button, below CTA 1, e.g. Our Partners; empty: no button.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "cta2Text",
+          "label": "CTA 2 Title",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "cta2Style",
+          "label": "CTA 2 Style",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Secondary Button",
+              "value": ""
+            },
+            {
+              "name": "Secondary Button (no arrow)",
+              "value": "secondary-no-arrow"
+            },
+            {
+              "name": "Primary Button",
+              "value": "primary"
+            },
+            {
+              "name": "Primary Button (no arrow)",
+              "value": "primary-no-arrow"
+            },
+            {
+              "name": "Text link",
+              "value": "tertiary"
+            },
+            {
+              "name": "Download",
+              "value": "download"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "cta2Target",
+          "label": "CTA 2 Open in a new tab",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Open in New Window",
+              "value": "new-window"
+            }
+          ]
+        },
+        {
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+        {
+          "component": "text",
+          "name": "headline",
+          "label": "Title",
+          "description": "Overrides the page title.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "summary",
+          "label": "Description",
+          "description": "Overrides the page description.",
+          "valueType": "string"
+        },
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Image",
+          "description": "Overrides the page image.",
+          "valueType": "string",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "name": "imageAlt",
+          "label": "Image alt text",
+          "description": "Empty: the image is decorative.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "eyebrow",
+          "label": "Eyebrow",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-tag",
+          "name": "tags",
+          "label": "Tags",
+          "description": "Overrides the page tags.",
+          "valueType": "string",
+          "multi": true
+        },
+        {
+          "component": "text",
+          "name": "subtitle",
+          "label": "Label",
+          "description": "Statistic cards: the label above the description.",
+          "valueType": "string"
+        },
+        {
+          "component": "tab",
+          "name": "displayTab",
+          "label": "Display"
+        },
+        {
+          "component": "select",
+          "name": "kind",
+          "label": "Card style",
+          "description": "As the list: the list's Card style; with Mixed (by page), the linked page's card-style metadata, else automatic. A style here wins over both.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "As the list",
+              "value": ""
+            },
+            {
+              "name": "Image card",
+              "value": "image"
+            },
+            {
+              "name": "Half image",
+              "value": "half-image"
+            },
+            {
+              "name": "Panel",
+              "value": "panel"
+            },
+            {
+              "name": "Report",
+              "value": "report"
+            },
+            {
+              "name": "Statistic",
+              "value": "stat"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "theme",
+          "label": "Card colour",
+          "description": "Panel, report and statistic cards (image cards keep their image); overrides the List's Card colour and the page's card-theme metadata.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default for the style",
+              "value": ""
+            },
+            {
+              "name": "Monochrome/Grey",
+              "value": "surfaceCanvas"
+            },
+            {
+              "name": "Monochrome White",
+              "value": "surfacePanel"
+            },
+            {
+              "name": "White (40% Op)",
+              "value": "sufaceFooterPill"
+            },
+            {
+              "name": "White (80% Op)",
+              "value": "surfaceHomeImageOverlay"
+            },
+            {
+              "name": "Light Grayish Blue",
+              "value": "surfacePresentation"
+            },
+            {
+              "name": "Monochrome Black",
+              "value": "surfaceCareerPhoto"
+            },
+            {
+              "name": "Blue 950",
+              "value": "darkSurfaceCanvas"
+            },
+            {
+              "name": "White (26% Op)",
+              "value": "darkSufaceFooterPill"
+            },
+            {
+              "name": "Raisin Black (80% Op)",
+              "value": "darkSurfaceHomeImageOverlay"
+            },
+            {
+              "name": "Very Dark Desaturated Blue",
+              "value": "darkSurfacePresentation"
+            },
+            {
+              "name": "Monochrome/Grey 900",
+              "value": "darkSurfaceCareerPhoto"
+            },
+            {
+              "name": "Grey gradient",
+              "value": "gradient"
+            },
+            {
+              "name": "Image background",
+              "value": "image"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "analyticsLabel",
+          "label": "Analytics label",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "ariaLabel",
+          "label": "Accessibility label",
+          "description": "The link name for screen readers, e.g. Read the TwinX case study.",
+          "valueType": "string"
+        },
+        {
+          "component": "boolean",
+          "name": "titleHidden",
+          "label": "Hide Title",
+          "description": "Hides the title on the card; it stays for screen readers and in the heading outline, and names the card's link. A linked card keeps one visible link: with Show Action Label off, the title stays visible as the link.",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "component": "boolean",
+          "name": "showDescription",
+          "label": "Show Description",
+          "description": "Off: no description on this card (neither this item's nor its page's).",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showImage",
+          "label": "Show Image",
+          "description": "Off: no image on this card (neither this item's nor its page's).",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showEyebrow",
+          "label": "Show Eyebrow",
+          "description": "Off: no eyebrow on this card (the tags or content type take its place, as without an eyebrow).",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showLabel",
+          "label": "Show Label",
+          "description": "Off: no Label on this card (statistic cards show the Label above the description).",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "name": "showActionLabel",
+          "label": "Show Action Label",
+          "description": "On (default): the card shows its call to action (the Call to action label, else the card style's default, e.g. Explore on panels). Off: no call to action, no action element and no default label; the title is the card's link. Only this card follows it.",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "component": "select",
+          "name": "titleSize",
+          "label": "Title size",
+          "description": "The card title's font size: the site's heading sizes (larger from the tablet up); the heading level stays as it is. Default: the card style's size.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            },
+            {
+              "name": "Display 1",
+              "value": "display1"
+            },
+            {
+              "name": "Display 2",
+              "value": "display2"
+            },
+            {
+              "name": "Display 3",
+              "value": "display3"
+            },
+            {
+              "name": "Body 1",
+              "value": "body1"
+            },
+            {
+              "name": "Body 2",
+              "value": "body2"
+            },
+            {
+              "name": "Body 3",
+              "value": "body3"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "titleColor",
+          "label": "Title colour",
+          "description": "Default: the card style's colour. Choose one with enough contrast on the card colour.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Monochrome Black",
+              "value": "textPrimary"
+            },
+            {
+              "name": "Monochrome/Grey 600",
+              "value": "textSecondary"
+            },
+            {
+              "name": "Blue 950",
+              "value": "textHeroAccent"
+            },
+            {
+              "name": "Blue 600",
+              "value": "textTestimonialQuote"
+            },
+            {
+              "name": "Monochrome/Grey 700",
+              "value": "textSectionSupporting"
+            },
+            {
+              "name": "Monochrome White",
+              "value": "darkTextPrimary"
+            },
+            {
+              "name": "Monochrome/Grey 200",
+              "value": "darkTextSecondary"
+            },
+            {
+              "name": "Blue 200",
+              "value": "darkTextHeroAccent"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "descriptionColor",
+          "label": "Description colour",
+          "description": "For dark card colours. Default: the card style's colour.",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Monochrome Black",
+              "value": "textPrimary"
+            },
+            {
+              "name": "Monochrome/Grey 600",
+              "value": "textSecondary"
+            },
+            {
+              "name": "Blue 950",
+              "value": "textHeroAccent"
+            },
+            {
+              "name": "Blue 600",
+              "value": "textTestimonialQuote"
+            },
+            {
+              "name": "Monochrome/Grey 700",
+              "value": "textSectionSupporting"
+            },
+            {
+              "name": "Monochrome White",
+              "value": "darkTextPrimary"
+            },
+            {
+              "name": "Monochrome/Grey 200",
+              "value": "darkTextSecondary"
+            },
+            {
+              "name": "Blue 200",
+              "value": "darkTextHeroAccent"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "hoverEffect",
+          "label": "Card hover effect",
+          "description": "Panel cards only. Empty (default): the List's Card hover effect. None or Reveal on hover: this card only, whatever the List's.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Use the list's setting",
+              "value": ""
+            },
+            {
+              "name": "None",
+              "value": "none"
+            },
+            {
+              "name": "Reveal on hover",
+              "value": "reveal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "list",
+      "components": [
+        "list-item"
+      ]
+    }
+  ]
+}
