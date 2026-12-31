@@ -11,7 +11,7 @@
               "name": "CTA Button",
               "model": "cta-button",
               "key-value": true,
-              "linkTarget": "",
+              "linkTarget": "default",
               "linkView": "button",
               "linkStyle": "primary",
               "linkIcon": "arrow-right",
@@ -58,12 +58,12 @@
           "valueType": "string",
           "name": "linkTarget",
           "label": "Button Type",
-          "description": "Same window, a new window, or a modal over the page (Modal: a page of this site).",
-          "value": "",
+          "description": "Default: opens in the same window. New Window, or Modal: opens over the page (a page of this site).",
+          "value": "default",
           "options": [
             {
-              "name": "Same window",
-              "value": ""
+              "name": "Default",
+              "value": "default"
             },
             {
               "name": "New Window",

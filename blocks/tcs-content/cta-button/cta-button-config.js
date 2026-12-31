@@ -5,7 +5,8 @@
  * carry new window / modal.
  */
 
-export const TARGETS = ['', 'newWindow', 'modal'];
+// default: the same window ('' from buttons authored before is the same)
+export const TARGETS = ['default', 'newWindow', 'modal'];
 export const VIEWS = ['button', 'icon', 'link'];
 export const STYLES = ['primary', 'secondary', 'tertiary'];
 export const ICONS = ['arrow-right', 'chevron-right', 'chevron-down', 'search'];
@@ -14,7 +15,7 @@ export const ALIGNMENTS = ['left', 'center', 'right'];
 export const DECORATIONS = ['', 'underline', 'none'];
 
 export const DEFAULTS = Object.freeze({
-  linkTarget: '',
+  linkTarget: 'default',
   linkView: 'button',
   linkStyle: 'primary',
   linkIcon: 'arrow-right',
@@ -32,13 +33,14 @@ const OPTIONS = {
 };
 
 // normalised row keys (lower case, letters and digits) to setting names;
-// buttonType / buttonView / buttonStyle are the spreadsheet's alternative names
+// buttonType / buttonView / buttonStyle and linkType are the spreadsheet's names
 const KEYS = {
   link: 'link',
   linktext: 'linkText',
   linktitle: 'linkTitle',
   linktarget: 'linkTarget',
   buttontype: 'linkTarget',
+  linktype: 'linkTarget',
   linkview: 'linkView',
   buttonview: 'linkView',
   linkstyle: 'linkStyle',

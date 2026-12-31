@@ -160,7 +160,7 @@
                   "name": "CTA Button",
                   "model": "cta-button",
                   "key-value": true,
-                  "linkTarget": "",
+                  "linkTarget": "default",
                   "linkView": "button",
                   "linkStyle": "primary",
                   "linkIcon": "arrow-right",

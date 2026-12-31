@@ -33,7 +33,9 @@ describe('model', () => {
     assert.equal(field('linkAlignment').value, 'left');
     assert.deepEqual(field('linkStyle').condition, { '!==': [{ var: 'linkView' }, 'link'] });
     assert.deepEqual(field('linkIcon').condition, { '===': [{ var: 'linkView' }, 'icon'] });
-    assert.deepEqual(field('linkTarget').options.map((option) => option.value), ['', 'newWindow', 'modal']);
+    assert.deepEqual(field('linkTarget').options.map((option) => option.value), ['default', 'newWindow', 'modal']);
+    assert.equal(field('linkTarget').value, 'default');
+    assert.equal(field('linkTarget').options[0].name, 'Default');
   });
 
   it('replaces Proxy Button in the section and Columns Container menus', () => {
@@ -52,6 +54,7 @@ describe('settings', () => {
   it('row keys match whatever the case, and the spreadsheet names', () => {
     assert.equal(settingOf('Link Text'), 'linkText');
     assert.equal(settingOf('buttonType'), 'linkTarget');
+    assert.equal(settingOf('linkType'), 'linkTarget');
     assert.equal(settingOf('buttonView'), 'linkView');
     assert.equal(settingOf('classes_anchor'), undefined);
   });
@@ -62,6 +65,8 @@ describe('settings', () => {
 
   it('options match without case or separators; unknown ones fall back with a warning', () => {
     assert.equal(normalizeConfig({ linkTarget: 'New Window' }).config.linkTarget, 'newWindow');
+    assert.equal(normalizeConfig({ linkTarget: '' }).config.linkTarget, 'default');
+    assert.equal(normalizeConfig({ linkTarget: 'Default' }).config.linkTarget, 'default');
     assert.equal(normalizeConfig({ linkIcon: 'Chevron Down' }).config.linkIcon, 'chevron-down');
     const { config, warnings } = normalizeConfig({ linkView: 'banner', linkStyle: 'loud' });
     assert.equal(config.linkView, 'button');

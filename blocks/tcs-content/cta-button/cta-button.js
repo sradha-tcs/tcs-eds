@@ -10,7 +10,7 @@ import {
  * content button can only carry the link, text, title and bold / italic.
  *
  * Content contract (key-value rows): link (an <a>, with linkText and linkTitle
- * collapsed into it, or plain rows), linkTarget ("" / newWindow / modal),
+ * collapsed into it, or plain rows), linkTarget (default / newWindow / modal),
  * linkView, linkStyle, linkIcon, linkAlignment, textDecoration. Runs once per
  * element (data-cta-button-ready). The authored <a> is kept, so its href stays
  * in the delivered HTML.
