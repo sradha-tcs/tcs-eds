@@ -146,6 +146,69 @@
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js": {
+      "summary": "Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "none (no visible output); holds the accessible names",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-journey.js": {
+      "summary": "Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous; runs once per animation frame",
+        "tests": "`test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-tone.js": {
+      "summary": "Pure colour rules: whether the page behind a floating search bar is light or dark (luminance below 0.179, opacity at least 0.5, media covering at least half). No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "keeps the floating bar readable on dark backgrounds (1.4.3, 1.4.11)",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-content/conversation-canvas/canvas-tone.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-search.js": {
+      "summary": "The Canvas search form: a native `form role=\"search\"` with a labelled search field, an optional voice button and the submit button, plus a status message.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "labelled field and buttons, `role=\"status\"` messages, `aria-pressed` voice button left out when the browser has no speech recognition",
+        "performance": "small and synchronous; speech recognition starts only on click",
+        "tests": "none (DOM; checked manually on the local preview)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js": {
+      "summary": "The Canvas site menu: a `nav` built from the query index, with disclosure buttons for the sub-pages.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "named `nav`, disclosure buttons with `aria-expanded`/`aria-controls`, `aria-current` on the current page, Esc closes a sub-panel and returns focus",
+        "performance": "the query index is fetched once, when the menu first opens (Primary: when decorated)",
+        "tests": "none (DOM; the tree rules are tested in canvas-config)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js": {
+      "summary": "Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion",
+        "performance": "one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame`",
+        "tests": "none (DOM; the rules are tested in canvas-journey and canvas-tone)"
+      }
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js": {
+      "summary": "Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions.",
+      "defaults": {
+        "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list",
+        "performance": "small and synchronous; no requests until the menu opens",
+        "tests": "none (DOM; checked manually on the local preview)"
+      }
     }
   },
   "functions": {
@@ -960,6 +1023,268 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#normalizeKey": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#parseMenuDepth": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#isSafeUrl": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#toSitePath": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#pageLink": {
+      "stage": "menu building and the search page link",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#childrenOf": {
+      "stage": "menu building (`buildMenuTree`, `defaultMenuRoot`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#defaultMenuRoot": {
+      "stage": "first menu open (`fillMenu`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#menuTitle": {
+      "stage": "menu building (`buildMenuTree`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#buildMenuTree": {
+      "stage": "first menu open (`fillMenu`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#actionStyle": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-journey.js#assignRoles": {
+      "stage": "each `registerCanvas()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-journey.js#dockTargets": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-journey.js#resolveJourney": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-tone.js#parseColor": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-tone.js#luminance": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-tone.js#toneOf": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-tone.js#toneAt": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-search.js#createIcon": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (returns a new element)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-search.js#buttonIcon": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "sets `alt=\"\"` and a class on the authored image"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-search.js#setUpVoice": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "click listener; on click starts speech recognition and writes the result into the field"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-search.js#buildSearchForm": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "submit listener; dispatches the cancelable `conversation-canvas:search` event",
+      "example": "buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#fetchQueryIndex": {
+      "stage": "first menu open",
+      "sideEffects": "fetches `/query-index.json` (paged, 500 rows), cached for the page; `[]` on failure"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuLink": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new link)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#subPageList": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new list)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#containsPath": {
+      "stage": "first menu open",
+      "sideEffects": "none (pure)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#closeSubPages": {
+      "stage": "menu interaction (open another item, Esc, menu close)",
+      "sideEffects": "sets `aria-expanded=\"false\"` and hides the open sub-panels"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuItem": {
+      "stage": "first menu open",
+      "sideEffects": "click listener on the disclosure button"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#fillMenu": {
+      "stage": "first menu open (Primary: when decorated)",
+      "sideEffects": "fetches the query index; fills the `nav`"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#createMenu": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "Esc key listener on the `nav`"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#isShown": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#placement": {
+      "stage": "each `registerCanvas()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "Object (`{ primary, inHeader, inFooter, inFirstSection }`)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#updateRoles": {
+      "stage": "each `registerCanvas()`",
+      "sideEffects": "sets `data-canvas-role` on each block"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#measureCanvases": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#footerTop": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout)",
+      "returns": "number (page px) or null"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#pageToneAt": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout and computed styles)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#setFloating": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "toggles `.conversation-canvas-floating`; sets the slot `min-block-size`"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#glide": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "a 380 ms Web Animations transform on the row (skipped with reduced motion)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#restsAtWindow": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#update": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "classes, `inert` and `data-canvas-at-window` on the blocks; `data-background` on the floating row; `data-canvas-journey-state` and `--conversation-canvas-lift` on `<html>`"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#scheduleUpdate": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "one `requestAnimationFrame` at a time"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#listenOnce": {
+      "stage": "first `registerCanvas()`",
+      "sideEffects": "scroll, resize, ResizeObserver and `header:menu` listeners, added once"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#trackFocus": {
+      "stage": "each `registerCanvas()`",
+      "sideEffects": "focusin and focusout listeners on the row"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#registerCanvas": {
+      "stage": "end of `decorate()` (not in Universal Editor, nor when hidden)",
+      "sideEffects": "adds the Canvas to the page list and schedules an update",
+      "example": "registerCanvas({ block, row, slot, primary: false, floats: true })"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#nextId": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "increments the module id counter",
+      "returns": "string (e.g. `'conversation-canvas-1'`)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#textOf": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)",
+      "returns": "string"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#hrefOf": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "string"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#readRows": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (reads the DOM)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#imageOf": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "may create a lazy `img`"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#imgOf": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (pure)",
+      "returns": "HTMLImageElement or undefined"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildBackground": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "moves the authored image; sets `alt=\"\"`"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildIntro": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "moves the authored cells and their Universal Editor instrumentation"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildSearch": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (returns the form)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildMenu": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "toggle click, Esc and outside-click listeners; fills the menu on first open"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildRow": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (returns the row)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildAction": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "moves the authored link and its Universal Editor instrumentation"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildEditorHint": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (Universal Editor only)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildActions": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "moves the item rows (at most 5)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#joinsJourney": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "none (reads metadata and classes)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#decoratePanel": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "replaces the block content; registers the row with the journey"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#decoratePrimary": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "replaces the block content; registers the dock with the journey"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#setConversationCanvasFilters": {
+      "stage": "any time after `decorate()` (e.g. a personalisation script)",
+      "sideEffects": "replaces the suggestions; shows or hides the list",
+      "example": "setConversationCanvasFilters(block, ['Careers', { label: 'Investors', href: '/us/en/home/investors' }])"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#decorate": {
+      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
+      "sideEffects": "replaces the block content",
+      "example": "called by `loadBlock()`; not called directly"
     }
   }
 }

@@ -208,6 +208,22 @@
       "crawlability": "In the initial HTML as the authored block; the `<hr>` is added client-side.",
       "lifecycle": "lazy: `loadBlock()` → `decorate()`; animation on view (IntersectionObserver)",
       "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
+    },
+    "conversation-canvas": {
+      "classification": "static (class 1, `repository-boundaries.md`); AI answers later come from an Edge Function through the `conversation-canvas:search` event or the Search page",
+      "edgeFunctions": "none in this round (answers: planned, in `tcs-edge-function`)",
+      "purpose": "An \"ask us\" block: title, search bar and quick actions. Styles Default, Secondary (suggestions list) and Primary (sticky dock with the site menu). The search bar floats at the bottom of the window and docks on the next Canvas (floating journey).",
+      "accessibility": "Search landmark with a labelled field, named icon buttons, disclosure menu (`aria-expanded`, Escape returns focus), messages in a `role=\"status\"` region, glow only while hovered or focused, reduced motion respected.",
+      "limitations": "Desktop (from 1200px) done; tablet and mobile tuning is the next step. The site menu reads `/query-index.json`, which AEM author doesn't have (\"No pages found\" in Universal Editor). The journey doesn't run in Universal Editor.",
+      "related": [
+        "header",
+        "footer",
+        "columns-container"
+      ],
+      "example": "Add > Conversation Canvas; set the Title and the Search bar, then add Conversation Canvas Buttons as quick actions.",
+      "crawlability": "Title, text and quick-action links are in the initial HTML (key-value rows); the search form, site menu and journey are added client-side.",
+      "lifecycle": "lazy: `loadBlock()` → `decorate()`; the journey runs on scroll and resize (`canvas-controller.js`)",
+      "decorators": "Reads key-value rows itself (keeps the cells' elements and Universal Editor attributes); `moveInstrumentation()` for moved items and fields."
     }
   }
 }

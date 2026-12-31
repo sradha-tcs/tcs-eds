@@ -116,6 +116,10 @@
   --careers-photo-backing: var(--color-black); /* Figma: Surface/Careers photo backing */
   --prompt-bar-close-icon-color: var(--color-white); /* Figma: Prompt bar/Close icon */
   --prompt-bar-microphone-icon-color: var(--color-grey-600); /* Figma: Prompt bar/Microphone icon */
+  --prompt-bar-ring-color: rgb(70 115 219 / 18%); /* [extension] Figma Prompt input (node 8191:19646) ring; no variable */
+  --canvas-glow-blue: #0076df; /* [extension] Conversation Canvas glow (block specification); no Figma variable */
+  --canvas-glow-yellow: rgb(245 166 35 / 30%); /* [extension] Conversation Canvas glow, #F5A623 at 30% (block specification) */
+  --canvas-pill-hover-grey: #b2b2b2; /* [extension] Conversation Canvas "Grey" pill hover (block specification) */
 
   /* =======================================================================
      03. Typography Primitives [Figma: Typography Primitives 8996:17477]
@@ -983,6 +987,7 @@ button.button.tertiary:disabled {
 @media (width >= 75rem) {
   :root {
     --font-size-display-1: var(--font-size-scale-17);
+    --letter-spacing-display-1: -0.12rem; /* -1.92px; Figma: Display/Display 1/Letter spacing, mode Desktop */
     --font-size-display-2: var(--font-size-scale-15);
     --font-size-display-3: var(--font-size-scale-12);
     --font-size-heading-1: var(--font-size-scale-12);
@@ -999,6 +1004,7 @@ button.button.tertiary:disabled {
     --spacing-small: var(--space-600);
     --footer-top-inset: 7.5rem; /* 120px */
     --footer-heading-gap: 5rem; /* 80px */
+    --footer-prompt-max-width: 42.1875rem; /* 675px; Figma: Footer/Prompt max width, mode Desktop */
     --columns-2-min-width: 30rem; /* 480px */
     --columns-3-min-width: 18.75rem; /* 300px */
     --carousel-gap: var(--space-600);

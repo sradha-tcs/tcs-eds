@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "conversation-canvas"
       ]
     },
     "columns-container": {
@@ -68,7 +69,15 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "conversation-canvas"
+      ]
+    },
+    "conversation-canvas": {
+      "description": "Conversation Canvas (blocks/tcs-content/conversation-canvas): its quick action buttons. Filter defined in _conversation-canvas.json.",
+      "definition": "conversation-canvas",
+      "components": [
+        "conversation-canvas-button"
       ]
     }
   },

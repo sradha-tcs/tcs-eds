@@ -1,0 +1,191 @@
+/*
+ * Conversation Canvas: settings, texts and the rules that need no page (pure functions).
+ * Kept apart from the DOM code so they can be unit tested in Node
+ * (test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs).
+ */
+
+/** The Canvas Styles (block classes). Default has no class. */
+export const STYLES = Object.freeze({ PRIMARY: 'primary', SECONDARY: 'secondary' });
+
+/** The most quick actions shown below the search bar. */
+export const MAX_ACTIONS = 5;
+
+/** From this many sub-pages a sub-page panel shows two balanced columns. */
+export const TWO_COLUMNS_FROM = 6;
+
+/** Menu depth: the field's default and the allowed range. */
+export const MENU_DEPTH = Object.freeze({ DEFAULT: 1, MIN: 1, MAX: 3 });
+
+/** Values of the Conversation Canvas Button fields. */
+export const BUTTON_VIEWS = ['button', 'icon', 'link'];
+export const BUTTON_TYPES = ['primary', 'secondary', 'tertiary'];
+export const BUTTON_ICONS = ['arrow-right', 'chevron-right', 'chevron-down', 'search'];
+
+/** Texts for screen readers and messages. Authors can change some in the dialog. */
+export const LABELS = Object.freeze({
+  searchPlaceholder: 'Ask us a question',
+  searchButton: 'Submit',
+  voiceButton: 'Search by voice',
+  voiceListening: 'Listening… speak now.',
+  voiceFailed: 'Voice search didn’t work. Please type your question.',
+  emptyQuestion: 'Please type a question first.',
+  searchUnavailable: 'Search isn’t available yet.',
+  menuOpen: 'Open the site menu',
+  menuClose: 'Close the site menu',
+  menuName: 'Site menu',
+  menuEmpty: 'No pages found.',
+  suggestions: 'Suggestions',
+  quickActions: 'Quick actions',
+  editorHint: 'Add a link to this button',
+  subPages: (title) => `${title}: sub-pages`,
+  overview: (title) => `${title} overview`,
+});
+
+/** The site folder at the start of an AEM author page path: `/content/<site>` (not the DAM). */
+const AUTHOR_SITE_FOLDER = /^\/content\/(?!dam\/)[^/]+(?=\/|$)/;
+
+/**
+ * A field name as the block's rows show it, made comparable:
+ * "menuRootPath", "menu-root-path" and "Menu Root Path" all become "menurootpath".
+ * @param {string} name
+ * @returns {string}
+ */
+export function normalizeKey(name) {
+  return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * The Menu depth field as a whole number from 1 to 3 (1 when empty or not a number).
+ * @param {string|number} value
+ * @returns {number}
+ */
+export function parseMenuDepth(value) {
+  const depth = Number.parseInt(value, 10);
+  if (Number.isNaN(depth)) return MENU_DEPTH.DEFAULT;
+  return Math.min(MENU_DEPTH.MAX, Math.max(MENU_DEPTH.MIN, depth));
+}
+
+/**
+ * True for links that are safe to open: http(s), mailto, tel and relative links.
+ * Rejects javascript:, data: and any other scheme.
+ * @param {string} value A URL or path
+ * @returns {boolean}
+ */
+export function isSafeUrl(value) {
+  const url = String(value || '').trim();
+  if (!url) return false;
+  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url);
+  if (scheme) return ['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase());
+  return true;
+}
+
+/**
+ * The published path of a page. On AEM author (Universal Editor) page paths start with the
+ * site folder and end with `.html`: `/content/tcs-eds/us/en/home.html` becomes `/us/en/home`.
+ * @param {string} path A page path from the address bar or an authored link
+ * @returns {string} The published path, or '' for an empty path
+ */
+export function toSitePath(path) {
+  const value = String(path || '').trim();
+  if (!value) return '';
+  const withoutSiteFolder = value.replace(AUTHOR_SITE_FOLDER, '');
+  return withoutSiteFolder.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+}
+
+/**
+ * A link to a published page that works where the visitor is. On AEM author (the current
+ * page is below `/content/<site>` and ends with `.html`) it is the author page;
+ * on the published site it is the path itself.
+ * @param {string} path A published page path, e.g. `/us/en/careers`
+ * @param {string} currentPath The path of the current page (window.location.pathname)
+ * @returns {string}
+ */
+export function pageLink(path, currentPath) {
+  const current = String(currentPath || '');
+  const siteFolder = current.endsWith('.html') && AUTHOR_SITE_FOLDER.exec(current)?.[0];
+  if (!siteFolder || !path.startsWith('/')) return path;
+  return path === '/' ? `${siteFolder}.html` : `${siteFolder}${path}.html`;
+}
+
+/**
+ * The direct sub-pages of a path, from a list of page paths.
+ * @param {string[]} paths Published page paths
+ * @param {string} parent A published path
+ * @returns {string[]}
+ */
+function childrenOf(paths, parent) {
+  const prefix = parent === '/' ? '/' : `${parent}/`;
+  return paths.filter((path) => path.startsWith(prefix)
+    && path !== parent
+    && !path.slice(prefix.length).includes('/'));
+}
+
+/**
+ * The page the menu lists when Menu root path is empty: start at the top folder of the
+ * current page and step down while a level has only one page (e.g. /us → /us/en →
+ * /us/en/home), so the menu starts at the first level with a choice.
+ * @param {string[]} paths Published page paths of the site
+ * @param {string} currentPath The published path of the current page
+ * @returns {string}
+ */
+export function defaultMenuRoot(paths, currentPath) {
+  const [topFolder] = String(currentPath || '').split('/').filter(Boolean);
+  let root = topFolder ? `/${topFolder}` : '/';
+  let children = childrenOf(paths, root);
+  while (children.length === 1) {
+    [root] = children;
+    children = childrenOf(paths, root);
+  }
+  return root;
+}
+
+/**
+ * A page's menu title: the index title, else its last path segment written out
+ * ("what-we-do" → "What we do").
+ * @param {{ path: string, title?: string }} page
+ * @returns {string}
+ */
+export function menuTitle({ path, title }) {
+  const text = String(title || '').trim();
+  if (text) return text;
+  const words = path.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') || '';
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/**
+ * The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth`
+ * levels. Pages the index marks as `noindex` and the header/footer fragment pages are left out.
+ * @param {Array<{ path: string, title?: string, robots?: string }>} rows Query index rows
+ * @param {string} root Published path of the root page
+ * @param {number} depth Levels to list (1 to 3)
+ * @returns {Array<{ path: string, title: string, children: Array }>}
+ */
+export function buildMenuTree(rows, root, depth) {
+  const pages = rows.filter((row) => typeof row.path === 'string'
+    && !String(row.robots || '').includes('noindex')
+    && !row.path.startsWith('/references/'));
+  const paths = pages.map((page) => page.path);
+  const byPath = new Map(pages.map((page) => [page.path, page]));
+
+  const branch = (parent, level) => childrenOf(paths, parent).map((path) => ({
+    path,
+    title: menuTitle(byPath.get(path)),
+    children: level < depth ? branch(path, level + 1) : [],
+  }));
+  return branch(root, 1);
+}
+
+/**
+ * How one quick action looks, from the values of its cells (Views, Type, Icon) and the
+ * link's formatting. Defaults: Button, Primary; bold = Primary, italic = Secondary.
+ * @param {string[]} values The lower-case texts of the item's other cells
+ * @param {'strong'|'em'|''} formatting How the authored link is formatted
+ * @returns {{ view: string, type: string, icon: string }}
+ */
+export function actionStyle(values, formatting = '') {
+  const formatted = { strong: 'primary', em: 'secondary' }[formatting];
+  const view = values.find((value) => BUTTON_VIEWS.includes(value)) || 'button';
+  const type = values.find((value) => BUTTON_TYPES.includes(value)) || formatted || 'primary';
+  const icon = values.find((value) => BUTTON_ICONS.includes(value)) || BUTTON_ICONS[0];
+  return { view, type, icon };
+}

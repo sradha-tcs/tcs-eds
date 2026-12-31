@@ -22,15 +22,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | fe2b98b 2026-12-31 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | fe2b98b 2026-12-31 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | fe2b98b 2026-12-31 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -83,7 +84,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `conversation-canvas` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -94,7 +95,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -167,6 +168,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## conversation-canvas
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Conversation Canvas (`conversation-canvas`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/conversation-canvas/`; model file `blocks/tcs-content/conversation-canvas/_conversation-canvas.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`); AI answers later come from an Edge Function through the `conversation-canvas:search` event or the Search page |
+| 6 | Business purpose | An "ask us" block: title, search bar and quick actions. Styles Default, Secondary (suggestions list) and Primary (sticky dock with the site menu). The search bar floats at the bottom of the window and docks on the next Canvas (floating journey). |
+| 7 | Authoring properties | model `conversation-canvas` (tabs: Content, Additional properties): `classes`, select, "Canvas Style", options `(empty)` / `primary` / `secondary`, default `""`; `classes_journey`, select, "Floating journey", options `(empty)` / `nofloat`, default `""`, conditional; `classes_actions`, select, "Quick actions", options `(empty)` / `action-pills` / `action-buttons`, default `""`, conditional; `classes_glow`, select, "Glow", options `(empty)` / `glow-long-and-soft` / `glow-short-and-sharp` / `glow-four-lobes` / `glow-fat-head-comet` / `glow-wide-halo` / `glow-slow-breathing` / `glow-blue-only`, default `""`; `classes_pillhover`, select, "Pill hover", options `(empty)` / `pill-hover-grey`, default `""`, conditional; `classes_searchstate`, select, "Search bar state", options `(empty)` / `search-focus-glow`, default `""`, conditional; `bgStyle`, select, "BG Style", options `default` / `dark`, default `"default"`, conditional; `backgroundImage`, reference, "BG Background Image"; `icon`, reference, "Icon"; `iconAlt`, text, "Icon Alt Text"; `eyebrow`, text, "Eyebrow"; `title`, text, "Title"; `titleSize`, select, "Title Type", options `(empty)` / `bigger` / `medium`, default `""`; `text`, richtext, "Text"; `menu`, container, "Menu"; `classes_navstyle`, select, "Navigation style", options `(empty)` / `text-links`, default `""`, conditional; `searchBar`, container, "Search bar"; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `classes` = `""`, `classes_journey` = `""`, `classes_actions` = `""`, `classes_glow` = `""`, `classes_pillhover` = `""`, `classes_searchstate` = `""`, `bgStyle` = `"default"`, `titleSize` = `""`, `classes_navstyle` = `""` |
+| 9 | Variations | `classes`: `primary` / `secondary`; `classes_journey`: `nofloat`; `classes_actions`: `action-pills` / `action-buttons`; `classes_glow`: `glow-long-and-soft` / `glow-short-and-sharp` / `glow-four-lobes` / `glow-fat-head-comet` / `glow-wide-halo` / `glow-slow-breathing` / `glow-blue-only`; `classes_pillhover`: `pill-hover-grey`; `classes_searchstate`: `search-focus-glow`; `classes_navstyle`: `text-links`; shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | filter `conversation-canvas`: `conversation-canvas-button` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/conversation-canvas/canvas-config.js`, `blocks/tcs-content/conversation-canvas/canvas-search.js`, `blocks/tcs-content/conversation-canvas/canvas-menu.js`, `blocks/tcs-content/conversation-canvas/canvas-controller.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/conversation-canvas/conversation-canvas.css`; global tokens: `--footer-heading-gap`, `--color-action-primary`, `--color-yellow-500`, `--color-border-strong`, `--color-surface-panel`, `--color-text-primary`, `--prompt-bar-microphone-icon-color`, `--canvas-glow-blue`, `--canvas-glow-yellow`, `--border-width-300`, `--blur-100`, `--footer-top-inset`, `--space-600`, `--space-1000`, `--layout-content-max-width`, `--icon-size-l`, `--space-400`, `--color-text-secondary`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--font-size-display-1`, `--font-weight-display-1`, `--line-height-display-1`, `--letter-spacing-display-1`, `--font-size-scale-18`, `--font-size-display-2`, `--careers-content-max-width`, `--color-text-section-supporting`, `--font-size-body-2`, `--line-height-body-2`, `--footer-prompt-max-width`, `--icon-size-s`, `--radius-full`, `--prompt-bar-close-icon-color`, `--color-action-hover`, `--border-width-200`, `--space-300`, `--space-800`, `--depth-100`, `--prompt-bar-ring-color`, `--focus-ring-width`, `--color-focus-ring`, `--border-width-100`, `--color-border-subtle`, `--color-action-on-primary`, `--space-200`, `--font-size-body-3`, `--line-height-body-3`, `--z-index-dropdown`, `--radius-xl`, `--color-surface-image-overlay`, `--space-100`, `--color-secondary-hover-background`, `--radius-l`, `--shadow-m`, `--color-link-hover`, `--footer-pill-background`, `--canvas-pill-hover-grey`, `--color-black`, `--color-link`, `--button-padding-block`, `--border-width-500`, `--motion-duration-base`, `--motion-easing-standard`, `--z-index-sticky`, `--padding-lr`, `--color-grey-400`, `--color-grey-900`, `--color-white`, `--color-grey-200`, `--space-1600`; block-local custom properties: `--conversation-canvas-glow-angle`, `--conversation-canvas-radius`, `--conversation-canvas-glow-left`, `--conversation-canvas-glow-right`, `--conversation-canvas-intro-gap`, `--conversation-canvas-icon`, `--conversation-canvas-bar-border`, `--conversation-canvas-bar-background`, `--conversation-canvas-bar-text`, `--conversation-canvas-control-size`, `--conversation-canvas-bar-icon`, `--conversation-canvas-glow-width`, `--conversation-canvas-glow`, `--conversation-canvas-glow-blur`, `--conversation-canvas-glow-speed`, `--conversation-canvas-lift`, `--conversation-canvas-fade` |
+| 14 | Edge Function dependencies | none in this round (answers: planned, in `tcs-edge-function`) |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(prefers-reduced-motion: reduce)`, `(width >= 75rem)`, `(width >= 75rem) and (hover: hover)` |
+| 17 | Accessibility requirements | Search landmark with a labelled field, named icon buttons, disclosure menu (`aria-expanded`, Escape returns focus), messages in a `role="status"` region, glow only while hovered or focused, reduced motion respected. (JS sets: `aria-hidden`, `aria-expanded`, `aria-label`, `aria-controls`) |
+| 18 | Crawlability | Title, text and quick-action links are in the initial HTML (key-value rows); the search form, site menu and journey are added client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Desktop (from 1200px) done; tablet and mobile tuning is the next step. The site menu reads `/query-index.json`, which AEM author doesn't have ("No pages found" in Universal Editor). The journey doesn't run in Universal Editor. |
+| 21 | Example usage | Add > Conversation Canvas; set the Title and the Search bar, then add Conversation Canvas Buttons as quick actions. |
+| 22 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 23 | Related components | `header`, `footer`, `columns-container` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the journey runs on scroll and resize (`canvas-controller.js`) |
+| 26 | Decorator dependencies | Reads key-value rows itself (keeps the cells' elements and Universal Editor attributes); `moveInstrumentation()` for moved items and fields. |
+| 27 | Utility dependencies | `getMetadata (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `LABELS (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `MAX_ACTIONS (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `STYLES (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `actionStyle (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `isSafeUrl (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `normalizeKey (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `pageLink (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `parseMenuDepth (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `toSitePath (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `closeSubPages (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `createMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `fillMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `registerCanvas (default) (blocks/tcs-content/conversation-canvas/canvas-controller.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## modal
 
@@ -347,7 +381,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `conversation-canvas` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -358,7 +392,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

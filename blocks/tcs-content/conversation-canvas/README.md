@@ -1,0 +1,271 @@
+# Conversation Canvas
+
+An "ask us" block: a title, a search bar for questions and quick actions. While the visitor
+scrolls, the search bar floats at the bottom of the window and docks on the next Canvas
+(the floating journey).
+
+- **Design:** Figma "TCS Design System V2", frame "Footer / Responsive" (node `8052:22849`),
+  desktop 1440px.
+- **Status:** desktop (1200px and up) is done. Tablet and mobile are the next step. Below 1200px
+  the block already works with the same styles, but it isn't fine-tuned yet.
+- **Group:** TCS Content (`blocks/tcs-content/conversation-canvas/`). It can be inserted in
+  sections and in the Columns Container.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `_conversation-canvas.json` | Universal Editor definitions (block + Conversation Canvas Button), models and filter |
+| `conversation-canvas.js` | `decorate(block)`: reads the rows and builds the Canvas; exports `setConversationCanvasFilters()` |
+| `canvas-search.js` | The search form: field, voice button, submit button |
+| `canvas-menu.js` | The site menu, built from `/query-index.json` |
+| `canvas-controller.js` | The floating journey on the page (measures, applies classes) |
+| `canvas-journey.js` | Pure: roles and journey state from the scroll position |
+| `canvas-tone.js` | Pure: light or dark behind the floating bar |
+| `canvas-config.js` | Pure: texts, field rules, menu tree, quick action look |
+| `conversation-canvas.css` | Styles (sections 1 to 10, see the top of the file) |
+
+The pure modules have unit tests in `test/blocks/tcs-content/conversation-canvas/`
+(`node --test test/`).
+
+## Content model
+
+A key-value block: one row per field (`field name | value`), then one row per
+**Conversation Canvas Button**.
+
+### Content tab
+
+| Field | Name | Type | Values / notes |
+|---|---|---|---|
+| Canvas Style | `classes` | select | Default (empty), Primary (sticky) `primary`, Secondary `secondary` |
+| Floating journey | `classes_journey` | select | Floats and docks (empty), Stays in place `nofloat`. Not for Primary. |
+| Quick actions | `classes_actions` | select | Auto (empty), Pills `action-pills`, Buttons `action-buttons`. Not for Primary. |
+| Glow | `classes_glow` | select | Twin comets (empty), `glow-long-and-soft`, `glow-short-and-sharp`, `glow-four-lobes`, `glow-fat-head-comet`, `glow-wide-halo`, `glow-slow-breathing`, `glow-blue-only` |
+| Pill hover | `classes_pillhover` | select | Glow (empty), Grey `pill-hover-grey`. Not for Primary. |
+| Search bar state | `classes_searchstate` | select | Default state (empty), Focused state with glow animation `search-focus-glow`. Not for Primary. |
+| BG Style | `bgStyle` | select | `default`, Dark (Primary) `dark`. Primary only. |
+| BG Background Image | `backgroundImage` | image | Replaces the glows. Decorative (`alt=""`). |
+| Icon, Icon Alt Text | `icon`, `iconAlt` | image, text | No alt text: the icon is decoration. |
+| Eyebrow | `eyebrow` | text | |
+| Title | `title` | text | Always a level 2 heading. |
+| Title Type | `titleSize` | select | Default (empty), Bigger Title `bigger`, Medium Title `medium`. Only the size changes. |
+| Text | `text` | rich text | |
+| Menu → Menu root path | `menuRootPath` | page | Empty: see "Site menu" |
+| Menu → Menu depth | `menuDepth` | number | 1 (default) to 3 |
+| Navigation style | `classes_navstyle` | select | Pills (empty), Text links `text-links`. Primary only. |
+| Search bar → water mark | `searchPlaceholder` | text | Hint in the field. It also names the field for screen readers. |
+| Search bar → audio icon, alt text | `searchAudioIcon`, `searchAudioIconAlt` | image, text | Voice button icon and name (default "Search by voice") |
+| Search bar → button icon type | `searchButtonStyle` | select | `primary` (default), `secondary`, `tertiary` |
+| Search bar → button icon type hover text | `searchButtonTooltip` | text | Tooltip and name of the submit button (default "Submit") |
+| Search bar → Search page | `searchPage` | page | Opened with `?q=<question>` |
+| Search bar → button icon | `searchButtonIcon` | image | Replaces the arrow |
+
+The **Additional properties** tab is the shared one (`models/_additional-properties.json`).
+A block with **Hide block** (`hide-block`) is left out of the journey.
+
+Three field names differ from the labels, to avoid Universal Editor's field-collapse suffixes
+(Type, Text):
+- `titleSize` (label "Title Type");
+- `searchButtonStyle` ("Search bar button icon type");
+- `searchButtonTooltip` ("… hover text").
+
+### Conversation Canvas Button (item)
+
+| Field | Name | Type | Values |
+|---|---|---|---|
+| Link | `link` | page | required |
+| Text | `linkText` | text | required. For an icon button it is the name for screen readers. |
+| Title | `linkTitle` | text | tooltip |
+| Views | `buttonView` | select | `button` (default), `icon`, `link` |
+| Type | `buttonVariant` | select | `primary` (default), `secondary`, `tertiary`. Shown for Button and Icon. |
+| Icon | `buttonIcon` | select | `arrow-right`, `chevron-right`, `chevron-down`, `search`. Shown for Icon. |
+
+- **How many:** at most 5 quick actions are shown.
+- **Auto:** pills without arrows in `main`, and the authored buttons in the header and footer.
+- **Bad links:** a link that isn't safe (e.g. `javascript:`) is left out.
+- **In Universal Editor:** an item without a link shows as a hint, so authors can select it.
+
+## Rendered DOM
+
+Default and Secondary:
+
+```html
+<div class="conversation-canvas [secondary] block" data-canvas-role="header|section|footer">
+  <div class="conversation-canvas-background [has-image]" aria-hidden="true">[picture]</div>
+  <div class="conversation-canvas-intro">
+    [img.conversation-canvas-intro-icon] [p.conversation-canvas-eyebrow]
+    <h2 class="conversation-canvas-title [conversation-canvas-title-bigger|-medium]">…</h2>
+    [div.conversation-canvas-text]
+  </div>
+  <div class="conversation-canvas-slot">               <!-- keeps the row's place -->
+    <div class="conversation-canvas-row">              <!-- the part that floats -->
+      <button class="conversation-canvas-menu-toggle" aria-expanded aria-controls>…</button>
+      <nav class="conversation-canvas-nav" aria-label="Site menu">…</nav>
+      <form class="conversation-canvas-search" role="search" [action]>
+        <label class="visually-hidden" for>…</label>
+        <input class="conversation-canvas-input" type="search" name="q">
+        <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
+        <p class="conversation-canvas-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+  [<ul class="conversation-canvas-filters" aria-label="Suggestions" hidden></ul>]  <!-- Secondary -->
+  <ul class="conversation-canvas-actions" aria-label="Quick actions"><li><a class="conversation-canvas-pill">…</a></li></ul>
+</div>
+```
+
+Primary: `div.conversation-canvas-dock > div.conversation-canvas-row` (the same row, without
+the intro, background, suggestions and buttons).
+
+## Behaviour
+
+### Search
+
+The submit goes, in this order, to:
+1. an integration listening for `conversation-canvas:search`. The event bubbles, is cancelable
+   and has `detail.question`. Calling `preventDefault()` takes over the question.
+2. the Search page, with `?q=` (a normal form submit);
+3. nobody: the visitor reads "Search isn't available yet".
+
+An empty question shows "Please type a question first". The voice button shows only in
+browsers that can recognise speech (Web Speech API).
+
+### Site menu
+
+- **Desktop only:** the menu button shows from 1200px.
+- **Toggle:** it opens the menu above the search bar. The hamburger turns into an X.
+  `aria-expanded` gives the state, and Escape or a click outside closes the menu.
+- **Pages:** they come from `/query-index.json`, loaded the first time the menu opens (Primary
+  loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
+- **Empty root:** without a Menu root path, the menu starts at the top folder of the current
+  page and steps down while a level has only one page (`/us` → `/us/en` → `/us/en/home`).
+- **Sections:** a page with sub-pages is a button (disclosure) that opens its sub-page panel.
+  The panel starts with "… overview", a link to the page itself. Six or more pages show in two
+  balanced columns.
+- **Current page:** `aria-current="page"`. A section holding the current page gets
+  `aria-current="true"`, and both show as filled pills.
+- **On AEM author:** links point to the author pages.
+
+**Known limit:** in Universal Editor the author has no query index, so the menu shows
+"No pages found".
+
+### Suggestions (Secondary)
+
+`setConversationCanvasFilters(block, tags)` fills the list:
+- a tag is a string, or `{ label, href }`;
+- a tag with a link opens it;
+- a tag without one puts its text in the field;
+- an empty array hides the list again.
+
+### Floating journey
+
+`canvas-controller.js` writes the state to `<html data-canvas-journey-state>`. The states are
+`initial`, `floating`, `section-docked`, `floating-after-section`, `footer-docked` and `hidden`.
+The state is worked out from the scroll position alone (`canvas-journey.js`), so jumps can't
+leave a wrong state.
+
+**Roles** (`data-canvas-role`) come from the placement:
+- a Canvas in `<header>`, or the first Canvas in the opening section: `header`;
+- the last non-Primary Canvas in `<footer>`: `footer`, the final stop;
+- any other Canvas: `section`;
+- Primary: `dock`.
+
+**Floats and docks:**
+- The row floats once its slot has scrolled past the dock line
+  (`window height − 24px − row height`).
+- Each Canvas it passes takes over, so the floating bar shows that Canvas's settings.
+- It docks on the footer Canvas.
+
+**Stays in place** (`nofloat`): the row is a docking target but
+never floats itself.
+
+**Primary:** the dock floats from the top of the page. It steps aside
+(`.conversation-canvas-yielding`) while another row is docked on screen.
+
+**Header Canvas:**
+- It floats once the page scrolls it more than 2px (`AT_LINE`) past the dock line, or past its
+  place in a short hero.
+- While its slot is still below the dock line, the row rests at the bottom of the window
+  (`data-canvas-at-window`).
+
+**On the way:**
+- Only one search bar is in use at a time. The Canvas a floating bar is landing on hides its
+  row (`.conversation-canvas-approaching`, `inert`).
+- A focused docked row stays docked while the visitor types.
+- Moves glide for 380ms; reduced motion turns the glide off.
+- Over a dark part of the page the floating bar turns dark: `data-background="light|dark"`
+  (`canvas-tone.js`). A part is dark when its luminance is below 0.179 and its opacity is at
+  least 0.5, or when a picture covers at least half of it.
+- Without a footer Canvas, the floating bar is lifted above the visible footer
+  (`--conversation-canvas-lift`). There is no lift when no footer shows (Hide Footer).
+
+**Hidden** while the header sends `header:menu` with `detail.open: true`, and when only
+"Stays in place" Canvases were passed.
+
+**Left out of the journey:**
+- Hide block;
+- the page metadata `hide-canvas` (`true`);
+- Canvases that aren't shown (a hidden tab or section);
+- Universal Editor, where rows stay in place.
+
+### Glow
+
+- **Look:** a turning conic gradient, blue `#0076DF` and yellow `#F5A623` at 30%. The tokens
+  are `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`. There are 8
+  variants.
+- **When:** on hover on desktop (from 1200px, with a mouse), and on focus or tap below 1200px.
+  "Focused state with glow animation" glows only on focus, on every screen size.
+- **Pills:** they glow on hover unless Pill hover is Grey.
+- **Reduced motion:** the glow shows but doesn't turn.
+
+## Accessibility (WCAG 2.2 AA)
+
+- **Landmarks and names:**
+  - the form has `role="search"`;
+  - the field has a `<label>` (the water mark);
+  - the menu is a named `<nav>`;
+  - the lists are named ("Quick actions", "Suggestions").
+- **Buttons:**
+  - icon buttons have names;
+  - the voice button uses `aria-pressed`;
+  - the menu button and section buttons use `aria-expanded` and `aria-controls`;
+  - icons are `aria-hidden`.
+- **Messages:** they are in a `role="status"` region, shown under the bar.
+- **Focus:** the global focus ring stays. The search field's ring goes around the whole bar,
+  and blue buttons get a dark ring.
+- **Keyboard:** the menu follows its button in the tab order. Escape closes a sub-page panel,
+  then the menu, and puts the focus back on its button.
+- **Targets:** at least 36 × 36px.
+- **Motion:** the glow runs only while hovered or focused; reduced motion is respected.
+
+## AI crawlability
+
+- **In the initial HTML:** the title, text and quick-action links are authored content, in the
+  initial HTML (key-value rows), and are readable without JavaScript.
+- **Built by JavaScript:** the search form, the site menu (a copy of the site navigation,
+  already in the sitemap) and the journey.
+- **Answers:** AI answers for questions will come from an Edge Function (in
+  `tcs-edge-function`, not in this repository) through the `conversation-canvas:search` event
+  or the Search page.
+
+## Design tokens added
+
+These are in `styles/global.css`:
+- `--prompt-bar-ring-color`: the Figma Prompt input ring;
+- `--canvas-glow-blue`, `--canvas-glow-yellow`, `--canvas-pill-hover-grey`: from the block
+  specification;
+- desktop values for `--letter-spacing-display-1` (-1.92px) and `--footer-prompt-max-width`
+  (675px), from the Figma desktop mode. They were missing, so desktop used the mobile and
+  tablet values.
+
+The specification's `--black-400` and `--grey-300` (Dark Primary) aren't in the design system.
+`--color-grey-900` (bar) and `--color-grey-400` (outline) are used instead.
+
+## Test locally
+
+On the local preview, add a Conversation Canvas to a page. For the floating journey, add a
+second Canvas lower on the page and one in the footer. Check at 1440px:
+- the spacing against Figma: 120px top, 80px title to bar, 72px bar, 40px bar to pills;
+- the menu (open, Escape, outside click);
+- hover glow;
+- the journey states while scrolling.

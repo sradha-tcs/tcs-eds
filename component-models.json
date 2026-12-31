@@ -2396,6 +2396,1333 @@
     ]
   },
   {
+    "id": "conversation-canvas",
+    "fields": [
+      {
+        "component": "tab",
+        "label": "Content",
+        "name": "content"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes",
+        "label": "Canvas Style",
+        "value": "",
+        "description": "Default: title, search bar and quick actions on a white panel. Primary (sticky): only a search bar and the site navigation, fixed at the bottom of the window. Secondary: like Default, with the glows reversed and a suggestions list.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Primary (sticky)",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_journey",
+        "label": "Floating journey",
+        "value": "",
+        "description": "Floats and docks: the search bar floats at the bottom of the window once scrolled past and docks on the next Canvas. Stays in place: the search bar never floats, but a floating bar docks on it.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Floats and docks",
+            "value": ""
+          },
+          {
+            "name": "Stays in place",
+            "value": "nofloat"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_actions",
+        "label": "Quick actions",
+        "value": "",
+        "description": "How the buttons below the search bar look. Auto: pills on a page, buttons in the header and footer.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Auto",
+            "value": ""
+          },
+          {
+            "name": "Pills",
+            "value": "action-pills"
+          },
+          {
+            "name": "Buttons",
+            "value": "action-buttons"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_glow",
+        "label": "Glow",
+        "value": "",
+        "description": "The turning blue and yellow light around the search bar. Shown on hover on desktop, on focus or tap on tablet and mobile, and still when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "Twin comets",
+            "value": ""
+          },
+          {
+            "name": "Long and soft",
+            "value": "glow-long-and-soft"
+          },
+          {
+            "name": "Short and Sharp",
+            "value": "glow-short-and-sharp"
+          },
+          {
+            "name": "Four lobes",
+            "value": "glow-four-lobes"
+          },
+          {
+            "name": "Fat head comet",
+            "value": "glow-fat-head-comet"
+          },
+          {
+            "name": "Wide halo",
+            "value": "glow-wide-halo"
+          },
+          {
+            "name": "Slow breathing",
+            "value": "glow-slow-breathing"
+          },
+          {
+            "name": "Blue only",
+            "value": "glow-blue-only"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_pillhover",
+        "label": "Pill hover",
+        "value": "",
+        "description": "What a quick action pill does on hover. Glow: the turning glow. Grey: turns grey with black text.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Glow",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "pill-hover-grey"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_searchstate",
+        "label": "Search bar state",
+        "value": "",
+        "description": "Default state: the field, the voice button and the submit button. Focused state with glow animation: only the field, which glows while it has the focus.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Default state",
+            "value": ""
+          },
+          {
+            "name": "Focused state with glow animation",
+            "value": "search-focus-glow"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "bgStyle",
+        "label": "BG Style",
+        "value": "default",
+        "description": "Default: a white fade behind a light search bar. Dark: a black fade behind a dark search bar.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Dark (Primary)",
+            "value": "dark"
+          }
+        ]
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "backgroundImage",
+        "label": "BG Background Image",
+        "multi": false,
+        "description": "Optional. Replaces the blue and yellow glows. Decorative: it has no alt text."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "icon",
+        "label": "Icon",
+        "multi": false,
+        "description": "Optional. A small image above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "iconAlt",
+        "label": "Icon Alt Text",
+        "description": "Describes the icon for screen readers. Leave empty when the icon is only decoration."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "Optional. A short line above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "description": "Optional. Shown as a level 2 heading."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleSize",
+        "label": "Title Type",
+        "value": "",
+        "description": "The size of the title. The heading level stays the same.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Bigger Title",
+            "value": "bigger"
+          },
+          {
+            "name": "Medium Title",
+            "value": "medium"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "label": "Text",
+        "valueType": "string",
+        "description": "Optional. Shown below the title."
+      },
+      {
+        "component": "container",
+        "name": "menu",
+        "label": "Menu",
+        "collapsible": true,
+        "fields": [
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "menuRootPath",
+            "label": "Menu root path",
+            "description": "The page whose sub-pages the menu lists. Empty: the home page of the current language."
+          },
+          {
+            "component": "number",
+            "valueType": "number",
+            "name": "menuDepth",
+            "label": "Menu depth",
+            "value": 1,
+            "description": "How many levels of sub-pages the menu lists (1 to 3).",
+            "validation": {
+              "numberMin": 1,
+              "numberMax": 3
+            }
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_navstyle",
+        "label": "Navigation style",
+        "value": "",
+        "description": "Pills: each page is a pill. Text links: borderless links, underlined on hover; the current page is a filled pill.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        },
+        "options": [
+          {
+            "name": "Pills",
+            "value": ""
+          },
+          {
+            "name": "Text links",
+            "value": "text-links"
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "searchBar",
+        "label": "Search bar",
+        "collapsible": true,
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "searchPlaceholder",
+            "label": "Search bar water mark",
+            "placeholder": "Ask us a question",
+            "description": "The hint shown in the empty field. It also names the field for screen readers."
+          },
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "searchAudioIcon",
+            "label": "Search bar audio icon",
+            "multi": false,
+            "description": "Optional. Replaces the microphone icon of the voice button."
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "searchAudioIconAlt",
+            "label": "Search bar audio icon alt text",
+            "description": "The voice button's name for screen readers. Empty: \"Search by voice\"."
+          },
+          {
+            "component": "select",
+            "valueType": "string",
+            "name": "searchButtonStyle",
+            "label": "Search bar button icon type",
+            "value": "primary",
+            "options": [
+              {
+                "name": "Primary",
+                "value": "primary"
+              },
+              {
+                "name": "Secondary",
+                "value": "secondary"
+              },
+              {
+                "name": "Tertiary",
+                "value": "tertiary"
+              }
+            ]
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "searchButtonTooltip",
+            "label": "Search bar button icon type hover text",
+            "placeholder": "Submit",
+            "description": "Shown on hover over the submit button. It also names the button for screen readers."
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "searchPage",
+            "label": "Search page",
+            "description": "The page that shows the answers. The question is sent to it as ?q=."
+          },
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "searchButtonIcon",
+            "label": "Search bar button icon",
+            "multi": false,
+            "description": "Optional. Replaces the arrow of the submit button."
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "label": "Additional properties",
+        "name": "additional-properties"
+      },
+      {
+        "component": "text",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "valueType": "string",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9]+(-[a-z0-9]+)*$",
+          "customErrorMsg": "Start with anchor- and use only lowercase letters, numbers and hyphens, e.g. anchor-our-services."
+        }
+      },
+      {
+        "component": "boolean",
+        "name": "classes_hide-block",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "classes_animation",
+        "label": "Animation type",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "valueType": "string",
+        "value": "animate-none",
+        "options": [
+          {
+            "name": "None",
+            "value": "animate-none"
+          },
+          {
+            "name": "Fade in",
+            "value": "animate-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "animate-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "animate-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "animate-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "animate-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "animate-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "animate-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "animate-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "animate-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "animate-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingLeft",
+        "label": "Padding left",
+        "description": "Padding on the left of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-left-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-left-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-left-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-left-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-left-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-left-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-left-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-left-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-left-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-left-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-left-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-left-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-left-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-left-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-left-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-left-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-left-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-left-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-left-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-left-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-left-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingRight",
+        "label": "Padding right",
+        "description": "Padding on the right of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-right-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-right-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-right-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-right-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-right-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-right-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-right-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-right-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-right-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-right-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-right-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-right-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-right-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-right-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-right-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-right-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-right-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-right-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-right-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-right-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-right-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingTop",
+        "label": "Padding top",
+        "description": "Padding on the top of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-top-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-top-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-top-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-top-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-top-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-top-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-top-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-top-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-top-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-top-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-top-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-top-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-top-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-top-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-top-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-top-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-top-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-top-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-top-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-top-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-top-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingBottom",
+        "label": "Padding bottom",
+        "description": "Padding on the bottom of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-bottom-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-bottom-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-bottom-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-bottom-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-bottom-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-bottom-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-bottom-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-bottom-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-bottom-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-bottom-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-bottom-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-bottom-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-bottom-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-bottom-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-bottom-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-bottom-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-bottom-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-bottom-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-bottom-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-bottom-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-bottom-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginLeft",
+        "label": "Margin left",
+        "description": "Margin on the left of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-left-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-left-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-left-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-left-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-left-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-left-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-left-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-left-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-left-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-left-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-left-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-left-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-left-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-left-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-left-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-left-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-left-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-left-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-left-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-left-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-left-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginRight",
+        "label": "Margin right",
+        "description": "Margin on the right of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-right-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-right-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-right-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-right-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-right-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-right-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-right-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-right-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-right-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-right-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-right-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-right-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-right-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-right-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-right-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-right-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-right-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-right-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-right-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-right-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-right-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginTop",
+        "label": "Margin top",
+        "description": "Margin on the top of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-top-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-top-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-top-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-top-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-top-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-top-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-top-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-top-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-top-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-top-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-top-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-top-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-top-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-top-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-top-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-top-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-top-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-top-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-top-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-top-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-top-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginBottom",
+        "label": "Margin bottom",
+        "description": "Margin on the bottom of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-bottom-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-bottom-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-bottom-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-bottom-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-bottom-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-bottom-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-bottom-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-bottom-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-bottom-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-bottom-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-bottom-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-bottom-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-bottom-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-bottom-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-bottom-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-bottom-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-bottom-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-bottom-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-bottom-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-bottom-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-bottom-6000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conversation-canvas-button",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Text",
+        "required": true,
+        "description": "The visible text. For an icon button it is the button's name for screen readers."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkTitle",
+        "label": "Title",
+        "description": "Optional. Shown on hover."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "buttonView",
+        "label": "Views",
+        "value": "button",
+        "options": [
+          {
+            "name": "Button",
+            "value": "button"
+          },
+          {
+            "name": "Icon",
+            "value": "icon"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "buttonVariant",
+        "label": "Type",
+        "value": "primary",
+        "condition": {
+          "or": [
+            {
+              "!": {
+                "var": "buttonView"
+              }
+            },
+            {
+              "===": [
+                {
+                  "var": "buttonView"
+                },
+                "button"
+              ]
+            },
+            {
+              "===": [
+                {
+                  "var": "buttonView"
+                },
+                "icon"
+              ]
+            }
+          ]
+        },
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "buttonIcon",
+        "label": "Icon",
+        "value": "arrow-right",
+        "condition": {
+          "===": [
+            {
+              "var": "buttonView"
+            },
+            "icon"
+          ]
+        },
+        "options": [
+          {
+            "name": "Arrow right",
+            "value": "arrow-right"
+          },
+          {
+            "name": "Chevron right",
+            "value": "chevron-right"
+          },
+          {
+            "name": "Chevron down",
+            "value": "chevron-down"
+          },
+          {
+            "name": "Search",
+            "value": "search"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "modal",
     "fields": [
       {
