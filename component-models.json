@@ -4550,11 +4550,6 @@
     "id": "panel-item",
     "fields": [
       {
-        "component": "tab",
-        "label": "Tab",
-        "name": "tab"
-      },
-      {
         "component": "text",
         "name": "title",
         "label": "Title",

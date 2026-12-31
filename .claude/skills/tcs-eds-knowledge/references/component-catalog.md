@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 46141d5 2026-12-31 (+ uncommitted changes) |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -227,7 +227,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Panels have no content yet: a Text field is deferred (block items can hold no components). An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The stored value of the accordion option is `accordian` (Excel spelling). |
 | 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title, optionally an ID (e.g. `overview`) and Active Panel; choose Panel Type and Orientation on the Styles tab. |
-| 22 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 46141d5 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one `hashchange` listener per page |
