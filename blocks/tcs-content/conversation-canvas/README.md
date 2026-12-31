@@ -15,6 +15,29 @@ floating from the top of the page.
 - **Static:** all authored content is in the delivered HTML. No Edge Function is needed in
   this round (see [Follow-ups](#follow-ups) for the answers page).
 
+## Design
+
+Figma "TCS Design System V2": frame `8052:22482` (desktop, 1440px) and frame `8525:22170`
+(tablet, 1024px). The footer strip in those frames is not part of this block.
+
+| Part | Mobile | Tablet (≥ 600px) | Desktop (≥ 1200px) |
+| --- | --- | --- | --- |
+| Inset (top / sides) | 64 / 16px | 80 / 16px | 120 / 80px |
+| Title (Display 1) | 44px | 64px, growing to 96px at 1024px wide | 96px |
+| Title → search bar | 40px | 64px | 80px |
+| Search bar → pills | 40px | 80px | 40px |
+| Search field | 56px high | 72px high, max 599px | 72px high, max 599px |
+| Menu button | hidden | hidden | 59px, 16px before the field |
+
+- Search field: white, 2px Border/Strong, a 4px blue halo at 18%; 36px microphone and
+  submit buttons (the submit button is grey until a question is typed).
+- Pills: 12px / 32px padding, 1px Border/Strong, 40% white (Surface/Footer pill), Label 1.
+- Background: white with a blue (Action/Primary) and a yellow (Yellow/500) light at 30%
+  along the bottom edge (Secondary: the other way round).
+- **Put the Canvas in a section with Content Width "Full Width"**, as in Figma. A
+  Fixed Width section adds its own side padding to the block's inset.
+- Mobile has no Figma frame; it uses the design system's mobile sizes.
+
 ## File map
 
 | File | What it does | DOM |
@@ -196,7 +219,8 @@ Fills the suggestion list of a Secondary Canvas (links, or toggle buttons withou
 - Native controls only: `form[role=search]`, a labelled `input`, `button`s with names.
 - Menu button: `aria-expanded`, `aria-controls`; Escape closes and returns focus.
 - Live region for validation and status messages; `aria-invalid` on unclear input.
-- Targets: 44 × 44 px for the audio and submit buttons, 56 × 56 px for the menu button.
+- Targets (WCAG 2.5.8, minimum 24 × 24 px): 36 × 36 px for the audio and submit
+  buttons (Figma), 59 × 59 px for the menu button, 44px high for the pills.
 - The field accepts up to 2000 characters (`maxlength`).
 - Focus ring from `--color-focus-ring`, shown on the whole bar when the field has focus.
 - Floating bars that aren't the owner are `inert`, so they can't be tabbed into twice.
@@ -235,6 +259,10 @@ page down and up on desktop, tablet and mobile. Check the states on `<html>`
 - Menu labels sort by title (`localeCompare`), not by a fixed English page list.
 - Scroll padding is set on `<html>` directly instead of through a CSS variable.
 - Menu button and navigation are desktop only.
+- Figma values without a design token, kept as named settings at the top of the CSS:
+  the halo colour (Figma rgb(70 115 219), drawn with Blue/400 at 18%), the title letter
+  spacing (-1.92px = -0.02em; the global token is -1px) and the 59px menu button.
+- The 17px gap between the menu button and the field in Figma uses the 16px token.
 
 ## Follow-ups
 

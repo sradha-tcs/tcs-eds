@@ -798,7 +798,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 5cd2648 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -823,7 +823,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -848,7 +848,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -873,7 +873,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -898,7 +898,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -923,7 +923,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -948,7 +948,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -973,7 +973,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -998,7 +998,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1023,7 +1023,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1048,7 +1048,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1073,7 +1073,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1098,7 +1098,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1123,7 +1123,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1148,7 +1148,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1173,7 +1173,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1198,7 +1198,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1223,7 +1223,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1248,7 +1248,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1273,7 +1273,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1298,7 +1298,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1323,7 +1323,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1348,7 +1348,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -1990,7 +1990,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### byDomOrder (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-bydomorder"></a>
 
@@ -2015,7 +2015,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:118`: `const live = entries.filter((e) => e.block.isConnected && isActive(e)).sort(byDomOrder);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### isActive (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-isactive"></a>
 
@@ -2040,7 +2040,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:118`: `const live = entries.filter((e) => e.block.isConnected && isActive(e)).sort(byDomOrder);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### openingSection (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-openingsection"></a>
 
@@ -2065,7 +2065,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:124`: `const opener = openingSection();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### coveredByMedia (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-coveredbymedia"></a>
 
@@ -2090,7 +2090,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:78`: `const media = coveredByMedia(element, box, style);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### measureBands (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measurebands"></a>
 
@@ -2115,7 +2115,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:162`: `bands: measureBands(scrollY),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### release (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-release"></a>
 
@@ -2140,7 +2140,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:114`: `release(entry);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### measure (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measure"></a>
 
@@ -2165,7 +2165,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:276`: `if (dirty) measure();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### inWindow (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-inwindow"></a>
 
@@ -2190,7 +2190,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:210`: `const from = was ? inWindow(was.entry.row) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### handOver (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-handover"></a>
 
@@ -2215,7 +2215,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:244`: `handOver(now.entry.row, from, now.entry === was.entry);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### setState (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-setstate"></a>
 
@@ -2240,7 +2240,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:252`: `setState(result.state);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### apply (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-apply"></a>
 
@@ -2265,7 +2265,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:282`: `if (Object.keys(result).some((key) => result[key] !== previous[key])) apply(result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### applyTones (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-applytones"></a>
 
@@ -2290,7 +2290,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:283`: `applyTones(result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### update (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-update"></a>
 
@@ -2315,7 +2315,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:295`: `if (!frame) frame = requestAnimationFrame(update);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### schedule (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-schedule"></a>
 
@@ -2340,7 +2340,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:301`: `schedule();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### remeasure (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasure"></a>
 
@@ -2365,7 +2365,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:306`: `settleTimer = setTimeout(remeasure, RESIZE_SETTLE_MS);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### remeasureSettled (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-remeasuresettled"></a>
 
@@ -2390,7 +2390,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:333`: `new ResizeObserver(remeasureSettled).observe(document.body);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### listen (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-listen"></a>
 
@@ -2415,7 +2415,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:349`: `if (!listening) listen();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### registerCanvas (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas"></a>
 
@@ -2440,11 +2440,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-journey.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### isAllowedTransition (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-isallowedtransition"></a>
 
@@ -2469,7 +2469,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### assignRoles (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles"></a>
 
@@ -2494,7 +2494,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:125`: `const roles = assignRoles(live.map((e) => ({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### resolveJourney (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney"></a>
 
@@ -2519,11 +2519,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:279`: `const result = resolveJourney({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-labels.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### label (canvas-labels.js) <a id="blocks-tcs-content-conversation-canvas-canvas-labels-js-label"></a>
 
@@ -2548,11 +2548,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-nav.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### item (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-item"></a>
 
@@ -2577,7 +2577,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:71`: `items.push(item(home));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### iconButton (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton"></a>
 
@@ -2602,7 +2602,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:74`: `const back = iconButton('conversation-canvas-nav-back', label('back', { label: parent.title || LABELS.home }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildNavigation (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation"></a>
 
@@ -2627,11 +2627,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompt.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### isMeaningful (canvas-prompt.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompt-js-ismeaningful"></a>
 
@@ -2656,7 +2656,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:34`: `if (!isMeaningful(text)) return 'unclear';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### validatePrompt (canvas-prompt.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompt-js-validateprompt"></a>
 
@@ -2681,11 +2681,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:204`: `const problem = validatePrompt(query);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### shareValue (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-sharevalue"></a>
 
@@ -2710,7 +2710,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:192`: `if (event.bubbles) shareValue(input);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### rotatePrompts (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-rotateprompts"></a>
 
@@ -2735,7 +2735,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:234`: `rotatePrompts(input, prompts);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### setupVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -2760,7 +2760,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:233`: `setupVoice(audio, input);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -2785,11 +2785,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### parseColor (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-parsecolor"></a>
 
@@ -2814,7 +2814,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:58`: `const text = parseColor(textColor);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### luminance (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-luminance"></a>
 
@@ -2839,7 +2839,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:45`: `export const isDark = (color) => luminance(color) < DARK_BELOW;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### isDark (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-isdark"></a>
 
@@ -2864,7 +2864,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:60`: `return isDark(text) ? LIGHT : DARK;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### toneOf (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof"></a>
 
@@ -2889,7 +2889,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:80`: `const tone = toneOf({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### toneAt (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneat"></a>
 
@@ -2914,11 +2914,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:265`: `const tone = middle === null ? '' : toneAt(bands, viewportWidth / 2, middle, base);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tree.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### normalizePath (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath"></a>
 
@@ -2943,7 +2943,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:40`: `const base = normalizePath(root) === '/' ? '' : normalizePath(root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### menuTitle (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle"></a>
 
@@ -2968,7 +2968,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:56`: `path, title: menuTitle(title, path), level: levelOf(path), parent, children: [],` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### isHidden (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden"></a>
 
@@ -2993,7 +2993,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:48`: `.filter((row) => typeof row.path === 'string' && !isHidden(row))` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildMenuTree (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree"></a>
 
@@ -3018,7 +3018,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:112`: `tree = buildMenuTree(rows, root, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### findNode (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode"></a>
 
@@ -3043,7 +3043,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:113`: `current = findNode(tree, normalizePath(window.location.pathname));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### isWithin (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin"></a>
 
@@ -3068,7 +3068,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:84`: `else if (isWithin(current, child)) link.classList.add('conversation-canvas-nav-current');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### openingLevel (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel"></a>
 
@@ -3093,11 +3093,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:104`: `if (tree) render(openingLevel(tree, current));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### normalize (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-normalize"></a>
 
@@ -3122,7 +3122,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:57`: `const key = cells.length === 2 ? normalize(cells[0].textContent) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### textOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof"></a>
 
@@ -3147,7 +3147,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:66`: `const hrefOf = (cell) => cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### iconBase (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-iconbase"></a>
 
@@ -3172,7 +3172,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:264`: `iconBase: iconBase(),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### readBlock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readblock"></a>
 
@@ -3197,7 +3197,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:445`: `const { config, buttonRows } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### hrefOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-hrefof"></a>
 
@@ -3222,7 +3222,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:79`: `const src = hrefOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### imageOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-imageof"></a>
 
@@ -3247,7 +3247,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:206`: `const icon = imageOf(config.icon, textOf(config.iconalt));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
@@ -3272,7 +3272,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:151`: `const li = buildAction(row, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
@@ -3297,7 +3297,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:495`: `const actions = buildActions(block, buttonRows);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### revealTitle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-revealtitle"></a>
 
@@ -3322,7 +3322,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:223`: `revealTitle(title);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -3347,7 +3347,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:479`: `const intro = buildIntro(config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### menuSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-menusettings"></a>
 
@@ -3372,7 +3372,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:294`: `` const navigation = buildNavigation({ id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu }); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### searchSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-searchsettings"></a>
 
@@ -3397,7 +3397,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:330`: `row.append(toggle, menu, buildSearchForm(searchSettings(config, id)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildMenuToggle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenutoggle"></a>
 
@@ -3422,7 +3422,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:298`: `const toggle = buildMenuToggle(menu.id, false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildSearchRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow"></a>
 
@@ -3447,7 +3447,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:484`: `const row = buildSearchRow(config, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### buildDock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock"></a>
 
@@ -3472,7 +3472,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:459`: `const dock = buildDock(config, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### applySpacing (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing"></a>
 
@@ -3497,7 +3497,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:454`: `applySpacing(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### setupMotion (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion"></a>
 
@@ -3522,7 +3522,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:499`: `setupMotion(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
@@ -3547,7 +3547,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
@@ -3572,7 +3572,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
