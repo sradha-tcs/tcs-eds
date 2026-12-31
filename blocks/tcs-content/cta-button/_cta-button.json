@@ -193,16 +193,20 @@
           "valueType": "string",
           "name": "textDecoration",
           "label": "Text Decoration",
-          "description": "The text decoration of the button.",
+          "description": "Default: as in the design (links underlined, buttons not). Underline or None overrides it.",
           "value": "",
           "options": [
             {
-              "name": "None",
+              "name": "Default",
               "value": ""
             },
             {
               "name": "Underline",
               "value": "underline"
+            },
+            {
+              "name": "None",
+              "value": "none"
             }
           ]
         },

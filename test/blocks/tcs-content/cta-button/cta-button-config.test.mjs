@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  DEFAULTS, iconOf, linkClasses, normalizeConfig, opensInModal, settingOf,
+  DEFAULTS, iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
 } from '../../../../blocks/tcs-content/cta-button/cta-button-config.js';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
@@ -76,6 +76,14 @@ describe('settings', () => {
     assert.equal(iconOf({ linkView: 'button', linkIcon: 'search' }), 'arrow-right');
     assert.equal(iconOf({ linkView: 'icon', linkIcon: 'search' }), 'search');
     assert.equal(iconOf({ linkView: 'link', linkIcon: 'search' }), 'chevron-right');
+  });
+
+  it('underline: links by default (Figma), buttons only when chosen, never with None', () => {
+    assert.equal(isUnderlined({ linkView: 'link', textDecoration: '' }), true);
+    assert.equal(isUnderlined({ linkView: 'button', textDecoration: '' }), false);
+    assert.equal(isUnderlined({ linkView: 'button', textDecoration: 'underline' }), true);
+    assert.equal(isUnderlined({ linkView: 'link', textDecoration: 'none' }), false);
+    assert.equal(normalizeConfig({ textDecoration: 'None' }).config.textDecoration, 'none');
   });
 
   it('modal only for pages of this site', () => {

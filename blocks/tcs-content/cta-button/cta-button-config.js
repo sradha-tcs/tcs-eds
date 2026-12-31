@@ -10,7 +10,8 @@ export const VIEWS = ['button', 'icon', 'link'];
 export const STYLES = ['primary', 'secondary', 'tertiary'];
 export const ICONS = ['arrow-right', 'chevron-right', 'chevron-down', 'search'];
 export const ALIGNMENTS = ['left', 'center', 'right'];
-export const DECORATIONS = ['', 'underline'];
+// '' = as in Figma: the Link view underlined, buttons not
+export const DECORATIONS = ['', 'underline', 'none'];
 
 export const DEFAULTS = Object.freeze({
   linkTarget: '',
@@ -91,6 +92,17 @@ export function linkClasses({ linkView, linkStyle }) {
   const classes = ['button', linkStyle];
   if (linkView === 'icon') classes.push('cta-button-icon-only');
   return classes;
+}
+
+/**
+ * True when the label is underlined: Underline, or Default for the Link view
+ * (Figma Link Button); None never.
+ * @param {{ linkView: string, textDecoration: string }} config
+ * @returns {boolean}
+ */
+export function isUnderlined({ linkView, textDecoration }) {
+  if (textDecoration === 'underline') return true;
+  return textDecoration === '' && linkView === 'link';
 }
 
 /**

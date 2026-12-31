@@ -1,6 +1,6 @@
 import { isEditor } from '../../../scripts/scripts.js';
 import {
-  iconOf, linkClasses, normalizeConfig, opensInModal, settingOf,
+  iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
 } from './cta-button-config.js';
 
 /*
@@ -139,7 +139,7 @@ export default function decorate(block) {
   }
 
   block.classList.add(`cta-button-align-${config.linkAlignment}`);
-  if (config.textDecoration === 'underline') block.classList.add('cta-button-underline');
+  if (isUnderlined(config)) block.classList.add('cta-button-underline');
 
   const wrapper = document.createElement('p');
   wrapper.className = 'button-wrapper';
