@@ -43,7 +43,7 @@ except `nav` and `footer` (header and footer already load their fragment from th
 | Integrations | AEP DC SDK Script: `aep-dc-script` |
 | Authoring | Author ID: `author-list` (multi), Publish Date: `publish-date` (date), Audio File Path: `audio-file-path`, Reading Time: `reading-time` |
 | Locale | Region: `region`, Country: `country`, Language: `language` (one placeholder option each until the approved lists exist) |
-| Listings | Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority` |
+| Listings | Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority`. The last three are shown only when Featured is on (condition `featured === true`); a value saved before Featured was turned off stays stored and still renders as metadata |
 
 Standard tags (Edge Delivery, `adobe/helix-html-pipeline` `extract-metadata.js`, read
 2026-12-31): only some metadata names become standard tags in the delivered HTML.

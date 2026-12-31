@@ -391,20 +391,44 @@
             "name": "Bottom",
             "value": "bottom"
           }
-        ]
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
       },
       {
         "component": "aem-content",
         "valueType": "string",
         "name": "featured-image",
         "label": "Featured Image",
-        "description": "The image shown when this page is featured. If empty, the Teaser Image will be used as a fallback."
+        "description": "The image shown when this page is featured. If empty, the Teaser Image will be used as a fallback.",
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
       },
       {
         "component": "number",
         "valueType": "number",
         "name": "featured-priority",
-        "label": "Featured Priority"
+        "label": "Featured Priority",
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
       }
     ]
   },
