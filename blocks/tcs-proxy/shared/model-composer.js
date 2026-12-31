@@ -32,6 +32,18 @@
  *       "id": "proxy-button", "title": "Proxy Button" } ] }
  *
  * The override is returned in `overrides`, so the validator can check it.
+ *
+ * A second explicit exception: an item of a model's `fields` array may be a reference to
+ * one Adobe field plus display keys (FIELD_OVERRIDE_KEYS), which keeps the field by
+ * reference and changes only how Universal Editor shows it. The keys that decide how the
+ * value is stored (`name`, `valueType`, `multi`) can't be overridden. merge-json-cli puts
+ * the sibling keys in place of Adobe's, as for definitions. The validator accepts only the
+ * overrides approved in the manifest (`adobeFieldOverrides`):
+ *
+ *   { "...": "../../../models/_page.json#/models/page-metadata/fields/jcr:description",
+ *     "component": "textarea" }
+ *
+ * These are returned in `fieldOverrides` ({ ref, from, modelId, name, values }).
  */
 import { readFileSync } from 'node:fs';
 import {
@@ -41,6 +53,9 @@ import {
 export const REF_KEY = '...';
 /** Keys a proxy definition may set next to a reference to Adobe's definition. */
 export const DEFINITION_OVERRIDES = ['id', 'title', 'plugins'];
+
+/** Display keys a proxy model may change on a referenced Adobe field (never how it is stored). */
+export const FIELD_OVERRIDE_KEYS = ['component', 'label', 'description', 'placeholder'];
 
 export class CompositionError extends Error {
   constructor(message, file) {
@@ -114,11 +129,13 @@ export function createReader(overrides = new Map()) {
  *   origins: one entry per composed model field
  *     ({ key, modelId, name, origin: 'adobe' | 'tcs', file })
  *   overrides: one entry per definition override ({ ref, from, adobeId, id, keys })
+ *   fieldOverrides: one entry per Adobe field override ({ ref, from, modelId, name, values })
  */
 export function composeProxy(proxyFile, { root, read = createReader() }) {
   const refs = [];
   const origins = [];
   const overrides = [];
+  const fieldOverrides = [];
   const rel = (abs) => relative(root, abs).split('\\').join('/');
 
   function resolveRef(ref, fromFile) {
@@ -159,7 +176,27 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
     return Object.fromEntries(entries);
   }
 
-  function walk(node, file, allowIdOverride = false) {
+  // A reference to one Adobe field plus display keys (FIELD_OVERRIDE_KEYS), merged like
+  // merge-json-cli does: Adobe's keys in Adobe's order, the sibling values in place.
+  function mergeFieldOverride(item, file) {
+    const keys = Object.keys(item);
+    const extra = keys.filter((key) => key !== REF_KEY);
+    const invalid = extra.filter((key) => !FIELD_OVERRIDE_KEYS.includes(key) || typeof item[key] !== 'string' || !item[key]);
+    if (invalid.length) {
+      throw new CompositionError(`a field reference may only change ${FIELD_OVERRIDE_KEYS.join(', ')} (non-empty strings) next to "..."; how the value is stored can't change (found: ${invalid.join(', ')})`, rel(file));
+    }
+    const { value } = resolveRef(item[REF_KEY], file);
+    if (!isObject(value) || typeof value.name !== 'string') throw new CompositionError(`'${item[REF_KEY]}' must reference one field object`, rel(file));
+    const position = keys.indexOf(REF_KEY);
+    const entries = [
+      ...keys.slice(0, position).map((key) => [key, item[key]]),
+      ...Object.entries(value),
+      ...keys.slice(position + 1).map((key) => [key, item[key]]),
+    ];
+    return Object.fromEntries(entries);
+  }
+
+  function walk(node, file, allowIdOverride = false, allowFieldOverride = false) {
     if (Array.isArray(node)) {
       return node.flatMap((item) => {
         if (isPureRef(item)) {
@@ -167,6 +204,7 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
           return Array.isArray(value) ? value : [value];
         }
         if (allowIdOverride && isObject(item) && REF_KEY in item) return [mergeIdOverride(item, file)];
+        if (allowFieldOverride && isObject(item) && REF_KEY in item) return [mergeFieldOverride(item, file)];
         return [walk(item, file)];
       });
     }
@@ -177,7 +215,7 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
           rel(file),
         );
       }
-      return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, walk(value, file)]));
+      return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, walk(value, file, false, key === 'fields')]));
     }
     return node;
   }
@@ -202,6 +240,16 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
           (Array.isArray(value) ? value : [value]).forEach((resolved) => origins.push({
             key, modelId: model.id, name: resolved.name, origin: 'adobe', file: source,
           }));
+        } else if (isObject(field) && REF_KEY in field) {
+          // an Adobe field with display overrides: still Adobe's field (checked in mergeFieldOverride)
+          const { value, file: source } = resolveRef(field[REF_KEY], file);
+          const values = Object.fromEntries(Object.entries(field).filter(([name]) => name !== REF_KEY));
+          origins.push({
+            key, modelId: model.id, name: value?.name, origin: 'adobe', file: source,
+          });
+          fieldOverrides.push({
+            ref: field[REF_KEY], from: rel(file), modelId: model.id, name: value?.name, values,
+          });
         } else {
           origins.push({
             key, modelId: model.id, name: field.name, origin: 'tcs', file: rel(file),
@@ -219,6 +267,6 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
   const doc = Object.fromEntries(Object.entries(source)
     .map(([key, value]) => [key, walk(value, proxyFile, key === 'definitions')]));
   return {
-    doc, refs, origins, overrides,
+    doc, refs, origins, overrides, fieldOverrides,
   };
 }
