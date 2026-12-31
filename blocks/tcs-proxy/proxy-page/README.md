@@ -35,16 +35,30 @@ except `nav` and `footer` (header and footer already load their fragment from th
 |---|---|
 | SEO | Tags: `tags` (aem-tag, multi), Canonical URL: `canonical-url` |
 | Teaser | Teaser Title: `teaser-title`, Teaser Description: `teaser-desc`, Teaser Image: `teaser-image` |
-| Open Graph | OG Title: `og-title`, OG Description: `og-desc`, OG Image: `og-image` |
-| Twitter | Twitter Card: `twitter-card` (default Summary Large Image), Twitter Title: `twitter-title`, Twitter Description: `twitter-desc`, Twitter Image: `twitter-image` |
+| Social sharing | Share Image: `image` (reference), Share Image Alt Text: `image-alt` |
 | Classification | Page Type: `page-type`, Content Type: `content-type` |
-| Robots | Robots Directive: `robots-directive` (default index, follow), Max Image Preview: `max-image-preview` (default large), No Snippet: `no-snippet`, No Image Index: `no-image-index` |
+| Robots | Robots: `robots` (multiselect: noindex, nofollow, nosnippet, noimageindex, max-image-preview:large/standard/none; default max-image-preview:large) |
 | Site structure | Navigation Path: `nav`, Footer Path: `footer`, 404 Path: `error-page` |
 | Visibility | Hide in Nav: `hide-in-nav`, Hide Header: `hide-header`, Hide Footer: `hide-footer`, Hide Canvas: `hide-canvas` |
 | Integrations | AEP DC SDK Script: `aep-dc-script` |
 | Authoring | Author ID: `author-list` (multi), Publish Date: `publish-date` (date), Audio File Path: `audio-file-path`, Reading Time: `reading-time` |
 | Locale | Region: `region`, Country: `country`, Language: `language` (one placeholder option each until the approved lists exist) |
 | Listings | Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority` |
+
+Standard tags (Edge Delivery, `adobe/helix-html-pipeline` `extract-metadata.js`, read
+2026-12-31): only some metadata names become standard tags in the delivered HTML.
+- `robots` is written as `<meta name="robots">`; the selected values are joined with `, `.
+- `image` / `image-alt` become `og:image`, `og:image:secure_url`, `og:image:alt` and
+  `twitter:image` (absolute, optimised). Empty: the page's first image, else
+  `/default-meta-image.png`.
+- `og:title`, `og:description`, `twitter:*` follow the page Title and Description. They
+  could be set separately only by metadata named exactly `og:title`, `twitter:card`, …,
+  which AEM page properties can't be (the `og:` / `twitter:` prefixes aren't registered
+  JCR namespaces), so the OG and Twitter override fields were removed (2026-12-31). A
+  production Edge Function could add them later.
+- `tags` becomes `article:tag`; the custom names above (`page-type`, `nav`, …) stay
+  `<meta name="…">`.
+- Social sites don't run JavaScript: never set these tags from `scripts.js`.
 
 Rules for these fields:
 - Field names are stored on every page: never rename them, add new ones instead (`UE-08`).

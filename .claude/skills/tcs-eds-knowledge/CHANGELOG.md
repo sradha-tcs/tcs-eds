@@ -2,6 +2,18 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: page properties mapped to standard tags (verified on branch `feature/page-property` from `tcs-eds` `e56daa0`)
+
+- **`proxy-page`:** the four robots fields became one `robots` multiselect (written by
+  Edge Delivery as `<meta name="robots">`); OG Image and Twitter Image became one share
+  image `image` (+ `image-alt`), which Edge Delivery uses for `og:image`,
+  `og:image:secure_url`, `og:image:alt` and `twitter:image`. OG Title / Description,
+  Twitter Card / Title / Description removed: only metadata named `og:title`,
+  `twitter:card`, … overrides those tags, and AEM page properties can't have `og:` /
+  `twitter:` names. Source: `adobe/helix-html-pipeline` `src/steps/extract-metadata.js`
+  (main, read 2026-12-31). 30 TCS fields. Delivered output still to be checked on a
+  previewed page.
+
 ## 2026-12-30: page properties (verified on branch `feature/page-property` from `tcs-eds` `5254426`)
 
 - **Validator extension (agreed with the user, `CORE-10`): `adobeFieldOverrides`.** A proxy

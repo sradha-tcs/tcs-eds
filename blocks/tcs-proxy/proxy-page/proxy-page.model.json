@@ -47,69 +47,19 @@
           "label": "Teaser Image"
         },
         {
-          "component": "text",
+          "component": "reference",
           "valueType": "string",
-          "name": "og-title",
-          "label": "OG Title",
-          "description": "The title shown when this page is shared on social media (Open Graph). If empty, the page Title will be used as a fallback."
-        },
-        {
-          "component": "textarea",
-          "valueType": "string",
-          "name": "og-desc",
-          "label": "OG Description",
-          "description": "The text shown when this page is shared on social media (Open Graph). If empty, the page Description will be used as a fallback."
-        },
-        {
-          "component": "aem-content",
-          "valueType": "string",
-          "name": "og-image",
-          "label": "OG Image"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "twitter-card",
-          "label": "Twitter Card",
-          "value": "summary_large_image",
-          "options": [
-            {
-              "name": "Summary",
-              "value": "summary"
-            },
-            {
-              "name": "Summary Large Image",
-              "value": "summary_large_image"
-            },
-            {
-              "name": "Player",
-              "value": "player"
-            },
-            {
-              "name": "App",
-              "value": "app"
-            }
-          ]
+          "name": "image",
+          "label": "Share Image",
+          "multi": false,
+          "description": "The image shown when this page is shared on social media (Open Graph and X/Twitter). If empty, the page's first image will be used as a fallback, or the site's default image."
         },
         {
           "component": "text",
           "valueType": "string",
-          "name": "twitter-title",
-          "label": "Twitter Title",
-          "description": "The title shown when this page is shared on X (Twitter). If empty, the page Title will be used as a fallback."
-        },
-        {
-          "component": "textarea",
-          "valueType": "string",
-          "name": "twitter-desc",
-          "label": "Twitter Description",
-          "description": "The text shown when this page is shared on X (Twitter). If empty, the page Description will be used as a fallback."
-        },
-        {
-          "component": "aem-content",
-          "valueType": "string",
-          "name": "twitter-image",
-          "label": "Twitter Image"
+          "name": "image-alt",
+          "label": "Share Image Alt Text",
+          "description": "Describes the share image for people who can't see it. If empty, the alt text of the page's first image will be used as a fallback."
         },
         {
           "component": "select",
@@ -241,64 +191,44 @@
           ]
         },
         {
-          "component": "select",
-          "valueType": "string",
-          "name": "robots-directive",
-          "label": "Robots Directive",
-          "value": "index, follow",
+          "component": "multiselect",
+          "valueType": "string[]",
+          "name": "robots",
+          "label": "Robots",
+          "description": "Tells search engines how to handle this page. Leave No index and No follow unselected to let them index the page and follow its links. Choose at most one Max image preview option.",
+          "value": [
+            "max-image-preview:large"
+          ],
           "options": [
             {
-              "name": "Index, Follow",
-              "value": "index, follow"
+              "name": "No index (keep out of search results)",
+              "value": "noindex"
             },
             {
-              "name": "No Index, Follow",
-              "value": "noindex, follow"
+              "name": "No follow (don't follow the page's links)",
+              "value": "nofollow"
             },
             {
-              "name": "Index, No Follow",
-              "value": "index, nofollow"
+              "name": "No snippet (no text preview in results)",
+              "value": "nosnippet"
             },
             {
-              "name": "No Index, No Follow",
-              "value": "noindex, nofollow"
+              "name": "No image index (don't index the page's images)",
+              "value": "noimageindex"
+            },
+            {
+              "name": "Max image preview: Large",
+              "value": "max-image-preview:large"
+            },
+            {
+              "name": "Max image preview: Standard",
+              "value": "max-image-preview:standard"
+            },
+            {
+              "name": "Max image preview: None",
+              "value": "max-image-preview:none"
             }
           ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "max-image-preview",
-          "label": "Max Image Preview",
-          "value": "large",
-          "options": [
-            {
-              "name": "None",
-              "value": "none"
-            },
-            {
-              "name": "Standard",
-              "value": "standard"
-            },
-            {
-              "name": "Large",
-              "value": "large"
-            }
-          ]
-        },
-        {
-          "component": "boolean",
-          "valueType": "boolean",
-          "name": "no-snippet",
-          "label": "No Snippet",
-          "value": false
-        },
-        {
-          "component": "boolean",
-          "valueType": "boolean",
-          "name": "no-image-index",
-          "label": "No Image Index",
-          "value": false
         },
         {
           "component": "aem-content",
