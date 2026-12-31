@@ -1,0 +1,24 @@
+.video-block { width: 100%; }
+.video-block--hidden { display: none; }
+.video-block__frame { width: 100%; position: relative; background: #101010; overflow: hidden; }
+.video-block--rounded .video-block__frame { border-radius: var(--video-radius, 12px); }
+.video-block--left .video-block__frame { margin-right: auto; }
+.video-block--right .video-block__frame { margin-left: auto; }
+.video-block--center .video-block__frame { margin-inline: auto; }
+.video-block__media, .video-block__poster { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; border: 0; }
+.video-block__play { cursor: pointer; border: 0; padding: 0; background: #171717; color: white; width: 100%; height: 100%; position: absolute; inset: 0; }
+.video-block__play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; border-radius: 50%; background: #000c; width: 4rem; height: 4rem; font-size: 1.4rem; }
+.video-block__play:focus-visible, .video-block__close:focus-visible, .video-block__transcript:focus-visible { outline: 3px solid #0877dc; outline-offset: 3px; }
+.video-block__caption { margin-top: 1rem; }
+.video-block__transcript { display: inline-block; margin-top: .75rem; }
+.video-block__error { color: white; padding: 1.5rem; }
+.video-block__dialog { padding: 1rem; border: 0; border-radius: 12px; width: min(94vw, 1000px); background: #111; color: white; }
+.video-block__dialog::backdrop { background: #000b; }
+.video-block__dialog-inner { position: relative; padding-top: 2.5rem; }
+.video-block__dialog .video-block__media { position: static; aspect-ratio: 16/9; height: auto; display: block; }
+.video-block__close { position: absolute; top: 0; right: 0; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .video-block { animation: none !important; transition: none !important; } }
+
+.video-block--editor-hidden { opacity: .35; outline: 2px dashed #888; }
+.video-block__embed-holder { position: absolute; inset: 0; }
+.video-block__embed-holder > iframe { width: 100%; height: 100%; }
