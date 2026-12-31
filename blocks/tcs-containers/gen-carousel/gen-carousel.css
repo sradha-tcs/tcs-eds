@@ -1,0 +1,605 @@
+/* Gen Carousel: every slide holds a block (or content) styled by its own CSS */
+.gen-carousel {
+  position: relative;
+}
+
+/* Width Type: Full Width (default) vs Fixed Width */
+.gen-carousel.full-width {
+  width: 100%;
+}
+
+.gen-carousel.fixed-width {
+  max-width: var(--content-max-width, 1200px);
+  margin-inline: auto;
+}
+
+.gen-carousel .gen-carousel-slides {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gen-carousel .gen-carousel-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Auto only: the slides move on their own, they can't be swiped */
+.gen-carousel:is(.auto, .auto-scroll) .gen-carousel-slides {
+  overflow-x: hidden;
+}
+
+.gen-carousel .gen-carousel-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* the slide content (a block wrapper or default content) fills the slide height,
+   so slides of different blocks line up */
+.gen-carousel .gen-carousel-slide > * {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-slide > * > .block {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/*
+ * Header above the slides (Title, Heading type, Description, CTA): kept for legacy authored
+ * content; stacked below 900px
+ */
+.gen-carousel .gen-carousel-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-400);
+  margin-bottom: var(--space-600);
+}
+
+.gen-carousel .gen-carousel-intro-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-200);
+  min-width: 0;
+}
+
+.gen-carousel .gen-carousel-title {
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-description {
+  color: var(--color-text-secondary);
+}
+
+.gen-carousel .gen-carousel-description > * {
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-description > * + * {
+  margin-top: var(--space-200);
+}
+
+.gen-carousel .gen-carousel-intro-cta {
+  flex: 0 0 auto;
+}
+
+@media (width >= 900px) {
+  .gen-carousel .gen-carousel-intro {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-800);
+    margin-bottom: var(--space-800);
+  }
+}
+
+/* steps are scroll markers only; outside the scroll-driven mode they take no space */
+.gen-carousel .gen-carousel-step {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/*
+ * controls: pause / play, previous, dots, next (design: CarouselNavigation, 16px below the
+ * track, the arrows 8px apart)
+ */
+.gen-carousel .gen-carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  margin-top: var(--space-400);
+}
+
+.gen-carousel .gen-carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 24px hit area around the visible pill */
+.gen-carousel .gen-carousel-dot {
+  display: grid;
+  place-items: center;
+  min-width: var(--space-600);
+  height: var(--space-600);
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-100);
+  background: none;
+  cursor: pointer;
+}
+
+.gen-carousel .gen-carousel-dot::before {
+  content: '';
+  width: var(--space-200);
+  height: var(--space-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-neutral-secondary); /* 4.5:1 on white (WCAG 1.4.11) */
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.gen-carousel .gen-carousel-dot:hover::before {
+  background-color: var(--color-bg-brand-hover);
+}
+
+.gen-carousel .gen-carousel-dot[aria-current='true']::before {
+  width: var(--space-600);
+  background-color: var(--color-bg-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gen-carousel .gen-carousel-dot::before {
+    transition: none;
+  }
+}
+
+/* the arrows on or beside the slides are positioned on the frame around the slides */
+.gen-carousel .gen-carousel-frame {
+  position: relative;
+}
+
+.gen-carousel .gen-carousel-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-300);
+  pointer-events: none;
+}
+
+.gen-carousel .gen-carousel-arrows > .button {
+  pointer-events: auto;
+}
+
+/*
+ * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter)
+ */
+.gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding: var(--space-300) var(--space-400);
+  background-color: var(--color-bg-brand-hover);
+  color: var(--gen-carousel-counter-color, var(--color-text-on-neutral));
+}
+
+.gen-carousel.arrows-counter {
+  --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-300));
+  --gen-carousel-counter-color: var(--color-text-on-neutral);
+}
+
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser:not(.bg-dark, .bg-dark-green, .bg-navy, .bg-navy-color, .background, .card, .theme-dark)) {
+  --gen-carousel-counter-color: var(--color-text-default);
+}
+
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser.bg-grey:not(.background, .card, .theme-dark)) {
+  --gen-carousel-counter-color: var(--color-text-neutral);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-stage {
+  position: relative;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls.gen-carousel-controls-counter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  margin: 0;
+  background-color: transparent;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-slide > * > .block {
+  margin-bottom: 0;
+  padding-bottom: calc(var(--gen-carousel-counter-bar) + var(--space-400));
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.gen-carousel .gen-carousel-counter {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  letter-spacing: calc(0.0125 * var(--body-font-size-s));
+}
+
+.gen-carousel .gen-carousel-counter-arrows {
+  display: flex;
+  gap: var(--space-200);
+  margin-left: auto;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-color: var(--gen-carousel-counter-color);
+  background-color: transparent;
+  color: var(--gen-carousel-counter-color);
+  outline-color: var(--gen-carousel-counter-color);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where(:hover, :focus-visible) {
+  border-color: var(--gen-carousel-counter-color);
+  background-color: color-mix(in srgb, var(--gen-carousel-counter-color) 10%, transparent);
+  color: var(--gen-carousel-counter-color);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where([aria-disabled='true']) {
+  border-color: var(--gen-carousel-counter-color);
+  background-color: transparent;
+  color: var(--gen-carousel-counter-color);
+  opacity: 0.35;
+  cursor: default;
+}
+
+/*
+ * Legacy & Arrow navigation style variants (kept for backward compatibility)
+ */
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border-color: transparent;
+  background-color: var(--color-bg-default);
+  color: var(--color-icon-default);
+  transition: background-color 0.2s ease, color 0.2s ease, scale 0.2s ease;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+  scale: 1.125; /* 64px to 72px */
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where([aria-disabled='true']) {
+  visibility: hidden;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link {
+  text-decoration: none;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link::after {
+  mask-image: url('../../icons/arrow-right.svg');
+}
+
+.gen-carousel.arrows-overlay-circle {
+  --gen-carousel-arrow-disabled-bg: rgb(255 255 255 / 75%);
+}
+
+.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button {
+  background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: transparent;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+  left: var(--space-300);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+  right: var(--space-300);
+}
+
+.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
+  background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true'],
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true']:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--gen-carousel-arrow-disabled-bg);
+  color: var(--color-icon-default);
+  cursor: default;
+}
+
+.gen-carousel .gen-carousel-arrows-outside {
+  padding: 0;
+}
+
+.gen-carousel.arrows-outside .gen-carousel-frame {
+  padding: 0 var(--icon-button-size);
+}
+
+.gen-carousel.arrows-outside .gen-carousel-arrows > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+.gen-carousel .gen-carousel-header {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-200);
+  margin-bottom: var(--space-400);
+}
+
+.gen-carousel.arrows-top-right .gen-carousel-header > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+@media (width > 640px) {
+  .gen-carousel .gen-carousel-arrows {
+    padding: 0 var(--space-600);
+  }
+
+  .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
+    padding: var(--space-400) var(--space-800);
+  }
+
+  .gen-carousel.arrows-counter {
+    --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-400));
+  }
+
+  .gen-carousel .gen-carousel-arrows-outside {
+    padding: 0;
+  }
+
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+    left: var(--space-600);
+  }
+
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+    right: var(--space-600);
+  }
+
+  .gen-carousel.arrows-outside .gen-carousel-frame {
+    padding: 0 calc(var(--icon-button-size) + var(--space-400));
+  }
+}
+
+/*
+ * Scroll Behavior: Complete to Scroll (complete-to-scroll) & legacy Sticky Scroll Teaser (sticky-scroll)
+ */
+@media (width >= 1024px) {
+  .gen-carousel:is(.sticky-scroll, .complete-to-scroll).gen-carousel-scroll-driven {
+    --gen-carousel-top: var(--nav-height, 0rem);
+    --gen-carousel-stage-height: calc(100vh - var(--gen-carousel-top));
+    --gen-carousel-step: 60vh;
+  }
+
+  :where(html[data-header-position='float']) .gen-carousel:is(.sticky-scroll, .complete-to-scroll).gen-carousel-scroll-driven {
+    --gen-carousel-top: 0rem;
+  }
+
+  :where(html[data-header-position-desktop='sticky']) .gen-carousel:is(.sticky-scroll, .complete-to-scroll).gen-carousel-scroll-driven {
+    --gen-carousel-top: var(--nav-height, 0rem);
+  }
+
+  :where(html[data-header-position-desktop='float']) .gen-carousel:is(.sticky-scroll, .complete-to-scroll).gen-carousel-scroll-driven {
+    --gen-carousel-top: 0rem;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-runway {
+    position: relative;
+    height: calc(var(--gen-carousel-stage-height) + var(--gen-carousel-slides, 1) * var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage {
+    position: sticky;
+    top: var(--gen-carousel-top);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: var(--gen-carousel-stage-height);
+    padding-bottom: var(--space-600);
+    box-sizing: border-box;
+  }
+
+  .gen-carousel.arrows-counter.gen-carousel-scroll-driven .gen-carousel-stage {
+    padding-bottom: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slides {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * > .block {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media.image-top:not(.background, .card) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media.image-bottom:not(.background, .card) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media :is(picture, img, .teaser-animation) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls {
+    flex: 0 0 auto;
+    margin-top: var(--space-600);
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-header {
+    flex: 0 0 auto;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-toggle {
+    display: none;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step {
+    position: absolute;
+    top: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step-index) * var(--gen-carousel-step));
+    left: 0;
+    width: 100%;
+    height: var(--gen-carousel-step);
+    pointer-events: none;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage + .gen-carousel-step {
+    top: 0;
+    height: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step:last-child {
+    height: auto;
+    bottom: 0;
+  }
+}
+
+/*
+ * Section Style / Background Colours (Grey, Dark, Dark Green, Navy + legacy bg-navy)
+ */
+.gen-carousel.bg-grey {
+  background-color: var(--color-bg-neutral-subtle, #f3f4f6);
+}
+
+.gen-carousel.bg-dark {
+  background-color: var(--color-bg-neutral-strong, #111827);
+}
+
+.gen-carousel.bg-dark-green {
+  background-color: var(--color-bg-brand-dark-green, #0f3d2e);
+}
+
+.gen-carousel:is(.bg-navy, .bg-navy-color) {
+  background-color: var(--color-bg-brand-hover);
+}
+
+/* Light text, links and controls on Dark, Dark Green and Navy */
+.gen-carousel:is(.bg-dark, .bg-dark-green, .bg-navy, .bg-navy-color)
+  :is(.gen-carousel-intro, .gen-carousel-controls, .gen-carousel-header, .gen-carousel-arrows-outside) {
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-text-brand: var(--brand-300);
+  --color-icon-brand: var(--color-text-on-neutral);
+  --color-focus: var(--brand-300);
+  --link-color: var(--brand-300);
+  --link-hover-color: var(--color-text-on-neutral);
+
+  color: var(--color-text-on-neutral);
+}
+
+.gen-carousel:is(.bg-dark, .bg-dark-green, .bg-navy, .bg-navy-color)
+  .gen-carousel-controls:not(.gen-carousel-controls-counter) {
+  --color-border-neutral-secondary: var(--color-text-inverse-secondary);
+  --color-bg-brand: var(--color-text-on-neutral);
+  --color-bg-brand-hover: var(--color-text-inverse-secondary);
+}
+
+/*
+ * White Circle Arrows (on hover, hide at ends)
+ */
+@media (hover: hover) and (pointer: fine) {
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, scale 0.2s ease;
+  }
+
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame:is(:hover, :has(:focus-visible)) .gen-carousel-arrows > .button.icon-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button,
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    transition: none;
+  }
+}
