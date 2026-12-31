@@ -4,9 +4,9 @@
  * Back returns to the level above. Used by the site menu (Default and Secondary, desktop)
  * and by the Primary dock. The links come from the query index (canvas-tree.js).
  */
-import { fetchQueryIndex } from '../../../scripts/utils.js';
+import { fetchQueryIndex, pageLink, toSitePath } from '../../../scripts/utils.js';
 import {
-  buildMenuTree, findNode, isWithin, normalizePath, openingLevel,
+  buildMenuTree, findNode, isWithin, openingLevel,
 } from './canvas-tree.js';
 import LABELS, { label } from './canvas-labels.js';
 
@@ -66,7 +66,7 @@ export default function buildNavigation({
     if (node === tree) {
       const home = document.createElement('a');
       home.className = 'conversation-canvas-nav-home';
-      home.href = tree.path;
+      home.href = pageLink(tree.path, window.location.pathname);
       home.setAttribute('aria-label', LABELS.home);
       items.push(item(home));
     } else {
@@ -78,7 +78,7 @@ export default function buildNavigation({
     node.children.forEach((child) => {
       const link = document.createElement('a');
       link.className = 'conversation-canvas-nav-item';
-      link.href = child.path;
+      link.href = pageLink(child.path, window.location.pathname); // the author page on AEM author
       link.textContent = child.title;
       if (child === current) link.setAttribute('aria-current', 'page');
       else if (isWithin(current, child)) link.classList.add('conversation-canvas-nav-current');
@@ -110,7 +110,7 @@ export default function buildNavigation({
       nav.setAttribute('aria-busy', 'true');
       loading = fetchQueryIndex().then((rows) => {
         tree = buildMenuTree(rows, root, depth);
-        current = findNode(tree, normalizePath(window.location.pathname));
+        current = findNode(tree, toSitePath(window.location.pathname));
         nav.removeAttribute('aria-busy');
         reset();
       });

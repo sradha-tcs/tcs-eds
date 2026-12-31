@@ -25,7 +25,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 5cd2648 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | 3b2db75 2026-12-31 (+ uncommitted changes) |
+| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | bac5145 2026-12-31 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
@@ -194,12 +194,12 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | NOT VERIFIED |
 | 21 | Example usage | NOT VERIFIED |
-| 22 | Last verified revision | 3b2db75 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | bac5145 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | NOT VERIFIED |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | NOT VERIFIED |
 | 26 | Decorator dependencies | NOT VERIFIED |
-| 27 | Utility dependencies | `toClassName (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `isSafeUrl (scripts/utils.js)`, `localeRoot (scripts/utils.js)`, `prefersReducedMotion (scripts/utils.js)`, `uniqueId (scripts/utils.js)`, `registerCanvas (default) (blocks/tcs-content/conversation-canvas/canvas-controller.js)`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)`, `LABELS (default) (blocks/tcs-content/conversation-canvas/canvas-labels.js)` |
+| 27 | Utility dependencies | `toClassName (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `isSafeUrl (scripts/utils.js)`, `localeRoot (scripts/utils.js)`, `prefersReducedMotion (scripts/utils.js)`, `toSitePath (scripts/utils.js)`, `uniqueId (scripts/utils.js)`, `registerCanvas (default) (blocks/tcs-content/conversation-canvas/canvas-controller.js)`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)`, `LABELS (default) (blocks/tcs-content/conversation-canvas/canvas-labels.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## modal

@@ -15,14 +15,17 @@ export function normalizePath(path) {
 }
 
 /**
- * The menu label of a page: its title without a "| suffix", else its last path segment.
+ * The menu label of a page: its title without a "| suffix", else its last path segment
+ * as words with a capital first letter (`what-we-do` becomes "What we do").
  * @param {string} title
  * @param {string} path
  * @returns {string}
  */
 export function menuTitle(title, path) {
   const text = String(title || '').replace(/\s*\|.*$/, '').trim();
-  return text || path.split('/').pop().replace(/-/g, ' ');
+  if (text) return text;
+  const words = path.split('/').pop().replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 /** Pages a menu must not list: robots noindex (helix-query.yaml `robots`). */

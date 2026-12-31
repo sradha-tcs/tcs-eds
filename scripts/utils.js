@@ -12,6 +12,9 @@ const QUERY_INDEX_PAGE_SIZE = 500;
 const LOCALE_FOLDERS = ['language-masters'];
 const LOCALE = /^[a-z]{2}(-[a-z]{2})?$/;
 
+/** The site folder at the start of an AEM author page path: `/content/<site>` (not the DAM). */
+const AUTHOR_SITE_FOLDER = /^\/content\/(?!dam\/)[^/]+(?=\/|$)/;
+
 const idCounters = new Map();
 let queryIndex;
 
@@ -47,6 +50,37 @@ export function isSafeUrl(value) {
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url);
   if (scheme) return ['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase());
   return /^(\/|\.{1,2}\/|#|\?|\w)/.test(url);
+}
+
+/**
+ * The published path of a page. On AEM author (Universal Editor) a page path starts with
+ * the site folder and ends with `.html`; on the published site it has neither:
+ * `/content/tcs-eds/us/en/home.html` becomes `/us/en/home`. A published path only loses
+ * its `.html`.
+ * @param {string} path A page path from the address bar or an authored link
+ * @returns {string} The published path, or '' for an empty path
+ */
+export function toSitePath(path) {
+  const value = String(path || '').trim();
+  if (!value) return '';
+  const withoutSiteFolder = value.replace(AUTHOR_SITE_FOLDER, '');
+  return withoutSiteFolder.replace(/\.html$/, '') || '/';
+}
+
+/**
+ * A link to a published page that opens where the visitor is. On AEM author (the current
+ * page is below `/content/<site>` and ends with `.html`) it is the author page:
+ * `/us/en/careers` becomes `/content/tcs-eds/us/en/careers.html`. On the published site,
+ * whose paths have no `.html`, it is the path itself.
+ * @param {string} path A published page path, e.g. `/us/en/careers`
+ * @param {string} currentPath The path of the current page (window.location.pathname)
+ * @returns {string}
+ */
+export function pageLink(path, currentPath) {
+  const current = String(currentPath || '');
+  const siteFolder = current.endsWith('.html') && AUTHOR_SITE_FOLDER.exec(current)?.[0];
+  if (!siteFolder || !String(path).startsWith('/')) return path;
+  return path === '/' ? `${siteFolder}.html` : `${siteFolder}${path}.html`;
 }
 
 /**

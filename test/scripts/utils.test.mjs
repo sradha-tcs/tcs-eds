@@ -4,7 +4,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  isSafeUrl, localeRoot, prefersReducedMotion, uniqueId,
+  isSafeUrl, localeRoot, pageLink, prefersReducedMotion, toSitePath, uniqueId,
 } from '../../scripts/utils.js';
 
 describe('isSafeUrl', () => {
@@ -37,6 +37,42 @@ describe('localeRoot', () => {
     assert.equal(localeRoot('/careers'), '');
     assert.equal(localeRoot('/language-masters'), '');
     assert.equal(localeRoot(undefined), '');
+  });
+});
+
+describe('toSitePath', () => {
+  it('turns an AEM author page path into its published path', () => {
+    assert.equal(toSitePath('/content/tcs-eds/us/en/home.html'), '/us/en/home');
+    assert.equal(toSitePath('/content/tcs-eds/us/en/home'), '/us/en/home');
+    assert.equal(toSitePath('/content/tcs-eds.html'), '/');
+  });
+
+  it('keeps a published path, without .html', () => {
+    assert.equal(toSitePath('/us/en/home'), '/us/en/home');
+    assert.equal(toSitePath('/us/en/careers.html'), '/us/en/careers');
+    assert.equal(toSitePath('/'), '/');
+  });
+
+  it('leaves DAM paths and empty values alone', () => {
+    assert.equal(toSitePath('/content/dam/tcs-eds/logo.png'), '/content/dam/tcs-eds/logo.png');
+    assert.equal(toSitePath(''), '');
+    assert.equal(toSitePath(undefined), '');
+  });
+});
+
+describe('pageLink', () => {
+  const authorPage = '/content/tcs-eds/references/canvas-references/conversation-canvas.html';
+
+  it('links to the author page while editing on AEM author', () => {
+    assert.equal(pageLink('/us/en/careers', authorPage), '/content/tcs-eds/us/en/careers.html');
+    assert.equal(pageLink('/', authorPage), '/content/tcs-eds.html');
+  });
+
+  it('keeps the published path on the published site', () => {
+    assert.equal(pageLink('/us/en/careers', '/us/en/home'), '/us/en/careers');
+    assert.equal(pageLink('/us/en/careers', undefined), '/us/en/careers');
+    // a published path may start with /content/ too (no .html): not author
+    assert.equal(pageLink('/us/en/careers', '/content/index'), '/us/en/careers');
   });
 });
 

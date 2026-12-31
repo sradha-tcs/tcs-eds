@@ -83,7 +83,7 @@ When the design system adds tokens for them, replace the values in that one plac
 | `_conversation-canvas.json` | Universal Editor definitions, models and filter | – |
 
 Shared helpers in `scripts/utils.js` (`isSafeUrl`, `localeRoot`, `uniqueId`,
-`prefersReducedMotion`, `fetchQueryIndex`), and from `scripts/scripts.js`: `isEditor`,
+`prefersReducedMotion`, `fetchQueryIndex`, `toSitePath`, `pageLink`), and from `scripts/scripts.js`: `isEditor`,
 `moveInstrumentation`, `decorateBlockAnchor` (the anchor field).
 
 ## Content model
@@ -185,6 +185,11 @@ search form and the navigation, which is always visible on desktop.
   mobile, where the header's own menu is used.
 - The tree comes from `/query-index.json` (loaded once per page, on first open). Pages
   with `robots: noindex` and pages whose parent isn't in the index are left out.
+- The index lists published paths (`/us/en/home/careers`). The Menu root path picked in
+  Universal Editor is an author path (`/content/tcs-eds/us/en/home`), so it is converted
+  first (`toSitePath`: the `/content/<site>` folder and `.html` are dropped). On AEM author
+  the menu links go to the author pages (`pageLink`: `/content/tcs-eds/us/en/home/careers.html`);
+  on the site they stay published paths.
 - Opens on the current branch (`openingLevel`); a page with sub-pages gets a "Show X
   pages" button; levels below the root get a "Back to X" button. Focus moves to the new
   level. The current page has `aria-current="page"`.
@@ -299,7 +304,8 @@ page down and up on desktop, tablet and mobile. Check the states on `<html>`
 ## Follow-ups
 
 - **Query index title:** `/query-index.json` has no `title` column today, so menu labels
-  fall back to the path segment. Add `title` to `helix-query.yaml`.
+  come from the page name with a capital first letter (`what-we-do` → "What we do").
+  Add `title` to `helix-query.yaml` to use the page titles.
 - **Localisation:** the texts in `canvas-labels.js` are English; move them to
   placeholders per locale.
 - **Answers page** (`canvas.html`), answers through an Edge Function (code supplied

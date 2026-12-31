@@ -33,8 +33,8 @@ describe('normalizePath and menuTitle', () => {
 
   it('drops a "| suffix" and falls back to the last path segment', () => {
     assert.equal(menuTitle('What We Do | TCS', '/en/what-we-do'), 'What We Do');
-    assert.equal(menuTitle('', '/en/about-us'), 'about us');
-    assert.equal(menuTitle(undefined, '/en/cloud'), 'cloud');
+    assert.equal(menuTitle('', '/en/about-us'), 'About us');
+    assert.equal(menuTitle(undefined, '/en/cloud'), 'Cloud');
   });
 });
 
@@ -43,7 +43,7 @@ describe('buildMenuTree', () => {
     const tree = buildMenuTree(ROWS, '/en', 1);
     assert.equal(tree.path, '/en');
     assert.equal(tree.level, 0);
-    assert.deepEqual(titles(tree), ['about us', 'Careers', 'What We Do']);
+    assert.deepEqual(titles(tree), ['About us', 'Careers', 'What We Do']);
     assert.deepEqual(titles(findNode(tree, '/en/what-we-do')), []);
   });
 

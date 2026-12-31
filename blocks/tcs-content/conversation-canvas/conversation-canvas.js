@@ -7,7 +7,7 @@
 import { toClassName } from '../../../scripts/aem.js';
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  isSafeUrl, localeRoot, prefersReducedMotion, uniqueId,
+  isSafeUrl, localeRoot, prefersReducedMotion, toSitePath, uniqueId,
 } from '../../../scripts/utils.js';
 import registerCanvas from './canvas-controller.js';
 import buildNavigation from './canvas-nav.js';
@@ -236,11 +236,12 @@ function buildIntro(config) {
 
 /** The settings of the site navigation (menu root and depth). */
 function menuSettings(config) {
+  // the query index lists published paths, so an author path (/content/<site>/…) is converted
   const root = hrefOf(config.menurootpath);
+  const rootPath = root ? toSitePath(new URL(root, window.location.href).pathname) : '';
   const depth = Number.parseInt(textOf(config.menudepth), 10);
   return {
-    root: (root && new URL(root, window.location.href).pathname)
-      || localeRoot(window.location.pathname) || '/',
+    root: rootPath || localeRoot(toSitePath(window.location.pathname)) || '/',
     depth: MENU_DEPTHS.includes(depth) ? depth : MENU_DEPTHS[0],
   };
 }
