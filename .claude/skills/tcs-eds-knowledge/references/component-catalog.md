@@ -25,15 +25,15 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 7c738f1 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | f7f7fe8 2026-12-31 |
+| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | f7f7fe8 2026-12-31 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 50c5aee 2026-12-31 (+ uncommitted changes) |
+| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 (+ uncommitted changes) |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | f915954 2026-12-31 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | c87d656 2026-12-31 |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | c87d656 2026-12-31 (+ uncommitted changes) |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -186,16 +186,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `history-timeline`: `history-timeline-item` |
 | 12 | JavaScript dependencies | `blocks/tcs-content/history-timeline/history-timeline.js` imports `scripts/scripts.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/history-timeline/history-timeline.css`; global tokens: `--space-400`, `--color-surface-panel`, `--color-text-primary`, `--padding-lr`, `--space-600`, `--font-size-scale-6`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--space-800`, `--space-100`, `--border-width-100`, `--careers-photo-backing`, `--focus-ring-width`, `--color-focus-ring`, `--space-2000`, `--color-border-strong`, `--space-300`, `--space-200`, `--font-size-scale-10`, `--line-height-display-1`, `--letter-spacing-display-1`, `--color-text-section-supporting`, `--font-size-scale-2`, `--letter-spacing-body-3`, `--space-5000`, `--color-surface-canvas`, `--icon-size-l`, `--color-action-primary`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--border-width-200`, `--color-action-on-primary`; block-local custom properties: `--history-timeline-header-max`, `--history-timeline-gutter`, `--history-timeline-gap`, `--history-timeline-card-width`, `--history-timeline-card-height`, `--history-timeline-closing-size` |
+| 13 | CSS dependencies | `blocks/tcs-content/history-timeline/history-timeline.css`; global tokens: `--space-400`, `--color-surface-panel`, `--color-text-primary`, `--padding-lr`, `--history-timeline-header-max-width`, `--space-600`, `--font-size-scale-6`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--space-800`, `--space-100`, `--border-width-100`, `--careers-photo-backing`, `--focus-ring-width`, `--color-focus-ring`, `--space-2000`, `--history-timeline-card-1-width`, `--history-timeline-card-1-height`, `--color-border-strong`, `--history-timeline-card-2-width`, `--history-timeline-card-2-height`, `--history-timeline-card-3-width`, `--history-timeline-card-3-height`, `--history-timeline-card-4-width`, `--history-timeline-card-4-height`, `--history-timeline-card-5-width`, `--history-timeline-card-5-height`, `--history-timeline-card-6-width`, `--history-timeline-card-6-height`, `--history-timeline-card-7-width`, `--history-timeline-card-7-height`, `--history-timeline-card-8-width`, `--history-timeline-card-8-height`, `--space-300`, `--space-200`, `--font-size-scale-10`, `--line-height-display-1`, `--letter-spacing-display-1`, `--color-text-section-supporting`, `--font-size-body-3`, `--line-height-body-3`, `--letter-spacing-body-3`, `--space-5000`, `--color-surface-canvas`, `--history-timeline-closing-width`, `--history-timeline-closing-font-size`, `--history-timeline-closing-line-height`, `--icon-size-l`, `--color-action-primary`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--border-width-200`, `--color-action-on-primary`; block-local custom properties: `--history-timeline-gutter`, `--history-timeline-gap`, `--history-timeline-card-width`, `--history-timeline-card-height` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)`, `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
+| 16 | Responsive behaviour | media queries: `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
 | 17 | Accessibility requirements | Uses an ordered list, author-selected heading levels and authored image alt text; authors must choose a heading level that fits the page. (JS sets: `aria-label`, `aria-controls`, `aria-hidden`, `role`) |
 | 18 | Crawlability | Authored milestone content is delivered in the initial block markup. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Universal Editor markup and editing need verification on a published preview. Shared animation options do not provide motion speed or trigger; the shared animation does not stagger individual milestones. |
 | 21 | Example usage | Add History Timeline in a section or Columns Container, then add Milestone items. |
-| 22 | Last verified revision | f7f7fe8 2026-12-31 |
+| 22 | Last verified revision | f7f7fe8 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager for a first-section block, otherwise lazy: `loadBlock()` calls the block decorator. |
@@ -285,7 +285,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-content/video/video.js` imports `scripts/scripts.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video/video-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/video/video.css`; global tokens: `--color-white`, `--color-blue-950`, `--icon-size-l`, `--radius-l`, `--color-surface-media-metadata`, `--color-media-protection-tint`, `--border-width-200`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--focus-ring-width`, `--color-text-on-media`, `--space-400`, `--space-200`, `--color-text-secondary`, `--layout-gutter`; block-local custom properties: `--video-radius`, `--video-control-size`, `--video-control-ink`, `--video-control-surface` |
+| 13 | CSS dependencies | `blocks/tcs-content/video/video.css`; global tokens: `--color-white`, `--color-blue-950`, `--icon-size-l`, `--radius-l`, `--video-max-width-square`, `--video-max-width-vertical`, `--color-surface-media-metadata`, `--color-media-protection-tint`, `--border-width-200`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--focus-ring-width`, `--color-text-on-media`, `--space-400`, `--space-1200`, `--space-200`, `--color-text-secondary`, `--layout-gutter`; block-local custom properties: `--video-radius`, `--video-control-size`, `--video-control-ink`, `--video-control-surface` |
 | 14 | Edge Function dependencies | NOT VERIFIED |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
@@ -294,7 +294,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | NOT VERIFIED |
 | 21 | Example usage | NOT VERIFIED |
-| 22 | Last verified revision | 0da44b3 2026-12-31 |
+| 22 | Last verified revision | 0da44b3 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | NOT VERIFIED |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | NOT VERIFIED |
@@ -327,7 +327,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Modal links open only same-site pages. Text and Title are stored as `linkLabel` / `linkTooltip` (AEM drops collapsed `linkText` / `linkTitle` when the link is a bare address such as www.google.com); bare web addresses get https://. Buttons saved with `linkText` / `linkTitle` still render, but their dialog shows Text and Title empty. Button Type is stored as `linkTarget` (the sheet's `linkType` is Adobe's strong/em field) and Motion Speed / Animation Trigger as `classes_motionSpeed` / `classes_animationTrigger`. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified. |
 | 21 | Example usage | Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration. |
-| 22 | Last verified revision | 50c5aee 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | f915954 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `modal` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support |
@@ -459,7 +459,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The text is not editable on the page: it is edited in the properties panel, so a click selects the block. Selected words are coloured by linking them to #black, #grey-600, #white or #grey-200. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type the text in the properties panel, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | c87d656 2026-12-31 |
+| 22 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |

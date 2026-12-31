@@ -24,11 +24,11 @@
 }
 
 .video.video-ratio-1-1 .video-figure {
-  max-width: 40rem;
+  max-width: var(--video-max-width-square);
 }
 
 .video.video-ratio-9-16 .video-figure {
-  max-width: 25rem;
+  max-width: var(--video-max-width-vertical);
 }
 
 .video.video-align-center .video-figure {
@@ -157,8 +157,8 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: var(--space-1200);
+  height: var(--space-1200);
   border: 0;
   padding: 0;
   background: none;

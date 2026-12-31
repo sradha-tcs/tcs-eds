@@ -3131,7 +3131,7 @@ NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
 
-NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: f915954 2026-12-31.
 
 ### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
 
@@ -3156,7 +3156,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:41`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
 
@@ -3181,7 +3181,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:79`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
 
@@ -3206,7 +3206,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `const { config, warnings } = normalizeConfig(values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
 
@@ -3231,7 +3231,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:115`: `link.className = linkClasses(config).join(' ');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
 
@@ -3256,7 +3256,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:149`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
 
@@ -3281,7 +3281,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:122`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
 
@@ -3306,7 +3306,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### normalizeHref (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizehref"></a>
 
@@ -3331,11 +3331,11 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:94`: `const href = normalizeHref(values.link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button.js`
 
-NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: f915954 2026-12-31.
 
 ### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
 
@@ -3360,7 +3360,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:89`: `const { values, anchor } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
 
@@ -3385,7 +3385,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:99`: `if (!href || !isSafe(href)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
 
@@ -3410,7 +3410,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:127`: `link.replaceChildren(hiddenText(name), icon);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
 
@@ -3435,7 +3435,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
 
@@ -3460,7 +3460,7 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 

@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: No hard-coded values in the Video, History Timeline, Proxy Button and Proxy Text CSS (working tree on `feature/5-blocks`, after `f915954`)
+
+- `styles/global.css` component tokens: `--history-timeline-card-1..8-width/height` (Tablet and up: Figma Article-1..8; Mobile: [extension]), `--history-timeline-closing-width` (Figma Continuation/width), `--history-timeline-closing-font-size` / `-line-height` (Figma Tokens/Font Size/22, Line Height/32), `--history-timeline-header-max-width` (375 / 768px, then `--layout-fixed-max-width`), `--video-max-width-square` / `-vertical` ([extension]).
+- History Timeline: the block's own breakpoint overrides are gone (the tokens change per mode); the description uses the Body 3 tokens (line height 22.4px, was 22px). Video: the Pause / Play target uses `--space-1200`. Proxy Button: the underline offset comes from the global link style. Proxy Text: no `0ms` fallback on the word delay.
+- Rendering checked at 375 / 800 / 1300px: unchanged apart from the description line height.
+
 ## 2026-12-31: Proxy Button shows its Text for external addresses (working tree on `feature/5-blocks`, after `50c5aee`)
 
 - Text and Title are `linkLabel` / `linkTooltip`: AEM renders a link that is neither an AEM resource nor an `http(s)://`/`#` address (for example `www.google.com`) as plain text and drops the collapsed `linkText` / `linkTitle`, so the button showed the address. `linkText` / `linkTitle` rows and folded anchors are still read; the title `decorateButtons()` copies from the link text is ignored.

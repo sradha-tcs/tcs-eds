@@ -122,7 +122,8 @@
 .proxy-button.proxy-button-underline .proxy-button-label {
   text-decoration-line: underline;
   text-decoration-thickness: var(--border-width-100);
-  text-underline-offset: 0.15em;
+
+  /* the underline offset comes from the global link style (styles/global.css) */
 }
 
 .proxy-button .proxy-button-empty {
