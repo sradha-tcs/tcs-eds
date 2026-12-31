@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "testimonial"
       ]
     },
     "columns-container": {
@@ -68,7 +69,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "testimonial"
       ]
     }
   },
