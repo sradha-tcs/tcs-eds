@@ -184,12 +184,12 @@
       }
     },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js": {
-      "summary": "The Canvas site menu: a `nav` built from the query index, with disclosure buttons for the sub-pages.",
+      "summary": "The Canvas site menu: one row of pills under the bar, built from the query index; a section pill shows that page's own row with a Back button (Figma \"Navigation\", 11:90).",
       "defaults": {
         "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
-        "accessibility": "named `nav`, disclosure buttons with `aria-expanded`/`aria-controls`, `aria-current` on the current page, Esc closes a sub-panel and returns focus",
+        "accessibility": "named `nav`, named Home and Back buttons, \"(sub-pages)\" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back",
         "performance": "the query index is fetched once, when the menu first opens (Primary: when decorated)",
-        "tests": "none (DOM; the tree rules are tested in canvas-config)"
+        "tests": "none (DOM; the tree rules are tested in canvas-config; checked on the local preview)"
       }
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js": {
@@ -1113,34 +1113,18 @@
       "stage": "first menu open",
       "sideEffects": "fetches `/query-index.json` (paged, 500 rows), cached for the page; `[]` on failure"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuLink": {
-      "stage": "first menu open",
-      "sideEffects": "none (returns a new link)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#subPageList": {
-      "stage": "first menu open",
-      "sideEffects": "none (returns a new list)"
-    },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js#containsPath": {
       "stage": "first menu open",
       "sideEffects": "none (pure)",
       "returns": "boolean"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#closeSubPages": {
-      "stage": "menu interaction (open another item, Esc, menu close)",
-      "sideEffects": "sets `aria-expanded=\"false\"` and hides the open sub-panels"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuItem": {
-      "stage": "first menu open",
-      "sideEffects": "click listener on the disclosure button"
-    },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js#fillMenu": {
       "stage": "first menu open (Primary: when decorated)",
-      "sideEffects": "fetches the query index; fills the `nav`"
+      "sideEffects": "fetches the query index; stores the menu state; fills the `nav`"
     },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js#createMenu": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "Esc key listener on the `nav`"
+      "sideEffects": "one click listener (section pills, Back) and an Escape listener on the `nav`"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#isShown": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
@@ -1245,7 +1229,7 @@
     },
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildMenu": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "toggle click, document Escape and outside-click listeners, focusout on the row, backdrop click; fills the menu on first open"
+      "sideEffects": "toggle click, document Escape and outside-click listeners, focusout on the row, backdrop click; fills the menu on first open and scrolls it into view"
     },
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildRow": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
@@ -1285,6 +1269,53 @@
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "replaces the block content",
       "example": "called by `loadBlock()`; not called directly"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#listItem": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new list item)",
+      "returns": "HTMLLIElement"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuLink": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new link)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#homeLink": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new link)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#backButton": {
+      "stage": "going into a section",
+      "sideEffects": "none (returns a new button)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#pageItem": {
+      "stage": "first menu open",
+      "sideEffects": "none (returns a new link or button)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showLevel": {
+      "stage": "first menu open; going into a section and back",
+      "sideEffects": "replaces the content of the `nav`",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#goInto": {
+      "stage": "click on a section pill",
+      "sideEffects": "adds the page to the trail; redraws the row; moves the focus to Back",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#goBack": {
+      "stage": "click on Back, or Escape in a section row",
+      "sideEffects": "removes the last page from the trail; redraws the row; moves the focus to the section pill",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showMainMenu": {
+      "stage": "menu close",
+      "sideEffects": "clears the trail and redraws the main row (only when a section row is shown)",
+      "returns": "nothing",
+      "example": "showMainMenu(nav)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#barHeight": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout)",
+      "returns": "number (px)"
     }
   }
 }

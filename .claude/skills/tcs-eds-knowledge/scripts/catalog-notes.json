@@ -213,7 +213,7 @@
       "classification": "static (class 1, `repository-boundaries.md`); AI answers later come from an Edge Function through the `conversation-canvas:search` event or the Search page",
       "edgeFunctions": "none in this round (answers: planned, in `tcs-edge-function`)",
       "purpose": "An \"ask us\" block: title, search bar and quick actions. Styles Default, Secondary (suggestions list) and Primary (sticky dock with the site menu). The search bar floats at the bottom of the window and docks on the next Canvas (floating journey).",
-      "accessibility": "Search landmark with a labelled field, named icon buttons, disclosure menu (`aria-expanded`, Escape returns focus; the page behind is blurred and tabbing out closes the menu), messages in a `role=\"status\"` region, glow only while hovered or focused, reduced motion respected.",
+      "accessibility": "Search landmark with a labelled field, named icon buttons, site menu as one row of pills under the bar (named Home and Back buttons, focus moved on going into a section and back, Escape goes back then closes; the page behind is blurred and tabbing out closes the menu), messages in a `role=\"status\"` region, glow only while hovered or focused, reduced motion respected.",
       "limitations": "Desktop (from 1200px) done; tablet and mobile tuning is the next step. The site menu reads `/query-index.json`, which AEM author doesn't have (\"No pages found\" in Universal Editor). The journey doesn't run in Universal Editor.",
       "related": [
         "header",

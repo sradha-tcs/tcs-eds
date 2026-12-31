@@ -259,37 +259,63 @@ main > .section.full-width .conversation-canvas {
   justify-content: center;
 }
 
+/*
+ * The row: the bar and, while open, the site menu under it (section 6). Only its parts take
+ * clicks, so a full-width floating row doesn't block the page beside the bar.
+ */
 .conversation-canvas .conversation-canvas-row {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  text-align: start;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-row > * {
+  pointer-events: auto;
+}
+
+/* The bar: menu button and search form, 675px wide */
+.conversation-canvas .conversation-canvas-bar {
   display: flex;
   align-items: center;
   gap: var(--space-400);
   inline-size: 100%;
   max-inline-size: var(--footer-prompt-max-width);
-  text-align: start;
 }
 
-/* Icons are drawn in the colour of their button */
+/* Icons (Figma icon set, 11:90) are drawn in the colour of their button */
 .conversation-canvas .conversation-canvas-icon {
   display: inline-block;
   flex: none;
-  inline-size: var(--icon-size-s);
-  block-size: var(--icon-size-s);
+  inline-size: 1.25rem; /* 20px, Figma: icon in a pill */
+  block-size: 1.25rem;
   background-color: currentcolor;
   mask: var(--conversation-canvas-icon) center / contain no-repeat;
 }
 
 .conversation-canvas .icon-menu { --conversation-canvas-icon: url('../../../icons/menu.svg'); }
 .conversation-canvas .icon-close-thin { --conversation-canvas-icon: url('../../../icons/close-thin.svg'); }
-.conversation-canvas .icon-mic { --conversation-canvas-icon: url('../../../icons/mic.svg'); }
+.conversation-canvas .icon-arrow-left { --conversation-canvas-icon: url('../../../icons/arrow-left.svg'); }
 .conversation-canvas .icon-arrow-right { --conversation-canvas-icon: url('../../../icons/arrow-right.svg'); }
 .conversation-canvas .icon-chevron-down { --conversation-canvas-icon: url('../../../icons/chevron-down.svg'); }
 .conversation-canvas .icon-chevron-right { --conversation-canvas-icon: url('../../../icons/chevron-right.svg'); }
-.conversation-canvas .icon-search { --conversation-canvas-icon: url('../../../icons/search.svg'); }
+.conversation-canvas .icon-search { --conversation-canvas-icon: url('../../../icons/search-thin.svg'); }
+.conversation-canvas .icon-home { --conversation-canvas-icon: url('../../../icons/home.svg'); }
 
-/* Menu button (Figma "Close control"): a blue circle; shows from 1200px (section 10) */
-.conversation-canvas .conversation-canvas-menu-toggle {
-  display: none;
+.conversation-canvas .icon-mic {
+  --conversation-canvas-icon: url('../../../icons/mic.svg');
+
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+}
+
+/* Round blue buttons (Figma "Circle Menu"): the menu button and Back (section 6) */
+.conversation-canvas .conversation-canvas-menu-toggle,
+.conversation-canvas .conversation-canvas-nav-back {
+  display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -303,14 +329,27 @@ main > .section.full-width .conversation-canvas {
   cursor: pointer;
 }
 
-.conversation-canvas .conversation-canvas-menu-toggle:hover {
+/* The menu button shows from 1200px (section 10) */
+.conversation-canvas .conversation-canvas-menu-toggle {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle:hover,
+.conversation-canvas .conversation-canvas-nav-back:hover {
   background-color: var(--color-action-hover);
 }
 
 /* The blue circle needs a ring that isn't blue to show its focus */
-.conversation-canvas .conversation-canvas-menu-toggle:focus-visible {
+.conversation-canvas .conversation-canvas-menu-toggle:focus-visible,
+.conversation-canvas .conversation-canvas-nav-back:focus-visible {
   outline-color: var(--color-text-primary);
   outline-offset: var(--border-width-200);
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle .conversation-canvas-icon,
+.conversation-canvas .conversation-canvas-nav-back .conversation-canvas-icon {
+  inline-size: 1rem; /* 16px, Figma */
+  block-size: 1rem;
 }
 
 /* Hamburger while closed, X while open */
@@ -479,15 +518,16 @@ main > .section.full-width .conversation-canvas {
   display: none;
 }
 
-/* 6. Site menu (opened by the menu button; Primary: section 9) ------------- */
+/* 6. Site menu (Figma "Navigation": one row of pills under the bar) ---------- */
 .conversation-canvas .conversation-canvas-nav {
   display: none;
 }
 
-/* The menu opens above the search bar, so it also works while the bar floats */
+/* In the page, the open menu lies 40px under the bar, over what follows (which is blurred);
+   a floating bar and the Primary dock make room for it instead (sections 8 and 9) */
 .conversation-canvas .conversation-canvas-menu-open .conversation-canvas-nav {
   position: absolute;
-  inset-block-end: calc(100% + var(--space-400));
+  inset-block-start: calc(100% + var(--space-1000));
   inset-inline: 0;
   z-index: var(--z-index-dropdown);
   display: block;
@@ -514,8 +554,6 @@ main > .section.full-width .conversation-canvas {
 }
 
 .conversation-canvas .conversation-canvas-nav-list,
-.conversation-canvas .conversation-canvas-subnav-list,
-.conversation-canvas .conversation-canvas-subnav-nested,
 .conversation-canvas .conversation-canvas-actions,
 .conversation-canvas .conversation-canvas-filters {
   margin: 0;
@@ -523,92 +561,13 @@ main > .section.full-width .conversation-canvas {
   list-style: none;
 }
 
+/* The pills are the quick-action pills (section 7), 12px apart */
 .conversation-canvas .conversation-canvas-nav-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-300);
-}
-
-/* Each page is a see-through pill; the current page and an open section are filled */
-.conversation-canvas .conversation-canvas-nav-link {
-  display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
-  padding: var(--space-200) var(--space-600);
-  border: var(--border-width-100) solid var(--color-border-strong);
-  border-radius: var(--radius-full);
-  background-color: var(--conversation-canvas-pill-background);
-  color: var(--color-text-primary);
-  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-label-1);
-  line-height: var(--line-height-label-1);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.conversation-canvas .conversation-canvas-nav-link:hover {
-  background-color: var(--color-secondary-hover-background);
-}
-
-.conversation-canvas .conversation-canvas-nav-link[aria-current],
-.conversation-canvas .conversation-canvas-nav-link[aria-expanded='true'] {
-  border-color: var(--color-action-primary);
-  background-color: var(--color-action-primary);
-  color: var(--color-action-on-primary);
-}
-
-/* The current page as a filled pill needs a ring that isn't blue */
-.conversation-canvas .conversation-canvas-nav-link[aria-current]:focus-visible,
-.conversation-canvas .conversation-canvas-nav-link[aria-expanded='true']:focus-visible {
-  outline-color: var(--color-text-primary);
-}
-
-.conversation-canvas .conversation-canvas-nav-link[aria-expanded='true'] .icon-chevron-down {
-  transform: rotate(180deg);
-}
-
-/* Sub-page panel: a card above the menu; six or more pages show in two columns */
-.conversation-canvas .conversation-canvas-subnav {
-  position: absolute;
-  inset-block-end: calc(100% + var(--space-300));
-  inset-inline: 0;
-  padding: var(--space-600);
-  border: var(--border-width-100) solid var(--color-border-subtle);
-  border-radius: var(--radius-l);
-  background-color: var(--color-surface-panel);
-  box-shadow: var(--shadow-m);
-  text-align: start;
-}
-
-.conversation-canvas .conversation-canvas-subnav-list.two-columns {
-  columns: 2;
-  column-gap: var(--space-800);
-}
-
-.conversation-canvas .conversation-canvas-subnav-list li {
-  break-inside: avoid;
-}
-
-.conversation-canvas .conversation-canvas-subnav .conversation-canvas-nav-link {
-  padding: var(--space-200) 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--color-text-primary);
-  backdrop-filter: none;
-}
-
-.conversation-canvas .conversation-canvas-subnav .conversation-canvas-nav-link:hover,
-.conversation-canvas .conversation-canvas-subnav .conversation-canvas-nav-link[aria-current] {
-  background: none;
-  color: var(--color-link-hover);
-  text-decoration: underline;
-}
-
-.conversation-canvas .conversation-canvas-subnav-nested {
-  padding-inline-start: var(--space-400);
+  gap: var(--space-300);
 }
 
 .conversation-canvas .conversation-canvas-nav-empty {
@@ -636,6 +595,7 @@ main > .section.full-width .conversation-canvas {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: var(--space-200); /* text to chevron, Figma */
   padding: var(--space-300) var(--space-800);
   border: var(--border-width-100) solid var(--color-border-strong);
   border-radius: var(--radius-full);
@@ -655,6 +615,17 @@ main > .section.full-width .conversation-canvas {
   border-color: var(--canvas-pill-hover-grey);
   background-color: var(--canvas-pill-hover-grey);
   color: var(--color-black);
+}
+
+/* Home: a round pill with the house icon only, as high as a text pill */
+.conversation-canvas .conversation-canvas-nav-home {
+  padding: calc((1lh - 1.25rem) / 2 + var(--space-300)); /* 1lh: the pill's line height */
+}
+
+/* The current page (and the section that holds it): a dark, thicker outline */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
+  border-color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-text-primary), var(--conversation-canvas-glow);
 }
 
 .conversation-canvas .conversation-canvas-link {
@@ -696,6 +667,14 @@ main > .section.full-width .conversation-canvas {
 /* An open menu lifts the floating row above the page blur too (section 6) */
 .conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open {
   z-index: var(--z-index-overlay);
+}
+
+/* A floating bar and the Primary dock sit on the window bottom: the open menu takes its
+   place under the bar, so the bar moves up to make room */
+.conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open .conversation-canvas-nav,
+.conversation-canvas.primary .conversation-canvas-menu-open .conversation-canvas-nav {
+  position: static;
+  margin-block-start: var(--space-1000);
 }
 
 /* The Canvas the floating row is landing on hides its own row until it docks */
@@ -745,12 +724,6 @@ main > .section.full-width .conversation-canvas {
     visibility var(--motion-duration-base);
 }
 
-/* Only the bar takes clicks; the fade lets them through to the page */
-.conversation-canvas .conversation-canvas-dock .conversation-canvas-row {
-  flex-wrap: wrap;
-  pointer-events: auto;
-}
-
 /* An open menu lifts the whole dock above the header and the page blur (section 6) */
 .conversation-canvas .conversation-canvas-dock:has(.conversation-canvas-menu-open) {
   z-index: var(--z-index-overlay);
@@ -762,41 +735,32 @@ main > .section.full-width .conversation-canvas {
   opacity: 0;
 }
 
-/* Primary menu: in the dock, above the bar (the dock grows, so the fade stays behind it) */
-.conversation-canvas.primary .conversation-canvas-menu-open .conversation-canvas-nav {
-  position: relative;
-  inset: auto;
-  flex-basis: 100%;
-  order: -1;
-  margin-block-end: var(--space-400);
-}
-
-/* Navigation style "Text links": no borders or glass, underline on hover, filled when current or open */
-.conversation-canvas.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link {
+/* Navigation style "Text links": no borders, glass or glow; underlined on hover and current */
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill {
   border-color: transparent;
   background: none;
+  box-shadow: none;
   backdrop-filter: none;
 }
 
-.conversation-canvas.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:hover {
-  text-decoration: underline;
-}
-
-.conversation-canvas.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:is([aria-current], [aria-expanded='true']) {
-  border-color: var(--color-action-primary);
-  background-color: var(--color-action-primary);
-  color: var(--color-action-on-primary);
-  text-decoration: none;
-}
-
-.conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:not([aria-current], [aria-expanded='true']) {
+/* BG Style "Dark": light text and outlines on the dark see-through pills */
+.conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill {
   border-color: var(--color-grey-400);
   color: var(--color-white);
 }
 
-.conversation-canvas.conversation-canvas-bg-dark.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:not([aria-current], [aria-expanded='true']) {
+.conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
+  border-color: var(--color-white);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-white), var(--conversation-canvas-glow);
+}
+
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill:is(:hover, [aria-current]) {
+  text-decoration: underline;
+}
+
+.conversation-canvas.conversation-canvas-bg-dark.text-links .conversation-canvas-nav .conversation-canvas-pill {
   border-color: transparent;
-  background: none;
+  box-shadow: none;
 }
 
 /* 10. Desktop --------------------------------------------------------------- */

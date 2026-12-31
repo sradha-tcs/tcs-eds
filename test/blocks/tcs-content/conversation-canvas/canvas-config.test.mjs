@@ -6,8 +6,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  actionStyle, buildMenuTree, defaultMenuRoot, isSafeUrl, menuTitle, normalizeKey, pageLink,
-  parseMenuDepth, toSitePath,
+  LABELS, actionStyle, buildMenuTree, defaultMenuRoot, isSafeUrl, menuTitle, normalizeKey,
+  pageLink, parseMenuDepth, toSitePath,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-config.js';
 
 /** The page paths of the site's query index (no titles), as on 2026-12-31. */
@@ -128,5 +128,21 @@ describe('quick action look', () => {
     assert.equal(actionStyle([], 'em').type, 'secondary');
     assert.equal(actionStyle([], 'strong').type, 'primary');
     assert.equal(actionStyle(['tertiary'], 'em').type, 'tertiary');
+  });
+});
+
+describe('menu labels', () => {
+  it('names the Back button after the row it returns to', () => {
+    assert.equal(LABELS.backToMain, 'Back to the main menu');
+    assert.equal(LABELS.backTo('What we do'), 'Back to What we do');
+  });
+
+  it('names a section row and tells screen readers a pill has sub-pages', () => {
+    assert.equal(LABELS.subPages('What we do'), 'What we do: sub-pages');
+    assert.equal(`What we do${LABELS.subPagesHint}`, 'What we do (sub-pages)');
+  });
+
+  it('names the Home pill', () => {
+    assert.equal(LABELS.home, 'Home');
   });
 });

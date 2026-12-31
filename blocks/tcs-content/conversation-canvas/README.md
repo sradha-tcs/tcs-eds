@@ -99,14 +99,24 @@ Default and Secondary:
   </div>
   <div class="conversation-canvas-slot">               <!-- keeps the row's place -->
     <div class="conversation-canvas-row">              <!-- the part that floats -->
-      <button class="conversation-canvas-menu-toggle" aria-expanded aria-controls>…</button>
-      <nav class="conversation-canvas-nav" aria-label="Site menu">…</nav>
-      <form class="conversation-canvas-search" role="search" [action]>
-        <label class="visually-hidden" for>…</label>
-        <input class="conversation-canvas-input" type="search" name="q">
-        <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
-        <p class="conversation-canvas-status" role="status"></p>
-      </form>
+      <div class="conversation-canvas-backdrop" aria-hidden="true"></div>  <!-- blurs the page -->
+      <div class="conversation-canvas-bar">
+        <button class="conversation-canvas-menu-toggle" aria-expanded aria-controls>…</button>
+        <form class="conversation-canvas-search" role="search" [action]>
+          <label class="visually-hidden" for>…</label>
+          <input class="conversation-canvas-input" type="search" name="q">
+          <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
+          <p class="conversation-canvas-status" role="status"></p>
+        </form>
+      </div>
+      <nav class="conversation-canvas-nav" aria-label="Site menu">  <!-- under the bar -->
+        <ul class="conversation-canvas-nav-list">
+          <li><a class="conversation-canvas-pill conversation-canvas-nav-home" aria-label="Home">…</a></li>
+          <li><a class="conversation-canvas-pill conversation-canvas-nav-link">Careers</a></li>
+          <li><button class="conversation-canvas-pill conversation-canvas-nav-link" data-path>What we do
+              <span class="visually-hidden"> (sub-pages)</span>…</button></li>
+        </ul>
+      </nav>
     </div>
   </div>
   [<ul class="conversation-canvas-filters" aria-label="Suggestions" hidden></ul>]  <!-- Secondary -->
@@ -133,8 +143,14 @@ browsers that can recognise speech (Web Speech API).
 ### Site menu
 
 - **Desktop only:** the menu button shows from 1200px.
-- **Toggle:** it opens the menu above the search bar. The hamburger turns into an X.
+- **Toggle:** it opens the menu: one row of pills 40px under the search bar (Figma TCS
+  Design System V2, "Navigation", node 11:90). The hamburger turns into an X.
   `aria-expanded` gives the state.
+- **Pills:** the same pills as the quick actions (40% white glass, glow on hover, Grey hover
+  option). The row starts with a round Home pill (the Menu root page), named "Home".
+- **Where it opens:** in the page, the row lies over what follows the bar. A floating bar and
+  the Primary dock sit on the window bottom, so the bar moves up to make room. When the bar
+  is low in the window, the page scrolls just enough to show the pills.
 - **Blurred page:** while the menu is open, a backdrop (`.conversation-canvas-backdrop`,
   decorative) covers the whole window, the header included. It lightens and blurs the page
   behind the bar and the menu (darkens it for a Primary Canvas with BG Style Dark).
@@ -146,11 +162,16 @@ browsers that can recognise speech (Web Speech API).
   loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
   page and steps down while a level has only one page (`/us` → `/us/en` → `/us/en/home`).
-- **Sections:** a page with sub-pages is a button (disclosure) that opens its sub-page panel.
-  The panel starts with "… overview", a link to the page itself. Six or more pages show in two
-  balanced columns.
+- **Sections** (Menu depth 2 or 3): a page with sub-pages is a button with a chevron. It
+  shows that page's own row instead (Figma state "Back"): a blue round Back button, a link to
+  the page itself, then its sub-pages. The focus moves to Back; Back (or Escape) returns to
+  the row before and puts the focus on the section's button. Closing the menu goes back to
+  the main row.
 - **Current page:** `aria-current="page"`. A section holding the current page gets
-  `aria-current="true"`, and both show as filled pills.
+  `aria-current="true"`. Both show a dark, thicker outline.
+- **Icons:** drawn from the Figma icon set (16px frames, 1.5px strokes): menu, close, arrow
+  left/right, chevron down/right, search. Figma has no Home icon; `icons/home.svg` is drawn
+  in the same style.
 - **On AEM author:** links point to the author pages.
 
 **Known limit:** in Universal Editor the author has no query index, so the menu shows
@@ -238,13 +259,17 @@ never floats itself.
 - **Buttons:**
   - icon buttons have names;
   - the voice button uses `aria-pressed`;
-  - the menu button and section buttons use `aria-expanded` and `aria-controls`;
+  - the menu button uses `aria-expanded` and `aria-controls`;
+  - Home and Back are named ("Home", "Back to the main menu" or "Back to …"), and a section
+    button says "(sub-pages)" to screen readers;
+  - a section's row is a list named "… : sub-pages";
   - icons are `aria-hidden`.
 - **Messages:** they are in a `role="status"` region, shown under the bar.
 - **Focus:** the global focus ring stays. The search field's ring goes around the whole bar,
   and blue buttons get a dark ring.
-- **Keyboard:** the menu follows its button in the tab order. Escape closes a sub-page panel,
-  then the menu, and puts the focus back on its button. Tabbing out of the bar closes the
+- **Keyboard:** the order is the reading order: menu button, search field, voice, submit,
+  then the pills under the bar. Escape goes back from a section's row, then closes the menu
+  and puts the focus back on its button. Tabbing out of the bar closes the
   menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
 - **Contrast:** the see-through bar stays 80% opaque, and the page behind an open menu is
   lightened (or darkened on dark), so text keeps its contrast.

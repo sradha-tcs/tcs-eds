@@ -10,9 +10,6 @@ export const STYLES = Object.freeze({ PRIMARY: 'primary', SECONDARY: 'secondary'
 /** The most quick actions shown below the search bar. */
 export const MAX_ACTIONS = 5;
 
-/** From this many sub-pages a sub-page panel shows two balanced columns. */
-export const TWO_COLUMNS_FROM = 6;
-
 /** Menu depth: the field's default and the allowed range. */
 export const MENU_DEPTH = Object.freeze({ DEFAULT: 1, MIN: 1, MAX: 3 });
 
@@ -37,8 +34,11 @@ export const LABELS = Object.freeze({
   suggestions: 'Suggestions',
   quickActions: 'Quick actions',
   editorHint: 'Add a link to this button',
+  home: 'Home',
+  subPagesHint: ' (sub-pages)', // read after a section's name: "What we do (sub-pages)"
   subPages: (title) => `${title}: sub-pages`,
-  overview: (title) => `${title} overview`,
+  backToMain: 'Back to the main menu',
+  backTo: (title) => `Back to ${title}`,
 });
 
 /** The site folder at the start of an AEM author page path: `/content/<site>` (not the DAM). */

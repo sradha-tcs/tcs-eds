@@ -40,6 +40,17 @@ function isShown(element) {
 }
 
 /**
+ * The height of a Canvas's search bar. The open site menu under a floating bar is left out,
+ * so opening the menu doesn't move the places where the bar docks.
+ * @param {{ row: HTMLElement }} canvas
+ * @returns {number}
+ */
+function barHeight({ row }) {
+  const bar = row.querySelector('.conversation-canvas-bar');
+  return (bar || row).offsetHeight;
+}
+
+/**
  * Where a Canvas is placed, used to give it its journey role.
  * @param {{ block: HTMLElement, primary: boolean }} canvas
  */
@@ -73,7 +84,7 @@ function measureCanvases() {
       floats: canvas.floats,
       top: null,
       bottom: null,
-      rowHeight: canvas.row.offsetHeight,
+      rowHeight: barHeight(canvas),
     };
     if (!canvas.slot || !isShown(canvas.block)) return measured;
     const rect = canvas.slot.getBoundingClientRect();
@@ -114,14 +125,14 @@ function pageToneAt(y) {
 
 /**
  * Moves a row out of (or back into) the page flow. While it floats, its slot keeps the
- * row's height so the page doesn't jump.
+ * bar's height so the page doesn't jump.
  * @param {Object} canvas
  * @param {boolean} floating
  */
 function setFloating(canvas, floating) {
-  const { block, row, slot } = canvas;
+  const { block, slot } = canvas;
   if (block.classList.contains('conversation-canvas-floating') === floating) return;
-  if (slot) slot.style.minBlockSize = floating ? `${row.offsetHeight}px` : '';
+  if (slot) slot.style.minBlockSize = floating ? `${barHeight(canvas)}px` : '';
   block.classList.toggle('conversation-canvas-floating', floating);
 }
 
@@ -148,7 +159,7 @@ function glide(before, row) {
 function restsAtWindow(canvas, slotTop, result) {
   if (canvas.role !== ROLES.HEADER || result.state !== STATES.INITIAL) return false;
   if (result.owner >= 0 || result.docked >= 0 || slotTop === null) return false;
-  const dockLine = window.innerHeight - FLOAT_OFFSET - canvas.row.offsetHeight;
+  const dockLine = window.innerHeight - FLOAT_OFFSET - barHeight(canvas);
   return slotTop - window.scrollY > dockLine;
 }
 

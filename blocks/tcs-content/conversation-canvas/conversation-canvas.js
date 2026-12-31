@@ -20,7 +20,7 @@ import {
   toSitePath,
 } from './canvas-config.js';
 import buildSearchForm, { createIcon } from './canvas-search.js';
-import { closeSubPages, createMenu, fillMenu } from './canvas-menu.js';
+import { createMenu, fillMenu, showMainMenu } from './canvas-menu.js';
 import registerCanvas from './canvas-controller.js';
 
 /** The field rows the block reads, by normalized field name (see normalizeKey). */
@@ -195,13 +195,11 @@ function buildMenu(row, fields, id, loadNow) {
   const options = {
     root: hrefOf(fields.menurootpath),
     depth: parseMenuDepth(textOf(fields.menudepth)),
-    id: `${id}-menu`,
   };
-  let loaded = false;
+  let filled;
   const load = () => {
-    if (loaded) return;
-    loaded = true;
-    fillMenu(nav, options);
+    filled = filled || fillMenu(nav, options);
+    return filled;
   };
 
   // one name for both states; aria-expanded tells whether the menu is open
@@ -216,8 +214,12 @@ function buildMenu(row, fields, id, loadNow) {
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     row.classList.toggle('conversation-canvas-menu-open', open);
-    if (open) load();
-    else closeSubPages(nav);
+    if (!open) {
+      showMainMenu(nav);
+      return;
+    }
+    // scroll just enough to show the pills when the bar is low in the window
+    load().then(() => nav.scrollIntoView({ block: 'nearest' }));
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   // on the document, so Escape works even when the focus is not in the row (e.g. Safari)
@@ -226,8 +228,11 @@ function buildMenu(row, fields, id, loadNow) {
     setOpen(false);
     toggle.focus();
   });
+  // composedPath() is the click's path when it happened: a menu pill that was replaced by
+  // the click (going into a page) still counts as inside the row
   document.addEventListener('click', (event) => {
-    if (toggle.getAttribute('aria-expanded') === 'true' && !row.contains(event.target)) setOpen(false);
+    const outside = !event.composedPath().includes(row);
+    if (toggle.getAttribute('aria-expanded') === 'true' && outside) setOpen(false);
   });
   // the page is blurred while the menu is open, so the focus must not move onto it
   row.addEventListener('focusout', (event) => {
@@ -245,8 +250,8 @@ function buildMenu(row, fields, id, loadNow) {
 }
 
 /**
- * The search bar row: the menu backdrop, menu button, menu and search form (in that order,
- * so the keyboard reaches the menu right after its button).
+ * The search bar row (Figma "Navigation"): the menu backdrop, the bar (menu button and
+ * search form) and, below the bar, the site menu. The order is also the keyboard order.
  * @param {Object<string, HTMLElement>} fields
  * @param {Object} options
  * @param {string} options.id A unique id prefix
@@ -257,7 +262,10 @@ function buildRow(fields, { id, loadMenuNow = false }) {
   const row = document.createElement('div');
   row.className = 'conversation-canvas-row';
   const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);
-  row.append(backdrop, toggle, nav, buildSearch(fields, `${id}-question`));
+  const bar = document.createElement('div');
+  bar.className = 'conversation-canvas-bar';
+  bar.append(toggle, buildSearch(fields, `${id}-question`));
+  row.append(backdrop, bar, nav);
   return row;
 }
 
