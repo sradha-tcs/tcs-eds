@@ -8,7 +8,7 @@ export const DEFAULT_FOOTER_PATH = '/references/footer-references/footer';
 
 /** The Footer field rows the block reads, by normalized field name (see normalizeKey). */
 export const FIELDS = [
-  'conversationcanvaspath', 'copyright',
+  'conversationcanvaspath', 'copyright', 'secondaryfooterlinks', 'socialmedialinks',
   'tcslogo', 'tcslogoalt', 'tcslogolink',
   'tatalogo', 'tatalogoalt', 'tatalogolink',
 ];

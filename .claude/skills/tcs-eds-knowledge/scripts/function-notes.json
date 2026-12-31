@@ -76,7 +76,7 @@
       }
     },
     "blocks/tcs-structure/footer/footer.js": {
-      "summary": "Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links. A footer page without a Footer block is shown as it is.",
+      "summary": "Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links (from the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). A footer page without a Footer block is shown as it is.",
       "defaults": {
         "owner": "TCS (rewritten from the Adobe boilerplate footer, Figma TCS Design System V2, node 8052:22849)",
         "accessibility": "links in a `nav` named \"Footer\", icons in a list named \"Social media\", every image link named by its alt text, new-tab links announced",
@@ -1437,6 +1437,16 @@
       "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
       "sideEffects": "none (pure)",
       "returns": "string"
+    },
+    "blocks/tcs-structure/footer/footer.js#multifieldEntries": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the parts of `<hr>`-separated entries into one element per entry",
+      "returns": "HTMLElement[]"
+    },
+    "blocks/tcs-structure/footer/footer.js#opensNewWindow": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "boolean"
     }
   }
 }

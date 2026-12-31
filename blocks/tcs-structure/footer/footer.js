@@ -71,6 +71,34 @@ function hasContent({ fields, links, socials }) {
   return Object.values(fields).some(isFilled) || links.length > 0 || socials.length > 0;
 }
 
+/**
+ * The entries of a multifield (Secondary Footer Links, Social Media Links). Universal Editor
+ * delivers entries of one element (e.g. only a link) as a list, and entries of several
+ * elements (e.g. a link and its toggle) one after another, separated by <hr>.
+ * @param {HTMLElement|undefined} cell The multifield's value cell
+ * @returns {HTMLElement[]} one element per entry, holding the entry's parts
+ */
+function multifieldEntries(cell) {
+  if (!cell) return [];
+  const list = cell.querySelector(':scope > ul');
+  if (list) return [...list.children];
+
+  const entries = [];
+  let entry = null;
+  [...cell.children].forEach((part) => {
+    if (part.tagName === 'HR') {
+      entry = null;
+      return;
+    }
+    if (!entry) {
+      entry = document.createElement('div');
+      entries.push(entry);
+    }
+    entry.append(part);
+  });
+  return entries;
+}
+
 /* ------------------------------------------------------------------ footer parts */
 
 /**
@@ -172,40 +200,48 @@ function buildLogos(fields) {
 }
 
 /**
- * One social media icon link. Cells of a Footer Social Media row: the icon (with its alt
- * text), the link and the "Open in New Window" toggle.
- * @param {HTMLElement} row
+ * True when an entry's "Open in New Window" toggle is on: one of its parts (a cell, or a
+ * paragraph of a multifield entry) is the text "true".
+ * @param {HTMLElement} entry
+ */
+function opensNewWindow(entry) {
+  return [...entry.children].some((part) => isSwitchedOn(textOf(part)));
+}
+
+/**
+ * One social media icon link, from a Footer Social Media row or a Social Media Links entry:
+ * the icon (with its alt text), the link and the "Open in New Window" toggle.
+ * @param {HTMLElement} entry
  * @returns {HTMLLIElement|null} null without an icon or a safe link
  */
-function buildSocialItem(row) {
-  const [imageCell, linkCell, newWindowCell] = row.children;
-  const image = imageOf(imageCell);
-  const href = hrefOf(linkCell);
-  if (!image || !href || !isSafeUrl(href)) return null;
+function buildSocialItem(entry) {
+  const image = imageOf(entry);
+  const href = entry.querySelector('a[href]')?.getAttribute('href');
+  if (!image || !isSafeUrl(href)) return null;
 
   // the icon is the link's only content, so its alt text names the link
   const img = imgOf(image);
   img.alt = img.getAttribute('alt') || siteName(href) || href;
-  const link = createLink(href, isSwitchedOn(textOf(newWindowCell)));
+  const link = createLink(href, opensNewWindow(entry));
   link.append(image);
   addNewWindowHint(link);
 
   const item = document.createElement('li');
-  moveInstrumentation(row, item);
+  moveInstrumentation(entry, item);
   item.append(link);
   return item;
 }
 
 /**
  * The social media icons, as a named list.
- * @param {HTMLElement[]} rows Footer Social Media rows
+ * @param {HTMLElement[]} entries Social Media Links entries and Footer Social Media rows
  * @returns {HTMLUListElement|null} null when no icon can be shown
  */
-function buildSocialList(rows) {
+function buildSocialList(entries) {
   const list = document.createElement('ul');
   list.className = 'footer-social';
   list.setAttribute('aria-label', LABELS.socialMedia);
-  list.append(...rows.map(buildSocialItem).filter(Boolean));
+  list.append(...entries.map(buildSocialItem).filter(Boolean));
   return list.children.length ? list : null;
 }
 
@@ -213,9 +249,9 @@ function buildSocialList(rows) {
  * The logos (Flyout style) and the social media icons.
  * @returns {HTMLDivElement|null} null when there is neither
  */
-function buildBrand(fields, socialRows, isFlyout) {
+function buildBrand(fields, socialEntries, isFlyout) {
   const logos = isFlyout ? buildLogos(fields) : null;
-  const social = buildSocialList(socialRows);
+  const social = buildSocialList(socialEntries);
   if (!logos && !social) return null;
   const brand = document.createElement('div');
   brand.className = 'footer-brand';
@@ -243,37 +279,36 @@ function buildCopyright(cell) {
 }
 
 /**
- * One footer link. Cells of a Footer Link row: the link (with its title as text) and the
- * "Open in New Window" toggle.
- * @param {HTMLElement} row
+ * One footer link, from a Footer Link row or a Secondary Footer Links entry: the link (with
+ * its title as text) and the "Open in New Window" toggle.
+ * @param {HTMLElement} entry
  * @returns {HTMLLIElement|null} null without a title or a safe link
  */
-function buildLinkItem(row) {
-  const [linkCell, newWindowCell] = row.children;
-  const authored = linkCell?.querySelector('a[href]');
+function buildLinkItem(entry) {
+  const authored = entry.querySelector('a[href]');
   const href = authored?.getAttribute('href');
   const title = textOf(authored);
   if (!title || !isSafeUrl(href)) return null;
 
   // a new link, so the button styles that page decoration may have added are not kept
-  const link = createLink(href, isSwitchedOn(textOf(newWindowCell)));
+  const link = createLink(href, opensNewWindow(entry));
   link.textContent = title;
   addNewWindowHint(link);
 
   const item = document.createElement('li');
-  moveInstrumentation(row, item);
+  moveInstrumentation(entry, item);
   item.append(link);
   return item;
 }
 
 /**
  * The footer links, in a navigation landmark named "Footer".
- * @param {HTMLElement[]} rows Footer Link rows
+ * @param {HTMLElement[]} entries Secondary Footer Links entries and Footer Link rows
  * @returns {HTMLElement|null} null when no link can be shown
  */
-function buildLinks(rows) {
+function buildLinks(entries) {
   const list = document.createElement('ul');
-  list.append(...rows.map(buildLinkItem).filter(Boolean));
+  list.append(...entries.map(buildLinkItem).filter(Boolean));
   if (!list.children.length) return null;
   const nav = document.createElement('nav');
   nav.className = 'footer-links';
@@ -286,9 +321,9 @@ function buildLinks(rows) {
  * The copyright and the footer links, below the divider.
  * @returns {HTMLDivElement|null} null when there is neither
  */
-function buildLegal(fields, linkRows) {
+function buildLegal(fields, linkEntries) {
   const copyright = buildCopyright(fields.copyright);
-  const links = buildLinks(linkRows);
+  const links = buildLinks(linkEntries);
   if (!copyright && !links) return null;
   const legal = document.createElement('div');
   legal.className = 'footer-legal';
@@ -307,11 +342,14 @@ function buildLegal(fields, linkRows) {
 async function renderFooter(block, source) {
   const { fields, links, socials } = readRows(source);
   const isFlyout = source.classList.contains(FLYOUT);
+  // the multifield entries of the dialog first, then the items added with Add
+  const linkEntries = [...multifieldEntries(fields.secondaryfooterlinks), ...links];
+  const socialEntries = [...multifieldEntries(fields.socialmedialinks), ...socials];
 
   const strip = document.createElement('div');
   strip.className = 'footer-strip content-layout';
-  const brand = buildBrand(fields, socials, isFlyout);
-  const legal = buildLegal(fields, links);
+  const brand = buildBrand(fields, socialEntries, isFlyout);
+  const legal = buildLegal(fields, linkEntries);
   strip.append(...[brand, legal].filter(Boolean));
 
   const canvas = await buildCanvas(fields.conversationcanvaspath);

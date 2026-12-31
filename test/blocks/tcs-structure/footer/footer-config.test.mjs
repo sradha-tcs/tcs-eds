@@ -12,7 +12,8 @@ import { normalizeKey } from '../../../../scripts/utils.js';
 describe('footer fields', () => {
   it('reads every field of the Footer model', () => {
     const modelFields = [
-      'conversationCanvasPath', 'copyright', 'tcsLogo', 'tcsLogoAlt', 'tcsLogoLink',
+      'conversationCanvasPath', 'copyright', 'secondaryFooterLinks', 'socialMediaLinks',
+      'tcsLogo', 'tcsLogoAlt', 'tcsLogoLink',
       'tataLogo', 'tataLogoAlt', 'tataLogoLink',
     ];
     assert.deepEqual(modelFields.map(normalizeKey), FIELDS);

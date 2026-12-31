@@ -48,6 +48,8 @@ Other cases:
 A key-value block: one row per field (`field name | value`), then one row per
 **Footer Link** and **Footer Social Media** item (Add → Footer Link / Footer Social Media).
 
+The dialog has two tabs: **Content** (the fields below) and **Additional properties**.
+
 ### Footer
 
 | Field | Name | Type | Shown | Notes |
@@ -55,6 +57,8 @@ A key-value block: one row per field (`field name | value`), then one row per
 | Footer Style | `classes` | select | always | Default (empty), Flyout `flyout` |
 | Conversation Canvas Page | `conversationCanvasPath` | page | always | Optional. A page with a Conversation Canvas block, e.g. `/references/conversation-canvas`. Only pages of this site are loaded. |
 | Copyright Text | `copyright` | rich text | always | e.g. `©TATA Consultancy Services {year}`. Every `{year}` becomes the current year. |
+| Secondary Footer Links | `secondaryFooterLinks` | multifield | always | Each entry: Link Title `linkText`, Link Path `link`, Open in New Window `linkTarget`. Shown before the Footer Link items. |
+| Social Media Links | `socialMediaLinks` | multifield | always | Each entry: Icon `iconImage`, Icon Alt Text `iconImageAlt`, Icon Link `iconLink`, Open in New Window `iconLinkTarget`. Shown before the Footer Social Media items. |
 | TCS Logo | `tcsLogo` | image | Flyout | The logo at the left |
 | TCS Logo Alt Text | `tcsLogoAlt` | text | Flyout | Empty: "Tata Consultancy Services" |
 | TCS Logo Link | `tcsLogoLink` | page | Flyout | Optional, e.g. the Home page of the language |
@@ -65,7 +69,14 @@ A key-value block: one row per field (`field name | value`), then one row per
 The logos show only with the Flyout style. The Additional properties tab has the shared
 block options (`models/_additional-properties.json`).
 
+Universal Editor delivers a multifield's entries as a list when each entry is one element
+(e.g. only a link), and one after another, separated by `<hr>`, when an entry has several
+(e.g. a link and its toggle). The block reads both (`multifieldEntries`). Multifield
+rendering is turned on for the project in `xwalk.json`.
+
 ### Footer Link
+
+The same fields as a Secondary Footer Links entry, added as an item.
 
 | Field | Name | Type | Notes |
 |---|---|---|---|
@@ -74,6 +85,8 @@ block options (`models/_additional-properties.json`).
 | Open in New Window | `linkTarget` | toggle | Default off |
 
 ### Footer Social Media
+
+The same fields as a Social Media Links entry, added as an item.
 
 | Field | Name | Type | Notes |
 |---|---|---|---|
@@ -85,9 +98,8 @@ block options (`models/_additional-properties.json`).
 Field names that differ from the specification sheet: `tcsLogoAltText`, `tataLogoAltText`
 and `iconAltText` would be "orphan collapsible field names" for Universal Editor (a name
 ending in `Text` is merged into the field without it), so they are `tcsLogoAlt`,
-`tataLogoAlt` and `iconImageAlt`. `iconLInkTarget` is `iconLinkTarget`. The sheet's
-multifields ("Secondary Footer Links", "Social Media Links") are the Footer Link and Footer
-Social Media items, as the sheet's notes ask.
+`tataLogoAlt` and `iconImageAlt`. `iconLInkTarget` is `iconLinkTarget`, and the Social
+Media Links multifield is `socialMediaLinks` (the sheet repeats `secondaryFooterLinks`).
 
 Items with no title, icon or link, and links with an unsafe address (e.g. `javascript:`),
 are not shown.
@@ -164,8 +176,8 @@ plain semantic HTML: real `<a href>` links, `<nav>`, `<ul>` and images with alt 
 ## Testing
 
 1. Fill in the Footer block on the footer page, with Footer Style Flyout, a Conversation
-   Canvas Page, the copyright with `{year}`, seven Footer Links and four Footer Social Media
-   items.
+   Canvas Page, the copyright with `{year}`, seven Secondary Footer Links and four Social
+   Media Links.
 2. Open any page and scroll to the footer at 1440px, 1024px and 402px. Compare it with the
    three Figma frames.
 3. Tab through the footer: logo link, icons, links, each with a focus ring.

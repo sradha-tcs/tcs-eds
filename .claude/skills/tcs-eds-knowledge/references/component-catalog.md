@@ -25,7 +25,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 8f431e0 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | b6c54e9 2026-12-31 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
@@ -34,7 +34,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 8f431e0 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
-| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | b6c54e9 2026-12-31 (+ uncommitted changes) |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
 
 ## column-break
@@ -194,7 +194,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Desktop (from 1200px) done; tablet and mobile tuning is the next step. The site menu reads `/query-index.json`, which AEM author doesn't have ("No pages found" in Universal Editor). The journey doesn't run in Universal Editor. |
 | 21 | Example usage | Add > Conversation Canvas; set the Title and the Search bar, then add Conversation Canvas Buttons as quick actions. |
-| 22 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | b6c54e9 2026-12-31 |
 | 23 | Related components | `header`, `footer`, `columns-container` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the journey runs on scroll and resize (`canvas-controller.js`) |
@@ -475,8 +475,8 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-structure/footer/`; model file `blocks/tcs-structure/footer/_footer.json` |
 | 5 | Static or dynamic | static, loaded client-side (footer fragment) |
-| 6 | Business purpose | Site footer, built from the Footer block on the footer page (/references/footer-references/footer, or the page's `footer` metadata): the Conversation Canvas of the "Conversation Canvas Page", the TCS and TATA logos (Flyout style), the social media icons, the copyright ({year} becomes the current year) and the footer links (Footer Link and Footer Social Media items). In a Section or Columns Container a Footer shows its own fields, or the site footer when nothing is filled in. Figma TCS Design System V2, node 8052:22849. |
-| 7 | Authoring properties | model `footer` (tabs: Additional properties): `classes`, select, "Footer Style", options `(empty)` / `flyout`, default `""`; `conversationCanvasPath`, aem-content, "Conversation Canvas Page"; `copyright`, richtext, "Copyright Text"; `tcsLogo`, reference, "TCS Logo", conditional; `tcsLogoAlt`, text, "TCS Logo Alt Text", conditional; `tcsLogoLink`, aem-content, "TCS Logo Link", conditional; `tataLogo`, reference, "TATA Logo", conditional; `tataLogoAlt`, text, "TATA Logo Alt Text", conditional; `tataLogoLink`, aem-content, "TATA Logo Link", conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 6 | Business purpose | Site footer, built from the Footer block on the footer page (/references/footer-references/footer, or the page's `footer` metadata): the Conversation Canvas of the "Conversation Canvas Page", the TCS and TATA logos (Flyout style), the social media icons, the copyright ({year} becomes the current year) and the footer links (the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). In a Section or Columns Container a Footer shows its own fields, or the site footer when nothing is filled in. Figma TCS Design System V2, node 8052:22849. |
+| 7 | Authoring properties | model `footer` (tabs: Content, Additional properties): `classes`, select, "Footer Style", options `(empty)` / `flyout`, default `""`; `conversationCanvasPath`, aem-content, "Conversation Canvas Page"; `copyright`, richtext, "Copyright Text"; `secondaryFooterLinks`, container, "Secondary Footer Links"; `socialMediaLinks`, container, "Social Media Links"; `tcsLogo`, reference, "TCS Logo", conditional; `tcsLogoAlt`, text, "TCS Logo Alt Text", conditional; `tcsLogoLink`, aem-content, "TCS Logo Link", conditional; `tataLogo`, reference, "TATA Logo", conditional; `tataLogoAlt`, text, "TATA Logo Alt Text", conditional; `tataLogoLink`, aem-content, "TATA Logo Link", conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `classes` = `""` |
 | 9 | Variations | `classes`: `flyout`; shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
@@ -491,7 +491,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Renders nothing when the footer page is missing (R-01 resolved). The Footer on the footer page (decorated as a fragment, not in the page yet) is left as it is for the site footer to read; this also stops the footer loading itself. A footer page without a Footer block is shown as it is. Only same-site Conversation Canvas pages are loaded. The country selector of the Figma frames is not built (no fields yet). A section Footer loads after its section, so content below it moves (CLS). |
 | 21 | Example usage | Loaded automatically on every page by loadFooter() in scripts/scripts.js. On the footer page: Add > TCS Structure > Footer, set Footer Style, Conversation Canvas Page and Copyright Text, then Add > Footer Link / Footer Social Media. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `fragment`, `header`, `conversation-canvas` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()` |

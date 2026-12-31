@@ -6459,6 +6459,11 @@
     "id": "footer",
     "fields": [
       {
+        "component": "tab",
+        "label": "Content",
+        "name": "content"
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes",
@@ -6489,6 +6494,70 @@
         "name": "copyright",
         "label": "Copyright Text",
         "description": "e.g. ©TATA Consultancy Services {year}. {year} is replaced with the current year."
+      },
+      {
+        "component": "container",
+        "name": "secondaryFooterLinks",
+        "label": "Secondary Footer Links",
+        "multi": true,
+        "description": "The links next to the copyright, e.g. Privacy Notice and Cookie Policy. Footer Link items (Add > Footer Link) are shown after these.",
+        "fields": [
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "linkText",
+            "label": "Link Title"
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "link",
+            "label": "Link Path"
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "linkTarget",
+            "label": "Open in New Window",
+            "value": false
+          }
+        ]
+      },
+      {
+        "component": "container",
+        "name": "socialMediaLinks",
+        "label": "Social Media Links",
+        "multi": true,
+        "description": "The social media icons. Footer Social Media items (Add > Footer Social Media) are shown after these.",
+        "fields": [
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "iconImage",
+            "label": "Icon",
+            "multi": false
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "iconImageAlt",
+            "label": "Icon Alt Text",
+            "description": "The name of the channel for screen readers, e.g. TCS on LinkedIn."
+          },
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "iconLink",
+            "label": "Icon Link"
+          },
+          {
+            "component": "boolean",
+            "valueType": "boolean",
+            "name": "iconLinkTarget",
+            "label": "Open in New Window",
+            "value": false
+          }
+        ]
       },
       {
         "component": "reference",
