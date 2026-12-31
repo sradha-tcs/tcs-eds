@@ -6459,6 +6459,132 @@
     "id": "footer",
     "fields": [
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes",
+        "label": "Footer Style",
+        "value": "",
+        "description": "Default: the Conversation Canvas, social media icons, copyright and links. Flyout: Default with the TCS and TATA logos at the start of the footer.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Flyout",
+            "value": "flyout"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "conversationCanvasPath",
+        "label": "Conversation Canvas Page",
+        "description": "Optional. A page with a Conversation Canvas block (e.g. /references/conversation-canvas), shown above the logos, the copyright and the links."
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "copyright",
+        "label": "Copyright Text",
+        "description": "e.g. ©TATA Consultancy Services {year}. {year} is replaced with the current year."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tcsLogo",
+        "label": "TCS Logo",
+        "multi": false,
+        "description": "Footer flyout: the logo at the left.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tcsLogoAlt",
+        "label": "TCS Logo Alt Text",
+        "placeholder": "Tata Consultancy Services",
+        "description": "Describes the logo for screen readers. Empty: \"Tata Consultancy Services\".",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tcsLogoLink",
+        "label": "TCS Logo Link",
+        "description": "Optional. The page the logo opens, e.g. the Home page of the language.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tataLogo",
+        "label": "TATA Logo",
+        "multi": false,
+        "description": "Footer flyout: the logo at the right of the TCS logo.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tataLogoAlt",
+        "label": "TATA Logo Alt Text",
+        "placeholder": "Tata Group",
+        "description": "Describes the logo for screen readers. Empty: \"Tata Group\".",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tataLogoLink",
+        "label": "TATA Logo Link",
+        "description": "Optional. The page or site the logo opens.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
         "component": "tab",
         "label": "Additional properties",
         "name": "additional-properties"
@@ -7255,6 +7381,66 @@
             "value": "margin-bottom-6000"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "footer-link",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Link Title",
+        "description": "The text of the link, e.g. Privacy Notice."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link Path",
+        "description": "The page or address the link opens."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "linkTarget",
+        "label": "Open in New Window",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "footer-social-media",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "iconImage",
+        "label": "Icon",
+        "multi": false,
+        "description": "The icon of the social media channel, shown at 24 x 24 px."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "iconImageAlt",
+        "label": "Icon Alt Text",
+        "description": "The name of the channel for screen readers, e.g. TCS on LinkedIn."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "iconLink",
+        "label": "Icon Link",
+        "description": "The address of the channel, e.g. https://www.linkedin.com/company/tata-consultancy-services."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "iconLinkTarget",
+        "label": "Open in New Window",
+        "value": false
       }
     ]
   },

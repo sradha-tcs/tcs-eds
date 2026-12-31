@@ -25,6 +25,9 @@ scrolls, the search bar floats at the bottom of the window and docks on the next
 | `canvas-config.js` | Pure: texts, field rules, menu tree, quick action look |
 | `conversation-canvas.css` | Styles (sections 1 to 10, see the top of the file) |
 
+The cell helpers shared with other blocks (`normalizeKey`, `isSafeUrl`, `textOf`, `hrefOf`,
+`imageOf`, `imgOf`) are in `scripts/utils.js`.
+
 The pure modules have unit tests in `test/blocks/tcs-content/conversation-canvas/`
 (`node --test test/`).
 
@@ -197,6 +200,10 @@ leave a wrong state.
 - the last non-Primary Canvas in `<footer>`: `footer`, the final stop;
 - any other Canvas: `section`;
 - Primary: `dock`.
+
+A Canvas in a fragment (the header, or the footer's Conversation Canvas Page) registers
+before the fragment is added to the page. The controller gives the roles again on its next
+update, once every Canvas is in the page.
 
 **Floats and docks:**
 - The row floats once its slot has scrolled past the dock line

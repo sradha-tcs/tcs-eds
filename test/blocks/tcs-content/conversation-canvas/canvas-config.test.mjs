@@ -6,8 +6,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LABELS, actionStyle, buildMenuTree, defaultMenuRoot, isSafeUrl, menuTitle, normalizeKey,
-  pageLink, parseMenuDepth, toSitePath,
+  LABELS, actionStyle, buildMenuTree, defaultMenuRoot, menuTitle, pageLink, parseMenuDepth,
+  toSitePath,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-config.js';
 
 /** The page paths of the site's query index (no titles), as on 2026-12-31. */
@@ -19,15 +19,6 @@ const INDEX = [
 ].map((path) => ({ path }));
 const PATHS = INDEX.map((row) => row.path);
 
-describe('field names', () => {
-  it('camelCase, kebab-case and labels all match', () => {
-    assert.equal(normalizeKey('menuRootPath'), 'menurootpath');
-    assert.equal(normalizeKey('menu-root-path'), 'menurootpath');
-    assert.equal(normalizeKey(' Menu Root Path '), 'menurootpath');
-    assert.equal(normalizeKey(undefined), '');
-  });
-});
-
 describe('menu depth', () => {
   it('is a whole number from 1 to 3, 1 by default', () => {
     assert.equal(parseMenuDepth(''), 1);
@@ -35,20 +26,6 @@ describe('menu depth', () => {
     assert.equal(parseMenuDepth('2'), 2);
     assert.equal(parseMenuDepth(0), 1);
     assert.equal(parseMenuDepth('9'), 3);
-  });
-});
-
-describe('safe links', () => {
-  it('accepts web, mail, phone and relative links', () => {
-    ['https://tcs.com', 'http://tcs.com', 'mailto:a@b.c', 'tel:+1', '/us/en', '#top', '?q=1', 'page']
-      .forEach((url) => assert.ok(isSafeUrl(url), url));
-  });
-
-  it('rejects script and data links and empty values', () => {
-    // the scheme is joined here so the linter doesn't take the test data for a script link
-    const script = 'javascript';
-    [`${script}:alert(1)`, ' JavaScript:alert(1)', 'data:text/html,x', 'vbscript:x', '', null]
-      .forEach((url) => assert.equal(isSafeUrl(url), false, String(url)));
   });
 });
 

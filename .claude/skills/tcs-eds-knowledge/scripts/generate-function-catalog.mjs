@@ -62,7 +62,7 @@ function revision(path) {
 /* ------------------------------------------------------------------ files */
 const isBuildTime = (file) => /\/tools\/|\/shared\/|^\.github\/|^\.husky\//.test(file);
 const runtimeFiles = [
-  'scripts/aem.js', 'scripts/scripts.js', 'scripts/delayed.js',
+  'scripts/aem.js', 'scripts/scripts.js', 'scripts/utils.js', 'scripts/delayed.js',
   'scripts/editor-support.js', 'scripts/editor-support-rte.js',
   ...walk(join(root, 'blocks')).map(rel).filter((file) => file.endsWith('.js') && !isBuildTime(file)).sort(),
 ].filter((file) => existsSync(join(root, file)));

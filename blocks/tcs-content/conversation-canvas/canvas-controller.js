@@ -29,6 +29,7 @@ const canvases = [];
 let frameRequested = false;
 let suppressed = false;
 let focused = -1;
+let allPlaced = true; // false while a registered Canvas is not in the page yet
 let lastActive = { row: null, floating: false };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,13 +65,20 @@ function placement({ block, primary }) {
   };
 }
 
-/** Gives every registered Canvas its role and writes it on the block (data-canvas-role). */
-function updateRoles() {
+/**
+ * Puts the Canvases in page order and gives each its role (written on the block as
+ * data-canvas-role). A Canvas in a fragment (the header, the footer) registers before the
+ * fragment is added to the page, so update() calls this again until every Canvas is in it.
+ */
+function placeCanvases() {
+  const pageOrder = [...document.querySelectorAll('.conversation-canvas')];
+  canvases.sort((a, b) => pageOrder.indexOf(a.block) - pageOrder.indexOf(b.block));
   const roles = assignRoles(canvases.map(placement));
   canvases.forEach((canvas, index) => {
     canvas.role = roles[index];
     canvas.block.dataset.canvasRole = roles[index];
   });
+  allPlaced = canvases.every((canvas) => canvas.block.isConnected);
 }
 
 /**
@@ -166,6 +174,7 @@ function restsAtWindow(canvas, slotTop, result) {
 /** Measures the page, resolves the journey and applies the result. */
 function update() {
   frameRequested = false;
+  if (!allPlaced) placeCanvases();
   const measured = measureCanvases();
   const result = resolveJourney({
     scrollY: window.scrollY,
@@ -262,10 +271,8 @@ function trackFocus(row) {
  */
 export default function registerCanvas(canvas) {
   canvases.push({ ...canvas, role: ROLES.SECTION });
-  // keep page order: the header, main and footer Canvases register at different times
-  const pageOrder = [...document.querySelectorAll('.conversation-canvas')];
-  canvases.sort((a, b) => pageOrder.indexOf(a.block) - pageOrder.indexOf(b.block));
-  updateRoles();
+  // the header, main and footer Canvases register at different times
+  placeCanvases();
   trackFocus(canvas.row);
   listenOnce();
   scheduleUpdate();

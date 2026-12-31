@@ -44,5 +44,12 @@
     "components": [
       "conversation-canvas-button"
     ]
+  },
+  {
+    "id": "footer",
+    "components": [
+      "footer-link",
+      "footer-social-media"
+    ]
   }
 ]

@@ -45,16 +45,6 @@ export const LABELS = Object.freeze({
 const AUTHOR_SITE_FOLDER = /^\/content\/(?!dam\/)[^/]+(?=\/|$)/;
 
 /**
- * A field name as the block's rows show it, made comparable:
- * "menuRootPath", "menu-root-path" and "Menu Root Path" all become "menurootpath".
- * @param {string} name
- * @returns {string}
- */
-export function normalizeKey(name) {
-  return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-}
-
-/**
  * The Menu depth field as a whole number from 1 to 3 (1 when empty or not a number).
  * @param {string|number} value
  * @returns {number}
@@ -63,20 +53,6 @@ export function parseMenuDepth(value) {
   const depth = Number.parseInt(value, 10);
   if (Number.isNaN(depth)) return MENU_DEPTH.DEFAULT;
   return Math.min(MENU_DEPTH.MAX, Math.max(MENU_DEPTH.MIN, depth));
-}
-
-/**
- * True for links that are safe to open: http(s), mailto, tel and relative links.
- * Rejects javascript:, data: and any other scheme.
- * @param {string} value A URL or path
- * @returns {boolean}
- */
-export function isSafeUrl(value) {
-  const url = String(value || '').trim();
-  if (!url) return false;
-  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url);
-  if (scheme) return ['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase());
-  return true;
 }
 
 /**

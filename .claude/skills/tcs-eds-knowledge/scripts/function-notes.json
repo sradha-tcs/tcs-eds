@@ -49,7 +49,7 @@
       "summary": "TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`.",
       "defaults": {
         "owner": "TCS",
-        "stage": "eager: `decorateMain()` \u2192 `decorateProxySections()` (also for fragments and editor section updates)",
+        "stage": "eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates)",
         "blocks": "every section (page, fragment, nav, footer)",
         "variations": "section properties: Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name"
       }
@@ -76,9 +76,12 @@
       }
     },
     "blocks/tcs-structure/footer/footer.js": {
-      "summary": "Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer path. Predates the coding standards (`CORE-14`).",
+      "summary": "Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links. A footer page without a Footer block is shown as it is.",
       "defaults": {
-        "owner": "Adobe boilerplate, footer path changed by TCS"
+        "owner": "TCS (rewritten from the Adobe boilerplate footer, Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "links in a `nav` named \"Footer\", icons in a list named \"Social media\", every image link named by its alt text, new-tab links announced",
+        "performance": "lazy phase; one request for the footer page and one for the Conversation Canvas page",
+        "tests": "`footer-config.js` is unit-tested; the DOM is checked on the local preview"
       }
     },
     "blocks/tcs-containers/columns-container/columns-sections.js": {
@@ -209,6 +212,24 @@
         "performance": "small and synchronous; no requests until the menu opens",
         "tests": "none (DOM; checked manually on the local preview)"
       }
+    },
+    "scripts/utils.js": {
+      "summary": "Cell helpers shared by blocks (Conversation Canvas, Footer): field names, link safety, the text, link and image of a cell. Only `imageOf` creates elements.",
+      "defaults": {
+        "owner": "TCS (shared helpers, moved from the Conversation Canvas on 2026-12-31)",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous",
+        "tests": "`test/scripts/utils.test.mjs` (`node --test test/`); `imageOf` and `imgOf` are checked on the local preview"
+      }
+    },
+    "blocks/tcs-structure/footer/footer-config.js": {
+      "summary": "Pure settings and rules of the Footer: field names, labels, the `{year}` replacement, the new-window toggle and link names from addresses. No DOM.",
+      "defaults": {
+        "owner": "TCS (Figma TCS Design System V2, node 8052:22849)",
+        "accessibility": "none (no visible output); holds the accessible names",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-structure/footer/footer-config.test.mjs` (`node --test test/`)"
+      }
     }
   },
   "functions": {
@@ -273,7 +294,7 @@
       "sideEffects": "none (returns a detached element)",
       "accessibility": "sets `alt`; pass `''` only for decorative images",
       "performance": "webp sources per breakpoint, `loading=lazy` unless `eager`; set `eager` only for the LCP image",
-      "limitations": "Breakpoint media queries are in px (`(min-width: 600px)` by default). Use for site media (`/media_\u2026`) only: other hosts don't serve the `?width=` renditions.",
+      "limitations": "Breakpoint media queries are in px (`(min-width: 600px)` by default). Use for site media (`/media_…`) only: other hosts don't serve the `?width=` renditions.",
       "example": "createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])"
     },
     "scripts/aem.js#decorateTemplateAndTheme": {
@@ -289,7 +310,7 @@
     },
     "scripts/aem.js#decorateIcon": {
       "stage": "eager: `decorateIcons()`",
-      "sideEffects": "appends `<img>` (16\u00d716, lazy) to `span.icon-*`; skips spans that already have children (idempotent)",
+      "sideEffects": "appends `<img>` (16×16, lazy) to `span.icon-*`; skips spans that already have children (idempotent)",
       "accessibility": "`alt` is `''` by default: icons are decorative unless an alt is passed",
       "returns": "nothing"
     },
@@ -382,7 +403,7 @@
       "returns": "nothing",
       "blocks": "every block with the Anchor ID option",
       "variations": "shared block option `classes_anchor` (Additional properties tab)",
-      "accessibility": "makes `#anchor-\u2026` links reach the block",
+      "accessibility": "makes `#anchor-…` links reach the block",
       "limitations": "Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22)."
     },
     "scripts/scripts.js#scrollToBlockAnchor": {
@@ -410,7 +431,7 @@
     "scripts/scripts.js#loadBlock": {
       "owner": "TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05)",
       "stage": "eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates",
-      "sideEffects": "`data-block-status` `loading` \u2192 `loaded`; loads the block CSS (`loadCSS`) and JS (dynamic import) in parallel and awaits `decorate(block)`; `decorateBlockAnchor`, `setupBlockAnimation`, `scrollToBlockAnchor`",
+      "sideEffects": "`data-block-status` `loading` → `loaded`; loads the block CSS (`loadCSS`) and JS (dynamic import) in parallel and awaits `decorate(block)`; `decorateBlockAnchor`, `setupBlockAnimation`, `scrollToBlockAnchor`",
       "returns": "Promise<Element>: the block",
       "errors": "catches and logs a failing module (`failed to load module for <name>`) and a failing CSS load; the page continues and the block keeps its authored content",
       "performance": "blocks in one section load one after another (awaited in order)",
@@ -420,7 +441,7 @@
     "scripts/scripts.js#loadSection": {
       "owner": "TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`)",
       "stage": "eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`)",
-      "sideEffects": "`data-section-status` `loading` \u2192 `loaded`; loads every `div.block` in order; removes `display:none`",
+      "sideEffects": "`data-section-status` `loading` → `loaded`; loads every `div.block` in order; removes `display:none`",
       "returns": "Promise (no value)",
       "accessibility": "the section becomes visible only after its blocks are decorated (no flash of undecorated content)",
       "example": "await loadSection(main.querySelector('.section'), waitForFirstImage)"
@@ -505,7 +526,7 @@
     },
     "scripts/scripts.js#loadPage": {
       "stage": "module load: runs when `scripts.js` is imported",
-      "sideEffects": "`loadEager` \u2192 `loadLazy` \u2192 `loadDelayed`",
+      "sideEffects": "`loadEager` → `loadLazy` → `loadDelayed`",
       "limitations": "Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once).",
       "purpose": "Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`.",
       "returns": "Promise (no value)"
@@ -532,7 +553,7 @@
       "stage": "lazy: fragment block, header, footer",
       "sideEffects": "fetches `<path>.plain.html`; builds a detached `<main>`; fixes `./media_` URLs; `decorateMain()` and `loadSections()` on it",
       "returns": "Promise<HTMLElement|null>: the decorated `<main>`, or `null` for an invalid path or a failed fetch",
-      "errors": "returns `null` on a non-OK response or a path that isn't site-relative (`/\u2026`, not `//\u2026`); a network error rejects",
+      "errors": "returns `null` on a non-OK response or a path that isn't site-relative (`/…`, not `//…`); a network error rejects",
       "blocks": "fragment, header, footer",
       "accessibility": "fragment headings keep their authored levels: they must fit the page outline",
       "performance": "one same-origin fetch per call, no caching: two fragments with the same path fetch twice",
@@ -575,7 +596,7 @@
     "blocks/tcs-proxy/proxy-section/proxy-section.js#cssUrl": {
       "purpose": "Quotes a URL for a CSS `url()` value, encoding quotes, backslashes and line breaks.",
       "sideEffects": "none (pure)",
-      "returns": "string: `url(\"\u2026\")`",
+      "returns": "string: `url(\"…\")`",
       "accessibility": "none",
       "performance": "none"
     },
@@ -647,7 +668,7 @@
     },
     "blocks/tcs-structure/header/header.js#decorate": {
       "purpose": "Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label \"Site navigation\" (\"Site navigation N\" from the second), no scroll lock and inline styling.",
-      "stage": "lazy: `loadHeader()` \u2192 `loadBlock()`; in a section: with its section (eager in the first section)",
+      "stage": "lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section)",
       "sideEffects": "replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item",
       "errors": "none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard)",
       "accessibility": "`aria-expanded`, `aria-controls`, `aria-label` on the button, Escape and focus-loss handling",
@@ -657,8 +678,8 @@
     },
     "blocks/tcs-structure/footer/footer.js#decorate": {
       "purpose": "Footer block: loads the footer fragment (page metadata `footer` or `/references/footer-references/footer`) into the block, in the site footer or in a page section.",
-      "stage": "lazy: `loadFooter()` \u2192 `loadBlock()`, after all sections; in a section: with its section",
-      "sideEffects": "replaces the block content with the fragment's sections",
+      "stage": "lazy: `loadFooter()` → `loadBlock()`; a Footer in a page section loads with its section",
+      "sideEffects": "fetches the footer page and the Conversation Canvas page; replaces the block content",
       "errors": "none: renders nothing when the footer fragment is missing or when the block isn't attached to the page, i.e. inside a fragment (loop guard)",
       "accessibility": "the footer landmark comes from `<footer>` in the page; a Footer in a section is no landmark; content comes from the fragment",
       "performance": "fetches the footer fragment in the lazy phase; not in the initial HTML (G-12)",
@@ -844,22 +865,22 @@
       "exampleText": "`scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);`"
     },
     "blocks/tcs-containers/columns-container/columns-container.js#perRow": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()` of columns-container",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
       "sideEffects": "none (pure)"
     },
     "blocks/tcs-containers/columns-container/columns-container.js#createColumn": {
       "purpose": "A column element for a Column Break; moves the marker's Hide block and Anchor ID (`anchor-*`) to the column.",
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()` of columns-container",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
       "sideEffects": "removes the `anchor-*` class (and the id it set) from the marker; sets the column id when no other element has it"
     },
     "blocks/tcs-containers/columns-container/columns-container.js#hint": {
       "purpose": "An editor hint paragraph (hidden outside Universal Editor edit mode by CSS).",
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()` of columns-container",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container",
       "sideEffects": "none (creates an element)",
       "returns": "HTMLParagraphElement (`p.columns-container-hint`)"
     },
     "blocks/tcs-containers/columns-container/columns-container.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()`, after `buildColumnsSections()` created the block",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`, after `buildColumnsSections()` created the block",
       "sideEffects": "replaces the children with `div.columns-container-column`s (split at each Column Break); empty columns get `is-empty` and a hint; adds `columns-container-{n}`",
       "limitations": "Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders.",
       "exampleText": "loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section"
@@ -869,7 +890,7 @@
       "sideEffects": "caches the name in `data-column-title`"
     },
     "blocks/tcs-containers/column-break/column-break.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()` of column-break (inside a column)",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column)",
       "sideEffects": "replaces the rows with `p.column-break-label` (the name, else \"Column {n}\")",
       "exampleText": "loaded by loadBlock(); authors insert a Column Break in a Columns Container"
     },
@@ -917,7 +938,7 @@
       "sideEffects": "replaces the block content with the player; removes `embed-pending`; adds `embed-{provider}`, `embed-is-loaded`; moves focus into the player after Play"
     },
     "blocks/tcs-containers/embed/embed.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()`",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
       "sideEffects": "no URL: empties the block; not allowlisted: a plain link; with an image: placeholder and Play button; else `embed-pending` and an IntersectionObserver",
       "limitations": "Second call is a no-op (verified). The player is client-side only: the initial HTML has the authored link, not the iframe.",
       "exampleText": "loaded by loadBlock(); authors insert an Embed and set its URL"
@@ -937,7 +958,7 @@
       "errors": "a failed fragment (null) opens nothing"
     },
     "blocks/tcs-content/modal/modal.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()`",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
       "sideEffects": "replaces the link with `p.button-wrapper > button.modal-open-button` (`aria-haspopup=dialog`, `moveInstrumentation`); no link: empty, plus a hint in the editor",
       "limitations": "Second call is a no-op (verified). The dialog content is a separate page, not in the host page's initial HTML.",
       "exampleText": "loaded by loadBlock(); authors insert a Modal and choose the page it opens"
@@ -1012,27 +1033,19 @@
       "accessibility": "skipped in the editor and with reduced motion + static fallback; the line is never hidden if the script fails"
     },
     "blocks/tcs-content/separator/separator.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` \u2192 `decorate()`",
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
       "sideEffects": "sets `data-separator-ready`; the Component ID as id (unless taken: console warning); block classes; replaces the rows with `.separator-line > hr` (and the editor note)",
       "limitations": "Second call is a no-op (verified).",
       "exampleText": "loaded by loadBlock(); authors insert a Separator and choose a variant"
     },
     "blocks/tcs-content/separator/separator.js#readSeparatorConfig": {
-      "purpose": "The authored properties via `aem.js` `readBlockConfig()`, re-keyed without hyphens (\"lineThickness\" or \"Line thickness\" \u2192 \"linethickness\") and as trimmed text: the keys `separator-config.js` expects (source contract).",
+      "purpose": "The authored properties via `aem.js` `readBlockConfig()`, re-keyed without hyphens (\"lineThickness\" or \"Line thickness\" → \"linethickness\") and as trimmed text: the keys `separator-config.js` expects (source contract).",
       "stage": "Separator `decorate()`",
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
     },
-    "blocks/tcs-content/conversation-canvas/canvas-config.js#normalizeKey": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "none (pure)"
-    },
     "blocks/tcs-content/conversation-canvas/canvas-config.js#parseMenuDepth": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "none (pure)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-config.js#isSafeUrl": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "none (pure)"
     },
@@ -1136,10 +1149,6 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object (`{ primary, inHeader, inFooter, inFirstSection }`)"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-controller.js#updateRoles": {
-      "stage": "each `registerCanvas()`",
-      "sideEffects": "sets `data-canvas-role` on each block"
-    },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#measureCanvases": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (reads layout)"
@@ -1192,28 +1201,9 @@
       "sideEffects": "increments the module id counter",
       "returns": "string (e.g. `'conversation-canvas-1'`)"
     },
-    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#textOf": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "none (pure)",
-      "returns": "string"
-    },
-    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#hrefOf": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "none (reads the DOM)",
-      "returns": "string"
-    },
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#readRows": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "none (reads the DOM)"
-    },
-    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#imageOf": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "may create a lazy `img`"
-    },
-    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#imgOf": {
-      "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "none (pure)",
-      "returns": "HTMLImageElement or undefined"
     },
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildBackground": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
@@ -1316,6 +1306,137 @@
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (reads layout)",
       "returns": "number (px)"
+    },
+    "scripts/utils.js#normalizeKey": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string"
+    },
+    "scripts/utils.js#isSafeUrl": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "boolean"
+    },
+    "scripts/utils.js#textOf": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string"
+    },
+    "scripts/utils.js#hrefOf": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "string"
+    },
+    "scripts/utils.js#imageOf": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "may create a lazy `img`"
+    },
+    "scripts/utils.js#imgOf": {
+      "stage": "Conversation Canvas and Footer `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "HTMLImageElement or null"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#placeCanvases": {
+      "stage": "each `registerCanvas()`, and `update()` until every Canvas is in the page",
+      "sideEffects": "sorts the Canvases in page order and sets `data-canvas-role` on each block"
+    },
+    "blocks/tcs-structure/footer/footer.js#isFieldRow": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-structure/footer/footer.js#readRows": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "{ fields, links, socials }"
+    },
+    "blocks/tcs-structure/footer/footer.js#hasContent": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-structure/footer/footer.js#createLink": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "creates an `a`",
+      "returns": "HTMLAnchorElement"
+    },
+    "blocks/tcs-structure/footer/footer.js#addNewWindowHint": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "adds a visually hidden span to the link"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildCanvas": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "fetches the Conversation Canvas page (`loadFragment`)",
+      "returns": "Promise of HTMLDivElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildLogo": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the logo image out of its cell",
+      "returns": "HTMLElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildLogos": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the logo images",
+      "returns": "HTMLDivElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildSocialItem": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the icon and the item instrumentation",
+      "returns": "HTMLLIElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildSocialList": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "builds the icon list",
+      "returns": "HTMLUListElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildBrand": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "builds the logos and icons row",
+      "returns": "HTMLDivElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildCopyright": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the copyright content and replaces {year}",
+      "returns": "HTMLDivElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildLinkItem": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the item instrumentation",
+      "returns": "HTMLLIElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildLinks": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "builds the footer navigation",
+      "returns": "HTMLElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#buildLegal": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "builds the copyright and links row",
+      "returns": "HTMLDivElement or null"
+    },
+    "blocks/tcs-structure/footer/footer.js#renderFooter": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "replaces the block content",
+      "returns": "Promise"
+    },
+    "blocks/tcs-structure/footer/footer.js#renderPageContent": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "moves the footer page content into the block"
+    },
+    "blocks/tcs-structure/footer/footer-config.js#withCurrentYear": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (pure)",
+      "returns": "string"
+    },
+    "blocks/tcs-structure/footer/footer-config.js#isSwitchedOn": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (pure)",
+      "returns": "boolean"
+    },
+    "blocks/tcs-structure/footer/footer-config.js#siteName": {
+      "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
+      "sideEffects": "none (pure)",
+      "returns": "string"
     }
   }
 }

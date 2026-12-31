@@ -1,26 +1,160 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/*
+ * Footer (see README.md)
+ * Figma: TCS Design System V2, "Footer / Responsive": desktop 1440px (node 8052:22849),
+ * tablet 1024px (8525:22170), mobile 402px (8888:11247).
+ *
+ * 1. Footer and background glows
+ * 2. Conversation Canvas
+ * 3. Utility strip: logos and social media icons
+ * 4. Divider, copyright and links
+ */
+
+/* 1. Footer and background glows ------------------------------------------- */
+
+/*
+ * Figma "bg": a blurred blue (left) and yellow (right) shape at 30% opacity whose centres
+ * lie below the bottom edge, so only their soft tops show behind the bottom of the footer.
+ * Same shapes as the Conversation Canvas glows (conversation-canvas.css, section 2).
+ */
+.footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(32rem 32rem at 25% calc(100% + 14rem), color-mix(in srgb, var(--color-action-primary) 30%, transparent), transparent),
+    radial-gradient(30rem 24rem at 88% calc(100% + 10rem), color-mix(in srgb, var(--color-yellow-500) 30%, transparent), transparent),
+    var(--color-surface-panel);
+  color: var(--color-text-primary);
 }
 
-/* same container and gutter as page content (global.css), so edges align */
-footer .footer > div {
-  margin: auto;
-  max-width: var(--layout-fixed-max-width);
-  padding: var(--space-1000) var(--layout-gutter) var(--space-600);
+/* 2. Conversation Canvas ---------------------------------------------------- */
+
+/*
+ * Figma "Flexible vertical space": with a Canvas the footer fills the window, and the
+ * utility strip sits at its bottom (section 3, margin-block-start: auto).
+ */
+.footer:has(> .footer-canvas) {
+  min-block-size: 100svh;
 }
 
-footer .footer p,
-main .footer p {
+/* The footer paints the glows behind its whole height, so the Canvas panel is see-through */
+.footer .footer-canvas .conversation-canvas:not(.primary) {
+  background-color: transparent;
+}
+
+.footer .footer-canvas .conversation-canvas-background:not(.has-image) {
+  display: none;
+}
+
+/* 3. Utility strip: logos and social media icons ---------------------------- */
+
+/* Figma "Footer utility strip": the page gutters come from .content-layout (global.css) */
+.footer .footer-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-500); /* 20px, Figma: above and below the divider */
+  margin-block-start: auto;
+  padding-block: var(--space-1000) var(--space-600);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.footer .footer-strip p {
   margin: 0;
 }
 
-/* Footer block in a page section: the site footer's look inside the section's container */
-main .footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/* Figma "Brand and utilities": logos, then the icons (on their own row on mobile) */
+.footer .footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300) var(--space-600);
 }
 
-main .footer > div {
-  padding: var(--space-1000) var(--space-600) var(--space-600);
+.footer .footer-logos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-800);
+}
+
+.footer .footer-logo,
+.footer .footer-logo picture,
+.footer .footer-logo img {
+  display: block;
+}
+
+.footer .footer-logo img {
+  inline-size: auto;
+  block-size: 2.175rem; /* 34.8px, Figma: Logo / TCS */
+}
+
+.footer .footer-logo-tata img {
+  block-size: 2.6953rem; /* 43.125px, Figma: Logo / TATA */
+}
+
+/* Figma "Social channels": 24px icons, 16px apart */
+.footer .footer-social {
+  display: flex;
+  gap: var(--space-400);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .footer-social a,
+.footer .footer-social img {
+  display: block;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+}
+
+.footer .footer-social img {
+  object-fit: contain;
+}
+
+/* 4. Divider, copyright and links ------------------------------------------ */
+
+/* Figma "Full-width legal rail": the copyright, then the links (on their own rows on mobile) */
+.footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300) var(--space-800);
+  color: var(--color-text-section-supporting);
+}
+
+/* Figma "Utility divider": a 1px line between the icons and the copyright */
+.footer .footer-brand + .footer-legal {
+  padding-block-start: var(--space-500);
+  border-block-start: var(--border-width-100) solid var(--color-border-strong);
+}
+
+.footer .footer-links {
+  --color-link: var(--color-text-secondary); /* the hover colour stays global */
+
+  flex: 1 1 15rem; /* 240px, Figma: min width of "Seven legal links" */
+}
+
+.footer .footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300) var(--space-400);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tablet and desktop: the icons and the links line up at the right */
+@media (width >= 37.5rem) {
+  .footer .footer-strip {
+    padding-block-end: var(--space-1000);
+  }
+
+  .footer .footer-social {
+    margin-inline-start: auto;
+  }
+
+  .footer .footer-links ul {
+    justify-content: flex-end;
+  }
 }

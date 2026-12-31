@@ -16,8 +16,10 @@
 import { getMetadata } from '../../../scripts/aem.js';
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  LABELS, MAX_ACTIONS, STYLES, actionStyle, isSafeUrl, normalizeKey, pageLink, parseMenuDepth,
-  toSitePath,
+  hrefOf, imageOf, imgOf, isSafeUrl, normalizeKey, textOf,
+} from '../../../scripts/utils.js';
+import {
+  LABELS, MAX_ACTIONS, STYLES, actionStyle, pageLink, parseMenuDepth, toSitePath,
 } from './canvas-config.js';
 import buildSearchForm, { createIcon } from './canvas-search.js';
 import { createMenu, fillMenu, showMainMenu } from './canvas-menu.js';
@@ -39,12 +41,6 @@ function nextId() {
   idCount += 1;
   return `conversation-canvas-${idCount}`;
 }
-
-/** The trimmed text of a cell ('' when the cell is missing). */
-const textOf = (cell) => cell?.textContent.trim() || '';
-
-/** The link of a link field: the href of its <a>, or the path written as text. */
-const hrefOf = (cell) => cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell);
 
 /* ------------------------------------------------------------------ authored content */
 
@@ -69,27 +65,6 @@ function readRows(block) {
   });
   return { fields, items };
 }
-
-/**
- * The image of an image field: the delivered <picture>/<img>, or an <img> made from a link
- * or path. The image is taken out of the cell.
- * @param {HTMLElement|undefined} cell
- * @returns {HTMLPictureElement|HTMLImageElement|null}
- */
-function imageOf(cell) {
-  if (!cell) return null;
-  const delivered = cell.querySelector('picture, img');
-  if (delivered) return delivered;
-  const src = hrefOf(cell);
-  if (!src || !isSafeUrl(src)) return null;
-  const img = document.createElement('img');
-  img.src = src;
-  img.loading = 'lazy';
-  return img;
-}
-
-/** The <img> of an image returned by imageOf(). */
-const imgOf = (image) => (image?.tagName === 'IMG' ? image : image?.querySelector('img'));
 
 /* ------------------------------------------------------------------ panel parts */
 
