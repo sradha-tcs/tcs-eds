@@ -235,21 +235,45 @@
           "valueType": "string",
           "name": "nav",
           "label": "Navigation Path",
-          "description": "Site setting: set it on the site's home page only. The navigation fragment shown in the page header."
+          "description": "Site setting, shown only when Page Type is Home. The navigation fragment shown in the page header.",
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "footer",
           "label": "Footer Path",
-          "description": "Site setting: set it on the site's home page only. The footer fragment shown at the bottom of the page."
+          "description": "Site setting, shown only when Page Type is Home. The footer fragment shown at the bottom of the page.",
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "error-page",
           "label": "404 Path",
-          "description": "Site setting: set it on the site's home page only. The page shown when a page can't be found (404)."
+          "description": "Site setting, shown only when Page Type is Home. The page shown when a page can't be found (404).",
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "boolean",
@@ -285,7 +309,15 @@
           "valueType": "string",
           "name": "aep-dc-script",
           "label": "AEP DC SDK Script",
-          "description": "Site setting: set it on the site's home page only. The Adobe Experience Platform Data Collection (Tags) script of the site."
+          "description": "Site setting, shown only when Page Type is Home. The Adobe Experience Platform Data Collection (Tags) script of the site.",
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "text",
@@ -317,39 +349,63 @@
           "valueType": "string",
           "name": "region",
           "label": "Region",
-          "description": "Site setting: set it on the site's home page only. The region the site is for.",
+          "description": "Site setting, shown only when Page Type is Home. The region the site is for.",
           "options": [
             {
               "name": "Global",
               "value": "global"
             }
-          ]
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "select",
           "valueType": "string",
           "name": "country",
           "label": "Country",
-          "description": "Site setting: set it on the site's home page only. The country the site is for.",
+          "description": "Site setting, shown only when Page Type is Home. The country the site is for.",
           "options": [
             {
               "name": "United States",
               "value": "us"
             }
-          ]
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "select",
           "valueType": "string",
           "name": "language",
           "label": "Language",
-          "description": "Site setting: set it on the site's home page only. The language of the site's content.",
+          "description": "Site setting, shown only when Page Type is Home. The language of the site's content.",
           "options": [
             {
               "name": "English",
               "value": "en"
             }
-          ]
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "page-type"
+              },
+              "home"
+            ]
+          }
         },
         {
           "component": "number",

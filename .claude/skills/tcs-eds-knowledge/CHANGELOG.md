@@ -7,6 +7,9 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition
   `featured === true` (commit `6e338c6`); Universal Editor hides them until Featured is on.
   Hidden fields keep saved values, which still render as metadata.
+- **`proxy-page`:** Navigation Path, Footer Path, 404 Path, AEP DC SDK Script, Region,
+  Country and Language have the condition `page-type === "home"` (site settings, shown
+  only on the home page).
 - **Tried and reverted: Content Type filtered by Page Type** (`e2eaca1`, reverted in
   `88184dd`). A `select` can't filter its own options; conditions only show or hide a
   field, and field names must be unique. So the filter needed one dropdown per Page Type
