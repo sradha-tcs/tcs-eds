@@ -2861,6 +2861,170 @@
     ]
   },
   {
+    "id": "gen-carousel",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "style",
+        "label": "Style",
+        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark, Dark Green and Navy.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Dark",
+            "value": "bg-dark"
+          },
+          {
+            "name": "Dark Green",
+            "value": "bg-dark-green"
+          },
+          {
+            "name": "Navy",
+            "value": "bg-navy-color"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "sectionWidth",
+        "label": "Width Type",
+        "value": "full-width",
+        "options": [
+          {
+            "name": "Full Width",
+            "value": "full-width"
+          },
+          {
+            "name": "Fixed Width",
+            "value": "fixed-width"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "scrollBehavior",
+        "label": "Scroll Behavior",
+        "description": "Allow to Scroll: the standard carousel. Complete to Scroll: Sticky Scroll Teaser on desktop (stays pinned below the header while scrolling moves through its slides, back when scrolling up, then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel).",
+        "value": "allow-to-scroll",
+        "options": [
+          {
+            "name": "Allow to Scroll",
+            "value": "allow-to-scroll"
+          },
+          {
+            "name": "Complete to Scroll",
+            "value": "complete-to-scroll"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "scrollMode",
+        "label": "Scroll Type",
+        "description": "Manual: previous / next buttons, dots and swipe. Auto: slides advance on their own, with a pause button.",
+        "value": "manual-scroll",
+        "options": [
+          {
+            "name": "Manual Scroll",
+            "value": "manual-scroll"
+          },
+          {
+            "name": "Auto Scroll",
+            "value": "auto-scroll"
+          }
+        ]
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "carouselInterval",
+        "label": "Autoplay interval (seconds)",
+        "description": "Time each slide is shown before the next one appears.",
+        "value": 5,
+        "min": 2,
+        "max": 30,
+        "condition": {
+          "!==": [
+            {
+              "var": "scrollMode"
+            },
+            "manual-scroll"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowNavigationStyle",
+        "label": "Arrow navigation style",
+        "description": "How the previous / next arrows look and where they sit.",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default (No Navigation)",
+            "value": "default"
+          },
+          {
+            "name": "Arrows",
+            "value": "arrows"
+          },
+          {
+            "name": "01 / 05 Counter with Arrows",
+            "value": "arrows-counter"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "carouselAriaLabel",
+        "label": "Accessible name",
+        "description": "Names the carousel for screen reader users, e.g. Customer stories (default: Carousel)."
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "containerAnchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "containerHide",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      }
+    ]
+  },
+  {
     "id": "carousel",
     "fields": [
       {

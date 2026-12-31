@@ -13,6 +13,8 @@ import {
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
 // Columns Container sections: their content wrapped in a columns-container block
 import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
+// Gen Carousel sections: their content wrapped in a gen-carousel block (one slide per component)
+import buildGenCarouselSections from '../blocks/tcs-containers/gen-carousel/gen-carousel-sections.js';
 
 /**
  * Blocks that live in a grouping folder under /blocks.
@@ -29,6 +31,7 @@ const BLOCK_PATHS = {
   modal: 'tcs-content/modal',
   separator: 'tcs-content/separator',
   carousel: 'tcs-content/carousel',
+  'gen-carousel': 'tcs-containers/gen-carousel',
 };
 
 /**
@@ -344,6 +347,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateProxySections(main);
   buildColumnsSections(main);
+  buildGenCarouselSections(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

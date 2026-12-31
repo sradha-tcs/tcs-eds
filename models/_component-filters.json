@@ -3,7 +3,8 @@
     "id": "main",
     "components": [
       "proxy-section",
-      "columns-container"
+      "columns-container",
+      "gen-carousel"
     ]
   },
   {

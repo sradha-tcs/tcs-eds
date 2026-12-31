@@ -223,6 +223,22 @@
       "crawlability": "In the initial HTML as the authored block (every slide); controls are added client-side.",
       "lifecycle": "lazy (eager in the first section; first slide image eager): `loadBlock()` → `decorate()`; rotation timer and an IntersectionObserver only when rotation is chosen",
       "decorators": "`decorateBlock`, `decorateButtons` (slide buttons), `loadBlock` (block options), its own `decorate`"
+    },
+    "gen-carousel": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none (block description sheet: \"Edge Function Required: No\")",
+      "purpose": "A section type (like the Columns Container) whose components become slides: Allow to Scroll or Complete to Scroll, manual or automatic, optional arrows or counter. Owner: Priya (block description sheet, S.No. 11).",
+      "accessibility": "Region with aria-roledescription \"carousel\", slides as \"n of m\" groups, accessible name from the Accessible name property (default \"Carousel\"); pause button for automatic scrolling.",
+      "limitations": "Visual design not yet matched to Figma (TCS Design System V2, node 7813-16593); the arrow and pause buttons have no icons yet (no chevron/pause SVGs in icons/). Arrow style values in the model (default, arrows, arrows-counter) do not match the code (arrow-inline, arrow-block). The Style background options (bg-*) are not styled. Universal Editor not checked.",
+      "related": [
+        "columns-container",
+        "carousel",
+        "proxy-section"
+      ],
+      "example": "Add > Gen Carousel on the page (next to Proxy Section); add components inside, one per slide.",
+      "crawlability": "In the initial HTML as section content (every slide); controls are added client-side.",
+      "lifecycle": "eager/lazy with its section: `decorateMain()` → `buildGenCarouselSections()` wraps the section content in a gen-carousel block → `loadBlock()` → `decorate()`",
+      "decorators": "`buildGenCarouselSections` (page level, also in editor-support.js), `decorateBlock`, `loadBlock`, its own `decorate`"
     }
   }
 }

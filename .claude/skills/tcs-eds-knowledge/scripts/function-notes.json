@@ -163,6 +163,22 @@
         "accessibility": "APG carousel: region + slide groups, inert hidden slides, named controls, aria-current dots, live region for manual changes; rotation pause/stop rules (WCAG 2.2.2)",
         "performance": "synchronous decoration; first slide image eager in the first section, others lazy; a timer and one IntersectionObserver only with rotation"
       }
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js": {
+      "summary": "Page-level step of the Gen Carousel section type: wraps the section content in one synthetic gen-carousel block and maps the section properties to block classes and data (same pattern as columns-sections.js).",
+      "defaults": {
+        "owner": "TCS (branch `feature/gen-carousel`)",
+        "accessibility": "sets the accessible name (aria-label) from the Accessible name property",
+        "performance": "small and synchronous; runs in decorateMain() before the first paint"
+      }
+    },
+    "blocks/utils/placeholders.js": {
+      "summary": "UI label lookup for blocks: `getPlaceholders()` resolves to `t(key, fallback, values)` with {name} tokens filled. English defaults until authored placeholders exist.",
+      "defaults": {
+        "owner": "TCS (branch `feature/gen-carousel`)",
+        "accessibility": "provides the names of carousel controls and slides",
+        "performance": "no fetch; synchronous lookup"
+      }
     }
   },
   "functions": {
@@ -1021,6 +1037,36 @@
       "sideEffects": "region role and label on the block; rows moved into `.carousel-slides`; controls and a live region appended; `inert` on hidden slides; listeners on the block, its track and controls; a timer and an IntersectionObserver with rotation (stopped and disconnected once the block leaves the DOM)",
       "limitations": "Second call is a no-op (WeakSet guard).",
       "exampleText": "loaded by loadBlock(); authors insert a Carousel and add Slides"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#isGenCarouselData": {
+      "stage": "`decorateMain()` and editor section updates, via `buildGenCarouselSections()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Whether a section is a Gen Carousel: model gen-carousel in the editor, or Scroll behaviour / Scroll mode properties on published pages.",
+      "returns": "boolean"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#genCarouselConfig": {
+      "stage": "`decorateMain()` and editor section updates, via `buildGenCarouselSections()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Block classes (scroll behaviour, scroll mode, arrow style, width, hide-block), the width, a valid Anchor ID, the autoplay interval and the accessible name from the section properties.",
+      "returns": "Object (`{ classes, width, anchor, interval, label }`)"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#buildGenCarouselSections": {
+      "stage": "eager: `decorateMain()` after `buildColumnsSections()`; editor: section update in editor-support.js",
+      "sideEffects": "adds gen-carousel-section and the width class to the section, sets its id from the Anchor ID (unless used: console warning), moves the section content into a new gen-carousel block, decorates nested blocks",
+      "limitations": "Idempotent: skips a section that already has its gen-carousel wrapper.",
+      "exampleText": "called by decorateMain(); authors add a Gen Carousel to the page"
+    },
+    "blocks/utils/placeholders.js#fillPlaceholder": {
+      "stage": "any block via `getPlaceholders()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Fills {name} tokens in a label; unknown tokens stay as written.",
+      "returns": "string"
+    },
+    "blocks/utils/placeholders.js#getPlaceholders": {
+      "stage": "Gen Carousel `decorate()`",
+      "sideEffects": "none",
+      "purpose": "Resolves to the label lookup function `t(key, fallback, values)`.",
+      "returns": "Promise<Function>"
     }
   }
 }

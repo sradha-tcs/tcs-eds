@@ -3,7 +3,8 @@
     "id": "main",
     "components": [
       "proxy-section",
-      "columns-container"
+      "columns-container",
+      "gen-carousel"
     ]
   },
   {
@@ -26,6 +27,21 @@
     "id": "columns-container",
     "components": [
       "column-break",
+      "proxy-text",
+      "proxy-title",
+      "proxy-image",
+      "proxy-button",
+      "fragment",
+      "embed",
+      "modal",
+      "separator",
+      "header",
+      "footer"
+    ]
+  },
+  {
+    "id": "gen-carousel",
+    "components": [
       "proxy-text",
       "proxy-title",
       "proxy-image",

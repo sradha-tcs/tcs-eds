@@ -2,6 +2,22 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Gen Carousel insertable (verified on branch `feature/gen-carousel` at `bc1b5e8`)
+
+- **`gen-carousel`** (TCS Containers, a section type like `columns-container`) can be added
+  to the page: `main` filter and governance, `containers.gen-carousel` (every content
+  component except sections and containers, per the block description sheet), `BLOCK_PATHS`.
+  Its filter listed components that don't exist here (hero, teaser, video, cards).
+- **New page-level step** `gen-carousel-sections.js` (`buildGenCarouselSections`, in
+  `decorateMain()` and editor-support.js after `buildColumnsSections`): wraps the section
+  content in the gen-carousel block; Scroll behaviour, Scroll mode, Arrow style and Width
+  become classes; Anchor ID the section id; Hide `hide-block`; interval and accessible name data.
+- **Model:** `scrollType` renamed `scrollMode` (`xwalk/no-orphan-collapsible-fields`); 11
+  container animation/padding/margin fields removed (tcs-corp values no CSS here styled) to
+  reach the section limit; `.eslintrc.js` `xwalk/max-cells` lists `gen-carousel: 12`.
+- **`blocks/utils/placeholders.js`:** `getPlaceholders()` now resolves to the `t()` lookup
+  gen-carousel.js calls (it returned an object: "t is not a function").
+
 ## 2026-12-31: Carousel block (verified on branch `feature/gen-carousel` from `tcs-eds` `develop` `219eb7b`)
 
 - **New component** `carousel` (TCS Content, container block) with item `carousel-slide`

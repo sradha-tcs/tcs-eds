@@ -23,19 +23,20 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 |
-| [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
-| [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [carousel](#carousel) | TCS Content | `section` | `carousel` | loadBlock() via BLOCK_PATHS `tcs-content/carousel` | not committed |
-| [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
+| [embed](#embed) | TCS Containers | `section`, `columns-container`, `gen-carousel` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
+| [fragment](#fragment) | TCS Containers | `section`, `columns-container`, `gen-carousel` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [gen-carousel](#gen-carousel) | TCS Containers | `main` | `gen-carousel` | loadBlock() via BLOCK_PATHS `tcs-containers/gen-carousel` | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| [carousel](#carousel) | TCS Content | `section` | `carousel` | loadBlock() via BLOCK_PATHS `tcs-content/carousel` | e94c982 2026-12-31 |
+| [modal](#modal) | TCS Content | `section`, `columns-container`, `gen-carousel` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
+| [separator](#separator) | TCS Content | `section`, `columns-container`, `gen-carousel` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container`, `gen-carousel` | `button` | n/a (default content) | b63124c 2026-12-27 |
+| [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container`, `gen-carousel` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
-| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
-| [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | e94c982 2026-12-31 |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container`, `gen-carousel` | none | n/a (default content) | b63124c 2026-12-27 |
+| [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container`, `gen-carousel` | `title` | n/a (default content) | b63124c 2026-12-27 |
+| [footer](#footer) | TCS Structure | `section`, `columns-container`, `gen-carousel` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
+| [header](#header) | TCS Structure | `section`, `columns-container`, `gen-carousel` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
 
 ## column-break
 
@@ -116,7 +117,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `embed` (tabs: Content, Additional properties): `embed_placeholder`, reference, "Placeholder image"; `embed_placeholderAlt`, text, "Placeholder image alt text"; `embed_uri`, text, "URL", required; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/embed/embed.js` imports `scripts/aem.js`, `blocks/tcs-containers/embed/embed-url.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/embed/embed.css`; global tokens: `--layout-gutter`, `--radius-m`, `--color-surface-canvas`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`; block-local custom properties: `--embed-play-size` |
@@ -149,7 +150,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `fragment` (tabs: Content, Additional properties): `reference`, aem-content, "Reference"; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/fragment/fragment.js` imports `scripts/scripts.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/fragment/fragment.css` (empty file, kept because loadBlock requests it); global tokens: none |
@@ -168,6 +169,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## gen-carousel
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Gen Carousel (`gen-carousel`) |
+| 2 | Component group | TCS Containers (`tcs-containers`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-containers/gen-carousel/`; model file `blocks/tcs-containers/gen-carousel/_gen-carousel.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A section type (like the Columns Container) whose components become slides: Allow to Scroll or Complete to Scroll, manual or automatic, optional arrows or counter. Owner: Priya (block description sheet, S.No. 11). |
+| 7 | Authoring properties | model `gen-carousel` (tabs: Content, Additional): `style`, select, "Style", options `(empty)` / `bg-grey` / `bg-dark` / `bg-dark-green` / `bg-navy-color`, default `""`; `sectionWidth`, select, "Width Type", options `full-width` / `fixed-width`, default `"full-width"`; `scrollBehavior`, select, "Scroll Behavior", options `allow-to-scroll` / `complete-to-scroll`, default `"allow-to-scroll"`; `scrollMode`, select, "Scroll Type", options `manual-scroll` / `auto-scroll`, default `"manual-scroll"`; `carouselInterval`, number, "Autoplay interval (seconds)", default `5`, conditional; `arrowNavigationStyle`, select, "Arrow navigation style", options `default` / `arrows` / `arrows-counter`, default `"default"`; `carouselAriaLabel`, text, "Accessible name"; `containerAnchor`, text, "Anchor ID", validated; `containerHide`, boolean, "Hide block", default `false` |
+| 8 | Default values | `style` = `""`, `sectionWidth` = `"full-width"`, `scrollBehavior` = `"allow-to-scroll"`, `scrollMode` = `"manual-scroll"`, `carouselInterval` = `5`, `arrowNavigationStyle` = `"default"`, `containerHide` = `false` |
+| 9 | Variations | none (no `classes` field) |
+| 10 | Allowed parents | `main` |
+| 11 | Allowed children | filter `gen-carousel`: `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 12 | JavaScript dependencies | `blocks/tcs-containers/gen-carousel/gen-carousel.js` imports `blocks/decorators/button-decorator.js`, `blocks/decorators/icon-button-decorator.js`, `blocks/utils/analytics.js`, `blocks/utils/environment.js`, `blocks/utils/links.js`, `blocks/utils/media.js`, `blocks/utils/viewport.js`, `blocks/utils/ids.js`, `blocks/utils/placeholders.js`, `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js`, `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js`, `blocks/tcs-containers/gen-carousel/gen-carousel-intro.js` |
+| 13 | CSS dependencies | `blocks/tcs-containers/gen-carousel/gen-carousel.css`; global tokens: `--space-400`, `--space-600`, `--space-200`, `--color-text-secondary`, `--space-800`, `--space-100`, `--radius-full`, `--space-300`; legacy aliases (styles/styles.css): `--body-font-size-s`, `--nav-height`; block-local custom properties: `--content-max-width`, `--color-border-neutral-secondary`, `--color-bg-brand-hover`, `--color-bg-brand`, `--gen-carousel-counter-color`, `--color-text-on-neutral`, `--color-text-default`, `--color-text-neutral`, `--gen-carousel-counter-bar`, `--color-bg-default`, `--color-icon-default`, `--color-icon-on-brand`, `--gen-carousel-arrow-disabled-bg`, `--icon-button-size`, `--gen-carousel-top`, `--gen-carousel-stage-height`, `--gen-carousel-slides`, `--gen-carousel-step`, `--gen-carousel-step-index`, `--color-bg-neutral-subtle`, `--color-bg-neutral-strong`, `--color-bg-brand-dark-green`, `--color-text-inverse-secondary`, `--brand-300` |
+| 14 | Edge Function dependencies | none (block description sheet: "Edge Function Required: No") |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 900px)`, `(prefers-reduced-motion: reduce)`, `(width > 640px)`, `(width >= 1024px)`, `(hover: hover) and (pointer: fine)` |
+| 17 | Accessibility requirements | Region with aria-roledescription "carousel", slides as "n of m" groups, accessible name from the Accessible name property (default "Carousel"); pause button for automatic scrolling. (JS sets: `role`, `aria-roledescription`, `aria-label`, `aria-labelledby`, `aria-live`, `aria-current`, `aria-disabled`, `aria-controls`, `aria-hidden`) |
+| 18 | Crawlability | In the initial HTML as section content (every slide); controls are added client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Visual design not yet matched to Figma (TCS Design System V2, node 7813-16593); the arrow and pause buttons have no icons yet (no chevron/pause SVGs in icons/). Arrow style values in the model (default, arrows, arrows-counter) do not match the code (arrow-inline, arrow-block). The Style background options (bg-*) are not styled. Universal Editor not checked. |
+| 21 | Example usage | Add > Gen Carousel on the page (next to Proxy Section); add components inside, one per slide. |
+| 22 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 23 | Related components | `columns-container`, `carousel`, `proxy-section` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | eager/lazy with its section: `decorateMain()` → `buildGenCarouselSections()` wraps the section content in a gen-carousel block → `loadBlock()` → `decorate()` |
+| 26 | Decorator dependencies | `buildGenCarouselSections` (page level, also in editor-support.js), `decorateBlock`, `loadBlock`, its own `decorate` |
+| 27 | Utility dependencies | `createButton (blocks/decorators/button-decorator.js)`, `decorateButton (blocks/decorators/button-decorator.js)`, `createIconButton (blocks/decorators/icon-button-decorator.js)`, `pushComponentEvent (blocks/utils/analytics.js)`, `isAuthor (blocks/utils/environment.js)`, `isEditing (blocks/utils/environment.js)`, `prefersReducedMotion (blocks/utils/environment.js)`, `scrollBehavior (blocks/utils/environment.js)`, `isSafeUrl (blocks/utils/links.js)`, `pauseMedia (blocks/utils/media.js)`, `watchVisibility (blocks/utils/viewport.js)`, `uniqueId (blocks/utils/ids.js)`, `getPlaceholders (blocks/utils/placeholders.js)`, `STICKY_SCROLL (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `STICKY_SCROLL_MEDIA (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `scrollDrivenAllowed (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `slideScrollTop (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `slidesFit (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `stepIndex (blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js)`, `ARROW_STYLES (blocks/tcs-containers/gen-carousel/gen-carousel-controls.js)`, `controlsExtras (blocks/tcs-containers/gen-carousel/gen-carousel-controls.js)`, `controlsLayout (blocks/tcs-containers/gen-carousel/gen-carousel-controls.js)`, `readArrowStyle (blocks/tcs-containers/gen-carousel/gen-carousel-controls.js)`, `CTA_STYLES (blocks/tcs-containers/gen-carousel/gen-carousel-intro.js)`, `INTRO_KEYS (blocks/tcs-containers/gen-carousel/gen-carousel-intro.js)`, `readIntro (blocks/tcs-containers/gen-carousel/gen-carousel-intro.js)` |
+| 28 | Shared function usage | `buildGenCarouselSections (default)` by `scripts/scripts.js`, `buildGenCarouselSections (default)` by `scripts/editor-support.js` |
 
 ## carousel
 
@@ -194,7 +228,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Control labels are hard-coded English until placeholders exist (JS-11 TODO). The carousel accessible name is the generic "Carousel". Not insertable in a Columns Container yet. `canOptimizeImage` repeats the image-URL rule of `imageSources()` in proxy-section.js. Universal Editor not checked (no author access when built). |
 | 21 | Example usage | Add > Carousel in a section; add Slides; choose Automatic rotation in Settings. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | e94c982 2026-12-31 |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy (eager in the first section; first slide image eager): `loadBlock()` → `decorate()`; rotation timer and an IntersectionObserver only when rotation is chosen |
@@ -215,7 +249,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `modal` (tabs: Content, Additional properties): `link`, aem-content, "Modal content", required; `linkText`, text, "Button text"; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-content/modal/modal.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-containers/fragment/fragment.js` |
 | 13 | CSS dependencies | `blocks/tcs-content/modal/modal.css`; global tokens: `--space-600`, `--layout-gutter`, `--radius-l`, `--color-background-page`, `--color-text-primary`, `--shadow-l`, `--color-surface-image-overlay`, `--space-200`, `--radius-full`, `--icon-size-m`, `--space-400`, `--layout-fixed-max-width`, `--color-text-secondary`, `--font-size-body-3`, `--space-1000`, `--space-800`, `--border-width-100`; block-local custom properties: `--modal-top`, `--modal-height`, `--modal-gap` |
@@ -248,7 +282,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `separator` (tabs: General, Style, Additional properties): `componentId`, text, "Component ID", conditional, validated; `accessibilityMode`, select, "Accessibility mode", options `decorative` / `semantic`, default `"decorative"`; `accessibleLabel`, text, "Accessible label", conditional; `variant`, select, "Separator variant", options `default` / `subtle` / `strong` / `inset` / `full-width` / `dotted` / `dashed` / `gradient` / `branded`, default `"default"`; `theme`, select, "Theme", options `auto` / `light` / `dark` / `brand`, default `"auto"`; `lineStyle`, select, "Line style", options `(empty)` / `solid` / `dashed` / `dotted` / `gradient` / `none`, default `""`; `lineThickness`, select, "Line thickness", options `(empty)` / `thin` / `medium` / `thick`, default `""`; `lineColor`, select, "Line colour", options `(empty)` / `default` / `subtle` / `neutral` / `strong` / `primary` / `secondary` / `accent` / `inverse`, default `""`; `lineOpacity`, select, "Line opacity", options `25` / `50` / `75` / `100`, default `"100"`; `width`, select, "Separator width", options `(empty)` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `""`; `maxWidth`, select, "Maximum width", options `none` / `small` / `medium` / `large` / `extra-large` / `content-container`, default `"none"`; `alignment`, select, "Alignment", options `start` / `center` / `end`, default `"center"`; `startDecoration`, select, "Start decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `centerDecoration`, select, "Center decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `endDecoration`, select, "End decoration", options `none` / `dot` / `square` / `diamond`, default `"none"`; `contrastMode`, select, "Background contrast", options `standard` / `high`, default `"standard"`, conditional; `showDesktop`, boolean, "Show on desktop", default `true`; `showTablet`, boolean, "Show on tablet", default `true`; `showMobile`, boolean, "Show on mobile", default `true`; `desktopWidth`, select, "Desktop width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `desktopThickness`, select, "Desktop thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `desktopAlignment`, select, "Desktop alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `tabletWidth`, select, "Tablet width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `tabletThickness`, select, "Tablet thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `tabletAlignment`, select, "Tablet alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `mobileWidth`, select, "Mobile width", options `inherit` / `25-percent` / `50-percent` / `75-percent` / `100-percent` / `content-width` / `full-bleed`, default `"inherit"`; `mobileThickness`, select, "Mobile thickness", options `inherit` / `thin` / `medium` / `thick`, default `"inherit"`; `mobileAlignment`, select, "Mobile alignment", options `inherit` / `start` / `center` / `end`, default `"inherit"`; `desktopTopSpacing`, select, "Desktop top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `desktopBottomSpacing`, select, "Desktop bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `tabletTopSpacing`, select, "Tablet top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `tabletBottomSpacing`, select, "Tablet bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `mobileTopSpacing`, select, "Mobile top spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `mobileBottomSpacing`, select, "Mobile bottom spacing", options `default` / `none` / `2xs` / `xs` / `small` / `medium` / `large` / `xl` / `2xl`, default `"default"`; `useSectionPadding`, boolean, "Use section padding", default `false`; `stretchToContainer`, boolean, "Stretch to container width", default `false`, conditional; `respectMaxWidth`, boolean, "Respect content maximum width", default `true`; `animateOnView`, select, "Animate on view", options `none` / `fade` / `draw-from-start` / `draw-from-center`, default `"none"`; `reducedMotionFallback`, select, "Reduced motion fallback", options `static` / `fade`, default `"static"`, conditional; `printVisibility`, select, "Print", options `show` / `hide`, default `"show"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `accessibilityMode` = `"decorative"`, `variant` = `"default"`, `theme` = `"auto"`, `lineStyle` = `""`, `lineThickness` = `""`, `lineColor` = `""`, `lineOpacity` = `"100"`, `width` = `""`, `maxWidth` = `"none"`, `alignment` = `"center"`, `startDecoration` = `"none"`, `centerDecoration` = `"none"`, `endDecoration` = `"none"`, `contrastMode` = `"standard"`, `showDesktop` = `true`, `showTablet` = `true`, `showMobile` = `true`, `desktopWidth` = `"inherit"`, `desktopThickness` = `"inherit"`, `desktopAlignment` = `"inherit"`, `tabletWidth` = `"inherit"`, `tabletThickness` = `"inherit"`, `tabletAlignment` = `"inherit"`, `mobileWidth` = `"inherit"`, `mobileThickness` = `"inherit"`, `mobileAlignment` = `"inherit"`, `desktopTopSpacing` = `"default"`, `desktopBottomSpacing` = `"default"`, `tabletTopSpacing` = `"default"`, `tabletBottomSpacing` = `"default"`, `mobileTopSpacing` = `"default"`, `mobileBottomSpacing` = `"default"`, `useSectionPadding` = `false`, `stretchToContainer` = `false`, `respectMaxWidth` = `true`, `animateOnView` = `"none"`, `reducedMotionFallback` = `"static"`, `printVisibility` = `"show"` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-content/separator/separator.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/separator/separator-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-content/separator/separator.css`; global tokens: `--color-border-subtle`, `--color-text-secondary`, `--color-border-strong`, `--color-action-primary`, `--color-secondary`, `--color-accent`, `--color-white`, `--border-width-100`, `--space-0`, `--space-600`, `--layout-gutter`, `--color-grey-100`, `--color-grey-600`, `--color-blue-600`, `--color-blue-950`, `--color-grey-800`, `--color-grey-200`, `--color-grey-400`, `--color-blue-400`, `--color-blue-200`, `--color-black`, `--color-action-hover`, `--border-width-200`, `--border-width-300`, `--layout-content-max-width`, `--space-1000`, `--radius-full`, `--space-200`, `--font-size-body-3`, `--motion-duration-slow`, `--motion-easing-standard`, `--space-100`, `--space-400`, `--space-1600`, `--space-2000`; block-local custom properties: `--separator-default`, `--separator-unbounded`, `--separator-m-width`, `--separator-width`, `--separator-m-bleed`, `--separator-bleed`, `--separator-m-cap`, `--separator-cap`, `--separator-m-thickness`, `--separator-thickness`, `--separator-m-display`, `--separator-m-justify`, `--separator-justify`, `--separator-m-top`, `--separator-space-top`, `--separator-m-bottom`, `--separator-space-bottom`, `--separator-gutter`, `--separator-e-bleed`, `--separator-e-width`, `--separator-section-padding`, `--separator-max`, `--separator-e-cap`, `--separator-limit`, `--separator-inset`, `--separator-opacity`, `--separator-e-thickness`, `--separator-style`, `--separator-color`, `--separator-subtle`, `--separator-neutral`, `--separator-strong`, `--separator-primary`, `--separator-secondary`, `--separator-accent`, `--separator-inverse`, `--separator-shape-size`, `--separator-t-width`, `--separator-t-bleed`, `--separator-t-cap`, `--separator-t-thickness`, `--separator-t-display`, `--separator-t-justify`, `--separator-t-top`, `--separator-t-bottom`, `--separator-d-width`, `--separator-d-bleed`, `--separator-d-cap`, `--separator-d-thickness`, `--separator-d-display`, `--separator-d-justify`, `--separator-d-top`, `--separator-d-bottom` |
@@ -281,7 +315,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `button`: `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `linkType`, select, "Type", options `(empty)` / `primary` / `secondary` |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -314,7 +348,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `image`: `image`, reference, "Image"; `imageAlt`, text, "Alt Text" |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -392,7 +426,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | e94c982 2026-12-31 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
@@ -413,7 +447,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | none (no dialog model) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -446,7 +480,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `title`: `title`, text, "Title"; `titleType`, select, "Title Type", options `h1` / `h2` / `h3` / `h4` / `h5` / `h6` |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field) |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | none (no runtime JS) |
 | 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
@@ -479,7 +513,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `footer` (tabs: Additional properties): none; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-structure/footer/footer.js` imports `scripts/aem.js`, `blocks/tcs-containers/fragment/fragment.js` |
 | 13 | CSS dependencies | `blocks/tcs-structure/footer/footer.css`; global tokens: `--layout-fixed-max-width`, `--space-1000`, `--layout-gutter`, `--space-600`; legacy aliases (styles/styles.css): `--light-color`, `--body-font-size-xs` |
@@ -512,7 +546,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 7 | Authoring properties | model `header` (tabs: Additional properties): none; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | none |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
-| 10 | Allowed parents | `section`, `columns-container` |
+| 10 | Allowed parents | `section`, `columns-container`, `gen-carousel` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-structure/header/header.js` imports `scripts/aem.js`, `blocks/tcs-containers/fragment/fragment.js` |
 | 13 | CSS dependencies | `blocks/tcs-structure/header/header.css`; global tokens: `--layout-fixed-max-width`, `--layout-gutter`, `--z-index-dropdown`; legacy aliases (styles/styles.css): `--background-color`, `--nav-height`, `--body-font-family`, `--heading-font-size-s`, `--body-font-size-s`, `--light-color` |

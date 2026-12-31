@@ -8,6 +8,7 @@ import {
 import { decorateRichtext } from './editor-support-rte.js';
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
 import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
+import buildGenCarouselSections from '../blocks/tcs-containers/gen-carousel/gen-carousel-sections.js';
 import {
   decorateButtons,
   decorateMain,
@@ -86,6 +87,7 @@ async function applyChanges(event) {
           decorateSections(parentElement);
           decorateProxySections(parentElement);
           buildColumnsSections(parentElement);
+          buildGenCarouselSections(parentElement);
           decorateBlocks(parentElement);
           await loadSections(parentElement);
           element.remove();
