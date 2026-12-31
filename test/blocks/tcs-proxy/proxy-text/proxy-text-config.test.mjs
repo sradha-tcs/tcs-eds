@@ -25,7 +25,8 @@ describe('Proxy Text model', () => {
 
   it('has the spreadsheet tabs and fields in order', () => {
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth', 'textColor',
+      'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth', 'textStyle',
+      'textColor', 'textAlignment',
     ]);
     assert.equal(field('text').component, 'richtext');
     assert.equal(field('textAnimation').component, 'boolean');
@@ -36,6 +37,14 @@ describe('Proxy Text model', () => {
   it('offers the spreadsheet widths', () => {
     assert.deepEqual(values('maxTextContentWidth'), ['', 'space-right-block-25']);
     assert.equal(field('maxTextContentWidth').value, '');
+  });
+
+  it('offers the spreadsheet font types and alignments', () => {
+    assert.deepEqual(values('textStyle'), ['', 'display-1', 'display-2', 'display-3', 'body-1', 'body-2',
+      'body-3', 'label-1']);
+    assert.deepEqual(values('textAlignment'), ['', 'center', 'right']);
+    assert.equal(field('textStyle').value, '');
+    assert.equal(field('textAlignment').value, '');
   });
 
   it('offers the spreadsheet text colours', () => {
@@ -73,6 +82,17 @@ describe('Proxy Text word animation', () => {
     assert.equal(settingOfValue('space-right-block-25'), 'maxTextContentWidth');
     assert.equal(settingOfValue(''), undefined);
     assert.equal(settingOfValue('Some text'), undefined);
+  });
+
+  it('normalizes Text Style and Alignment', () => {
+    assert.equal(normalizeConfig({ textStyle: 'Display 3' }).config.textStyle, 'display-3');
+    assert.equal(normalizeConfig({ textStyle: 'label-1' }).config.textStyle, 'label-1');
+    assert.equal(normalizeConfig({ textStyle: 'Display 9' }).warnings.length, 1);
+    assert.equal(normalizeConfig({ textAlignment: 'Center' }).config.textAlignment, 'center');
+    assert.equal(normalizeConfig({ textAlignment: 'left' }).config.textAlignment, '');
+    assert.deepEqual(normalizeConfig({ textAlignment: 'left' }).warnings, []);
+    assert.equal(settingOfValue('body-2'), 'textStyle');
+    assert.equal(settingOfValue('right'), 'textAlignment');
   });
 
   it('normalizes Text Colour values and labels', () => {

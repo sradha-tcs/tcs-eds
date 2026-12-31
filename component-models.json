@@ -129,6 +129,48 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "textStyle",
+        "label": "Text Style",
+        "description": "The font type of the paragraphs and lists; headings keep their own (choose Paragraph or H1-H6 in the toolbar). Applies to the whole text: published pages keep no per-paragraph fonts.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Display 1",
+            "value": "display-1"
+          },
+          {
+            "name": "Display 2",
+            "value": "display-2"
+          },
+          {
+            "name": "Display 3",
+            "value": "display-3"
+          },
+          {
+            "name": "Body 1",
+            "value": "body-1"
+          },
+          {
+            "name": "Body 2",
+            "value": "body-2"
+          },
+          {
+            "name": "Body 3",
+            "value": "body-3"
+          },
+          {
+            "name": "Label 1",
+            "value": "label-1"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "textColor",
         "label": "Text Colour",
         "description": "The colour of the whole text; links keep the link colour. For single words, select them and add a link to #black, #grey-600, #white or #grey-200. White and Grey 200 are for dark backgrounds.",
@@ -153,6 +195,28 @@
           {
             "name": "Grey 200 (#CDCDCD)",
             "value": "grey-200"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "textAlignment",
+        "label": "Alignment",
+        "description": "The alignment of the whole text: published pages keep no per-paragraph alignment.",
+        "value": "",
+        "options": [
+          {
+            "name": "Left",
+            "value": ""
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
           }
         ]
       },

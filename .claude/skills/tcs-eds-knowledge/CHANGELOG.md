@@ -4,6 +4,8 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 
 ## 2026-12-31: Proxy Text colours (working tree on `feature/5-blocks`)
 
+- Text Style (`textStyle`: Display 1-3, Body 1-3, Label 1) and Alignment (`textAlignment`: Left, Center, Right) as whole-block settings, as in the spreadsheet's toolbar list.
+
 - Text Colour (`textColor`: Black, Grey 600, White, Grey 200) colours the whole block.
 - Colour links: words linked to `#black`, `#grey-600`, `#white` or `#grey-200` become coloured spans on the page (links in the editor); published rich text keeps no colour styles.
 

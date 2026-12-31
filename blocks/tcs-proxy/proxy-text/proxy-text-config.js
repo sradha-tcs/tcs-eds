@@ -13,10 +13,18 @@ export const TEXT_WIDTHS = ['', 'space-right-block-25'];
 // (words linked to #black, #grey-600, #white or #grey-200)
 export const TEXT_COLORS = ['black', 'grey-600', 'white', 'grey-200'];
 
+// the spreadsheet's font types beyond paragraph and headings (Text Style), and
+// its alignments (Left is the default): whole-block settings, as published
+// rich text keeps no per-paragraph fonts or alignment
+export const TEXT_STYLES = ['display-1', 'display-2', 'display-3', 'body-1', 'body-2', 'body-3', 'label-1'];
+export const TEXT_ALIGNMENTS = ['center', 'right'];
+
 export const DEFAULTS = Object.freeze({
   textAnimation: false,
   maxTextContentWidth: '',
   textColor: '',
+  textStyle: '',
+  textAlignment: '',
 });
 
 const loose = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -59,6 +67,25 @@ export function normalizeConfig(values = {}) {
       config.textColor = color;
     }
   }
+  const rawStyle = values.textStyle;
+  if (rawStyle !== undefined && String(rawStyle).trim() !== '') {
+    // "display-1" or the label "Display 1"
+    const style = TEXT_STYLES.find((option) => loose(option) === loose(rawStyle));
+    if (style === undefined) {
+      warnings.push(`textStyle "${rawStyle}" is not an option; using the default style`);
+    } else {
+      config.textStyle = style;
+    }
+  }
+  const rawAlignment = values.textAlignment;
+  if (rawAlignment !== undefined && String(rawAlignment).trim() !== '' && loose(rawAlignment) !== 'left') {
+    const alignment = TEXT_ALIGNMENTS.find((option) => loose(option) === loose(rawAlignment));
+    if (alignment === undefined) {
+      warnings.push(`textAlignment "${rawAlignment}" is not an option; using left`);
+    } else {
+      config.textAlignment = alignment;
+    }
+  }
   return { config, warnings };
 }
 
@@ -92,15 +119,18 @@ export function colorOfLink(href, pageUrl) {
  * The setting a bare value stands for, for blocks rendered without key cells
  * (one value per row, as Proxy Texts added before key-value was set): a
  * true/false is Enable Text Animation, a width option is Maximum width, a
- * colour is Text Colour.
+ * colour is Text Colour, a font type is Text Style, center/right is Alignment.
  * @param {string} value the row's only cell
- * @returns {'textAnimation'|'maxTextContentWidth'|'textColor'|undefined}
+ * @returns {string|undefined} textAnimation, maxTextContentWidth, textColor,
+ *   textStyle or textAlignment
  */
 export function settingOfValue(value) {
   const compact = loose(value);
   if (['true', 'false'].includes(compact)) return 'textAnimation';
   if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';
   if (TEXT_COLORS.some((option) => loose(option) === compact)) return 'textColor';
+  if (TEXT_STYLES.some((option) => loose(option) === compact)) return 'textStyle';
+  if (TEXT_ALIGNMENTS.some((option) => loose(option) === compact)) return 'textAlignment';
   return undefined;
 }
 

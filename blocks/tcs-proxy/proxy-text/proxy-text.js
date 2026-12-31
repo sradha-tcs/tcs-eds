@@ -1,6 +1,7 @@
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  TEXT_COLORS, colorOfLink, isSpace, normalizeConfig, settingOfValue, splitWords, wordDelay,
+  TEXT_ALIGNMENTS, TEXT_COLORS, TEXT_STYLES, colorOfLink, isSpace, normalizeConfig, settingOfValue,
+  splitWords, wordDelay,
 } from './proxy-text-config.js';
 
 /*
@@ -44,6 +45,10 @@ function readBlock(block) {
       values.maxTextContentWidth = valueCell.textContent.trim();
     } else if (key === 'textcolor') {
       values.textColor = valueCell.textContent.trim();
+    } else if (key === 'textstyle') {
+      values.textStyle = valueCell.textContent.trim();
+    } else if (key === 'textalignment') {
+      values.textAlignment = valueCell.textContent.trim();
     }
   });
   if (!content && single.length) {
@@ -181,6 +186,10 @@ export default function decorate(block) {
   if (config.maxTextContentWidth) block.classList.add(config.maxTextContentWidth);
   block.classList.remove(...TEXT_COLORS.map((color) => `text-color-${color}`));
   if (config.textColor) block.classList.add(`text-color-${config.textColor}`);
+  block.classList.remove(...TEXT_STYLES.map((style) => `text-${style}`));
+  if (config.textStyle) block.classList.add(`text-${config.textStyle}`);
+  block.classList.remove(...TEXT_ALIGNMENTS.map((alignment) => `text-align-${alignment}`));
+  if (config.textAlignment) block.classList.add(`text-align-${config.textAlignment}`);
 
   colorLinks(content);
 

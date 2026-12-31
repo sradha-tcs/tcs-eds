@@ -16,7 +16,7 @@ the block opens the TCS model `proxy-text`.
 |---|---|
 | `proxy-text.model.json` | `proxy-text` definition (Adobe's `text` by reference, with the approved block resource type and template), Adobe's `models` passed through (empty), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar). |
 | `proxy-text.js` | Reads the key-value settings, marks the rich-text cell, sets the toolbar filter on it in the editor if missing, turns colour links into coloured words and runs Enable Text Animation. |
-| `proxy-text.css` | Maximum width, Text Colour, colour links and the word animation. |
+| `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment, colour links and the word animation. |
 | `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting and animation delays (unit tested). |
 
 ## Fields (model `proxy-text`)
@@ -26,8 +26,14 @@ the block opens the TCS model `proxy-text`.
 | Content | Text | `text` (richtext) | the block's only cell |
 | Style | Enable Text Animation | `textAnimation` (boolean) | reveals text word by word |
 | Style | Maximum width | `maxTextContentWidth` | blank (Full width) or `space-right-block-25` (Right Space: 30% on the right) |
+| Style | Text Style | `textStyle` | blank (Default), `display-1..3`, `body-1..3`, `label-1`: block class `text-*` (paragraphs and lists; Figma's Text Section is Display 3) |
 | Style | Text Colour | `textColor` | blank (Default), `black`, `grey-600`, `white`, `grey-200`: block class `text-color-*` |
+| Style | Alignment | `textAlignment` | blank (Left), `center`, `right`: block class `text-align-*` |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
+
+The spreadsheet lists the font types (Display, Body, Label), text colours and alignment in
+the rich-text toolbar. Published pages keep no per-paragraph fonts, colour styles or
+alignment, so they are whole-block settings here (and colour links for selected words).
 
 ## Colour for selected words (colour links)
 
