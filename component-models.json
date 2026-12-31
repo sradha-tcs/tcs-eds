@@ -123,6 +123,11 @@
     "id": "proxy-button",
     "fields": [
       {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
         "component": "aem-content",
         "name": "link",
         "label": "Link"

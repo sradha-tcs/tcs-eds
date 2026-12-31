@@ -20,7 +20,7 @@ describe('Proxy Button model', () => {
     assert.equal(page.template['key-value'], true);
     const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'linkTarget', 'styleTab', 'linkView', 'linkStyle',
+      'contentTab', 'linkTarget', 'styleTab', 'linkView', 'linkStyle',
       'linkIcon', 'linkAlignment', 'textDecoration',
     ]);
     const field = (name) => fields.find((entry) => entry.name === name);
@@ -32,6 +32,9 @@ describe('Proxy Button model', () => {
     assert.equal(field('linkAlignment').value, 'left');
     assert.equal(field('textDecoration').value, 'none');
     assert.ok(fields.some((entry) => entry['...']?.includes('_additional-properties.json')));
+    // tabs as in the spreadsheet: Content, Style, then Additional properties
+    assert.deepEqual(fields.filter((entry) => entry.component === 'tab').map((entry) => entry.label), ['Content', 'Style']);
+    assert.equal(fields[0].name, 'contentTab');
   });
 
   it('offers Proxy Button instead of CTA Button in governed containers', () => {

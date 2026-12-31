@@ -38,6 +38,7 @@
         "proxy-button": "Proxy Button"
       },
       "tcsExtensions": [
+        "contentTab",
         "linkTarget",
         "styleTab",
         "linkView",

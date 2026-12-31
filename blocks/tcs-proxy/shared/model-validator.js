@@ -325,8 +325,10 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
     });
     report.check(`${label} "${id}": all ${adobeFields.length} Adobe "${adobeModel.id}" field(s)${Object.keys(exclusions).length ? ' not excluded' : ''} preserved unchanged (name, type, default, required, validation, options)`, !altered.length, altered.join('; '));
     report.check(`${label} "${id}": Adobe field order preserved`, ordered);
-    const firstTcs = fields.findIndex((field) => !adobeFields.some((adobeField) => adobeField.name === field.name));
-    report.check(`${label} "${id}": TCS fields come after the Adobe fields`, firstTcs < 0 || firstTcs >= adobeFields.length);
+    // tabs only group the dialog and store nothing, so a TCS tab may open it (e.g. Content)
+    const dataFields = fields.filter((field) => field.component !== 'tab');
+    const firstTcs = dataFields.findIndex((field) => !adobeFields.some((adobeField) => adobeField.name === field.name));
+    report.check(`${label} "${id}": TCS fields come after the Adobe fields (tabs aside)`, firstTcs < 0 || firstTcs >= adobeFields.length);
   };
 
   const derivedModels = entry.derivedModels || {};

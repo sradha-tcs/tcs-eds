@@ -30,7 +30,8 @@ only the resource type and template to differ from Adobe's definition.
 | Style tab: View, Style, Icon, Alignment, Text Decoration | `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` | Style is hidden for the Link view; Icon is shown only for the Icon view. |
 | Additional properties | shared | `models/_additional-properties.json`. |
 
-Adobe's fields must come first (validator), so the dialog has no Content tab.
+Dialog tabs as in the spreadsheet: Content (Link, Text, Title, Button Type), Style, Additional
+properties. The validator lets a tab come before Adobe's fields: tabs store nothing.
 
 ## Existing default-content buttons
 

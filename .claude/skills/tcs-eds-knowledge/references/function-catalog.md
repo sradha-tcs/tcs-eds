@@ -3114,7 +3114,7 @@ NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
 
-NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 
 ### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
 
@@ -3139,7 +3139,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:24`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
 
@@ -3164,7 +3164,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:54`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
 
@@ -3189,7 +3189,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:71`: `const { config, warnings } = normalizeConfig(values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
 
@@ -3214,7 +3214,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `link.className = linkClasses(config).join(' ');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
 
@@ -3239,7 +3239,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:123`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
 
@@ -3264,7 +3264,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:96`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
 
@@ -3289,11 +3289,11 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button.js`
 
-NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 
 ### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
 
@@ -3318,7 +3318,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:70`: `const { values, anchor } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
 
@@ -3343,7 +3343,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:77`: `if (!href || !isSafe(href)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
 
@@ -3368,7 +3368,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:101`: `link.replaceChildren(hiddenText(name), icon);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
 
@@ -3393,7 +3393,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
 
@@ -3418,7 +3418,7 @@ NOT VERIFIED Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
@@ -3956,27 +3956,27 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `listFiles` | `blocks/tcs-proxy/shared/model-validator.js:198` | no | All files under a folder, recursively. | checkGovernance, validate |
 | `allDefinitions` | `blocks/tcs-proxy/shared/model-validator.js:205` | no | Every component definition of a definitions document (all groups). | checkGovernance, validate |
 | `checkComponent` | `blocks/tcs-proxy/shared/model-validator.js:211` | yes | Composes one component's proxy and compares it with the Adobe document. Shared by `validate` (local Adobe file) and `compare` (newer Adobe file). | validate, compare |
-| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:371` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
-| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:377` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
-| `validate` | `blocks/tcs-proxy/shared/model-validator.js:454` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
-| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:599` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
-| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:600` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:602` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:609` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
-| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:613` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
-| `byId` | `blocks/tcs-proxy/shared/model-validator.js:636` | no | Map of items by `id`. | diffAdobeDocs |
-| `byName` | `blocks/tcs-proxy/shared/model-validator.js:637` | no | Map of items by `name`. | diffAdobeDocs |
-| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:641` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
-| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:653` | yes | Differences between two Adobe documents of one component. | compare |
-| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:730` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
-| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Parses `--key value` command-line options. | main |
-| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:754` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
-| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:766` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
-| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:794` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
-| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:818` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
-| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:823` | no | Renders the upstream comparison as Markdown. | compare |
-| `compare` | `blocks/tcs-proxy/shared/model-validator.js:855` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
-| `main` | `blocks/tcs-proxy/shared/model-validator.js:906` | no | CLI entry: parses the command and runs it. | module top level |
+| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:373` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
+| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:379` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
+| `validate` | `blocks/tcs-proxy/shared/model-validator.js:456` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
+| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:601` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
+| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:602` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:604` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:611` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
+| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:615` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
+| `byId` | `blocks/tcs-proxy/shared/model-validator.js:638` | no | Map of items by `id`. | diffAdobeDocs |
+| `byName` | `blocks/tcs-proxy/shared/model-validator.js:639` | no | Map of items by `name`. | diffAdobeDocs |
+| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:643` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
+| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:655` | yes | Differences between two Adobe documents of one component. | compare |
+| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:732` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
+| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:746` | no | Parses `--key value` command-line options. | main |
+| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:756` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
+| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:768` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
+| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:796` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
+| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:820` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
+| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:825` | no | Renders the upstream comparison as Markdown. | compare |
+| `compare` | `blocks/tcs-proxy/shared/model-validator.js:857` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
+| `main` | `blocks/tcs-proxy/shared/model-validator.js:908` | no | CLI entry: parses the command and runs it. | module top level |
 | `runReport` | `.github/scripts/lint-score.mjs:29` | no | Runs one package.json lint script with a JSON report file and returns the parsed report. | module top level |
 | `summarize` | `.github/scripts/lint-score.mjs:38` | no | Totals files, clean files, errors and warnings for one linter. | module top level |
 | `score` | `.github/scripts/lint-score.mjs:76` | no | Lint score: percentage of clean files, rounded down to one decimal (100 when no files). | module top level |

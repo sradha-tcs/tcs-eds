@@ -37,6 +37,11 @@
       "id": "proxy-button",
       "fields": [
         {
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+        {
           "...": "../../../models/_button.json#/models/button/fields/link"
         },
         {
