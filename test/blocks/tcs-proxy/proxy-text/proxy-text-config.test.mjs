@@ -52,13 +52,22 @@ describe('Proxy Text model', () => {
     assert.equal(field('textColor').value, '');
   });
 
-  it('enables only rich-text tools whose formatting reaches the page', () => {
+  it('offers text colour for selected text using the TCS palette', () => {
     const { rte, components } = model.filters.find((entry) => entry.id === 'proxy-text');
     assert.deepEqual(components, []);
     assert.deepEqual(rte.toolbar.format, ['bold', 'italic', 'underline', 'strike', 'code_inline']);
     assert.deepEqual(rte.toolbar.blocks, ['paragraph', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
     assert.ok(rte.toolbar.insert.includes('image'));
-    assert.ok(!Object.values(rte.toolbar).flat().includes('text_color'));
+    assert.deepEqual(rte.toolbar.advanced, ['classes']);
+    assert.deepEqual(rte.actions.classes, {
+      label: 'Text Colour',
+      options: [
+        { value: 'proxy-text-color-black', label: 'Black' },
+        { value: 'proxy-text-color-grey-600', label: 'Grey 600' },
+        { value: 'proxy-text-color-white', label: 'White' },
+        { value: 'proxy-text-color-grey-200', label: 'Grey 200' },
+      ],
+    });
   });
 
   it('is offered in sections and columns', () => {

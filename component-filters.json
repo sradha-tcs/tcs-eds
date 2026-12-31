@@ -62,6 +62,9 @@
           "superscript",
           "subscript"
         ],
+        "advanced": [
+          "classes"
+        ],
         "editor": [
           "removeformat",
           "clean_unsupported_tags",
@@ -74,8 +77,32 @@
           "indentation",
           "insert",
           "sr_script",
-          "editor"
+          "editor",
+          "advanced"
         ]
+      },
+      "actions": {
+        "classes": {
+          "label": "Text Colour",
+          "options": [
+            {
+              "value": "proxy-text-color-black",
+              "label": "Black"
+            },
+            {
+              "value": "proxy-text-color-grey-600",
+              "label": "Grey 600"
+            },
+            {
+              "value": "proxy-text-color-white",
+              "label": "White"
+            },
+            {
+              "value": "proxy-text-color-grey-200",
+              "label": "Grey 200"
+            }
+          ]
+        }
       }
     }
   },

@@ -3719,7 +3719,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 147e5d0 2026-12-31.
 
 ### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
 
@@ -3744,7 +3744,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:44`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
 
@@ -3769,7 +3769,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:130`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
 
@@ -3794,7 +3794,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:88`: `const color = colorOfLink(link.getAttribute('href'), window.location.href);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### settingOfValue (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue"></a>
 
@@ -3819,7 +3819,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:60`: `const name = settingOfValue(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
@@ -3844,7 +3844,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:130`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
@@ -3869,7 +3869,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:131`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
@@ -3894,11 +3894,11 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:137`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 147e5d0 2026-12-31.
 
 ### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
 
@@ -3923,7 +3923,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:38`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
 
@@ -3948,7 +3948,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:173`: `const { values, content, textRow } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### wrapIn (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin"></a>
 
@@ -3973,7 +3973,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:107`: `if (italic) replacement = wrapIn('em', replacement);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### colorLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks"></a>
 
@@ -3998,7 +3998,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:194`: `colorLinks(content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
@@ -4023,7 +4023,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:155`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
@@ -4048,7 +4048,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:202`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
@@ -4073,7 +4073,7 @@ NOT VERIFIED Last commit: f8efbf3 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 147e5d0 2026-12-31 |
 
 ## `blocks/tcs-structure/footer/footer.js`
 

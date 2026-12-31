@@ -100,8 +100,8 @@
 }
 
 /*
- * Colour links: words linked to #black, #grey-600, #white or #grey-200.
- * A span on the page; in the editor still a link, shown without underline.
+ * Selected-text colour classes and backward-compatible colour links.
+ * Legacy colour links are shown without underline in the editor.
  */
 .proxy-text a.proxy-text-color:any-link {
   text-decoration-line: none;

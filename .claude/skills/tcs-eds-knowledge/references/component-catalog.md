@@ -33,7 +33,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | n/a (default content) | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | n/a (default content) | 147e5d0 2026-12-31 (+ uncommitted changes) |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -443,7 +443,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-proxy/proxy-text/`; model file `blocks/tcs-proxy/proxy-text/proxy-text.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, plus colour links for selected words. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu. |
+| 6 | Business purpose | Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and a TCS-palette Text Colour menu for selected text. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu. |
 | 7 | Authoring properties | model `proxy-text` (tabs: Content, Style, Additional properties): `text`, richtext, "Text"; `textAnimation`, boolean, "Enable Text Animation", default `false`; `maxTextContentWidth`, select, "Maximum width", options `(empty)` / `space-right-block-25`, default `""`; `textStyle`, select, "Text Style", options `(empty)` / `display-1` / `display-2` / `display-3` / `body-1` / `body-2` / `body-3` / `label-1`, default `""`; `textColor`, select, "Text Colour", options `(empty)` / `black` / `grey-600` / `white` / `grey-200`, default `""`; `textAlignment`, select, "Alignment", options `(empty)` / `center` / `right`, default `""`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `textAnimation` = `false`, `maxTextContentWidth` = `""`, `textStyle` = `""`, `textColor` = `""`, `textAlignment` = `""`; template default Section Name `Proxy Text` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
@@ -457,9 +457,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 17 | Accessibility requirements | Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons). |
 | 18 | Crawlability | In the initial HTML: the authored rich text inside the block; the animation only wraps words in spans. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. Selected words are coloured with links to #black, #grey-600, #white or #grey-200 (rich text keeps no colour styles when published). The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
+| 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The selected-text Text Colour menu applies approved TCS palette classes; legacy links to #black, #grey-600, #white or #grey-200 remain supported. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | f8efbf3 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 147e5d0 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | `models/_text.json` (last changed upstream in `986b77f`); TCS extensions: `contentTab`, `text`, `styleTab`, `textAnimation`, `maxTextContentWidth`, `textStyle`, `textColor`, `textAlignment` |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |

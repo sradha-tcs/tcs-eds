@@ -17,9 +17,9 @@
       "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
     },
     "proxy-text": {
-      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, plus colour links for selected words. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
+      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and a TCS-palette Text Colour menu for selected text. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
       "accessibility": "Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
-      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. Selected words are coloured with links to #black, #grey-600, #white or #grey-200 (rich text keeps no colour styles when published). The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
+      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The selected-text Text Colour menu applies approved TCS palette classes; legacy links to #black, #grey-600, #white or #grey-200 remain supported. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
       "related": [
         "proxy-title",
         "proxy-button"

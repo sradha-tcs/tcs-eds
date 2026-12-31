@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text selected-text colour (working tree on `feature/5-blocks`)
+
+- Added a Universal Editor rich-text class picker labelled Text Colour, limited to the four TCS colour classes. A selected text range is styled with the chosen class and the styling persists in published HTML.
+- Kept the whole-block Text Colour field and legacy colour-link handling for existing authored content.
+
 ## 2026-12-31: Proxy Text colours (working tree on `feature/5-blocks`)
 
 - Text Style (`textStyle`: Display 1-3, Body 1-3, Label 1) and Alignment (`textAlignment`: Left, Center, Right) as whole-block settings, as in the spreadsheet's toolbar list.
