@@ -2,6 +2,20 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
+
+- **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition
+  `featured === true` (commit `6e338c6`); Universal Editor hides them until Featured is on.
+  Hidden fields keep saved values, which still render as metadata.
+- **Tried and reverted: Content Type filtered by Page Type** (`e2eaca1`, reverted in
+  `88184dd`). A `select` can't filter its own options; conditions only show or hide a
+  field, and field names must be unique. So the filter needed one dropdown per Page Type
+  (`content-type-article`, …), and the delivered HTML then had
+  `<meta name="content-type-article">` instead of `content-type`. The user wants one
+  `content-type` tag, so Content Type is one dropdown with all 22 options again. A
+  filtered list with one stored name needs a custom field (Universal Editor extension,
+  App Builder) or an edge function to rename the tag at delivery.
+
 ## 2026-12-31: page properties mapped to standard tags (verified on branch `feature/page-property` from `tcs-eds` `e56daa0`)
 
 - **`proxy-page`:** the four robots fields became one `robots` multiselect (written by
