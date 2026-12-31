@@ -5,7 +5,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  classesOf, isBrandBar, isNavPage, keyOf, menuDepthOf, normalizeHeaderConfig, safeHref,
+  averageLuminance, classesOf, cssUrlOf, isBrandBar, isDarkLuminance, isNavPage, keyOf,
+  menuDepthOf, normalizeHeaderConfig, parseColor, relativeLuminance, safeHref,
 } from '../../../../blocks/tcs-structure/header/header-config.js';
 
 describe('keyOf', () => {
@@ -103,6 +104,39 @@ describe('isNavPage', () => {
     assert.equal(isNavPage('/references/header-references/subnav', nav), false);
     assert.equal(isNavPage('/references/header-references/nav-old', nav), false);
     assert.equal(isNavPage('/en/', ''), false);
+  });
+});
+
+describe('dark or light surface', () => {
+  it('relative luminance follows WCAG (white 1, black 0, TCS navy dark, TCS blue 400 light)', () => {
+    assert.equal(relativeLuminance([255, 255, 255]), 1);
+    assert.equal(relativeLuminance([0, 0, 0]), 0);
+    assert.equal(isDarkLuminance(relativeLuminance([10, 33, 50])), true); // #0a2132
+    assert.equal(isDarkLuminance(relativeLuminance([24, 83, 160])), true); // #1853a0
+    assert.equal(isDarkLuminance(relativeLuminance([97, 150, 214])), false); // #6196d6
+    assert.equal(isDarkLuminance(relativeLuminance([245, 245, 245])), false); // #f5f5f5
+  });
+  it('parses computed colours', () => {
+    assert.deepEqual(parseColor('rgb(10, 33, 50)'), { rgb: [10, 33, 50], alpha: 1 });
+    assert.deepEqual(parseColor('rgba(0, 0, 0, 0)'), { rgb: [0, 0, 0], alpha: 0 });
+    assert.deepEqual(parseColor('rgb(10 33 50 / 50%)'), { rgb: [10, 33, 50], alpha: 0.5 });
+    assert.deepEqual(parseColor('color(srgb 1 0 0 / 0.25)'), { rgb: [255, 0, 0], alpha: 0.25 });
+    assert.equal(parseColor('transparent'), null);
+    assert.equal(parseColor(''), null);
+  });
+  it('averages opaque pixels only', () => {
+    // one black, one white, one transparent pixel
+    const data = [0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0];
+    assert.equal(averageLuminance(data), 0.5);
+    assert.equal(averageLuminance([0, 0, 0, 0]), null);
+    assert.equal(averageLuminance([]), null);
+  });
+  it('reads the URL of a CSS url() value written by proxy-section.js', () => {
+    assert.equal(cssUrlOf('url("https://example.com/a.jpg?width=750")'), 'https://example.com/a.jpg?width=750');
+    assert.equal(cssUrlOf("url('/media_1.png')"), '/media_1.png');
+    assert.equal(cssUrlOf('url("/a%22b.png")'), '/a"b.png');
+    assert.equal(cssUrlOf('none'), '');
+    assert.equal(cssUrlOf(''), '');
   });
 });
 

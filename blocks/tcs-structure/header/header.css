@@ -431,9 +431,14 @@ header .header.header-sticky-mobile .header-bar {
   position: fixed;
 }
 
-/* anchors and sections scroll below a sticky bar (WCAG 2.4.11); global.css reads it on :root */
+/*
+ * Focus Not Obscured (WCAG 2.4.11): while the bar is fixed, the page scrolls focused
+ * elements and anchor targets to below it (the values are --header-bar-height, which
+ * :root can't read from header). --sticky-header-offset (global.css) stays 0, so the
+ * scroll-margin-top of sections and block anchors doesn't add the bar height twice.
+ */
 :root:has(body > header > .header-sticky-mobile) {
-  --sticky-header-offset: 5.625rem;
+  scroll-padding-top: 5.625rem;
 }
 
 @media (width >= 37.5rem) {
@@ -446,11 +451,11 @@ header .header.header-sticky-mobile .header-bar {
   }
 
   :root:has(body > header > .header-brand-bar) {
-    --sticky-header-offset: 0;
+    scroll-padding-top: 0;
   }
 
   :root:has(body > header > .header-sticky-tablet) {
-    --sticky-header-offset: 5.625rem;
+    scroll-padding-top: 5.625rem;
   }
 }
 
@@ -485,10 +490,10 @@ header .header.header-sticky-mobile .header-bar {
   }
 
   :root:has(body > header > .header-brand-bar) {
-    --sticky-header-offset: 0;
+    scroll-padding-top: 0;
   }
 
   :root:has(body > header > .header-sticky-desktop) {
-    --sticky-header-offset: 7.75rem;
+    scroll-padding-top: 7.75rem;
   }
 }

@@ -77,6 +77,83 @@ export function isNavPage(pagePath, navPath) {
   return !!nav && (page === nav || page.endsWith(nav.startsWith('/') ? nav : `/${nav}`));
 }
 
+/*
+ * Light or dark surface under the logo bar. "Dark" means white logos contrast better
+ * than black ones: relative luminance below ≈0.179, where the WCAG contrast ratio
+ * against white and against black is the same.
+ */
+export const DARK_LUMINANCE = 0.179;
+
+/**
+ * WCAG relative luminance of an sRGB colour.
+ * @param {number[]} rgb red, green, blue from 0 to 255
+ * @returns {number} 0 (black) to 1 (white)
+ */
+export function relativeLuminance([r, g, b]) {
+  const [R, G, B] = [r, g, b].map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+/** whether a surface of this luminance needs white logos */
+export function isDarkLuminance(luminance) {
+  return luminance < DARK_LUMINANCE;
+}
+
+/**
+ * A computed CSS colour: "rgb(10, 33, 50)", "rgba(0, 0, 0, 0)", "rgb(10 33 50 / 50%)"
+ * or "color(srgb 0.1 0.2 0.3 / 0.5)".
+ * @param {string} value
+ * @returns {{rgb: number[], alpha: number}|null} null when not parseable
+ */
+export function parseColor(value) {
+  const css = text(value).toLowerCase();
+  const alphaOf = (part) => {
+    if (part === undefined) return 1;
+    return part.endsWith('%') ? Number.parseFloat(part) / 100 : Number.parseFloat(part);
+  };
+  let match = css.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
+  if (match) {
+    return { rgb: match.slice(1, 4).map(Number), alpha: alphaOf(match[4]) };
+  }
+  match = css.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+  if (match) {
+    return { rgb: match.slice(1, 4).map((c) => Number(c) * 255), alpha: alphaOf(match[4]) };
+  }
+  return null;
+}
+
+/**
+ * The mean relative luminance of image pixels (canvas ImageData data), ignoring
+ * pixels that are mostly transparent.
+ * @param {ArrayLike<number>} data RGBA bytes
+ * @returns {number|null} null when no pixel counts
+ */
+export function averageLuminance(data) {
+  let sum = 0;
+  let count = 0;
+  for (let i = 0; i + 3 < data.length; i += 4) {
+    if (data[i + 3] >= 128) {
+      sum += relativeLuminance([data[i], data[i + 1], data[i + 2]]);
+      count += 1;
+    }
+  }
+  return count ? sum / count : null;
+}
+
+/** the URL in a CSS url("…") value (as proxy-section.js writes it), or "" */
+export function cssUrlOf(value) {
+  const match = text(value).match(/^url\(\s*(["']?)(.*?)\1\s*\)$/);
+  if (!match || !match[2]) return '';
+  try {
+    return decodeURIComponent(match[2]);
+  } catch (e) {
+    return match[2];
+  }
+}
+
 /** the menu depth from 1 to 3; empty or invalid: 3 */
 export function menuDepthOf(value) {
   const depth = Number.parseInt(text(value), 10);

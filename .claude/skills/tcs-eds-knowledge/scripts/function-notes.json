@@ -986,12 +986,6 @@
       "accessibility": "the link is named by the image alt",
       "returns": "Element|null"
     },
-    "blocks/tcs-structure/header/header.js#themeOf": {
-      "purpose": "Light or dark for the logo bar: a section Header follows its section; the site header follows the first section when it overlays it, else light.",
-      "stage": "Header `decorate()` via `renderBrandBar()`",
-      "sideEffects": "none (reads classes)",
-      "returns": "'light'|'dark'"
-    },
     "blocks/tcs-structure/header/header.js#renderBrandBar": {
       "purpose": "Builds the logo bar (logos, menu button placeholder) from the settings and adds the configuration classes to the block.",
       "stage": "Header `decorate()`",
@@ -1046,6 +1040,61 @@
       "sideEffects": "none (pure)",
       "purpose": "Whether the current page is the navigation page (delivered path, or the AEM path with .html in the editor); the site header then shows no second logo bar.",
       "returns": "boolean"
+    },
+    "blocks/tcs-structure/header/header.js#surfaceOf": {
+      "purpose": "The section the logo bar lies on: its own section (Header in a section), the first section (site header, Overlay), else none (page).",
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none",
+      "returns": "Element|null"
+    },
+    "blocks/tcs-structure/header/header.js#themeOf": {
+      "purpose": "Light or dark from what is known at once: Style Mode / section style \"dark\", else the opaque background colour (WCAG luminance).",
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "reads computed style",
+      "returns": "'light'|'dark'"
+    },
+    "blocks/tcs-structure/header/header.js#imageThemeOf": {
+      "purpose": "Light or dark from a section background image shown without the theme overlay: samples the top fifth on a 32×8 canvas.",
+      "stage": "after `renderBrandBar()` (async, not awaited)",
+      "sideEffects": "decodes the image (already loaded by the section: cache hit); a small canvas",
+      "errors": "none: returns null for no image, a decode failure or a cross-origin image (tainted canvas)",
+      "performance": "one image decode and a 32×8 read, only for Overlay over an image without overlay",
+      "returns": "Promise<'light'|'dark'|null>"
+    },
+    "blocks/tcs-structure/header/header.js#setBarTheme": {
+      "purpose": "Sets theme-light or theme-dark on the bar (global.css colour tokens).",
+      "stage": "Header `decorate()`",
+      "sideEffects": "bar classes"
+    },
+    "blocks/tcs-structure/header/header-config.js#relativeLuminance": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "WCAG relative luminance of an sRGB colour.",
+      "returns": "number"
+    },
+    "blocks/tcs-structure/header/header-config.js#isDarkLuminance": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Whether white logos contrast better than black (luminance below 0.179).",
+      "returns": "boolean"
+    },
+    "blocks/tcs-structure/header/header-config.js#parseColor": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Parses a computed rgb()/rgba()/color(srgb) value.",
+      "returns": "{rgb, alpha}|null"
+    },
+    "blocks/tcs-structure/header/header-config.js#averageLuminance": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Mean luminance of opaque pixels in canvas ImageData.",
+      "returns": "number|null"
+    },
+    "blocks/tcs-structure/header/header-config.js#cssUrlOf": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The URL inside a CSS url() value.",
+      "returns": "string"
     }
   }
 }

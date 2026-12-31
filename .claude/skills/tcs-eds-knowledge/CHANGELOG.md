@@ -12,6 +12,9 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   Pure config in `header-config.js`, unit-tested.
 - Fix: Overlay header out of the flow (a first section's top margin pushed the bar down);
   the navigation page shows only its own Header bar, not a second one in the site header.
+- Accessibility: sticky bar keeps focus and anchors visible (root `scroll-padding-top`,
+  WCAG 2.4.11); dark detection also reads the background colour and an image without
+  overlay. axe 4.14.1 scan: 0 violations.
 - Catalog and function notes updated.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)

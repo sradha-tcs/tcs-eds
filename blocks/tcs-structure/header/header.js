@@ -1,7 +1,8 @@
 import { getMetadata } from '../../../scripts/aem.js';
 import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
 import {
-  classesOf, isBrandBar, isNavPage, keyOf, normalizeHeaderConfig,
+  averageLuminance, classesOf, cssUrlOf, isBrandBar, isDarkLuminance, isNavPage, keyOf,
+  normalizeHeaderConfig, parseColor, relativeLuminance,
 } from './header-config.js';
 
 /*
@@ -167,15 +168,69 @@ function logoOf(cell, { alt, href, name }) {
   return logo;
 }
 
+const DARK_SURFACE = '.theme-dark, .section.dark';
+
 /**
- * Light or dark. A Header in a section follows its section. The site header follows
- * the page's first section when it overlays it, else the page (light).
+ * The section the logo bar lies on: a Header in a section, its own section; the site
+ * header in Overlay display, the page's first section; else none (the page, light).
  */
-function themeOf(block, siteHeader, display) {
-  const dark = '.theme-dark, .section.dark';
-  if (!siteHeader) return block.closest(dark) ? 'dark' : 'light';
-  if (display !== 'overlay') return 'light';
-  return document.querySelector('main > .section')?.matches(dark) ? 'dark' : 'light';
+function surfaceOf(block, siteHeader, display) {
+  if (!siteHeader) return block.closest('.section');
+  return display === 'overlay' ? document.querySelector('main > .section') : null;
+}
+
+/**
+ * Light or dark, from what is known straight away: the section's Style Mode (or the
+ * section style "dark"), else its background colour when that is opaque.
+ * @param {Element|null} surface
+ * @returns {'light'|'dark'}
+ */
+function themeOf(surface) {
+  if (!surface) return 'light';
+  if (surface.matches(DARK_SURFACE)) return 'dark';
+  const color = parseColor(getComputedStyle(surface).backgroundColor);
+  if (color && color.alpha >= 0.5) return isDarkLuminance(relativeLuminance(color.rgb)) ? 'dark' : 'light';
+  return 'light';
+}
+
+/**
+ * Light or dark from the section's background image, when it shows without the theme
+ * overlay (proxy-section.js .no-background-overlay; with the overlay, the Style Mode
+ * decides). Samples the top fifth of the image, where the bar lies (an approximation of
+ * its cover crop). The image is the one the section already loads, so this is a cache hit.
+ * @param {Element|null} surface
+ * @returns {Promise<'light'|'dark'|null>} null when unknown (no image, not loaded,
+ *   or a cross-origin image the canvas can't read)
+ */
+async function imageThemeOf(surface) {
+  if (!surface?.matches('.has-background-image.no-background-overlay')) return null;
+  const layer = surface.querySelector(':scope > .section-background');
+  const img = layer?.querySelector('img');
+  const src = img?.currentSrc || img?.src || cssUrlOf(layer?.style.getPropertyValue('--section-background-image'));
+  if (!src) return null;
+  try {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 8;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const height = Math.max(1, Math.round(image.naturalHeight * 0.2));
+    context.drawImage(image, 0, 0, image.naturalWidth, height, 0, 0, canvas.width, canvas.height);
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    const luminance = averageLuminance(data);
+    if (luminance === null) return null;
+    return isDarkLuminance(luminance) ? 'dark' : 'light';
+  } catch (e) {
+    return null;
+  }
+}
+
+/** sets the bar's theme class (theme-light / theme-dark switch the global.css colour tokens) */
+function setBarTheme(bar, theme) {
+  bar.classList.toggle('theme-dark', theme === 'dark');
+  bar.classList.toggle('theme-light', theme !== 'dark');
 }
 
 /**
@@ -208,13 +263,20 @@ function renderBrandBar(block, rows, siteHeader) {
   inner.className = 'header-bar-inner';
   inner.append(logos, menuButton);
 
-  // theme-light / theme-dark (global.css) switch the colour tokens; header.css sets the background
+  // header.css sets the background; the theme class sets the logo and button colours
   const bar = document.createElement('div');
-  bar.className = `header-bar theme-${themeOf(block, siteHeader, config.display)}`;
+  bar.className = 'header-bar';
+  const surface = surfaceOf(block, siteHeader, config.display);
+  setBarTheme(bar, themeOf(surface));
   bar.append(inner);
 
   block.classList.add(...classesOf(config, { siteHeader }));
   block.replaceChildren(bar);
+
+  // a background image without overlay is what shows under the bar: it decides once read
+  imageThemeOf(surface).then((theme) => {
+    if (theme) setBarTheme(bar, theme);
+  });
 }
 
 /**
