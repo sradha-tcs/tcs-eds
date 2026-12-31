@@ -2872,12 +2872,29 @@
         "component": "aem-content",
         "name": "audioFilePath",
         "label": "Audio file",
-        "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published.",
-        "required": true,
+        "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. Not used when an audio is chosen in Select Audio.",
         "valueType": "string",
         "validation": {
           "rootPath": "/content/dam"
         }
+      },
+      {
+        "component": "select",
+        "name": "classes_audioSelect",
+        "label": "Select Audio",
+        "description": "An audio file stored with the site code, for use while audio can't be added to AEM Assets. When chosen, it replaces the Audio file.",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "None (use the Audio file)",
+            "value": ""
+          },
+          {
+            "name": "Audio 1",
+            "value": "audio-1"
+          }
+        ]
       },
       {
         "component": "text",

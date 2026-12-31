@@ -22,16 +22,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 1db9ca1 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [audio-clip](#audio-clip) | TCS Content | `section`, `columns-container` | `audio-clip` | loadBlock() via BLOCK_PATHS `tcs-content/audio-clip` | not committed |
+| [audio-clip](#audio-clip) | TCS Content | `section`, `columns-container` | `audio-clip` | loadBlock() via BLOCK_PATHS `tcs-content/audio-clip` | 1db9ca1 2026-12-31 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 1db9ca1 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -95,7 +95,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | 1db9ca1 2026-12-31 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -179,9 +179,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 4 | Folder path | `blocks/tcs-content/audio-clip/`; model file `blocks/tcs-content/audio-clip/_audio-clip.json` |
 | 5 | Static or dynamic | NOT VERIFIED |
 | 6 | Business purpose | NOT VERIFIED |
-| 7 | Authoring properties | model `audio-clip` (tabs: Content, Display, Additional properties): `audioFilePath`, aem-content, "Audio file", required; `audioTrackName`, text, "Audio Track Title"; `audioThumbnail`, reference, "Audio Thumbnail"; `audioThumbnailAlt`, text, "Audio Thumbnail alt text"; `classes_audioStyle`, select, "Style", options `audio-dark-mode` / `audio-light-mode`, default `"audio-dark-mode"`; `classes_audioSkip`, select, "Skip seconds (Rewind / Forward)", options `skip-10` / `skip-15` / `skip-20` / `skip-30`, default `"skip-20"`; `classes_hide-download`, boolean, "Hide download", default `false`; `classes_hide-share`, boolean, "Hide share", default `false`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
-| 8 | Default values | `classes_audioStyle` = `"audio-dark-mode"`, `classes_audioSkip` = `"skip-20"`, `classes_hide-download` = `false`, `classes_hide-share` = `false` |
-| 9 | Variations | `classes_audioStyle`: `audio-dark-mode` / `audio-light-mode`; `classes_audioSkip`: `skip-10` / `skip-15` / `skip-20` / `skip-30`; `classes_hide-download`: boolean (value becomes a class); `classes_hide-share`: boolean (value becomes a class); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 7 | Authoring properties | model `audio-clip` (tabs: Content, Display, Additional properties): `audioFilePath`, aem-content, "Audio file"; `classes_audioSelect`, select, "Select Audio", options `(empty)` / `audio-1`, default `""`; `audioTrackName`, text, "Audio Track Title"; `audioThumbnail`, reference, "Audio Thumbnail"; `audioThumbnailAlt`, text, "Audio Thumbnail alt text"; `classes_audioStyle`, select, "Style", options `audio-dark-mode` / `audio-light-mode`, default `"audio-dark-mode"`; `classes_audioSkip`, select, "Skip seconds (Rewind / Forward)", options `skip-10` / `skip-15` / `skip-20` / `skip-30`, default `"skip-20"`; `classes_hide-download`, boolean, "Hide download", default `false`; `classes_hide-share`, boolean, "Hide share", default `false`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `classes_audioSelect` = `""`, `classes_audioStyle` = `"audio-dark-mode"`, `classes_audioSkip` = `"skip-20"`, `classes_hide-download` = `false`, `classes_hide-share` = `false` |
+| 9 | Variations | `classes_audioSelect`: `audio-1`; `classes_audioStyle`: `audio-dark-mode` / `audio-light-mode`; `classes_audioSkip`: `skip-10` / `skip-15` / `skip-20` / `skip-30`; `classes_hide-download`: boolean (value becomes a class); `classes_hide-share`: boolean (value becomes a class); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-content/audio-clip/audio-clip.js` imports none |
@@ -194,7 +194,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | NOT VERIFIED |
 | 21 | Example usage | NOT VERIFIED |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | NOT VERIFIED |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | NOT VERIFIED |
@@ -392,7 +392,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | 1db9ca1 2026-12-31 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
