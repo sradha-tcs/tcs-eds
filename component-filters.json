@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "testimonial"
     ]
   },
   {
@@ -34,7 +35,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "testimonial"
     ]
   }
 ]
