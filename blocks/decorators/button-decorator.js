@@ -9,10 +9,24 @@ export function createButton({ href, text, ...options }) {
   return button;
 }
 
+/**
+ * Applies a button view, type and icon to an existing button, keeping its own classes
+ * (e.g. gen-carousel-toggle): earlier button-* classes are replaced, not added to.
+ * @param {HTMLElement} button
+ * @param {{view?: string, type?: string, icon?: string, title?: string}} options
+ */
 export function decorateButton(button, {
   view, type, icon, title,
 }) {
-  button.className = `button button-${view} button-${type}`;
+  const own = [...button.classList].filter((name) => !name.startsWith('button-')
+    && !['button', 'icon-button'].includes(name));
+  button.className = [
+    ...own,
+    'button',
+    view === 'icon' && 'icon-button',
+    view && `button-${view}`,
+    type && `button-${type}`,
+  ].filter(Boolean).join(' ');
   if (icon) {
     button.dataset.icon = icon;
   }

@@ -1,6 +1,84 @@
 /* Gen Carousel: every slide holds a block (or content) styled by its own CSS */
 .gen-carousel {
+  /*
+   * This CSS was ported with another design system's token names: they are mapped to the
+   * TCS tokens (styles/global.css) here, so they follow the section theme (theme-dark).
+   * Without this, the dots and controls were transparent.
+   */
+  --color-bg-brand: var(--color-action-primary);
+  --color-bg-brand-hover: var(--color-action-hover);
+  --color-border-neutral-secondary: var(--color-border-strong); /* 3:1+ on light and dark */
+  --color-text-default: var(--color-text-primary);
+  --color-text-neutral: var(--color-text-secondary);
+  --color-text-on-neutral: var(--color-text-primary);
+  --color-bg-default: var(--color-surface-panel);
+  --color-icon-default: var(--color-text-primary);
+  --color-icon-on-brand: var(--color-action-on-primary);
+  --icon-button-size: 2.75rem; /* 44px target (WCAG 2.5.8 needs 24px) */
+
   position: relative;
+}
+
+/*
+ * Icon buttons (previous / next / pause / play, blocks/decorators/icon-button-decorator.js):
+ * a 44px circle; the icon named in data-icon is a mask in ::after, in the text colour.
+ */
+.gen-carousel .button.icon-button {
+  flex: none;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  padding: 0;
+  border: var(--button-border-width, 1px) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.gen-carousel .button.icon-button::after {
+  content: '';
+  width: var(--space-600);
+  height: var(--space-600);
+  background-color: currentcolor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.gen-carousel .button.icon-button:where(:hover, :focus-visible) {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.gen-carousel .button.icon-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* first / last slide: the arrow stays in place (no layout shift) but is inactive */
+.gen-carousel .button.icon-button[aria-disabled='true'],
+.gen-carousel .button.icon-button[aria-disabled='true']:hover {
+  border-color: var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gen-carousel .button.icon-button[data-icon='chevron-left']::after {
+  mask-image: url('../../../icons/chevron-left.svg');
+}
+
+.gen-carousel .button.icon-button[data-icon='chevron-right']::after {
+  mask-image: url('../../../icons/chevron-right.svg');
+}
+
+.gen-carousel .button.icon-button[data-icon='pause']::after {
+  mask-image: url('../../../icons/pause.svg');
+}
+
+.gen-carousel .button.icon-button[data-icon='play']::after {
+  mask-image: url('../../../icons/play.svg');
 }
 
 /*

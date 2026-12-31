@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Gen Carousel arrows and dots visible (verified on branch `feature/gen-carousel` at `3eb5a1b`)
+
+- **Fix:** with Arrows chosen the arrows were blank 16x6px buttons and the dots transparent.
+  `createIconButton()` (blocks/decorators) now returns `button.button.icon-button`, and
+  gen-carousel.css draws the `data-icon` SVG as a mask (new icons `chevron-left`,
+  `chevron-right`, `pause`); the ported token names (`--color-bg-brand`,
+  `--color-border-neutral-secondary`, ...) are mapped to the TCS tokens on `.gen-carousel`, so
+  controls follow theme-dark. `decorateButton()` keeps the button's own classes (the pause
+  button lost `gen-carousel-toggle`).
+
 ## 2026-12-31: Gen Carousel, one slide per Proxy Image (verified on branch `feature/gen-carousel` at `ad788cc`)
 
 - **Fix:** Proxy Images (and Titles, Texts, Buttons) added one after another made one slide,

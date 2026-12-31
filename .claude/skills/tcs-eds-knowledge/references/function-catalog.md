@@ -63,11 +63,11 @@ listed separately; their parent's entry names them where it matters.
 | [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:422` | no | no | delayed | Adobe boilerplate, unchanged |
 | [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:428` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
 | [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:21` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
-| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:109` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:112` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
 | [createButton](#blocks-decorators-button-decorator-js-createbutton) | `blocks/decorators/button-decorator.js:1` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [decorateButton](#blocks-decorators-button-decorator-js-decoratebutton) | `blocks/decorators/button-decorator.js:12` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [createIconButton](#blocks-decorators-icon-button-decorator-js-createiconbutton) | `blocks/decorators/icon-button-decorator.js:2` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [decorateButton](#blocks-decorators-button-decorator-js-decoratebutton) | `blocks/decorators/button-decorator.js:18` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [createIconButton](#blocks-decorators-icon-button-decorator-js-createiconbutton) | `blocks/decorators/icon-button-decorator.js:9` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [readColumn](#blocks-tcs-containers-column-break-column-break-js-readcolumn) | `blocks/tcs-containers/column-break/column-break.js:18` | yes | no | `createColumn()` (columns-container) and the Column Break `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-containers-column-break-column-break-js-decorate) | `blocks/tcs-containers/column-break/column-break.js:32` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [perRow](#blocks-tcs-containers-columns-container-columns-container-js-perrow) | `blocks/tcs-containers/columns-container/columns-container.js:36` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of columns-container | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -157,8 +157,8 @@ listed separately; their parent's entry names them where it matters.
 | [uniqueId](#blocks-utils-ids-js-uniqueid) | `blocks/utils/ids.js:4` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [isSafeUrl](#blocks-utils-links-js-issafeurl) | `blocks/utils/links.js:2` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [pauseMedia](#blocks-utils-media-js-pausemedia) | `blocks/utils/media.js:2` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [fillPlaceholder](#blocks-utils-placeholders-js-fillplaceholder) | `blocks/utils/placeholders.js:28` | yes | no | any block via `getPlaceholders()` | TCS (branch `feature/gen-carousel`) |
-| [getPlaceholders](#blocks-utils-placeholders-js-getplaceholders) | `blocks/utils/placeholders.js:37` | yes | no | Gen Carousel `decorate()` | TCS (branch `feature/gen-carousel`) |
+| [fillPlaceholder](#blocks-utils-placeholders-js-fillplaceholder) | `blocks/utils/placeholders.js:30` | yes | no | any block via `getPlaceholders()` | TCS (branch `feature/gen-carousel`) |
+| [getPlaceholders](#blocks-utils-placeholders-js-getplaceholders) | `blocks/utils/placeholders.js:39` | yes | no | Gen Carousel `decorate()` | TCS (branch `feature/gen-carousel`) |
 | [watchVisibility](#blocks-utils-viewport-js-watchvisibility) | `blocks/utils/viewport.js:2` | yes | no | NOT VERIFIED | NOT VERIFIED |
 
 Runtime files with no functions: `scripts/delayed.js`.
@@ -771,7 +771,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 2e4edac 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 7cfb863 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -796,7 +796,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -821,7 +821,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:123`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -846,7 +846,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:159`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -871,7 +871,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:177`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -896,7 +896,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:127`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -921,7 +921,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:176`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -946,7 +946,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -971,7 +971,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -996,7 +996,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:406`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1021,7 +1021,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1046,7 +1046,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:412`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1071,7 +1071,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1096,7 +1096,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1121,7 +1121,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:371`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1146,7 +1146,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:345`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1171,7 +1171,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1196,7 +1196,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1221,7 +1221,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:429`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1246,7 +1246,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:402`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1271,7 +1271,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:430`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1296,7 +1296,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1321,7 +1321,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:434`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -1331,7 +1331,7 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 2e4edac 2026-12-31.
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 3eb5a1b 2026-12-31.
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
@@ -1354,16 +1354,16 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; each patch re-decorates just the changed part |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:119`: `promiseChanges$ = applyChanges(event);` |
+| 18 | Usage example | `scripts/editor-support.js:122`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 |
+| 20 | Last verified revision | 3eb5a1b 2026-12-31 |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `attachEventListeners`, module-private |
-| 2 | Source file | `scripts/editor-support.js:109` |
+| 2 | Source file | `scripts/editor-support.js:112` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Listens for the six `aue:content-*` events on `main` and applies them one after another. |
 | 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
@@ -1381,7 +1381,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:55`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 |
+| 20 | Last verified revision | 3eb5a1b 2026-12-31 |
 
 ## `scripts/editor-support-rte.js`
 
@@ -1414,7 +1414,7 @@ Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Edi
 
 ## `blocks/decorators/button-decorator.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
+NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 
 ### createButton (button-decorator.js) <a id="blocks-decorators-button-decorator-js-createbutton"></a>
 
@@ -1439,19 +1439,19 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:103`: `cta.append(createButton({ href, text: label, ...CTA_STYLES[style] }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ### decorateButton (button-decorator.js) <a id="blocks-decorators-button-decorator-js-decoratebutton"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButton`, exported |
-| 2 | Source file | `blocks/decorators/button-decorator.js:12` |
+| 2 | Source file | `blocks/decorators/button-decorator.js:18` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | Applies a button view, type and icon to an existing button, keeping its own classes (e.g. gen-carousel-toggle): earlier button-* classes are replaced, not added to. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `button`; `{ view, type, icon, title, }` |
+| 7 | Input parameters | `button`: {HTMLElement} button; `{ view, type, icon, title, }` |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
@@ -1464,24 +1464,24 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:255`: `decorateButton(toggle, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/decorators/icon-button-decorator.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
+NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 
 ### createIconButton (icon-button-decorator.js) <a id="blocks-decorators-icon-button-decorator-js-createiconbutton"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `createIconButton`, exported |
-| 2 | Source file | `blocks/decorators/icon-button-decorator.js:2` |
+| 2 | Source file | `blocks/decorators/icon-button-decorator.js:9` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | An icon-only <button> (previous / next / pause): "button icon-button" plus the caller's class. The block CSS draws the icon from data-icon (an SVG in /icons) as a mask in ::after, so it takes the button's text colour; the label is the accessible name. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `{ className, label, icon, type, }` |
-| 8 | Return value | NOT VERIFIED |
+| 8 | Return value | {HTMLButtonElement} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-containers/gen-carousel/gen-carousel.js` |
@@ -1493,7 +1493,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:264`: `const toggle = createIconButton({ className: 'gen-carousel-toggle', label: t('pauseSlides', 'Pause slides'), icon: 'pause' });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-containers/column-break/column-break.js`
 
@@ -2046,7 +2046,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 
 ### readArrowStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readarrowstyle"></a>
 
@@ -2071,7 +2071,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:161`: `const arrowStyle = readArrowStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### readNavigationStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readnavigationstyle"></a>
 
@@ -2096,7 +2096,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:162`: `const navigationStyle = readNavigationStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### controlsLayout (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlslayout"></a>
 
@@ -2121,7 +2121,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | `test/blocks/tcs-containers/gen-carousel/gen-carousel-controls.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:164`: `...controlsLayout({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### controlsExtras (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlsextras"></a>
 
@@ -2146,7 +2146,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:165`: `...controlsExtras({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-intro.js`
 
@@ -2283,7 +2283,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js`
 
-Page-level step of the Gen Carousel section type: wraps the section content in one synthetic gen-carousel block and maps the section properties to block classes and data (same pattern as columns-sections.js). Last commit: 2e4edac 2026-12-31 (+ uncommitted changes).
+Page-level step of the Gen Carousel section type: wraps the section content in one synthetic gen-carousel block and maps the section properties to block classes and data (same pattern as columns-sections.js). Last commit: 7cfb863 2026-12-31.
 
 ### isGenCarouselData (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-isgencarouseldata"></a>
 
@@ -2308,7 +2308,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:170`: `if (!isGenCarouselData(section.dataset)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### genCarouselConfig (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-gencarouselconfig"></a>
 
@@ -2333,7 +2333,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:177`: `} = genCarouselConfig(section.dataset, [...section.classList]);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### componentResource (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-componentresource"></a>
 
@@ -2358,7 +2358,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:143`: `const editor = elements.some((el) => componentResource(el));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### isStandaloneComponent (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-isstandalonecomponent"></a>
 
@@ -2383,7 +2383,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:154`: `const standalone = isStandaloneComponent(el);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### componentGroups (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-componentgroups"></a>
 
@@ -2408,7 +2408,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:200`: `componentGroups([...content.children]).forEach((group) => {` |
 | 19 | Known limitations | Published pages: two Proxy Text components in a row become one slide (no marker tells them apart). |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### buildGenCarouselSections (gen-carousel-sections.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-buildgencarouselsections"></a>
 
@@ -2433,11 +2433,11 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | called by decorateMain(); authors add a Gen Carousel to the page |
 | 19 | Known limitations | Idempotent: skips a section that already has its gen-carousel wrapper. |
-| 20 | Last verified revision | 2e4edac 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 
 ### readNavigation (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-readnavigation"></a>
 
@@ -2462,7 +2462,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:118`: `const nav = readNavigation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### isStickyScroll (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-isstickyscroll"></a>
 
@@ -2487,7 +2487,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:399`: `if (isStickyScroll(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### descriptionNodes (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-descriptionnodes"></a>
 
@@ -2512,7 +2512,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:91`: `const description = intro.description ? descriptionNodes(intro.description) : [];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### buildIntro (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-buildintro"></a>
 
@@ -2537,7 +2537,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:123`: `const intro = buildIntro(block, t, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### readInterval (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-readinterval"></a>
 
@@ -2562,7 +2562,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:119`: `const interval = readInterval(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ### decorate (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-decorate"></a>
 
@@ -2587,7 +2587,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 7cfb863 2026-12-31 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
@@ -3814,14 +3814,14 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 
 ## `blocks/utils/placeholders.js`
 
-UI label lookup for blocks: `getPlaceholders()` resolves to `t(key, fallback, values)` with {name} tokens filled. English defaults until authored placeholders exist. Last commit: 2e4edac 2026-12-31.
+UI label lookup for blocks: `getPlaceholders()` resolves to `t(key, fallback, values)` with {name} tokens filled. English defaults until authored placeholders exist. Last commit: 3eb5a1b 2026-12-31.
 
 ### fillPlaceholder (placeholders.js) <a id="blocks-utils-placeholders-js-fillplaceholder"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fillPlaceholder`, exported |
-| 2 | Source file | `blocks/utils/placeholders.js:28` |
+| 2 | Source file | `blocks/utils/placeholders.js:30` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills {name} tokens in a label; unknown tokens stay as written. |
 | 5 | Ownership | TCS (branch `feature/gen-carousel`) |
@@ -3837,16 +3837,16 @@ UI label lookup for blocks: `getPlaceholders()` resolves to `t(key, fallback, va
 | 15 | Accessibility | provides the names of carousel controls and slides |
 | 16 | Performance | no fetch; synchronous lookup |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/utils/placeholders.js:38`: `const t = (key, fallback = key, values = {}) => fillPlaceholder(` |
+| 18 | Usage example | `blocks/utils/placeholders.js:40`: `const t = (key, fallback = key, values = {}) => fillPlaceholder(` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 |
+| 20 | Last verified revision | 3eb5a1b 2026-12-31 |
 
 ### getPlaceholders (placeholders.js) <a id="blocks-utils-placeholders-js-getplaceholders"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getPlaceholders`, exported |
-| 2 | Source file | `blocks/utils/placeholders.js:37` |
+| 2 | Source file | `blocks/utils/placeholders.js:39` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Resolves to the label lookup function `t(key, fallback, values)`. |
 | 5 | Ownership | TCS (branch `feature/gen-carousel`) |
@@ -3864,7 +3864,7 @@ UI label lookup for blocks: `getPlaceholders()` resolves to `t(key, fallback, va
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:116`: `const t = await getPlaceholders();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2e4edac 2026-12-31 |
+| 20 | Last verified revision | 3eb5a1b 2026-12-31 |
 
 ## `blocks/utils/viewport.js`
 
