@@ -1,5 +1,5 @@
 /*
- * Video Block settings and video URLs. Pure (no DOM), so Node can import it
+ * Video settings and video URLs. Pure (no DOM), so Node can import it
  * (node --test).
  *
  * - normalizeConfig(): the authored properties, validated; unknown values fall
@@ -13,7 +13,7 @@
 
 export const PLAYBACK_MODES = ['click', 'autoplay', 'background'];
 export const ALIGNMENTS = ['center', 'left', 'right'];
-/** authored ratio → class suffix (video-block-ratio-…) */
+/** authored ratio → class suffix (video-ratio-…) */
 export const RATIOS = {
   '16:9': '16-9', '4:3': '4-3', '1:1': '1-1', '21:9': '21-9', '9:16': '9-16',
 };

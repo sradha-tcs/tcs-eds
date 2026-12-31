@@ -28,7 +28,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | not committed |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [video-block](#video-block) | TCS Content | `section`, `columns-container` | `video-block` | loadBlock() via BLOCK_PATHS `tcs-content/video-block` | not committed |
+| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | not committed |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
@@ -85,7 +85,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video-block`, `history-timeline` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -234,7 +234,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; on open `loadFragment()` and `createModal()` |
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock`, its own `decorate`; inside the dialog every page and section decorator (`loadFragment`) |
 | 27 | Utility dependencies | `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `toClassName (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
-| 28 | Shared function usage | `createModal` by `blocks/tcs-content/video-block/video-block.js` |
+| 28 | Shared function usage | `createModal` by `blocks/tcs-content/video/video.js` |
 
 ## separator
 
@@ -269,23 +269,23 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 27 | Utility dependencies | `readBlockConfig (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `classesOf (blocks/tcs-content/separator/separator-config.js)`, `decorationsOf (blocks/tcs-content/separator/separator-config.js)`, `hasRule (blocks/tcs-content/separator/separator-config.js)`, `normalizeConfig (blocks/tcs-content/separator/separator-config.js)`, `validateConfig (blocks/tcs-content/separator/separator-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
-## video-block
+## video
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Component name | Video Block (`video-block`) |
+| 1 | Component name | Video (`video`) |
 | 2 | Component group | TCS Content (`tcs-content`) |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Folder path | `blocks/tcs-content/video-block/`; model file `blocks/tcs-content/video-block/_video-block.json` |
+| 4 | Folder path | `blocks/tcs-content/video/`; model file `blocks/tcs-content/video/_video.json` |
 | 5 | Static or dynamic | NOT VERIFIED |
 | 6 | Business purpose | NOT VERIFIED |
-| 7 | Authoring properties | model `video-block` (tabs: Content, Captions, Playback, Layout, Additional properties): `videoURL`, aem-content, "Video", required; `videoName`, text, "Title"; `videoPosterImage`, reference, "Poster image"; `videoPosterImageAlt`, text, "Poster image alt text"; `videoCaption`, richtext, "Caption"; `videoTranscript`, aem-content, "Transcript"; `videoCaptionFile`, aem-content, "Captions file (WebVTT)"; `captionsLanguage`, text, "Captions language", validated; `captionsName`, text, "Captions name"; `playback`, select, "Playback", options `click` / `autoplay` / `background`, default `"click"`; `openInModal`, boolean, "Play the video in a modal", default `false`, conditional; `muted`, boolean, "Muted", default `false`; `loop`, boolean, "Loop", default `false`; `controls`, boolean, "Show player controls", default `true`; `pauseOffscreen`, boolean, "Pause when out of view", default `true`; `privacyMode`, boolean, "Privacy-enhanced mode", default `true`; `aspectRatio`, select, "Aspect ratio", options `16:9` / `4:3` / `1:1` / `21:9` / `9:16`, default `"16:9"`; `alignment`, select, "Alignment", options `center` / `left` / `right`, default `"center"`; `roundedCorners`, boolean, "Rounded corners", default `true`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 7 | Authoring properties | model `video` (tabs: Content, Captions, Playback, Layout, Additional properties): `videoURL`, aem-content, "Video", required; `videoName`, text, "Title"; `videoPosterImage`, reference, "Poster image"; `videoPosterImageAlt`, text, "Poster image alt text"; `videoCaption`, richtext, "Caption"; `videoTranscript`, aem-content, "Transcript"; `videoCaptionFile`, aem-content, "Captions file (WebVTT)"; `captionsLanguage`, text, "Captions language", validated; `captionsName`, text, "Captions name"; `playback`, select, "Playback", options `click` / `autoplay` / `background`, default `"click"`; `openInModal`, boolean, "Play the video in a modal", default `false`, conditional; `muted`, boolean, "Muted", default `false`; `loop`, boolean, "Loop", default `false`; `controls`, boolean, "Show player controls", default `true`; `pauseOffscreen`, boolean, "Pause when out of view", default `true`; `privacyMode`, boolean, "Privacy-enhanced mode", default `true`; `aspectRatio`, select, "Aspect ratio", options `16:9` / `4:3` / `1:1` / `21:9` / `9:16`, default `"16:9"`; `alignment`, select, "Alignment", options `center` / `left` / `right`, default `"center"`; `roundedCorners`, boolean, "Rounded corners", default `true`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `playback` = `"click"`, `openInModal` = `false`, `muted` = `false`, `loop` = `false`, `controls` = `true`, `pauseOffscreen` = `true`, `privacyMode` = `true`, `aspectRatio` = `"16:9"`, `alignment` = `"center"`, `roundedCorners` = `true` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
-| 12 | JavaScript dependencies | `blocks/tcs-content/video-block/video-block.js` imports `scripts/scripts.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video-block/video-block-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/video-block/video-block.css`; global tokens: `--color-white`, `--color-blue-950`, `--icon-size-l`, `--radius-l`, `--color-surface-media-metadata`, `--color-media-protection-tint`, `--border-width-200`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--focus-ring-width`, `--color-text-on-media`, `--space-400`, `--space-200`, `--color-text-secondary`, `--layout-gutter`; block-local custom properties: `--video-block-radius`, `--video-block-control-size`, `--video-block-control-ink`, `--video-block-control-surface` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/video/video.js` imports `scripts/scripts.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video/video-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/video/video.css`; global tokens: `--color-white`, `--color-blue-950`, `--icon-size-l`, `--radius-l`, `--color-surface-media-metadata`, `--color-media-protection-tint`, `--border-width-200`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--focus-ring-width`, `--color-text-on-media`, `--space-400`, `--space-200`, `--color-text-secondary`, `--layout-gutter`; block-local custom properties: `--video-radius`, `--video-control-size`, `--video-control-ink`, `--video-control-surface` |
 | 14 | Edge Function dependencies | NOT VERIFIED |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
@@ -299,7 +299,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | NOT VERIFIED |
 | 26 | Decorator dependencies | NOT VERIFIED |
-| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `createModal (blocks/tcs-content/modal/modal.js)`, `RATIOS (blocks/tcs-content/video-block/video-block-config.js)`, `normalizeConfig (blocks/tcs-content/video-block/video-block-config.js)`, `parseUrl (blocks/tcs-content/video-block/video-block-config.js)`, `playerUrl (blocks/tcs-content/video-block/video-block-config.js)`, `resolveVideo (blocks/tcs-content/video-block/video-block-config.js)`, `settingOf (blocks/tcs-content/video-block/video-block-config.js)` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `createModal (blocks/tcs-content/modal/modal.js)`, `RATIOS (blocks/tcs-content/video/video-config.js)`, `normalizeConfig (blocks/tcs-content/video/video-config.js)`, `parseUrl (blocks/tcs-content/video/video-config.js)`, `playerUrl (blocks/tcs-content/video/video-config.js)`, `resolveVideo (blocks/tcs-content/video/video-config.js)`, `settingOf (blocks/tcs-content/video/video-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-button
@@ -415,7 +415,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video-block`, `history-timeline` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |

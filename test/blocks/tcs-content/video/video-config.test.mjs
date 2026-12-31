@@ -1,6 +1,6 @@
 /*
- * Unit tests of the Video Block settings and URLs
- * (blocks/tcs-content/video-block/video-block-config.js).
+ * Unit tests of the Video settings and URLs
+ * (blocks/tcs-content/video/video-config.js).
  * Run: node --test test/
  */
 import { describe, it } from 'node:test';
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   DEFAULTS, normalizeConfig, parseBoolean, parseUrl, playerUrl, resolveVideo, settingOf,
-} from '../../../../blocks/tcs-content/video-block/video-block-config.js';
+} from '../../../../blocks/tcs-content/video/video-config.js';
 
 const BASE = 'https://main--tcs-eds--sradha-tcs.aem.page/en/page';
 
@@ -16,7 +16,7 @@ describe('settings', () => {
   // corners: square by default, as in Figma; field visibility: as in the spreadsheet
   it('authoring defaults and playback field visibility', () => {
     const model = JSON.parse(readFileSync(
-      new URL('../../../../blocks/tcs-content/video-block/_video-block.json', import.meta.url),
+      new URL('../../../../blocks/tcs-content/video/_video.json', import.meta.url),
       'utf8',
     ));
     const { fields } = model.models[0];
@@ -27,6 +27,20 @@ describe('settings', () => {
       assert.equal(field(name).condition, undefined);
     });
     assert.deepEqual(field('openInModal').condition, { '===': [{ var: 'playback' }, 'click'] });
+  });
+  it('tabs and field order as in the spreadsheet (videoName stands for videoTitle)', () => {
+    const model = JSON.parse(readFileSync(
+      new URL('../../../../blocks/tcs-content/video/_video.json', import.meta.url),
+      'utf8',
+    ));
+    assert.equal(model.definitions[0].id, 'video');
+    const names = model.models[0].fields.filter((entry) => entry.name).map((entry) => entry.name);
+    assert.deepEqual(names, [
+      'videoTab', 'videoURL', 'videoName', 'videoCaption', 'videoTranscript', 'videoPosterImage',
+      'videoPosterImageAlt', 'videoCaptionFile', 'captionsLanguage', 'captionsName', 'privacyMode',
+      'playbackTab', 'playback', 'muted', 'loop', 'controls', 'openInModal', 'pauseOffscreen',
+      'aspectRatio', 'alignment', 'roundedCorners',
+    ]);
   });
   it('property names match whatever the case or separators', () => {
     assert.equal(settingOf('videoURL'), 'videoUrl');

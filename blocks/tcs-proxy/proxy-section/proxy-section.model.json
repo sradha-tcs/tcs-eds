@@ -228,7 +228,7 @@
         "separator",
         "header",
         "footer",
-        "video-block",
+        "video",
         "history-timeline"
       ]
     }

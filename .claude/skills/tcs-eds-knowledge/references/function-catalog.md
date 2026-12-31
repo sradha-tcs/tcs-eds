@@ -109,26 +109,26 @@ listed separately; their parent's entry names them where it matters.
 | [renderDecorations](#blocks-tcs-content-separator-separator-js-renderdecorations) | `blocks/tcs-content/separator/separator.js:43` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [initializeAnimation](#blocks-tcs-content-separator-separator-js-initializeanimation) | `blocks/tcs-content/separator/separator.js:53` | no | no | Separator `decorate()`; the class change when it scrolls into view | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-content-separator-separator-js-decorate) | `blocks/tcs-content/separator/separator.js:71` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [settingOf](#blocks-tcs-content-video-block-video-block-config-js-settingof) | `blocks/tcs-content/video-block/video-block-config.js:58` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseBoolean](#blocks-tcs-content-video-block-video-block-config-js-parseboolean) | `blocks/tcs-content/video-block/video-block-config.js:68` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-content-video-block-video-block-config-js-normalizeconfig) | `blocks/tcs-content/video-block/video-block-config.js:80` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseUrl](#blocks-tcs-content-video-block-video-block-config-js-parseurl) | `blocks/tcs-content/video-block/video-block-config.js:127` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [youtubeId](#blocks-tcs-content-video-block-video-block-config-js-youtubeid) | `blocks/tcs-content/video-block/video-block-config.js:141` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [vimeoId](#blocks-tcs-content-video-block-video-block-config-js-vimeoid) | `blocks/tcs-content/video-block/video-block-config.js:149` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [resolveVideo](#blocks-tcs-content-video-block-video-block-config-js-resolvevideo) | `blocks/tcs-content/video-block/video-block-config.js:166` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [playerUrl](#blocks-tcs-content-video-block-video-block-config-js-playerurl) | `blocks/tcs-content/video-block/video-block-config.js:194` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [readRows](#blocks-tcs-content-video-block-video-block-js-readrows) | `blocks/tcs-content/video-block/video-block.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [createPlayer](#blocks-tcs-content-video-block-video-block-js-createplayer) | `blocks/tcs-content/video-block/video-block.js:74` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [play](#blocks-tcs-content-video-block-video-block-js-play) | `blocks/tcs-content/video-block/video-block.js:124` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [createToggle](#blocks-tcs-content-video-block-video-block-js-createtoggle) | `blocks/tcs-content/video-block/video-block.js:139` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [watchVisibility](#blocks-tcs-content-video-block-video-block-js-watchvisibility) | `blocks/tcs-content/video-block/video-block.js:174` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [whenInView](#blocks-tcs-content-video-block-video-block-js-wheninview) | `blocks/tcs-content/video-block/video-block.js:208` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [openInModal](#blocks-tcs-content-video-block-video-block-js-openinmodal) | `blocks/tcs-content/video-block/video-block.js:226` | no | yes | NOT VERIFIED | NOT VERIFIED |
-| [renderClickToPlay](#blocks-tcs-content-video-block-video-block-js-renderclicktoplay) | `blocks/tcs-content/video-block/video-block.js:256` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [renderAutoplay](#blocks-tcs-content-video-block-video-block-js-renderautoplay) | `blocks/tcs-content/video-block/video-block.js:297` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [renderMeta](#blocks-tcs-content-video-block-video-block-js-rendermeta) | `blocks/tcs-content/video-block/video-block.js:316` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [renderFallback](#blocks-tcs-content-video-block-video-block-js-renderfallback) | `blocks/tcs-content/video-block/video-block.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-content-video-block-video-block-js-decorate) | `blocks/tcs-content/video-block/video-block.js:366` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOf](#blocks-tcs-content-video-video-config-js-settingof) | `blocks/tcs-content/video/video-config.js:58` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseBoolean](#blocks-tcs-content-video-video-config-js-parseboolean) | `blocks/tcs-content/video/video-config.js:68` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-content-video-video-config-js-normalizeconfig) | `blocks/tcs-content/video/video-config.js:80` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseUrl](#blocks-tcs-content-video-video-config-js-parseurl) | `blocks/tcs-content/video/video-config.js:127` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [youtubeId](#blocks-tcs-content-video-video-config-js-youtubeid) | `blocks/tcs-content/video/video-config.js:141` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [vimeoId](#blocks-tcs-content-video-video-config-js-vimeoid) | `blocks/tcs-content/video/video-config.js:149` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [resolveVideo](#blocks-tcs-content-video-video-config-js-resolvevideo) | `blocks/tcs-content/video/video-config.js:166` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [playerUrl](#blocks-tcs-content-video-video-config-js-playerurl) | `blocks/tcs-content/video/video-config.js:194` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [readRows](#blocks-tcs-content-video-video-js-readrows) | `blocks/tcs-content/video/video.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [createPlayer](#blocks-tcs-content-video-video-js-createplayer) | `blocks/tcs-content/video/video.js:74` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [play](#blocks-tcs-content-video-video-js-play) | `blocks/tcs-content/video/video.js:124` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [createToggle](#blocks-tcs-content-video-video-js-createtoggle) | `blocks/tcs-content/video/video.js:139` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [watchVisibility](#blocks-tcs-content-video-video-js-watchvisibility) | `blocks/tcs-content/video/video.js:174` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [whenInView](#blocks-tcs-content-video-video-js-wheninview) | `blocks/tcs-content/video/video.js:208` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [openInModal](#blocks-tcs-content-video-video-js-openinmodal) | `blocks/tcs-content/video/video.js:226` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [renderClickToPlay](#blocks-tcs-content-video-video-js-renderclicktoplay) | `blocks/tcs-content/video/video.js:256` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [renderAutoplay](#blocks-tcs-content-video-video-js-renderautoplay) | `blocks/tcs-content/video/video.js:297` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [renderMeta](#blocks-tcs-content-video-video-js-rendermeta) | `blocks/tcs-content/video/video.js:316` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [renderFallback](#blocks-tcs-content-video-video-js-renderfallback) | `blocks/tcs-content/video/video.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-video-video-js-decorate) | `blocks/tcs-content/video/video.js:366` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -800,7 +800,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | {boolean} |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | none |
-| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js`, `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js`, `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -1075,7 +1075,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -2071,7 +2071,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 | 8 | Return value | {Promise<{ block: Element, dialog: HTMLDialogElement, showModal: Function }>} |
 | 9 | Side effects | loads `modal.css`; appends a `modal` block to `main` (`decorateBlock`, `loadBlock`); `body.modal-open` while open; on close removes the block and restores focus |
 | 10 | Dependencies | `trackVisibleArea`, `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)` |
-| 11 | Consumers | openModal, `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | openModal, `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
@@ -2540,16 +2540,16 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 | 19 | Known limitations | Second call is a no-op (verified). |
 | 20 | Last verified revision | deb1e63 2026-12-27 |
 
-## `blocks/tcs-content/video-block/video-block-config.js`
+## `blocks/tcs-content/video/video-config.js`
 
 NOT VERIFIED Last commit: not committed.
 
-### settingOf (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-settingof"></a>
+### settingOf (video-config.js) <a id="blocks-tcs-content-video-video-config-js-settingof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOf`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:58` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:58` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The setting an authored property name belongs to. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2558,23 +2558,23 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | {string\|undefined} e.g. "videoUrl"; undefined for unknown names |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | normalizeConfig, `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | normalizeConfig, `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block-config.js:84`: `const setting = settingOf(name);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:84`: `const setting = settingOf(name);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### parseBoolean (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-parseboolean"></a>
+### parseBoolean (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseboolean"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseBoolean`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:68` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:68` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A boolean property value ("true", "false", "on", …). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2590,16 +2590,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block-config.js:89`: `config[name] = parseBoolean(config[name], DEFAULTS[name]);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:89`: `config[name] = parseBoolean(config[name], DEFAULTS[name]);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### normalizeConfig (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-normalizeconfig"></a>
+### normalizeConfig (video-config.js) <a id="blocks-tcs-content-video-video-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:80` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:80` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The block settings from the authored properties. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2608,23 +2608,23 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | {{ config: typeof DEFAULTS, warnings: string[] }} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `settingOf`, `parseBoolean` |
-| 11 | Consumers | `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:371`: `const { config, warnings } = normalizeConfig(raw);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:371`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### parseUrl (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-parseurl"></a>
+### parseUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:127` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:127` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A URL authors or links may use: https, or http(s) on the page's own origin. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2633,23 +2633,23 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | {URL\|null} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | resolveVideo, `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | resolveVideo, `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | has try/catch (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block-config.js:167`: `const url = parseUrl(href, base);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:167`: `const url = parseUrl(href, base);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### youtubeId (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-youtubeid"></a>
+### youtubeId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-youtubeid"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `youtubeId`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:141` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:141` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the video id of a YouTube watch, share, shorts, live or embed URL, else '' |
 | 5 | Ownership | NOT VERIFIED |
@@ -2665,16 +2665,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block-config.js:172`: `const id = youtubeId(url);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:172`: `const id = youtubeId(url);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### vimeoId (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-vimeoid"></a>
+### vimeoId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-vimeoid"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `vimeoId`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:149` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:149` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the numeric id and, for unlisted videos, the hash of a Vimeo URL |
 | 5 | Ownership | NOT VERIFIED |
@@ -2690,16 +2690,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block-config.js:177`: `const vimeo = vimeoId(url);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:177`: `const vimeo = vimeoId(url);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### resolveVideo (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-resolvevideo"></a>
+### resolveVideo (video-config.js) <a id="blocks-tcs-content-video-video-config-js-resolvevideo"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `resolveVideo`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:166` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:166` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The video an authored URL points to. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2708,23 +2708,23 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | {{ type: 'youtube', id: string } |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `parseUrl`, `youtubeId`, `vimeoId` |
-| 11 | Consumers | `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:375`: `const source = resolveVideo(config.videoUrl, document.baseURI);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:375`: `const source = resolveVideo(config.videoUrl, document.baseURI);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### playerUrl (video-block-config.js) <a id="blocks-tcs-content-video-block-video-block-config-js-playerurl"></a>
+### playerUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-playerurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `playerUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block-config.js:194` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:194` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The player address of a YouTube or Vimeo video. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2733,27 +2733,27 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | {string} '' for a file (files play in <video>) |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/video-block/video-block.js` |
+| 11 | Consumers | `blocks/tcs-content/video/video.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:104`: `iframe.src = playerUrl(source, {` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:104`: `iframe.src = playerUrl(source, {` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-## `blocks/tcs-content/video-block/video-block.js`
+## `blocks/tcs-content/video/video.js`
 
 NOT VERIFIED Last commit: not committed.
 
-### readRows (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-readrows"></a>
+### readRows (video.js) <a id="blocks-tcs-content-video-video-js-readrows"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readRows`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:51` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:51` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Reads the key-value rows: text values for the settings, and the poster picture and caption cell as nodes (they are moved, never re-parsed). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2761,7 +2761,7 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `block`: {Element} block |
 | 8 | Return value | {{ raw: Object<string, string>, picture: Element\|null, caption: Element\|null }} |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `settingOf (blocks/tcs-content/video-block/video-block-config.js)` |
+| 10 | Dependencies | `settingOf (blocks/tcs-content/video/video-config.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2769,16 +2769,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:370`: `const { raw, picture, caption } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:370`: `const { raw, picture, caption } = readRows(block);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### createPlayer (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-createplayer"></a>
+### createPlayer (video.js) <a id="blocks-tcs-content-video-video-js-createplayer"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `createPlayer`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:74` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:74` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | a <video> or <iframe> player for the source |
 | 5 | Ownership | NOT VERIFIED |
@@ -2786,7 +2786,7 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `source`; `config`; `{ autoplay, background }` |
 | 8 | Return value | NOT VERIFIED |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `parseUrl (blocks/tcs-content/video-block/video-block-config.js)`, `playerUrl (blocks/tcs-content/video-block/video-block-config.js)` |
+| 10 | Dependencies | `parseUrl (blocks/tcs-content/video/video-config.js)`, `playerUrl (blocks/tcs-content/video/video-config.js)` |
 | 11 | Consumers | openInModal, renderClickToPlay, renderAutoplay |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2794,16 +2794,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:233`: `const player = createPlayer(source, config, { autoplay: true, background: false });` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:233`: `const player = createPlayer(source, config, { autoplay: true, background: false });` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### play (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-play"></a>
+### play (video.js) <a id="blocks-tcs-content-video-video-js-play"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `play`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:124` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:124` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | starts a <video>; a refused play() (e.g. no user gesture) leaves the controls |
 | 5 | Ownership | NOT VERIFIED |
@@ -2819,16 +2819,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:152`: `if (current.paused) play(current); else current.pause();` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:152`: `if (current.paused) play(current); else current.pause();` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### createToggle (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-createtoggle"></a>
+### createToggle (video.js) <a id="blocks-tcs-content-video-video-js-createtoggle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `createToggle`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:139` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:139` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The Pause / Play button for players without controls. A file pauses and resumes; a YouTube / Vimeo player is stopped (removed) and started again. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2844,16 +2844,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:238`: `const toggle = config.controls ? null : createToggle(frame, mount, player);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:238`: `const toggle = config.controls ? null : createToggle(frame, mount, player);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### watchVisibility (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-watchvisibility"></a>
+### watchVisibility (video.js) <a id="blocks-tcs-content-video-video-js-watchvisibility"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `watchVisibility`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:174` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:174` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Plays files only while in view (pauseOffscreen), unless the visitor paused them. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2869,16 +2869,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:309`: `watchVisibility(block, player, config.pauseOffscreen);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:309`: `watchVisibility(block, player, config.pauseOffscreen);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### whenInView (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-wheninview"></a>
+### whenInView (video.js) <a id="blocks-tcs-content-video-video-js-wheninview"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `whenInView`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:208` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:208` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | calls start() once, when the block is in view |
 | 5 | Ownership | NOT VERIFIED |
@@ -2894,16 +2894,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:299`: `whenInView(block, () => {` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:299`: `whenInView(block, () => {` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### openInModal (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-openinmodal"></a>
+### openInModal (video.js) <a id="blocks-tcs-content-video-video-js-openinmodal"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openInModal`, async, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:226` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:226` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | opens the video in the shared Modal block's dialog; closing it stops the video |
 | 5 | Ownership | NOT VERIFIED |
@@ -2919,16 +2919,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:266`: `openInModal(source, config, button);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:266`: `openInModal(source, config, button);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### renderClickToPlay (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-renderclicktoplay"></a>
+### renderClickToPlay (video.js) <a id="blocks-tcs-content-video-video-js-renderclicktoplay"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `renderClickToPlay`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:256` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:256` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The Play button on the poster. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2944,16 +2944,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:416`: `renderClickToPlay(frame, source, config, picture);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:416`: `renderClickToPlay(frame, source, config, picture);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### renderAutoplay (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-renderautoplay"></a>
+### renderAutoplay (video.js) <a id="blocks-tcs-content-video-video-js-renderautoplay"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `renderAutoplay`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:297` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:297` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Autoplay and background: the player loads when the block is in view. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2969,16 +2969,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:414`: `renderAutoplay(block, frame, source, config);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:414`: `renderAutoplay(block, frame, source, config);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### renderMeta (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-rendermeta"></a>
+### renderMeta (video.js) <a id="blocks-tcs-content-video-video-js-rendermeta"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `renderMeta`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:316` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:316` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the caption and the transcript link under the video |
 | 5 | Ownership | NOT VERIFIED |
@@ -2986,7 +2986,7 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `caption`; `config`; `name` |
 | 8 | Return value | NOT VERIFIED |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `moveInstrumentation (scripts/scripts.js)`, `parseUrl (blocks/tcs-content/video-block/video-block-config.js)` |
+| 10 | Dependencies | `moveInstrumentation (scripts/scripts.js)`, `parseUrl (blocks/tcs-content/video/video-config.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2994,16 +2994,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:407`: `const meta = renderMeta(caption, config, name);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:407`: `const meta = renderMeta(caption, config, name);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### renderFallback (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-renderfallback"></a>
+### renderFallback (video.js) <a id="blocks-tcs-content-video-video-js-renderfallback"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `renderFallback`, module-private |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:341` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:341` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | an address that isn't a supported video: a plain link, never a player |
 | 5 | Ownership | NOT VERIFIED |
@@ -3011,7 +3011,7 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `block`; `config` |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `parseUrl (blocks/tcs-content/video-block/video-block-config.js)` |
+| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `parseUrl (blocks/tcs-content/video/video-config.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3019,16 +3019,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video-block/video-block.js:379`: `renderFallback(block, config);` |
+| 18 | Usage example | `blocks/tcs-content/video/video.js:379`: `renderFallback(block, config);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | not committed |
 
-### decorate (video-block.js) <a id="blocks-tcs-content-video-block-video-block-js-decorate"></a>
+### decorate (video.js) <a id="blocks-tcs-content-video-video-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/video-block/video-block.js:366` |
+| 2 | Source file | `blocks/tcs-content/video/video.js:366` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | NOT VERIFIED |
@@ -3036,7 +3036,7 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `block`: {Element} block The block element |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `readRows`, `renderClickToPlay`, `renderAutoplay`, `renderMeta`, `renderFallback`, `isEditor (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-content/video-block/video-block-config.js)`, `resolveVideo (blocks/tcs-content/video-block/video-block-config.js)` |
+| 10 | Dependencies | `readRows`, `renderClickToPlay`, `renderAutoplay`, `renderMeta`, `renderFallback`, `isEditor (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-content/video/video-config.js)`, `resolveVideo (blocks/tcs-content/video/video-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |

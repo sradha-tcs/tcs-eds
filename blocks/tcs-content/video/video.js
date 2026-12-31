@@ -2,15 +2,15 @@ import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import { createModal } from '../modal/modal.js';
 import {
   RATIOS, normalizeConfig, parseUrl, playerUrl, resolveVideo, settingOf,
-} from './video-block-config.js';
+} from './video-config.js';
 
 /*
- * Video Block: a YouTube or Vimeo video, or an MP4 / WebM file, on a poster
+ * Video: a YouTube or Vimeo video, or an MP4 / WebM file, on a poster
  * image with a Play button (Figma "Video and image blocks": 16:9, full width of
  * the section, the poster under the media protection tint, a 48px play circle
  * in the centre).
  *
- * Playback (video-block-config.js):
+ * Playback (video-config.js):
  * - click (default): nothing from the video host loads until Play is pressed;
  *   the player then starts at once (or opens in a modal) and takes the focus;
  * - autoplay: muted, starts when 25% of the block is in view;
@@ -23,7 +23,7 @@ import {
  * Content contract: a key-value block (one row per property: name | value).
  * The poster is the delivered <picture> (its alt is the poster alt field), the
  * caption is rich text, the video, transcript and captions file are links or
- * text. Runs once per element (data-video-block-ready).
+ * text. Runs once per element (data-video-ready).
  */
 
 // TODO localisation: no placeholders sheet yet, so the control labels are English
@@ -32,7 +32,7 @@ const LABELS = {
   pause: 'Pause video',
   transcript: 'Read the transcript',
   player: 'Video player',
-  empty: 'Video Block: add a YouTube or Vimeo address, or an MP4 or WebM file.',
+  empty: 'Video: add a YouTube or Vimeo address, or an MP4 or WebM file.',
 };
 
 /** settings whose cell holds a link: the link's address is the value */
@@ -74,7 +74,7 @@ function readRows(block) {
 function createPlayer(source, config, { autoplay, background }) {
   if (source.type === 'file') {
     const video = document.createElement('video');
-    video.className = 'video-block-media';
+    video.className = 'video-media';
     video.src = source.url;
     video.playsInline = true;
     video.preload = 'metadata';
@@ -100,7 +100,7 @@ function createPlayer(source, config, { autoplay, background }) {
   }
 
   const iframe = document.createElement('iframe');
-  iframe.className = 'video-block-media';
+  iframe.className = 'video-media';
   iframe.src = playerUrl(source, {
     autoplay,
     muted: config.muted,
@@ -124,7 +124,7 @@ function createPlayer(source, config, { autoplay, background }) {
 function play(video) {
   video.play().catch((error) => {
     // eslint-disable-next-line no-console
-    console.warn('[video-block] video playback failed:', error);
+    console.warn('[video] video playback failed:', error);
   });
 }
 
@@ -140,7 +140,7 @@ function createToggle(frame, mount, player) {
   let current = player;
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'video-block-toggle';
+  button.className = 'video-toggle';
   const isPlaying = () => (current?.tagName === 'VIDEO' ? !current.paused : !!current?.isConnected);
   const update = () => {
     const playing = isPlaying();
@@ -175,7 +175,7 @@ function watchVisibility(block, video, pauseOffscreen) {
   if (!('IntersectionObserver' in window)) {
     if (pauseOffscreen) {
       // eslint-disable-next-line no-console
-      console.warn('[video-block] off-screen playback control is unavailable in this browser.');
+      console.warn('[video] off-screen playback control is unavailable in this browser.');
     }
     return;
   }
@@ -225,10 +225,10 @@ function whenInView(block, start) {
 /** opens the video in the shared Modal block's dialog; closing it stops the video */
 async function openInModal(source, config, opener) {
   const wrapper = document.createElement('div');
-  // the block class scopes the frame styles (video-block.css) inside the dialog
-  wrapper.className = `video-block video-block-in-modal video-block-ratio-${RATIOS[config.aspectRatio]}`;
+  // the block class scopes the frame styles (video.css) inside the dialog
+  wrapper.className = `video video-in-modal video-ratio-${RATIOS[config.aspectRatio]}`;
   const frame = document.createElement('div');
-  frame.className = 'video-block-frame';
+  frame.className = 'video-frame';
   const mount = () => {
     const player = createPlayer(source, config, { autoplay: true, background: false });
     frame.append(player);
@@ -256,7 +256,7 @@ async function openInModal(source, config, opener) {
 function renderClickToPlay(frame, source, config, picture) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'video-block-play';
+  button.className = 'video-play';
   const name = config.videoName || picture?.querySelector('img')?.alt.trim() || '';
   button.setAttribute('aria-label', name ? `${LABELS.play}: ${name}` : LABELS.play);
   frame.append(button);
@@ -317,17 +317,17 @@ function renderMeta(caption, config, name) {
   const transcript = parseUrl(config.videoTranscript, document.baseURI);
   if (!caption && !transcript) return null;
   const meta = document.createElement('figcaption');
-  meta.className = 'video-block-meta';
+  meta.className = 'video-meta';
   if (caption) {
     const text = document.createElement('div');
-    text.className = 'video-block-caption';
+    text.className = 'video-caption';
     moveInstrumentation(caption, text);
     text.append(...caption.childNodes);
     meta.append(text);
   }
   if (transcript) {
     const p = document.createElement('p');
-    p.className = 'video-block-transcript';
+    p.className = 'video-transcript';
     const a = document.createElement('a');
     a.href = transcript.href;
     a.textContent = name ? `${LABELS.transcript}: ${name}` : LABELS.transcript;
@@ -342,7 +342,7 @@ function renderFallback(block, config) {
   const url = parseUrl(config.videoUrl, document.baseURI);
   if (url) {
     const p = document.createElement('p');
-    p.className = 'video-block-fallback';
+    p.className = 'video-fallback';
     const a = document.createElement('a');
     a.href = url.href;
     a.textContent = config.videoName || url.href;
@@ -353,7 +353,7 @@ function renderFallback(block, config) {
   block.replaceChildren();
   if (isEditor()) {
     const note = document.createElement('p');
-    note.className = 'video-block-fallback';
+    note.className = 'video-fallback';
     note.textContent = LABELS.empty;
     block.append(note);
   }
@@ -364,32 +364,32 @@ function renderFallback(block, config) {
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  if (block.dataset.videoBlockReady) return;
-  block.dataset.videoBlockReady = 'true';
+  if (block.dataset.videoReady) return;
+  block.dataset.videoReady = 'true';
 
   const { raw, picture, caption } = readRows(block);
   const { config, warnings } = normalizeConfig(raw);
   // eslint-disable-next-line no-console
-  warnings.forEach((warning) => console.warn(`[video-block] ${warning}`));
+  warnings.forEach((warning) => console.warn(`[video] ${warning}`));
 
   const source = resolveVideo(config.videoUrl, document.baseURI);
   if (!source) {
     // eslint-disable-next-line no-console
-    if (config.videoUrl) console.warn('[video-block] not a supported video (an https address is shown as a link):', config.videoUrl);
+    if (config.videoUrl) console.warn('[video] not a supported video (an https address is shown as a link):', config.videoUrl);
     renderFallback(block, config);
     return;
   }
 
   block.classList.add(
-    `video-block-ratio-${RATIOS[config.aspectRatio]}`,
-    `video-block-align-${config.alignment}`,
+    `video-ratio-${RATIOS[config.aspectRatio]}`,
+    `video-align-${config.alignment}`,
   );
-  if (config.roundedCorners) block.classList.add('video-block-rounded');
+  if (config.roundedCorners) block.classList.add('video-rounded');
 
   const figure = document.createElement('figure');
-  figure.className = 'video-block-figure';
+  figure.className = 'video-figure';
   const frame = document.createElement('div');
-  frame.className = 'video-block-frame';
+  frame.className = 'video-frame';
   figure.append(frame);
 
   if (picture) {
@@ -398,7 +398,7 @@ export default function decorate(block) {
     if (config.videoPosterImageAlt) img.alt = config.videoPosterImageAlt;
     else if (!img.hasAttribute('alt')) img.alt = '';
     const poster = document.createElement('div');
-    poster.className = 'video-block-poster';
+    poster.className = 'video-poster';
     poster.append(picture);
     frame.append(poster);
   }

@@ -52,7 +52,7 @@
         "separator",
         "header",
         "footer",
-        "video-block",
+        "video",
         "history-timeline"
       ]
     },
@@ -71,7 +71,7 @@
         "separator",
         "header",
         "footer",
-        "video-block",
+        "video",
         "history-timeline"
       ]
     },

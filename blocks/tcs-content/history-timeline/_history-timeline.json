@@ -49,21 +49,21 @@
           "name": "startingYearLabel",
           "label": "Starting Year Label",
           "valueType": "string",
-          "description": "Leave empty to use the first milestone's year."
+          "description": "The left end of the timeline line, e.g. 1968. Leave empty for the first milestone's year."
         },
         {
           "component": "text",
           "name": "endingYearLabel",
           "label": "Ending Year Label",
           "valueType": "string",
-          "description": "Leave empty to use the last milestone's year."
+          "description": "The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year."
         },
         {
           "component": "text",
           "name": "closingMessage",
           "label": "Continuous Text",
           "valueType": "string",
-          "description": "Shown after the last milestone. Leave empty for The story continues."
+          "description": "Shown after the last milestone. Leave empty for \"The story continues\"."
         },
         {
           "component": "boolean",
@@ -84,7 +84,8 @@
           "component": "text",
           "name": "year",
           "label": "Year",
-          "valueType": "string"
+          "valueType": "string",
+          "description": "e.g. 1968 or Today. The first and last milestones' years label the timeline line."
         },
         {
           "component": "text",
@@ -97,14 +98,29 @@
           "name": "titleType",
           "label": "Title Style",
           "valueType": "string",
-          "description": "Choose the heading level after the heading above the timeline.",
+          "description": "The heading level of each milestone title; choose the level after the heading above the timeline.",
           "value": "h3",
           "options": [
-            { "name": "H2", "value": "h2" },
-            { "name": "H3", "value": "h3" },
-            { "name": "H4", "value": "h4" },
-            { "name": "H5", "value": "h5" },
-            { "name": "H6", "value": "h6" }
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
           ]
         },
         {
@@ -124,7 +140,7 @@
           "component": "text",
           "name": "imageAlt",
           "label": "Image Alt Text",
-          "description": "Describe the image, or leave empty if it is decorative.",
+          "description": "Describe the image; leave empty when it is decorative.",
           "valueType": "string"
         }
       ]
@@ -133,7 +149,9 @@
   "filters": [
     {
       "id": "history-timeline",
-      "components": ["history-timeline-item"]
+      "components": [
+        "history-timeline-item"
+      ]
     }
   ]
 }
