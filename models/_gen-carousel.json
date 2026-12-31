@@ -1,0 +1,184 @@
+{
+  "definitions": [
+    {
+      "...": "../models/_section.json#/definitions/section",
+      "id": "gen-carousel",
+      "title": "Gen Carousel",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/section/v1/section",
+            "template": {
+              "model": "gen-carousel",
+              "name": "Gen Carousel"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "...": "../models/_section.json#/models/section"
+    },
+    {
+      "id": "gen-carousel",
+      "fields": [
+        {
+          "...": "../models/_section.json#/models/section/fields/name"
+        },
+        {
+          "component": "select",
+          "name": "scrollBehavior",
+          "label": "Scroll Behavior",
+          "description": "How slides transition: manual-scroll (swipe/buttons only) or auto-scroll (automatic rotation with optional pause button).",
+          "valueType": "string",
+          "value": "auto-scroll",
+          "options": [
+            {
+              "name": "Manual (swipe and buttons)",
+              "value": "manual-scroll"
+            },
+            {
+              "name": "Auto-rotating (with pause button)",
+              "value": "auto-scroll"
+            },
+            {
+              "name": "Combined (all controls)",
+              "value": "manual-auto"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "scrollMode",
+          "label": "Scroll Mode",
+          "description": "On desktop at 1200px+: complete-to-scroll enables smooth scroll-driven animation with sticky carousel; sticky-scroll is the legacy equivalent.",
+          "valueType": "string",
+          "value": "auto-scroll",
+          "options": [
+            {
+              "name": "Standard carousel",
+              "value": "standard"
+            },
+            {
+              "name": "Sticky scroll with animation",
+              "value": "sticky-scroll"
+            },
+            {
+              "name": "Scroll-driven (desktop only)",
+              "value": "complete-to-scroll"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "arrowNavigationStyle",
+          "label": "Arrow Navigation Style",
+          "description": "How navigation arrows are displayed.",
+          "valueType": "string",
+          "value": "arrow-inline",
+          "options": [
+            {
+              "name": "Inline with dots",
+              "value": "arrow-inline"
+            },
+            {
+              "name": "Block arrows (larger)",
+              "value": "arrow-block"
+            },
+            {
+              "name": "Overlay arrows",
+              "value": "overlay"
+            },
+            {
+              "name": "Outside carousel",
+              "value": "outside"
+            },
+            {
+              "name": "In header",
+              "value": "header"
+            },
+            {
+              "name": "Counter (number of slides)",
+              "value": "counter"
+            }
+          ]
+        },
+        {
+          "component": "number",
+          "name": "carouselInterval",
+          "label": "Autoplay Interval (seconds)",
+          "description": "Time between slides (2-30 seconds). Only applies if auto-scroll is enabled. Requires JavaScript enabled.",
+          "valueType": "number",
+          "value": 5,
+          "condition": {
+            "===": [
+              {
+                "var": "scrollBehavior"
+              },
+              "auto-scroll"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "carouselAriaLabel",
+          "label": "Accessible Label",
+          "description": "Accessible name for the carousel region (e.g. 'Featured products'). Leave empty to use the default.",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "containerAnchor",
+          "label": "Anchor ID",
+          "description": "Unique name for linking to this carousel, e.g. featured-slides; use in URL as #featured-slides. Lowercase letters, numbers and hyphens.",
+          "valueType": "string",
+          "validation": {
+            "regExp": "^(anchor-[a-z0-9][a-z0-9-]*)?$",
+            "customErrorMsg": "Start with 'anchor-' followed by lowercase letters, numbers and single hyphens, e.g. anchor-featured-slides."
+          }
+        },
+        {
+          "component": "boolean",
+          "name": "containerHide",
+          "label": "Hide Section",
+          "description": "Hides the section with display:none if checked.",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "component": "select",
+          "name": "sectionWidth",
+          "label": "Section Width",
+          "description": "Full Width uses the whole screen width. Fixed Width centres the content.",
+          "valueType": "string",
+          "value": "fixed-width",
+          "options": [
+            {
+              "name": "Fixed Width",
+              "value": "fixed-width"
+            },
+            {
+              "name": "Full Width",
+              "value": "full-width"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "section",
+      "components": [
+        "proxy-text",
+        "proxy-image",
+        "proxy-button",
+        "proxy-title",
+        "proxy-cards",
+        "fragment"
+      ]
+    }
+  ]
+}
