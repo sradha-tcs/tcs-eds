@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "quote"
       ]
     },
     "columns-container": {
@@ -68,7 +69,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "quote"
       ]
     }
   },

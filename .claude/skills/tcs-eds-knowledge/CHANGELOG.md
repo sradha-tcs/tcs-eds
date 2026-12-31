@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Quote block (verified on branch `feature/quote` from `tcs-eds` `develop` `219eb7b`, not committed)
+
+- **New component `quote`** (TCS Content, resource: Madhumita): key-value block with the
+  requirement sheet's property names (`quote`, `authorName`, `authorDesignation`, `image`,
+  `imageAlt`, `imagePosition`, `imagePositionMobile`, `bgColor`), the shared Additional
+  properties tab, and two Quote-only options shown when an animation is chosen:
+  `motionSpeed` (`motion-fast` 300ms / `motion-slow` 900ms) and `animationTrigger`
+  (`motion-on-load`). Allowed in `section` and `columns-container` (filters and governance,
+  appended in order). Catalog and function notes added; `quote-config.js` unit-tested.
+- Agreed deviations from the sheet: shared Additional properties names kept (`classes_*`),
+  desktop breakpoint 75rem (not 1024px), BG Color Dark Green and Navy not offered yet,
+  parents Panel Container and Gen Carousel don't exist yet.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

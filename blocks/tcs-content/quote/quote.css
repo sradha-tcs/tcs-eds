@@ -1,0 +1,137 @@
+/*
+ * Quote: mobile first, stacked (image above or below the quote, in DOM order:
+ * quote.js follows Image Position (Mobile)). From desktop (75rem) an image sits
+ * left or right and the quote panel overlaps it by three of twelve columns.
+ * The panel has the block's background (BG Color), so the quote stays readable
+ * over the image; its height follows the text, so long quotes are never clipped.
+ * BG Color: bg-white / bg-grey (with global .theme-light) and bg-dark (with
+ * .theme-dark, Blue 950), so text and links take the theme's colour roles.
+ */
+.quote {
+  --quote-gap: var(--space-600);
+  --quote-content-padding: var(--space-600);
+
+  display: grid;
+  gap: var(--quote-gap);
+  overflow-x: clip; /* no sideways scrolling, also while items slide in */
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+}
+
+.quote.bg-grey {
+  background-color: var(--color-surface-canvas);
+}
+
+.quote .quote-media {
+  min-width: 0;
+}
+
+.quote .quote-media picture,
+.quote .quote-media img {
+  display: block;
+  width: 100%;
+  height: auto; /* keeps the image's proportions */
+}
+
+.quote .quote-content {
+  display: grid;
+  gap: var(--space-600); /* quote → attribution */
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: var(--quote-content-padding);
+  background-color: inherit;
+}
+
+.quote .quote-text {
+  min-width: 0; /* a grid item: lets long words wrap instead of widening the panel */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-testimonial-quote);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-4);
+  letter-spacing: var(--letter-spacing-heading-4);
+  overflow-wrap: break-word;
+}
+
+.quote .quote-text > * {
+  margin-block: 0;
+}
+
+.quote .quote-text > * + * {
+  margin-block-start: var(--space-400);
+}
+
+.quote .quote-attribution {
+  display: grid;
+  gap: var(--space-100);
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.quote .quote-author-name {
+  font-size: var(--font-size-body-1);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-body-1);
+}
+
+.quote .quote-author-designation {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+}
+
+/* Motion Speed (Quote only): Medium is the global 600ms (block-options.css) */
+.quote.motion-fast.animate-ready {
+  --animation-duration: 300ms;
+}
+
+.quote.motion-slow.animate-ready {
+  --animation-duration: 900ms;
+}
+
+@media (width >= 37.5rem) {
+  .quote {
+    --quote-gap: var(--space-800);
+    --quote-content-padding: var(--space-1000);
+  }
+}
+
+@media (width >= 75rem) {
+  .quote.quote-has-image {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: 0;
+  }
+
+  .quote.quote-has-image > * {
+    grid-row: 1;
+  }
+
+  .quote.quote-has-image > .quote-content {
+    position: relative;
+    z-index: var(--z-index-raised);
+    padding: var(--space-1200);
+    box-shadow: var(--shadow-s); /* shows the overlap when the panel and block colours match */
+  }
+
+  .quote.quote-has-image.quote-image-right > .quote-media {
+    grid-column: 5 / -1;
+  }
+
+  .quote.quote-has-image.quote-image-right > .quote-content {
+    grid-column: 1 / 8;
+  }
+
+  .quote.quote-has-image.quote-image-left > .quote-media {
+    grid-column: 1 / 9;
+  }
+
+  .quote.quote-has-image.quote-image-left > .quote-content {
+    grid-column: 6 / -1;
+  }
+}
