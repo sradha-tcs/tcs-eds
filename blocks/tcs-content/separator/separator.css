@@ -99,7 +99,9 @@ main > .section.full-width > .separator-wrapper > .separator {
   --separator-secondary: var(--color-blue-950);
 }
 
-.separator.separator-theme-dark {
+/* the Dark Mode page property (scripts/color-scheme.js) turns forced-Light separators dark too */
+.separator.separator-theme-dark,
+:root[data-color-scheme='dark'] .separator.separator-theme-light {
   --separator-default: var(--color-grey-800);
   --separator-subtle: color-mix(in srgb, var(--color-grey-800) 60%, transparent);
   --separator-neutral: var(--color-grey-200);
@@ -109,7 +111,8 @@ main > .section.full-width > .separator-wrapper > .separator {
 
 /* on dark (automatic or forced) the secondary and inverse colours flip */
 .separator.separator-theme-dark,
-:where(.theme-dark, main .section.dark) .separator.separator-theme-auto {
+:root[data-color-scheme='dark'] .separator.separator-theme-light,
+:where(.theme-dark, main .section.dark, :root[data-color-scheme='dark']) .separator.separator-theme-auto {
   --separator-secondary: var(--color-blue-200);
   --separator-inverse: var(--color-black);
 }

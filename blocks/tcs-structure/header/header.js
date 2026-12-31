@@ -1,4 +1,5 @@
 import { getMetadata } from '../../../scripts/aem.js';
+import { COLOR_SCHEMES, getColorScheme, toggleColorScheme } from '../../../scripts/color-scheme.js';
 import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
@@ -120,6 +121,35 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Dark Mode switch for the site header. It starts from the page's scheme (the
+ * "Dark Mode" page property, applied in loadEager) and switches the whole page
+ * for this page view; the choice is not stored (scripts/color-scheme.js).
+ * A switch, not a toggle button, so the visible label stays "Dark mode" and
+ * the state is announced once, as on or off.
+ * @returns {HTMLButtonElement} The switch
+ */
+function createColorSchemeSwitch() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-color-scheme';
+  button.setAttribute('role', 'switch');
+  const label = document.createElement('span');
+  // TODO: localise when the nav fragment provides an authored label
+  label.textContent = 'Dark mode';
+  button.append(label);
+
+  const showState = () => {
+    button.setAttribute('aria-checked', String(getColorScheme() === COLOR_SCHEMES.DARK));
+  };
+  button.addEventListener('click', () => {
+    toggleColorScheme();
+    showState();
+  });
+  showState();
+  return button;
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -155,6 +185,17 @@ export default async function decorate(block) {
     const section = nav.children[i];
     if (section) section.classList.add(`nav-${c}`);
   });
+
+  // Dark Mode switch: site header only (one per page), in the tools area
+  if (!inSection) {
+    let navTools = nav.querySelector('.nav-tools');
+    if (!navTools) {
+      navTools = document.createElement('div');
+      navTools.className = 'nav-tools';
+      nav.append(navTools);
+    }
+    navTools.append(createColorSchemeSwitch());
+  }
 
   const navBrand = nav.querySelector('.nav-brand');
   const brandLink = navBrand?.querySelector('.button');

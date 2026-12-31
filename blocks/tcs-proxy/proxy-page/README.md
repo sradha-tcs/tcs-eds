@@ -25,7 +25,20 @@ affected.
 
 ## TCS extensions
 
-None yet. New page metadata needs approval and must not duplicate existing metadata
+| Field | Label | Type | Default | Stored as | Rendered as |
+|---|---|---|---|---|---|
+| `darkmode` | Dark Mode | `boolean` | off (`false`) | `darkmode` | `darkmode` meta. `scripts/color-scheme.js` reads it with `getMetadata('darkmode')` in `loadEager()`, before the page appears, and sets `data-color-scheme="dark"` on `<html>` when it is on. |
+
+**Dark Mode** shows the whole page in the Dark colour roles of `styles/global.css`,
+including sections and blocks authored as Light. Off (the default, also for every
+existing page) keeps the page Light. The name is one lowercase word on purpose: the JCR
+property, the meta name and the `getMetadata()` key are then identical, with no case
+or hyphen conversion in between. Native browser UI (scrollbars, form controls) follows
+through `color-scheme` in `styles/global.css`. The property sets the scheme the page
+starts in; visitors can switch it for that page view with the Dark mode switch in the
+site header (not stored).
+
+New page metadata needs approval and must not duplicate existing metadata
 (for example `jcr:title`, `jcr:description`, or what the metadata spreadsheet already
 provides). Add fields after the reference and list them in the manifest. Read them at
 runtime with `getMetadata()` from `scripts/aem.js`. Don't add a page decoration step.

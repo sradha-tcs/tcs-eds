@@ -119,8 +119,10 @@ main > .section.no-background-overlay > .section-background::after {
  * Dark Mode over an image: the overlay turns a white image area into a mid grey,
  * where Blue 400 hover links (2.7:1) and Grey 400 borders (2.7:1) fail WCAG.
  * The lighter approved dark roles keep 4.7:1 and 5.1:1 on any image.
+ * The Dark Mode page property (data-color-scheme on <html>) makes every section dark.
  */
-main .section:is(.theme-dark, .dark).has-background-image {
+main .section:is(.theme-dark, .dark).has-background-image,
+:root[data-color-scheme='dark'] main .section.has-background-image {
   --color-link-hover: var(--color-action-hover);
   --color-border-strong: var(--color-text-secondary);
 }

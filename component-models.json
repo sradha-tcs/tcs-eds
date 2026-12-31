@@ -20,6 +20,14 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "boolean",
+        "name": "darkmode",
+        "label": "Dark Mode",
+        "description": "Shows the whole page, including every section and block, in the Dark colour theme. Off shows the page in Light.",
+        "valueType": "boolean",
+        "value": false
       }
     ]
   },

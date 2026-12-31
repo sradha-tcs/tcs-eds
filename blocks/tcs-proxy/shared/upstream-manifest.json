@@ -129,9 +129,11 @@
         "page-metadata"
       ],
       "definitionIds": [],
-      "tcsExtensions": [],
+      "tcsExtensions": [
+        "darkmode"
+      ],
       "runtimeFiles": [],
-      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta). No project decoration."
+      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta), and the TCS field darkmode as a darkmode meta. scripts/color-scheme.js reads darkmode in loadEager() (getMetadata) and sets the page colour scheme. No project decoration."
     },
     "section": {
       "role": "Section container (AEM core/franklin/components/section/v1/section). Proxy: blocks/tcs-proxy/proxy-section (own README and checks).",

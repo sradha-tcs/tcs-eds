@@ -23,7 +23,9 @@
  *
  * Modes: Mobile is the default (:root); Tablet from 37.5rem (600px) and
  * Desktop from 75rem (1200px) override only what changes (section 15). Colour
- * roles: Light is the default; Dark is opt-in (.theme-dark, section 02).
+ * roles: Light is the default; Dark is opt-in (.theme-dark, section 02), or
+ * for a whole page with the Dark Mode page property or the header switch
+ * (data-color-scheme on <html>, scripts/color-scheme.js).
  *
  * Loaded in the "global" cascade layer (styles/styles.css): every unlayered
  * rule, including all block CSS, overrides this file.
@@ -447,9 +449,14 @@
  * Dark roles [Figma: Color roles 2:25, Dark]. Opt-in only, never automatic:
  * class "theme-dark" on any element (the TCS proxy section sets it for Style
  * Mode), or the section style "dark".
+ * Page Dark Mode (page property or header switch, scripts/color-scheme.js) sets
+ * data-color-scheme="dark" on <html>: the whole page takes these roles, and so
+ * do elements authored as Light, so every section and block turns dark.
  */
 .theme-dark,
-main .section.dark {
+main .section.dark,
+:root[data-color-scheme='dark'],
+:root[data-color-scheme='dark'] .theme-light {
   --color-surface-canvas: var(--color-blue-950);
   --color-surface-panel: var(--color-blue-950);
   --color-text-primary: var(--color-white);
@@ -496,6 +503,15 @@ main .section.dark {
 
   background-color: var(--color-surface-canvas);
   color: var(--color-text-primary);
+}
+
+/*
+ * Page Dark Mode only: native UI (scrollbars, form controls, the canvas behind
+ * the page) follows the page. Not on .theme-dark sections, which keep the
+ * page's native UI. Light needs no rule: the browser default is light.
+ */
+:root[data-color-scheme='dark'] {
+  color-scheme: dark;
 }
 
 /* =========================================================================
