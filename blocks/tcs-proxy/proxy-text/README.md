@@ -1,20 +1,21 @@
-# TCS proxy: Text
+# TCS Proxy: Proxy Text
 
-Proxy for Adobe's Text (`models/_text.json`). Authors insert **Proxy Text**, an EDS block
-(`core/franklin/components/block/v1/block`, block `proxy-text`) with one rich-text field,
-edited in place in Universal Editor, and the Style options of the Proxy text spreadsheet.
+**Proxy Text** is a standalone TCS block in the TCS Proxy group
+(`core/franklin/components/block/v1/block`, block `proxy-text`, key-value) with one
+rich-text field, edited in place in Universal Editor, and the Style options of the Proxy
+text spreadsheet. It replaces Adobe's Text in the add menu and does not reference Adobe's
+file (`models/_text.json`).
 
 Why a block: Adobe's text resource (`core/franklin/components/text/v1/text`) renders only
 the rich text, so Style options and Additional properties would never reach the page.
-The block definition is an approved exception, recorded with its reason in
-`definitionBlocks` of `../shared/upstream-manifest.json`. Adobe ships no Text model, so
-the block opens the TCS model `proxy-text`.
+The replacement is recorded with its reason in `replacedByBlocks` of
+`../shared/upstream-manifest.json`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `proxy-text.model.json` | `proxy-text` definition (Adobe's `text` by reference, with the approved block resource type and template), Adobe's `models` passed through (empty), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar, including selected-text colour). |
+| `proxy-text.model.json` | The `proxy-text` definition (block resource type and template), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar, including selected-text colour), all TCS-owned. Its only reference is the shared Additional properties tab. |
 | `proxy-text.js` | Reads the key-value settings, marks the rich-text cell, sets the toolbar filter on it in the editor if missing, turns colour links into coloured words and runs Enable Text Animation. |
 | `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment, colour links and the word animation. |
 | `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting and animation delays (unit tested). |
@@ -58,25 +59,28 @@ Governance lists `proxy-text` as a container with no children: its filter only s
 Texts authored with Adobe's Text keep rendering as default content
 (`data-richtext-model="text"`), edited inline as before.
 
-## Adobe baseline
+## Adobe's Text (replaced, still tracked)
 
-- Repository: https://github.com/adobe-rnd/aem-boilerplate-xwalk
-- Baseline ref: `941e2bcbf088bb3c282453eb352ef95ec47d39df` (main, 2026-12-15), recorded in `../shared/upstream-manifest.json`
-- The local Adobe file is byte-identical to Adobe's (sha256 in the manifest, checked on every build).
+- Adobe's `models/_text.json` is not registered: its `text` definition is never offered,
+  and Adobe ships no Text model.
+- It stays byte-identical to Adobe's at the baseline ref recorded in
+  `../shared/upstream-manifest.json` (sha256, checked on every build), so
+  `npm run compare:proxy-models` still reports when Adobe changes Text. Such changes are
+  not picked up by this block automatically; decide during the upgrade review.
 
 ## Registration
 
-`models/_component-models.json` references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models`
-in place of Adobe's file (same position, so the generated file order is unchanged).
+`models/_component-models.json` references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models`.
 
 Authors insert it as **Proxy Text** (`proxy-text`, group TCS Proxy): `models/_component-definition.json`
 references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/definitions`, and
-`models/_component-filters.json` its `#/filters`. Adobe's `text` definition is no longer
+`models/_component-filters.json` its `#/filters`. Adobe's `text` definition is not
 registered. The section and columns filters offer `proxy-text` (see `../shared/README.md`,
 Component governance). `scripts/scripts.js` maps the block to this folder in `BLOCK_PATHS`.
 
 ## Validation
 
-`npm run build:json` (or `npm run check:proxy-models`) composes this proxy and checks it
-against Adobe's file. See `../shared/README.md` for the full list of checks, the upgrade
-procedure and how to add an approved TCS extension.
+`npm run build:json` (or `npm run check:proxy-models`) checks that this block file
+references no Adobe file, defines exactly the `proxy-text` block with its own model and a
+valid field schema, is registered once and matches the generated files, and that Adobe's
+Text is unchanged and not registered. See `../shared/README.md` ("Standalone TCS blocks").

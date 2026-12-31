@@ -9,24 +9,32 @@ resolution for component models, and the installed build tool has no `extends` /
 `superType` keyword. So each proxy is composed from Adobe's model by reference at build
 time, and registered explicitly in place of the Adobe reference.
 
+Two components in TCS Proxy are not proxies: **Proxy Text** and **Proxy Button** are
+standalone TCS blocks. Their `*.model.json` files hold their own definition, models and
+fields and reference no Adobe file (only the shared TCS Additional properties tab).
+Adobe's Text and Button are still tracked in the manifest (`replacedByBlocks`), so a
+change to Adobe's file is still caught (see "Standalone TCS blocks" below).
+
 ```
 blocks/tcs-proxy/
   proxy-section/   Section: TCS fields, runtime and CSS (see its README)
-  proxy-button/    Button model proxy (no TCS fields yet, no runtime)
+  proxy-button/    Proxy Button: standalone TCS block (replaces Adobe's Button)
   proxy-image/     Image model proxy (no TCS fields yet, no runtime)
-  proxy-text/      Text proxy: an approved block with a rich-text field and toolbar filter
+  proxy-text/      Proxy Text: standalone TCS block with a rich-text field and toolbar filter (replaces Adobe's Text)
   proxy-title/     Title model proxy (no TCS fields yet, no runtime)
   proxy-page/      Page metadata model proxy (page-level, not a block)
   shared/
     model-composer.js       deterministic composition, same rules as the build
     model-validator.js      validate | verify-baseline | compare (read-only)
-    upstream-manifest.json  Adobe baseline, hashes, approved TCS extensions, TCS definition ids
+    upstream-manifest.json  Adobe baseline, hashes, approved TCS extensions, TCS definition ids,
+                            Adobe components replaced by a standalone TCS block (replacedByBlocks)
     component-governance.json  insertable components: groups, allowlist per container, hierarchy
     package.json            marks this folder as ES modules for Node
 ```
 
 Proxy folders contain JavaScript or CSS only when the component needs runtime behaviour
-or styling. Today only the section does. The validator fails if a proxy folder holds a
+or styling. Today only the section does (Proxy Text and Proxy Button are blocks, with their
+own JavaScript and CSS). The validator fails if a proxy folder holds a
 `.js` / `.css` file that the manifest doesn't list under `runtimeFiles`.
 
 None of these files are served to the site (`.hlxignore`): `*.model.json`, `shared/*`,
@@ -36,15 +44,16 @@ None of these files are served to the site (`.hlxignore`): `*.model.json`, `shar
 
 | Proxy | Adobe file | Adobe role | Model id | Insertable as (TCS definition) | How it renders |
 |---|---|---|---|---|---|
-| button | `models/_button.json` | Default content component `core/franklin/components/button/v1/button` | `button` | `proxy-button` (Adobe `button`, template model `button`) | AEM writes `<p><strong\|em><a>`. `decorateButtons()` in `scripts/scripts.js` adds `button primary\|secondary\|accent` and `p.button-wrapper`. Styled in `styles/global.css`. |
+| button (replaced) | `models/_button.json` | Default content component `core/franklin/components/button/v1/button` | `button` (kept, for existing buttons) | none: authors insert the standalone block `proxy-button` | Existing buttons: AEM writes `<p><strong\|em><a>`; `decorateButtons()` in `scripts/scripts.js` adds `button primary\|secondary\|accent` and `p.button-wrapper`; styled in `styles/global.css`. Proxy Button: see `proxy-button/README.md`. |
 | image | `models/_image.json` | Default content component `core/franklin/components/image/v1/image` | `image` | `proxy-image` (Adobe `image`) | AEM writes `<picture>` with `imageAlt` as `alt`; Edge Delivery serves the optimized renditions. No project code. |
-| text | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | `proxy-text` (Adobe `text`) | Proxy Text is an approved block (`definitionBlocks`): the rich text in one cell, Style options as block classes, toolbar from filter `proxy-text`. Existing default-content texts render as before. |
+| text (replaced) | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | none: authors insert the standalone block `proxy-text` | Existing default-content texts render as before. Proxy Text: see `proxy-text/README.md`. |
 | title | `models/_title.json` | Default content component `core/franklin/components/title/v1/title` | `title` | `proxy-title` (Adobe `title`, template model `title`) | AEM writes `<h1>`–`<h6>` from `titleType` (h1 when empty). Styled in `styles/global.css`. |
 | page | `models/_page.json` | Page-level model, shown when the page is selected (`<body data-aue-model="page-metadata">`) | `page-metadata` | none: never insertable | AEM writes `jcr:title`, `jcr:description`, `keywords` to `<head>`. Not a component or block. |
 | section | `models/_section.json` | Section container | `section` | `proxy-section` (Adobe `section`) | `decorateSections()`, then the TCS proxy. See `proxy-section/README.md`. |
 
-None of the five new proxies is an EDS block: none has a `blocks/<name>/<name>.js`
-lifecycle, and none is decorated by `decorateBlocks()`.
+The proxies (image, title, page, section) are not EDS blocks: none is decorated by
+`decorateBlocks()`. Proxy Text and Proxy Button are EDS blocks, loaded by `loadBlock()`
+through `BLOCK_PATHS` in `scripts/scripts.js`.
 
 ## Composition (build time)
 
@@ -73,8 +82,6 @@ form:
   A definition opens a derived model only when `definitionModels` approves it. Today only
   the section has one: `proxy-section` (no `style`), opened by Proxy Section.
 - Approved TCS fields go after the reference, as literal JSON.
-- Text uses `{ "...": "../../../models/_text.json#/models" }`, so if Adobe ships a Text
-  model it flows through unchanged.
 - A definition takes Adobe's definition by reference (resource type, template) and
   replaces only its `id` and menu `title` with the TCS ones. `merge-json-cli` puts the
   sibling keys in place of Adobe's; `id` and `title` are the only overrides the composer
@@ -94,6 +101,29 @@ form:
   component's Adobe file, and `_*.json` file names under `blocks/tcs-proxy/` (the
   `blocks/**/_*.json` patterns would register them a second time).
 
+## Standalone TCS blocks (Proxy Text, Proxy Button)
+
+Adobe's text and button resources render only their own fields (rich text; link, text,
+title and strong/em), so the spreadsheet options can't reach the page through them. Proxy
+Text and Proxy Button are therefore EDS blocks (`core/franklin/components/block/v1/block`,
+key-value) defined entirely by TCS:
+
+- `proxy-text.model.json` / `proxy-button.model.json` hold the definition, the block model
+  (and, for Text, the `proxy-text` filter that sets the rich-text toolbar) as literal JSON.
+  The only reference is the shared TCS Additional properties tab
+  (`models/_additional-properties.json`); a reference to an Adobe file fails the build.
+- Proxy Button keeps the field names `link`, `linkText` and `linkTitle`, so the stored
+  property names match Adobe's button.
+- `replacedByBlocks` in the manifest records, for each replaced Adobe component: its file,
+  `sha256` and last upstream change (so `verify-baseline` and `compare` still report Adobe
+  changes), its definition ids (never registered), the TCS block that replaces it and why,
+  and `keptModels`. Adobe's `button` model is kept, registered directly as
+  `./_button.json#/models` exactly as Adobe ships it, so buttons already authored as
+  default content keep their dialog. Text keeps none (Adobe ships no Text model).
+- The validator checks the block file defines exactly the replacement block with a block
+  resource type, a name and its own model, reuses no Adobe model id, has a valid field
+  schema, is registered once, and equals the generated files.
+
 `model-composer.js` applies the same rules in memory. The validator uses it to prove the
 generated `component-models.json` equals the intended composition (determinism: the same
 Adobe file and the same proxy file always produce the same model), and to compose
@@ -111,10 +141,11 @@ and each authoring entry exists once:
 | `models/_component-models.json` | `./_page.json#/models` | `../blocks/tcs-proxy/proxy-page/proxy-page.model.json#/models` |
 | | `./_image.json#/models` | `../blocks/tcs-proxy/proxy-image/proxy-image.model.json#/models` |
 | | `./_title.json#/models` | `../blocks/tcs-proxy/proxy-title/proxy-title.model.json#/models` |
-| | `./_text.json#/models` | `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models` |
-| | `./_button.json#/models` | `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models` |
+| | `./_text.json#/models` | `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models` (standalone block) |
+| | `./_button.json#/models` | `./_button.json#/models` (kept, for existing buttons), then `../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models` (standalone block) |
 | | `./_section.json#/models` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models` (earlier change) |
 | `models/_component-filters.json` | `./_section.json#/filters` | `../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/filters` (earlier change) |
+| | none | `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/filters` (Proxy Text toolbar) |
 | | `main`: `section` | `main`: `proxy-section` |
 | `models/_component-definition.json` | groups Default Content (`./_text.json`, `./_title.json`, `./_image.json`, `./_button.json`), Sections (`./_section.json`), Blocks (`../blocks/**/_*.json`) | groups TCS Proxy (the five `proxy-*.model.json#/definitions`), TCS Containers (`../blocks/tcs-containers/**/_*.json`), TCS Content (`../blocks/tcs-content/**/_*.json`), TCS Structure (`../blocks/tcs-structure/**/_*.json`) |
 
@@ -146,19 +177,18 @@ Adobe OOTB to TCS:
 
 | Adobe OOTB (no longer registered) | Authors insert | Same resource type and model |
 |---|---|---|
-| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `.../block/v1/block` (approved block, `definitionBlocks`), model `proxy-text`, filter `proxy-text` |
+| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | no: standalone TCS block `.../block/v1/block`, model `proxy-text`, filter `proxy-text` (`replacedByBlocks`) |
 | `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
 | `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
-| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../block/v1/block` (approved block, `definitionBlocks`), `proxy-button`; Adobe's `button` model stays registered |
+| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | no: standalone TCS block `.../block/v1/block`, model `proxy-button` (`replacedByBlocks`); Adobe's `button` model stays registered |
 | `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section`; new sections get Section Name "Proxy Section" |
 | page (`page-metadata`) | not insertable: page properties only | `.../page/v1/page` |
 
 Availability matrix (container: what the add menu offers):
 
 Proxy Button replaces the earlier CTA Button component and provides the TCS button,
-icon and text-link views. It is a key-value block: Adobe's button resource renders only
-link, text, title and strong/em, so the manifest approves a block definition for it
-(`definitionBlocks`; the validator allows only the resource type and template to change).
+icon and text-link views. It is a standalone key-value block (see "Standalone TCS
+blocks"): Adobe's button resource renders only link, text, title and strong/em.
 Adobe's `button` is a documented filter exclusion in `proxy-section/upstream-baseline.json`;
 its model stays registered, so existing default-content buttons render and stay editable.
 
@@ -181,8 +211,8 @@ Rules the validator enforces:
 - The definition groups are exactly the four TCS groups. Each group registers only its
   own folder, and every block `_*.json` with definitions sits in one of those folders.
 - No Adobe OOTB definition id (`text`, `title`, `image`, `button`, `section`) is
-  registered or offered by any filter. Each one is offered only as its TCS proxy in
-  TCS Proxy.
+  registered or offered by any filter. Each one is offered only as its TCS proxy or its
+  replacing TCS block (`replacedByBlocks`) in TCS Proxy.
 - One entry per component: no two definitions share a resource type, block name and
   model, and no two share a title, ignoring a "TCS" or "Proxy" prefix (such as "Button"
   and "Proxy Button").
@@ -225,6 +255,10 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
     the options, condition variables that exist.
   - The same checks on Adobe fields report warnings only.
 - Model ids match the manifest. Runtime files match the manifest.
+- Standalone TCS blocks (`replacedByBlocks`): Adobe's file unchanged (sha256), the block
+  file references no Adobe file, defines exactly its block with its own model and a valid
+  field schema, and is registered once; Adobe's definitions and filters are not registered,
+  and only the `keptModels` are, exactly as Adobe ships them.
 - Registration:
   - each proxy is registered once, and its Adobe file is not registered directly;
   - Adobe definitions are registered once;
@@ -268,8 +302,10 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
 5. **Adopt.** Copy the new Adobe `models/_*.json` files byte-for-byte. Never edit them.
    Then update the manifest:
    - `upstream.ref`, `refDate`, `lastReviewedRef` and `lastReviewedOn`;
-   - per component: `upstreamLastChangedIn`, `sha256` and `modelIds` / `definitionIds`
-     if Adobe changed them.
+   - per component (`components` and `replacedByBlocks`): `upstreamLastChangedIn`,
+     `sha256` and `modelIds` / `definitionIds` / `keptModels` if Adobe changed them. For a
+     replaced component, decide whether the Adobe change should also go into the TCS block
+     (it is not picked up automatically).
 
    For the section, also update `proxy-section/upstream-baseline.json` (the validator
    checks that both record the same ref) and follow `proxy-section/README.md`.
@@ -294,9 +330,9 @@ the section checks (`postbuild:json`). Any failure exits with code 1. It checks:
 
 | Component | Scenario |
 |---|---|
-| Button | Universal Editor shows Link, Text, Title and Type. Primary (`<strong>`) and secondary (`<em>`) links become buttons, plain links stay links, and the button styles are unchanged. |
+| Button | Proxy Button opens its Content and Style tabs and renders each View (see `proxy-button/README.md`). Existing default-content buttons still show Link, Text, Title and Type; primary (`<strong>`) and secondary (`<em>`) links become buttons and their styles are unchanged. |
 | Image | The image picker and Alt Text are shown. The alt text persists and renders on `<img>`. `<picture>` keeps its WebP sources and lazy loading below the fold. |
-| Text | Inline rich-text editing works. Bold, italic, lists and links persist and render as before. |
+| Text | Proxy Text: inline rich-text editing works and the Style options apply (see `proxy-text/README.md`). Existing default-content texts: bold, italic, lists and links persist and render as before. |
 | Title | Title and Title Type are shown. h1–h6 render as real headings, with ids and styles unchanged. |
 | Page | Page properties show Title, Description and Keywords. `<title>`, `description` and `keywords` meta persist and publish as before. |
 | Governance | Main offers only Section. Section offers Text, Title, Image, Button and Fragment, all TCS. Searching "Button", "Image", "Text" or "Title" finds one entry each, "Proxy …" in TCS Proxy. Page is not in any add menu. Existing content stays editable and can still be moved, copied and deleted. |

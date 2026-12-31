@@ -20,10 +20,15 @@ describe('Proxy Button model', () => {
     assert.equal(page.template['key-value'], true);
     const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'linkTarget', 'styleTab', 'linkView', 'linkStyle',
-      'linkIcon', 'linkAlignment', 'textDecoration',
+      'contentTab', 'link', 'linkText', 'linkTitle', 'linkTarget', 'styleTab', 'linkView',
+      'linkStyle', 'linkIcon', 'linkAlignment', 'textDecoration',
     ]);
     const field = (name) => fields.find((entry) => entry.name === name);
+    // a standalone TCS block: own fields, stored under Adobe's button property names
+    assert.equal(field('link').component, 'aem-content');
+    assert.equal(field('linkText').component, 'text');
+    assert.equal(field('linkTitle').component, 'text');
+    assert.ok(!JSON.stringify(model).includes('models/_button.json'), 'references Adobe\'s button file');
     assert.equal(field('linkTarget').value, 'default');
     assert.deepEqual(field('linkTarget').options.map((option) => option.value), ['default', 'newWindow', 'modal']);
     assert.equal(field('linkView').value, 'button');

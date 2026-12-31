@@ -23,6 +23,12 @@ describe('Proxy Text model', () => {
     });
   });
 
+  it('is a standalone TCS block that references no Adobe file', () => {
+    assert.equal(model.definitions[0].title, 'Proxy Text');
+    assert.ok(!JSON.stringify(model).includes('models/_text.json'), 'references Adobe\'s text file');
+    assert.deepEqual(model.models.map((entry) => entry.id), ['proxy-text']);
+  });
+
   it('has the spreadsheet tabs and fields in order', () => {
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
       'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth', 'textStyle',

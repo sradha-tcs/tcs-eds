@@ -1,9 +1,8 @@
 {
   "definitions": [
     {
-      "...": "../../../models/_text.json#/definitions/text",
-      "id": "proxy-text",
       "title": "Proxy Text",
+      "id": "proxy-text",
       "plugins": {
         "xwalk": {
           "page": {
@@ -20,9 +19,6 @@
     }
   ],
   "models": [
-    {
-      "...": "../../../models/_text.json#/models"
-    },
     {
       "id": "proxy-text",
       "fields": [

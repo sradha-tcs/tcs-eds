@@ -29,11 +29,11 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 5abfa1c 2026-12-31 |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | n/a (default content) | 147e5d0 2026-12-31 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | 3552aac 2027-01-01 (+ uncommitted changes) |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -311,9 +311,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-proxy/proxy-button/`; model file `blocks/tcs-proxy/proxy-button/proxy-button.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link. A key-value EDS block (`core/franklin/components/block/v1/block`, approved in `definitionBlocks` of the manifest) that replaces Adobe's Button in the add menu. |
+| 6 | Business purpose | A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link. A standalone TCS key-value block (`core/franklin/components/block/v1/block`) in TCS Proxy that replaces Adobe's Button in the add menu and references no Adobe file (`replacedByBlocks` in the manifest). |
 | 7 | Authoring properties | model `proxy-button` (tabs: Content, Style, Additional properties): `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `linkTarget`, select, "Button Type", options `default` / `newWindow` / `modal`, default `"default"`; `linkView`, select, "View", options `button` / `icon` / `link`, default `"button"`; `linkStyle`, select, "Style", options `primary` / `secondary` / `tertiary`, default `"primary"`, conditional; `linkIcon`, select, "Icon", options `arrow-right` / `chevron-right` / `chevron-down` / `search`, default `"arrow-right"`, conditional; `linkAlignment`, select, "Alignment", options `left` / `center` / `right`, default `"left"`; `textDecoration`, select, "Text Decoration", options `none` / `underline`, default `"none"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
-| 8 | Default values | `linkTarget` = `"default"`, `linkView` = `"button"`, `linkStyle` = `"primary"`, `linkIcon` = `"arrow-right"`, `linkAlignment` = `"left"`, `textDecoration` = `"none"`; template default Section Name `Proxy Button` |
+| 8 | Default values | `linkTarget` = `"default"`, `linkView` = `"button"`, `linkStyle` = `"primary"`, `linkIcon` = `"arrow-right"`, `linkAlignment` = `"left"`, `textDecoration` = `"none"` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
@@ -327,9 +327,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Modal links open only same-site pages. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified. |
 | 21 | Example usage | Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration. |
-| 22 | Last verified revision | 5abfa1c 2026-12-31 |
+| 22 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `modal` |
-| 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: `contentTab`, `linkTarget`, `styleTab`, `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` |
+| 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support |
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock`; Proxy Button's own `decorate` |
 | 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `settingOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
@@ -443,9 +443,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-proxy/proxy-text/`; model file `blocks/tcs-proxy/proxy-text/proxy-text.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and a TCS-palette Text Colour menu for selected text. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu. |
+| 6 | Business purpose | Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and a TCS-palette Text Colour menu for selected text. A standalone TCS key-value block in TCS Proxy that replaces Adobe's Text in the add menu and references no Adobe file (`replacedByBlocks` in the manifest). |
 | 7 | Authoring properties | model `proxy-text` (tabs: Content, Style, Additional properties): `text`, richtext, "Text"; `textAnimation`, boolean, "Enable Text Animation", default `false`; `maxTextContentWidth`, select, "Maximum width", options `(empty)` / `space-right-block-25`, default `""`; `textStyle`, select, "Text Style", options `(empty)` / `display-1` / `display-2` / `display-3` / `body-1` / `body-2` / `body-3` / `label-1`, default `""`; `textColor`, select, "Text Colour", options `(empty)` / `black` / `grey-600` / `white` / `grey-200`, default `""`; `textAlignment`, select, "Alignment", options `(empty)` / `center` / `right`, default `""`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
-| 8 | Default values | `textAnimation` = `false`, `maxTextContentWidth` = `""`, `textStyle` = `""`, `textColor` = `""`, `textAlignment` = `""`; template default Section Name `Proxy Text` |
+| 8 | Default values | `textAnimation` = `false`, `maxTextContentWidth` = `""`, `textStyle` = `""`, `textColor` = `""`, `textAlignment` = `""` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `proxy-text`: none |
@@ -459,9 +459,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The selected-text Text Colour menu applies approved TCS palette classes; legacy links to #black, #grey-600, #white or #grey-200 remain supported. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | 147e5d0 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 3552aac 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `proxy-title`, `proxy-button` |
-| 24 | Upstream Adobe dependencies | `models/_text.json` (last changed upstream in `986b77f`); TCS extensions: `contentTab`, `text`, `styleTab`, `textAnimation`, `maxTextContentWidth`, `textStyle`, `textColor`, `textAlignment` |
+| 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |
 | 26 | Decorator dependencies | `loadBlock` / `getBlockPath` (`BLOCK_PATHS`), `decorateIcons`, `decorateButtons`; Proxy Text's own `decorate` |
 | 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `TEXT_ALIGNMENTS (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `TEXT_COLORS (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `TEXT_STYLES (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `colorOfLink (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `isSpace (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `settingOfValue (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `splitWords (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `wordDelay (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
