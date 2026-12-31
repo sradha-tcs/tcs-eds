@@ -214,7 +214,7 @@
       "edgeFunctions": "none",
       "purpose": "Panel Items shown as tabs (horizontal, or vertical: tab list left of the content from 75rem) or as an accordion with one item open at a time. Each item has a Title, a panel ID (deep link `#id`) and an Active Panel toggle.",
       "accessibility": "WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop) or native exclusive `<details name>` with a JS fallback. axe 0 violations, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2026-12-31; screen readers not tested. Active and inactive tab differ by colour only (2.5:1 light, 1.59:1 dark), agreed design.",
-      "limitations": "Panels have no content yet: a Text field is deferred (block items can hold no components). Items without a Title are skipped (Title is required); a new item shows on the canvas once its Title is set. The stored value of the accordion option is `accordian` (Excel spelling).",
+      "limitations": "Panels have no content yet: a Text field is deferred (block items can hold no components). An item without a Title is skipped on published pages; in Universal Editor it shows as \"Untitled Panel Item\" so a just-added item can be selected (Title is required). The stored value of the accordion option is `accordian` (Excel spelling).",
       "related": [
         "columns-container",
         "proxy-section"

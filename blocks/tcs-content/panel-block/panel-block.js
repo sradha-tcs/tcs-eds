@@ -1,5 +1,5 @@
 import { toClassName } from '../../../scripts/aem.js';
-import { moveInstrumentation } from '../../../scripts/scripts.js';
+import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
   initialIndex, isActive, nextTabIndex, normalizePanelId, resolveConfig, uniqueId,
 } from './panel-block-config.js';
@@ -28,6 +28,8 @@ import {
 
 /** Hidden panels stay searchable with Find in page where the browser supports it. */
 const UNTIL_FOUND = typeof HTMLElement !== 'undefined' && 'onbeforematch' in HTMLElement.prototype;
+/** Label of a Panel Item without a Title, shown only in Universal Editor so it can be selected. */
+const UNTITLED = 'Untitled Panel Item';
 let groupCount = 0;
 let hashListening = false;
 
@@ -40,7 +42,7 @@ let hashListening = false;
 function labelFrom(cell, className) {
   const span = document.createElement('span');
   span.className = className;
-  span.textContent = cell.textContent.trim();
+  span.textContent = cell.textContent.trim() || UNTITLED;
   moveInstrumentation(cell, span);
   const paragraph = cell.querySelector(':scope > p');
   if (paragraph) moveInstrumentation(paragraph, span);
@@ -68,9 +70,11 @@ function readBlock(block) {
   };
   const isTaken = (id) => used.has(id) || used.has(`${id}-tab`) || onPage(id) || onPage(`${id}-tab`);
 
+  // in the editor an item without a Title (e.g. just added) stays, so the author can select it
+  const keepUntitled = isEditor();
   const items = rows.filter((row) => row.children.length > 1).flatMap((row) => {
     const [titleCell, idCell, activeCell] = row.children;
-    if (!titleCell.textContent.trim()) {
+    if (!titleCell.textContent.trim() && !keepUntitled) {
       // eslint-disable-next-line no-console
       console.warn('[panel-block] a Panel Item without a Title is not shown.');
       return [];

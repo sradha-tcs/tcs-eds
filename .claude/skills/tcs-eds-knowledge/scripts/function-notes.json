@@ -989,8 +989,8 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "console warning for an item without Title or a panel ID already used on the page",
-      "limitations": "IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
+      "sideEffects": "console warning for an item without Title (published pages, item skipped) or a panel ID already used on the page",
+      "limitations": "In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
     },
     "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
       "stage": "lazy: decorate and tab selection",

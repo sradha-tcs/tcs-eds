@@ -16,6 +16,10 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   is still on the page; panel ID de-duplication ignores elements of the same
   `data-aue-resource`, so IDs stay the same after an edit (reproduced, fixed, retested).
 - Panel content (a Text field) is deferred: block items can't hold components.
+- **Fix (`3c3629e` follow-up): a just-added Panel Item was invisible in Universal Editor.** Its
+  Title is empty, the item was skipped and its row (with the instrumentation) removed, so it
+  was neither on the canvas nor in the content tree. In the editor (`isEditor()`) untitled
+  items now show as "Untitled Panel Item"; published pages still skip them.
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
