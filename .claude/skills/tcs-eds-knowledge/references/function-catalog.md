@@ -2277,7 +2277,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 
 ## `blocks/tcs-content/quote/quote.js`
 
-Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: afb4a4d 2026-12-31 (+ uncommitted changes).
+Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: 32436ae 2026-12-31.
 
 ### readRows (quote.js) <a id="blocks-tcs-content-quote-quote-js-readrows"></a>
 
@@ -2302,7 +2302,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:174`: `const { raw, cells } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### textOf (quote.js) <a id="blocks-tcs-content-quote-quote-js-textof"></a>
 
@@ -2327,7 +2327,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:68`: `const alt = altCell ? textOf(altCell) : (img.getAttribute('alt') || '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### buildMedia (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildmedia"></a>
 
@@ -2352,7 +2352,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:179`: `const media = buildMedia(cells.image, cells.imagealt);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### trimTypedQuoteMarks (quote.js) <a id="blocks-tcs-content-quote-quote-js-trimtypedquotemarks"></a>
 
@@ -2377,7 +2377,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:118`: `if (hasQuote && config.displayQuotes && !isEditor()) trimTypedQuoteMarks(blockquote);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### buildQuote (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildquote"></a>
 
@@ -2402,7 +2402,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:180`: `const content = buildQuote(cells, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### playOnLoad (quote.js) <a id="blocks-tcs-content-quote-quote-js-playonload"></a>
 
@@ -2427,7 +2427,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:192`: `if (config.animationTrigger === 'motion-on-load') playOnLoad(block);` |
 | 19 | Known limitations | Only with Animation Trigger "On Page Load". Inside a fragment the section may still be hidden when it fires; the quote then appears without the transition. |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ### decorate (quote.js) <a id="blocks-tcs-content-quote-quote-js-decorate"></a>
 
@@ -2452,7 +2452,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Quote and fill the Content tab |
 | 19 | Known limitations | Second call is a no-op. Layout from the Figma "Text-Image-Overlap" variables; tablet 37.5rem, desktop 75rem (design system). |
-| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 32436ae 2026-12-31 |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 
