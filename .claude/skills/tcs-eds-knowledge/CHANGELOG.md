@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Button matches the Proxy button sheet and is a standalone TCS block (working tree on `feature/5-blocks`, after `c87d656`)
+
+- `proxy-button.model.json` no longer references `models/_button.json`: own definition and fields (`link`, `linkText`, `linkTitle` with the sheet's help texts). Manifest: Adobe Button moved to `replacedByBlocks` (`keptModels: ["button"]`, registered directly for existing default-content buttons); the approved-block exception (`definitionBlocks`) is removed from `model-validator.js`.
+- Additional properties: the shared fields referenced one by one, with Motion Speed (`classes_motionSpeed`: Medium / `motion-fast` / `motion-slow`) and Animation Trigger (`classes_animationTrigger`: On Scroll / `motion-on-load`) after Animation type, shown when an animation is chosen. Only Proxy Button offers them.
+- `setupBlockAnimation()` in `scripts/scripts.js` and `styles/block-options.css`: 0.3 s / 0.9 s durations and On Page Load; blocks without these classes are unchanged.
+
 ## 2026-12-31: Proxy Text is one item in Universal Editor (working tree on `feature/5-blocks`, after `da3da68`)
 
 - `proxy-text.js` removes the on-page editing instrumentation (`data-aue-*`, `data-richtext-*`) from the rich-text cell, so the content tree shows Proxy Text without a "Text" item and a click selects the block; the text is edited in the properties panel.

@@ -14,75 +14,6 @@
   },
   "governance": "blocks/tcs-proxy/shared/component-governance.json",
   "components": {
-    "button": {
-      "role": "Adobe Button (core/franklin/components/button/v1/button) proxy. Authors insert Proxy Button, an approved EDS block (definitionBlocks); the Adobe button model stays registered for existing default-content buttons.",
-      "upstreamFile": "models/_button.json",
-      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
-      "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
-      "proxyModel": "blocks/tcs-proxy/proxy-button/proxy-button.model.json",
-      "registers": [
-        "models",
-        "definitions"
-      ],
-      "modelIds": [
-        "button",
-        "proxy-button"
-      ],
-      "definitionIds": [
-        "button"
-      ],
-      "definitionMap": {
-        "button": "proxy-button"
-      },
-      "definitionTitles": {
-        "proxy-button": "Proxy Button"
-      },
-      "tcsExtensions": [
-        "contentTab",
-        "linkTarget",
-        "styleTab",
-        "linkView",
-        "linkStyle",
-        "linkIcon",
-        "linkAlignment",
-        "textDecoration"
-      ],
-      "runtimeFiles": [
-        "proxy-button.js",
-        "proxy-button.css",
-        "proxy-button-config.js"
-      ],
-      "definitionModels": {
-        "proxy-button": "proxy-button"
-      },
-      "definitionBlocks": {
-        "proxy-button": {
-          "reason": "Adobe's button resource renders only link, text, title and strong/em; the spreadsheet's Button Type, View, Style, Icon, Alignment and Text Decoration need a key-value block.",
-          "resourceType": "core/franklin/components/block/v1/block",
-          "template": {
-            "name": "Proxy Button",
-            "model": "proxy-button",
-            "key-value": true,
-            "linkTarget": "default",
-            "linkView": "button",
-            "linkStyle": "primary",
-            "linkIcon": "arrow-right",
-            "linkAlignment": "left",
-            "textDecoration": "none"
-          }
-        }
-      },
-      "derivedModels": {
-        "proxy-button": {
-          "basedOn": "button",
-          "reason": "TCS Proxy Button dialog for the spreadsheet fields. The Adobe button model stays unchanged for existing content.",
-          "adobeFieldExclusions": {
-            "linkType": "Replaced by linkTarget (Button Type): Adobe's linkType only wraps the link in strong/em."
-          }
-        }
-      },
-      "rendering": "Proxy Button: AEM renders a key-value block div.proxy-button; proxy-button.js builds p.button-wrapper > a. Existing default-content buttons: AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
-    },
     "image": {
       "role": "Default content component (AEM core/franklin/components/image/v1/image). Not an EDS block.",
       "upstreamFile": "models/_image.json",
@@ -215,6 +146,22 @@
     }
   },
   "replacedByBlocks": {
+    "button": {
+      "role": "Adobe Button (core/franklin/components/button/v1/button): not offered to authors. Authors insert Proxy Button, a standalone TCS block in the TCS Proxy group that does not reference Adobe's file.",
+      "upstreamFile": "models/_button.json",
+      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
+      "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
+      "definitionIds": [
+        "button"
+      ],
+      "replacedBy": "proxy-button",
+      "blockModel": "blocks/tcs-proxy/proxy-button/proxy-button.model.json",
+      "reason": "Adobe's button resource renders only link, text, title and strong/em; the Proxy button sheet's Button Type, View, Style, Icon, Alignment, Text Decoration, Motion Speed and Animation Trigger need a key-value block of its own (2026-12-31).",
+      "keptModels": [
+        "button"
+      ],
+      "rendering": "Proxy Button: AEM renders a key-value block div.proxy-button; proxy-button.js builds p.button-wrapper > a. Adobe's button model stays registered exactly as Adobe ships it, so existing default-content buttons keep their dialog: AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
+    },
     "text": {
       "role": "Adobe Text (core/franklin/components/text/v1/text): not offered to authors. Authors insert Proxy Text, a standalone TCS block in the TCS Proxy group that does not reference Adobe's file.",
       "upstreamFile": "models/_text.json",

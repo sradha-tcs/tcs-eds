@@ -275,21 +275,9 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
           ...adobeTemplate, ...defaults, ...(modelOverride !== undefined ? { model: modelOverride } : {}),
         };
       }
-      // approved block: the definition inserts an EDS block (definitionBlocks) because Adobe's
-      // resource can't render the TCS fields; only the resource type and template change
-      const block = (entry.definitionBlocks || {})[id];
-      if (block !== undefined) {
-        const blockTemplate = block.template || {};
-        // its model: the approved derived model, or (Adobe ships none, e.g. Text) a TCS model of this proxy
-        const adobeModelIds = (adobeDoc.models || []).map((model) => model.id);
-        const ownModel = modelOverride !== undefined ? blockTemplate.model === modelOverride
-          : entry.modelIds.includes(blockTemplate.model) && !adobeModelIds.includes(blockTemplate.model);
-        report.check(`${label} definition "${id}" is an approved block with a reason, a block resource type and its TCS model`, Boolean(block.reason) && /\/block\/v\d+\/block$/.test(block.resourceType || '') && ownModel && Boolean(blockTemplate.name), `${block.resourceType}, model ${JSON.stringify(blockTemplate.model)}`);
-        expected.plugins.xwalk.page = { ...expected.plugins.xwalk.page, resourceType: block.resourceType, template: clone(blockTemplate) };
-      }
-      const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model', block !== undefined && 'approved block'].filter(Boolean);
+      const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model'].filter(Boolean);
       const changed = effective ? Object.keys({ ...expected, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(expected[name], effective[name])) : ['missing'];
-      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${approved.length ? ` and ${approved.join(', ')}` : ''} changed${block === undefined ? ' (same resource type and template)' : ''}`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${approved.length ? ` and ${approved.join(', ')}` : ''} changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
       report.check(`${label} definition "${id}" is titled "${title}" (manifest)`, effective && effective.title === title, effective ? `"${effective.title}"` : '');
     });
   } else if ((doc.definitions || []).length) {

@@ -1070,17 +1070,20 @@
       {
         "component": "aem-content",
         "name": "link",
-        "label": "Link"
+        "label": "Link",
+        "description": "An AEM page, an asset or a URL."
       },
       {
         "component": "text",
         "name": "linkText",
-        "label": "Text"
+        "label": "Text",
+        "description": "The label of the button (the accessible name of an icon button)."
       },
       {
         "component": "text",
         "name": "linkTitle",
-        "label": "Title"
+        "label": "Title",
+        "description": "Optional tooltip (most buttons need none)."
       },
       {
         "component": "select",
@@ -1310,6 +1313,62 @@
           {
             "name": "Scale in",
             "value": "animate-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_motionSpeed",
+        "label": "Motion Speed",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_animation"
+            },
+            "animate-none"
+          ]
+        },
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationTrigger",
+        "label": "Animation Trigger",
+        "description": "When the animation runs. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_animation"
+            },
+            "animate-none"
+          ]
+        },
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
           }
         ]
       },

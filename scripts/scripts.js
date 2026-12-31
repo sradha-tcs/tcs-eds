@@ -57,6 +57,11 @@ const ANIMATION_TYPES = [
 ];
 // keep in sync with --animation-duration in styles/block-options.css
 const ANIMATION_DURATION_MS = 600;
+// Motion Speed and Animation Trigger: optional classes, offered only by the
+// blocks whose dialog has those fields (today Proxy Button); without them a
+// block animates at the default speed when it scrolls into view
+const MOTION_SPEEDS_MS = { 'motion-fast': 300, 'motion-slow': 900 };
+const MOTION_ON_LOAD = 'motion-on-load';
 const ANIMATION_STAGGER_MS = 100;
 const ANIMATION_STAGGER_MAX_ITEMS = 10;
 
@@ -111,8 +116,9 @@ function getAnimationItems(block) {
 }
 
 /**
- * Animation option: hides the block's items until the block scrolls into view,
- * then plays the chosen animation, staggering repeated items.
+ * Animation option: hides the block's items until the block scrolls into view
+ * (or, with Animation Trigger On Page Load, until it is ready), then plays the
+ * chosen animation at the chosen Motion Speed, staggering repeated items.
  * Skipped in the editor and when the visitor prefers reduced motion.
  * @param {Element} block The decorated block element
  */
@@ -134,14 +140,25 @@ function setupBlockAnimation(block) {
   });
   block.classList.add('animate-ready');
 
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
+  const speed = Object.keys(MOTION_SPEEDS_MS).find((name) => block.classList.contains(name));
+  const duration = speed ? MOTION_SPEEDS_MS[speed] : ANIMATION_DURATION_MS;
+  const play = () => {
     block.classList.add('animate-in');
     const lastIndex = Math.min(items.length - 1, ANIMATION_STAGGER_MAX_ITEMS);
     const lastDelay = lastIndex * ANIMATION_STAGGER_MS;
     // lifts the overflow clip that prevents sideways scrolling during the animation
-    setTimeout(() => block.classList.add('animate-done'), ANIMATION_DURATION_MS + lastDelay + 50);
+    setTimeout(() => block.classList.add('animate-done'), duration + lastDelay + 50);
+  };
+
+  if (block.classList.contains(MOTION_ON_LOAD)) {
+    // two frames: the hidden start state is painted first, so the transition runs
+    requestAnimationFrame(() => requestAnimationFrame(play));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    play();
   }, { rootMargin: '0px 0px -10% 0px' });
   observer.observe(block);
 }

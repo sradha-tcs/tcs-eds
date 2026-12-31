@@ -1,9 +1,8 @@
 {
   "definitions": [
     {
-      "...": "../../../models/_button.json#/definitions/button",
-      "id": "proxy-button",
       "title": "Proxy Button",
+      "id": "proxy-button",
       "plugins": {
         "xwalk": {
           "page": {
@@ -26,14 +25,6 @@
   ],
   "models": [
     {
-      "id": "button",
-      "fields": [
-        {
-          "...": "../../../models/_button.json#/models/button/fields"
-        }
-      ]
-    },
-    {
       "id": "proxy-button",
       "fields": [
         {
@@ -42,13 +33,22 @@
           "label": "Content"
         },
         {
-          "...": "../../../models/_button.json#/models/button/fields/link"
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link",
+          "description": "An AEM page, an asset or a URL."
         },
         {
-          "...": "../../../models/_button.json#/models/button/fields/linkText"
+          "component": "text",
+          "name": "linkText",
+          "label": "Text",
+          "description": "The label of the button (the accessible name of an icon button)."
         },
         {
-          "...": "../../../models/_button.json#/models/button/fields/linkTitle"
+          "component": "text",
+          "name": "linkTitle",
+          "label": "Title",
+          "description": "Optional tooltip (most buttons need none)."
         },
         {
           "component": "select",
@@ -204,7 +204,96 @@
           ]
         },
         {
-          "...": "../../../models/_additional-properties.json#/fields"
+          "...": "../../../models/_additional-properties.json#/fields/additional-properties"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_anchor"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_hide-block"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_animation"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_motionSpeed",
+          "label": "Motion Speed",
+          "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes_animation"
+              },
+              "animate-none"
+            ]
+          },
+          "options": [
+            {
+              "name": "Medium",
+              "value": ""
+            },
+            {
+              "name": "Fast",
+              "value": "motion-fast"
+            },
+            {
+              "name": "Slow",
+              "value": "motion-slow"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_animationTrigger",
+          "label": "Animation Trigger",
+          "description": "When the animation runs. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes_animation"
+              },
+              "animate-none"
+            ]
+          },
+          "options": [
+            {
+              "name": "On Scroll / Viewport Entry",
+              "value": ""
+            },
+            {
+              "name": "On Page Load",
+              "value": "motion-on-load"
+            }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingLeft"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingRight"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingTop"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingBottom"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginLeft"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginRight"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginTop"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginBottom"
         }
       ]
     }

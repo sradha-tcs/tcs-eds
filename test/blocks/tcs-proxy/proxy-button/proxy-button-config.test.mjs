@@ -20,8 +20,9 @@ describe('Proxy Button model', () => {
     assert.equal(page.template['key-value'], true);
     const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'linkTarget', 'styleTab', 'linkView', 'linkStyle',
-      'linkIcon', 'linkAlignment', 'textDecoration',
+      'contentTab', 'link', 'linkText', 'linkTitle', 'linkTarget', 'styleTab', 'linkView',
+      'linkStyle', 'linkIcon', 'linkAlignment', 'textDecoration',
+      'classes_motionSpeed', 'classes_animationTrigger',
     ]);
     const field = (name) => fields.find((entry) => entry.name === name);
     assert.equal(field('linkTarget').value, 'default');
@@ -31,10 +32,35 @@ describe('Proxy Button model', () => {
     assert.equal(field('linkIcon').value, 'arrow-right');
     assert.equal(field('linkAlignment').value, 'left');
     assert.equal(field('textDecoration').value, 'none');
-    assert.ok(fields.some((entry) => entry['...']?.includes('_additional-properties.json')));
+    // a standalone TCS block: own fields (Adobe's button property names), the sheet's help texts
+    assert.ok(!JSON.stringify(model).includes('models/_button.json'), 'references Adobe\'s button file');
+    assert.equal(field('link').component, 'aem-content');
+    assert.equal(field('link').description, 'An AEM page, an asset or a URL.');
+    assert.equal(field('linkText').description, 'The label of the button (the accessible name of an icon button).');
+    assert.equal(field('linkTitle').description, 'Optional tooltip (most buttons need none).');
     // tabs as in the spreadsheet: Content, Style, then Additional properties
     assert.deepEqual(fields.filter((entry) => entry.component === 'tab').map((entry) => entry.label), ['Content', 'Style']);
     assert.equal(fields[0].name, 'contentTab');
+  });
+
+  it('has the whole Additional properties tab, with Motion Speed and Animation Trigger after Animation type', () => {
+    const model = readJson('blocks/tcs-proxy/proxy-button/proxy-button.model.json');
+    const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
+    const shared = readJson('models/_additional-properties.json').fields.map((entry) => entry.name);
+    const order = fields.map((entry) => entry.name || entry['...']?.split('/').pop());
+    const start = order.indexOf('additional-properties');
+    const expected = [...shared];
+    expected.splice(shared.indexOf('classes_animation') + 1, 0, 'classes_motionSpeed', 'classes_animationTrigger');
+    // fails when the shared tab gains a field Proxy Button doesn't reference yet
+    assert.deepEqual(order.slice(start), expected);
+    const field = (name) => fields.find((entry) => entry.name === name);
+    const shownWithAnimation = { '!==': [{ var: 'classes_animation' }, 'animate-none'] };
+    assert.deepEqual(field('classes_motionSpeed').options.map((option) => option.value), ['', 'motion-fast', 'motion-slow']);
+    assert.equal(field('classes_motionSpeed').value, '');
+    assert.deepEqual(field('classes_motionSpeed').condition, shownWithAnimation);
+    assert.deepEqual(field('classes_animationTrigger').options.map((option) => option.value), ['', 'motion-on-load']);
+    assert.equal(field('classes_animationTrigger').value, '');
+    assert.deepEqual(field('classes_animationTrigger').condition, shownWithAnimation);
   });
 
   it('offers Proxy Button instead of CTA Button in governed containers', () => {
