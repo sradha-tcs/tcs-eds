@@ -86,6 +86,9 @@ async function applyChanges(event) {
           decorateRichtext(newSection);
           decorateSections(parentElement);
           decorateProxySections(parentElement);
+          // same page-level steps as decorateMain(): a re-rendered Columns Container or
+          // Gen Carousel section is wrapped in its synthetic block again (one slide per
+          // component for the Gen Carousel)
           buildColumnsSections(parentElement);
           buildGenCarouselSections(parentElement);
           decorateBlocks(parentElement);

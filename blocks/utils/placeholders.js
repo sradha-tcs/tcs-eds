@@ -2,6 +2,8 @@
  * UI labels for blocks. Callers get a lookup function:
  *   const t = await getPlaceholders();
  *   t('slideOf', '{n} of {total}', { n: 1, total: 3 }) // "1 of 3"
+ * Returns a FUNCTION, not a label object: gen-carousel.js calls t(...) and fails with
+ * "t is not a function" against the earlier object version.
  * TODO(localisation): the labels are English defaults until the site has authored
  * placeholders; load them here (one fetch, cached) and keep the same function (JS-11).
  */
