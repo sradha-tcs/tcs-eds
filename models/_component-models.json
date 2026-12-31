@@ -18,6 +18,6 @@
     "...": "../blocks/tcs-proxy/proxy-section/proxy-section.model.json#/models"
   },
   {
-    "...": "../blocks/**/_*.json#/models"
+    "...": "../blocks/*/*/_*.json#/models"
   }
 ]

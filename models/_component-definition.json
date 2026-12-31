@@ -35,7 +35,7 @@
       "id": "tcs-content",
       "components": [
         {
-          "...": "../blocks/tcs-content/**/_*.json#/definitions"
+          "...": "../blocks/tcs-content/*/_*.json#/definitions"
         }
       ]
     },
@@ -45,6 +45,27 @@
       "components": [
         {
           "...": "../blocks/tcs-structure/**/_*.json#/definitions"
+        }
+      ]
+    },
+    {
+      "title": "Custom Form Components",
+      "id": "custom-form-components",
+      "components": [
+        {
+          "...": "../blocks/tcs-content/form/components/range/_range.json#/definitions"
+        },
+        {
+          "...": "../blocks/tcs-content/form/components/date-range/_date-range.json#/definitions"
+        },
+        {
+          "...": "../blocks/tcs-content/form/components/score/_score.json#/definitions"
+        },
+        {
+          "...": "../blocks/tcs-content/form/components/saved-entries/_saved-entries.json#/definitions"
+        },
+        {
+          "...": "../blocks/tcs-content/form/components/contact-card/_contact-card.json#/definitions"
         }
       ]
     }

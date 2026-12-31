@@ -1,0 +1,67 @@
+{
+  "definitions": [
+    {
+      "title": "Date Range (Start / End)",
+      "id": "date-range",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/datepicker/v1/datepicker",
+            "template": {
+              "jcr:title": "Start date",
+              "fieldType": "date-input",
+              "fd:viewType": "date-range",
+              "dateRange": "start",
+              "enabled": true,
+              "visible": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "date-range",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../../models/form-common/_basic-input-placeholder-fields.json#/fields"
+        },
+        {
+          "component": "select",
+          "name": "dateRange",
+          "label": "Date range",
+          "valueType": "string",
+          "value": "start",
+          "description": "Start date: today or later. End date: after the nearest Start date above it in the same panel (else today or later).",
+          "options": [
+            {
+              "name": "Start date",
+              "value": "start"
+            },
+            {
+              "name": "End date",
+              "value": "end"
+            }
+          ]
+        },
+        {
+          "component": "tab",
+          "label": "Validation",
+          "name": "validation"
+        },
+        {
+          "...": "../../models/form-common/_date-validation-fields.json#/fields"
+        },
+        {
+          "...": "../../models/form-common/_help-container.json#/fields"
+        }
+      ]
+    }
+  ]
+}

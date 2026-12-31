@@ -1,0 +1,49 @@
+/* Score (with unit), a site component: the number on the left half, the unit on the right,
+   one line under both. */
+.form .score-wrapper .score-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-500);
+  align-items: end;
+}
+
+.form .score-wrapper .score-unit {
+  text-transform: uppercase;
+}
+
+.form.theme-tcs .score-wrapper .score-controls {
+  position: relative;
+}
+
+.form.theme-tcs .score-wrapper .score-unit {
+  appearance: none;
+  inline-size: 100%;
+  min-block-size: 1.375rem;
+  padding: 0 var(--space-800) var(--space-300) 0;
+  border: 0;
+  border-block-end: var(--form-tcs-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-body-3);
+  line-height: 1.375rem;
+  cursor: pointer;
+}
+
+.form.theme-tcs .score-wrapper .score-controls::after {
+  content: '';
+  position: absolute;
+  inset-block-end: var(--space-200);
+  inset-inline-end: 0;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: var(--color-icon-muted);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.form.theme-tcs .score-wrapper .score-unit:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--space-100);
+}

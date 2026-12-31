@@ -1,0 +1,62 @@
+{
+  "definitions": [
+    {
+      "title": "Score (with unit)",
+      "id": "score",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/numberinput/v1/numberinput",
+            "template": {
+              "jcr:title": "Score",
+              "fieldType": "number-input",
+              "fd:viewType": "score",
+              "scoreUnits": "CGPA, Percentage",
+              "enabled": true,
+              "visible": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "score",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../../models/form-common/_basic-input-placeholder-fields.json#/fields"
+        },
+        {
+          "component": "tab",
+          "label": "Units",
+          "name": "units"
+        },
+        {
+          "component": "text",
+          "name": "scoreUnits",
+          "label": "Units",
+          "valueType": "string",
+          "value": "CGPA, Percentage",
+          "description": "Comma separated. CGPA is checked from 0 to 10, Percentage from 0 to 100. The chosen unit is sent as {Name}Unit."
+        },
+        {
+          "component": "tab",
+          "label": "Validation",
+          "name": "validation"
+        },
+        {
+          "...": "../../models/form-common/_number-validation-fields.json#/fields"
+        },
+        {
+          "...": "../../models/form-common/_help-container.json#/fields"
+        }
+      ]
+    }
+  ]
+}

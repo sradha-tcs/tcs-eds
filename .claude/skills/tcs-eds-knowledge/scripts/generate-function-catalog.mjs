@@ -61,10 +61,18 @@ function revision(path) {
 
 /* ------------------------------------------------------------------ files */
 const isBuildTime = (file) => /\/tools\/|\/shared\/|^\.github\/|^\.husky\//.test(file);
+/*
+ * Vendored AEM Forms code (adobe-rnd/aem-boilerplate-forms, see blocks/tcs-content/form/README.md):
+ * updated from the boilerplate, not catalogued, the same files as .eslintignore. The site files
+ * of the form block (tcs-*.js and the four site components) are catalogued.
+ */
+const SITE_FORM_FILE = /^blocks\/tcs-content\/form\/(tcs-[^/]+\.js|components\/(date-range|score|saved-entries|contact-card)\/[^/]+\.js)$/;
+const isVendored = (file) => file.startsWith('blocks/tcs-content/form/') && !SITE_FORM_FILE.test(file);
 const runtimeFiles = [
   'scripts/aem.js', 'scripts/scripts.js', 'scripts/delayed.js',
   'scripts/editor-support.js', 'scripts/editor-support-rte.js',
-  ...walk(join(root, 'blocks')).map(rel).filter((file) => file.endsWith('.js') && !isBuildTime(file)).sort(),
+  ...walk(join(root, 'blocks')).map(rel)
+    .filter((file) => file.endsWith('.js') && !isBuildTime(file) && !isVendored(file)).sort(),
 ].filter((file) => existsSync(join(root, file)));
 const buildFiles = [
   ...walk(join(root, 'blocks')).map(rel).filter((file) => /\.(m?js)$/.test(file) && isBuildTime(file)).sort(),

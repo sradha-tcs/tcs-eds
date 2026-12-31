@@ -22,19 +22,22 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [form](#form) | TCS Content | `section`, `columns-container` | none | loadBlock() via BLOCK_PATHS `tcs-content/form` | not committed |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
+
+Groups with no components yet: Custom Form Components (`blocks/tcs-content/form/components`).
 
 ## column-break
 
@@ -83,7 +86,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `form` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -94,7 +97,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -167,6 +170,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## form
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Adaptive Form (`form`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/form/`; model file `blocks/tcs-content/form/_form.json` |
+| 5 | Static or dynamic | static presentation of an authored form (class 1, `repository-boundaries.md`); its submission is a browser POST to the authored Submit URL, decision AD-02 (Proposed) |
+| 6 | Business purpose | AEM Forms (Adaptive Form) authored in Universal Editor: the AEM Forms field components with rules and validation, in the TCS form design (Theme TCS, default). Site additions: Form Title / Heading, Form Description, Back button, Submit URL (POST `{ formTitle, data }`, `form:result` event), Show only if dropdown value equals, Button Link / style, Dropdown Alignment and the components Date Range, Score, Saved Entries and Contact Card (group Custom Form Components). Vendored from `adobe-rnd/aem-boilerplate-forms` `172a99f`; see `blocks/tcs-content/form/README.md`. |
+| 7 | Authoring properties | none (no dialog model) |
+| 8 | Default values | none |
+| 9 | Variations | none (no `classes` field) |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | filter `form`: `captcha`, `checkbox`, `checkbox-group`, `date-input`, `drop-down`, `email`, `file-input`, `form-accordion`, `form-button`, `form-fragment`, `form-image`, `form-modal`, `form-reset-button`, `form-submit-button`, `number-input`, `panel`, `password`, `plain-text`, `radio-group`, `rating`, `telephone-input`, `text-input`, `tnc`, `wizard`, `range`, `date-range`, `score`, `saved-entries`, `contact-card` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/form/form.js` imports `scripts/aem.js`, `blocks/tcs-content/form/components/repeat/repeat.js`, `blocks/tcs-content/form/constant.js`, `blocks/tcs-content/form/integrations/recaptcha.js`, `blocks/tcs-content/form/mappings.js`, `blocks/tcs-content/form/submit.js`, `blocks/tcs-content/form/transform.js`, `blocks/tcs-content/form/tcs-layout.js`, `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-buttons.js`, `blocks/tcs-content/form/tcs-submit.js`, `blocks/tcs-content/form/tcs-theme.js`, `blocks/tcs-content/form/tcs-utils.js`, `blocks/tcs-content/form/util.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/form/form.css`; global tokens: none; block-local custom properties: `--background-color-primary`, `--border-color`, `--label-color`, `--form-font-size-s`, `--form-label-color`, `--form-label-font-size`, `--form-title-font-weight`, `--button-primary-color`, `--button-primary-hover-color`, `--form-font-size-xs`, `--form-background-color`, `--form-padding`, `--form-width`, `--form-columns`, `--form-field-vert-gap`, `--form-field-horz-gap`, `--form-fieldset-border`, `--form-fieldset-marign`, `--form-error-color`, `--form-input-background-color`, `--form-input-border-size`, `--form-input-border-color`, `--form-input-padding`, `--form-input-font-size`, `--form-input-disable-color`, `--form-fieldset-legend-font-weight`, `--form-fieldset-legend-font-size`, `--form-fieldset-legend-color`, `--form-fieldset-legend-border`, `--form-fieldset-legend-padding`, `--form-label-font-weight`, `--form-field-gap`, `--form-paragraph-font-size`, `--form-paragraph-font-style`, `--form-paragraph-color`, `--form-paragraph-margin`, `--form-card-border-color`, `--form-card-border-radius`, `--form-card-padding`, `--form-card-background`, `--form-card-shadow`, `--form-card-transition`, `--form-card-hover-shadow`, `--form-card-selected-border-color`, `--form-card-selected-background`, `--form-card-selected-shadow`, `--form-upload-color`, `--form-upload-background-color`, `--form-upload-font-size`, `--form-button-color`, `--form-button-background-color`, `--form-button-border`, `--form-button-padding`, `--form-button-font-size`, `--form-button-background-hover-color`, `--form-submit-width`, `--button-secondary-color` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | same-site only: `fetch(path)` |
+| 16 | Responsive behaviour | media queries: `(width <= 768px)`, `(width >= 600px)`, `(width >= 1200px)`, `(width <= 599px)` |
+| 17 | Accessibility requirements | Labels, help text and errors linked by the forms runtime; the first invalid field gets the focus on submit; the outcome message is focused (role status / alert); the calendar is a keyboard dialog (arrows, Page Up / Down, Home / End, Escape); new-tab links are announced. axe-core 4.14.1 (WCAG 2.2 AA + best practice) on the three drafts at 375 and 1440px, empty and after a failed submit, the calendar open and the thank-you message: 0 violations (2026-12-31, local preview). The AEM Forms components themselves: no full WCAG review recorded. (JS sets: `aria-describedby`) |
+| 18 | Crawlability | The form definition is JSON in the delivered HTML (`<pre><code>`); the fields are rendered client-side. Forms are interactive, not indexable content. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | Needs the AEM Forms add-on on the author. The forms runtime's own messages are English. Saved Entries are sent only with a Submit URL. Pages with a form load the forms code: 37 files, 203 KB uncompressed on the main thread for the request draft (local preview, 2026-12-31; the worker's own requests not measured). Universal Editor support was checked by simulation in the local preview, not on the AEM author. |
+| 21 | Example usage | Add > Adaptive Form in a Section or Columns Container; set Form Title / Heading, Submit URL, Theme TCS; add the fields inside the form. Drafts: `drafts/form-aem-request.html`, `form-aem-partnerships.html`, `form-aem-internship.html`. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `columns-container`, `proxy-section` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()` (form.js, then `decorateSite`); the rules engine in a worker; theme CSS by `loadFormCustomStyles` |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock`, its own `decorate`; in the editor `scripts/form-editor-support.js` (loaded by `scripts/editor-support.js`) |
+| 27 | Utility dependencies | `createOptimizedPicture (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `getSubmitBaseUrl (blocks/tcs-content/form/constant.js)`, `SUBMISSION_SERVICE (blocks/tcs-content/form/constant.js)`, `SUPPORTED_SUBMISSION_ACTION_TYPES (blocks/tcs-content/form/constant.js)`, `GoogleReCaptcha (default) (blocks/tcs-content/form/integrations/recaptcha.js)`, `componentDecorator (default) (blocks/tcs-content/form/mappings.js)`, `handleSubmit (blocks/tcs-content/form/submit.js)`, `DocBasedFormToAF (default) (blocks/tcs-content/form/transform.js)`, `alignField (blocks/tcs-content/form/tcs-layout.js)`, `applyConditions (blocks/tcs-content/form/tcs-conditions.js)`, `styleButton (blocks/tcs-content/form/tcs-buttons.js)`, `useSubmitUrl (blocks/tcs-content/form/tcs-submit.js)`, `decorateTcsForm (blocks/tcs-content/form/tcs-theme.js)`, `announceNewTab (blocks/tcs-content/form/tcs-utils.js)`, `indexFields (blocks/tcs-content/form/tcs-utils.js)`, `loadPlaceholders (blocks/tcs-content/form/tcs-utils.js)`, `checkValidation (blocks/tcs-content/form/util.js)`, `createButton (blocks/tcs-content/form/util.js)`, `createDropdownUsingEnum (blocks/tcs-content/form/util.js)`, `createFieldWrapper (blocks/tcs-content/form/util.js)`, `createHelpText (blocks/tcs-content/form/util.js)`, `createLabel (blocks/tcs-content/form/util.js)`, `createRadioOrCheckboxUsingEnum (blocks/tcs-content/form/util.js)`, `extractIdFromUrl (blocks/tcs-content/form/util.js)`, `getHTMLRenderType (blocks/tcs-content/form/util.js)`, `getSitePageName (blocks/tcs-content/form/util.js)`, `setConstraints (blocks/tcs-content/form/util.js)`, `setPlaceholder (blocks/tcs-content/form/util.js)`, `stripTags (blocks/tcs-content/form/util.js)`, `createRadioOrCheckbox (blocks/tcs-content/form/util.js)`, `createInput (blocks/tcs-content/form/util.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## modal
 
@@ -347,7 +383,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `form` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -358,7 +394,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

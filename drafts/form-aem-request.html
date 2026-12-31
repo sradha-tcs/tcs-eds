@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- Draft for the local preview of the form block (AEM Forms, theme TCS). Made-up data only.
+     The form definition is inline (pre/code), as Universal Editor delivers it to form.js. -->
+<html lang="en">
+<head>
+<title>Request for services (draft)</title>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
+  move-to-http-header="true"
+>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script nonce="aem" src="/scripts/aem.js" type="module"></script>
+<script nonce="aem" src="/scripts/scripts.js" type="module"></script>
+<link rel="stylesheet" href="/styles/styles.css"/>
+</head>
+<body>
+<header></header>
+<main>
+<div>
+<div class="form">
+<div>
+<div>
+<pre><code>{
+  &quot;id&quot;: &quot;request-form&quot;,
+  &quot;fieldType&quot;: &quot;form&quot;,
+  &quot;title&quot;: &quot;Request for services&quot;,
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;properties&quot;: {
+    &quot;theme&quot;: &quot;tcs&quot;,
+    &quot;formHeading&quot;: &quot;Request for services&quot;,
+    &quot;formDescription&quot;: &quot;Tell us what you need and our team will get back to you.&quot;,
+    &quot;backButtonOption&quot;: &quot;disabled&quot;,
+    &quot;submitUrl&quot;: &quot;/drafts/form-submit&quot;
+  },
+  &quot;thankYouMsg&quot;: &quot;&lt;p&gt;Thank you. We have received your request and will be in touch soon.&lt;/p&gt;&quot;,
+  &quot;:itemsOrder&quot;: [
+    &quot;firstName&quot;,
+    &quot;lastName&quot;,
+    &quot;email&quot;,
+    &quot;organization&quot;,
+    &quot;region&quot;,
+    &quot;industry&quot;,
+    &quot;otherIndustries&quot;,
+    &quot;message&quot;,
+    &quot;consent&quot;,
+    &quot;privacy&quot;,
+    &quot;submit&quot;
+  ],
+  &quot;:items&quot;: {
+    &quot;firstName&quot;: {
+      &quot;id&quot;: &quot;firstName-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;firstName&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;First name&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;autoComplete&quot;: &quot;given-name&quot;
+    },
+    &quot;lastName&quot;: {
+      &quot;id&quot;: &quot;lastName-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;lastName&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Last name&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;autoComplete&quot;: &quot;family-name&quot;
+    },
+    &quot;email&quot;: {
+      &quot;id&quot;: &quot;email-id&quot;,
+      &quot;fieldType&quot;: &quot;email&quot;,
+      &quot;name&quot;: &quot;email&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Business email&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;autoComplete&quot;: &quot;email&quot;
+    },
+    &quot;organization&quot;: {
+      &quot;id&quot;: &quot;organization-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;organization&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Organization&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;autoComplete&quot;: &quot;organization&quot;
+    },
+    &quot;region&quot;: {
+      &quot;id&quot;: &quot;region-id&quot;,
+      &quot;fieldType&quot;: &quot;drop-down&quot;,
+      &quot;name&quot;: &quot;region&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Region&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;enum&quot;: [
+        &quot;Americas&quot;,
+        &quot;Europe&quot;,
+        &quot;Asia Pacific&quot;,
+        &quot;Middle East and Africa&quot;
+      ],
+      &quot;enumNames&quot;: [
+        &quot;Americas&quot;,
+        &quot;Europe&quot;,
+        &quot;Asia Pacific&quot;,
+        &quot;Middle East and Africa&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;required&quot;: true
+    },
+    &quot;industry&quot;: {
+      &quot;id&quot;: &quot;industry-id&quot;,
+      &quot;fieldType&quot;: &quot;drop-down&quot;,
+      &quot;name&quot;: &quot;industry&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Industry&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;enum&quot;: [
+        &quot;Banking&quot;,
+        &quot;Healthcare&quot;,
+        &quot;Manufacturing&quot;,
+        &quot;Retail&quot;,
+        &quot;Others&quot;
+      ],
+      &quot;enumNames&quot;: [
+        &quot;Banking&quot;,
+        &quot;Healthcare&quot;,
+        &quot;Manufacturing&quot;,
+        &quot;Retail&quot;,
+        &quot;Others&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;required&quot;: true
+    },
+    &quot;otherIndustries&quot;: {
+      &quot;id&quot;: &quot;otherIndustries-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;otherIndustries&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Other industries&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;,
+        &quot;dependsOn&quot;: &quot;Others&quot;
+      },
+      &quot;required&quot;: true
+    },
+    &quot;message&quot;: {
+      &quot;id&quot;: &quot;message-id&quot;,
+      &quot;fieldType&quot;: &quot;multiline-input&quot;,
+      &quot;name&quot;: &quot;message&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;How can we help you?&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;maxLength&quot;: 1500
+    },
+    &quot;consent&quot;: {
+      &quot;id&quot;: &quot;consent-id&quot;,
+      &quot;fieldType&quot;: &quot;checkbox&quot;,
+      &quot;name&quot;: &quot;consent&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;I agree to be contacted about my request.&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;enum&quot;: [
+        &quot;true&quot;,
+        &quot;false&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;privacy&quot;: {
+      &quot;id&quot;: &quot;privacy-id&quot;,
+      &quot;fieldType&quot;: &quot;plain-text&quot;,
+      &quot;name&quot;: &quot;privacy&quot;,
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;value&quot;: &quot;&lt;p&gt;By submitting this form you agree that Example Corp may process your details as described in our &lt;a href=\&quot;/en/privacy-notice\&quot;&gt;privacy notice&lt;/a&gt;. This draft uses made-up data only.&lt;/p&gt;&quot;,
+      &quot;richText&quot;: true
+    },
+    &quot;submit&quot;: {
+      &quot;id&quot;: &quot;submit-id&quot;,
+      &quot;fieldType&quot;: &quot;button&quot;,
+      &quot;name&quot;: &quot;submit&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Send&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;buttonType&quot;: &quot;submit&quot;
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer></footer>
+</body>
+</html>

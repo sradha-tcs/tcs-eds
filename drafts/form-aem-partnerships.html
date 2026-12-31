@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- Draft for the local preview of the form block (AEM Forms, theme TCS). Made-up data only.
+     The form definition is inline (pre/code), as Universal Editor delivers it to form.js. -->
+<html lang="en">
+<head>
+<title>Partnerships (draft)</title>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
+  move-to-http-header="true"
+>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script nonce="aem" src="/scripts/aem.js" type="module"></script>
+<script nonce="aem" src="/scripts/scripts.js" type="module"></script>
+<link rel="stylesheet" href="/styles/styles.css"/>
+</head>
+<body>
+<header></header>
+<main>
+<div>
+<div class="form">
+<div>
+<div>
+<pre><code>{
+  &quot;id&quot;: &quot;partnerships-form&quot;,
+  &quot;fieldType&quot;: &quot;form&quot;,
+  &quot;title&quot;: &quot;Partnerships&quot;,
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;properties&quot;: {
+    &quot;theme&quot;: &quot;tcs&quot;,
+    &quot;formHeading&quot;: &quot;Partnerships&quot;,
+    &quot;formDescription&quot;: &quot;Interested in partnering with us? Share a few details.&quot;,
+    &quot;backButtonOption&quot;: &quot;enabled&quot;,
+    &quot;backUrl&quot;: &quot;/en/&quot;,
+    &quot;submitUrl&quot;: &quot;/drafts/form-submit&quot;
+  },
+  &quot;thankYouMsg&quot;: &quot;&lt;p&gt;Thank you for your interest in partnering with us.&lt;/p&gt;&quot;,
+  &quot;:itemsOrder&quot;: [
+    &quot;fullName&quot;,
+    &quot;email&quot;,
+    &quot;company&quot;,
+    &quot;phone&quot;,
+    &quot;sector&quot;,
+    &quot;sectorOther&quot;,
+    &quot;proposal&quot;,
+    &quot;consent&quot;,
+    &quot;privacy&quot;,
+    &quot;submit&quot;
+  ],
+  &quot;:items&quot;: {
+    &quot;fullName&quot;: {
+      &quot;id&quot;: &quot;fullName-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;fullName&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Full name&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true
+    },
+    &quot;email&quot;: {
+      &quot;id&quot;: &quot;email-id&quot;,
+      &quot;fieldType&quot;: &quot;email&quot;,
+      &quot;name&quot;: &quot;email&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Email&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true
+    },
+    &quot;company&quot;: {
+      &quot;id&quot;: &quot;company-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;company&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Company&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;required&quot;: true
+    },
+    &quot;phone&quot;: {
+      &quot;id&quot;: &quot;phone-id&quot;,
+      &quot;fieldType&quot;: &quot;telephone-input&quot;,
+      &quot;name&quot;: &quot;phone&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Phone&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;description&quot;: &quot;Include the country code, e.g. +1 555 0100.&quot;
+    },
+    &quot;sector&quot;: {
+      &quot;id&quot;: &quot;sector-id&quot;,
+      &quot;fieldType&quot;: &quot;drop-down&quot;,
+      &quot;name&quot;: &quot;sector&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Sector&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;,
+        &quot;dropdownAlignment&quot;: &quot;left&quot;
+      },
+      &quot;enum&quot;: [
+        &quot;Technology&quot;,
+        &quot;Finance&quot;,
+        &quot;Public sector&quot;,
+        &quot;Other&quot;
+      ],
+      &quot;enumNames&quot;: [
+        &quot;Technology&quot;,
+        &quot;Finance&quot;,
+        &quot;Public sector&quot;,
+        &quot;Other&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;required&quot;: true
+    },
+    &quot;sectorOther&quot;: {
+      &quot;id&quot;: &quot;sectorOther-id&quot;,
+      &quot;fieldType&quot;: &quot;text-input&quot;,
+      &quot;name&quot;: &quot;sectorOther&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Please specify your sector&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;,
+        &quot;dependsOn&quot;: &quot;Other&quot;
+      },
+      &quot;required&quot;: true
+    },
+    &quot;proposal&quot;: {
+      &quot;id&quot;: &quot;proposal-id&quot;,
+      &quot;fieldType&quot;: &quot;multiline-input&quot;,
+      &quot;name&quot;: &quot;proposal&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Your proposal&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;maxLength&quot;: 150
+    },
+    &quot;consent&quot;: {
+      &quot;id&quot;: &quot;consent-id&quot;,
+      &quot;fieldType&quot;: &quot;checkbox&quot;,
+      &quot;name&quot;: &quot;consent&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;I agree to be contacted about my request.&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;enum&quot;: [
+        &quot;true&quot;,
+        &quot;false&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;privacy&quot;: {
+      &quot;id&quot;: &quot;privacy-id&quot;,
+      &quot;fieldType&quot;: &quot;plain-text&quot;,
+      &quot;name&quot;: &quot;privacy&quot;,
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;value&quot;: &quot;&lt;p&gt;By submitting this form you agree that Example Corp may process your details as described in our &lt;a href=\&quot;/en/privacy-notice\&quot;&gt;privacy notice&lt;/a&gt;. This draft uses made-up data only.&lt;/p&gt;&quot;,
+      &quot;richText&quot;: true
+    },
+    &quot;submit&quot;: {
+      &quot;id&quot;: &quot;submit-id&quot;,
+      &quot;fieldType&quot;: &quot;button&quot;,
+      &quot;name&quot;: &quot;submit&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Send&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;12&quot;
+      },
+      &quot;buttonType&quot;: &quot;submit&quot;
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer></footer>
+</body>
+</html>

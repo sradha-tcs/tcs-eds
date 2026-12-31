@@ -2,6 +2,29 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: AEM Forms block (verified on branch `feature/forms` from `tcs-eds` `658db23`, uncommitted)
+
+- **New block `form`** (`blocks/tcs-content/form`, Adaptive Form): vendored from
+  `adobe-rnd/aem-boilerplate-forms` `172a99f` with marked site changes, the TCS theme, site
+  modules `tcs-*.js` and the site components Date Range, Score, Saved Entries and Contact
+  Card. Catalog note added (`catalog-notes.json`); README `blocks/tcs-content/form/README.md`.
+- **Decision AD-02 (Proposed)** in `repository-boundaries.md`: the vendored runtime and the
+  browser POST to the authored Submit URL; `SKILL.md` points to it.
+- **Governance** (`component-governance.md`): TCS Content glob one level deep
+  (`../blocks/tcs-content/*/_*.json`); new group Custom Form Components; new container
+  `form`; `form` in the `section` and `columns-container` filters; models and filters
+  collected with `../blocks/*/*/_*.json`.
+- **Validator extension (agreed with the user):** the duplicate check of `model-validator.js`
+  also compares the forms view type `fd:viewType`. Adobe's Button, Image, Text and Modal
+  are titled Form Button, Form Image, Form Text and Form Modal (user's choice) so no two
+  entries share a title.
+- **Lint:** `xwalk/no-orphan-collapsible-fields` is off for Adobe's forms models
+  (`universal-editor.md` says how to check site models by hand).
+- **Function catalog:** `generate-function-catalog.mjs` leaves out the vendored forms
+  files (the same files as `.eslintignore`); the form's site files are catalogued.
+- **Universal Editor** (`universal-editor.md` section 2): `scripts/form-editor-support.js`
+  and the forms models.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

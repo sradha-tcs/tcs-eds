@@ -17,6 +17,20 @@ import {
 
 let promiseChanges$ = Promise.resolve();
 
+// Forms (blocks/tcs-content/form): updates of a form are applied by the forms editor support
+let formEditorSupport$;
+function formEditorSupport() {
+  formEditorSupport$ = formEditorSupport$ || import('./form-editor-support.js');
+  return formEditorSupport$;
+}
+
+// annotates the forms of a section or main that was rendered again
+async function instrumentForms(root) {
+  if (!root?.querySelector('form')) return;
+  const { instrumentFormsIn } = await formEditorSupport();
+  instrumentFormsIn(root);
+}
+
 async function applyChanges(event) {
   await promiseChanges$;
 
@@ -52,11 +66,14 @@ async function applyChanges(event) {
       newMain.style.display = null;
       // eslint-disable-next-line no-use-before-define
       attachEventListeners(newMain);
+      await instrumentForms(newMain);
       return true;
     }
 
     const block = element.parentElement?.closest('.block[data-aue-resource]') || element?.closest('.block[data-aue-resource]');
     if (block) {
+      // a form and its fields: left to the forms editor support (form-editor-support.js)
+      if (block.dataset.aueModel === 'form') return true;
       const blockResource = block.getAttribute('data-aue-resource');
       const newBlock = parsedUpdate.querySelector(`[data-aue-resource="${blockResource}"]`);
       if (newBlock) {
@@ -90,6 +107,7 @@ async function applyChanges(event) {
           await loadSections(parentElement);
           element.remove();
           newSection.style.display = null;
+          await instrumentForms(newSection);
         } else {
           element.replaceWith(...newElements);
           decorateButtons(parentElement);
@@ -118,6 +136,8 @@ function attachEventListeners(main) {
     const applied = await promiseChanges$;
     if (!applied) window.location.reload();
   }));
+  // forms: updates, selection and edit / preview mode of forms (form-editor-support.js)
+  formEditorSupport().then(({ attachEventListners }) => attachEventListners(main));
 }
 
 attachEventListeners(document.querySelector('main'));

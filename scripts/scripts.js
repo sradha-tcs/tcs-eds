@@ -28,6 +28,7 @@ const BLOCK_PATHS = {
   embed: 'tcs-containers/embed',
   modal: 'tcs-content/modal',
   separator: 'tcs-content/separator',
+  form: 'tcs-content/form',
 };
 
 /**

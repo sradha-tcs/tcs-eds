@@ -1,0 +1,365 @@
+# Form (AEM Forms)
+
+Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor. An **Adaptive Form**
+holds the AEM Forms field components (text, email, telephone, number, date, dropdown, checkbox,
+radio group, file, panels, repeatable panels, buttons) with rules and validation, in the site's
+form design (theme **TCS**, the default). Site additions add a title, description and Back
+button, a Submit URL, Show only if conditions, and four site components: Date Range, Score,
+Saved Entries and Contact Card.
+
+| Attribute | Value |
+| --------- | ----- |
+| Technical name | `form` (model `form`, definition "Adaptive Form", resource type `fd/franklin/components/form/v1/form`) |
+| Display name | Adaptive Form |
+| Block type | AEM Forms container. The form definition (fields, rules, properties) is JSON in the block (`<pre><code>`) or behind a link, rendered by `form.js`. Not a block table |
+| Group | TCS Content (`blocks/tcs-content/form`), loaded through `BLOCK_PATHS` (`form: 'tcs-content/form'`) |
+| Status | Branch `feature/forms`; decision AD-02 **Proposed** (`.claude/skills/tcs-eds-knowledge/references/repository-boundaries.md`) |
+| Parent / children | Parents: Section, Columns Container (filters `section`, `columns-container`). Children: the 29 components of filter `form` |
+| Source | Vendored from `adobe-rnd/aem-boilerplate-forms` commit `172a99f`, with the site changes listed under For Developers |
+| Owner / version / date | Not recorded / Not recorded / 31 December 2026 |
+
+## Overview
+
+- **Business purpose:** contact, enquiry, request-for-services and application forms authored in
+  Universal Editor with AEM Forms' components, rules and validation, with no developer work per form.
+- **User experience:** the fields in authored order with captions, required markers and errors
+  under each field. Send turns blue once every required field is filled in. A message replaces
+  the form after a successful send, or the browser goes to the Redirect URL.
+- **Data source:** authored content only (the form definition from AEM) and the locale's
+  placeholders sheet for UI text.
+- **When to use:** every form that collects input.
+- **When not to use:** content without input (cards, teasers), or search.
+
+## Visual Reference
+
+Design: Figma TCS Design System V2, Form (node `9068-14622`):
+<https://www.figma.com/design/SEMTwPjjpp6tDJihN9Majl/TCS-Design-System-V2?node-id=9068-14622>.
+
+No screenshots of the Universal Editor dialogs exist yet. They must be captured on the AEM
+author, which this work didn't touch.
+
+## For Content Authors
+
+1. **Add the form.** In Universal Editor select a Section (or a Columns Container) and choose
+   Add › **Adaptive Form**.
+2. **Set its properties:**
+   - **Form Title / Heading** and **Form Description**: shown centred above the fields.
+   - **Back button**: **Enabled** (the default) shows the blue Back pill; **Disabled** hides it.
+   - **Back: page without history**: shown while the Back button is enabled.
+   - **Submit URL**: where the data is sent. Ask the development team.
+   - **Theme**: TCS by default.
+3. **Add the fields** with Add inside the form, in the order visitors fill them in. Set each
+   field's **Name** (the data key, e.g. `firstName`, the same in every language), its **Title**
+   (the caption), **Required** and its validation.
+4. **Preview, then test:** an empty submit shows the errors; a complete form is sent and shows
+   the thank-you message.
+
+### Common field settings
+
+| Setting | Property | What it does | Use on this site |
+| ------- | -------- | ------------ | ---------------- |
+| Name | `name` | The key of the value in the sent `data` | Required: camelCase, unique in the form, the same in every language |
+| Bind reference | `dataRef` | Nests the value in the data and reads prefill data | Leave empty: forms send a flat `data` object |
+| Mark as Unbound Form Element | `unboundFormElement` | The field works, but its value isn't sent | Helper fields only (e.g. Confirm email) |
+| Show Component | `visible` | Off: hidden and not validated | Fields a rule shows later |
+| Enable Component | `enabled` | Off: greyed out, can't be changed | Values to show but not edit |
+| Show only if dropdown value equals | `dependsOn` | Site addition: the field shows only for a dropdown or radio value. While hidden it isn't required, checked or sent | Conditional fields (Other → Please specify) |
+| Help text (Help Content tab) | `description` | Text under the field, read with it (`aria-describedby`). An error replaces it while the field is invalid | Formats, examples, limits |
+| Short description (Help Content tab) | `tooltip` | The browser's hover tooltip only | Leave empty |
+
+**Form Specific Custom Functions Path** names a JavaScript file in the site's code whose
+exported functions the form's rules can call, e.g. `/blocks/tcs-content/form/functions-<name>.js`.
+That file replaces the shared `blocks/tcs-content/form/functions.js` for the form, so re-export
+the shared functions if you still need them (`export * from './functions.js';`).
+
+## Authorable Fields
+
+### Adaptive Form (`form`)
+
+| Field label | Property | Type | Default | Allowed values | Author guidance |
+| ----------- | -------- | ---- | ------- | -------------- | --------------- |
+| Form Title / Heading | `formHeading` | text | — | — | Shown above the form (TCS theme); also sent as `formTitle` |
+| Form Description | `formDescription` | text | — | — | One or two sentences under the title |
+| Back button | `backButtonOption` | select | `enabled` | Enabled (`enabled`), Disabled (`disabled`) | Back goes to the previous page |
+| Back: page without history | `backUrl` | text | — | a page path or URL | Used when there is no previous page. Empty: the site's home page. Shown unless the Back button is Disabled |
+| Submit URL | `submitUrl` | text | — | an https URL or a site path | POST of JSON `{ formTitle, data }`. Empty: the form's AEM submit action. Anything else is ignored |
+| Form Specific Custom Functions Path | `customFunctionsPath` | text | — | — | See above |
+| Theme | `theme` | select | `tcs` | TCS (`tcs`), Default (`""`), Dark (`dark`), Custom path… (`custom`) | TCS is the site design |
+| Form Specific styles path | `style` | text | — | — | Shown for Custom path |
+| Theme name | `themeName` | text | — | lowercase letters, digits, hyphens | Adds `theme-<name>`; shown for Custom path |
+
+Site additions to the field components:
+
+| Component | Field | Property | Values |
+| --------- | ----- | -------- | ------ |
+| Every field and Text | Show only if dropdown value equals | `dependsOn` | an option's text or value |
+| Button (Form Button) | Link | `buttonLink` | a page or URL |
+| Button | Open in a new tab | `buttonNewTab` | on / off |
+| Button | Button style | `buttonStyle` | Default, Primary, Secondary, Tertiary, Outline |
+| Dropdown | Alignment | `dropdownAlignment` | Left (default), Center, Right |
+
+Titles: Adobe's Button, Image, Text and Modal are titled **Form Button**, **Form Image**,
+**Form Text** and **Form Modal**, so they don't share a title with the site's own components.
+The accordion and modal models are `form-accordion` and `form-modal` for the same reason.
+
+## Variations
+
+### Theme TCS (default)
+
+`themes/tcs/tcs.css` (`.form.theme-tcs`) with `tcs-theme.js`. Values from the Figma Form frame:
+
+| Part | Desktop (1200px and up) | Tablet (600–1199px) / mobile (below 600px) |
+| ---- | ----------------------- | ------------------------------------------ |
+| Block | White with the blue and yellow glows (blurred) at the bottom; flush under the header; a form at the end of the page reaches the bottom of the window | Same |
+| Back | 50px pill, brand blue, 80px from the left, 37px from the top | 40px / 20px from the left |
+| Title | 846px wide, centred, 40 / 56px, upper case; 193px from the top | 32 / 45px, 190px from the top / 28 / 39px, 162px from the top |
+| Description | 18 / 25px | 16 / 22px / 14 / 20px |
+| Field | 88px high: the label inside the field (14 / 22px), the control 34px down, the 1px `#626262` line, a 12px row for help, error or counter; half width 413px, full width 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 600px |
+| Dropdown | The label as the first option, a chevron; the open list as Figma Select Region (customizable select, Chrome / Edge 135+; other browsers keep their own list) | Same |
+| Text area | One line, the counter (`0/150`) under the line | Same |
+| Consent / privacy text | 13px box; text at most 738px | Same |
+| Buttons | 50px pills with an arrow; Primary, Secondary, Tertiary, Outline; Disabled at 48% | Same |
+| Send | Grey until every required field is filled in, then brand blue | Same |
+
+### Site components (group Custom Form Components)
+
+| Component | Based on | Properties | Behaviour |
+| --------- | -------- | ---------- | --------- |
+| **Date Range** (`date-range`) | Date Input | Date range: Start / End | A Start date is today or later. An End date is after the nearest Start date above it in the same panel, else today or later. The calendar starts on the first allowed day. Earlier dates show `dateNotPast` / `dateAfterStart` |
+| **Score** (`score`) | Number Input | Units (`scoreUnits`, default `CGPA, Percentage`) | Number and unit side by side. CGPA 0–10, Percentage 0–100 (`fieldCgpa` / `fieldPercentage`). The unit is sent as `{Name}Unit` |
+| **Saved Entries** (`saved-entries`) | Panel | Save button label (`saveLabel`), Minimum entries (`minEntries`, default 1) | Save Details checks the panel's fields, saves them as a card (with a delete button) and empties them. Entries are sent as a list under the panel's Name. Fewer than the minimum blocks the send (`repeaterMinimum`) |
+| **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones | Shown while a dropdown or radio group has the value. Emails and phones become `mailto:` / `tel:` links. In Universal Editor it shows as "Contact Card: {Contact name}" with its own dialog |
+
+Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js`
+(`customComponents`) and the `form` filter (`_form.json`).
+
+### Show only if dropdown value equals
+
+The field shows only while a dropdown or radio group of the form has that value: the option's
+text or value, case-insensitive. While hidden, the field isn't required, checked or sent: the
+runtime's `visible` is false, its controls are disabled, and `tcs-submit.js` leaves its data
+out. Conditions chain: a hidden dropdown's value doesn't count.
+
+From 600px, a shown field placed right after its dropdown shares the dropdown's row. The
+dropdown narrows to the columns the field leaves, unless the field is full width. Below 600px
+they stack. In Universal Editor every field stays visible.
+
+### Default, Dark and Custom path
+
+The forms boilerplate's own looks (`form.css`, `themes/dark/dark.css`) or an authored
+stylesheet. Not the site design.
+
+## Complete Authoring Example
+
+"Request for services" (draft `drafts/form-aem-request.html`, made-up data):
+
+| Field | Component | Name | Settings |
+| ----- | --------- | ---- | -------- |
+| First name / Last name | Text Input ×2, Column Span 6 | `firstName`, `lastName` | Required |
+| Email / Organization | Email Input, Text Input, Column Span 6 | `email`, `organization` | Required |
+| Region / Industry | Dropdown, Column Span 6 | `region`, `industry` | Required, options |
+| Other industries | Text Input, Column Span 6 | `otherIndustries` | Show only if `Others` |
+| How can we help you? | Text Area | `message` | Required, maximum 1500 characters |
+| Consent | Check Box | `consent` | Required |
+| Privacy notice | Form Text | — | Link to the privacy notice |
+| Send | Submit Button | — | — |
+
+Form properties: Form Title / Heading, Submit URL, Theme TCS. The other drafts are
+`drafts/form-aem-partnerships.html` (Sector Other → "Please specify your sector") and
+`drafts/form-aem-internship.html` (Date Range, Score, Saved Entries with a minimum,
+Contact Cards by region, Back button).
+
+## Content and Asset Guidelines
+
+- Field Names: letters and digits, camelCase, unique in the form and the same in every
+  language (the receiver reads them).
+- Every field has a visible Title; mark required fields with Required (the asterisk is added).
+- Consent and privacy texts are approved for each language.
+
+## Accessibility
+
+- Every field has its label, and its help text or error is linked to it. On submit, the first
+  invalid field gets the focus.
+- The outcome message gets the focus: role `status` on success, `alert` on failure.
+- The calendar is a dialog: arrows, Page Up / Page Down, Home / End, Escape (focus returns to
+  its button). Unavailable days are announced.
+- Links that open a new tab are announced. Saved Entries announce saves and deletions.
+- Colours: the field line and chevron `#626262` (about 5.9:1 on white); the error text
+  `#a32121` (7.5:1). Focus rings on every control. No transitions with reduced motion.
+- axe-core 4.14.1 (WCAG 2.2 AA and best practice), 31 December 2026, local preview: the three
+  drafts at 375 and 1440px, before and after a failed submit, with the calendar open, and on
+  the thank-you message. Result: 0 violations.
+- A full WCAG review of every AEM Forms component: Not recorded.
+
+## Data Layer and Analytics
+
+A form sent to its Submit URL fires a bubbling `form:result` event:
+`detail` is `{ ok: true }` or `{ ok: false, reason }` (e.g. `http-500`, `network`). The site has
+no data layer, so nothing records the event yet (the user's choice, "Event only"). Field values
+never reach the event, a data layer or the console.
+
+## Personalization
+
+None; the authored form renders.
+
+## Responsive Behavior
+
+Mobile first, with `37.5rem` (600px) and `75rem` (1200px) range queries:
+
+- Below 600px: one column, rows 24px apart.
+- From 600px: the 12-column grid with each field's Column Span.
+- From 1200px: rows 12px apart; the content is 846px wide, centred.
+
+Checked in the local preview at 375, 599, 600, 768, 1199, 1200 and 1440px: no horizontal
+scrolling at any width.
+
+## For Developers
+
+- **Vendored code:** `blocks/tcs-content/form` (form.js, components, models, rules, runtime)
+  and `scripts/form-editor-support.js` / `.css` come from `adobe-rnd/aem-boilerplate-forms`
+  `172a99f`. Update them from the boilerplate, not by hand. Lint (`.eslintignore`,
+  `.stylelintignore`) and the function catalog leave them out. Every local edit is marked
+  `// site change:` or `// site addition:`:
+  - Paths: `blocks/form` → `blocks/tcs-content/form` (form.js, mappings.js, rules,
+    components/modal, scripts/form-editor-support.js).
+  - `mappings.js`: `customComponents` adds the four site components.
+  - `form.js`: `decorateSite` / `decorateSiteFields` after rendering (button styles and
+    links, dropdown alignment, new-tab notes, conditions, the TCS header, the Submit URL).
+  - `rules/index.js`: `getFormModel(formId)`.
+  - Models: `dependsOn` in the Basic fields and Text; the Button and Dropdown fields; the
+    titles and the model ids `form-accordion` / `form-modal`.
+- **Site files (linted, unit tested):**
+  - `_form.json`: the form model and filter.
+  - `tcs-utils.js`: placeholders with English fallbacks, `isSafeUrl`, `toPublishedPath`,
+    field index, live region.
+  - `tcs-submit.js`: Submit URL: validation, `{ formTitle, data }` POST, `form:result`.
+  - `tcs-conditions.js`: Show only if.
+  - `tcs-buttons.js`, `tcs-layout.js`: Button Link / style; Dropdown Alignment.
+  - `tcs-theme.js`, `tcs-calendar.js`: the header, labels in fields, counters, Send state; the
+    calendar.
+  - `tcs-dates.js`, `tcs-score.js`, `tcs-entries.js`: the component rules.
+  - `themes/tcs/tcs.css`, `components/{date-range,score,saved-entries,contact-card}/`,
+    `icons/trash.svg`.
+- **Universal Editor (`scripts/form-editor-support.js`, site changes):**
+  - `SITE_MODEL_IDS` and `SITE_TEXT_COMPONENTS` (the Contact Card dialog).
+  - Off-page rendering: an updated form or panel is rendered and annotated off the page,
+    then swapped in at once (`renderOffPage`, `applyChanges`), so the content tree never sees
+    a form without its fields.
+  - `renderAgain`: a failed update renders the form again from its model.
+  - `healForms`: once changes settle, fields that lost their annotations are annotated again.
+  - The TCS decoration runs after every update.
+  - `scripts/editor-support.js` leaves updates of a form (`data-aue-model="form"`) to it,
+    loads it (`attachEventListners(main)`), and after a section or main renders again calls
+    `instrumentFormsIn`.
+- **Registration:** `models/_component-definition.json` (TCS Content glob one level deep,
+  group Custom Form Components), `_component-models.json` / `_component-filters.json` globs
+  `../blocks/*/*/_*.json`, `form` in the `section` and `columns-container` filters,
+  `component-governance.json` (group, container `form`). `model-validator.js` compares
+  `fd:viewType` in its duplicate check.
+- **Lint config:** the forms components' cell limits in `.eslintrc.js`;
+  `xwalk/no-orphan-collapsible-fields` is off. Adobe's forms models need `hideTitle` and
+  similar names, and the rule has no per-model option.
+- **AEM author:** needs the AEM Forms add-on (`fd/franklin/components/form/v1/form`,
+  `core/fd/components/form/*`). Not checked on the author in this work.
+
+```text
+blocks/tcs-content/form/
+├── README.md, _form.json
+├── form.js, form.css, mappings.js, submit.js, transform.js, util.js, constant.js, functions.js  (vendored)
+├── components/  (vendored + date-range, score, saved-entries, contact-card)
+├── models/, rules/, rules-doc/, integrations/  (vendored)
+├── themes/  (vendored + tcs/)
+└── tcs-buttons.js, tcs-calendar.js, tcs-conditions.js, tcs-dates.js, tcs-entries.js,
+    tcs-layout.js, tcs-score.js, tcs-submit.js, tcs-theme.js, tcs-utils.js  (site)
+```
+
+Unit tests: `test/blocks/tcs-content/form/*.test.mjs` (the repository's test layout, not the
+prompt's `test/form`). Run them with `node --test test/`.
+
+## Extending the Block
+
+- New field components: the boilerplate's scaffolder in its own repository
+  (`npm run create:custom-component`), copied to `components/`, then registered in
+  `mappings.js`, `_form.json`, `models/_component-definition.json` and
+  `component-governance.json`.
+- Custom rule functions: `functions.js`, or a form's Custom Functions Path.
+
+## For Site Administrators
+
+- The AEM Forms add-on must stay enabled on the author.
+- Placeholders: the site additions read `/<locale>/placeholders.json` (columns Key and Text)
+  and fall back to English. Keys: `back`, `charactersLeft`, `chooseDate`, `clearDate`,
+  `contactDetails`, `dateAfterStart`, `dateNotPast`, `dateUnavailable`, `deleteEntry`,
+  `entryDeleted`, `entrySaved`, `fieldCgpa`, `fieldPercentage`, `formUnit`, `nextMonth`,
+  `opensInNewTab`, `previousMonth`, `repeaterMinimum`, `saveDetails`, `savedEntries`,
+  `startDate`, `submitError`, `today`, `yes`. The forms runtime's own messages (required
+  field, invalid value) stay English.
+
+## For Architects
+
+Decision AD-02 (Proposed) in `.claude/skills/tcs-eds-knowledge/references/repository-boundaries.md`:
+
+- AEM Forms is the form solution.
+- The vendored runtime is an exception to "no new runtime dependencies": it loads only on
+  pages with a form, and the rules engine runs in a worker.
+- Submissions go from the browser to the authored Submit URL. There are no secrets and no AEM
+  host in code.
+
+## For QA and Support Teams
+
+| ID | Scenario | Steps | Expected | Result (local preview, 31 Dec 2026) |
+| -- | -------- | ----- | -------- | ----------------------------------- |
+| FORM-QA-01 | Required fields | Submit an empty form | Errors under the required fields, the first one focused, nothing sent | Pass (request: 8 errors, focus on First name, 0 POSTs) |
+| FORM-QA-02 | Submit URL | Fill in, submit | One POST of `{ formTitle, data }`, the thank-you message focused, `form:result { ok: true }` | Pass |
+| FORM-QA-03 | Failure | Endpoint answers 500 | The error message, values kept, `form:result { ok: false, reason: 'http-500' }` | Pass |
+| FORM-QA-04 | TCS theme | 375 / 768 / 1440px (and 599, 600, 1199, 1200) | Underlined 88px fields, rows 24 / 24 / 12px, pills, 846px content | Pass; compared by eye with the Figma frame |
+| FORM-QA-05 | Universal Editor | Add, edit, move fields | Fields stay annotated in the content tree; Accordion and Modal keep their dialogs | Simulated only (edit, update, failed update, preview); NOT RUN on the AEM author |
+| FORM-QA-06 | Show only if | Choose / unchoose the value | The field shows / hides; hidden values not sent | Pass |
+| FORM-QA-07 | Date Range, Score | Past start, end before start, CGPA 11 | The messages; the calendar limits | Pass |
+| FORM-QA-08 | Saved Entries minimum | Submit with no entry, then save one | "Save at least 1 entries." and nothing sent; then the entry sent as a list | Pass |
+
+## Troubleshooting
+
+| Symptom | Cause | Check | Fix |
+| ------- | ----- | ----- | --- |
+| Adaptive Form missing in Add | The AEM Forms add-on is off, or the container's filter lacks `form` | The author's components; `component-filters.json` | Enable the add-on; `npm run build:json` |
+| Nothing sent on submit | No Submit URL (and no AEM submit action), or a Submit URL that isn't https or a site path | The form's properties | Set a valid Submit URL |
+| The default look instead of the TCS design | Theme other than TCS | The form's Theme | Set Theme TCS |
+| A 404 for `placeholders.json` in the console | The locale has no placeholders sheet | The network panel | Harmless: the English fallbacks apply. Add the sheet to translate |
+| Fields missing below Adaptive Form in the content tree | An update lost the annotations | The browser console | `healForms` repairs them once changes settle; refresh the editor if it persists |
+
+## Performance Considerations
+
+The forms code loads only on pages with a form, with the section that holds it. The rules
+engine runs in a worker. The request draft loads 37 forms files, 203 KB uncompressed on the
+main thread; the worker's own requests weren't measured. PageSpeed score of a form page: Not
+recorded (the branch isn't pushed).
+
+## Security and Privacy
+
+- The Submit URL must be a site path or an https endpoint; anything else is ignored.
+- Link fields accept https, http, mailto, tel and site paths only (`isSafeUrl`).
+- The data goes from the visitor's browser to the Submit URL.
+- No field values in events, the console or a data layer.
+- No secrets, AEM hosts or environment ids in code.
+
+## Known Limitations
+
+- Saved Entries are sent only with a Submit URL. The AEM submit action sends the panel's
+  fields. Their cards show the values as typed (a dropdown shows its option's label).
+- The forms runtime's messages are English.
+- Universal Editor support is checked only by simulation in the local preview.
+
+## Related Documentation
+
+- Design: [Figma TCS Design System V2, Form (9068-14622)](https://www.figma.com/design/SEMTwPjjpp6tDJihN9Majl/TCS-Design-System-V2?node-id=9068-14622).
+- [AEM Forms for Edge Delivery Services in Universal Editor](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/wysiwyg-authoring/authoring)
+  and `adobe-rnd/aem-boilerplate-forms`.
+- Knowledge base: `.claude/skills/tcs-eds-knowledge/references/component-catalog.md` (form),
+  `component-governance.md`, `universal-editor.md`.
+
+## Change History
+
+| Version | Change | Source | Date |
+| ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | AEM Forms block added under `blocks/tcs-content/form` from `adobe-rnd/aem-boilerplate-forms` `172a99f`, with the TCS theme (Figma 9068-14622), the form properties (title, description, Back button, Submit URL), Show only if, Button Link / style, Dropdown Alignment, the site components Date Range, Score, Saved Entries and Contact Card, and Universal Editor support; offered in Sections and Columns Containers. Decision AD-02 (Proposed) | User request (prompt "build the Adaptive Forms block from scratch") | 31 December 2026 |

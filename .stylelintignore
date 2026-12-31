@@ -1,0 +1,12 @@
+# AEM Forms styles vendored from adobe-rnd/aem-boilerplate-forms (172a99f): updated from the
+# boilerplate, not linted here. The TCS theme and the site components stay linted (the ! lines).
+blocks/tcs-content/form/*
+!blocks/tcs-content/form/themes
+blocks/tcs-content/form/themes/*
+!blocks/tcs-content/form/themes/tcs
+!blocks/tcs-content/form/components
+blocks/tcs-content/form/components/*
+!blocks/tcs-content/form/components/date-range
+!blocks/tcs-content/form/components/score
+!blocks/tcs-content/form/components/saved-entries
+!blocks/tcs-content/form/components/contact-card

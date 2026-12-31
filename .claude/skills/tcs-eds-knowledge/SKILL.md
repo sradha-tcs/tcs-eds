@@ -13,7 +13,7 @@ was verified against and marks what couldn't be verified as **NOT VERIFIED**.
   `.claude/skills/aem-eds-coding-standards/`. Load that Skill first.
 - **Architecture decisions:** recorded in `references/repository-boundaries.md` (AD-01:
   static code in `tcs-eds`, dynamic code in `tcs-edge-function`, public content in the
-  initial HTML).
+  initial HTML; AD-02, Proposed: the vendored AEM Forms block and its browser submission).
 - **This Skill:** the procedures, inventory, checklists and onboarding.
 - **Accessibility:** WCAG 2.2 AA for all code, including HTML generated at the edge.
 

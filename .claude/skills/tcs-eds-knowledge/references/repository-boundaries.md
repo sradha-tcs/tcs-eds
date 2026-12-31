@@ -90,3 +90,31 @@ a separate change and needs approval.
 | `fetch()` to third-party APIs for public business content | HTML that duplicates a block's presentation logic (classes for layout, inline styles) |
 | Edge Function code (`fastly:*` imports) | secrets in code or in `fastly.toml` beyond local test values |
 | private data embedded in pages | personal data in shared-cached responses or logs |
+
+## 5. Decision AD-02: AEM Forms block (Proposed)
+
+- **Status: Proposed** (2026-12-31, branch `feature/forms`; the user's request "create the form
+  block under the blocks/tcs-content" with the prompt "build the Adaptive Forms (AEM Forms)
+  block from scratch"). Not approved yet: it becomes Accepted only when the user approves it.
+- **Decision:**
+  - Forms are authored with AEM Forms for Edge Delivery Services (Adaptive Form,
+    `blocks/tcs-content/form`), the user confirmed the AEM Forms licence.
+  - The AEM Forms runtime (form.js, components, models, the rules engine in `rules/`) is
+    vendored from `adobe-rnd/aem-boilerplate-forms` `172a99f`. That is an exception to "no new
+    runtime dependencies": it loads only on pages with a form, and the rules engine runs in a
+    worker. The vendored files are updated from the boilerplate, not edited by hand, except
+    for edits marked `// site change:` / `// site addition:`. Lint and the function catalog
+    leave them out.
+  - A form with a **Submit URL** sends its data from the visitor's browser as a POST of JSON
+    `{ formTitle, data }` (`tcs-submit.js`). This is a user-initiated submission to an
+    authored endpoint (a site path or https only), not an upstream API call for public
+    content, so it stays in `tcs-eds`. There are no secrets, no AEM publish host and no
+    endpoint in code. Validation or enrichment that needs a secret belongs to an Edge
+    Function or the receiving service.
+  - The outcome is announced as a bubbling `form:result` event (`{ ok }` / `{ ok, reason }`).
+    The site has no data layer, so nothing records it yet (user: "Event only"). Field
+    values never reach the console or a data layer.
+- **Rules it touches:** `ARCH-01` (fields are rendered client-side from the form JSON in the
+  page; forms aren't indexable content), `SEC-05` (the Submit URL and link checks,
+  `isSafeUrl`), `SEC-09` (no field values logged), `CORE-13` (no secrets).
+- **Details:** `blocks/tcs-content/form/README.md`.

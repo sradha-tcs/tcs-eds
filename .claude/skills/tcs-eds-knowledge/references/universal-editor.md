@@ -44,6 +44,8 @@ Verified examples from the author content (read-only, 2026-12-27):
 | `component-*.json` | generated | **never** by hand; `npm run build:json` |
 | `blocks/tcs-proxy/shared/component-governance.json` | insert allowlist | with approval (`component-governance.md`) |
 | `xwalk.json` | `multi-field.enabled: true` | rarely |
+| `blocks/tcs-content/form/models/**`, `components/*/_*.json` | AEM Forms field models (vendored, `form-accordion` / `form-modal` renamed) and the four site components | vendored: only `// site change` edits; site components: yes |
+| `scripts/form-editor-support.js` / `.css` | Universal Editor support for forms (vendored + site changes: off-page render and swap, `instrumentFormsIn`, `healForms`, `renderAgain`); loaded by `scripts/editor-support.js`, which leaves form updates (`data-aue-model="form"`) to it | only marked site changes (`blocks/tcs-content/form/README.md`) |
 
 ## 3. Field types used and supported
 
@@ -64,6 +66,14 @@ using orphan collapsible field names". So name a stand-alone text field `badgeLa
 not `badgeText`, unless a `badge` field exists. Verified in the knowledge-base validation,
 scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 `backgroundImageDescription`, not `backgroundImageAlt`, for its separate text cell.
+
+**On branch `feature/forms` the orphan rule is off** (`.eslintrc.js`,
+`'xwalk/no-orphan-collapsible-fields': 'off'`). Adobe's AEM Forms models need these names
+(`hideTitle` 23 times, `dragDropText`, `buttonText`, `altText`: 26 hits, all in forms
+models, checked 2026-12-31), and the rule has no per-model option. `npm run lint` no longer
+catches an orphan name in a site model, so check new field names by hand, or run
+`npx eslint --rule '{"xwalk/no-orphan-collapsible-fields":"error"}' component-models.json`
+and confirm every hit is a forms model.
 
 | Need | Control | Example in repo |
 |---|---|---|

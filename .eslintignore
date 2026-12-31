@@ -1,3 +1,15 @@
 helix-importer-ui
 dompurify.min.js
 *.min.js
+# AEM Forms code vendored from adobe-rnd/aem-boilerplate-forms (172a99f): updated from the
+# boilerplate, not linted here. The site files of the form block stay linted (the ! lines).
+blocks/tcs-content/form/*
+!blocks/tcs-content/form/_form.json
+!blocks/tcs-content/form/tcs-*.js
+!blocks/tcs-content/form/components
+blocks/tcs-content/form/components/*
+!blocks/tcs-content/form/components/date-range
+!blocks/tcs-content/form/components/score
+!blocks/tcs-content/form/components/saved-entries
+!blocks/tcs-content/form/components/contact-card
+scripts/form-editor-support.js

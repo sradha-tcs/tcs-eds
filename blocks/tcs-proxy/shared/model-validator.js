@@ -423,10 +423,12 @@ export function checkGovernance(report, {
     report.check(`${label} Adobe "${ootb}" is offered only as "${proxy}" (TCS Proxy)`, group && group.id === 'tcs-proxy' && entry && entry.definitionMap[ootb] === proxy, group ? group.id : 'not registered');
   });
 
-  // one entry per component
-  const signatures = definitions.map((definition) => JSON.stringify([pageOf(definition).resourceType, pageOf(definition).template?.name || null, pageOf(definition).template?.model || null]));
+  // one entry per component. AEM Forms components share a resource type and are told apart
+  // by their view type (template "fd:viewType", e.g. panel, accordion, wizard, modal), so it
+  // is part of the signature (agreed with the user, 2026-12-31, feature/forms)
+  const signatures = definitions.map((definition) => JSON.stringify([pageOf(definition).resourceType, pageOf(definition).template?.name || null, pageOf(definition).template?.model || null, pageOf(definition).template?.['fd:viewType'] || null]));
   const duplicates = definitions.filter((definition, index) => signatures.indexOf(signatures[index]) !== index).map((definition) => definition.id);
-  report.check(`${label} no two entries insert the same component (resource type, block name, model)`, !duplicates.length, duplicates.join(', '));
+  report.check(`${label} no two entries insert the same component (resource type, block name, model, forms view type)`, !duplicates.length, duplicates.join(', '));
   const titles = definitions.map((definition) => (definition.title || '').toLowerCase().replace(/^(tcs|proxy)\s+/, ''));
   const sameTitles = definitions.filter((definition, index) => titles.indexOf(titles[index]) !== index).map((definition) => definition.title);
   report.check(`${label} no two entries share a title (e.g. "Button" and "Proxy Button")`, !sameTitles.length, sameTitles.join(', '));

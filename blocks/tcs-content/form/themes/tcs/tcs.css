@@ -1,0 +1,822 @@
+/*
+ * Form block, theme TCS (site file): the site's form design, Figma TCS Design System V2,
+ * Form (node 9068-14622; desktop 1440px). Scoped to .form.theme-tcs, loaded by form.js when
+ * the form's Theme is TCS (the default). Works with tcs-theme.js (header, label as the first
+ * option, counters, calendar, Send grey until complete).
+ *
+ * Devices: mobile 0-599px (base), tablet 600-1199px (width >= 37.5rem), desktop 1200px and
+ * above (width >= 75rem). Values are rem (1rem = 16px).
+ */
+
+/* ---------------------------------------------------------------- tokens */
+
+.form.theme-tcs {
+  /* no semantic token exists for these Figma Form values (block scoped, source noted) */
+  --form-tcs-error: #a32121; /* Figma Form error text, 7.5:1 on white */
+  --form-tcs-list-border: #b2b2b2; /* Figma Select Region border and dividers */
+  --form-tcs-glow-blur: 6.25rem; /* 100px, Figma bg blur */
+  --form-tcs-row-gap: var(--space-600); /* 24px rows, mobile and tablet */
+  --form-tcs-column-gap: var(--space-500); /* 20px */
+  --form-tcs-field-height: 5.5rem; /* 88px */
+  --form-tcs-line: var(--border-width-100) solid var(--color-border-strong); /* 1px #626262 */
+  --form-tcs-label-size: var(--font-size-body-3); /* 14px */
+  --form-tcs-label-line: 1.375rem; /* 22px */
+  --form-tcs-note-size: 0.625rem; /* 10px counter, error, help */
+  --form-tcs-note-line: 0.75rem; /* 12px */
+  --form-tcs-pill-height: 3.125rem; /* 50px */
+  --form-tcs-content-width: 52.875rem; /* 846px */
+  --form-tcs-text-width: 46.125rem; /* 738px privacy text */
+  --form-tcs-checkbox: 0.8125rem; /* 13px */
+
+  /* the forms block's own variables, mapped to the site tokens */
+  --form-columns: 12;
+  --form-error-color: var(--form-tcs-error);
+  --form-invalid-border-color: var(--form-tcs-error);
+  --form-label-color: var(--color-text-primary);
+  --form-paragraph-color: var(--color-text-primary);
+  --form-background-color: var(--color-surface-panel);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10.125rem var(--space-500) 5.4375rem; /* title 162px from the top, 87px below Send */
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+/* the blue and yellow glows at the bottom (Figma bg: 30%, blurred) */
+.form.theme-tcs::before,
+.form.theme-tcs::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block-end: -12rem;
+  inline-size: 50%;
+  block-size: 32rem;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(var(--form-tcs-glow-blur));
+  pointer-events: none;
+}
+
+.form.theme-tcs::before {
+  inset-inline-start: -10%;
+  background-color: var(--color-blue-600);
+}
+
+.form.theme-tcs::after {
+  inset-inline-end: -10%;
+  background-color: var(--color-yellow-500);
+}
+
+.form.theme-tcs > div > div {
+  max-inline-size: var(--form-tcs-content-width);
+  margin-inline: auto;
+}
+
+/* the forms block's card frame around the form is not part of the TCS design */
+main .form-wrapper:has(> .form.theme-tcs) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/*
+ * The TCS form is a page band (Figma: Back 40px under the header, glows to the edges):
+ * no forms-block side padding on its section, flush under the header and above the footer.
+ */
+main > .section.form-container:has(.form.theme-tcs) {
+  padding-inline: 0;
+}
+
+main > .section.form-container:first-child:has(.form.theme-tcs) {
+  margin-block-start: 0;
+}
+
+main > .section.form-container:last-child:has(.form.theme-tcs) {
+  margin-block-end: 0;
+}
+
+/* a form at the end of the page reaches the bottom of the window (its glows fill it) */
+body:has(main > .section:last-child .form.theme-tcs) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+body:has(main > .section:last-child .form.theme-tcs) main,
+main > .section:last-child:has(.form.theme-tcs),
+main > .section:last-child .form-wrapper:has(.form.theme-tcs),
+main > .section:last-child .form.theme-tcs {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.form.theme-tcs .form-tcs-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin-block-end: var(--space-600);
+  text-align: center;
+}
+
+.form.theme-tcs .form-back {
+  position: absolute;
+  inset-block-start: 2.3125rem; /* 37px */
+  inset-inline-start: var(--space-500);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-gap);
+  min-block-size: var(--form-tcs-pill-height);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  border: var(--button-border-width) solid var(--color-action-primary);
+  border-radius: var(--button-radius);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  text-decoration: none;
+}
+
+.form.theme-tcs .form-back:hover {
+  border-color: var(--color-action-hover);
+  background-color: var(--color-action-hover);
+}
+
+.form.theme-tcs .form-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-scale-7); /* 28px */
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3929; /* 39px */
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.form.theme-tcs .form-description {
+  margin: 0;
+  color: var(--color-text-section-supporting);
+  font-size: var(--font-size-body-3); /* 14px */
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4286; /* 20px */
+}
+
+/* ---------------------------------------------------------------- grid */
+
+main .form.theme-tcs form {
+  display: grid;
+  grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
+  gap: var(--form-tcs-row-gap) var(--form-tcs-column-gap);
+}
+
+main .form.theme-tcs form .panel-wrapper:not(.saved-entries-panel) {
+  display: grid;
+  grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
+  gap: var(--form-tcs-row-gap) var(--form-tcs-column-gap);
+  padding: 0;
+}
+
+/* mobile: one column; the authored Column Span applies from 600px */
+main .form.theme-tcs form .field-wrapper[data-id] {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+main .form.theme-tcs form .col-1 { --form-span: 1; }
+main .form.theme-tcs form .col-2 { --form-span: 2; }
+main .form.theme-tcs form .col-3 { --form-span: 3; }
+main .form.theme-tcs form .col-4 { --form-span: 4; }
+main .form.theme-tcs form .col-5 { --form-span: 5; }
+main .form.theme-tcs form .col-6 { --form-span: 6; }
+main .form.theme-tcs form .col-7 { --form-span: 7; }
+main .form.theme-tcs form .col-8 { --form-span: 8; }
+main .form.theme-tcs form .col-9 { --form-span: 9; }
+main .form.theme-tcs form .col-10 { --form-span: 10; }
+main .form.theme-tcs form .col-11 { --form-span: 11; }
+main .form.theme-tcs form .col-12 { --form-span: 12; }
+
+/* ---------------------------------------------------------------- fields */
+
+main .form.theme-tcs .field-wrapper:is(.text-wrapper, .email-wrapper, .telephone-wrapper,
+  .number-wrapper, .date-wrapper, .multiline-wrapper, .drop-down-wrapper, .password-wrapper) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-block-size: var(--form-tcs-field-height);
+
+  /* the control starts 34px down (88px field: 34 + 42 control + 12), so help text or an error
+     below it never moves it up and fields in one row stay aligned */
+  padding-block: 2.125rem var(--space-300);
+}
+
+main .form.theme-tcs .field-label {
+  color: var(--color-text-primary);
+  font-size: var(--form-tcs-label-size);
+  font-weight: var(--form-font-weight);
+  line-height: var(--form-tcs-label-line);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+main .form.theme-tcs .checkbox-wrapper > .field-label,
+main .form.theme-tcs .radio-wrapper > .field-label {
+  flex: 1;
+  font-size: var(--form-tcs-label-size);
+  line-height: 1.4286; /* 20px */
+  letter-spacing: 0.0375rem; /* 0.6px */
+}
+
+main .form.theme-tcs [data-entry-required='true'] > .field-label::after,
+main .form.theme-tcs [data-required='true']:not(.checkbox-wrapper, .radio-wrapper) > .field-label::after,
+main .form.theme-tcs fieldset[data-required='true'] > legend::after {
+  content: ' *' / '';
+  padding: 0;
+  color: inherit;
+}
+
+/* the label inside the field: on the value's line while empty, above it once filled */
+main .form.theme-tcs .field-wrapper:is(.text-wrapper, .email-wrapper, .telephone-wrapper,
+  .number-wrapper, .multiline-wrapper, .password-wrapper, .date-wrapper) > .field-label {
+  position: absolute;
+  inset-block-start: var(--space-600);
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+main .form.theme-tcs .field-wrapper.date-wrapper > .field-label {
+  inset-block-start: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-scale-1);
+}
+
+main .form.theme-tcs .field-wrapper:is(.text-wrapper, .email-wrapper, .telephone-wrapper,
+  .number-wrapper, .multiline-wrapper, .password-wrapper):focus-within > .field-label {
+  inset-block-start: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-scale-1);
+}
+
+main .form.theme-tcs .field-wrapper:is(.text-wrapper, .email-wrapper, .telephone-wrapper,
+  .number-wrapper, .multiline-wrapper, .password-wrapper):has(:is(input, textarea):not(:placeholder-shown)) > .field-label {
+  inset-block-start: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-scale-1);
+}
+
+main .form.theme-tcs .field-wrapper input:not([type='checkbox'], [type='radio'], [type='file']),
+main .form.theme-tcs .field-wrapper textarea,
+main .form.theme-tcs .field-wrapper select {
+  inline-size: 100%;
+  min-block-size: var(--form-tcs-label-line);
+  margin: 0;
+  padding: 0 0 var(--space-300);
+  border: 0;
+  border-block-end: var(--form-tcs-line);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--form-tcs-label-size);
+  line-height: var(--form-tcs-label-line);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+main .form.theme-tcs .field-wrapper textarea {
+  block-size: calc(var(--form-tcs-label-line) + var(--space-300));
+  resize: vertical;
+}
+
+main .form.theme-tcs .field-wrapper :is(input, textarea, select):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--space-100);
+}
+
+main .form.theme-tcs .field-wrapper :is(input, textarea, select):disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+main .form.theme-tcs .field-wrapper.field-invalid :is(input, textarea, select) {
+  border-block-end-color: var(--form-tcs-error);
+}
+
+/* the 12px row under the line: help text, error, counter */
+main .form.theme-tcs .field-description,
+main .form.theme-tcs .field-counter {
+  margin-block-start: var(--space-100);
+  font-size: var(--form-tcs-note-size);
+  line-height: var(--form-tcs-note-line);
+  letter-spacing: 0.025rem; /* 0.4px */
+}
+
+main .form.theme-tcs .field-description {
+  color: var(--color-text-secondary);
+}
+
+main .form.theme-tcs .checkbox-wrapper > .field-description {
+  flex-basis: 100%;
+}
+
+main .form.theme-tcs .field-invalid > .field-description,
+main .form.theme-tcs form .field-invalid .field-description {
+  color: var(--form-tcs-error);
+  font-weight: var(--font-weight-regular);
+}
+
+main .form.theme-tcs .field-counter {
+  align-self: flex-end;
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------------- dropdown */
+
+main .form.theme-tcs .drop-down-wrapper select {
+  appearance: none;
+  padding-inline-end: var(--space-800);
+  cursor: pointer;
+}
+
+main .form.theme-tcs .drop-down-wrapper::after {
+  content: '';
+  position: absolute;
+  inset-block-end: calc(var(--space-300) * 2 - var(--space-100));
+  inset-inline-end: 0;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: var(--color-icon-muted);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / contain no-repeat;
+  pointer-events: none;
+}
+
+main .form.theme-tcs .drop-down-wrapper select:has(option[data-label-option]:checked) {
+  color: var(--color-text-primary);
+}
+
+/* the open list as Figma Select Region (customizable select, Chrome / Edge 135+) */
+@supports (appearance: base-select) {
+  main .form.theme-tcs .drop-down-wrapper select,
+  main .form.theme-tcs .drop-down-wrapper select::picker(select) {
+    appearance: base-select;
+  }
+
+  main .form.theme-tcs .drop-down-wrapper select::picker-icon {
+    display: none;
+  }
+
+  main .form.theme-tcs .drop-down-wrapper select::picker(select) {
+    margin-block-start: var(--space-100);
+    padding: 0;
+    border: var(--border-width-100) solid var(--form-tcs-list-border);
+    border-radius: 0;
+    background-color: var(--color-surface-panel);
+    box-shadow: var(--shadow-s);
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.053rem; /* 16.848px */
+    border-block-end: 0.0417rem solid var(--form-tcs-list-border); /* 0.667px */
+    color: var(--color-text-primary);
+    font-size: var(--font-size-scale-4); /* 18px */
+    line-height: 1.645rem; /* 26.32px */
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option:last-child {
+    border-block-end: 0;
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option[data-label-option] {
+    display: none;
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option:checked {
+    background-color: var(--color-surface-canvas);
+    font-weight: var(--font-weight-medium);
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--color-action-primary);
+  }
+
+  main .form.theme-tcs .drop-down-wrapper option:hover,
+  main .form.theme-tcs .drop-down-wrapper option:focus-visible {
+    background-color: var(--color-blue-025);
+  }
+}
+
+/* ---------------------------------------------------------------- checkbox and radio */
+
+main .form.theme-tcs form .checkbox-wrapper,
+main .form.theme-tcs form .radio-wrapper {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+main .form.theme-tcs form > .checkbox-wrapper[data-id] {
+  margin-block-start: 0; /* 24px below the fields (the row gap) */
+}
+
+main .form.theme-tcs input[type='checkbox'] {
+  appearance: none;
+  flex: none;
+  inline-size: var(--form-tcs-checkbox);
+  block-size: var(--form-tcs-checkbox);
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-text-primary);
+  border-radius: 0.1875rem; /* 3px */
+  background-color: var(--color-surface-panel);
+  cursor: pointer;
+}
+
+main .form.theme-tcs input[type='checkbox']:checked {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13"><path d="M3 6.5l2.5 2.5L10 4" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / contain no-repeat;
+}
+
+main .form.theme-tcs input:is([type='checkbox'], [type='radio']):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-200);
+}
+
+/* ---------------------------------------------------------------- text (privacy notice) */
+
+main .form.theme-tcs .plain-text-wrapper {
+  max-inline-size: var(--form-tcs-text-width);
+  font-size: var(--form-tcs-label-size);
+  line-height: 1.4286; /* 20px */
+  letter-spacing: 0.0375rem; /* 0.6px */
+}
+
+main .form.theme-tcs .plain-text-wrapper p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+main .form.theme-tcs .plain-text-wrapper a {
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+main .form.theme-tcs .button-wrapper {
+  display: flex;
+}
+
+main .form.theme-tcs .submit-wrapper {
+  margin-block-start: calc(3.1875rem - var(--form-tcs-row-gap)); /* 51px below the text */
+}
+
+main .form.theme-tcs .button-wrapper :is(button, a).button,
+main .form.theme-tcs .saved-entries-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-block-size: var(--form-tcs-pill-height);
+  margin: 0;
+  padding: var(--button-padding-block) var(--space-400) var(--button-padding-block) var(--button-padding-inline);
+  border: var(--button-border-width) solid var(--color-action-primary);
+  border-radius: var(--button-radius);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  font-family: inherit;
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+main .form.theme-tcs .button-wrapper :is(button, a).button::after {
+  content: '';
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / contain no-repeat;
+}
+
+main .form.theme-tcs .button-style-secondary :is(button, a).button {
+  border-color: var(--color-grey-400);
+  background-color: var(--color-grey-050);
+  color: var(--color-text-primary);
+}
+
+main .form.theme-tcs .button-style-tertiary :is(button, a).button {
+  padding-inline: var(--button-padding-inline-tertiary);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-action-primary);
+}
+
+main .form.theme-tcs .button-style-outline :is(button, a).button {
+  border-color: var(--color-grey-400);
+  background-color: var(--color-grey-400);
+  color: var(--color-text-primary);
+}
+
+main .form.theme-tcs .button-wrapper :is(button, a).button:hover {
+  border-color: var(--color-action-hover);
+  background-color: var(--color-action-hover);
+}
+
+main .form.theme-tcs .button-wrapper :is(button, a).button:focus-visible,
+main .form.theme-tcs .saved-entries-save:focus-visible,
+main .form.theme-tcs .saved-entry-delete:focus-visible,
+main .form.theme-tcs .form-back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-200);
+}
+
+/* Send (and Default buttons) grey until every required field is filled in */
+main .form.theme-tcs form.form-incomplete .submit-wrapper button.button,
+main .form.theme-tcs .saved-entries-save:not(.is-ready) {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--color-grey-100) 70%, transparent);
+  color: var(--color-text-secondary);
+}
+
+main .form.theme-tcs .button-style-secondary :is(button, a).button:hover,
+main .form.theme-tcs .button-style-tertiary :is(button, a).button:hover,
+main .form.theme-tcs .button-style-outline :is(button, a).button:hover {
+  border-color: var(--color-action-hover);
+  background-color: var(--color-action-hover);
+  color: var(--color-action-on-primary);
+}
+
+main .form.theme-tcs .button-wrapper :is(button:disabled, a[aria-disabled='true']).button {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- messages */
+
+main .form.theme-tcs .form-message {
+  margin-block-end: var(--space-600);
+  padding: var(--space-400) var(--space-600);
+  border-radius: var(--radius-m);
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  text-align: center;
+}
+
+main .form.theme-tcs .form-message.success-message {
+  background-color: var(--color-blue-025);
+  color: var(--color-text-primary);
+}
+
+main .form.theme-tcs .form-message.error-message {
+  border: var(--border-width-100) solid var(--form-tcs-error);
+  color: var(--form-tcs-error);
+}
+
+main .form.theme-tcs .form-message:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+}
+
+/* ---------------------------------------------------------------- calendar (tcs-calendar.js) */
+
+main .form.theme-tcs .has-calendar input[type='date']::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+main .form.theme-tcs .field-wrapper.has-calendar input {
+  padding-inline-end: var(--space-800);
+}
+
+main .form.theme-tcs .form-calendar-toggle {
+  position: absolute;
+  inset-block-end: var(--space-500);
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-icon-muted);
+  cursor: pointer;
+}
+
+main .form.theme-tcs .form-calendar {
+  position: absolute;
+  z-index: var(--z-index-dropdown);
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: min(20rem, 100%);
+  min-inline-size: 17.5rem;
+  padding: var(--space-400);
+  border: var(--border-width-100) solid var(--form-tcs-list-border);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface-panel);
+  box-shadow: var(--shadow-m);
+}
+
+main .form.theme-tcs .form-calendar[hidden] {
+  display: none;
+}
+
+main .form.theme-tcs .form-calendar-header,
+main .form.theme-tcs .form-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+main .form.theme-tcs .form-calendar-month {
+  margin: 0;
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+main .form.theme-tcs .form-calendar button {
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+main .form.theme-tcs .form-calendar-footer button {
+  padding: var(--space-200) var(--space-300);
+  color: var(--color-action-primary);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-semibold);
+}
+
+main .form.theme-tcs .form-calendar-nav {
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-size-m);
+  block-size: var(--icon-size-m);
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+main .form.theme-tcs .form-calendar-grid {
+  inline-size: 100%;
+  margin-block: var(--space-200);
+  border-collapse: collapse;
+  text-align: center;
+}
+
+main .form.theme-tcs .form-calendar-grid th {
+  padding-block: var(--space-100);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-scale-1);
+  font-weight: var(--font-weight-medium);
+}
+
+main .form.theme-tcs .form-calendar-grid td {
+  padding: 0.125rem;
+}
+
+main .form.theme-tcs .form-calendar-day {
+  inline-size: var(--icon-size-m);
+  block-size: var(--icon-size-m);
+  padding: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-body-3);
+}
+
+main .form.theme-tcs .form-calendar-day.is-outside {
+  color: var(--color-text-secondary);
+}
+
+main .form.theme-tcs .form-calendar-day.is-today {
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-action-primary);
+}
+
+main .form.theme-tcs .form-calendar-day.is-selected {
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+main .form.theme-tcs .form-calendar-day[aria-disabled='true'] {
+  color: var(--color-grey-400);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+main .form.theme-tcs .form-calendar-day:not([aria-disabled='true'], .is-selected):hover,
+main .form.theme-tcs .form-calendar-nav:hover {
+  background-color: var(--color-blue-025);
+}
+
+main .form.theme-tcs .form-calendar button:focus-visible {
+  outline: var(--border-width-200) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-100);
+}
+
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  main .form.theme-tcs .field-label,
+  main .form.theme-tcs .button-wrapper :is(button, a).button,
+  main .form.theme-tcs .form-back {
+    transition: all var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+}
+
+/* ---------------------------------------------------------------- tablet (600px) */
+
+@media (width >= 37.5rem) {
+  .form.theme-tcs {
+    padding: 11.875rem var(--space-1000) 11.5625rem; /* title 190px from the top, 185px below Send */
+  }
+
+  .form.theme-tcs .form-back {
+    inset-inline-start: var(--space-1000);
+  }
+
+  .form.theme-tcs .form-title {
+    font-size: var(--font-size-scale-8); /* 32px */
+    line-height: 1.4063; /* 45px */
+  }
+
+  .form.theme-tcs .form-description {
+    font-size: var(--font-size-body-2); /* 16px */
+    line-height: 1.375; /* 22px */
+  }
+
+  main .form.theme-tcs form .field-wrapper[data-id] {
+    grid-column: span var(--form-span, 12);
+  }
+
+  /* Show only if: the dropdown shares its row with the field it shows */
+  main .form.theme-tcs form .field-wrapper.form-shares-row {
+    grid-column: 1 / span var(--form-shared-span, 12); /* starts the row it shares */
+  }
+
+  /* Dropdown Alignment: a dropdown narrower than the row, centred or at the end */
+  main .form.theme-tcs form .field-wrapper:is(.form-align-center, .form-align-right) {
+    grid-column: 1 / -1;
+    inline-size: calc((100% + var(--form-tcs-column-gap)) * var(--form-field-span, 12) / 12 - var(--form-tcs-column-gap));
+  }
+
+  main .form.theme-tcs form .field-wrapper.form-align-center {
+    justify-self: center;
+  }
+
+  main .form.theme-tcs form .field-wrapper.form-align-right {
+    justify-self: end;
+  }
+
+  main .form.theme-tcs .submit-wrapper {
+    margin-block-start: calc(3.625rem - var(--form-tcs-row-gap)); /* 58px below the text */
+  }
+}
+
+/* ---------------------------------------------------------------- desktop (1200px) */
+
+@media (width >= 75rem) {
+  .form.theme-tcs {
+    --form-tcs-row-gap: var(--space-300); /* 12px rows */
+
+    padding: 12.0625rem var(--space-2000) 10.6875rem; /* title 193px from the top, 171px below Send */
+  }
+
+  .form.theme-tcs .form-back {
+    inset-inline-start: var(--space-2000);
+  }
+
+  .form.theme-tcs .form-tcs-header {
+    margin-block-end: var(--space-1000);
+  }
+
+  .form.theme-tcs .form-title {
+    font-size: var(--font-size-scale-10); /* 40px */
+    line-height: 1.4; /* 56px */
+  }
+
+  .form.theme-tcs .form-description {
+    font-size: var(--font-size-scale-4); /* 18px */
+    line-height: 1.3889; /* 25px */
+  }
+
+  main .form.theme-tcs form > .checkbox-wrapper[data-id],
+  main .form.theme-tcs form > .plain-text-wrapper[data-id] {
+    margin-block-start: calc(var(--space-1000) - var(--form-tcs-row-gap)); /* 40px */
+  }
+
+  main .form.theme-tcs .submit-wrapper {
+    margin-block-start: calc(var(--space-1000) - var(--form-tcs-row-gap)); /* 40px below the text */
+  }
+}

@@ -40,30 +40,32 @@ listed separately; their parent's entry names them where it matters.
 | [waitForFirstImage](#scripts-aem-js-waitforfirstimage) | `scripts/aem.js:637` | yes | yes | eager: callback of `loadSection()` for the first section | Adobe (`scripts/aem.js`, read-only) |
 | [loadSection](#scripts-aem-js-loadsection) | `scripts/aem.js:655` | yes | yes | not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`) | Adobe (`scripts/aem.js`, read-only) |
 | [loadSections](#scripts-aem-js-loadsections) | `scripts/aem.js:675` | yes | yes | not used: `scripts/scripts.js` has its own `loadSections` | Adobe (`scripts/aem.js`, read-only) |
-| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:38` | yes | no | any; `loadBlock()` | TCS |
-| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:63` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
-| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:71` | no | no | eager or lazy: start of `loadBlock()` | TCS |
-| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:87` | no | no | end of `loadBlock()` | TCS |
-| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:100` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:115` | no | no | end of `loadBlock()`, after `decorate` | TCS |
-| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:150` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
-| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:185` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
-| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:204` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
-| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:219` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
-| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:230` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
-| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:242` | yes | no | any (helper) | Adobe boilerplate, unchanged |
-| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:261` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
-| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:274` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
-| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:287` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
-| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:300` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
-| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:340` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
-| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:354` | no | yes | eager | Adobe boilerplate, unchanged |
-| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:380` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:397` | no | yes | lazy | Adobe boilerplate, unchanged |
-| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:418` | no | no | delayed | Adobe boilerplate, unchanged |
-| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:424` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
-| [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:20` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
-| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:107` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:39` | yes | no | any; `loadBlock()` | TCS |
+| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:64` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
+| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:72` | no | no | eager or lazy: start of `loadBlock()` | TCS |
+| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:88` | no | no | end of `loadBlock()` | TCS |
+| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:101` | no | no | lazy: `setupBlockAnimation()` | TCS |
+| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:116` | no | no | end of `loadBlock()`, after `decorate` | TCS |
+| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:151` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
+| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:186` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
+| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:205` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
+| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:220` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
+| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:231` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
+| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:243` | yes | no | any (helper) | Adobe boilerplate, unchanged |
+| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:262` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
+| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:275` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
+| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:288` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
+| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:301` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
+| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:341` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
+| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:355` | no | yes | eager | Adobe boilerplate, unchanged |
+| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:381` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:398` | no | yes | lazy | Adobe boilerplate, unchanged |
+| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:419` | no | no | delayed | Adobe boilerplate, unchanged |
+| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:425` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
+| [formEditorSupport](#scripts-editor-support-js-formeditorsupport) | `scripts/editor-support.js:22` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [instrumentForms](#scripts-editor-support-js-instrumentforms) | `scripts/editor-support.js:28` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:34` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:125` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
 | [readColumn](#blocks-tcs-containers-column-break-column-break-js-readcolumn) | `blocks/tcs-containers/column-break/column-break.js:18` | yes | no | `createColumn()` (columns-container) and the Column Break `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-containers-column-break-column-break-js-decorate) | `blocks/tcs-containers/column-break/column-break.js:32` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` of column-break (inside a column) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -86,6 +88,106 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
+| [listOf](#blocks-tcs-content-form-components-contact-card-contact-card-js-listof) | `blocks/tcs-content/form/components/contact-card/contact-card.js:12` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [linkItem](#blocks-tcs-content-form-components-contact-card-contact-card-js-linkitem) | `blocks/tcs-content/form/components/contact-card/contact-card.js:16` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-form-components-contact-card-contact-card-js-decorate) | `blocks/tcs-content/form/components/contact-card/contact-card.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [nearestStart](#blocks-tcs-content-form-components-date-range-date-range-js-neareststart) | `blocks/tcs-content/form/components/date-range/date-range.js:13` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-form-components-date-range-date-range-js-decorate) | `blocks/tcs-content/form/components/date-range/date-range.js:27` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [fieldsOf](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-fieldsof) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:19` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [controlsOf](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-controlsof) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:22` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [readField](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-readfield) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:26` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [clearField](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-clearfield) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [releaseRequired](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-releaserequired) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:71` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-form-components-saved-entries-saved-entries-js-decorate) | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:94` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-form-components-score-score-js-decorate) | `blocks/tcs-content/form/components/score/score.js:18` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [buttonStyleOf](#blocks-tcs-content-form-tcs-buttons-js-buttonstyleof) | `blocks/tcs-content/form/tcs-buttons.js:18` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [buttonLinkOf](#blocks-tcs-content-form-tcs-buttons-js-buttonlinkof) | `blocks/tcs-content/form/tcs-buttons.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [styleButton](#blocks-tcs-content-form-tcs-buttons-js-stylebutton) | `blocks/tcs-content/form/tcs-buttons.js:44` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [monthGrid](#blocks-tcs-content-form-tcs-calendar-js-monthgrid) | `blocks/tcs-content/form/tcs-calendar.js:19` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isAvailable](#blocks-tcs-content-form-tcs-calendar-js-isavailable) | `blocks/tcs-content/form/tcs-calendar.js:38` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [CHEVRON](#blocks-tcs-content-form-tcs-calendar-js-chevron) | `blocks/tcs-content/form/tcs-calendar.js:43` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [closeCalendar](#blocks-tcs-content-form-tcs-calendar-js-closecalendar) | `blocks/tcs-content/form/tcs-calendar.js:47` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [choose](#blocks-tcs-content-form-tcs-calendar-js-choose) | `blocks/tcs-content/form/tcs-calendar.js:56` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [render](#blocks-tcs-content-form-tcs-calendar-js-render) | `blocks/tcs-content/form/tcs-calendar.js:69` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [moveFocus](#blocks-tcs-content-form-tcs-calendar-js-movefocus) | `blocks/tcs-content/form/tcs-calendar.js:98` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [build](#blocks-tcs-content-form-tcs-calendar-js-build) | `blocks/tcs-content/form/tcs-calendar.js:108` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorateCalendars](#blocks-tcs-content-form-tcs-calendar-js-decoratecalendars) | `blocks/tcs-content/form/tcs-calendar.js:211` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalise](#blocks-tcs-content-form-tcs-conditions-js-normalise) | `blocks/tcs-content/form/tcs-conditions.js:15` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [conditionOf](#blocks-tcs-content-form-tcs-conditions-js-conditionof) | `blocks/tcs-content/form/tcs-conditions.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [matches](#blocks-tcs-content-form-tcs-conditions-js-matches) | `blocks/tcs-content/form/tcs-conditions.js:33` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [resolveShown](#blocks-tcs-content-form-tcs-conditions-js-resolveshown) | `blocks/tcs-content/form/tcs-conditions.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [sharedSpan](#blocks-tcs-content-form-tcs-conditions-js-sharedspan) | `blocks/tcs-content/form/tcs-conditions.js:68` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [spanOf](#blocks-tcs-content-form-tcs-conditions-js-spanof) | `blocks/tcs-content/form/tcs-conditions.js:75` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [selectionOf](#blocks-tcs-content-form-tcs-conditions-js-selectionof) | `blocks/tcs-content/form/tcs-conditions.js:80` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [controllersOf](#blocks-tcs-content-form-tcs-conditions-js-controllersof) | `blocks/tcs-content/form/tcs-conditions.js:96` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [modelOf](#blocks-tcs-content-form-tcs-conditions-js-modelof) | `blocks/tcs-content/form/tcs-conditions.js:102` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [setControlsDisabled](#blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled) | `blocks/tcs-content/form/tcs-conditions.js:111` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [shareRow](#blocks-tcs-content-form-tcs-conditions-js-sharerow) | `blocks/tcs-content/form/tcs-conditions.js:125` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [applyConditions](#blocks-tcs-content-form-tcs-conditions-js-applyconditions) | `blocks/tcs-content/form/tcs-conditions.js:143` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [hiddenNames](#blocks-tcs-content-form-tcs-conditions-js-hiddennames) | `blocks/tcs-content/form/tcs-conditions.js:191` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [toISODate](#blocks-tcs-content-form-tcs-dates-js-toisodate) | `blocks/tcs-content/form/tcs-dates.js:12` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseISODate](#blocks-tcs-content-form-tcs-dates-js-parseisodate) | `blocks/tcs-content/form/tcs-dates.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [nextDay](#blocks-tcs-content-form-tcs-dates-js-nextday) | `blocks/tcs-content/form/tcs-dates.js:30` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [minDateFor](#blocks-tcs-content-form-tcs-dates-js-mindatefor) | `blocks/tcs-content/form/tcs-dates.js:44` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [dateProblem](#blocks-tcs-content-form-tcs-dates-js-dateproblem) | `blocks/tcs-content/form/tcs-dates.js:57` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [dateValueOf](#blocks-tcs-content-form-tcs-dates-js-datevalueof) | `blocks/tcs-content/form/tcs-dates.js:71` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [dateRangeKind](#blocks-tcs-content-form-tcs-dates-js-daterangekind) | `blocks/tcs-content/form/tcs-dates.js:81` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isFilled](#blocks-tcs-content-form-tcs-entries-js-isfilled) | `blocks/tcs-content/form/tcs-entries.js:13` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [entryReady](#blocks-tcs-content-form-tcs-entries-js-entryready) | `blocks/tcs-content/form/tcs-entries.js:23` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [minimumOf](#blocks-tcs-content-form-tcs-entries-js-minimumof) | `blocks/tcs-content/form/tcs-entries.js:30` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [minimumProblem](#blocks-tcs-content-form-tcs-entries-js-minimumproblem) | `blocks/tcs-content/form/tcs-entries.js:40` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [entriesOf](#blocks-tcs-content-form-tcs-entries-js-entriesof) | `blocks/tcs-content/form/tcs-entries.js:45` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [setEntries](#blocks-tcs-content-form-tcs-entries-js-setentries) | `blocks/tcs-content/form/tcs-entries.js:50` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [inSavedEntries](#blocks-tcs-content-form-tcs-entries-js-insavedentries) | `blocks/tcs-content/form/tcs-entries.js:55` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignmentOf](#blocks-tcs-content-form-tcs-layout-js-alignmentof) | `blocks/tcs-content/form/tcs-layout.js:15` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignmentClass](#blocks-tcs-content-form-tcs-layout-js-alignmentclass) | `blocks/tcs-content/form/tcs-layout.js:26` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignField](#blocks-tcs-content-form-tcs-layout-js-alignfield) | `blocks/tcs-content/form/tcs-layout.js:36` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [unitsOf](#blocks-tcs-content-form-tcs-score-js-unitsof) | `blocks/tcs-content/form/tcs-score.js:20` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [rangeOf](#blocks-tcs-content-form-tcs-score-js-rangeof) | `blocks/tcs-content/form/tcs-score.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [scoreProblem](#blocks-tcs-content-form-tcs-score-js-scoreproblem) | `blocks/tcs-content/form/tcs-score.js:39` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formatScore](#blocks-tcs-content-form-tcs-score-js-formatscore) | `blocks/tcs-content/form/tcs-score.js:54` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [unitKey](#blocks-tcs-content-form-tcs-score-js-unitkey) | `blocks/tcs-content/form/tcs-score.js:61` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formTitleOf](#blocks-tcs-content-form-tcs-submit-js-formtitleof) | `blocks/tcs-content/form/tcs-submit.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [submitUrlOf](#blocks-tcs-content-form-tcs-submit-js-submiturlof) | `blocks/tcs-content/form/tcs-submit.js:39` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [collectData](#blocks-tcs-content-form-tcs-submit-js-collectdata) | `blocks/tcs-content/form/tcs-submit.js:50` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [withoutHidden](#blocks-tcs-content-form-tcs-submit-js-withouthidden) | `blocks/tcs-content/form/tcs-submit.js:66` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [payloadOf](#blocks-tcs-content-form-tcs-submit-js-payloadof) | `blocks/tcs-content/form/tcs-submit.js:72` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [modelOf](#blocks-tcs-content-form-tcs-submit-js-modelof) | `blocks/tcs-content/form/tcs-submit.js:76` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [wrapperOf](#blocks-tcs-content-form-tcs-submit-js-wrapperof) | `blocks/tcs-content/form/tcs-submit.js:85` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [fieldsFromModel](#blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel) | `blocks/tcs-content/form/tcs-submit.js:87` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [fieldsFromDom](#blocks-tcs-content-form-tcs-submit-js-fieldsfromdom) | `blocks/tcs-content/form/tcs-submit.js:105` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [savedEntriesData](#blocks-tcs-content-form-tcs-submit-js-savedentriesdata) | `blocks/tcs-content/form/tcs-submit.js:126` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [validate](#blocks-tcs-content-form-tcs-submit-js-validate) | `blocks/tcs-content/form/tcs-submit.js:133` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [showResult](#blocks-tcs-content-form-tcs-submit-js-showresult) | `blocks/tcs-content/form/tcs-submit.js:169` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [send](#blocks-tcs-content-form-tcs-submit-js-send) | `blocks/tcs-content/form/tcs-submit.js:192` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [useSubmitUrl](#blocks-tcs-content-form-tcs-submit-js-usesubmiturl) | `blocks/tcs-content/form/tcs-submit.js:231` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [backButtonEnabled](#blocks-tcs-content-form-tcs-theme-js-backbuttonenabled) | `blocks/tcs-content/form/tcs-theme.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [homeOf](#blocks-tcs-content-form-tcs-theme-js-homeof) | `blocks/tcs-content/form/tcs-theme.js:35` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [backHrefOf](#blocks-tcs-content-form-tcs-theme-js-backhrefof) | `blocks/tcs-content/form/tcs-theme.js:48` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isComplete](#blocks-tcs-content-form-tcs-theme-js-iscomplete) | `blocks/tcs-content/form/tcs-theme.js:58` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [buildHeader](#blocks-tcs-content-form-tcs-theme-js-buildheader) | `blocks/tcs-content/form/tcs-theme.js:62` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [labelAsFirstOption](#blocks-tcs-content-form-tcs-theme-js-labelasfirstoption) | `blocks/tcs-content/form/tcs-theme.js:100` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [addCounters](#blocks-tcs-content-form-tcs-theme-js-addcounters) | `blocks/tcs-content/form/tcs-theme.js:122` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [requiredFields](#blocks-tcs-content-form-tcs-theme-js-requiredfields) | `blocks/tcs-content/form/tcs-theme.js:146` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [trackCompleteness](#blocks-tcs-content-form-tcs-theme-js-trackcompleteness) | `blocks/tcs-content/form/tcs-theme.js:161` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorateTcsForm](#blocks-tcs-content-form-tcs-theme-js-decoratetcsform) | `blocks/tcs-content/form/tcs-theme.js:177` | yes | yes | NOT VERIFIED | NOT VERIFIED |
+| [fill](#blocks-tcs-content-form-tcs-utils-js-fill) | `blocks/tcs-content/form/tcs-utils.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [t](#blocks-tcs-content-form-tcs-utils-js-t) | `blocks/tcs-content/form/tcs-utils.js:57` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loadPlaceholders](#blocks-tcs-content-form-tcs-utils-js-loadplaceholders) | `blocks/tcs-content/form/tcs-utils.js:66` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [setPlaceholders](#blocks-tcs-content-form-tcs-utils-js-setplaceholders) | `blocks/tcs-content/form/tcs-utils.js:84` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isSafeUrl](#blocks-tcs-content-form-tcs-utils-js-issafeurl) | `blocks/tcs-content/form/tcs-utils.js:95` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [toPublishedPath](#blocks-tcs-content-form-tcs-utils-js-topublishedpath) | `blocks/tcs-content/form/tcs-utils.js:118` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [telHref](#blocks-tcs-content-form-tcs-utils-js-telhref) | `blocks/tcs-content/form/tcs-utils.js:133` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [itemsOf](#blocks-tcs-content-form-tcs-utils-js-itemsof) | `blocks/tcs-content/form/tcs-utils.js:145` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [indexFields](#blocks-tcs-content-form-tcs-utils-js-indexfields) | `blocks/tcs-content/form/tcs-utils.js:159` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [propOf](#blocks-tcs-content-form-tcs-utils-js-propof) | `blocks/tcs-content/form/tcs-utils.js:173` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [spanOfElement](#blocks-tcs-content-form-tcs-utils-js-spanofelement) | `blocks/tcs-content/form/tcs-utils.js:178` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [inEditor](#blocks-tcs-content-form-tcs-utils-js-ineditor) | `blocks/tcs-content/form/tcs-utils.js:184` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [announceNewTab](#blocks-tcs-content-form-tcs-utils-js-announcenewtab) | `blocks/tcs-content/form/tcs-utils.js:194` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [liveRegion](#blocks-tcs-content-form-tcs-utils-js-liveregion) | `blocks/tcs-content/form/tcs-utils.js:203` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [announce](#blocks-tcs-content-form-tcs-utils-js-announce) | `blocks/tcs-content/form/tcs-utils.js:216` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [addValidator](#blocks-tcs-content-form-tcs-utils-js-addvalidator) | `blocks/tcs-content/form/tcs-utils.js:230` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [runValidators](#blocks-tcs-content-form-tcs-utils-js-runvalidators) | `blocks/tcs-content/form/tcs-utils.js:237` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -405,7 +507,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:356`: `decorateTemplateAndTheme();` |
+| 18 | Usage example | `scripts/scripts.js:357`: `decorateTemplateAndTheme();` |
 | 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -680,7 +782,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the LCP image is requested eagerly |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:361`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
+| 18 | Usage example | `scripts/scripts.js:362`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -736,14 +838,14 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27.
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getBlockPath`, exported |
-| 2 | Source file | `scripts/scripts.js:38` |
+| 2 | Source file | `scripts/scripts.js:39` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Returns the folder (relative to /blocks) that holds a block's code. |
 | 5 | Ownership | TCS |
@@ -761,14 +863,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isEditor`, exported |
-| 2 | Source file | `scripts/scripts.js:63` |
+| 2 | Source file | `scripts/scripts.js:64` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page is open in Universal Editor (AEM adds data-aue-* attributes). |
 | 5 | Ownership | TCS |
@@ -784,16 +886,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:120`: `|| isEditor()` |
+| 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:71` |
+| 2 | Source file | `scripts/scripts.js:72` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it. |
 | 5 | Ownership | TCS |
@@ -809,16 +911,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | makes `#anchor-…` links reach the block |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:156`: `decorateBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scrollToBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:87` |
+| 2 | Source file | `scripts/scripts.js:88` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Scrolls to the block when the page was opened with its #anchor-… link. The browser can't do it itself because the id is set after page load. |
 | 5 | Ownership | TCS |
@@ -834,16 +936,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:174`: `scrollToBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getAnimationItems`, module-private |
-| 2 | Source file | `scripts/scripts.js:100` |
+| 2 | Source file | `scripts/scripts.js:101` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The parts of a decorated block that animate one after another: list items, rows (cards, accordion items, fragment sections) or the cells of a single row (columns). Falls back to the block's only child. |
 | 5 | Ownership | TCS |
@@ -859,16 +961,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:124`: `const items = getAnimationItems(block);` |
+| 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupBlockAnimation`, module-private |
-| 2 | Source file | `scripts/scripts.js:115` |
+| 2 | Source file | `scripts/scripts.js:116` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation option: hides the block's items until the block scrolls into view, then plays the chosen animation, staggering repeated items. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | TCS |
@@ -884,16 +986,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | skipped when the visitor prefers reduced motion, in the editor and for hidden blocks |
 | 16 | Performance | no work for blocks without an animation class; guarded by `animate-ready` (idempotent) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:173`: `setupBlockAnimation(block);` |
+| 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadBlock`, async, exported |
-| 2 | Source file | `scripts/scripts.js:150` |
+| 2 | Source file | `scripts/scripts.js:151` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads JS and CSS for a block, resolving grouped block folders. Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/. |
 | 5 | Ownership | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
@@ -911,14 +1013,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSection`, async, exported |
-| 2 | Source file | `scripts/scripts.js:185` |
+| 2 | Source file | `scripts/scripts.js:186` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all blocks in a section. |
 | 5 | Ownership | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
@@ -936,14 +1038,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSections`, async, exported |
-| 2 | Source file | `scripts/scripts.js:204` |
+| 2 | Source file | `scripts/scripts.js:205` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all sections. |
 | 5 | Ownership | TCS fork of Adobe's `loadSections` (same logic) |
@@ -959,16 +1061,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:402`: `await loadSections(main);` |
+| 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadHeader`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:219` |
+| 2 | Source file | `scripts/scripts.js:220` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'header' into header |
 | 5 | Ownership | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
@@ -984,16 +1086,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:399`: `loadHeader(doc.querySelector('header'));` |
+| 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFooter`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:230` |
+| 2 | Source file | `scripts/scripts.js:231` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'footer' into footer |
 | 5 | Ownership | TCS fork of Adobe's `loadFooter` |
@@ -1009,16 +1111,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:408`: `loadFooter(doc.querySelector('footer'));` |
+| 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveAttributes`, exported |
-| 2 | Source file | `scripts/scripts.js:242` |
+| 2 | Source file | `scripts/scripts.js:243` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Moves all the attributes from a given elmenet to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1036,14 +1138,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveInstrumentation`, exported |
-| 2 | Source file | `scripts/scripts.js:261` |
+| 2 | Source file | `scripts/scripts.js:262` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Move instrumentation attributes from a given element to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1061,14 +1163,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFonts`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:274` |
+| 2 | Source file | `scripts/scripts.js:275` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | load fonts.css and set a session storage flag |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1084,16 +1186,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | `loadCSS` deduplicates, so the second call costs nothing |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:367`: `loadFonts();` |
+| 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAutoBlocks`, module-private |
-| 2 | Source file | `scripts/scripts.js:287` |
+| 2 | Source file | `scripts/scripts.js:288` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds all synthetic blocks in a container element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1109,16 +1211,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:342`: `buildAutoBlocks(main);` |
+| 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButtons`, exported |
-| 2 | Source file | `scripts/scripts.js:300` |
+| 2 | Source file | `scripts/scripts.js:301` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates formatted links to style them as buttons. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1136,14 +1238,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMain`, exported |
-| 2 | Source file | `scripts/scripts.js:340` |
+| 2 | Source file | `scripts/scripts.js:341` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the main element. |
 | 5 | Ownership | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
@@ -1161,14 +1263,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadEager`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:354` |
+| 2 | Source file | `scripts/scripts.js:355` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything needed to get to LCP. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1184,16 +1286,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `lang` is set by JavaScript only, so it is missing from the initial HTML (G-11) |
 | 16 | Performance | everything up to LCP happens here |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:425`: `await loadEager(document);` |
+| 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `autolinkModals`, module-private |
-| 2 | Source file | `scripts/scripts.js:380` |
+| 2 | Source file | `scripts/scripts.js:381` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal). One delegated listener; the modal code loads on the first such click. A click with a modifier key (open in a new tab or window) keeps the browser's behaviour. |
 | 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -1209,16 +1311,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab) |
 | 16 | Performance | the Modal code loads on the first such click only |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:398`: `autolinkModals(doc);` |
+| 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadLazy`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:397` |
+| 2 | Source file | `scripts/scripts.js:398` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that doesn't need to be delayed. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1234,16 +1336,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:426`: `await loadLazy(document);` |
+| 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadDelayed`, module-private |
-| 2 | Source file | `scripts/scripts.js:418` |
+| 2 | Source file | `scripts/scripts.js:419` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that happens a lot later, without impacting the user experience. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1259,16 +1361,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the place for non-essential and consent-bound code (`PERF-08`) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:427`: `loadDelayed();` |
+| 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPage`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:424` |
+| 2 | Source file | `scripts/scripts.js:425` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1284,9 +1386,9 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:430`: `loadPage();` |
+| 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ## `scripts/delayed.js`
 
@@ -1296,14 +1398,64 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: deb1e63 2026-12-27.
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+
+### formEditorSupport (editor-support.js) <a id="scripts-editor-support-js-formeditorsupport"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formEditorSupport`, module-private |
+| 2 | Source file | `scripts/editor-support.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| 6 | Lifecycle stage | editor only: Universal Editor content events |
+| 7 | Input parameters | none |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | instrumentForms, attachEventListeners |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (authoring only) |
+| 16 | Performance | editor only; each patch re-decorates just the changed part |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `scripts/editor-support.js:30`: `const { instrumentFormsIn } = await formEditorSupport();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+
+### instrumentForms (editor-support.js) <a id="scripts-editor-support-js-instrumentforms"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `instrumentForms`, async, module-private |
+| 2 | Source file | `scripts/editor-support.js:28` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
+| 6 | Lifecycle stage | editor only: Universal Editor content events |
+| 7 | Input parameters | `root` |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `formEditorSupport` |
+| 11 | Consumers | applyChanges |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | none (authoring only) |
+| 16 | Performance | editor only; each patch re-decorates just the changed part |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `scripts/editor-support.js:69`: `await instrumentForms(newMain);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `applyChanges`, async, module-private |
-| 2 | Source file | `scripts/editor-support.js:20` |
+| 2 | Source file | `scripts/editor-support.js:34` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Applies one Universal Editor change: sanitises the returned HTML with DOMPurify and re-decorates only the changed `main`, block, section or default content. |
 | 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
@@ -1311,7 +1463,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 7 | Input parameters | `event` |
 | 8 | Return value | Promise<boolean>: `false` when it can't patch (the caller then reloads the page) |
 | 9 | Side effects | replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections`) |
-| 10 | Dependencies | `attachEventListeners`, `decorateBlock (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `loadScript (scripts/aem.js)`, `decorateRichtext (scripts/editor-support-rte.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)`, `buildColumnsSections (default) (blocks/tcs-containers/columns-container/columns-sections.js)`, `decorateButtons (scripts/scripts.js)`, `decorateMain (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
+| 10 | Dependencies | `instrumentForms`, `attachEventListeners`, `decorateBlock (scripts/aem.js)`, `decorateBlocks (scripts/aem.js)`, `decorateIcons (scripts/aem.js)`, `decorateSections (scripts/aem.js)`, `loadScript (scripts/aem.js)`, `decorateRichtext (scripts/editor-support-rte.js)`, `decorateProxySections (default) (blocks/tcs-proxy/proxy-section/proxy-section.js)`, `buildColumnsSections (default) (blocks/tcs-containers/columns-container/columns-sections.js)`, `decorateButtons (scripts/scripts.js)`, `decorateMain (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 11 | Consumers | attachEventListeners |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -1319,16 +1471,16 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; each patch re-decorates just the changed part |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:117`: `promiseChanges$ = applyChanges(event);` |
+| 18 | Usage example | `scripts/editor-support.js:135`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `attachEventListeners`, module-private |
-| 2 | Source file | `scripts/editor-support.js:107` |
+| 2 | Source file | `scripts/editor-support.js:125` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Listens for the six `aue:content-*` events on `main` and applies them one after another. |
 | 5 | Ownership | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
@@ -1336,7 +1488,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 7 | Input parameters | `main` |
 | 8 | Return value | nothing |
 | 9 | Side effects | six listeners on `main` (and again on every replaced `main`); `window.location.reload()` when a change can't be applied |
-| 10 | Dependencies | `applyChanges` |
+| 10 | Dependencies | `formEditorSupport`, `applyChanges` |
 | 11 | Consumers | applyChanges, module top level |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -1344,9 +1496,9 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; each patch re-decorates just the changed part |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:54`: `attachEventListeners(newMain);` |
+| 18 | Usage example | `scripts/editor-support.js:68`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
 
 ## `scripts/editor-support-rte.js`
 
@@ -1373,7 +1525,7 @@ Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Edi
 | 15 | Accessibility | none (authoring only) |
 | 16 | Performance | editor only; one `MutationObserver` on `data-richtext-prop` re-runs it |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/editor-support.js:49`: `decorateRichtext(newMain);` |
+| 18 | Usage example | `scripts/editor-support.js:63`: `decorateRichtext(newMain);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -1925,6 +2077,2562 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 | 18 | Usage example | loaded by loadBlock(); authors insert a Fragment and pick a page |
 | 19 | Known limitations | Not idempotent on the same element: a second direct call reads the first link inside the loaded fragment and loads that page instead (validation R3-4). `loadBlock()`'s status guard prevents this in normal use. |
 | 20 | Last verified revision | a7ab987 2026-12-26 |
+
+## `blocks/tcs-content/form/components/contact-card/contact-card.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### listOf (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-listof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `listOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/components/contact-card/contact-card.js:12` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The items of a comma separated list. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:31`: `const emails = listOf(propOf(fd, 'emails')).filter((email) => EMAIL.test(email));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### linkItem (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-linkitem"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `linkItem`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/contact-card/contact-card.js:16` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href`; `text` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:45`: `` emails.forEach((email) => links.append(linkItem(`mailto:${email}`, email))); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/form/components/contact-card/contact-card.js:29` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element`: {HTMLElement} element The field wrapper; `fd`: {object} fd The field definition |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `listOf`, `linkItem`, `propOf (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `telHref (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/components/date-range/date-range.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### nearestStart (date-range.js) <a id="blocks-tcs-content-form-components-date-range-date-range-js-neareststart"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `nearestStart`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/date-range/date-range.js:13` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:36`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (date-range.js) <a id="blocks-tcs-content-form-components-date-range-date-range-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/form/components/date-range/date-range.js:27` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element`: {HTMLElement} element The field wrapper; `fd`: {object} fd The field definition; `container`: {HTMLElement} container The parent container (form or panel) |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `nearestStart`, `dateProblem (blocks/tcs-content/form/tcs-dates.js)`, `dateRangeKind (blocks/tcs-content/form/tcs-dates.js)`, `dateValueOf (blocks/tcs-content/form/tcs-dates.js)`, `minDateFor (blocks/tcs-content/form/tcs-dates.js)`, `parseISODate (blocks/tcs-content/form/tcs-dates.js)`, `toISODate (blocks/tcs-content/form/tcs-dates.js)`, `addValidator (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `updateOrCreateInvalidMsg (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/components/saved-entries/saved-entries.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### fieldsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-fieldsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `fieldsOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:19` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `panel` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | releaseRequired, decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:73`: `const ids = fieldsOf(panel).filter((wrapper) => wrapper.dataset.entryRequired === 'true').map((wrapper) => wrapper.dataset.id);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### controlsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-controlsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `controlsOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | readField, decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:27`: `const controls = controlsOf(wrapper);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### readField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-readfield"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readField`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:26` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `controlsOf`, `isFilled (blocks/tcs-content/form/tcs-entries.js)`, `formatScore (blocks/tcs-content/form/tcs-score.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:137`: `const fields = fieldsOf(panel).map(readField).filter(Boolean);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### clearField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-clearfield"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `clearField`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:61` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ controls }` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `updateOrCreateInvalidMsg (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:197`: `fields.forEach(clearField);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### releaseRequired (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-releaserequired"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `releaseRequired`, async, module-private |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:71` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `panel`; `form` |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `fieldsOf` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:210`: `releaseRequired(panel, form());` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:94` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `panel`: {HTMLFieldSetElement} panel The panel wrapper; `fd`: {object} fd The panel definition |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `fieldsOf`, `controlsOf`, `readField`, `clearField`, `releaseRequired`, `entriesOf (blocks/tcs-content/form/tcs-entries.js)`, `entryReady (blocks/tcs-content/form/tcs-entries.js)`, `isFilled (blocks/tcs-content/form/tcs-entries.js)`, `minimumOf (blocks/tcs-content/form/tcs-entries.js)`, `setEntries (blocks/tcs-content/form/tcs-entries.js)`, `announce (blocks/tcs-content/form/tcs-utils.js)`, `inEditor (blocks/tcs-content/form/tcs-utils.js)`, `propOf (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `updateOrCreateInvalidMsg (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/components/score/score.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### decorate (score.js) <a id="blocks-tcs-content-form-components-score-score-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/form/components/score/score.js:18` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element`: {HTMLElement} element The field wrapper; `fd`: {object} fd The field definition; `container`: {HTMLElement} container The parent container (form or panel) |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `rangeOf (blocks/tcs-content/form/tcs-score.js)`, `scoreProblem (blocks/tcs-content/form/tcs-score.js)`, `unitKey (blocks/tcs-content/form/tcs-score.js)`, `unitsOf (blocks/tcs-content/form/tcs-score.js)`, `addValidator (blocks/tcs-content/form/tcs-utils.js)`, `propOf (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `updateOrCreateInvalidMsg (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-buttons.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### buttonStyleOf (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-buttonstyleof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buttonStyleOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-buttons.js:18` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The Button style of a field definition (`default` when unset or unknown). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `propOf (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | styleButton |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:47`: `` wrapper.classList.add(`button-style-${buttonStyleOf(fd)}`); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### buttonLinkOf (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-buttonlinkof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buttonLinkOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-buttons.js:29` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The link of a Button: its published href and whether it opens a new tab, or null when the button has no (safe) Link. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd |
+| 8 | Return value | {{ href: string, newTab: boolean }\|null} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)`, `propOf (blocks/tcs-content/form/tcs-utils.js)`, `toPublishedPath (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | styleButton |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:48`: `const link = buttonLinkOf(fd);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### styleButton (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-stylebutton"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `styleButton`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-buttons.js:44` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Styles a rendered Button field and turns a plain button with a Link into a link. Submit and reset buttons keep their behaviour (no Link). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper`: {HTMLElement} wrapper The field wrapper; `fd`: {object} fd The field definition |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `buttonStyleOf`, `buttonLinkOf`, `announceNewTab (blocks/tcs-content/form/tcs-utils.js)`, `inEditor (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-calendar.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### monthGrid (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-monthgrid"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `monthGrid`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:19` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The weeks of a month (Monday first), each day as { iso, day, inMonth }. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `year`: {number} year; `month`: {number} month 0 to 11 |
+| 8 | Return value | {{ iso: string, day: number, inMonth: boolean }[][]} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `toISODate (blocks/tcs-content/form/tcs-dates.js)` |
+| 11 | Consumers | render |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:79`: `const weekdays = monthGrid(view.year, view.month)[0].map(({ iso }) => parseISODate(iso));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isAvailable (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-isavailable"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isAvailable`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:38` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True when a YYYY-MM-DD day is within min / max ('' for no limit). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `iso`; `min`; `max` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | render, build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:82`: `const available = isAvailable(iso, min, max);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### CHEVRON (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-chevron"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `CHEVRON`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:43` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `direction` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:125`: `<button type="button" class="form-calendar-nav" data-step="-1" aria-label="${t('previousMonth')}">${CHEVRON('left')}</button>` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### closeCalendar (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-closecalendar"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `closeCalendar`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:47` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `returnFocus = true` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | build, decorateCalendars |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:140`: `if (openCalendar && openCalendar.popup !== popup) closeCalendar(false);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### choose (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-choose"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `choose`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:56` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `input`; `iso` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:166`: `choose(input, today);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### render (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-render"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `render`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:69` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `state` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `monthGrid`, `isAvailable`, `dateValueOf (blocks/tcs-content/form/tcs-dates.js)`, `parseISODate (blocks/tcs-content/form/tcs-dates.js)`, `toISODate (blocks/tcs-content/form/tcs-dates.js)` |
+| 11 | Consumers | moveFocus, build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:105`: `render(state)?.focus();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### moveFocus (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-movefocus"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `moveFocus`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:98` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `state`; `days`; `months = 0` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `render`, `parseISODate (blocks/tcs-content/form/tcs-dates.js)`, `toISODate (blocks/tcs-content/form/tcs-dates.js)` |
+| 11 | Consumers | build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:159`: `moveFocus(state, 0, Number(nav.dataset.step));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### build (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-build"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `build`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:108` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `input` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isAvailable`, `CHEVRON`, `closeCalendar`, `choose`, `render`, `moveFocus`, `dateValueOf (blocks/tcs-content/form/tcs-dates.js)`, `parseISODate (blocks/tcs-content/form/tcs-dates.js)`, `toISODate (blocks/tcs-content/form/tcs-dates.js)`, `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | decorateCalendars |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:215`: `build(input);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorateCalendars (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-decoratecalendars"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorateCalendars`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:211` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Adds the site calendar to the date inputs of a form (once each), with or without a display format (the runtime then swaps the input between text and date). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `closeCalendar`, `build` |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:192`: `decorateCalendars(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-conditions.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### normalise (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-normalise"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalise`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:15` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | matches |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:34`: `const expected = normalise(condition);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### conditionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-conditionof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `conditionOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The condition of a field definition ('' when it has none). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd Field definition |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `propOf (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:149`: `condition: conditionOf(index.get(wrapper.dataset.id)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### matches (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-matches"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `matches`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:33` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True when a controller's selection matches a condition. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `condition`: {string} condition The authored value; `selection` |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `normalise` |
+| 11 | Consumers | resolveShown, applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:52`: `controller.id !== item.id && counts(controller) && matches(item.condition, controller)));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### resolveShown (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-resolveshown"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `resolveShown`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:47` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The ids of the conditional fields to show. Chains: starts with every conditional field hidden and shows those a shown controller matches, until nothing changes. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `conditionals`; `controllers` |
+| 8 | Return value | {Set<string>} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `matches` |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:161`: `const shown = resolveShown(conditionals, controllers);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### sharedSpan (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharedspan"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `sharedSpan`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:68` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The span a dropdown keeps when the field it shows (fieldSpan columns) shares its row. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `dropdownSpan`: {number} dropdownSpan; `fieldSpan`: {number} fieldSpan |
+| 8 | Return value | {number\|null} The dropdown's span (unchanged when both fit, never below 1), or null |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | shareRow |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:128`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### spanOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-spanof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `spanOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:75` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The span of a col-N class list (12 without one). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `classNames` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### selectionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-selectionof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `selectionOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:80` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | controllersOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:99`: `.map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### controllersOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-controllersof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `controllersOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:96` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `selectionOf` |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:160`: `const controllers = controllersOf(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### modelOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-modelof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `modelOf`, async, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:102` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | Promise (no documented value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:162`: `const model = await modelOf(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### setControlsDisabled (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `setControlsDisabled`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:111` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper`; `hidden` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:172`: `setControlsDisabled(wrapper, !visible);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### shareRow (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharerow"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `shareRow`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:125` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper`; `controller`; `shown` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `sharedSpan`, `spanOfElement (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | applyConditions |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:175`: `shareRow(wrapper, controllers.find((controller) => matches(condition, controller)` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### applyConditions (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-applyconditions"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `applyConditions`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:143` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Applies the Show only if conditions of a rendered form and keeps them up to date. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form The rendered form; `formDef`: {object} formDef Its definition |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `conditionOf`, `matches`, `resolveShown`, `controllersOf`, `modelOf`, `setControlsDisabled`, `shareRow`, `indexFields (blocks/tcs-content/form/tcs-utils.js)`, `inEditor (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### hiddenNames (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-hiddennames"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hiddenNames`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:191` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The names of the fields Show only if hides now. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-dates.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### toISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-toisodate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `toISODate`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:12` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A date as YYYY-MM-DD in local time. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `date`: {Date} date |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | parseISODate, nextDay, `blocks/tcs-content/form/components/date-range/date-range.js`, `blocks/tcs-content/form/tcs-calendar.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:26`: `return toISODate(date) === match[0] ? date : null;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### parseISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-parseisodate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `parseISODate`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A YYYY-MM-DD value as a local Date, or null. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string} value |
+| 8 | Return value | {Date\|null} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `toISODate` |
+| 11 | Consumers | nextDay, minDateFor, dateProblem, `blocks/tcs-content/form/components/date-range/date-range.js`, `blocks/tcs-content/form/tcs-calendar.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:31`: `const date = parseISODate(value);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### nextDay (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-nextday"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `nextDay`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:30` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The day after a YYYY-MM-DD value. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `toISODate`, `parseISODate` |
+| 11 | Consumers | minDateFor |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:45`: `if (kind === 'end' && parseISODate(start) && start >= today) return nextDay(start);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### minDateFor (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-mindatefor"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `minDateFor`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:44` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The first allowed day of a Date Range field. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `kind`: {'start'\|'end'} kind; `start`: {string} start The nearest Start date above an End date ('' when none); `today`: {string} today Today, YYYY-MM-DD |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `parseISODate`, `nextDay` |
+| 11 | Consumers | `blocks/tcs-content/form/components/date-range/date-range.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:37`: `const min = minDateFor(kind, start, today);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### dateProblem (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-dateproblem"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `dateProblem`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:57` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The problem of a Date Range value, as a placeholder key, or null. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `kind`: {'start'\|'end'} kind; `value`: {string} value The field's value; `start`: {string} start The nearest Start date (End dates); `today`: {string} today Today, YYYY-MM-DD |
+| 8 | Return value | {null\|'dateNotPast'\|'dateAfterStart'} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `parseISODate` |
+| 11 | Consumers | `blocks/tcs-content/form/components/date-range/date-range.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:40`: `const problem = dateProblem(kind, dateValueOf(input), start, today);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### dateValueOf (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-datevalueof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `dateValueOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:71` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The value of a date input as YYYY-MM-DD: with a display format the forms runtime shows the formatted date and keeps the value in its `edit-value` attribute. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `input`: {HTMLInputElement} input |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/date-range/date-range.js`, `blocks/tcs-content/form/tcs-calendar.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:36`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### dateRangeKind (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-daterangekind"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `dateRangeKind`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-dates.js:81` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The kind of a Date Range field definition ('start' or 'end'), or '' for other fields. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd Field definition |
+| 8 | Return value | {''\|'start'\|'end'} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/date-range/date-range.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:30`: `const kind = dateRangeKind({ ...fd, ':type': 'date-range' }) || 'start';` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-entries.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### isFilled (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-isfilled"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isFilled`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:13` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True for a value that counts as filled in. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | entryReady, `blocks/tcs-content/form/components/saved-entries/saved-entries.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-entries.js:25`: `&& fields.every((field) => field.valid !== false && (!field.required || isFilled(field.value)))` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### entryReady (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-entryready"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `entryReady`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:23` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True when Save Details can save: every required field is filled in and no field is invalid. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fields` |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isFilled` |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:138`: `save.classList.toggle('is-ready', entryReady(fields));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### minimumOf (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-minimumof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `minimumOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:30` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The Minimum entries of a Saved Entries panel (default 1, never below 0). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `propOf (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:97`: `panel.dataset.minEntries = minimumOf(fd);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### minimumProblem (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-minimumproblem"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `minimumProblem`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:40` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The minimum problem of a panel, as { key, count }, or null. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `saved`: {number} saved Saved entries; `minimum`: {number} minimum Minimum entries |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:155`: `const problem = minimumProblem(entriesOf(panel).length, Number(panel.dataset.minEntries ?? 1));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### entriesOf (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-entriesof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `entriesOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:45` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The saved entries of a panel element ([] when none). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `panel` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/tcs-submit.js`, `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:142`: `list.replaceChildren(...entriesOf(panel).map((entry, index) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### setEntries (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-setentries"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `setEntries`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:50` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Replaces the saved entries of a panel element. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `panel`; `entries` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:162`: `setEntries(panel, entries);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### inSavedEntries (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-insavedentries"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `inSavedEntries`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-entries.js:55` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True for a field wrapper inside a Saved Entries panel. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-layout.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### alignmentOf (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `alignmentOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:15` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The alignment of a field definition (`left` when unset or unknown). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `propOf (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | alignField |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### alignmentClass (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentclass"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `alignmentClass`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:26` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The alignment class of a dropdown with a span, or '' when none applies (Left, or full width). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `alignment`: {string} alignment; `span`: {number} span Column Span, 1 to 12 |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | alignField |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### alignField (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignfield"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `alignField`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:36` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Applies a dropdown's alignment to its rendered wrapper. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `wrapper`: {HTMLElement} wrapper; `fd`: {object} fd |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `alignmentOf`, `alignmentClass`, `spanOfElement (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-score.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### unitsOf (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-unitsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `unitsOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-score.js:20` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The units of a Score field (its comma separated Units), without empty or repeated ones. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string} value Authored units |
+| 8 | Return value | {string[]} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/score/score.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-score.js:25`: `return unique.length ? unique : unitsOf(DEFAULT_UNITS);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### rangeOf (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-rangeof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `rangeOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-score.js:29` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The range of a unit ({ min, max, message }) or null. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `unit` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | scoreProblem, `blocks/tcs-content/form/components/score/score.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-score.js:41`: `const range = rangeOf(unit);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### scoreProblem (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-scoreproblem"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `scoreProblem`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-score.js:39` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The problem of a score, as a placeholder key, or null (empty values are the runtime's). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string\|number} value; `unit`: {string} unit |
+| 8 | Return value | {null\|string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `rangeOf` |
+| 11 | Consumers | `blocks/tcs-content/form/components/score/score.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/score/score.js:48`: `const problem = scoreProblem(input.value, select.value);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### formatScore (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-formatscore"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formatScore`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-score.js:54` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A score for a summary: `9.2 CGPA`, `93.1%`. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string\|number} value; `unit`: {string} unit |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:45`: `if (unit !== undefined && isFilled(value)) text = formatScore(value, unit);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### unitKey (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-unitkey"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `unitKey`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-score.js:61` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The data key of a Score's unit: `{Name}Unit`. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `name` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/score/score.js`, `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/score/score.js:25`: `select.name = unitKey(fd?.name || input.name);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-submit.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### formTitleOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-formtitleof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formTitleOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:29` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The title sent with the data: Form Title / Heading, else the form's title. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `formDef`: {object} formDef |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:211`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### submitUrlOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-submiturlof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `submitUrlOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:39` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The Submit URL of a form, '' when none or when it isn't https or a site path. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `formDef`: {object} formDef |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | useSubmitUrl |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:232`: `const url = submitUrlOf(formDef);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### collectData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-collectdata"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `collectData`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:50` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The data of a form from its fields. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fields` |
+| 8 | Return value | {object} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `unitKey (blocks/tcs-content/form/tcs-score.js)` |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### withoutHidden (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-withouthidden"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `withoutHidden`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:66` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The data without the given names (fields Show only if hides). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `data`: {object} data; `names`: {string[]} names |
+| 8 | Return value | {object} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### payloadOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-payloadof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `payloadOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:72` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The request body. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `formTitle`; `data` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:211`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### modelOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-modelof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `modelOf`, async, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:76` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | Promise (no documented value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:197`: `const model = await modelOf(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### wrapperOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-wrapperof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `wrapperOf`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:85` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `id` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | fieldsFromModel |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:91`: `const wrapper = wrapperOf(form, field.id);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### fieldsFromModel (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `fieldsFromModel`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:87` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `model` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `wrapperOf` |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:200`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### fieldsFromDom (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfromdom"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `fieldsFromDom`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:105` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:200`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### savedEntriesData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-savedentriesdata"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `savedEntriesData`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:126` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `entriesOf (blocks/tcs-content/form/tcs-entries.js)` |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:203`: `...savedEntriesData(form),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### validate (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-validate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `validate`, async, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:133` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Validates the form; shows the errors and focuses the first one. True when it can be sent. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `model` |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `entriesOf (blocks/tcs-content/form/tcs-entries.js)`, `minimumProblem (blocks/tcs-content/form/tcs-entries.js)`, `runValidators (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `updateOrCreateInvalidMsg (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:198`: `if (!(await validate(form, model))) return;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### showResult (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-showresult"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `showResult`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:169` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `block`; `ok`; `reason` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)`, `stripTags (blocks/tcs-content/form/util.js)` |
+| 11 | Consumers | send |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:218`: `showResult(form, block, ok, reason);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### send (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-send"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `send`, async, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:192` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `formDef`; `block`; `url` |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `formTitleOf`, `collectData`, `withoutHidden`, `payloadOf`, `modelOf`, `fieldsFromModel`, `fieldsFromDom`, `savedEntriesData`, `validate`, `showResult`, `hiddenNames (blocks/tcs-content/form/tcs-conditions.js)` |
+| 11 | Consumers | useSubmitUrl |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:241`: `send(form, formDef, block, url).catch(() => announce(form, t('submitError')));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### useSubmitUrl (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-usesubmiturl"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `useSubmitUrl`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:231` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Sends a rendered form to its Submit URL (no-op without one, and in Universal Editor). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form The rendered form; `formDef`: {object} formDef Its definition; `block`: {HTMLElement} block The form block |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `submitUrlOf`, `send`, `announce (blocks/tcs-content/form/tcs-utils.js)`, `inEditor (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-theme.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### backButtonEnabled (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backbuttonenabled"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `backButtonEnabled`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:22` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True when the form shows the Back button: Back button (`backButtonOption`) Enabled (the default) or Disabled; forms authored before read the on / off `backButton`. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `props = {}`: {object} props Form properties |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | buildHeader |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:66`: `const showBack = backButtonEnabled(props);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### homeOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-homeof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `homeOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:35` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The site's home page of a path: its locale root (`/en/`) or `/`. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `pathname = '/'`: {string} pathname |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | backHrefOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:50`: `return url && isSafeUrl(url, { links: true }) ? url : homeOf(pathname);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### backHrefOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backhrefof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `backHrefOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:48` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Where Back goes without history: Back: page without history (`backUrl`, published path), else the site's home page. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `props = {}`: {object} props Form properties; `pathname = '/'`: {string} pathname The page's path |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `homeOf`, `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)`, `toPublishedPath (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | buildHeader |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:73`: `back.href = backHrefOf(props, window.location.pathname);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isComplete (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-iscomplete"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isComplete`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:58` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True when every required, shown and enabled field outside Saved Entries is filled in. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fields` |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | trackCompleteness |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:166`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### buildHeader (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-buildheader"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buildHeader`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:62` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `block`; `formDef` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `backButtonEnabled`, `backHrefOf`, `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | decorateTcsForm |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:184`: `const header = buildHeader(block, formDef);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### labelAsFirstOption (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-labelasfirstoption"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `labelAsFirstOption`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:100` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorateTcsForm |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:190`: `labelAsFirstOption(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### addCounters (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-addcounters"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `addCounters`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:122` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `fields` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | decorateTcsForm |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:191`: `addCounters(form, indexFields(formDef));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### requiredFields (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-requiredfields"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `requiredFields`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:146` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | trackCompleteness |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:166`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### trackCompleteness (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-trackcompleteness"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `trackCompleteness`, module-private |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:161` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `isComplete`, `requiredFields`, `entriesOf (blocks/tcs-content/form/tcs-entries.js)` |
+| 11 | Consumers | decorateTcsForm |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:195`: `trackCompleteness(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorateTcsForm (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-decoratetcsform"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorateTcsForm`, async, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:177` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Applies the TCS theme to a rendered form block (no-op for other themes). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `block`: {HTMLElement} block The form block; `formDef`: {object} formDef The form definition |
+| 8 | Return value | Promise (no value) |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `buildHeader`, `labelAsFirstOption`, `addCounters`, `trackCompleteness`, `decorateCalendars (blocks/tcs-content/form/tcs-calendar.js)`, `indexFields (blocks/tcs-content/form/tcs-utils.js)`, `loadPlaceholders (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/form/tcs-utils.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### fill (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-fill"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `fill`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:47` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Fills {name} slots of a text. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `text`: {string} text Text with {name} slots; `values = {}`: {object} [values] Slot values |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | t |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:58`: `return fill(placeholders[key] || FALLBACKS[key] || key, values);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### t (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-t"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `t`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:57` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The UI text of a key: the placeholders sheet's text, else the English fallback. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `key`: {string} key Placeholder key (FALLBACKS); `values`: {object} [values] Slot values |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `fill` |
+| 11 | Consumers | announceNewTab, `blocks/tcs-content/form/components/contact-card/contact-card.js`, `blocks/tcs-content/form/components/date-range/date-range.js`, `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/components/score/score.js`, `blocks/tcs-content/form/tcs-calendar.js`, `blocks/tcs-content/form/tcs-submit.js`, `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:198`: `` note.textContent = ` ${t('opensInNewTab')}`; `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### loadPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-loadplaceholders"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `loadPlaceholders`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:66` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Reads the locale's placeholders sheet once (`/<locale>/placeholders.json`, columns Key and Text). A missing sheet keeps the English fallbacks. Never throws. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | {Promise<object>} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:181`: `await loadPlaceholders();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### setPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-setplaceholders"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `setPlaceholders`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:84` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | For tests: replaces the loaded placeholders. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `values = {}` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isSafeUrl (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-issafeurl"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isSafeUrl`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:95` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True for an https URL or a site path (`/…`, not `//…`); with `links`, also http, mailto and tel. Everything else (javascript:, data:, relative paths) is refused. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `url`: {string} url Authored URL; `{ links = false } = {}` |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-buttons.js`, `blocks/tcs-content/form/tcs-submit.js`, `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:33`: `if (!isSafeUrl(href, { links: true })) return null;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### toPublishedPath (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-topublishedpath"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `toPublishedPath`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:118` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The published path of an AEM page path, as paths.json maps it: `/content/<site>/<country>/<locale>/rest.html` → `/<locale>/rest`; `/content/<site>/language-masters/en/rest` → `/language-masters/en/rest`. Other values (site paths, URLs) are returned unchanged. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `path`: {string} path Authored path |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-buttons.js`, `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:32`: `const href = toPublishedPath(raw);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### telHref (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-telhref"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `telHref`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:133` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The tel: link of a phone number (digits, a leading +). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `phone`: {string} phone Phone number as authored |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/contact-card/contact-card.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:32`: `const phones = listOf(propOf(fd, 'phones')).filter((phone) => telHref(phone));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### itemsOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-itemsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `itemsOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:145` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The items of a form definition container, in both shapes: `items` (runtime state) and `:items` / `:itemsOrder` (the published form JSON). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `container`: {object} container Form or panel definition |
+| 8 | Return value | {object[]} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | indexFields |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:160`: `itemsOf(formDef).forEach((item) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### indexFields (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-indexfields"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `indexFields`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:159` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Every field of a form definition by id (panels included). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `formDef`: {object} formDef Form definition; `index = new Map()`: {Map<string, object>} [index] |
+| 8 | Return value | {Map<string, object>} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `itemsOf` |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-theme.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:162`: `if (itemsOf(item).length) indexFields(item, index);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### propOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-propof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `propOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:173` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A site property of a field: its `properties` (custom properties of AEM Forms) or the field. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd Field definition; `name`: {string} name Property name |
+| 8 | Return value | {*} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/contact-card/contact-card.js`, `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/components/score/score.js`, `blocks/tcs-content/form/tcs-buttons.js`, `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-entries.js`, `blocks/tcs-content/form/tcs-layout.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:30`: `const name = String(propOf(fd, 'contactName') ?? '').trim();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### spanOfElement (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-spanofelement"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `spanOfElement`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:178` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The column span of a field wrapper (its col-N class), 12 when it has none. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `element` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-layout.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:128`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### inEditor (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-ineditor"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `inEditor`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:184` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True in Universal Editor's edit rendering of a form. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/tcs-buttons.js`, `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:129`: `if (inEditor(panel)) {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### announceNewTab (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announcenewtab"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `announceNewTab`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:194` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Adds the hidden "(opens in a new tab)" text to a link that opens a new tab, once. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `link`: {HTMLAnchorElement} link |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `t` |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-buttons.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:59`: `announceNewTab(anchor);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### liveRegion (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-liveregion"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `liveRegion`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:203` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A visually hidden live region of the form (polite), created once. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | announce |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:217`: `const region = liveRegion(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### announce (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announce"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `announce`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:216` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Announces a message in the form's live region. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`; `message` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `liveRegion` |
+| 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:165`: `announce(form(), t('entryDeleted'));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### addValidator (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-addvalidator"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `addValidator`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:230` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Registers a site check of a form (Date Range, Score): it shows its own message and returns false when the field is invalid. tcs-submit.js runs every check before sending. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form; `check`: {() => boolean} check |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/components/date-range/date-range.js`, `blocks/tcs-content/form/components/score/score.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:66`: `addValidator(form, check);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### runValidators (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-runvalidators"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `runValidators`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:237` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Runs every site check of a form; true when all pass. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:142`: `let valid = runValidators(form);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
 
 ## `blocks/tcs-content/modal/modal.js`
 
@@ -2976,25 +5684,25 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `checkComponent` | `blocks/tcs-proxy/shared/model-validator.js:211` | yes | Composes one component's proxy and compares it with the Adobe document. Shared by `validate` (local Adobe file) and `compare` (newer Adobe file). | validate, compare |
 | `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:385` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
 | `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:391` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
-| `validate` | `blocks/tcs-proxy/shared/model-validator.js:468` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
-| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:613` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
-| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:614` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:616` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:623` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
-| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
-| `byId` | `blocks/tcs-proxy/shared/model-validator.js:650` | no | Map of items by `id`. | diffAdobeDocs |
-| `byName` | `blocks/tcs-proxy/shared/model-validator.js:651` | no | Map of items by `name`. | diffAdobeDocs |
-| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:655` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
-| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:667` | yes | Differences between two Adobe documents of one component. | compare |
-| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
-| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:758` | no | Parses `--key value` command-line options. | main |
-| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:768` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
-| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:780` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
-| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:808` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
-| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:832` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
-| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:837` | no | Renders the upstream comparison as Markdown. | compare |
-| `compare` | `blocks/tcs-proxy/shared/model-validator.js:869` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
-| `main` | `blocks/tcs-proxy/shared/model-validator.js:920` | no | CLI entry: parses the command and runs it. | module top level |
+| `validate` | `blocks/tcs-proxy/shared/model-validator.js:470` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
+| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:615` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
+| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:616` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:618` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:625` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
+| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:629` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
+| `byId` | `blocks/tcs-proxy/shared/model-validator.js:652` | no | Map of items by `id`. | diffAdobeDocs |
+| `byName` | `blocks/tcs-proxy/shared/model-validator.js:653` | no | Map of items by `name`. | diffAdobeDocs |
+| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:657` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
+| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:669` | yes | Differences between two Adobe documents of one component. | compare |
+| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:746` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
+| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:760` | no | Parses `--key value` command-line options. | main |
+| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:770` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
+| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:782` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
+| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:810` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
+| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:834` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
+| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:839` | no | Renders the upstream comparison as Markdown. | compare |
+| `compare` | `blocks/tcs-proxy/shared/model-validator.js:871` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
+| `main` | `blocks/tcs-proxy/shared/model-validator.js:922` | no | CLI entry: parses the command and runs it. | module top level |
 | `runReport` | `.github/scripts/lint-score.mjs:29` | no | Runs one package.json lint script with a JSON report file and returns the parsed report. | module top level |
 | `summarize` | `.github/scripts/lint-score.mjs:38` | no | Totals files, clean files, errors and warnings for one linter. | module top level |
 | `score` | `.github/scripts/lint-score.mjs:76` | no | Lint score: percentage of clean files, rounded down to one decimal (100 when no files). | module top level |

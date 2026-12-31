@@ -1,0 +1,66 @@
+{
+  "definitions": [
+    {
+      "title": "Form Button",
+      "id": "form-button",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/button/v1/button",
+            "template": {
+              "jcr:title": "Button",
+              "fieldType": "button"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "form-button",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../form-common/_basic-fields.json#/fields"
+        },
+        {
+          "component": "aem-content",
+          "name": "buttonLink",
+          "label": "Link",
+          "valueType": "string",
+          "description": "Site: a page or URL; the button becomes a link styled as the button. AEM pages open at their published path."
+        },
+        {
+          "component": "boolean",
+          "name": "buttonNewTab",
+          "label": "Open in a new tab",
+          "valueType": "boolean",
+          "description": "Site: opens the Link in a new tab (announced to screen reader users)."
+        },
+        {
+          "component": "select",
+          "name": "buttonStyle",
+          "label": "Button style",
+          "valueType": "string",
+          "value": "default",
+          "description": "Site (TCS theme). Disabled: turn Enable Component off.",
+          "options": [
+            { "name": "Default", "value": "default" },
+            { "name": "Primary", "value": "primary" },
+            { "name": "Secondary", "value": "secondary" },
+            { "name": "Tertiary", "value": "tertiary" },
+            { "name": "Outline", "value": "outline" }
+          ]
+        },
+        {
+          "...": "../form-common/_help-container.json#/fields"
+        }
+      ]
+    }
+  ]
+}

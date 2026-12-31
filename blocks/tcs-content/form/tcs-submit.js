@@ -1,0 +1,245 @@
+/**
+ * Form block, Submit URL (site; form property `submitUrl`): instead of the form's AEM submit
+ * action (which needs the AEM publish host in code), a form with a Submit URL validates in the
+ * browser and POSTs JSON `{ formTitle, data }` to it. Only https URLs and site paths are used.
+ *
+ * - data: the fields' values under their Names; fields hidden by the rules or by Show only if
+ *   and unbound fields are left out; Saved Entries as a list under the panel's Name; a Score's
+ *   unit as `{Name}Unit`. File attachments are not sent (JSON).
+ * - outcome: the thank-you message (or the form's Redirect URL) or an error message with the
+ *   values kept, and a bubbling `form:result` event on the block, `detail: { ok, reason }`.
+ *   Field values never go to the console or to the event.
+ */
+import { DEFAULT_THANK_YOU_MESSAGE } from './constant.js';
+import { hiddenNames } from './tcs-conditions.js';
+import { entriesOf, minimumProblem } from './tcs-entries.js';
+import { unitKey } from './tcs-score.js';
+import {
+  announce, inEditor, isSafeUrl, runValidators, t,
+} from './tcs-utils.js';
+import { stripTags, updateOrCreateInvalidMsg } from './util.js';
+
+const STATIC_TYPES = new Set(['button', 'plain-text', 'image', 'captcha', 'panel', 'form', 'file-input']);
+
+/**
+ * The title sent with the data: Form Title / Heading, else the form's title.
+ * @param {object} formDef
+ * @returns {string}
+ */
+export function formTitleOf(formDef) {
+  const props = formDef?.properties || {};
+  return String(props.formHeading || formDef?.title || formDef?.label?.value || props['jcr:title'] || '').trim();
+}
+
+/**
+ * The Submit URL of a form, '' when none or when it isn't https or a site path.
+ * @param {object} formDef
+ * @returns {string}
+ */
+export function submitUrlOf(formDef) {
+  const url = String(formDef?.properties?.submitUrl ?? '').trim();
+  return isSafeUrl(url) ? url : '';
+}
+
+/**
+ * The data of a form from its fields.
+ * @param {{ name: string, value: *, visible?: boolean, unbound?: boolean, fieldType?: string,
+ *   inEntries?: boolean, unit?: string }[]} fields
+ * @returns {object}
+ */
+export function collectData(fields) {
+  return fields.reduce((data, field) => {
+    if (!field?.name || field.visible === false || field.unbound || field.inEntries
+      || STATIC_TYPES.has(field.fieldType)) return data;
+    data[field.name] = field.value ?? '';
+    if (field.unit !== undefined) data[unitKey(field.name)] = field.unit;
+    return data;
+  }, {});
+}
+
+/**
+ * The data without the given names (fields Show only if hides).
+ * @param {object} data
+ * @param {string[]} names
+ * @returns {object}
+ */
+export function withoutHidden(data, names) {
+  const hidden = new Set(names);
+  return Object.fromEntries(Object.entries(data).filter(([name]) => !hidden.has(name)));
+}
+
+/** The request body. */
+export function payloadOf(formTitle, data) {
+  return { formTitle, data };
+}
+
+async function modelOf(form) {
+  try {
+    const { getFormModel } = await import('./rules/index.js');
+    return getFormModel(form.dataset.id);
+  } catch (e) {
+    return undefined;
+  }
+}
+
+const wrapperOf = (form, id) => form.querySelector(`[data-id="${CSS.escape(id)}"]`);
+
+function fieldsFromModel(form, model) {
+  const fields = [];
+  model.visit((field) => {
+    if (field.isContainer) return;
+    const wrapper = wrapperOf(form, field.id);
+    fields.push({
+      name: field.name,
+      value: field.value,
+      visible: field.visible,
+      unbound: field.dataRef === null,
+      fieldType: field.fieldType,
+      inEntries: !!wrapper?.closest('.saved-entries-panel'),
+      unit: wrapper?.querySelector('select.score-unit')?.value,
+    });
+  });
+  return fields;
+}
+
+function fieldsFromDom(form) {
+  return [...form.querySelectorAll('.field-wrapper[data-id]')]
+    .filter((wrapper) => !wrapper.matches('fieldset.panel-wrapper'))
+    .map((wrapper) => {
+      const controls = [...wrapper.querySelectorAll('input, select:not(.score-unit), textarea')];
+      const first = controls[0];
+      let value = first?.value;
+      if (first?.type === 'checkbox' && controls.length > 1) value = controls.filter((c) => c.checked).map((c) => c.value);
+      else if (first?.type === 'checkbox') value = first.checked ? first.value : (first.dataset.uncheckedValue ?? '');
+      else if (first?.type === 'radio') value = controls.find((c) => c.checked)?.value ?? '';
+      return {
+        name: wrapper.getAttribute('name') || first?.name,
+        value,
+        visible: wrapper.dataset.visible !== 'false' && !first?.disabled,
+        fieldType: wrapper.matches('.button-wrapper') ? 'button' : 'field',
+        inEntries: !!wrapper.closest('.saved-entries-panel'),
+        unit: wrapper.querySelector('select.score-unit')?.value,
+      };
+    });
+}
+
+function savedEntriesData(form) {
+  return Object.fromEntries([...form.querySelectorAll('.saved-entries-panel')]
+    .filter((panel) => panel.dataset.visible !== 'false')
+    .map((panel) => [panel.getAttribute('name') || panel.dataset.id, entriesOf(panel).map((entry) => entry.values)]));
+}
+
+/** Validates the form; shows the errors and focuses the first one. True when it can be sent. */
+async function validate(form, model) {
+  if (model) model.validate();
+  await new Promise((resolve) => { window.setTimeout(resolve, 0); });
+  // Saved Entries fields are checked by Save Details, hidden fields not at all
+  form.querySelectorAll('.saved-entries-panel .field-invalid, [data-condition-hidden].field-invalid').forEach((wrapper) => {
+    const control = wrapper.querySelector('input, select, textarea');
+    control?.setCustomValidity?.('');
+    if (control) updateOrCreateInvalidMsg(control, '');
+  });
+  let valid = runValidators(form);
+  [...form.elements].forEach((control) => {
+    if (control.closest('.saved-entries-panel') || control.disabled || !control.willValidate) return;
+    if (!control.checkValidity()) {
+      valid = false;
+      if (!control.closest('.field-wrapper')?.classList.contains('field-invalid')) {
+        updateOrCreateInvalidMsg(control, control.validationMessage);
+      }
+    }
+  });
+  if (form.querySelector('.field-invalid:not([data-condition-hidden], .saved-entries-panel .field-invalid)')) valid = false;
+  form.querySelectorAll('.saved-entries-panel').forEach((panel) => {
+    if (panel.dataset.visible === 'false') return;
+    const problem = minimumProblem(entriesOf(panel).length, Number(panel.dataset.minEntries ?? 1));
+    const message = panel.querySelector('.saved-entries-error');
+    if (message) message.textContent = problem ? t(problem.key, { count: problem.count }) : '';
+    panel.classList.toggle('saved-entries-invalid', !!problem);
+    if (problem) valid = false;
+  });
+  if (!valid) {
+    const first = form.querySelector('.field-invalid:not(.saved-entries-panel .field-invalid) :is(input, select, textarea):not(:disabled), .saved-entries-invalid .saved-entries-save');
+    first?.focus();
+    first?.scrollIntoView?.({ block: 'center' });
+  }
+  return valid;
+}
+
+function showResult(form, block, ok, reason) {
+  block?.dispatchEvent(new CustomEvent('form:result', { bubbles: true, detail: ok ? { ok } : { ok, reason } }));
+  form.parentElement.querySelectorAll(':scope > .form-message').forEach((message) => message.remove());
+  const message = document.createElement('div');
+  message.className = `form-message ${ok ? 'success-message' : 'error-message'}`;
+  message.setAttribute('role', ok ? 'status' : 'alert');
+  message.tabIndex = -1;
+  if (ok) {
+    const redirectUrl = form.dataset.redirectUrl || '';
+    if (redirectUrl && isSafeUrl(redirectUrl)) {
+      window.location.assign(redirectUrl);
+      return;
+    }
+    message.innerHTML = stripTags(form.dataset.thankYouMsg || '') || DEFAULT_THANK_YOU_MESSAGE;
+    form.hidden = true;
+    form.closest('.form')?.querySelector('.form-tcs-header')?.setAttribute('hidden', '');
+  } else {
+    message.textContent = t('submitError');
+  }
+  form.insertAdjacentElement('beforebegin', message);
+  message.focus();
+}
+
+async function send(form, formDef, block, url) {
+  if (form.dataset.submitting === 'true') return;
+  form.dataset.submitting = 'true';
+  const submit = form.querySelector('button[type="submit"]');
+  try {
+    const model = await modelOf(form);
+    if (!(await validate(form, model))) return;
+    if (submit) submit.disabled = true;
+    const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);
+    const data = {
+      ...withoutHidden(collectData(fields), hiddenNames(form)),
+      ...savedEntriesData(form),
+    };
+    let ok = false;
+    let reason = '';
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),
+      });
+      ok = response.ok;
+      if (!ok) reason = `http-${response.status}`;
+    } catch (e) {
+      reason = 'network';
+    }
+    showResult(form, block, ok, reason);
+  } finally {
+    form.dataset.submitting = 'false';
+    if (submit) submit.disabled = false;
+  }
+}
+
+/**
+ * Sends a rendered form to its Submit URL (no-op without one, and in Universal Editor).
+ * @param {HTMLFormElement} form The rendered form
+ * @param {object} formDef Its definition
+ * @param {HTMLElement} block The form block
+ */
+export function useSubmitUrl(form, formDef, block) {
+  const url = submitUrlOf(formDef);
+  if (!url || !form || inEditor(form)) return;
+  form.dataset.submitUrl = url;
+  const intercept = (event) => {
+    const submitter = event.type === 'submit' ? event.submitter : event.target.closest?.('button[type="submit"]');
+    if (event.type === 'click' && !submitter) return;
+    // the forms runtime would send to the AEM submit action: stop it here (capture phase)
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    send(form, formDef, block, url).catch(() => announce(form, t('submitError')));
+  };
+  form.addEventListener('click', intercept, true);
+  form.addEventListener('submit', intercept, true);
+}

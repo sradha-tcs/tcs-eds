@@ -20,6 +20,11 @@
       "id": "tcs-structure",
       "title": "TCS Structure",
       "folder": "blocks/tcs-structure"
+    },
+    {
+      "id": "custom-form-components",
+      "title": "Custom Form Components",
+      "folder": "blocks/tcs-content/form/components"
     }
   ],
   "ootbReplacements": {
@@ -51,7 +56,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "form"
       ]
     },
     "columns-container": {
@@ -68,7 +74,43 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "form"
+      ]
+    },
+    "form": {
+      "description": "Adaptive Form (blocks/tcs-content/form, AEM Forms): the AEM Forms field components and the site's Custom Form Components. Panels, accordions, wizards and modals inside a form use this filter too (data-aue-filter=\"form\"). Filter defined in _form.json.",
+      "definition": "form",
+      "components": [
+        "captcha",
+        "checkbox",
+        "checkbox-group",
+        "date-input",
+        "drop-down",
+        "email",
+        "file-input",
+        "form-accordion",
+        "form-button",
+        "form-fragment",
+        "form-image",
+        "form-modal",
+        "form-reset-button",
+        "form-submit-button",
+        "number-input",
+        "panel",
+        "password",
+        "plain-text",
+        "radio-group",
+        "rating",
+        "telephone-input",
+        "text-input",
+        "tnc",
+        "wizard",
+        "range",
+        "date-range",
+        "score",
+        "saved-entries",
+        "contact-card"
       ]
     }
   },

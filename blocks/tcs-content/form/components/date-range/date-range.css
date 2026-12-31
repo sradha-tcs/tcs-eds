@@ -1,0 +1,5 @@
+/* Date Range (Start / End), a site component: styled as a date field by the theme
+   (themes/tcs/tcs.css, the calendar of tcs-calendar.js). Kept for the component loader. */
+.form .date-wrapper[data-date-range] input[type='date'] {
+  min-inline-size: 0;
+}

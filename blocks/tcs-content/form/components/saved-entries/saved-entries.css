@@ -1,0 +1,101 @@
+/* Saved Entries (Save Details), a site component: the saved entries as grey cards (one column
+   per value, a delete button with the bin icon) above the panel's fields. */
+.form .saved-entries-panel {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-600) var(--space-500);
+  padding: 0;
+  border: 0;
+}
+
+.form .saved-entries-panel > legend {
+  grid-column: 1 / -1;
+  margin-block-end: var(--space-300);
+  padding: 0;
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form .saved-entries-list,
+.form .saved-entries-actions {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  gap: var(--space-300);
+}
+
+.form .saved-entries-list:empty {
+  display: none;
+}
+
+.form .saved-entries-actions {
+  align-items: center;
+}
+
+.form .saved-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-400);
+  padding: var(--space-400) var(--space-600);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface-canvas);
+}
+
+.form .saved-entry-values {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  gap: var(--space-200) var(--space-400);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-body-3);
+  overflow-wrap: anywhere;
+}
+
+.form .saved-entry-delete {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--icon-size-l);
+  block-size: var(--icon-size-l);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.form .saved-entry-delete::before {
+  content: '';
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../../../../icons/trash.svg') center / contain no-repeat;
+}
+
+.form .saved-entry-delete:hover {
+  background-color: var(--color-grey-100);
+}
+
+.form.theme-tcs .saved-entries-save {
+  padding-inline: var(--button-padding-inline);
+}
+
+.form .saved-entries-error {
+  margin: 0;
+  color: var(--form-error-color);
+  font-size: var(--font-size-body-3);
+}
+
+.form .saved-entries-error:empty {
+  display: none;
+}
+
+@media (width >= 37.5rem) {
+  .form .saved-entry-values {
+    grid-auto-flow: column;
+  }
+}
