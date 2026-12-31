@@ -32,6 +32,8 @@
  *   stays centred as in Figma.
  * --image-composition-texture-opacity: 6% per the requirements sheet (the Figma
  *   texture fill is 3%).
+ * --image-composition-background: the block's Background color (section 03). It
+ *   paints the block and is also the overlay over a background image.
  */
 
 /* ========================================================== 02 base layout */
@@ -46,12 +48,13 @@
   --image-composition-unit: calc(var(--image-composition-frame) / 1440);
   --image-composition-photo-clearance: calc(var(--image-composition-unit) * 310 + var(--space-800));
   --image-composition-texture-opacity: 6%;
+  --image-composition-background: var(--color-surface-panel);
 
   position: relative;
   isolation: isolate;
   overflow: clip;
   container-type: inline-size;
-  background-color: var(--color-surface-panel);
+  background-color: var(--image-composition-background);
   color: var(--color-text-primary);
 }
 
@@ -108,7 +111,7 @@
  * button roles.
  */
 .image-composition.bg-navy-color {
-  background-color: var(--careers-navy-background);
+  --image-composition-background: var(--careers-navy-background);
 }
 
 .image-composition .image-composition-backdrop > * {
@@ -124,11 +127,23 @@
 }
 
 /*
- * Over a background image, a scrim in the theme's own colour keeps the text readable
- * (WCAG 1.4.3): 80% white under dark text, 80% dark grey under light text.
+ * Over a background image, the Background color itself is the overlay (as in the
+ * approved Image Collage): 70% at the top to 85% at the bottom, with a faint light
+ * centre. Light, Dark and Navy each cover the image in their own colour, so the
+ * theme's text stays readable over any image, a white or a black one (WCAG 1.4.3).
+ * The texture (6%) is a separate layer above it.
  */
 .image-composition .image-composition-overlay {
-  background-color: var(--color-surface-image-overlay);
+  background:
+    radial-gradient(
+      circle at center,
+      color-mix(in srgb, var(--color-white) 4%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--image-composition-background) 70%, transparent),
+      color-mix(in srgb, var(--image-composition-background) 85%, transparent)
+    );
 }
 
 .image-composition .image-composition-texture {
