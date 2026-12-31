@@ -2,8 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, isSpace, normalizeConfig, settingOfValue,
-  splitWords, wordDelay,
+  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, colorOfLink, isSpace, normalizeConfig,
+  settingOfValue, splitWords, wordDelay,
 } from '../../../../blocks/tcs-proxy/proxy-text/proxy-text-config.js';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
@@ -25,7 +25,7 @@ describe('Proxy Text model', () => {
 
   it('has the spreadsheet tabs and fields in order', () => {
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth',
+      'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth', 'textColor',
     ]);
     assert.equal(field('text').component, 'richtext');
     assert.equal(field('textAnimation').component, 'boolean');
@@ -36,6 +36,11 @@ describe('Proxy Text model', () => {
   it('offers the spreadsheet widths', () => {
     assert.deepEqual(values('maxTextContentWidth'), ['', 'space-right-block-25']);
     assert.equal(field('maxTextContentWidth').value, '');
+  });
+
+  it('offers the spreadsheet text colours', () => {
+    assert.deepEqual(values('textColor'), ['', 'black', 'grey-600', 'white', 'grey-200']);
+    assert.equal(field('textColor').value, '');
   });
 
   it('enables only rich-text tools whose formatting reaches the page', () => {
@@ -68,6 +73,26 @@ describe('Proxy Text word animation', () => {
     assert.equal(settingOfValue('space-right-block-25'), 'maxTextContentWidth');
     assert.equal(settingOfValue(''), undefined);
     assert.equal(settingOfValue('Some text'), undefined);
+  });
+
+  it('normalizes Text Colour values and labels', () => {
+    assert.equal(normalizeConfig({ textColor: 'grey-600' }).config.textColor, 'grey-600');
+    assert.equal(normalizeConfig({ textColor: 'Grey 200 (#CDCDCD)' }).config.textColor, 'grey-200');
+    assert.equal(normalizeConfig({ textColor: '' }).config.textColor, '');
+    assert.equal(normalizeConfig({ textColor: 'pink' }).warnings.length, 1);
+    assert.equal(settingOfValue('white'), 'textColor');
+  });
+
+  it('reads colour links on this page only', () => {
+    const page = 'https://main--tcs-eds--sradha-tcs.aem.page/en/about';
+    assert.equal(colorOfLink('#grey-600', page), 'grey-600');
+    assert.equal(colorOfLink('#Black', page), 'black');
+    assert.equal(colorOfLink('/en/about#white', page), 'white');
+    assert.equal(colorOfLink('https://main--tcs-eds--sradha-tcs.aem.page/en/about#grey-200', page), 'grey-200');
+    assert.equal(colorOfLink('/en/other#grey-600', page), undefined);
+    assert.equal(colorOfLink('https://www.example.com/en/about#black', page), undefined);
+    assert.equal(colorOfLink('#anchor-our-services', page), undefined);
+    assert.equal(colorOfLink('/en/about', page), undefined);
   });
 
   it('splits words and keeps the whitespace between them', () => {

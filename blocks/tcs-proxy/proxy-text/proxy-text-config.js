@@ -1,6 +1,6 @@
 /*
- * Proxy Text helpers for the word-by-word text animation. Pure (no DOM), so
- * Node can import them for unit tests.
+ * Proxy Text settings, colour links and word-animation helpers. Pure (no DOM),
+ * so Node can import them for unit tests.
  */
 
 // Delay between two words, and the latest a word may start, so long texts don't wait
@@ -9,9 +9,14 @@ export const MAX_WORD_DELAY_MS = 1200;
 
 export const TEXT_WIDTHS = ['', 'space-right-block-25'];
 
+// the spreadsheet's text colours: Text Colour (whole block) and colour links
+// (words linked to #black, #grey-600, #white or #grey-200)
+export const TEXT_COLORS = ['black', 'grey-600', 'white', 'grey-200'];
+
 export const DEFAULTS = Object.freeze({
   textAnimation: false,
   maxTextContentWidth: '',
+  textColor: '',
 });
 
 const loose = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -43,20 +48,59 @@ export function normalizeConfig(values = {}) {
       config.maxTextContentWidth = match;
     }
   }
+  const rawColor = values.textColor;
+  if (rawColor !== undefined && String(rawColor).trim() !== '') {
+    // "grey-600", "Grey 600" or the label "Grey 600 (#626262)"
+    const compact = loose(rawColor);
+    const color = TEXT_COLORS.find((option) => compact.startsWith(loose(option)));
+    if (color === undefined) {
+      warnings.push(`textColor "${rawColor}" is not an option; using the default colour`);
+    } else {
+      config.textColor = color;
+    }
+  }
   return { config, warnings };
+}
+
+/**
+ * The colour a link stands for: a link to #black, #grey-600, #white or
+ * #grey-200 on this page colours its words instead of linking. Rich text
+ * keeps no colour styles when published, but it keeps links.
+ * @param {string} href the link's href attribute
+ * @param {string} pageUrl the page URL
+ * @returns {string|undefined} a TEXT_COLORS entry
+ */
+export function colorOfLink(href, pageUrl) {
+  const value = String(href ?? '').trim();
+  if (!value.includes('#')) return undefined;
+  let url;
+  let page;
+  try {
+    url = new URL(value, pageUrl);
+    page = new URL(pageUrl);
+  } catch {
+    return undefined;
+  }
+  if (!value.startsWith('#') && (url.origin !== page.origin || url.pathname !== page.pathname)) {
+    return undefined;
+  }
+  const name = decodeURIComponent(url.hash.slice(1)).toLowerCase();
+  return TEXT_COLORS.includes(name) ? name : undefined;
 }
 
 /**
  * The setting a bare value stands for, for blocks rendered without key cells
  * (one value per row, as Proxy Texts added before key-value was set): a
- * true/false is Enable Text Animation, a width option is Maximum width.
+ * true/false is Enable Text Animation, a width option is Maximum width, a
+ * colour is Text Colour.
  * @param {string} value the row's only cell
- * @returns {'textAnimation'|'maxTextContentWidth'|undefined}
+ * @returns {'textAnimation'|'maxTextContentWidth'|'textColor'|undefined}
  */
 export function settingOfValue(value) {
   const compact = loose(value);
   if (['true', 'false'].includes(compact)) return 'textAnimation';
   if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';
+  if (TEXT_COLORS.some((option) => loose(option) === compact)) return 'textColor';
   return undefined;
 }
 

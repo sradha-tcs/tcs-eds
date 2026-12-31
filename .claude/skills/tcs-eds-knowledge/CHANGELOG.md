@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text colours (working tree on `feature/5-blocks`)
+
+- Text Colour (`textColor`: Black, Grey 600, White, Grey 200) colours the whole block.
+- Colour links: words linked to `#black`, `#grey-600`, `#white` or `#grey-200` become coloured spans on the page (links in the editor); published rich text keeps no colour styles.
+
 ## 2026-12-31: Proxy Text is a block (working tree on `feature/5-blocks`)
 
 - Proxy Text inserts `core/franklin/components/block/v1/block` (block `proxy-text`, model `proxy-text`, filter `proxy-text`), approved in `definitionBlocks`; `model-validator.js` lets an approved block open a TCS-only model when Adobe ships none.

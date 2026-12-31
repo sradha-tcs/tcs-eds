@@ -17,9 +17,9 @@
       "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
     },
     "proxy-text": {
-      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation and maximum width (Right Space). An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
+      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space) and text colour, plus colour links for selected words. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
       "accessibility": "Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
-      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
+      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. Selected words are coloured with links to #black, #grey-600, #white or #grey-200 (rich text keeps no colour styles when published). The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
       "related": [
         "proxy-title",
         "proxy-button"

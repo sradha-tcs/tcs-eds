@@ -154,17 +154,20 @@ listed separately; their parent's entry names them where it matters.
 | [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:85` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:86` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:96` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [loose](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:17` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:24` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [settingOfValue](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:56` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:78` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:87` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeKey](#blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey) | `blocks/tcs-proxy/proxy-text/proxy-text.js:17` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [readBlock](#blocks-tcs-proxy-proxy-text-proxy-text-js-readblock) | `blocks/tcs-proxy/proxy-text/proxy-text.js:27` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:65` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:98` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:114` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:22` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [colorOfLink](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:73` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOfValue](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:99` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:113` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:122` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:131` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeKey](#blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey) | `blocks/tcs-proxy/proxy-text/proxy-text.js:18` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [readBlock](#blocks-tcs-proxy-proxy-text-proxy-text-js-readblock) | `blocks/tcs-proxy/proxy-text/proxy-text.js:28` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapIn](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin) | `blocks/tcs-proxy/proxy-text/proxy-text.js:68` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [colorLinks](#blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks) | `blocks/tcs-proxy/proxy-text/proxy-text.js:81` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:115` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:148` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:164` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
 | [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
@@ -3716,14 +3719,14 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 5d8e7b4 2026-12-31 (+ uncommitted changes).
 
 ### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loose`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:17` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:22` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3739,16 +3742,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:31`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:36`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:24` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:29` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Normalizes the authored Proxy Text settings. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3764,22 +3767,47 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:59`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:102`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
+
+### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `colorOfLink`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:73` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The colour a link stands for: a link to #black, #grey-600, #white or #grey-200 on this page colours its words instead of linking. Rich text keeps no colour styles when published, but it keeps links. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href`: {string} href the link's href attribute; `pageUrl`: {string} pageUrl the page URL |
+| 8 | Return value | {string\|undefined} a TEXT_COLORS entry |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:83`: `const color = colorOfLink(link.getAttribute('href'), window.location.href);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### settingOfValue (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOfValue`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:56` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:99` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The setting a bare value stands for, for blocks rendered without key cells (one value per row, as Proxy Texts added before key-value was set): a true/false is Enable Text Animation, a width option is Maximum width. |
+| 4 | Purpose | The setting a bare value stands for, for blocks rendered without key cells (one value per row, as Proxy Texts added before key-value was set): a true/false is Enable Text Animation, a width option is Maximum width, a colour is Text Colour. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `value`: {string} value the row's only cell |
-| 8 | Return value | {'textAnimation'\|'maxTextContentWidth'\|undefined} |
+| 8 | Return value | {'textAnimation'\|'maxTextContentWidth'\|'textColor'\|undefined} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `loose`, `normalizeConfig` |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text.js` |
@@ -3789,16 +3817,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:52`: `const name = settingOfValue(value);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:55`: `const name = settingOfValue(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `splitWords`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:69` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:113` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Splits a text into words and the whitespace between them, keeping both, so the text reads the same once the words are wrapped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3814,16 +3842,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:75`: `splitWords(node.textContent).forEach((token) => {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:125`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSpace`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:78` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:122` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for a run of whitespace (kept as text, not animated). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3839,16 +3867,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:76`: `if (isSpace(token)) {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:126`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wordDelay`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:87` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:131` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | When a word starts to appear: one stagger step per word, capped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3864,20 +3892,20 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:82`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:132`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 5d8e7b4 2026-12-31 (+ uncommitted changes).
 
 ### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeKey`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:17` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:18` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3893,16 +3921,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:36`: `const key = normalizeKey(keyCell.textContent);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:37`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readBlock`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:27` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:28` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Reads Proxy Text key-value rows and finds the rich-text content cell. Rows with a single cell (a block rendered without key-value: the rich text first, then one value per row) are read by their values. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3918,16 +3946,66 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:118`: `const { values, content, textRow } = readBlock(block);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:168`: `const { values, content, textRow } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
+
+### wrapIn (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `wrapIn`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:68` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A new element of the given tag holding the node. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `tag`: {string} tag the tag name; `node`: {Node} node the node to wrap |
+| 8 | Return value | {Element} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | colorLinks |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:102`: `if (italic) replacement = wrapIn('em', replacement);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
+
+### colorLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `colorLinks`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:81` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Colour links: words linked to #black, #grey-600, #white or #grey-200 show in that colour. On the page the link becomes a plain span (not a link for keyboard or screen-reader users); in the editor it stays a link, coloured, so authors can still edit or remove it. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `content`: {Element} content the rich-text cell |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `wrapIn`, `isEditor (scripts/scripts.js)`, `colorOfLink (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:185`: `colorLinks(content);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wrapWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:65` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:115` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Wraps every word of the text in a span with its animation delay. Text nodes are replaced in place, so links, lists and formatting stay as authored. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3943,16 +4021,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:100`: `if (!wrapWords(content)) return;` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:150`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `animateWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:98` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:148` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Enable Text Animation: the words appear one after another once the block is in view. Not in the editor (the text stays editable) or for reduced motion. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3968,16 +4046,16 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:139`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:193`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:114` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:164` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates a Proxy Text block. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3985,7 +4063,7 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 7 | Input parameters | `block`: {Element} block The Proxy Text block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `readBlock`, `animateWords`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 10 | Dependencies | `readBlock`, `colorLinks`, `animateWords`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3995,7 +4073,7 @@ NOT VERIFIED Last commit: 7974866 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5d8e7b4 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/footer/footer.js`
 

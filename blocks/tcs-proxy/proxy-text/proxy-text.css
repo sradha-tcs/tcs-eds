@@ -1,7 +1,7 @@
 /*
  * Proxy Text (Figma Text Section 7813:13981). The text keeps the site's
- * typography (styles/global.css); the Style tab adds Maximum width and
- * the word animation.
+ * typography (styles/global.css); the Style tab adds Maximum width, Text
+ * Colour and the word animation; colour links colour single words.
  */
 
 /* Maximum width: Right Space from 600px; full width on smaller screens */
@@ -9,6 +9,55 @@
   .proxy-text.space-right-block-25 > div {
     max-inline-size: 70%;
   }
+}
+
+/* Text Colour: the whole text, headings included; links keep the link colour */
+.proxy-text.text-color-black,
+.proxy-text.text-color-black :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-black);
+}
+
+.proxy-text.text-color-grey-600,
+.proxy-text.text-color-grey-600 :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-grey-600);
+}
+
+.proxy-text.text-color-white,
+.proxy-text.text-color-white :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-white);
+}
+
+.proxy-text.text-color-grey-200,
+.proxy-text.text-color-grey-200 :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-grey-200);
+}
+
+/*
+ * Colour links: words linked to #black, #grey-600, #white or #grey-200.
+ * A span on the page; in the editor still a link, shown without underline.
+ */
+.proxy-text a.proxy-text-color:any-link {
+  text-decoration-line: none;
+}
+
+.proxy-text .proxy-text-color-black,
+.proxy-text a.proxy-text-color-black:any-link {
+  color: var(--color-black);
+}
+
+.proxy-text .proxy-text-color-grey-600,
+.proxy-text a.proxy-text-color-grey-600:any-link {
+  color: var(--color-grey-600);
+}
+
+.proxy-text .proxy-text-color-white,
+.proxy-text a.proxy-text-color-white:any-link {
+  color: var(--color-white);
+}
+
+.proxy-text .proxy-text-color-grey-200,
+.proxy-text a.proxy-text-color-grey-200:any-link {
+  color: var(--color-grey-200);
 }
 
 /* Enable Text Animation: words fade in one after another (proxy-text.js) */

@@ -70,6 +70,36 @@
           ]
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "textColor",
+          "label": "Text Colour",
+          "description": "The colour of the whole text; links keep the link colour. For single words, select them and add a link to #black, #grey-600, #white or #grey-200. White and Grey 200 are for dark backgrounds.",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Black (#0C0C0C)",
+              "value": "black"
+            },
+            {
+              "name": "Grey 600 (#626262)",
+              "value": "grey-600"
+            },
+            {
+              "name": "White (#FFFFFF)",
+              "value": "white"
+            },
+            {
+              "name": "Grey 200 (#CDCDCD)",
+              "value": "grey-200"
+            }
+          ]
+        },
+        {
           "...": "../../../models/_additional-properties.json#/fields"
         }
       ]

@@ -1,14 +1,15 @@
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  isSpace, normalizeConfig, settingOfValue, splitWords, wordDelay,
+  TEXT_COLORS, colorOfLink, isSpace, normalizeConfig, settingOfValue, splitWords, wordDelay,
 } from './proxy-text-config.js';
 
 /*
  * Proxy Text: authored rich text in a block, so its Style options (block
  * classes) reach the page. Content contract: one row, one cell holding the
  * rich text (field "text"). The authored rich-text cell is kept in place, so
- * Universal Editor can edit it. This script reads key-value options and wraps
- * words only for Enable Text Animation.
+ * Universal Editor can edit it. This script reads key-value options, turns
+ * colour links (#black, #grey-600, #white, #grey-200) into coloured words and
+ * wraps words only for Enable Text Animation.
  * Runs once per element (data-proxy-text-ready).
  */
 
@@ -41,6 +42,8 @@ function readBlock(block) {
       values.textAnimation = valueCell.textContent.trim();
     } else if (key === 'maxtextcontentwidth') {
       values.maxTextContentWidth = valueCell.textContent.trim();
+    } else if (key === 'textcolor') {
+      values.textColor = valueCell.textContent.trim();
     }
   });
   if (!content && single.length) {
@@ -54,6 +57,53 @@ function readBlock(block) {
   });
   if (!content) content = block.querySelector(':scope > div > div');
   return { values, content, textRow };
+}
+
+/**
+ * A new element of the given tag holding the node.
+ * @param {string} tag the tag name
+ * @param {Node} node the node to wrap
+ * @returns {Element}
+ */
+function wrapIn(tag, node) {
+  const element = document.createElement(tag);
+  element.append(node);
+  return element;
+}
+
+/**
+ * Colour links: words linked to #black, #grey-600, #white or #grey-200 show in
+ * that colour. On the page the link becomes a plain span (not a link for
+ * keyboard or screen-reader users); in the editor it stays a link, coloured,
+ * so authors can still edit or remove it.
+ * @param {Element} content the rich-text cell
+ */
+function colorLinks(content) {
+  content.querySelectorAll('a[href]').forEach((link) => {
+    const color = colorOfLink(link.getAttribute('href'), window.location.href);
+    if (!color) return;
+    const classes = ['proxy-text-color', `proxy-text-color-${color}`];
+    if (isEditor()) {
+      link.classList.add(...classes);
+      return;
+    }
+    const words = document.createElement('span');
+    words.classList.add(...classes);
+    words.append(...link.childNodes);
+    // decorateButtons() turned a lone bold / italic link into a button and
+    // dropped its <strong> / <em>: undo that, keeping the formatting
+    let replacement = words;
+    if (link.classList.contains('button')) {
+      const wrapper = link.closest('p.button-wrapper');
+      wrapper?.classList.remove('button-wrapper');
+      if (wrapper && !wrapper.classList.length) wrapper.removeAttribute('class');
+      const bold = link.classList.contains('primary') || link.classList.contains('accent');
+      const italic = link.classList.contains('secondary') || link.classList.contains('accent');
+      if (italic) replacement = wrapIn('em', replacement);
+      if (bold) replacement = wrapIn('strong', replacement);
+    }
+    link.replaceWith(replacement);
+  });
 }
 
 /**
@@ -129,6 +179,10 @@ export default function decorate(block) {
   const legacyAnimation = block.classList.contains('text-animation');
   block.classList.remove('text-animation', 'text-width-full', 'space-right-block-25');
   if (config.maxTextContentWidth) block.classList.add(config.maxTextContentWidth);
+  block.classList.remove(...TEXT_COLORS.map((color) => `text-color-${color}`));
+  if (config.textColor) block.classList.add(`text-color-${config.textColor}`);
+
+  colorLinks(content);
 
   // the rich-text toolbar comes from the proxy-text filter; AEM sets it on the
   // block, so the editable cell gets it too if it has none

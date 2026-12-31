@@ -137,7 +137,8 @@
         "text",
         "styleTab",
         "textAnimation",
-        "maxTextContentWidth"
+        "maxTextContentWidth",
+        "textColor"
       ],
       "runtimeFiles": [
         "proxy-text.js",
