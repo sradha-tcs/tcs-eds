@@ -6,16 +6,17 @@
  * Prototypes 1:3114, 163:30678]: a 1440 x 1024 frame with nine photo slots around a
  * centred 600-wide text column. The frame scales with the block and is never
  * narrower than --careers-collage-min-width (1024): below that it stays centred and
- * its sides are cropped, so no breakpoint rules are needed for the collage.
+ * its sides are cropped, so the Figma slots need no breakpoint rules. Only Zig-zag
+ * animation + parallax movement has its own photo positions below 75rem (section 08).
  *
  * Photos never sit behind the text: slots above the text are pinned to the top of the
  * block, slots below it to the bottom, and the text column keeps clear of both. Longer
  * text makes the block taller and moves the two groups apart.
  *
- * Phases still to come: type and CTA styles (Phase 6), motion (Phase 7).
+ * Phases still to come: type and CTA styles (Phase 6). Motion is in section 08.
  *
  * Sections: 01 tokens, 02 base layout, 03 background and texture, 04 content and
- * type, 05 CTA layout, 06 photo slots, 07 colour treatments, 08 float and parallax,
+ * type, 05 CTA layout, 06 photo slots, 07 colour treatments, 08 zig-zag and parallax,
  * 09 tablet, 10 desktop, 11 reduced motion, 12 Universal Editor.
  */
 
@@ -40,8 +41,7 @@
 
 /*
  * The block is its own stacking context and size container: backdrop, then photos,
- * then content. Background: Surface/Panel and Text/Primary, resolved by the theme
- * class the script sets (see section 03).
+ * then content. Text/Primary is resolved by the theme class the script sets.
  */
 .image-composition {
   --image-composition-frame: max(100cqi, var(--careers-collage-min-width));
@@ -54,8 +54,17 @@
   isolation: isolate;
   overflow: clip;
   container-type: inline-size;
-  background-color: var(--image-composition-background);
+  view-timeline: --image-composition block; /* the parallax timeline (section 08) */
   color: var(--color-text-primary);
+}
+
+/*
+ * The Background color (section 03). Paired with the theme class the script always
+ * sets, so it wins over the global .theme-light / .theme-dark background whatever
+ * order the stylesheets load in.
+ */
+.image-composition:is(.theme-light, .theme-dark) {
+  background-color: var(--image-composition-background);
 }
 
 .image-composition .image-composition-backdrop {
@@ -64,14 +73,18 @@
   z-index: var(--z-index-base);
 }
 
-/* The collage frame: full block height, frame width, centred (sides cropped). */
+/*
+ * The collage frame: full block height, frame width, centred (sides cropped). The
+ * --image-composition-collage-* overrides are unset except in Zig-zag animation +
+ * parallax movement below 75rem (section 08), where the frame is the whole block.
+ */
 .image-composition .image-composition-collage {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--image-composition-collage-start, 50%);
   z-index: var(--z-index-base);
-  inline-size: var(--image-composition-frame);
-  translate: -50% 0;
+  inline-size: var(--image-composition-collage-size, var(--image-composition-frame));
+  translate: var(--image-composition-collage-shift, -50% 0);
 }
 
 /*
@@ -105,11 +118,14 @@
 /* ============================================== 03 background and texture */
 
 /*
- * Background color: Light and Dark paint Surface/Panel (section 02), which
- * theme-light (white) or theme-dark (Blue 950) resolves. Navy [Figma: TCS Designs &
- * Prototypes 163:30678] has its own background, with the theme-dark text and
- * button roles.
+ * Background color: Light paints Surface/Panel (section 02, white with theme-light).
+ * Dark is rgb(12 12 13) per the requirements sheet, and Navy [Figma: TCS Designs &
+ * Prototypes 163:30678] #011627; both keep the theme-dark text and button roles.
  */
+.image-composition.bg-dark {
+  --image-composition-background: var(--careers-dark-background);
+}
+
 .image-composition.bg-navy-color {
   --image-composition-background: var(--careers-navy-background);
 }
@@ -185,20 +201,30 @@
  * Each slot: x and width in Figma px of the 1440 frame, the photo's aspect ratio,
  * its opacity, and its distance from the top (slots above the text) or from the
  * bottom (slots below it) in Figma px. Negative distances crop the photo at the edge.
+ * Its motion (section 08), as the approved Image Collage: the depth (0 to 1), and the
+ * zig-zag's duration and start in its cycle. Its Zig-zag animation + parallax movement
+ * properties (section 08): position and size in % of the block below 37.5rem, then
+ * from 37.5rem, and its layer.
+ *
+ * The --image-composition-item-* overrides are unset except in Zig-zag animation +
+ * parallax movement below 75rem (section 08); otherwise the Figma slot values apply.
  */
 .image-composition .image-composition-item[data-slot] {
   position: absolute;
-  inset-inline-start: calc(var(--image-composition-slot-x) / 1440 * 100%);
-  inline-size: calc(var(--image-composition-slot-width) / 1440 * 100%);
+  inset-inline-start: var(--image-composition-item-left, calc(var(--image-composition-slot-x) / 1440 * 100%));
+  z-index: var(--image-composition-item-layer, auto);
+  inline-size: var(--image-composition-item-width, calc(var(--image-composition-slot-width) / 1440 * 100%));
+  block-size: var(--image-composition-item-height, auto);
   aspect-ratio: var(--image-composition-slot-ratio);
-  opacity: var(--image-composition-slot-opacity, 1);
+  opacity: var(--image-composition-item-opacity, var(--image-composition-slot-opacity, 1));
+  scale: var(--image-composition-item-scale, none);
 }
 
 .image-composition .image-composition-item[data-slot='1'],
 .image-composition .image-composition-item[data-slot='2'],
 .image-composition .image-composition-item[data-slot='5'],
 .image-composition .image-composition-item[data-slot='7'] {
-  inset-block-start: calc(var(--image-composition-unit) * var(--image-composition-slot-top));
+  inset-block-start: var(--image-composition-item-top, calc(var(--image-composition-unit) * var(--image-composition-slot-top)));
 }
 
 .image-composition .image-composition-item[data-slot='3'],
@@ -206,83 +232,156 @@
 .image-composition .image-composition-item[data-slot='6'],
 .image-composition .image-composition-item[data-slot='8'],
 .image-composition .image-composition-item[data-slot='9'] {
-  inset-block-end: calc(var(--image-composition-unit) * var(--image-composition-slot-bottom));
+  inset-block: var(--image-composition-item-top, auto)
+    var(--image-composition-item-end, calc(var(--image-composition-unit) * var(--image-composition-slot-bottom)));
 }
 
 /* Figma: Photo 01, 438 x 527 at 751, -320 */
 .image-composition .image-composition-item[data-slot='1'] {
   --image-composition-slot-x: 751;
+  --image-composition-depth: 0.75;
+  --image-composition-float-duration: 9s;
+  --image-composition-float-delay: 0s;
   --image-composition-slot-width: 438;
   --image-composition-slot-ratio: 438 / 527;
   --image-composition-slot-top: -320;
+  --image-composition-zigzag-left: 35%;
+  --image-composition-zigzag-top: -1%;
+  --image-composition-zigzag-width: 24%;
+  --image-composition-zigzag-height: 17%;
+  --image-composition-zigzag-layer: 8;
 }
 
 /* Figma: Photo 02, 438 x 527 at 1334, -57, 70% */
 .image-composition .image-composition-item[data-slot='2'] {
   --image-composition-slot-x: 1334;
+  --image-composition-depth: 0.2;
+  --image-composition-float-duration: 10.7s;
+  --image-composition-float-delay: -2.3s;
   --image-composition-slot-width: 438;
   --image-composition-slot-ratio: 438 / 527;
   --image-composition-slot-top: -57;
   --image-composition-slot-opacity: 0.7;
+  --image-composition-zigzag-left: 66%;
+  --image-composition-zigzag-top: 3%;
+  --image-composition-zigzag-width: 32%;
+  --image-composition-zigzag-height: 14%;
+  --image-composition-zigzag-layer: 2;
 }
 
 /* Figma: Photo 03, 454 x 235 at -232, 624, 60% */
 .image-composition .image-composition-item[data-slot='3'] {
   --image-composition-slot-x: -232;
+  --image-composition-depth: 0.9;
+  --image-composition-float-duration: 12.4s;
+  --image-composition-float-delay: -4.6s;
   --image-composition-slot-width: 454;
   --image-composition-slot-ratio: 454 / 235;
   --image-composition-slot-bottom: 165;
   --image-composition-slot-opacity: 0.6;
+  --image-composition-zigzag-left: -4%;
+  --image-composition-zigzag-top: 80%;
+  --image-composition-zigzag-width: 34%;
+  --image-composition-zigzag-height: 18%;
+  --image-composition-zigzag-layer: 9;
 }
 
 /* Figma: Photo 04, 397 x 553 at 272, 748 */
 .image-composition .image-composition-item[data-slot='4'] {
   --image-composition-slot-x: 272;
+  --image-composition-depth: 0.5;
+  --image-composition-float-duration: 9.1s;
+  --image-composition-float-delay: -6.9s;
   --image-composition-slot-width: 397;
   --image-composition-slot-ratio: 397 / 553;
   --image-composition-slot-bottom: -277;
+  --image-composition-zigzag-left: 28%;
+  --image-composition-zigzag-top: 84%;
+  --image-composition-zigzag-width: 32%;
+  --image-composition-zigzag-height: 15%;
+  --image-composition-zigzag-layer: 5;
 }
 
 /* Figma: Photo 05, 354 x 406 at 317, -146, 40% */
 .image-composition .image-composition-item[data-slot='5'] {
   --image-composition-slot-x: 317;
+  --image-composition-depth: 0.1;
+  --image-composition-float-duration: 10.8s;
+  --image-composition-float-delay: -2.2s;
   --image-composition-slot-width: 354;
   --image-composition-slot-ratio: 354 / 406;
   --image-composition-slot-top: -146;
   --image-composition-slot-opacity: 0.4;
+  --image-composition-zigzag-left: 2%;
+  --image-composition-zigzag-top: 1%;
+  --image-composition-zigzag-width: 30%;
+  --image-composition-zigzag-height: 14%;
+  --image-composition-zigzag-layer: 1;
 }
 
 /* Figma: Photo 06, 504 x 347 at 1268, 512, 50% */
 .image-composition .image-composition-item[data-slot='6'] {
   --image-composition-slot-x: 1268;
+  --image-composition-depth: 0.35;
+  --image-composition-float-duration: 12.5s;
+  --image-composition-float-delay: -4.5s;
   --image-composition-slot-width: 504;
   --image-composition-slot-ratio: 504 / 347;
   --image-composition-slot-bottom: 165;
   --image-composition-slot-opacity: 0.5;
+  --image-composition-zigzag-left: 94%;
+  --image-composition-zigzag-top: 38%;
+  --image-composition-zigzag-width: 20%;
+  --image-composition-zigzag-height: 17%;
+  --image-composition-zigzag-layer: 4;
 }
 
 /* Figma: Photo 07, 428 x 367 at -171, 145 */
 .image-composition .image-composition-item[data-slot='7'] {
   --image-composition-slot-x: -171;
+  --image-composition-depth: 0.6;
+  --image-composition-float-duration: 9.2s;
+  --image-composition-float-delay: -6.8s;
   --image-composition-slot-width: 428;
   --image-composition-slot-ratio: 428 / 367;
   --image-composition-slot-top: 145;
+  --image-composition-zigzag-left: -14%;
+  --image-composition-zigzag-top: 36%;
+  --image-composition-zigzag-width: 20%;
+  --image-composition-zigzag-height: 17%;
+  --image-composition-zigzag-layer: 6;
 }
 
 /* Figma: Photo 08, 241 x 262 at 719, 820 */
 .image-composition .image-composition-item[data-slot='8'] {
   --image-composition-slot-x: 719;
+  --image-composition-depth: 0.15;
+  --image-composition-float-duration: 10.9s;
+  --image-composition-float-delay: -2.1s;
   --image-composition-slot-width: 241;
   --image-composition-slot-ratio: 241 / 262;
   --image-composition-slot-bottom: -58;
+  --image-composition-zigzag-left: 62%;
+  --image-composition-zigzag-top: 80%;
+  --image-composition-zigzag-width: 34%;
+  --image-composition-zigzag-height: 18%;
+  --image-composition-zigzag-layer: 2;
 }
 
 /* Figma: Photo 09, 197.8 x 116.8 at 1008.2, 713.9 */
 .image-composition .image-composition-item[data-slot='9'] {
   --image-composition-slot-x: 1008.2;
+  --image-composition-depth: 0.85;
+  --image-composition-float-duration: 12.6s;
+  --image-composition-float-delay: 0s;
   --image-composition-slot-width: 197.8;
   --image-composition-slot-ratio: 197.8 / 116.8;
   --image-composition-slot-bottom: 193.3;
+  --image-composition-zigzag-left: 92%;
+  --image-composition-zigzag-top: 60%;
+  --image-composition-zigzag-width: 20%;
+  --image-composition-zigzag-height: 14%;
+  --image-composition-zigzag-layer: 9;
 }
 
 /* The photo fills its slot; the backing shows while it loads [Figma: Radius/XL]. */
@@ -294,6 +393,8 @@
 }
 
 .image-composition .image-composition-float {
+  --image-composition-float-distance: calc(var(--space-100) + var(--space-200) * var(--image-composition-depth, 0.5)); /* the zig-zag (section 08) */
+
   overflow: clip;
   border-radius: var(--radius-xl);
   background-color: var(--careers-photo-backing);
@@ -313,23 +414,236 @@
   filter: grayscale(1);
 }
 
-/* ================================================ 08 float and parallax */
+/* ============================================== 08 zig-zag and parallax */
 
-/* Phase 7. */
+/*
+ * Zig-zag animation (Zig-zag animation, Zig-zag animation + parallax movement): each
+ * photo floats up and down by --space-100 + --space-200 x its depth, on its own
+ * duration and start (section 06), so neighbours move out of step. It moves the inner
+ * wrapper, so it adds to the parallax on the outer one. The pause / play button stops it.
+ */
+
+/*
+ * Parallax (Parallax movement, Zig-zag animation + parallax movement). As the block scrolls
+ * through the viewport each photo moves up to the range up or down; the slot's depth
+ * (section 06) sets how far and which way: 0 and 1 move the full range in opposite
+ * directions, 0.5 stays still.
+ *
+ * Browsers with scroll-driven animations follow the block's view timeline (declared
+ * in section 02). Others get --image-composition-parallax-progress (-1 to 1) from the
+ * script, which only listens while the block is on screen. Off for reduced motion
+ * and in the editor.
+ */
+.image-composition .image-composition-parallax {
+  --image-composition-parallax-range: var(--space-1600);
+  --image-composition-parallax-shift: calc(
+    var(--image-composition-parallax-range) * (1 - 2 * var(--image-composition-depth, 0.5))
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.adobe-ue-edit) .image-composition:is(.images-parallax, .images-zigzag-parallax) .image-composition-parallax {
+    translate: 0 calc(var(--image-composition-parallax-progress, 0) * var(--image-composition-parallax-shift));
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    html:not(.adobe-ue-edit) .image-composition:is(.images-parallax, .images-zigzag-parallax) .image-composition-parallax {
+      animation: image-composition-parallax linear both;
+      animation-timeline: --image-composition;
+      animation-range: cover;
+    }
+  }
+
+  html:not(.adobe-ue-edit) .image-composition:is(.images-float, .images-zigzag-parallax) .image-composition-float {
+    animation: image-composition-zigzag var(--image-composition-float-duration, 11s) ease-in-out
+      var(--image-composition-float-delay, 0s) infinite alternate;
+  }
+
+  /* Paused (the pause / play button): both stop where they are; the script stops the fallback. */
+  html:not(.adobe-ue-edit) .image-composition.is-paused:is(.images-float, .images-zigzag-parallax) :is(.image-composition-float, .image-composition-parallax) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes image-composition-zigzag {
+  from {
+    translate: 0 calc(-1 * var(--image-composition-float-distance));
+  }
+
+  to {
+    translate: 0 var(--image-composition-float-distance);
+  }
+}
+
+@keyframes image-composition-parallax {
+  from {
+    translate: 0 calc(-1 * var(--image-composition-parallax-shift));
+  }
+
+  to {
+    translate: 0 var(--image-composition-parallax-shift);
+  }
+}
+
+/*
+ * Zig-zag animation + parallax movement: its image properties, as the approved Image
+ * Collage, below 75rem (the Collage used them below 1024px). The photos leave the
+ * Figma slots for their own positions and sizes in % of the whole block (section 06:
+ * phone values, then tablet values from 37.5rem), with the frame covering the block,
+ * and each one's depth sets its look: far photos smaller, fainter and behind, near
+ * ones almost full size, clearer and in front. A look, not motion, so also with
+ * reduced motion and in the editor. From 75rem the overrides are unset, so the mode
+ * has the Figma look of every mode and differs only in its movement.
+ */
+.image-composition.images-zigzag-parallax {
+  --image-composition-collage-start: 0;
+  --image-composition-collage-size: 100%;
+  --image-composition-collage-shift: none;
+}
+
+.image-composition.images-zigzag-parallax .image-composition-item[data-slot] {
+  --image-composition-item-left: var(--image-composition-zigzag-left);
+  --image-composition-item-top: var(--image-composition-zigzag-top);
+  --image-composition-item-end: auto;
+  --image-composition-item-width: var(--image-composition-zigzag-width);
+  --image-composition-item-height: var(--image-composition-zigzag-height);
+  --image-composition-item-layer: var(--image-composition-zigzag-layer);
+  --image-composition-item-opacity: calc(0.35 + 0.55 * var(--image-composition-depth, 0.5));
+  --image-composition-item-scale: calc(0.9 + 0.1 * var(--image-composition-depth, 0.5));
+}
+
+@media (width >= 37.5rem) {
+  .image-composition .image-composition-item[data-slot='1'] {
+    --image-composition-zigzag-left: 34%;
+    --image-composition-zigzag-top: -2%;
+    --image-composition-zigzag-width: 17%;
+    --image-composition-zigzag-height: 30%;
+  }
+
+  .image-composition .image-composition-item[data-slot='2'] {
+    --image-composition-zigzag-left: 70%;
+    --image-composition-zigzag-top: 4%;
+    --image-composition-zigzag-width: 24%;
+    --image-composition-zigzag-height: 25%;
+  }
+
+  .image-composition .image-composition-item[data-slot='3'] {
+    --image-composition-zigzag-left: 1%;
+    --image-composition-zigzag-top: 70%;
+    --image-composition-zigzag-width: 22%;
+    --image-composition-zigzag-height: 28%;
+  }
+
+  .image-composition .image-composition-item[data-slot='4'] {
+    --image-composition-zigzag-left: 25%;
+    --image-composition-zigzag-top: 74%;
+    --image-composition-zigzag-width: 24%;
+    --image-composition-zigzag-height: 24%;
+  }
+
+  .image-composition .image-composition-item[data-slot='5'] {
+    --image-composition-zigzag-left: 2%;
+    --image-composition-zigzag-top: 3%;
+    --image-composition-zigzag-width: 22%;
+    --image-composition-zigzag-height: 24%;
+  }
+
+  .image-composition .image-composition-item[data-slot='6'] {
+    --image-composition-zigzag-left: 86%;
+    --image-composition-zigzag-top: 40%;
+    --image-composition-zigzag-width: 17%;
+    --image-composition-zigzag-height: 26%;
+  }
+
+  .image-composition .image-composition-item[data-slot='7'] {
+    --image-composition-zigzag-left: -2%;
+    --image-composition-zigzag-top: 38%;
+    --image-composition-zigzag-width: 15%;
+    --image-composition-zigzag-height: 26%;
+  }
+
+  .image-composition .image-composition-item[data-slot='8'] {
+    --image-composition-zigzag-left: 52%;
+    --image-composition-zigzag-top: 76%;
+    --image-composition-zigzag-width: 22%;
+    --image-composition-zigzag-height: 24%;
+  }
+
+  .image-composition .image-composition-item[data-slot='9'] {
+    --image-composition-zigzag-left: 77%;
+    --image-composition-zigzag-top: 68%;
+    --image-composition-zigzag-width: 18%;
+    --image-composition-zigzag-height: 17.625rem; /* 282px */
+  }
+}
+
+@media (width >= 75rem) {
+  .image-composition.images-zigzag-parallax {
+    --image-composition-collage-start: initial;
+    --image-composition-collage-size: initial;
+    --image-composition-collage-shift: initial;
+  }
+
+  .image-composition.images-zigzag-parallax .image-composition-item[data-slot] {
+    --image-composition-item-left: initial;
+    --image-composition-item-top: initial;
+    --image-composition-item-end: initial;
+    --image-composition-item-width: initial;
+    --image-composition-item-height: initial;
+    --image-composition-item-layer: initial;
+    --image-composition-item-opacity: initial;
+    --image-composition-item-scale: initial;
+  }
+}
+
+/*
+ * The pause / play button (zig-zag modes): the global secondary button, square, in
+ * the block's bottom corner above the photos. Its icon says what it does next.
+ * Hidden where nothing moves (section 11, section 12).
+ */
+.image-composition .image-composition-toggle {
+  position: absolute;
+  inset-block-end: var(--space-400);
+  inset-inline-end: var(--space-400);
+  z-index: var(--z-index-raised);
+  padding: var(--button-padding-block);
+}
+
+.image-composition .image-composition-toggle::before {
+  content: '';
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../../icons/pause.svg') center / contain no-repeat;
+}
+
+.image-composition.is-paused .image-composition-toggle::before {
+  mask-image: url('../../../icons/play.svg');
+}
 
 /* ============================================================ 09 tablet */
 
-/* None: the collage frame scales (see the header). */
+/* Zig-zag animation + parallax movement: tablet photo positions from 37.5rem (section 08). */
 
 /* =========================================================== 10 desktop */
 
-/* None: the collage frame scales (see the header). */
+/* Zig-zag animation + parallax movement: the Figma look from 75rem (section 08). */
 
 /* ==================================================== 11 reduced motion */
 
-/* Phase 7. */
+/* The zig-zag and the parallax (section 08) run only under no-preference: nothing moves, so no button. */
+@media (prefers-reduced-motion: reduce) {
+  .image-composition .image-composition-toggle {
+    display: none;
+  }
+}
 
 /* ================================================== 12 Universal Editor */
+
+/* Edit mode moves nothing (section 08), so no button. */
+html.adobe-ue-edit .image-composition .image-composition-toggle {
+  display: none;
+}
 
 /* Items that cannot be shown on the page: a list below the content, above the photos. */
 .image-composition .image-composition-unplaced {

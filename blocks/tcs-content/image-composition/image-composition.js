@@ -10,8 +10,8 @@
  *
  * Sections: 1 imports, 2 constants, 3 parsing, 4 validation and normalization (in
  * image-composition-config.js), 5 DOM helpers, 6 background, 7 content and CTAs,
- * 8 collage images, 9 treatments, 10-12 float, parallax and animation controls
- * (Phase 7), 13 decorate.
+ * 8 collage images, 9 treatments, 10 zig-zag (CSS only), 11 parallax, 12 pause / play
+ * button, 13 decorate.
  */
 
 /* ================================================================ 1. imports */
@@ -25,12 +25,15 @@ import {
   ctaClassesOf,
   effectiveTreatment,
   hasCta,
+  hasParallax,
+  hasZigzag,
   isConfigKey,
   isImageHref,
   isUsableImageSrc,
   normalizeConfig,
   normalizeKey,
   pick,
+  scrollProgress,
 } from './image-composition-config.js';
 
 /* ============================================================== 2. constants */
@@ -66,6 +69,10 @@ const NEW_WINDOW_NOTE = ' (opens in a new tab)';
 /** Editor-only notes on items that cannot be shown (fixed English, as agreed). */
 const NOTE_MISSING_IMAGE = 'Collage image: add an image. Not shown on the page.';
 const NOTE_EXTRA_IMAGE = 'Collage image: only the first 9 images are shown. Not shown on the page.';
+
+/** The pause / play button's name in each state. */
+const LABEL_PAUSE = 'Pause animation';
+const LABEL_PLAY = 'Play animation';
 
 /* ================================================================ 3. parsing */
 
@@ -441,12 +448,125 @@ function applyTreatments(collage, config) {
   });
 }
 
+/* ============================================================= 10. zig-zag */
+
+/*
+ * Zig-zag animation: each photo floats up and down on its own duration and start
+ * (image-composition.css, section 08); nothing to set up here. The pause / play
+ * button (section 12) stops it.
+ */
+
+/* ============================================================ 11. parallax */
+
+/** Native scroll-driven animations; where present, the CSS view timeline moves the images. */
+const NATIVE_SCROLL_TIMELINE = '(animation-timeline: view()) and (animation-range: entry)';
+
+/**
+ * The scroll parallax fallback, for browsers without scroll-driven animations: writes the
+ * block's scroll progress (scrollProgress, -1 to 1) as --image-composition-parallax-progress,
+ * which image-composition.css turns into each image's translate. As in the approved
+ * Image Collage: only while the block is on screen, at most one read of its box per
+ * animation frame, written only when it changes, and not while the images are paused.
+ * Not set up for reduced motion, where the native animation is supported, or in the
+ * editor (its edit mode shows no motion).
+ * @param {Element} block
+ * @returns {() => void} catches the images up with the scroll position (after a pause)
+ */
+function followScroll(block) {
+  let frame = 0;
+  let last = '';
+  let listening = null; // AbortController of the scroll and resize listeners
+  let observer = null;
+
+  const stop = () => {
+    listening?.abort();
+    listening = null;
+  };
+
+  const update = () => {
+    frame = 0;
+    if (!block.isConnected) {
+      // the block was replaced (e.g. re-decorated): let everything go
+      stop();
+      observer?.disconnect();
+      return;
+    }
+    if (block.classList.contains('is-paused')) return;
+    const { top, height } = block.getBoundingClientRect();
+    const progress = scrollProgress(top, height, window.innerHeight).toFixed(4);
+    if (progress !== last) {
+      last = progress;
+      block.style.setProperty('--image-composition-parallax-progress', progress);
+    }
+  };
+
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+
+  const start = () => {
+    if (listening) return;
+    listening = new AbortController();
+    const options = { passive: true, signal: listening.signal };
+    window.addEventListener('scroll', schedule, options);
+    window.addEventListener('resize', schedule, options);
+    schedule();
+  };
+
+  observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) start();
+    else stop();
+  });
+  observer.observe(block);
+  return schedule;
+}
+
+/**
+ * Sets up the parallax fallback when the Image animation needs it and nothing else
+ * already moves (or deliberately stills) the images.
+ * @param {Element} block
+ * @param {object} config
+ * @param {{editor: boolean, photoCount: number}} context
+ * @returns {(() => void) | null} catches the images up with the scroll (followScroll)
+ */
+function setUpParallax(block, config, { editor, photoCount }) {
+  if (!photoCount || editor || !hasParallax(config.imageAnimation)) return null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  if (window.CSS?.supports?.(NATIVE_SCROLL_TIMELINE)) return null;
+  return followScroll(block);
+}
+
+/* ================================================== 12. pause / play button */
+
+/**
+ * The pause / play button of the zig-zag (WCAG 2.2.2: it moves on its own without end).
+ * It toggles is-paused on the block, which stops the zig-zag and the parallax where
+ * they are; playing again catches the parallax up with the scroll. Its name says what
+ * it does next. image-composition.css hides it where nothing moves (reduced motion,
+ * the editor's edit mode).
+ * @param {Element} block
+ * @param {(() => void) | null} onPlay called when the images play again
+ * @returns {HTMLButtonElement}
+ */
+function buildAnimationToggle(block, onPlay) {
+  const button = element('button', ['button', 'secondary', 'image-composition-toggle']);
+  button.type = 'button';
+  button.setAttribute('aria-label', LABEL_PAUSE);
+  button.addEventListener('click', () => {
+    const paused = block.classList.toggle('is-paused');
+    button.setAttribute('aria-label', paused ? LABEL_PLAY : LABEL_PAUSE);
+    if (!paused) onPlay?.();
+  });
+  return button;
+}
+
 /* ============================================================ 13. decorate */
 
 /**
  * Loads and decorates the Image Composition block.
- * DOM order is backdrop, content, collage (then, in the editor only, the items that
- * cannot be shown), so the heading is read before the photos; CSS puts the photos
+ * DOM order is backdrop, content, the pause / play button (zig-zag modes), collage
+ * (then, in the editor only, the items that cannot be shown), so the heading is read
+ * before the photos and the button follows the CTAs in tab order; CSS puts the photos
  * visually behind the content.
  * @param {Element} block The block element
  */
@@ -462,5 +582,9 @@ export default function decorate(block) {
   applyTreatments(collage, config);
 
   block.classList.add(...blockClassesOf(config, { hasBackgroundImage, hasPhotos: photoCount > 0 }));
-  block.replaceChildren(...[backdrop, content, collage, unplaced].filter(Boolean));
+  const catchUp = setUpParallax(block, config, { editor, photoCount });
+  const toggle = photoCount && hasZigzag(config.imageAnimation)
+    ? buildAnimationToggle(block, catchUp)
+    : null;
+  block.replaceChildren(...[backdrop, content, toggle, collage, unplaced].filter(Boolean));
 }

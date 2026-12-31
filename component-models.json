@@ -3077,7 +3077,7 @@
         "component": "select",
         "name": "backgroundColor",
         "label": "Background color",
-        "description": "The colour behind the collage. Light: white, with dark text. Dark: TCS dark blue, with light text. Navy: a deeper navy, with light text.",
+        "description": "The colour behind the collage. Light: white, with dark text. Dark: near-black, with light text. Navy: a deeper navy, with light text.",
         "valueType": "string",
         "value": "",
         "options": [
@@ -3120,24 +3120,24 @@
         "component": "select",
         "name": "imageAnimation",
         "label": "Image animation",
-        "description": "How the collage images move. Float and Zig-zag + parallax show a pause / play button. Nothing moves in the editor or when the visitor prefers reduced motion.",
+        "description": "How the collage images move. Zig-zag animation: the images float up and down, out of step. Parallax movement: the images move at different speeds as the page scrolls. Zig-zag animation + parallax movement: both. The zig-zag modes show a pause / play button. Nothing moves in the editor or when the visitor prefers reduced motion.",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Disable animation",
+            "name": "No animation",
             "value": ""
           },
           {
-            "name": "Float",
+            "name": "Zig-zag animation",
             "value": "images-float"
           },
           {
-            "name": "Zig-zag + parallax",
+            "name": "Zig-zag animation + parallax movement",
             "value": "images-zigzag-parallax"
           },
           {
-            "name": "Parallax",
+            "name": "Parallax movement",
             "value": "images-parallax"
           }
         ]

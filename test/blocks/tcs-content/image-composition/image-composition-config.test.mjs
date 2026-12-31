@@ -11,6 +11,8 @@ import {
   ctaClassesOf,
   effectiveTreatment,
   hasCta,
+  hasParallax,
+  hasZigzag,
   headingLevel,
   isConfigKey,
   isImageHref,
@@ -20,6 +22,7 @@ import {
   normalizeCta,
   normalizeKey,
   pick,
+  scrollProgress,
 } from '../../../../blocks/tcs-content/image-composition/image-composition-config.js';
 
 /*
@@ -290,5 +293,62 @@ describe('assignSlots', () => {
 
   it('handles no items', () => {
     assert.deepEqual(assignSlots([], withImage), { placed: [], missing: [], extra: [] });
+  });
+});
+
+describe('hasParallax', () => {
+  it('is on for Parallax and Zig-zag parallax', () => {
+    assert.equal(hasParallax('images-parallax'), true);
+    assert.equal(hasParallax('images-zigzag-parallax'), true);
+  });
+
+  it('is off for None, Float and unknown values', () => {
+    ['', 'images-float', 'parallax', undefined].forEach((value) => {
+      assert.equal(hasParallax(value), false);
+    });
+  });
+});
+
+describe('scrollProgress', () => {
+  const viewport = 800;
+  const height = 1000;
+
+  it('is -1 as the block enters at the bottom', () => {
+    assert.equal(scrollProgress(viewport, height, viewport), -1);
+  });
+
+  it('is 0 when the block is centred in the viewport', () => {
+    assert.equal(scrollProgress((viewport - height) / 2, height, viewport), 0);
+  });
+
+  it('is 1 as the block leaves at the top', () => {
+    assert.equal(scrollProgress(-height, height, viewport), 1);
+  });
+
+  it('is linear in between', () => {
+    assert.equal(scrollProgress((viewport - height) / 2 - 450, height, viewport), 0.5);
+  });
+
+  it('is clamped beyond the viewport', () => {
+    assert.equal(scrollProgress(viewport * 3, height, viewport), -1);
+    assert.equal(scrollProgress(-height * 3, height, viewport), 1);
+  });
+
+  it('is 0 when there is nothing to travel', () => {
+    assert.equal(scrollProgress(0, 0, 0), 0);
+    assert.equal(scrollProgress(0, Number.NaN, viewport), 0);
+  });
+});
+
+describe('hasZigzag', () => {
+  it('is on for Zig-zag animation and Zig-zag animation + parallax movement', () => {
+    assert.equal(hasZigzag('images-float'), true);
+    assert.equal(hasZigzag('images-zigzag-parallax'), true);
+  });
+
+  it('is off for No animation, Parallax movement and unknown values', () => {
+    ['', 'images-parallax', 'zigzag', undefined].forEach((value) => {
+      assert.equal(hasZigzag(value), false);
+    });
   });
 });

@@ -22,6 +22,13 @@ export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
 /** Background color: '' is Light (the model default); the others are dark backgrounds. */
 export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-navy-color'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
+/** The Image animation values whose images follow the scroll (the parallax). */
+export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];
+/**
+ * The Image animation values whose images float on their own, out of step (the
+ * zig-zag); they play without end, so they get a pause / play button (WCAG 2.2.2).
+ */
+export const ZIGZAG_ANIMATIONS = ['images-float', 'images-zigzag-parallax'];
 export const IMAGE_COLOURS = ['', 'images-normal', 'images-black-white'];
 export const IMAGE_TREATMENTS = ['black-white', 'normal'];
 export const DEFAULT_TREATMENT = 'black-white';
@@ -293,4 +300,42 @@ export function assignSlots(items, hasImage) {
     missing: items.filter((item) => !hasImage(item)),
     extra: withImage.slice(MAX_IMAGES),
   };
+}
+
+/* =============================================================== animation */
+
+/**
+ * True when the block's Image animation moves the images with the scroll.
+ * @param {string} imageAnimation From normalizeConfig
+ * @returns {boolean}
+ */
+export function hasParallax(imageAnimation) {
+  return PARALLAX_ANIMATIONS.includes(imageAnimation);
+}
+
+/**
+ * How far the block has travelled through the viewport: -1 as its top enters at the
+ * bottom, 0 when it is centred, 1 as its bottom leaves at the top (clamped). It moves
+ * linearly with the scroll, as the CSS view timeline's "cover" range does, so the
+ * scripted fallback and the native scroll-driven animation give the same movement.
+ * @param {number} top The block's top, relative to the viewport (px)
+ * @param {number} height The block's height (px)
+ * @param {number} viewportHeight (px)
+ * @returns {number}
+ */
+export function scrollProgress(top, height, viewportHeight) {
+  const travel = (viewportHeight + height) / 2;
+  if (!(travel > 0)) return 0;
+  const offsetFromCentre = viewportHeight / 2 - (top + height / 2);
+  return Math.min(1, Math.max(-1, offsetFromCentre / travel));
+}
+
+/**
+ * Whether an Image animation floats the images on its own (Zig-zag animation, and
+ * Zig-zag animation + parallax movement).
+ * @param {string} imageAnimation a normalized Image animation value
+ * @returns {boolean}
+ */
+export function hasZigzag(imageAnimation) {
+  return ZIGZAG_ANIMATIONS.includes(imageAnimation);
 }

@@ -115,6 +115,7 @@
   --autonomy-outline-color: var(--color-grey-600); /* Figma: Border/Autonomy outline */
   --careers-photo-backing: var(--color-black); /* Figma: Surface/Careers photo backing */
   --careers-navy-background: #011627; /* [extension] Navy Careers background, Figma "TCS Designs & Prototypes" 163:30678; no Design System V2 variable; same in both themes */
+  --careers-dark-background: #0c0c0d; /* [extension] Dark Careers background, rgb(12 12 13) per the Image Composition requirements sheet; no Design System V2 variable (Black is #0c0c0c); same in both themes */
   --prompt-bar-close-icon-color: var(--color-white); /* Figma: Prompt bar/Close icon */
   --prompt-bar-microphone-icon-color: var(--color-grey-600); /* Figma: Prompt bar/Microphone icon */
 
