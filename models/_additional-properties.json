@@ -119,8 +119,16 @@
           "value": "padding-left-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "padding-left-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "padding-left-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "padding-left-900"
         },
         {
           "name": "40px (space-1000)",
@@ -201,8 +209,16 @@
           "value": "padding-right-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "padding-right-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "padding-right-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "padding-right-900"
         },
         {
           "name": "40px (space-1000)",
@@ -283,8 +299,16 @@
           "value": "padding-top-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "padding-top-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "padding-top-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "padding-top-900"
         },
         {
           "name": "40px (space-1000)",
@@ -365,8 +389,16 @@
           "value": "padding-bottom-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "padding-bottom-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "padding-bottom-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "padding-bottom-900"
         },
         {
           "name": "40px (space-1000)",
@@ -447,8 +479,16 @@
           "value": "margin-left-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "margin-left-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "margin-left-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "margin-left-900"
         },
         {
           "name": "40px (space-1000)",
@@ -529,8 +569,16 @@
           "value": "margin-right-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "margin-right-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "margin-right-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "margin-right-900"
         },
         {
           "name": "40px (space-1000)",
@@ -611,8 +659,16 @@
           "value": "margin-top-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "margin-top-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "margin-top-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "margin-top-900"
         },
         {
           "name": "40px (space-1000)",
@@ -693,8 +749,16 @@
           "value": "margin-bottom-600"
         },
         {
+          "name": "28px (space-700)",
+          "value": "margin-bottom-700"
+        },
+        {
           "name": "32px (space-800)",
           "value": "margin-bottom-800"
+        },
+        {
+          "name": "36px (space-900)",
+          "value": "margin-bottom-900"
         },
         {
           "name": "40px (space-1000)",

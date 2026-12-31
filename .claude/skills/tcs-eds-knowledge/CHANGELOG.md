@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: History Timeline integration (working tree on `feature/5-blocks`, `02d484b`)
+
+- Registered History Timeline and its milestones in TCS Content, the section and columns filters, and component governance. Shared Additional properties remain unchanged.
+- The model uses `titleType` and `closingMessage` for EDS compatibility. Universal Editor markup and editing still need verification.
+
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
 - **`styles/global.css`** regenerated from the nine Figma V2 variable collections

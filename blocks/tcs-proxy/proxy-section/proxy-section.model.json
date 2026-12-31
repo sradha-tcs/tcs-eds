@@ -227,7 +227,9 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "video-block",
+        "history-timeline"
       ]
     }
   ]

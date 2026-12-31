@@ -10,7 +10,7 @@ Rules: coding standards `CORE-08`, `UE-03`, `UE-05`. Verified 2026-12-27 at `635
 |---|---|---|---|
 | TCS Proxy | `blocks/tcs-proxy` | proxy-text, proxy-title, proxy-image, proxy-button, proxy-section (+ proxy-page, page model, not insertable) | one explicit reference per proxy `*.model.json#/definitions` |
 | TCS Containers | `blocks/tcs-containers` | fragment | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
-| TCS Content | `blocks/tcs-content` | none (folder not created) | glob `../blocks/tcs-content/**/_*.json#/definitions` |
+| TCS Content | `blocks/tcs-content` | modal, separator, video-block, history-timeline and its milestone item | glob `../blocks/tcs-content/**/_*.json#/definitions` |
 | TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
 
 The folder name decides the add-menu group only through those registration globs. Loading
@@ -22,8 +22,10 @@ invisible, unloaded or not insertable.
 
 | Container | Allowed (filter = allowlist) | Defined in |
 |---|---|---|
-| `main` (page root, `data-aue-filter="main"`) | `proxy-section` | `models/_component-filters.json` |
-| `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
+| `main` (page root, `data-aue-filter="main"`) | `proxy-section`, `columns-container` | `models/_component-filters.json` |
+| `section` (every section, `data-aue-filter="section"`) | Proxy content, fragment, embed, modal, separator, header, footer, video-block, history-timeline | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
+| `columns-container` | Column Break and the allowed content components, including history-timeline | `blocks/tcs-containers/columns-container/_columns-container.json` |
+| `history-timeline` | `history-timeline-item` | `blocks/tcs-content/history-timeline/_history-timeline.json` |
 
 `sectionContainers: ["main"]` means sections can be added only to `main`.
 `pageLevelModels: ["page-metadata"]` means the page model is never an insertable component.

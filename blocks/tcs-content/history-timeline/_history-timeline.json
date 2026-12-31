@@ -1,0 +1,139 @@
+{
+  "definitions": [
+    {
+      "title": "History Timeline",
+      "id": "history-timeline",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "History Timeline",
+              "model": "history-timeline",
+              "filter": "history-timeline",
+              "key-value": true,
+              "hideClosing": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Milestone",
+      "id": "history-timeline-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Milestone",
+              "model": "history-timeline-item",
+              "titleType": "h3"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "history-timeline",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "content",
+          "label": "Content"
+        },
+        {
+          "component": "text",
+          "name": "startingYearLabel",
+          "label": "Starting Year Label",
+          "valueType": "string",
+          "description": "Leave empty to use the first milestone's year."
+        },
+        {
+          "component": "text",
+          "name": "endingYearLabel",
+          "label": "Ending Year Label",
+          "valueType": "string",
+          "description": "Leave empty to use the last milestone's year."
+        },
+        {
+          "component": "text",
+          "name": "closingMessage",
+          "label": "Continuous Text",
+          "valueType": "string",
+          "description": "Shown after the last milestone. Leave empty for The story continues."
+        },
+        {
+          "component": "boolean",
+          "name": "hideClosing",
+          "label": "Hide Continuous Text",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        }
+      ]
+    },
+    {
+      "id": "history-timeline-item",
+      "fields": [
+        {
+          "component": "text",
+          "name": "year",
+          "label": "Year",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "Title Style",
+          "valueType": "string",
+          "description": "Choose the heading level after the heading above the timeline.",
+          "value": "h3",
+          "options": [
+            { "name": "H2", "value": "h2" },
+            { "name": "H3", "value": "h3" },
+            { "name": "H4", "value": "h4" },
+            { "name": "H5", "value": "h5" },
+            { "name": "H6", "value": "h6" }
+          ]
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description",
+          "valueType": "string"
+        },
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Image",
+          "valueType": "string",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "description": "Describe the image, or leave empty if it is decorative.",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "history-timeline",
+      "components": ["history-timeline-item"]
+    }
+  ]
+}

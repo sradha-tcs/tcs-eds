@@ -194,6 +194,18 @@
       "lifecycle": "lazy: `loadBlock()` → `decorate()`; on open `loadFragment()` and `createModal()`",
       "decorators": "`decorateBlock`, `loadBlock`, its own `decorate`; inside the dialog every page and section decorator (`loadFragment`)"
     },
+    "history-timeline": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "A chronological list of authored milestones with optional endpoint labels and a closing message.",
+      "accessibility": "Uses an ordered list, author-selected heading levels and authored image alt text; authors must choose a heading level that fits the page.",
+      "limitations": "Universal Editor markup and editing need verification on a published preview. Shared animation options do not provide motion speed or trigger; the shared animation does not stagger individual milestones.",
+      "related": ["columns-container"],
+      "example": "Add History Timeline in a section or Columns Container, then add Milestone items.",
+      "crawlability": "Authored milestone content is delivered in the initial block markup.",
+      "lifecycle": "eager for a first-section block, otherwise lazy: `loadBlock()` calls the block decorator.",
+      "decorators": "`decorateBlock`, `loadBlock` (shared block options), its own `decorate`"
+    },
     "separator": {
       "classification": "static (class 1, `repository-boundaries.md`)",
       "edgeFunctions": "none",

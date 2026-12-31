@@ -1,0 +1,135 @@
+.history-timeline {
+  color: var(--color-text-primary);
+}
+
+.history-timeline[hidden] {
+  display: none !important;
+}
+
+.history-timeline .history-timeline-inner {
+  max-width: var(--layout-content-max-width);
+  margin-inline: auto;
+}
+
+.history-timeline .history-timeline-endpoints {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-400);
+  margin-bottom: var(--space-600);
+  color: var(--color-action-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.history-timeline .history-timeline-list {
+  margin: 0;
+  border-left: var(--border-width-300) solid var(--color-border-strong);
+  padding: 0 0 0 var(--space-800);
+  list-style: none;
+}
+
+.history-timeline .history-timeline-milestone {
+  position: relative;
+  padding: 0 0 var(--space-1000) var(--space-600);
+}
+
+.history-timeline .history-timeline-milestone:last-child {
+  padding-bottom: var(--space-400);
+}
+
+.history-timeline .history-timeline-marker {
+  position: absolute;
+  top: var(--space-100);
+  left: calc(-1 * (var(--space-800) + var(--space-200)));
+  width: var(--space-400);
+  height: var(--space-400);
+  border: var(--border-width-300) solid var(--color-surface-panel);
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+  box-shadow: 0 0 0 var(--border-width-200) var(--color-action-primary);
+}
+
+.history-timeline .history-timeline-card {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.history-timeline .history-timeline-year {
+  color: var(--color-action-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.history-timeline .history-timeline-title {
+  margin: 0;
+  font-size: var(--font-size-heading-3);
+  line-height: var(--line-height-heading-3);
+}
+
+.history-timeline .history-timeline-description > :first-child {
+  margin-top: 0;
+}
+
+.history-timeline .history-timeline-description > :last-child {
+  margin-bottom: 0;
+}
+
+.history-timeline .history-timeline-image {
+  margin: var(--space-200) 0 0;
+}
+
+.history-timeline .history-timeline-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+}
+
+.history-timeline .history-timeline-closing {
+  margin: var(--space-600) 0 0 var(--space-800);
+  color: var(--color-action-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (width >= 37.5rem) {
+  .history-timeline .history-timeline-list {
+    position: relative;
+    border-left: 0;
+    padding: 0;
+  }
+
+  .history-timeline .history-timeline-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--border-width-300);
+    background: var(--color-border-strong);
+    transform: translateX(-50%);
+  }
+
+  .history-timeline .history-timeline-milestone {
+    box-sizing: border-box;
+    width: 50%;
+    padding: 0 var(--space-1200) var(--space-1200) 0;
+  }
+
+  .history-timeline .history-timeline-milestone:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 var(--space-1200) var(--space-1200);
+  }
+
+  .history-timeline .history-timeline-marker {
+    right: calc(-1 * var(--space-200));
+    left: auto;
+  }
+
+  .history-timeline .history-timeline-milestone:nth-child(even) .history-timeline-marker {
+    right: auto;
+    left: calc(-1 * var(--space-200));
+  }
+
+  .history-timeline .history-timeline-closing {
+    margin-left: 0;
+    text-align: center;
+  }
+}

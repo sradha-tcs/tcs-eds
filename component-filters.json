@@ -18,7 +18,9 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "video-block",
+      "history-timeline"
     ]
   },
   {
@@ -34,7 +36,15 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "video-block",
+      "history-timeline"
+    ]
+  },
+  {
+    "id": "history-timeline",
+    "components": [
+      "history-timeline-item"
     ]
   }
 ]

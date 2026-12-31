@@ -51,7 +51,9 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "video-block",
+        "history-timeline"
       ]
     },
     "columns-container": {
@@ -68,7 +70,16 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "video-block",
+        "history-timeline"
+      ]
+    },
+    "history-timeline": {
+      "description": "History Timeline milestones.",
+      "definition": "history-timeline",
+      "components": [
+        "history-timeline-item"
       ]
     }
   },
