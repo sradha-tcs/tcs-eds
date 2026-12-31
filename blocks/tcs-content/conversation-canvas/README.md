@@ -49,7 +49,7 @@ follows Figma "TCS Design System V2": frame `8052:22482` (desktop, 1440px) and f
 
 ### Colours outside the design system
 
-The reference uses eight colours that have no token in `styles/global.css` yet. They are
+The reference uses nine colours that have no token in `styles/global.css` yet. They are
 named once, at the top of `conversation-canvas.css`, and used by name everywhere else
 (a documented exception to CORE-09, agreed for this block):
 
@@ -63,6 +63,7 @@ named once, at the top of `conversation-canvas.css`, and used by name everywhere
 | `--conversation-canvas-pill-grey` | #b2b2b2 | Pill hover "Grey" |
 | `--conversation-canvas-control-surface` | #e8e8e8 | Submit button before a question is typed |
 | `--conversation-canvas-control-icon` | #5a5a5a | Microphone; the waiting submit arrow |
+| `--conversation-canvas-veil-dark` | rgb(29 29 29 / 70%) | The menu backdrop over a dark section |
 
 When the design system adds tokens for them, replace the values in that one place.
 
@@ -158,7 +159,18 @@ An item without a link is not shown on the site. In Universal Editor it shows as
     <div class="conversation-canvas-search-slot">
       <div class="conversation-canvas-search">            <!-- this row floats -->
         <button class="conversation-canvas-menu-toggle" aria-expanded="false" aria-controls="…-menu">
-        <nav class="conversation-canvas-nav conversation-canvas-menu" hidden>…</nav>
+        <nav class="conversation-canvas-nav conversation-canvas-menu" data-view="root|level" hidden>
+          <ul class="conversation-canvas-nav-list">
+            <li><a class="conversation-canvas-nav-home"> or <button class="conversation-canvas-nav-back"></li>
+            <li><a class="conversation-canvas-nav-item">…</a></li>
+            <li class="conversation-canvas-nav-group">           <!-- a pill with sub-pages -->
+              <a class="conversation-canvas-nav-item">…</a>
+              <button class="conversation-canvas-nav-chevron" aria-expanded="false" aria-controls="…-panel">
+            </li>
+            <li><button class="conversation-canvas-nav-item conversation-canvas-nav-suggestion">"…"</button></li>
+          </ul>
+          <div class="conversation-canvas-nav-panel" id="…-panel" hidden><ul>…</ul></div>
+        </nav>
         <form class="conversation-canvas-search-form" role="search">
           <label class="conversation-canvas-visually-hidden" for="…-q">Ask us a question</label>
           <input type="search" name="q" id="…-q" aria-describedby="…-message">
@@ -190,9 +202,30 @@ search form and the navigation, which is always visible on desktop.
   first (`toSitePath`: the `/content/<site>` folder and `.html` are dropped). On AEM author
   the menu links go to the author pages (`pageLink`: `/content/tcs-eds/us/en/home/careers.html`);
   on the site they stay published paths.
-- Opens on the current branch (`openingLevel`); a page with sub-pages gets a "Show X
-  pages" button; levels below the root get a "Back to X" button. Focus moves to the new
-  level. The current page has `aria-current="page"`.
+- **How it looks:** a row of pills centred 37px below the bar, over a frosted backdrop
+  that blurs the whole window (dark over a dark section). The quick actions make way. When
+  the pills would leave the window (a floating bar), the bar moves up just enough.
+- **Main sections (first level):** a Home button, then the sections listed in
+  `canvas-labels.js` (`menuSections`), in that order and with those labels: What we do,
+  Who We are, Insights, Careers, News & Events, Investors. A section is shown when its page,
+  or any page below it, is in the index. Without any of them the root's pages are listed
+  by title.
+- **Other levels:** a Back button ("Back to X"; it never goes deeper than the main
+  sections), then the pages of that level. The second level is ordered by
+  `menuSecondLevelOrder` (Industries, Services, Products & Platforms, Customers,
+  Partnerships, Research & Innovation), then by title.
+- **Pills with sub-pages** (second level and below) have a chevron button
+  (`aria-expanded`). It opens a panel above the pills with the sub-pages (two columns
+  from seven pages), on hover with a mouse or on click; the pill turns blue and the
+  chevron points up. While the panel is open, the bar is hidden behind it. Escape closes
+  the panel (focus back to the chevron), a second Escape the menu.
+- **Pages without sub-pages** show three suggested questions ("Key Capabilities", "Case
+  Studies", "Pricing & Contact", `menuSuggestions`). A click puts the question in the
+  search field, ready to send, and closes the menu.
+- **Where it opens** (`openingLevel`): the home page, or a page outside the tree, on the
+  main sections; a main section on its pages; a deeper page with sub-pages on its own
+  level, marked between its siblings; any other page on its suggestions. The current page
+  has `aria-current="page"`, its section `aria-current="true"` and a blue border.
 - Closes on Escape (focus back to the button), a click outside, focus leaving the bar and
   scrolling.
 
@@ -291,11 +324,18 @@ page down and up on desktop, tablet and mobile. Check the states on `<html>`
   CSS that the global styles don't already give.
 - Block lives in `tcs-content`; the header/footer hosting parts of the controller are left
   out in this round.
-- Menu labels sort by title (`localeCompare`), not by a fixed English page list.
+- The menu's main sections, the second-level order and the suggested questions follow
+  the reference page; they are English lists in `canvas-labels.js`, matched by page name
+  (so `events` and `news-and-events` both stand for News & Events).
+- The blue of an open pill, and of panel links on hover, is #216ac3 instead of the
+  reference's #4e84ff: white or blue text needs 4.5:1 contrast (WCAG 1.4.3), and #4e84ff
+  gives only 3.5:1. The #4e84ff blue stays for borders and the open menu button.
+- A first-level page without sub-pages shows the suggestions too (the reference shows only
+  the Back button there).
 - Scroll padding is set on `<html>` directly instead of through a CSS variable.
 - Menu button and navigation are desktop only.
 - Reference values without a design token are named settings at the top of the CSS:
-  the eight colours above, the title letter spacing (-4%; the global token is -1px), the
+  the nine colours above, the title letter spacing (-4%; the global token is -1px), the
   59px menu button and the 17px gap before the field.
 - One extra width, 48rem (768px), is used for a single rule: the fifth pill on a line of
   its own on wide tablets, as on the reference page.
