@@ -40,28 +40,28 @@ listed separately; their parent's entry names them where it matters.
 | [waitForFirstImage](#scripts-aem-js-waitforfirstimage) | `scripts/aem.js:637` | yes | yes | eager: callback of `loadSection()` for the first section | Adobe (`scripts/aem.js`, read-only) |
 | [loadSection](#scripts-aem-js-loadsection) | `scripts/aem.js:655` | yes | yes | not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`) | Adobe (`scripts/aem.js`, read-only) |
 | [loadSections](#scripts-aem-js-loadsections) | `scripts/aem.js:675` | yes | yes | not used: `scripts/scripts.js` has its own `loadSections` | Adobe (`scripts/aem.js`, read-only) |
-| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:38` | yes | no | any; `loadBlock()` | TCS |
-| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:63` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
-| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:71` | no | no | eager or lazy: start of `loadBlock()` | TCS |
-| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:87` | no | no | end of `loadBlock()` | TCS |
-| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:100` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:115` | no | no | end of `loadBlock()`, after `decorate` | TCS |
-| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:150` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
-| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:185` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
-| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:204` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
-| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:219` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
-| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:230` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
-| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:242` | yes | no | any (helper) | Adobe boilerplate, unchanged |
-| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:261` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
-| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:274` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
-| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:287` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
-| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:300` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
-| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:340` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
-| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:354` | no | yes | eager | Adobe boilerplate, unchanged |
-| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:380` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:397` | no | yes | lazy | Adobe boilerplate, unchanged |
-| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:418` | no | no | delayed | Adobe boilerplate, unchanged |
-| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:424` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
+| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:39` | yes | no | any; `loadBlock()` | TCS |
+| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:64` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
+| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:72` | no | no | eager or lazy: start of `loadBlock()` | TCS |
+| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:88` | no | no | end of `loadBlock()` | TCS |
+| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:101` | no | no | lazy: `setupBlockAnimation()` | TCS |
+| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:116` | no | no | end of `loadBlock()`, after `decorate` | TCS |
+| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:151` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
+| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:186` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
+| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:205` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
+| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:220` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
+| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:231` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
+| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:243` | yes | no | any (helper) | Adobe boilerplate, unchanged |
+| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:262` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
+| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:275` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
+| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:288` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
+| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:301` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
+| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:341` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
+| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:355` | no | yes | eager | Adobe boilerplate, unchanged |
+| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:381` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:398` | no | yes | lazy | Adobe boilerplate, unchanged |
+| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:419` | no | no | delayed | Adobe boilerplate, unchanged |
+| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:425` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
 | [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:20` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:107` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
@@ -86,6 +86,23 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
+| [skipSecondsOf](#blocks-tcs-content-audio-clip-audio-clip-config-js-skipsecondsof) | `blocks/tcs-content/audio-clip/audio-clip-config.js:34` | yes | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [themeOf](#blocks-tcs-content-audio-clip-audio-clip-config-js-themeof) | `blocks/tcs-content/audio-clip/audio-clip-config.js:47` | yes | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [codeAudioFileOf](#blocks-tcs-content-audio-clip-audio-clip-config-js-codeaudiofileof) | `blocks/tcs-content/audio-clip/audio-clip-config.js:57` | yes | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [nextSpeed](#blocks-tcs-content-audio-clip-audio-clip-config-js-nextspeed) | `blocks/tcs-content/audio-clip/audio-clip-config.js:67` | yes | no | Speed button click | TCS (new block, Figma TCS Design System V2) |
+| [speedLabel](#blocks-tcs-content-audio-clip-audio-clip-config-js-speedlabel) | `blocks/tcs-content/audio-clip/audio-clip-config.js:73` | yes | no | Speed button | TCS (new block, Figma TCS Design System V2) |
+| [toParts](#blocks-tcs-content-audio-clip-audio-clip-config-js-toparts) | `blocks/tcs-content/audio-clip/audio-clip-config.js:77` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
+| [formatTime](#blocks-tcs-content-audio-clip-audio-clip-config-js-formattime) | `blocks/tcs-content/audio-clip/audio-clip-config.js:91` | yes | no | time display | TCS (new block, Figma TCS Design System V2) |
+| [spokenTime](#blocks-tcs-content-audio-clip-audio-clip-config-js-spokentime) | `blocks/tcs-content/audio-clip/audio-clip-config.js:104` | yes | no | seek slider `aria-valuetext` | TCS (new block, Figma TCS Design System V2) |
+| [playedBars](#blocks-tcs-content-audio-clip-audio-clip-config-js-playedbars) | `blocks/tcs-content/audio-clip/audio-clip-config.js:121` | yes | no | waveform progress | TCS (new block, Figma TCS Design System V2) |
+| [el](#blocks-tcs-content-audio-clip-audio-clip-js-el) | `blocks/tcs-content/audio-clip/audio-clip.js:40` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
+| [iconButton](#blocks-tcs-content-audio-clip-audio-clip-js-iconbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:48` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
+| [readContent](#blocks-tcs-content-audio-clip-audio-clip-js-readcontent) | `blocks/tcs-content/audio-clip/audio-clip.js:59` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [buildThumbnail](#blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail) | `blocks/tcs-content/audio-clip/audio-clip.js:80` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [buildSeek](#blocks-tcs-content-audio-clip-audio-clip-js-buildseek) | `blocks/tcs-content/audio-clip/audio-clip.js:96` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [skipButton](#blocks-tcs-content-audio-clip-audio-clip-js-skipbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:118` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [bindPlayer](#blocks-tcs-content-audio-clip-audio-clip-js-bindplayer) | `blocks/tcs-content/audio-clip/audio-clip.js:133` | no | no | Audio Clip `decorate()`; then user events and `<audio>` events | TCS (new block, Figma TCS Design System V2) |
+| [decorate](#blocks-tcs-content-audio-clip-audio-clip-js-decorate) | `blocks/tcs-content/audio-clip/audio-clip.js:213` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (new block, Figma TCS Design System V2) |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -373,7 +390,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 8 | Return value | {Element} The picture element |
 | 9 | Side effects | none (returns a detached element) |
 | 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-proxy/proxy-section/proxy-section.js` |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js`, `blocks/tcs-proxy/proxy-section/proxy-section.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -405,7 +422,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:356`: `decorateTemplateAndTheme();` |
+| 18 | Usage example | `scripts/scripts.js:357`: `decorateTemplateAndTheme();` |
 | 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -680,7 +697,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the LCP image is requested eagerly |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:361`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
+| 18 | Usage example | `scripts/scripts.js:362`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -736,14 +753,14 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27.
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 1db9ca1 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getBlockPath`, exported |
-| 2 | Source file | `scripts/scripts.js:38` |
+| 2 | Source file | `scripts/scripts.js:39` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Returns the folder (relative to /blocks) that holds a block's code. |
 | 5 | Ownership | TCS |
@@ -752,7 +769,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | string: `BLOCK_PATHS[name]` or the name itself |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | loadBlock, autolinkModals, `blocks/tcs-content/modal/modal.js` |
+| 11 | Consumers | loadBlock, autolinkModals, `blocks/tcs-content/audio-clip/audio-clip.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -761,14 +778,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isEditor`, exported |
-| 2 | Source file | `scripts/scripts.js:63` |
+| 2 | Source file | `scripts/scripts.js:64` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page is open in Universal Editor (AEM adds data-aue-* attributes). |
 | 5 | Ownership | TCS |
@@ -777,23 +794,23 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | {boolean} |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | none |
-| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js` |
+| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/audio-clip/audio-clip.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:120`: `|| isEditor()` |
+| 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:71` |
+| 2 | Source file | `scripts/scripts.js:72` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it. |
 | 5 | Ownership | TCS |
@@ -809,16 +826,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | makes `#anchor-…` links reach the block |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:156`: `decorateBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scrollToBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:87` |
+| 2 | Source file | `scripts/scripts.js:88` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Scrolls to the block when the page was opened with its #anchor-… link. The browser can't do it itself because the id is set after page load. |
 | 5 | Ownership | TCS |
@@ -834,16 +851,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:174`: `scrollToBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getAnimationItems`, module-private |
-| 2 | Source file | `scripts/scripts.js:100` |
+| 2 | Source file | `scripts/scripts.js:101` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The parts of a decorated block that animate one after another: list items, rows (cards, accordion items, fragment sections) or the cells of a single row (columns). Falls back to the block's only child. |
 | 5 | Ownership | TCS |
@@ -859,16 +876,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:124`: `const items = getAnimationItems(block);` |
+| 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupBlockAnimation`, module-private |
-| 2 | Source file | `scripts/scripts.js:115` |
+| 2 | Source file | `scripts/scripts.js:116` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation option: hides the block's items until the block scrolls into view, then plays the chosen animation, staggering repeated items. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | TCS |
@@ -884,16 +901,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | skipped when the visitor prefers reduced motion, in the editor and for hidden blocks |
 | 16 | Performance | no work for blocks without an animation class; guarded by `animate-ready` (idempotent) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:173`: `setupBlockAnimation(block);` |
+| 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadBlock`, async, exported |
-| 2 | Source file | `scripts/scripts.js:150` |
+| 2 | Source file | `scripts/scripts.js:151` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads JS and CSS for a block, resolving grouped block folders. Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/. |
 | 5 | Ownership | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
@@ -911,14 +928,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSection`, async, exported |
-| 2 | Source file | `scripts/scripts.js:185` |
+| 2 | Source file | `scripts/scripts.js:186` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all blocks in a section. |
 | 5 | Ownership | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
@@ -936,14 +953,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSections`, async, exported |
-| 2 | Source file | `scripts/scripts.js:204` |
+| 2 | Source file | `scripts/scripts.js:205` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all sections. |
 | 5 | Ownership | TCS fork of Adobe's `loadSections` (same logic) |
@@ -959,16 +976,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:402`: `await loadSections(main);` |
+| 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadHeader`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:219` |
+| 2 | Source file | `scripts/scripts.js:220` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'header' into header |
 | 5 | Ownership | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
@@ -984,16 +1001,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:399`: `loadHeader(doc.querySelector('header'));` |
+| 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFooter`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:230` |
+| 2 | Source file | `scripts/scripts.js:231` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'footer' into footer |
 | 5 | Ownership | TCS fork of Adobe's `loadFooter` |
@@ -1009,16 +1026,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:408`: `loadFooter(doc.querySelector('footer'));` |
+| 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveAttributes`, exported |
-| 2 | Source file | `scripts/scripts.js:242` |
+| 2 | Source file | `scripts/scripts.js:243` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Moves all the attributes from a given elmenet to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1036,14 +1053,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveInstrumentation`, exported |
-| 2 | Source file | `scripts/scripts.js:261` |
+| 2 | Source file | `scripts/scripts.js:262` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Move instrumentation attributes from a given element to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1052,7 +1069,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | `blocks/tcs-content/modal/modal.js` |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js`, `blocks/tcs-content/modal/modal.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -1061,14 +1078,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFonts`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:274` |
+| 2 | Source file | `scripts/scripts.js:275` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | load fonts.css and set a session storage flag |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1084,16 +1101,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | `loadCSS` deduplicates, so the second call costs nothing |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:367`: `loadFonts();` |
+| 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAutoBlocks`, module-private |
-| 2 | Source file | `scripts/scripts.js:287` |
+| 2 | Source file | `scripts/scripts.js:288` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds all synthetic blocks in a container element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1109,16 +1126,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:342`: `buildAutoBlocks(main);` |
+| 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButtons`, exported |
-| 2 | Source file | `scripts/scripts.js:300` |
+| 2 | Source file | `scripts/scripts.js:301` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates formatted links to style them as buttons. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1136,14 +1153,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMain`, exported |
-| 2 | Source file | `scripts/scripts.js:340` |
+| 2 | Source file | `scripts/scripts.js:341` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the main element. |
 | 5 | Ownership | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
@@ -1161,14 +1178,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadEager`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:354` |
+| 2 | Source file | `scripts/scripts.js:355` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything needed to get to LCP. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1184,16 +1201,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `lang` is set by JavaScript only, so it is missing from the initial HTML (G-11) |
 | 16 | Performance | everything up to LCP happens here |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:425`: `await loadEager(document);` |
+| 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `autolinkModals`, module-private |
-| 2 | Source file | `scripts/scripts.js:380` |
+| 2 | Source file | `scripts/scripts.js:381` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal). One delegated listener; the modal code loads on the first such click. A click with a modifier key (open in a new tab or window) keeps the browser's behaviour. |
 | 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -1209,16 +1226,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab) |
 | 16 | Performance | the Modal code loads on the first such click only |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:398`: `autolinkModals(doc);` |
+| 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadLazy`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:397` |
+| 2 | Source file | `scripts/scripts.js:398` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that doesn't need to be delayed. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1234,16 +1251,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:426`: `await loadLazy(document);` |
+| 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadDelayed`, module-private |
-| 2 | Source file | `scripts/scripts.js:418` |
+| 2 | Source file | `scripts/scripts.js:419` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that happens a lot later, without impacting the user experience. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1259,16 +1276,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the place for non-essential and consent-bound code (`PERF-08`) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:427`: `loadDelayed();` |
+| 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPage`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:424` |
+| 2 | Source file | `scripts/scripts.js:425` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1284,9 +1301,9 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:430`: `loadPage();` |
+| 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -1925,6 +1942,439 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 | 18 | Usage example | loaded by loadBlock(); authors insert a Fragment and pick a page |
 | 19 | Known limitations | Not idempotent on the same element: a second direct call reads the first link inside the loaded fragment and loads that page instead (validation R3-4). `loadBlock()`'s status guard prevents this in normal use. |
 | 20 | Last verified revision | a7ab987 2026-12-26 |
+
+## `blocks/tcs-content/audio-clip/audio-clip-config.js`
+
+Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select Audio file, playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested. Last commit: not committed.
+
+### skipSecondsOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-skipsecondsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `skipSecondsOf`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:34` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The authored skip seconds. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `classes`: {Iterable<string>} classes The block classes |
+| 8 | Return value | number (10, 15, 20 or 30; 20 when missing) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:233`: `const skip = skipSecondsOf(block.classList);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### themeOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-themeof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `themeOf`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:47` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The theme class for the authored Style. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `classes`: {Iterable<string>} classes The block classes |
+| 8 | Return value | string (`theme-dark` default, `theme-light`) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:223`: `block.classList.add(themeOf(block.classList));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### codeAudioFileOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-codeaudiofileof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `codeAudioFileOf`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:57` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The code-base audio file chosen in Select Audio, if any. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `classes`: {Iterable<string>} classes The block classes |
+| 8 | Return value | string (file name in `./audio/`, or "") |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:218`: `const codeFile = codeAudioFileOf(block.classList);` |
+| 19 | Known limitations | A new code-base audio is a `CODE_AUDIO_FILES` entry, a dialog option and a file in `audio/` (mind the 10 MB Code Sync limit). |
+| 20 | Last verified revision | not committed |
+
+### nextSpeed (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-nextspeed"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `nextSpeed`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:67` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The speed after the given one. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Speed button click |
+| 7 | Input parameters | `speed`: {number} speed The current speed |
+| 8 | Return value | number (next of 1, 1.25, 1.5, 2, 0.75) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:179`: `audio.playbackRate = nextSpeed(audio.playbackRate);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### speedLabel (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-speedlabel"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `speedLabel`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:73` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | "1x", "1.25x" |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Speed button |
+| 7 | Input parameters | `speed` |
+| 8 | Return value | string ("1.25x") |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:180`: `` speed.textContent = `Speed ${speedLabel(audio.playbackRate)}`; `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### toParts (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-toparts"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `toParts`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:77` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `seconds` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | formatTime, spokenTime |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip-config.js:92`: `const { hours, minutes, secs } = toParts(seconds);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### formatTime (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-formattime"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formatTime`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:91` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Clock time: "0:05", "19:38", "1:27:19". |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | time display |
+| 7 | Input parameters | `seconds`: {number} seconds |
+| 8 | Return value | string ("19:38", "1:27:19") |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `toParts` |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:144`: `elapsed.textContent = formatTime(current);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### spokenTime (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-spokentime"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `spokenTime`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:104` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Time in words, for screen readers: "1 hour 2 minutes 5 seconds", "0 seconds". TODO: localise when the site gets placeholders (English only today). |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | seek slider `aria-valuetext` |
+| 7 | Input parameters | `seconds`: {number} seconds |
+| 8 | Return value | string ("1 minute 5 seconds") |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `toParts` |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:152`: `` Number.isFinite(total) ? `${spokenTime(current)} of ${spokenTime(total)}` : spokenTime(current), `` |
+| 19 | Known limitations | English only (TODO: placeholders). |
+| 20 | Last verified revision | not committed |
+
+### playedBars (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-playedbars"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `playedBars`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip-config.js:121` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Number of waveform bars played at a position. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | waveform progress |
+| 7 | Input parameters | `current`: {number} current Seconds played; `duration`: {number} duration Total seconds; `bars`: {number} bars Number of bars |
+| 8 | Return value | number of bars played |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/audio-clip/audio-clip.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:154`: `const played = playedBars(current, total, seek.bars.length);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-content/audio-clip/audio-clip.js`
+
+Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload="none">`. Last commit: 1db9ca1 2026-12-31 (+ uncommitted changes).
+
+### el (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-el"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `el`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:40` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | An element with a class and optional text. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `tag`; `className`; `text` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | iconButton, buildThumbnail, buildSeek, skipButton, decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:49`: `` const button = el('button', `button tertiary audio-clip-icon-button ${className}`); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### iconButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-iconbutton"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `iconButton`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:48` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | An icon-only button (global tertiary button), named by its label. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `className`; `label` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `el` |
+| 11 | Consumers | skipButton, decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:120`: `` const button = iconButton(`audio-clip-skip audio-clip-${direction}`, label); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### readContent (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-readcontent"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readContent`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:59` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The authored values, read from the rows (any may be missing). |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `block`: {Element} block |
+| 8 | Return value | Object (`link`, `authoredSrc`, `nameSource`, `name`, `picture`) |
+| 9 | Side effects | none (reads the DOM) |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:217`: `} = readContent(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### buildThumbnail (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buildThumbnail`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:80` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The small thumbnail, as an optimised lazy picture. createOptimizedPicture builds same-origin renditions only: an image from another host keeps the authored picture (made lazy). |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `picture` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | moves the image instrumentation to the optimised `<img>` |
+| 10 | Dependencies | `el`, `createOptimizedPicture (scripts/aem.js)`, `moveInstrumentation (scripts/scripts.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:238`: `const thumbnail = picture ? buildThumbnail(picture) : null;` |
+| 19 | Known limitations | Same-origin images are re-created with `createOptimizedPicture` (lazy, 160px); other hosts keep the authored picture. |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### buildSeek (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildseek"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `buildSeek`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:96` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The waveform with the seek slider over it. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | none (creates the waveform and the range input) |
+| 10 | Dependencies | `el` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:291`: `const seek = buildSeek();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### skipButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-skipbutton"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `skipButton`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:118` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A skip button: the arrow icon and the authored number, as in Figma. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()` |
+| 7 | Input parameters | `direction`; `seconds` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | none (creates the button) |
+| 10 | Dependencies | `el`, `iconButton` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:288`: `const back = skipButton('back', skip);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### bindPlayer (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-bindplayer"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `bindPlayer`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:133` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Wires the controls to the audio element. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()`; then user events and `<audio>` events |
+| 7 | Input parameters | `block`: {Element} block; `{ audio, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError, }` |
+| 8 | Return value | nothing |
+| 9 | Side effects | controls the audio; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link) |
+| 10 | Dependencies | `formatTime (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `nextSpeed (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `playedBars (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `speedLabel (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `spokenTime (blocks/tcs-content/audio-clip/audio-clip-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:317`: `bindPlayer(block, {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
+
+### decorate (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:213` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | loads and decorates the block |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` |
+| 7 | Input parameters | `block`: {Element} block The block element |
+| 8 | Return value | nothing |
+| 9 | Side effects | adds `theme-dark`/`theme-light`; replaces the rows with `.audio-clip-player`; no audio: empties the block (editor hint in Universal Editor) |
+| 10 | Dependencies | `el`, `iconButton`, `readContent`, `buildThumbnail`, `buildSeek`, `skipButton`, `bindPlayer`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `codeAudioFileOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `formatTime (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `skipSecondsOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `speedLabel (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `themeOf (blocks/tcs-content/audio-clip/audio-clip-config.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | loaded by loadBlock(); authors insert an Audio Clip and choose its audio |
+| 19 | Known limitations | Second call is a no-op (guard on `.audio-clip-player`). |
+| 20 | Last verified revision | 1db9ca1 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

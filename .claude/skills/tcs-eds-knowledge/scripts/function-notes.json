@@ -146,6 +146,23 @@
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js": {
+      "summary": "Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select Audio file, playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS (new block, Figma TCS Design System V2)",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js": {
+      "summary": "Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload=\"none\">`.",
+      "defaults": {
+        "owner": "TCS (new block, Figma TCS Design System V2)",
+        "accessibility": "WCAG 2.2 AA controls (see the component catalog)",
+        "performance": "small; no network until Play"
+      }
     }
   },
   "functions": {
@@ -960,6 +977,76 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#skipSecondsOf": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "number (10, 15, 20 or 30; 20 when missing)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#themeOf": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string (`theme-dark` default, `theme-light`)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#codeAudioFileOf": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string (file name in `./audio/`, or \"\")",
+      "limitations": "A new code-base audio is a `CODE_AUDIO_FILES` entry, a dialog option and a file in `audio/` (mind the 10 MB Code Sync limit)."
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#nextSpeed": {
+      "stage": "Speed button click",
+      "sideEffects": "none (pure)",
+      "returns": "number (next of 1, 1.25, 1.5, 2, 0.75)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#speedLabel": {
+      "stage": "Speed button",
+      "sideEffects": "none (pure)",
+      "returns": "string (\"1.25x\")"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#formatTime": {
+      "stage": "time display",
+      "sideEffects": "none (pure)",
+      "returns": "string (\"19:38\", \"1:27:19\")"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#spokenTime": {
+      "stage": "seek slider `aria-valuetext`",
+      "sideEffects": "none (pure)",
+      "returns": "string (\"1 minute 5 seconds\")",
+      "limitations": "English only (TODO: placeholders)."
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#playedBars": {
+      "stage": "waveform progress",
+      "sideEffects": "none (pure)",
+      "returns": "number of bars played"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#readContent": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "Object (`link`, `authoredSrc`, `nameSource`, `name`, `picture`)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#buildThumbnail": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "moves the image instrumentation to the optimised `<img>`",
+      "limitations": "Same-origin images are re-created with `createOptimizedPicture` (lazy, 160px); other hosts keep the authored picture."
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#buildSeek": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (creates the waveform and the range input)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#skipButton": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (creates the button)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#bindPlayer": {
+      "stage": "Audio Clip `decorate()`; then user events and `<audio>` events",
+      "sideEffects": "controls the audio; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "adds `theme-dark`/`theme-light`; replaces the rows with `.audio-clip-player`; no audio: empties the block (editor hint in Universal Editor)",
+      "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
+      "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     }
   }
 }

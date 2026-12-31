@@ -2,6 +2,20 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Audio Clip block, phase 2 (verified on branch `feature/naveen` from `tcs-eds` `106a26b` + uncommitted changes)
+
+- **`audio-clip` (TCS Content):** the player card from Figma (Audio Clip 8842:10397) on a native
+  `<audio preload="none">`: Play/Pause, Rewind/Forward by `skip-*` (number drawn in the
+  arrow icon), waveform with a range slider over it (`aria-valuetext` in words),
+  elapsed/total time, mute, speed (1, 1.25, 1.5, 2, 0.75), download link, static share icon.
+  Style classes map to the global `theme-dark` / `theme-light`. One clip plays at a time.
+- **Select Audio:** `audio-1` plays `blocks/tcs-content/audio-clip/audio/audio-1.mp3`
+  (48 kbps mono, 7.1 MB: the original 18.9 MB is over the 10 MB Code Sync limit per ref).
+- **Pure logic** in `audio-clip-config.js`, unit-tested
+  (`test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs`).
+- **Icons:** `backward.svg` / `forward.svg` (the Figma arrows without the baked-in "20"),
+  `pause.svg` and `speaker-mute.svg` (derived: the Figma library has no pause or mute icon).
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

@@ -1,1 +1,383 @@
-/* Audio Clip: Phase 2, styles not implemented yet (file required by loadBlock) */
+/*
+ * Audio Clip: the player card from Figma (Audio Clip 8842:10397), global tokens only.
+ * Colours come from the theme the block JS adds: theme-dark (Dark Mode, default)
+ * or theme-light (Light Mode), both from styles/global.css.
+ * Mobile: time + utilities, waveform, then Play left and the other controls right.
+ * Tablet and desktop: Play, skip, waveform and volume in one row.
+ * Icons are CSS masks in currentcolor, so they follow the theme and button states.
+ */
+.audio-clip {
+  position: relative;
+  border-radius: var(--radius-m);
+  padding: var(--space-400);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+}
+
+/* a block without audio renders nothing outside the editor (decorate empties it) */
+.audio-clip:empty {
+  display: none;
+}
+
+.audio-clip .audio-clip-player {
+  display: grid;
+  gap: var(--space-500);
+}
+
+/* track: small thumbnail and name, above the controls */
+.audio-clip .audio-clip-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.audio-clip .audio-clip-thumbnail {
+  flex: none;
+  inline-size: var(--space-1200);
+  aspect-ratio: 1;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background-color: var(--color-surface-panel);
+}
+
+.audio-clip .audio-clip-thumbnail img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.audio-clip .audio-clip-name {
+  margin: 0;
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-body-2);
+  line-height: var(--line-height-body-2);
+  letter-spacing: var(--letter-spacing-body-2);
+}
+
+/* time, download and share */
+.audio-clip .audio-clip-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+}
+
+.audio-clip .audio-clip-time {
+  margin: 0;
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-clip .audio-clip-utilities {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+/* icon buttons (global tertiary/primary buttons) and the static share icon */
+.audio-clip .audio-clip-icon-button,
+.audio-clip .audio-clip-share {
+  --audio-clip-icon: var(--icon-size-s);
+  --audio-clip-target: var(--space-1000);
+
+  position: relative;
+  display: inline-grid;
+  grid-template: var(--audio-clip-icon) / var(--audio-clip-icon);
+  place-content: center;
+  flex: none;
+  inline-size: var(--audio-clip-target);
+  block-size: var(--audio-clip-target);
+  min-width: 0;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.audio-clip .audio-clip-icon-button::before,
+.audio-clip .audio-clip-share::before {
+  content: '';
+  grid-area: 1 / 1;
+  inline-size: var(--audio-clip-icon);
+  block-size: var(--audio-clip-icon);
+  background-color: currentcolor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.audio-clip .audio-clip-download::before {
+  mask-image: url('../../../icons/download.svg');
+}
+
+.audio-clip .audio-clip-share::before {
+  mask-image: url('../../../icons/share.svg');
+}
+
+.audio-clip .audio-clip-play {
+  --audio-clip-target: var(--space-1200);
+
+  grid-area: play;
+}
+
+.audio-clip .audio-clip-play::before {
+  mask-image: url('../../../icons/play-outline.svg');
+}
+
+.audio-clip .audio-clip-play[data-state='playing']::before {
+  mask-image: url('../../../icons/pause.svg');
+}
+
+.audio-clip .audio-clip-back::before {
+  mask-image: url('../../../icons/backward.svg');
+}
+
+.audio-clip .audio-clip-forward::before {
+  mask-image: url('../../../icons/forward.svg');
+}
+
+.audio-clip .audio-clip-mute::before {
+  mask-image: url('../../../icons/speaker.svg');
+}
+
+.audio-clip .audio-clip-mute[aria-pressed='true']::before {
+  mask-image: url('../../../icons/speaker-mute.svg');
+}
+
+/* the skip number sits in the icon's lower corner, as in the Figma glyphs */
+.audio-clip .audio-clip-skip-number {
+  grid-area: 1 / 1;
+  place-self: end start;
+  font-size: var(--font-size-scale-0);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.audio-clip .audio-clip-forward .audio-clip-skip-number {
+  justify-self: end;
+}
+
+/* controls: waveform on top on mobile, one row from tablet */
+.audio-clip .audio-clip-controls {
+  display: grid;
+  grid-template-areas:
+    'wave wave wave'
+    'play skips volume';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-500) var(--space-200);
+}
+
+.audio-clip .audio-clip-skips,
+.audio-clip .audio-clip-volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.audio-clip .audio-clip-skips {
+  grid-area: skips;
+  justify-self: end;
+}
+
+.audio-clip .audio-clip-volume {
+  grid-area: volume;
+}
+
+/* waveform (decorative) with the seek slider over it */
+.audio-clip .audio-clip-wave {
+  position: relative;
+  grid-area: wave;
+  block-size: var(--space-1200);
+  border-radius: var(--radius-s);
+}
+
+.audio-clip .audio-clip-wave:has(.audio-clip-seek:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/*
+ * Every bar takes an equal share of the width and draws its line in the
+ * middle, so all 62 bars always fit (the played share stays accurate).
+ * 1px lines up to tablet, outlined bars on desktop (Figma).
+ */
+.audio-clip .audio-clip-bars {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.audio-clip .audio-clip-bar {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.audio-clip .audio-clip-bar::before {
+  content: '';
+  inline-size: var(--border-width-100);
+  block-size: 100%;
+  background-color: currentcolor;
+}
+
+.audio-clip .audio-clip-bar.is-played::before {
+  background-color: var(--color-action-primary);
+}
+
+.audio-clip .audio-clip-seek {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.audio-clip .audio-clip-seek:disabled {
+  cursor: default;
+}
+
+/* speed: a secondary button with the square corners of the design */
+.audio-clip .audio-clip-speed {
+  min-width: 0;
+  min-block-size: var(--space-1000);
+  border-radius: var(--radius-s);
+  padding: var(--space-100) var(--space-200);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* error message (a live region: out of the layout while empty) */
+.audio-clip .audio-clip-message {
+  margin: 0;
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+}
+
+.audio-clip .audio-clip-message:empty {
+  position: absolute;
+}
+
+/* editor hint of an empty Audio Clip block */
+.audio-clip .audio-clip-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+}
+
+@media (width >= 37.5rem) {
+  .audio-clip {
+    border-radius: var(--radius-l);
+    padding: var(--space-1000) var(--space-800) var(--space-1600);
+  }
+
+  .audio-clip .audio-clip-player {
+    gap: var(--space-600);
+  }
+
+  .audio-clip .audio-clip-thumbnail {
+    inline-size: var(--space-1600);
+  }
+
+  .audio-clip .audio-clip-utilities {
+    gap: var(--space-200);
+  }
+
+  .audio-clip .audio-clip-icon-button,
+  .audio-clip .audio-clip-share {
+    --audio-clip-icon: var(--icon-size-m);
+  }
+
+  .audio-clip .audio-clip-play {
+    --audio-clip-icon: var(--icon-size-s);
+    --audio-clip-target: var(--space-1600);
+  }
+
+  .audio-clip .audio-clip-skip-number {
+    font-size: var(--font-size-scale-1);
+  }
+
+  .audio-clip .audio-clip-controls {
+    grid-template-areas: 'play skips wave volume';
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: var(--space-400);
+  }
+
+  .audio-clip .audio-clip-skips,
+  .audio-clip .audio-clip-volume {
+    gap: var(--space-400);
+  }
+
+  .audio-clip .audio-clip-wave {
+    block-size: var(--space-2400);
+    padding-inline: var(--space-200);
+  }
+
+  .audio-clip .audio-clip-speed {
+    padding: var(--space-300) var(--space-400);
+    font-size: var(--font-size-body-1);
+    line-height: var(--line-height-body-1);
+  }
+}
+
+@media (width >= 75rem) {
+  .audio-clip .audio-clip-play {
+    --audio-clip-icon: var(--icon-size-l);
+    --audio-clip-target: var(--space-2000);
+  }
+
+  .audio-clip .audio-clip-controls {
+    gap: var(--space-600);
+  }
+
+  /* outlined bars: the line fills half its share, as the Figma desktop bars */
+  .audio-clip .audio-clip-bar::before {
+    box-sizing: border-box;
+    inline-size: 50%;
+    border: var(--border-width-100) solid currentcolor;
+    background-color: transparent;
+  }
+
+  .audio-clip .audio-clip-bar.is-played::before {
+    border-color: var(--color-action-primary);
+    background-color: var(--color-action-primary);
+  }
+}
+
+@media (forced-colors: active) {
+  .audio-clip {
+    border: var(--border-width-100) solid CanvasText;
+  }
+
+  .audio-clip .audio-clip-icon-button::before {
+    background-color: ButtonText;
+  }
+
+  .audio-clip .audio-clip-icon-button:disabled::before {
+    background-color: GrayText;
+  }
+
+  .audio-clip .audio-clip-share::before {
+    background-color: CanvasText;
+  }
+
+  .audio-clip .audio-clip-bar::before {
+    border-color: CanvasText;
+    background-color: CanvasText;
+  }
+
+  .audio-clip .audio-clip-bar.is-played::before {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+}
