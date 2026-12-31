@@ -3,6 +3,37 @@
   position: relative;
 }
 
+/*
+ * Style: the section background. Grey uses the canvas surface; Dark, Dark Green and
+ * Navy also get theme-dark (gen-carousel-sections.js), so text, links and buttons
+ * turn light. A section with a background is a band: content padded inside.
+ */
+main .section.gen-carousel-section.bg-grey {
+  background-color: var(--color-surface-canvas);
+}
+
+main .section.gen-carousel-section.bg-dark {
+  background-color: var(--color-surface-panel);
+}
+
+main .section.gen-carousel-section.bg-dark-green {
+  background-color: var(--color-surface-dark-green);
+}
+
+main .section.gen-carousel-section.bg-navy-color {
+  background-color: var(--color-surface-navy);
+}
+
+main > .section.gen-carousel-section:is(.bg-grey, .bg-dark, .bg-dark-green, .bg-navy-color) {
+  margin-block: 0;
+  padding-block: var(--section-spacing);
+}
+
+/* Hide block (Additional properties): the whole section, not only the carousel */
+main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carousel-wrapper > .gen-carousel.hide-block) {
+  display: none;
+}
+
 /* Width Type: Full Width (default) vs Fixed Width */
 .gen-carousel.full-width {
   width: 100%;

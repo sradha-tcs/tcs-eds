@@ -2,6 +2,38 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Gen Carousel, one slide per Proxy Image (verified on branch `feature/gen-carousel` at `ad788cc`)
+
+- **Fix:** Proxy Images (and Titles, Texts, Buttons) added one after another made one slide,
+  because Edge Delivery puts consecutive default content in one default-content-wrapper; with
+  one slide the carousel shows no controls. `componentGroups()` in `gen-carousel-sections.js`
+  splits the wrapper per component (editor: by resource markers; published: image, heading
+  and button paragraphs are each a component). Empty default content no longer makes an
+  empty slide.
+
+## 2026-12-31: Gen Carousel fields per the block description sheet (verified on branch `feature/gen-carousel` at `ad788cc`)
+
+- **Model** (`_gen-carousel.json`, from Block description1.xlsx): Content tab Style (Default,
+  `bg-grey`, `bg-dark`, `bg-dark-green`, `bg-navy-color`), Width Type (default Full Width),
+  Scroll Behavior (`allow-to-scroll` default, `complete-to-scroll`), Scroll Type (field
+  `scrollMode`: `manual-scroll` default, `auto-scroll`), Autoplay interval (2-30, shown for
+  Auto), Arrow navigation style (`default` = no arrows, `arrows`, `arrows-counter`),
+  Accessible name; Additional tab: the 11 standard Additional properties as `container*`
+  fields (same labels, options, defaults and validation). The sheet's Motion is not in the
+  standard set. `.eslintrc.js` `xwalk/max-cells` `gen-carousel: 18`.
+- **`gen-carousel-sections.js`:** Additional properties become the standard block option
+  classes (anchor-*, hide-block, animate-*, padding-*, margin-*; defaults add nothing), so
+  `loadBlock()` sets the anchor id; Dark / Dark Green / Navy add `theme-dark`; a width the
+  Proxy Section set is replaced.
+- **`gen-carousel-controls.js`:** `readNavigationStyle()`, `controlsLayout()` maps the arrow
+  styles (Auto Scroll: dots and pause only); 8 unit tests.
+- **CSS:** section backgrounds and band padding in gen-carousel.css; placeholder tokens
+  `--color-surface-dark-green` and `--color-surface-navy` (Dark) in global.css; Hide block
+  hides the section.
+- Removed: the unused, unregistered Gen Carousel model copy in `models/`, the `carousel`
+  `BLOCK_PATHS` entry, and the catalog/function notes and governance rows left after the
+  Carousel block was removed.
+
 ## 2026-12-31: Gen Carousel insertable (verified on branch `feature/gen-carousel` at `bc1b5e8`)
 
 - **`gen-carousel`** (TCS Containers, a section type like `columns-container`) can be added

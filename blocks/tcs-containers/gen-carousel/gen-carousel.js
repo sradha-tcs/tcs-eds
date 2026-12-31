@@ -13,7 +13,7 @@ import {
   STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, slidesFit, stepIndex,
 } from './gen-carousel-scroll.js';
 import {
-  ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle,
+  ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle, readNavigationStyle,
 } from './gen-carousel-controls.js';
 import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
 
@@ -21,7 +21,7 @@ const DEFAULT_INTERVAL = 5; // seconds
 const MIN_INTERVAL = 2; // seconds
 const MAX_INTERVAL = 30; // seconds
 
-/* Supports new scrollType (manual-scroll | auto-scroll) + legacy (manual | auto | manual-auto) */
+/* Scroll Type (scrollMode: manual-scroll | auto-scroll) + legacy (manual | auto | manual-auto) */
 function readNavigation(block) {
   if (block.classList.contains('auto-scroll') || block.classList.contains('auto')) {
     return { manual: false, auto: true };
@@ -32,7 +32,7 @@ function readNavigation(block) {
   return { manual: true, auto: false };
 }
 
-/* Supports new scrollBehavior (complete-to-scroll) + legacy (sticky-scroll) */
+/* Scroll Behavior (allow-to-scroll | complete-to-scroll) + legacy (sticky-scroll) */
 function isStickyScroll(block) {
   return block.classList.contains(STICKY_SCROLL) || block.classList.contains('complete-to-scroll');
 }
@@ -159,7 +159,11 @@ export default async function decorate(block) {
 
   let current = 0;
   const arrowStyle = readArrowStyle(block.classList);
-  const layout = { ...controlsLayout({ nav, arrowStyle }), ...controlsExtras({ nav, arrowStyle }) };
+  const navigationStyle = readNavigationStyle(block.classList);
+  const layout = {
+    ...controlsLayout({ nav, navigationStyle }),
+    ...controlsExtras({ nav, navigationStyle }),
+  };
   const dotSets = [];
   let counter = null;
   const twoDigits = (n) => String(n).padStart(2, '0');
@@ -441,7 +445,7 @@ export default async function decorate(block) {
         desktop: desktop.matches,
         reducedMotion: reducedMotion.matches,
         editor: isEditing(),
-        hidden: block.classList.contains('hideblock'),
+        hidden: block.classList.contains('hide-block') || block.classList.contains('hideblock'),
         fits,
       });
       if (on === scrollDriven) return;

@@ -154,10 +154,10 @@
                   "name": "Gen Carousel",
                   "model": "gen-carousel",
                   "filter": "gen-carousel",
-                  "sectionWidth": "fixed-width",
-                  "scrollBehavior": "auto-scroll",
-                  "scrollMode": "standard",
-                  "arrowNavigationStyle": "arrow-inline",
+                  "sectionWidth": "full-width",
+                  "scrollBehavior": "allow-to-scroll",
+                  "scrollMode": "manual-scroll",
+                  "arrowNavigationStyle": "default",
                   "carouselInterval": 5
                 }
               }

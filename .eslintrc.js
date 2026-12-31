@@ -21,9 +21,10 @@ module.exports = {
     // section properties render as key/value section metadata rows, not block cells
     // (proxy-section: the TCS Proxy Section dialog, blocks/tcs-proxy/proxy-section;
     // columns-container: the Columns Container section, the Proxy Section fields + Layout;
-    // gen-carousel: the Gen Carousel section, the standard section limit)
+    // gen-carousel: the Gen Carousel section, 7 Content fields + the 11 standard
+    // Additional properties from the block description sheet)
     'xwalk/max-cells': ['error', {
-      '*': 4, section: 12, 'proxy-section': 12, 'columns-container': 17, 'gen-carousel': 12,
+      '*': 4, section: 12, 'proxy-section': 12, 'columns-container': 17, 'gen-carousel': 18,
     }],
   },
 };

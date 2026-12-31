@@ -99,6 +99,8 @@
   --color-text-statistic-accent: var(--color-blue-600); /* Figma: Text/Statistic accent */
   --color-surface-presentation: #dfe8f3; /* Figma: Surface/Presentation; no primitive alias in Figma */
   --color-media-protection-tint: rgb(0 0 0 / 60%); /* Figma: Media/Protection tint; no primitive alias in Figma */
+  --color-surface-dark-green: var(--color-blue-950); /* [extension] placeholder for the Gen Carousel Style "Dark Green" until its Figma value is known; shown as Dark */
+  --color-surface-navy: var(--color-blue-950); /* [extension] placeholder for the Gen Carousel Style "Navy" until its Figma value is known; shown as Dark */
 
   /* Component colour roles [Figma: Color roles 2:25, mode Light] */
   --footer-pill-background: rgb(255 255 255 / 40%); /* Figma: Surface/Footer pill; no primitive alias in Figma */

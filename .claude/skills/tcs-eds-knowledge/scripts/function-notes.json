@@ -147,23 +147,6 @@
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
     },
-    "blocks/tcs-content/carousel/carousel-config.js": {
-      "summary": "Pure configuration of the Carousel: autoplay delay from the block classes, index wrapping, the autoplay start rule, the image-URL rule and the control labels. No DOM. Unit-tested.",
-      "defaults": {
-        "owner": "TCS (branch `feature/carousel`)",
-        "accessibility": "labels for the controls and the live region (English, localisation TODO)",
-        "performance": "small and synchronous",
-        "tests": "`test/blocks/tcs-content/carousel/carousel-config.test.mjs` (`node --test test/`)"
-      }
-    },
-    "blocks/tcs-content/carousel/carousel.js": {
-      "summary": "Carousel block: slides in a scroll-snap track, previous/next, dots, optional automatic rotation with pause (APG carousel pattern).",
-      "defaults": {
-        "owner": "TCS (branch `feature/carousel`)",
-        "accessibility": "APG carousel: region + slide groups, inert hidden slides, named controls, aria-current dots, live region for manual changes; rotation pause/stop rules (WCAG 2.2.2)",
-        "performance": "synchronous decoration; first slide image eager in the first section, others lazy; a timer and one IntersectionObserver only with rotation"
-      }
-    },
     "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js": {
       "summary": "Page-level step of the Gen Carousel section type: wraps the section content in one synthetic gen-carousel block and maps the section properties to block classes and data (same pattern as columns-sections.js).",
       "defaults": {
@@ -994,67 +977,55 @@
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
     },
-    "blocks/tcs-content/carousel/carousel-config.js#autoplayInterval": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "none (pure)",
-      "purpose": "The Automatic rotation delay from the block classes; unknown or missing means off.",
-      "returns": "number (ms; 0 = off)"
-    },
-    "blocks/tcs-content/carousel/carousel-config.js#wrapIndex": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "none (pure)",
-      "purpose": "Wraps a slide index into range so next/previous loop.",
-      "returns": "number"
-    },
-    "blocks/tcs-content/carousel/carousel-config.js#canOptimizeImage": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "none (pure)",
-      "purpose": "Whether an image URL is site media or same-origin, so createOptimizedPicture can render it.",
-      "returns": "boolean",
-      "limitations": "Same rule as `imageSources()` in proxy-section.js (duplication, `utilities.md` section 5)."
-    },
-    "blocks/tcs-content/carousel/carousel-config.js#shouldAutoplay": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "none (pure)",
-      "purpose": "Whether rotation starts: an interval is chosen, more than one slide, no reduced motion, not in the editor.",
-      "returns": "boolean"
-    },
-    "blocks/tcs-content/carousel/carousel.js#createButton": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "none (creates a detached element)",
-      "returns": "HTMLButtonElement"
-    },
-    "blocks/tcs-content/carousel/carousel.js#optimizeImage": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "replaces the authored picture with an optimised one (instrumentation moved), or sets `loading` on images from other hosts"
-    },
-    "blocks/tcs-content/carousel/carousel.js#decorateSlide": {
-      "stage": "Carousel `decorate()`",
-      "sideEffects": "adds slide classes, role, aria-roledescription and aria-label to the row; moves its cells into `.carousel-slide-media` and `.carousel-slide-body`"
-    },
-    "blocks/tcs-content/carousel/carousel.js#decorate": {
-      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "region role and label on the block; rows moved into `.carousel-slides`; controls and a live region appended; `inert` on hidden slides; listeners on the block, its track and controls; a timer and an IntersectionObserver with rotation (stopped and disconnected once the block leaves the DOM)",
-      "limitations": "Second call is a no-op (WeakSet guard).",
-      "exampleText": "loaded by loadBlock(); authors insert a Carousel and add Slides"
-    },
     "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#isGenCarouselData": {
       "stage": "`decorateMain()` and editor section updates, via `buildGenCarouselSections()`",
       "sideEffects": "none (pure)",
-      "purpose": "Whether a section is a Gen Carousel: model gen-carousel in the editor, or Scroll behaviour / Scroll mode properties on published pages.",
+      "purpose": "Whether a section is a Gen Carousel: model gen-carousel in the editor, or Scroll Behavior / Scroll Type (scrollBehavior / scrollMode) properties on published pages.",
       "returns": "boolean"
     },
     "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#genCarouselConfig": {
       "stage": "`decorateMain()` and editor section updates, via `buildGenCarouselSections()`",
       "sideEffects": "none (pure)",
-      "purpose": "Block classes (scroll behaviour, scroll mode, arrow style, width, hide-block), the width, a valid Anchor ID, the autoplay interval and the accessible name from the section properties.",
-      "returns": "Object (`{ classes, width, anchor, interval, label }`)"
+      "purpose": "Block classes (Scroll Behavior, Scroll Type, Arrow navigation style, width and the standard Additional properties: anchor-*, hide-block, animate-*, padding-*, margin-*; default values add nothing), the width, the Style background and whether it is dark, the autoplay interval and the accessible name from the section properties. Style is read from the section classes too, because decorateSections() turns it into classes.",
+      "returns": "Object (`{ classes, width, background, dark, interval, label }`)"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#componentGroups": {
+      "stage": "`decorateMain()` and editor section updates, via `buildGenCarouselSections()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Splits the children of a default-content-wrapper into one group (slide) per authored component. Editor: by data-aue-resource / data-richtext-resource. Published: an image paragraph, a heading and a bold/italic link paragraph are each a component; consecutive other elements (one Proxy Text) stay together.",
+      "returns": "Element[][]",
+      "limitations": "Published pages: two Proxy Text components in a row become one slide (no marker tells them apart)."
     },
     "blocks/tcs-containers/gen-carousel/gen-carousel-sections.js#buildGenCarouselSections": {
       "stage": "eager: `decorateMain()` after `buildColumnsSections()`; editor: section update in editor-support.js",
-      "sideEffects": "adds gen-carousel-section and the width class to the section, sets its id from the Anchor ID (unless used: console warning), moves the section content into a new gen-carousel block, decorates nested blocks",
+      "sideEffects": "adds gen-carousel-section and the width class to the section (replacing a width the Proxy Section decoration set), theme-dark for the Dark / Dark Green / Navy styles, moves the section content into a new gen-carousel block, one default-content-wrapper per component (so consecutive Proxy Images, Titles, Texts and Buttons are separate slides) carrying the option classes (loadBlock() sets the id from anchor-*), decorates nested blocks",
       "limitations": "Idempotent: skips a section that already has its gen-carousel wrapper.",
       "exampleText": "called by decorateMain(); authors add a Gen Carousel to the page"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#readArrowStyle": {
+      "stage": "lazy: gen-carousel.js `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The previous / next icon set (ARROW_STYLES key), arrow-inline by default.",
+      "returns": "string"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#readNavigationStyle": {
+      "stage": "lazy: gen-carousel.js `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The authored Arrow navigation style: default (no arrows), arrows or arrows-counter.",
+      "returns": "string"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#controlsLayout": {
+      "stage": "lazy: gen-carousel.js `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Which controls show: Default = dots, Arrows = arrows inline with the dots, Counter = 01 / 05 counter and arrows without dots; Auto Scroll shows no arrows (dots and pause button). Never loops.",
+      "returns": "Object (`{ arrows, dots, loop, hideEnds }`)",
+      "tests": "`test/blocks/tcs-containers/gen-carousel/gen-carousel-controls.test.mjs` (`node --test test/`)"
+    },
+    "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#controlsExtras": {
+      "stage": "lazy: gen-carousel.js `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Extra layout settings for future variants; none yet.",
+      "returns": "Object (`{}`)"
     },
     "blocks/utils/placeholders.js#fillPlaceholder": {
       "stage": "any block via `getPlaceholders()`",
