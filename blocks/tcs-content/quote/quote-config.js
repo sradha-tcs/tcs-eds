@@ -21,12 +21,33 @@ export const MOTION_SPEEDS = ['', 'motion-fast', 'motion-slow'];
 export const ANIMATION_TRIGGERS = ['', 'motion-on-load'];
 
 export const DEFAULTS = {
+  /** Display Quotes (toggle): the card's quotation marks; on when the row is missing */
+  displayQuotes: true,
   imagePosition: 'right',
   imagePositionMobile: 'top',
   bgColor: 'bg-white',
   motionSpeed: '',
   animationTrigger: '',
 };
+
+/** toggle (boolean) settings; the others are lists of allowed values */
+const FLAGS = ['displayQuotes'];
+const YES = ['true', 'yes', 'on', '1'];
+const NO = ['false', 'no', 'off', '0'];
+
+/**
+ * A toggle value: the key-value block delivers it as text ("true" / "false").
+ * @param {unknown} value e.g. true, "true", "False", "off"
+ * @param {boolean} fallback used for missing, empty and unknown values
+ * @returns {boolean}
+ */
+export function flag(value, fallback) {
+  if (typeof value === 'boolean') return value;
+  const text = String(value ?? '').trim().toLowerCase();
+  if (YES.includes(text)) return true;
+  if (NO.includes(text)) return false;
+  return fallback;
+}
 
 const ALLOWED = {
   imagePosition: IMAGE_POSITIONS,
@@ -72,7 +93,14 @@ export function normalizeConfig(raw = {}) {
     if (!setting) return;
     const text = String(value ?? '').trim().toLowerCase();
     if (!text) return;
-    if (ALLOWED[setting].includes(text)) {
+    if (FLAGS.includes(setting)) {
+      const on = flag(text, null);
+      if (on === null) {
+        warnings.push(`Quote: "${value}" is not a valid ${setting}; using "${DEFAULTS[setting]}".`);
+      } else {
+        config[setting] = on;
+      }
+    } else if (ALLOWED[setting].includes(text)) {
       config[setting] = text;
     } else {
       warnings.push(`Quote: "${value}" is not a valid ${setting}; using "${DEFAULTS[setting] || 'default'}".`);
@@ -101,14 +129,16 @@ export function classesOf(config, { hasImage = false } = {}) {
 
 /**
  * The quote card classes: BG Color and the global theme that matches it, so
- * the card's text keeps its contrast while the block itself stays transparent.
+ * the card's text keeps its contrast while the block itself stays transparent,
+ * and quote-has-marks when the card shows its quotation marks (the quote has
+ * text and Display Quotes is on). Without it the card reserves no mark columns.
  * @param {typeof DEFAULTS} config from normalizeConfig()
- * @param {{ hasText?: boolean }} [state] hasText: the quote has text (shows the quotation marks)
+ * @param {{ hasText?: boolean }} [state] hasText: the quote has text
  * @returns {string[]}
  */
 export function cardClassesOf(config, { hasText = false } = {}) {
   const classes = [config.bgColor, BACKGROUNDS[config.bgColor]];
-  if (hasText) classes.push('quote-has-text');
+  if (hasText && config.displayQuotes !== false) classes.push('quote-has-marks');
   return classes;
 }
 

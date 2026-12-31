@@ -5,8 +5,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BACKGROUNDS, DEFAULTS, cardClassesOf, classesOf, isFileNameAlt, normalizeConfig, normalizeKey,
-  settingOf, trimLeadingQuoteMarks, trimTrailingQuoteMarks,
+  BACKGROUNDS, DEFAULTS, cardClassesOf, classesOf, flag, isFileNameAlt, normalizeConfig,
+  normalizeKey, settingOf, trimLeadingQuoteMarks, trimTrailingQuoteMarks,
 } from '../../../../blocks/tcs-content/quote/quote-config.js';
 
 const config = (raw) => normalizeConfig(raw).config;
@@ -14,6 +14,7 @@ const config = (raw) => normalizeConfig(raw).config;
 describe('defaults', () => {
   it('image right on desktop, top on mobile, white, medium speed, on scroll', () => {
     assert.deepEqual(config({}), {
+      displayQuotes: true,
       imagePosition: 'right',
       imagePositionMobile: 'top',
       bgColor: 'bg-white',
@@ -37,6 +38,8 @@ describe('property names', () => {
     assert.equal(settingOf('BG Color'), 'bgColor');
     assert.equal(settingOf('motionSpeed'), 'motionSpeed');
     assert.equal(settingOf('animationTrigger'), 'animationTrigger');
+    assert.equal(settingOf('displayQuotes'), 'displayQuotes');
+    assert.equal(settingOf('Display Quotes'), 'displayQuotes');
   });
   it('content rows are not settings', () => {
     ['quote', 'authorName', 'authorDesignation', 'image', 'imageAlt', 'classes'].forEach((name) => {
@@ -115,8 +118,52 @@ describe('card classes (BG Color and quotation marks)', () => {
     assert.deepEqual(cardClassesOf(config({ bgColor: 'bg-dark' })), ['bg-dark', 'theme-dark']);
   });
   it('quotation marks only when the quote has text', () => {
-    assert.ok(!cardClassesOf(DEFAULTS).includes('quote-has-text'));
-    assert.ok(cardClassesOf(DEFAULTS, { hasText: true }).includes('quote-has-text'));
+    assert.ok(!cardClassesOf(DEFAULTS).includes('quote-has-marks'));
+    assert.ok(cardClassesOf(DEFAULTS, { hasText: true }).includes('quote-has-marks'));
+  });
+  it('Display Quotes off: no quotation marks (and no reserved mark columns)', () => {
+    const off = config({ displayQuotes: 'false' });
+    assert.deepEqual(cardClassesOf(off, { hasText: true }), ['bg-white', 'theme-light']);
+    assert.ok(!cardClassesOf(off).includes('quote-has-marks'));
+  });
+  it('Display Quotes on or missing: quotation marks', () => {
+    assert.ok(cardClassesOf(config({ displayQuotes: 'true' }), { hasText: true }).includes('quote-has-marks'));
+    assert.ok(cardClassesOf(config({}), { hasText: true }).includes('quote-has-marks'));
+  });
+});
+
+describe('Display Quotes toggle', () => {
+  it('missing or empty: on (existing Quotes keep their marks)', () => {
+    assert.equal(config({}).displayQuotes, true);
+    const { config: c, warnings } = normalizeConfig({ displayQuotes: '' });
+    assert.equal(c.displayQuotes, true);
+    assert.deepEqual(warnings, []);
+  });
+  it('true values: on', () => {
+    ['true', 'TRUE', 'True', ' true ', 'yes', 'on', '1'].forEach((v) => {
+      assert.equal(config({ displayQuotes: v }).displayQuotes, true, v);
+    });
+  });
+  it('false values: off; the text "false" is never on', () => {
+    ['false', 'FALSE', 'False', ' false ', 'no', 'off', '0'].forEach((v) => {
+      assert.equal(config({ displayQuotes: v }).displayQuotes, false, v);
+    });
+  });
+  it('the authored row name "Display Quotes" works too', () => {
+    assert.equal(config({ 'Display Quotes': 'false' }).displayQuotes, false);
+  });
+  it('unknown values: on, with a warning', () => {
+    const { config: c, warnings } = normalizeConfig({ displayQuotes: 'maybe' });
+    assert.equal(c.displayQuotes, true);
+    assert.equal(warnings.length, 1);
+  });
+  it('flag() reads booleans and text, else the fallback', () => {
+    assert.equal(flag(true, false), true);
+    assert.equal(flag(false, true), false);
+    assert.equal(flag('Off', true), false);
+    assert.equal(flag('On', false), true);
+    assert.equal(flag(undefined, true), true);
+    assert.equal(flag('maybe', false), false);
   });
 });
 

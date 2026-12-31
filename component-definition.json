@@ -175,6 +175,7 @@
                   "name": "Quote",
                   "model": "quote",
                   "key-value": true,
+                  "displayQuotes": true,
                   "imagePosition": "right",
                   "imagePositionMobile": "top",
                   "bgColor": "bg-white"

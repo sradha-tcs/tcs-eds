@@ -988,11 +988,16 @@
       "sideEffects": "none (pure)",
       "returns": "string|undefined: the setting name for an option row"
     },
+    "blocks/tcs-content/quote/quote-config.js#flag": {
+      "stage": "Quote `normalizeConfig()` (Display Quotes)",
+      "sideEffects": "none (pure)",
+      "returns": "boolean: true/yes/on/1 → true, false/no/off/0 → false (any case), a real boolean as is; otherwise the fallback"
+    },
     "blocks/tcs-content/quote/quote-config.js#normalizeConfig": {
       "stage": "Quote `decorate()`",
       "sideEffects": "none (pure)",
       "returns": "Object (`{ config, warnings }`)",
-      "limitations": "Unknown values fall back to the default with a warning; no authored text becomes a class."
+      "limitations": "Unknown values fall back to the default with a warning; no authored text becomes a class. Display Quotes (toggle) is read with `flag()`: missing or empty is on; the text \"false\" is off."
     },
     "blocks/tcs-content/quote/quote-config.js#classesOf": {
       "stage": "Quote `decorate()`",
@@ -1003,8 +1008,8 @@
     "blocks/tcs-content/quote/quote-config.js#cardClassesOf": {
       "stage": "Quote `decorate()`",
       "sideEffects": "none (pure)",
-      "returns": "string[]: `bg-*`, `theme-light|theme-dark`, optional `quote-has-text` (shows the quotation marks)",
-      "limitations": "BG Color goes on the quote card only; the block stays transparent."
+      "returns": "string[]: `bg-*`, `theme-light|theme-dark`, optional `quote-has-marks` (shows the quotation marks: the quote has text and Display Quotes is on)",
+      "limitations": "BG Color goes on the quote card only; the block stays transparent. Without `quote-has-marks` the card reserves no mark columns."
     },
     "blocks/tcs-content/quote/quote-config.js#isFileNameAlt": {
       "stage": "Quote `buildMedia()`",
@@ -1031,7 +1036,7 @@
       "sideEffects": "none (pure)"
     },
     "blocks/tcs-content/quote/quote.js#trimTypedQuoteMarks": {
-      "stage": "Quote `buildQuote()`, published pages only (not in the editor)",
+      "stage": "Quote `buildQuote()`, published pages only (not in the editor), only when Display Quotes is on",
       "sideEffects": "edits the first and last text nodes of the displayed quote: removes typed double quotation marks so they don't repeat the card's own marks; the authored content is unchanged"
     },
     "blocks/tcs-content/quote/quote.js#buildMedia": {
@@ -1041,7 +1046,7 @@
     },
     "blocks/tcs-content/quote/quote.js#buildQuote": {
       "stage": "Quote `decorate()`",
-      "sideEffects": "moves the rich-text nodes and instrumentation (`moveInstrumentation`) into `blockquote`; builds `figcaption` spans with `textContent`",
+      "sideEffects": "moves the rich-text nodes and instrumentation (`moveInstrumentation`) into `blockquote`; builds `figcaption` spans with `textContent`; trims typed quotation marks only when the card shows its own (Display Quotes on)",
       "returns": "Object|null (`{ figure, hasText }`: `figure.quote-content`, and whether the quote has text)"
     },
     "blocks/tcs-content/quote/quote.js#playOnLoad": {

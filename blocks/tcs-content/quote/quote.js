@@ -11,7 +11,8 @@ import {
  *   + div.quote-card > figure.quote-content > blockquote + figcaption
  * in the reading order of the mobile layout (Image Position (Mobile)); CSS
  * overlaps the card on the image at every breakpoint. The card shows the
- * quotation marks (CSS, only when the quote has text) and carries BG Color
+ * quotation marks (CSS, only when the quote has text and Display Quotes is on;
+ * off, the card reserves no space for them) and carries BG Color
  * with the matching global theme (theme-light / theme-dark); the block itself
  * stays transparent. Block classes (quote-config.js): image positions and the
  * Quote-only animation options Motion Speed and Animation Trigger, which tune
@@ -19,9 +20,10 @@ import {
  * (scripts.js setupBlockAnimation).
  *
  * Content contract: a key-value block (one row per property: name | value).
- * Rows: quote (rich text), authorName, authorDesignation, image (picture; its
- * alt is imageAlt), imagePosition, imagePositionMobile, bgColor, motionSpeed,
- * animationTrigger. Every row is optional. Authored nodes are moved, never
+ * Rows: quote (rich text), displayQuotes (true / false; missing = true),
+ * authorName, authorDesignation, image (picture; its alt is imageAlt),
+ * imagePosition, imagePositionMobile, bgColor, motionSpeed, animationTrigger.
+ * Every row is optional. Authored nodes are moved, never
  * re-parsed as HTML. Runs once per element (a second call leaves it unchanged).
  */
 
@@ -90,9 +92,10 @@ function trimTypedQuoteMarks(blockquote) {
 /**
  * The quote and its attribution.
  * @param {Object<string, Element>} cells
+ * @param {{ displayQuotes: boolean }} config from normalizeConfig()
  * @returns {{ figure: HTMLElement, hasText: boolean }|null} null when there is nothing to show
  */
-function buildQuote(cells) {
+function buildQuote(cells, config) {
   const figure = document.createElement('figure');
   figure.className = 'quote-content';
 
@@ -110,7 +113,8 @@ function buildQuote(cells) {
       p.append(...quoteCell.childNodes);
       blockquote.append(p);
     }
-    if (hasQuote && !isEditor()) trimTypedQuoteMarks(blockquote);
+    // typed marks give way to the card's own; with Display Quotes off the text stays as authored
+    if (hasQuote && config.displayQuotes && !isEditor()) trimTypedQuoteMarks(blockquote);
     figure.append(blockquote);
   }
 
@@ -172,7 +176,7 @@ export default function decorate(block) {
   warnings.forEach((warning) => console.warn(warning));
 
   const media = buildMedia(cells.image, cells.imagealt);
-  const content = buildQuote(cells);
+  const content = buildQuote(cells, config);
   let card = null;
   if (content) {
     card = document.createElement('div');

@@ -3698,6 +3698,14 @@
         "description": "Enter the quote text to display in the quote card."
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "displayQuotes",
+        "label": "Display Quotes",
+        "value": true,
+        "description": "Show or hide quotation marks around the quote text."
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "authorName",

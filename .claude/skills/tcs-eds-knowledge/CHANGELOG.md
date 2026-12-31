@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Quote Display Quotes toggle (verified on branch `feature/quote` at `2679c98`, not committed)
+
+- **`quote`** has a new Content-tab toggle **Display Quotes** (`displayQuotes`, boolean,
+  default `true`) right after Quote. Off: the card gets no `quote-has-marks` class, so both
+  CSS quotation marks and their columns go and the text uses the full card width; typed
+  marks are then kept as authored. Missing, empty or unknown values count as on (existing
+  Quotes keep their marks); the text "false" is off (`quote-config.js` `flag()`). The marks
+  class was renamed from `quote-has-text` to `quote-has-marks` (Quote only). No SVG icons,
+  overlap or other layout change.
+
 ## 2026-12-31: Quote block matched to Figma (verified on branch `feature/quote` at `1914bed`, not committed)
 
 - **`quote`** follows Figma "Text & Image Overlap" (7813:14136) and its

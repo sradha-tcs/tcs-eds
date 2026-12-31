@@ -65,13 +65,13 @@
   background-color: var(--color-surface-canvas);
 }
 
-.quote .quote-card.quote-has-text {
+.quote .quote-card.quote-has-marks {
   grid-template-columns: var(--quote-leading) minmax(0, 1fr) var(--quote-trailing);
 }
 
 /* Quotation marks: Display 1 "“", the closing one turned 180°; not read aloud */
-.quote .quote-card.quote-has-text::before,
-.quote .quote-card.quote-has-text::after {
+.quote .quote-card.quote-has-marks::before,
+.quote .quote-card.quote-has-marks::after {
   content: '\201C';
   content: '\201C' / '';
   color: var(--color-text-testimonial-quote);
@@ -83,13 +83,13 @@
   text-align: center;
 }
 
-.quote .quote-card.quote-has-text::before {
+.quote .quote-card.quote-has-marks::before {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
 }
 
-.quote .quote-card.quote-has-text::after {
+.quote .quote-card.quote-has-marks::after {
   grid-column: 3;
   grid-row: 1;
   align-self: end;
@@ -106,7 +106,7 @@
   margin: 0;
 }
 
-.quote .quote-card.quote-has-text > .quote-content {
+.quote .quote-card.quote-has-marks > .quote-content {
   grid-column: 2;
   grid-row: 1;
 }
