@@ -155,16 +155,15 @@ Adobe OOTB to TCS:
 
 Availability matrix (container: what the add menu offers):
 
-Proxy Button is no longer offered in sections or Columns Containers: CTA Button
-(`blocks/tcs-content/cta-button`) replaces it, because Adobe's button can only carry the
-link, text, title and bold / italic. Adobe's `button` is a documented filter exclusion in
+Proxy Button replaces the earlier CTA Button component and provides the TCS button,
+icon and text-link views. Adobe's `button` is a documented filter exclusion in
 `proxy-section/upstream-baseline.json`. Proxy Button stays registered, so existing buttons
 render and stay editable.
 
 | Container (filter id) | Proxy Text | Proxy Title | Proxy Image | Proxy Button | Proxy Section | Fragment |
 |---|---|---|---|---|---|---|
 | Main (`main`) | – | – | – | – | yes | – |
-| Section (`section`) | yes | yes | yes | – (replaced by CTA Button) | – (no nested sections) | yes |
+| Section (`section`) | yes | yes | yes | yes | – (no nested sections) | yes |
 | Nested containers | none exist yet; each new filter must be added to the allowlist | | | | | |
 
 Content-tree labels come from AEM, not from the menu title:

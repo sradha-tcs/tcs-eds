@@ -11,6 +11,6 @@
     "hero": "Block not shipped in this project (removed on request).",
     "cards": "Block not shipped in this project (removed on request).",
     "columns": "Block not shipped in this project (removed on request).",
-    "button": "Replaced by CTA Button (cta-button) on request: Adobe's button can carry only link, text, title and bold/italic. Proxy Button stays registered, so existing buttons render and stay editable."
+    "button": "Replaced by Proxy Button (proxy-button) on request: Proxy Button provides the TCS button, icon, link, alignment and additional-property fields."
   }
 }

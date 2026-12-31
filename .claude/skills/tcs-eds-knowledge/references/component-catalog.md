@@ -22,17 +22,17 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 397edc5 2026-12-31 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | not committed |
+| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | f7f7fe8 2026-12-31 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | not committed |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
+| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 397edc5 2026-12-31 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 397edc5 2026-12-31 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -85,7 +85,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -96,7 +96,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -186,21 +186,21 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `history-timeline`: `history-timeline-item` |
 | 12 | JavaScript dependencies | `blocks/tcs-content/history-timeline/history-timeline.js` imports `scripts/scripts.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/history-timeline/history-timeline.css`; global tokens: `--color-text-primary`, `--layout-content-max-width`, `--space-400`, `--space-600`, `--color-action-primary`, `--font-weight-bold`, `--border-width-300`, `--color-border-strong`, `--space-800`, `--space-1000`, `--space-100`, `--space-200`, `--color-surface-panel`, `--radius-full`, `--border-width-200`, `--font-size-heading-3`, `--line-height-heading-3`, `--radius-m`, `--space-1200` |
+| 13 | CSS dependencies | `blocks/tcs-content/history-timeline/history-timeline.css`; global tokens: `--space-400`, `--color-surface-panel`, `--color-text-primary`, `--padding-lr`, `--space-600`, `--font-size-scale-6`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--space-800`, `--space-100`, `--border-width-100`, `--careers-photo-backing`, `--focus-ring-width`, `--color-focus-ring`, `--space-2000`, `--color-border-strong`, `--space-300`, `--space-200`, `--font-size-scale-10`, `--line-height-display-1`, `--letter-spacing-display-1`, `--color-text-section-supporting`, `--font-size-scale-2`, `--letter-spacing-body-3`, `--space-5000`, `--color-surface-canvas`, `--icon-size-l`, `--color-action-primary`, `--radius-full`, `--motion-duration-fast`, `--motion-easing-standard`, `--border-width-200`, `--color-action-on-primary`; block-local custom properties: `--history-timeline-header-max`, `--history-timeline-gutter`, `--history-timeline-gap`, `--history-timeline-card-width`, `--history-timeline-card-height`, `--history-timeline-closing-size` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)` |
-| 17 | Accessibility requirements | Uses an ordered list, author-selected heading levels and authored image alt text; authors must choose a heading level that fits the page. (JS sets: `aria-hidden`) |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)`, `(prefers-reduced-motion: reduce)`, `(forced-colors: active)` |
+| 17 | Accessibility requirements | Uses an ordered list, author-selected heading levels and authored image alt text; authors must choose a heading level that fits the page. (JS sets: `aria-label`, `aria-controls`, `aria-hidden`, `role`) |
 | 18 | Crawlability | Authored milestone content is delivered in the initial block markup. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Universal Editor markup and editing need verification on a published preview. Shared animation options do not provide motion speed or trigger; the shared animation does not stagger individual milestones. |
 | 21 | Example usage | Add History Timeline in a section or Columns Container, then add Milestone items. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | f7f7fe8 2026-12-31 |
 | 23 | Related components | `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager for a first-section block, otherwise lazy: `loadBlock()` calls the block decorator. |
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (shared block options), its own `decorate` |
-| 27 | Utility dependencies | `moveInstrumentation (scripts/scripts.js)` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## modal
@@ -279,8 +279,8 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 4 | Folder path | `blocks/tcs-content/video/`; model file `blocks/tcs-content/video/_video.json` |
 | 5 | Static or dynamic | NOT VERIFIED |
 | 6 | Business purpose | NOT VERIFIED |
-| 7 | Authoring properties | model `video` (tabs: Content, Captions, Playback, Layout, Additional properties): `videoURL`, aem-content, "Video", required; `videoName`, text, "Title"; `videoPosterImage`, reference, "Poster image"; `videoPosterImageAlt`, text, "Poster image alt text"; `videoCaption`, richtext, "Caption"; `videoTranscript`, aem-content, "Transcript"; `videoCaptionFile`, aem-content, "Captions file (WebVTT)"; `captionsLanguage`, text, "Captions language", validated; `captionsName`, text, "Captions name"; `playback`, select, "Playback", options `click` / `autoplay` / `background`, default `"click"`; `openInModal`, boolean, "Play the video in a modal", default `false`, conditional; `muted`, boolean, "Muted", default `false`; `loop`, boolean, "Loop", default `false`; `controls`, boolean, "Show player controls", default `true`; `pauseOffscreen`, boolean, "Pause when out of view", default `true`; `privacyMode`, boolean, "Privacy-enhanced mode", default `true`; `aspectRatio`, select, "Aspect ratio", options `16:9` / `4:3` / `1:1` / `21:9` / `9:16`, default `"16:9"`; `alignment`, select, "Alignment", options `center` / `left` / `right`, default `"center"`; `roundedCorners`, boolean, "Rounded corners", default `true`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
-| 8 | Default values | `playback` = `"click"`, `openInModal` = `false`, `muted` = `false`, `loop` = `false`, `controls` = `true`, `pauseOffscreen` = `true`, `privacyMode` = `true`, `aspectRatio` = `"16:9"`, `alignment` = `"center"`, `roundedCorners` = `true` |
+| 7 | Authoring properties | model `video` (tabs: Video, Playback, Additional properties): `videoURL`, aem-content, "Video", required; `videoName`, text, "Title"; `videoCaption`, richtext, "Caption"; `videoTranscript`, aem-content, "Transcript"; `videoPosterImage`, reference, "Poster Image"; `videoPosterImageAlt`, text, "Poster Image Alt Text"; `videoCaptionFile`, aem-content, "Captions File (WebVTT)"; `captionsLanguage`, text, "Captions Language", validated; `captionsName`, text, "Captions Name"; `privacyMode`, boolean, "Privacy-enhanced Mode", default `true`; `playback`, select, "Playback", options `click` / `autoplay` / `background`, default `"click"`; `muted`, boolean, "Muted", default `false`; `loop`, boolean, "Loop", default `false`; `controls`, boolean, "Show Player Controls", default `true`; `openInModal`, boolean, "Play Video in Modal", default `false`, conditional; `pauseOffscreen`, boolean, "Pause When Out of View", default `true`; `aspectRatio`, select, "Aspect Ratio", options `16:9` / `4:3` / `1:1` / `21:9` / `9:16`, default `"16:9"`; `alignment`, select, "Alignment", options `center` / `left` / `right`, default `"center"`; `roundedCorners`, boolean, "Rounded Corners", default `false`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `privacyMode` = `true`, `playback` = `"click"`, `muted` = `false`, `loop` = `false`, `controls` = `true`, `openInModal` = `false`, `pauseOffscreen` = `true`, `aspectRatio` = `"16:9"`, `alignment` = `"center"`, `roundedCorners` = `false` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
@@ -294,7 +294,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | NOT VERIFIED |
 | 21 | Example usage | NOT VERIFIED |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | 0da44b3 2026-12-31 |
 | 23 | Related components | NOT VERIFIED |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | NOT VERIFIED |
@@ -312,27 +312,27 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 4 | Folder path | `blocks/tcs-proxy/proxy-button/`; model file `blocks/tcs-proxy/proxy-button/proxy-button.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
 | 6 | Business purpose | Link styled as a button (default, primary, secondary). Proxy of Adobe's Button default-content component. |
-| 7 | Authoring properties | model `button`: `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `linkType`, select, "Type", options `(empty)` / `primary` / `secondary` |
-| 8 | Default values | none |
-| 9 | Variations | none (no `classes` field) |
+| 7 | Authoring properties | model `proxy-button` (tabs: Additional properties): `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `buttonType`, select, "Button Type", options `default` / `newWindow` / `modal`, default `"default"`; `linkView`, select, "View", options `button` / `icon` / `link`, default `"button"`; `linkStyle`, select, "Style", options `primary` / `secondary` / `tertiary`, default `"primary"`, conditional; `linkIcon`, select, "Icon", options `arrow-right` / `chevron-right` / `chevron-down` / `search`, default `"arrow-right"`, conditional; `linkAlignment`, select, "Alignment", options `left` / `center` / `right`, default `"left"`; `textDecoration`, select, "Text Decoration", options `none` / `underline`, default `"none"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `buttonType` = `"default"`, `linkView` = `"button"`, `linkStyle` = `"primary"`, `linkIcon` = `"arrow-right"`, `linkAlignment` = `"left"`, `textDecoration` = `"none"` |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
-| 12 | JavaScript dependencies | none (no runtime JS) |
-| 13 | CSS dependencies | none (styled by styles/global.css); global tokens: n/a |
+| 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-button/proxy-button.js` imports `scripts/scripts.js`, `blocks/tcs-proxy/proxy-button/proxy-button-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-proxy/proxy-button/proxy-button.css`; global tokens: `--space-400`, `--button-padding-inline-tertiary`, `--icon-size-l`, `--color-action-primary`, `--color-surface-panel`, `--color-text-primary`, `--space-600`, `--space-100`, `--color-link`, `--font-family-body`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`; block-local custom properties: `--proxy-button-icon` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | global rules in styles/global.css |
-| 17 | Accessibility requirements | Link text must describe the destination. Styles come from styles/global.css button rules (focus ring included). |
+| 16 | Responsive behaviour | no media queries (fluid) |
+| 17 | Accessibility requirements | Link text must describe the destination. Styles come from styles/global.css button rules (focus ring included). (JS sets: `aria-haspopup`, `aria-hidden`) |
 | 18 | Crawlability | In the initial HTML: an authored `<a href>`; `decorateButtons` only adds classes and `p.button-wrapper`. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | No TCS extensions yet. Button styling depends on decorateButtons() in scripts/scripts.js. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Button; set Link, Text and Type. |
-| 22 | Last verified revision | b63124c 2026-12-27 |
+| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text` |
-| 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: none |
+| 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: `buttonType`, `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → `decorateButtons()`; again on editor updates |
 | 26 | Decorator dependencies | `decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent` |
-| 27 | Utility dependencies | none (no runtime JS) |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `settingOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-image
@@ -415,7 +415,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -426,7 +426,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

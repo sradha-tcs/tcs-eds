@@ -2,6 +2,21 @@
   "description": "Hand-verified facts for the component catalog that can't be derived from the code (purpose, limitations, accessibility notes, related components, lifecycle stage, decorator dependencies). generate-catalog.mjs merges them with the generated facts. Anything not listed here is printed as NOT VERIFIED. Update an entry only after checking it in the repository.",
   "verifiedOn": "2026-12-27",
   "components": {
+    "proxy-button": {
+      "purpose": "A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link.",
+      "accessibility": "Uses a real anchor, preserves its authored text and destination, keeps a visible focus ring, and gives icon-only views an accessible name. New-window and modal behaviour must retain keyboard operation.",
+      "limitations": "Modal links open only same-site pages. Legacy blank text-decoration values preserve the old Link-view default behaviour, while new authored values default to none.",
+      "related": [
+        "proxy-button",
+        "modal"
+      ],
+      "example": "Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration.",
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "crawlability": "The authored link remains in the initial HTML; JavaScript only applies view/style classes and modal or new-window behaviour.",
+      "edgeFunctions": "none",
+      "lifecycle": "lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support",
+      "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
+    },
     "proxy-text": {
       "purpose": "Rich text (paragraphs, lists, links, inline formatting) authored inline in Universal Editor. Proxy of Adobe's Text default-content component.",
       "accessibility": "Authors own heading order and link text. Links formatted bold/italic become buttons (decorateButtons in scripts/scripts.js).",

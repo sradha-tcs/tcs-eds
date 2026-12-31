@@ -1,22 +1,8 @@
 import { isEditor } from '../../../scripts/scripts.js';
 import {
   iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
-} from './cta-button-config.js';
+} from './proxy-button-config.js';
 
-/*
- * CTA Button: one link shown as a button (Figma Button 1:621, with its trailing
- * arrow), an icon-only button, or a text link (Figma Link Button 1:791, with its
- * chevron). It replaces Proxy Button in the add menus because Adobe's default
- * content button can only carry the link, text, title and bold / italic.
- *
- * Content contract (key-value rows): link (an <a>, with linkText and linkTitle
- * collapsed into it, or plain rows), linkTarget (default / newWindow / modal),
- * linkView, linkStyle, linkIcon, linkAlignment, textDecoration. Runs once per
- * element (data-cta-button-ready). The authored <a> is kept, so its href stays
- * in the delivered HTML.
- */
-
-// TODO localisation: no placeholders sheet yet, so these labels are English
 const LABELS = {
   newWindow: ' (opens in a new window)',
   icons: {
@@ -25,12 +11,11 @@ const LABELS = {
     'chevron-down': 'Show more',
     search: 'Search',
   },
-  empty: 'CTA Button: add a Link and a Text.',
+  empty: 'Proxy Button: add a Link and a Text.',
 };
 
 const SAFE_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
 
-/** the authored values by setting name, and the authored link element */
 function readRows(block) {
   const values = {};
   let anchor = null;
@@ -48,7 +33,6 @@ function readRows(block) {
   return { values, anchor };
 }
 
-/** only web, mail and phone addresses (and relative paths) become links */
 function isSafe(href) {
   try {
     return SAFE_PROTOCOLS.includes(new URL(href, window.location.href).protocol);
@@ -64,30 +48,29 @@ function hiddenText(text) {
   return span;
 }
 
-/** Button Type Modal: the page opens in the site's modal */
 function openInModal(link) {
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', async (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const { openModal } = await import('../modal/modal.js');
+    const { openModal } = await import('../../tcs-content/modal/modal.js');
     openModal(link.href, { opener: link });
   });
 }
 
 /**
- * loads and decorates the block
- * @param {Element} block The CTA Button block
+ * Decorates a Proxy Button block.
+ * @param {Element} block The Proxy Button block
  */
 export default function decorate(block) {
-  if (block.dataset.ctaButtonReady === 'true') return;
-  block.dataset.ctaButtonReady = 'true';
+  if (block.dataset.proxyButtonReady === 'true') return;
+  block.dataset.proxyButtonReady = 'true';
 
   const { values, anchor } = readRows(block);
   const { config, warnings } = normalizeConfig(values);
   // eslint-disable-next-line no-console
-  warnings.forEach((warning) => console.warn(`CTA Button: ${warning}`));
+  warnings.forEach((warning) => console.warn(`Proxy Button: ${warning}`));
 
   const href = values.link || '';
   const text = (values.linkText || anchor?.textContent || '').trim();
@@ -95,24 +78,22 @@ export default function decorate(block) {
     block.replaceChildren();
     if (isEditor()) {
       const note = document.createElement('p');
-      note.className = 'cta-button-empty';
+      note.className = 'proxy-button-empty';
       note.textContent = LABELS.empty;
       block.append(note);
     }
     return;
   }
 
-  // the authored link keeps its attributes (and editor instrumentation)
   const link = anchor || document.createElement('a');
   link.setAttribute('href', href);
   link.className = linkClasses(config).join(' ');
   const title = (values.linkTitle || link.getAttribute('title') || '').trim();
-  // a tooltip that repeats the text adds nothing for anyone
   if (title && title !== text) link.title = title;
   else link.removeAttribute('title');
 
   const icon = document.createElement('span');
-  icon.className = `cta-button-icon cta-button-icon-${iconOf(config)}`;
+  icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`;
   icon.setAttribute('aria-hidden', 'true');
 
   if (config.linkView === 'icon') {
@@ -120,26 +101,26 @@ export default function decorate(block) {
     link.replaceChildren(hiddenText(name), icon);
   } else {
     const label = document.createElement('span');
-    label.className = 'cta-button-label';
+    label.className = 'proxy-button-label';
     label.textContent = text || href;
     link.replaceChildren(label, icon);
   }
 
-  if (config.linkTarget === 'newWindow') {
+  if (config.buttonType === 'newWindow') {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.append(hiddenText(LABELS.newWindow));
   } else {
     link.removeAttribute('target');
-    if (config.linkTarget === 'modal') {
+    if (config.buttonType === 'modal') {
       if (opensInModal(link.href, window.location.origin)) openInModal(link);
       // eslint-disable-next-line no-console
-      else console.warn('CTA Button: Modal needs a page of this site; the link opens normally.');
+      else console.warn('Proxy Button: Modal needs a page of this site; the link opens normally.');
     }
   }
 
-  block.classList.add(`cta-button-align-${config.linkAlignment}`);
-  if (isUnderlined(config)) block.classList.add('cta-button-underline');
+  block.classList.add(`proxy-button-align-${config.linkAlignment}`);
+  if (isUnderlined(config)) block.classList.add('proxy-button-underline');
 
   const wrapper = document.createElement('p');
   wrapper.className = 'button-wrapper';

@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Button replaced CTA Button (working tree on `feature/5-blocks`)
+
+- Replaced `cta-button` with `proxy-button` in `blocks/tcs-proxy/`.
+- Added Proxy Button views, styles, icons, alignment, modal/new-window behavior and additional properties.
+- Added the shared Additional Properties tab to Proxy Button.
+
 ## 2026-12-31: History Timeline integration (working tree on `feature/5-blocks`, `02d484b`)
 
 - Registered History Timeline and its milestones in TCS Content, the section and columns filters, and component governance. Shared Additional properties remain unchanged.

@@ -1,0 +1,69 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  DEFAULTS, iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
+} from '../../../../blocks/tcs-proxy/proxy-button/proxy-button-config.js';
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
+const ORIGIN = 'https://main--tcs-eds--sradha-tcs.aem.page';
+
+describe('Proxy Button model', () => {
+  it('matches the spreadsheet fields and options', () => {
+    const model = readJson('blocks/tcs-proxy/proxy-button/proxy-button.model.json');
+    assert.equal(model.definitions[0].id, 'proxy-button');
+    const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
+    assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
+      'buttonType', 'linkView', 'linkStyle',
+      'linkIcon', 'linkAlignment', 'textDecoration',
+    ]);
+    const field = (name) => fields.find((entry) => entry.name === name);
+    assert.equal(field('buttonType').value, 'default');
+    assert.deepEqual(field('buttonType').options.map((option) => option.value), ['default', 'newWindow', 'modal']);
+    assert.equal(field('linkView').value, 'button');
+    assert.equal(field('linkStyle').value, 'primary');
+    assert.equal(field('linkIcon').value, 'arrow-right');
+    assert.equal(field('linkAlignment').value, 'left');
+    assert.equal(field('textDecoration').value, 'none');
+    assert.ok(fields.some((entry) => entry['...']?.includes('_additional-properties.json')));
+  });
+
+  it('offers Proxy Button instead of CTA Button in governed containers', () => {
+    const governance = readJson('blocks/tcs-proxy/shared/component-governance.json');
+    ['section', 'columns-container'].forEach((id) => {
+      assert.ok(governance.containers[id].components.includes('proxy-button'), id);
+      assert.ok(!governance.containers[id].components.includes('cta-button'), id);
+    });
+  });
+});
+
+describe('Proxy Button settings', () => {
+  it('normalizes defaults and spreadsheet options', () => {
+    assert.deepEqual(normalizeConfig({}), { config: { ...DEFAULTS }, warnings: [] });
+    assert.equal(normalizeConfig({ buttonType: 'New Window' }).config.buttonType, 'newWindow');
+    assert.equal(normalizeConfig({ linkView: 'Icon' }).config.linkView, 'icon');
+    assert.equal(normalizeConfig({ textDecoration: 'Underline' }).config.textDecoration, 'underline');
+  });
+
+  it('maps spreadsheet row names', () => {
+    assert.equal(settingOf('Button Type'), 'buttonType');
+    assert.equal(settingOf('Link View'), 'linkView');
+    assert.equal(settingOf('Text Decoration'), 'textDecoration');
+  });
+
+  it('creates view classes and icons', () => {
+    assert.deepEqual(linkClasses({ linkView: 'button', linkStyle: 'secondary' }), ['button', 'secondary']);
+    assert.deepEqual(linkClasses({ linkView: 'icon', linkStyle: 'tertiary' }), ['button', 'tertiary', 'proxy-button-icon-only']);
+    assert.deepEqual(linkClasses({ linkView: 'link', linkStyle: 'primary' }), ['proxy-button-link']);
+    assert.equal(iconOf({ linkView: 'button', linkIcon: 'search' }), 'arrow-right');
+    assert.equal(iconOf({ linkView: 'icon', linkIcon: 'search' }), 'search');
+    assert.equal(iconOf({ linkView: 'link', linkIcon: 'search' }), 'chevron-right');
+  });
+
+  it('handles underline and modal options', () => {
+    assert.equal(isUnderlined({ textDecoration: 'underline' }), true);
+    assert.equal(isUnderlined({ textDecoration: 'none' }), false);
+    assert.equal(opensInModal('/en/modal/contact', ORIGIN), true);
+    assert.equal(opensInModal('https://www.example.com/', ORIGIN), false);
+  });
+});

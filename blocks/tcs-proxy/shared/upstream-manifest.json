@@ -25,7 +25,8 @@
         "definitions"
       ],
       "modelIds": [
-        "button"
+        "button",
+        "proxy-button"
       ],
       "definitionIds": [
         "button"
@@ -36,8 +37,31 @@
       "definitionTitles": {
         "proxy-button": "Proxy Button"
       },
-      "tcsExtensions": [],
-      "runtimeFiles": [],
+      "tcsExtensions": [
+        "buttonType",
+        "linkView",
+        "linkStyle",
+        "linkIcon",
+        "linkAlignment",
+        "textDecoration"
+      ],
+      "runtimeFiles": [
+        "proxy-button.js",
+        "proxy-button.css",
+        "proxy-button-config.js"
+      ],
+      "definitionModels": {
+        "proxy-button": "proxy-button"
+      },
+      "derivedModels": {
+        "proxy-button": {
+          "basedOn": "button",
+          "reason": "TCS Proxy Button dialog for the spreadsheet fields. The Adobe button model stays unchanged for existing content.",
+          "adobeFieldExclusions": {
+            "linkType": "Replaced by buttonType for the TCS Button Type behavior."
+          }
+        }
+      },
       "rendering": "AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
     },
     "image": {

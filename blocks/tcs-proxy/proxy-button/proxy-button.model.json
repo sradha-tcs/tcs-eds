@@ -3,7 +3,17 @@
     {
       "...": "../../../models/_button.json#/definitions/button",
       "id": "proxy-button",
-      "title": "Proxy Button"
+      "title": "Proxy Button",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/button/v1/button",
+            "template": {
+              "model": "proxy-button"
+            }
+          }
+        }
+      }
     }
   ],
   "models": [
@@ -12,6 +22,103 @@
       "fields": [
         {
           "...": "../../../models/_button.json#/models/button/fields"
+        }
+      ]
+    },
+    {
+      "id": "proxy-button",
+      "fields": [
+        {
+          "...": "../../../models/_button.json#/models/button/fields/link"
+        },
+        {
+          "...": "../../../models/_button.json#/models/button/fields/linkText"
+        },
+        {
+          "...": "../../../models/_button.json#/models/button/fields/linkTitle"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "buttonType",
+          "label": "Button Type",
+          "description": "Default: opens in the same window. New Window, or Modal: opens over the page.",
+          "value": "default",
+          "options": [
+            { "name": "Default", "value": "default" },
+            { "name": "New Window", "value": "newWindow" },
+            { "name": "Modal", "value": "modal" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkView",
+          "label": "View",
+          "description": "Button, an icon-only button (choose its Icon) or a text link.",
+          "value": "button",
+          "options": [
+            { "name": "Button", "value": "button" },
+            { "name": "Icon", "value": "icon" },
+            { "name": "Link", "value": "link" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkStyle",
+          "label": "Style",
+          "description": "The emphasis of the Button and Icon views.",
+          "value": "primary",
+          "condition": { "!==": [{ "var": "linkView" }, "link"] },
+          "options": [
+            { "name": "Primary", "value": "primary" },
+            { "name": "Secondary", "value": "secondary" },
+            { "name": "Tertiary", "value": "tertiary" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkIcon",
+          "label": "Icon",
+          "description": "The icon of the Icon view; the Text becomes its accessible name.",
+          "value": "arrow-right",
+          "condition": { "===": [{ "var": "linkView" }, "icon"] },
+          "options": [
+            { "name": "Arrow right", "value": "arrow-right" },
+            { "name": "Chevron right", "value": "chevron-right" },
+            { "name": "Chevron down", "value": "chevron-down" },
+            { "name": "Search", "value": "search" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkAlignment",
+          "label": "Alignment",
+          "description": "Where the button sits in its section or column.",
+          "value": "left",
+          "options": [
+            { "name": "Left", "value": "left" },
+            { "name": "Center", "value": "center" },
+            { "name": "Right", "value": "right" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textDecoration",
+          "label": "Text Decoration",
+          "description": "Default: no decoration override. Underline overrides it.",
+          "value": "none",
+          "options": [
+            { "name": "Default", "value": "none" },
+            { "name": "Underline", "value": "underline" }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
         }
       ]
     }

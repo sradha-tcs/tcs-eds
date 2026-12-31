@@ -228,8 +228,10 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   report.check(`${label} every key in the proxy file is registered`, !unregistered.length, unregistered.length
     ? `${unregistered.join(', ')} would be ignored by the build; register it or remove it` : entry.registers.join(', '));
 
-  const foreignRefs = refs.filter((ref) => ref.file !== entry.upstreamFile);
-  report.check(`${label} references only ${entry.upstreamFile}`, !foreignRefs.length, foreignRefs.map((ref) => ref.ref).join(', '));
+  const allowedSharedRefs = ['models/_additional-properties.json'];
+  const foreignRefs = refs.filter((ref) => ref.file !== entry.upstreamFile
+    && !allowedSharedRefs.includes(ref.file));
+  report.check(`${label} references only ${entry.upstreamFile} plus approved shared properties`, !foreignRefs.length, foreignRefs.map((ref) => ref.ref).join(', '));
 
   const again = composeProxy(abs(entry.proxyModel), { root, read });
   report.check(`${label} composition is deterministic`, same(again.doc, doc));

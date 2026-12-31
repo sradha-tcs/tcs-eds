@@ -245,7 +245,7 @@ async function validate() {
     `expected [${expected}], found [${proxyComponents.slice(0, expected.length)}]`,
   );
 
-  // 7b. after the OOTB part: exactly the TCS content/container/structure components that
+  // 7b. after the OOTB part: exactly the TCS proxy/content/container/structure components that
   // component-governance.json allows in sections, in its order. Never an Adobe
   // OOTB id, a TCS proxy or a section (those have their own rules above).
   const governed = governance.containers?.section?.components || [];
@@ -257,13 +257,12 @@ async function validate() {
     `allowed [${additions}], found [${found}]`,
   );
   const ootbIds = Object.keys(replacements);
-  const proxyIds = Object.values(replacements);
   const groupOf = (id) => definitions.groups.find((g) => g.components.some((c) => c.id === id))?.id;
-  const misplaced = found.filter((c) => ootbIds.includes(c) || proxyIds.includes(c)
-    || !['tcs-containers', 'tcs-content', 'tcs-structure'].includes(groupOf(c)));
+  const misplaced = found.filter((c) => ootbIds.includes(c)
+    || !['tcs-proxy', 'tcs-containers', 'tcs-content', 'tcs-structure'].includes(groupOf(c)));
   check(
     !misplaced.length,
-    'Added section components are TCS Containers, TCS Content or TCS Structure components (no Adobe OOTB id, proxy or section)',
+    'Added section components are TCS Proxy, TCS Containers, TCS Content or TCS Structure components (no Adobe OOTB id or section)',
     misplaced.join(', '),
   );
   const missing = proxyComponents.filter((c) => !definitionIds.includes(c));

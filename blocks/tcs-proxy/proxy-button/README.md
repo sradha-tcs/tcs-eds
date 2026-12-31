@@ -3,16 +3,19 @@
 Proxy for Adobe's Button (`models/_button.json`), a **default content component**
 (`core/franklin/components/button/v1/button`), not an EDS block.
 
-**Not insertable any more.** Authors add buttons with CTA Button
-(`blocks/tcs-content/cta-button`): views, styles, icons, alignment, new window and modal,
-which a default content button can't carry to the page. Proxy Button stays registered so
-existing buttons render and stay editable.
+Proxy Button is the authoring and runtime replacement for the earlier CTA Button:
+button, icon and text-link views; primary, secondary and tertiary styles; icons;
+alignment; new-window and modal behavior; text-decoration; and standard additional
+properties.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `proxy-button.model.json` | `proxy-button` definition (Adobe's `button` definition, TCS id) and the effective `button` model: Adobe's fields by reference. Approved TCS fields go after the reference. |
+| `proxy-button.model.json` | `proxy-button` definition (Adobe's `button` definition, TCS id) and the effective `button` model: Adobe's fields by reference, plus approved TCS fields. |
+| `proxy-button.js` | Block decoration for the Proxy Button view, icon and modal behavior. |
+| `proxy-button.css` | Scoped styles for views, alignment and text decoration. |
+| `proxy-button-config.js` | Pure setting defaults and option normalization. |
 
 No JavaScript or CSS: Button needs no runtime behaviour beyond Adobe's.
 

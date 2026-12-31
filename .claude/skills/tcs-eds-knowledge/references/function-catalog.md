@@ -40,28 +40,28 @@ listed separately; their parent's entry names them where it matters.
 | [waitForFirstImage](#scripts-aem-js-waitforfirstimage) | `scripts/aem.js:637` | yes | yes | eager: callback of `loadSection()` for the first section | Adobe (`scripts/aem.js`, read-only) |
 | [loadSection](#scripts-aem-js-loadsection) | `scripts/aem.js:655` | yes | yes | not used: `scripts/scripts.js` has its own `loadSection` (identical logic, calls the grouped-folder `loadBlock`) | Adobe (`scripts/aem.js`, read-only) |
 | [loadSections](#scripts-aem-js-loadsections) | `scripts/aem.js:675` | yes | yes | not used: `scripts/scripts.js` has its own `loadSections` | Adobe (`scripts/aem.js`, read-only) |
-| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:40` | yes | no | any; `loadBlock()` | TCS |
-| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:65` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
-| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:73` | no | no | eager or lazy: start of `loadBlock()` | TCS |
-| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:89` | no | no | end of `loadBlock()` | TCS |
-| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:102` | no | no | lazy: `setupBlockAnimation()` | TCS |
-| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:117` | no | no | end of `loadBlock()`, after `decorate` | TCS |
-| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:152` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
-| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:187` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
-| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:206` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
-| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:221` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
-| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:232` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
-| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:244` | yes | no | any (helper) | Adobe boilerplate, unchanged |
-| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:263` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
-| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:276` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
-| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:289` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
-| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:302` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
-| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:342` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
-| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:356` | no | yes | eager | Adobe boilerplate, unchanged |
-| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:382` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:399` | no | yes | lazy | Adobe boilerplate, unchanged |
-| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:420` | no | no | delayed | Adobe boilerplate, unchanged |
-| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:426` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
+| [getBlockPath](#scripts-scripts-js-getblockpath) | `scripts/scripts.js:41` | yes | no | any; `loadBlock()` | TCS |
+| [isEditor](#scripts-scripts-js-iseditor) | `scripts/scripts.js:66` | yes | no | lazy: `setupBlockAnimation()`; blocks Columns Container, Modal, Separator at decoration | TCS |
+| [decorateBlockAnchor](#scripts-scripts-js-decorateblockanchor) | `scripts/scripts.js:74` | no | no | eager or lazy: start of `loadBlock()` | TCS |
+| [scrollToBlockAnchor](#scripts-scripts-js-scrolltoblockanchor) | `scripts/scripts.js:90` | no | no | end of `loadBlock()` | TCS |
+| [getAnimationItems](#scripts-scripts-js-getanimationitems) | `scripts/scripts.js:103` | no | no | lazy: `setupBlockAnimation()` | TCS |
+| [setupBlockAnimation](#scripts-scripts-js-setupblockanimation) | `scripts/scripts.js:118` | no | no | end of `loadBlock()`, after `decorate` | TCS |
+| [loadBlock](#scripts-scripts-js-loadblock) | `scripts/scripts.js:153` | yes | yes | eager (first section) and lazy: `loadSection()`, `loadHeader()`, `loadFooter()`, editor block updates | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
+| [loadSection](#scripts-scripts-js-loadsection) | `scripts/scripts.js:188` | yes | yes | eager (first section, with `waitForFirstImage`) and lazy (`loadSections()`) | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
+| [loadSections](#scripts-scripts-js-loadsections) | `scripts/scripts.js:207` | yes | yes | lazy: `loadLazy()`; `loadFragment()`; editor updates | TCS fork of Adobe's `loadSections` (same logic) |
+| [loadHeader](#scripts-scripts-js-loadheader) | `scripts/scripts.js:222` | no | yes | lazy: first call in `loadLazy()`, not awaited (runs in parallel with the sections) | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
+| [loadFooter](#scripts-scripts-js-loadfooter) | `scripts/scripts.js:233` | no | yes | lazy: `loadLazy()`, after every section has loaded; not awaited | TCS fork of Adobe's `loadFooter` |
+| [moveAttributes](#scripts-scripts-js-moveattributes) | `scripts/scripts.js:245` | yes | no | any (helper) | Adobe boilerplate, unchanged |
+| [moveInstrumentation](#scripts-scripts-js-moveinstrumentation) | `scripts/scripts.js:264` | yes | no | any; inside block `decorate` when an authored element is replaced | Adobe boilerplate, unchanged |
+| [loadFonts](#scripts-scripts-js-loadfonts) | `scripts/scripts.js:277` | no | yes | eager on wide screens (`innerWidth >= 900`) or when fonts loaded earlier in the session; always in `loadLazy()` | Adobe boilerplate, unchanged |
+| [buildAutoBlocks](#scripts-scripts-js-buildautoblocks) | `scripts/scripts.js:290` | no | no | eager: `decorateMain()` | Adobe boilerplate, unchanged |
+| [decorateButtons](#scripts-scripts-js-decoratebuttons) | `scripts/scripts.js:303` | yes | no | eager: `decorateMain()`; editor updates (blocks, sections, default content) | Adobe boilerplate, unchanged |
+| [decorateMain](#scripts-scripts-js-decoratemain) | `scripts/scripts.js:343` | yes | no | eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
+| [loadEager](#scripts-scripts-js-loadeager) | `scripts/scripts.js:357` | no | yes | eager | Adobe boilerplate, unchanged |
+| [autolinkModals](#scripts-scripts-js-autolinkmodals) | `scripts/scripts.js:383` | no | no | lazy: first call in `loadLazy()`; the listener runs on clicks | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
+| [loadLazy](#scripts-scripts-js-loadlazy) | `scripts/scripts.js:400` | no | yes | lazy | Adobe boilerplate, unchanged |
+| [loadDelayed](#scripts-scripts-js-loaddelayed) | `scripts/scripts.js:421` | no | no | delayed | Adobe boilerplate, unchanged |
+| [loadPage](#scripts-scripts-js-loadpage) | `scripts/scripts.js:427` | no | yes | module load: runs when `scripts.js` is imported | Adobe boilerplate, unchanged |
 | [applyChanges](#scripts-editor-support-js-applychanges) | `scripts/editor-support.js:20` | no | yes | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [attachEventListeners](#scripts-editor-support-js-attacheventlisteners) | `scripts/editor-support.js:107` | no | no | editor only: Universal Editor content events | Adobe boilerplate with TCS changes (loader imports, Proxy Section hook) |
 | [decorateRichtext](#scripts-editor-support-rte-js-decoraterichtext) | `scripts/editor-support-rte.js:9` | yes | no | editor only | Adobe boilerplate, unchanged |
@@ -86,9 +86,11 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [readContent](#blocks-tcs-content-history-timeline-history-timeline-js-readcontent) | `blocks/tcs-content/history-timeline/history-timeline.js:11` | no | no | block load: eager in the first section, otherwise lazy | TCS |
-| [decorateMilestone](#blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone) | `blocks/tcs-content/history-timeline/history-timeline.js:26` | no | no | block load: eager in the first section, otherwise lazy | TCS |
-| [decorate](#blocks-tcs-content-history-timeline-history-timeline-js-decorate) | `blocks/tcs-content/history-timeline/history-timeline.js:63` | yes | no | block load: eager in the first section, otherwise lazy | TCS |
+| [readContent](#blocks-tcs-content-history-timeline-history-timeline-js-readcontent) | `blocks/tcs-content/history-timeline/history-timeline.js:37` | no | no | block load: eager in the first section, otherwise lazy | TCS |
+| [decorateMilestone](#blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone) | `blocks/tcs-content/history-timeline/history-timeline.js:53` | no | no | block load: eager in the first section, otherwise lazy | TCS |
+| [createButton](#blocks-tcs-content-history-timeline-history-timeline-js-createbutton) | `blocks/tcs-content/history-timeline/history-timeline.js:92` | no | no | block load: eager in the first section, otherwise lazy | TCS |
+| [setupControls](#blocks-tcs-content-history-timeline-history-timeline-js-setupcontrols) | `blocks/tcs-content/history-timeline/history-timeline.js:107` | no | no | block load: eager in the first section, otherwise lazy | TCS |
+| [decorate](#blocks-tcs-content-history-timeline-history-timeline-js-decorate) | `blocks/tcs-content/history-timeline/history-timeline.js:143` | yes | no | block load: eager in the first section, otherwise lazy | TCS |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -109,14 +111,14 @@ listed separately; their parent's entry names them where it matters.
 | [renderDecorations](#blocks-tcs-content-separator-separator-js-renderdecorations) | `blocks/tcs-content/separator/separator.js:43` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [initializeAnimation](#blocks-tcs-content-separator-separator-js-initializeanimation) | `blocks/tcs-content/separator/separator.js:53` | no | no | Separator `decorate()`; the class change when it scrolls into view | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-content-separator-separator-js-decorate) | `blocks/tcs-content/separator/separator.js:71` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [settingOf](#blocks-tcs-content-video-video-config-js-settingof) | `blocks/tcs-content/video/video-config.js:58` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseBoolean](#blocks-tcs-content-video-video-config-js-parseboolean) | `blocks/tcs-content/video/video-config.js:68` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-content-video-video-config-js-normalizeconfig) | `blocks/tcs-content/video/video-config.js:80` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseUrl](#blocks-tcs-content-video-video-config-js-parseurl) | `blocks/tcs-content/video/video-config.js:127` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [youtubeId](#blocks-tcs-content-video-video-config-js-youtubeid) | `blocks/tcs-content/video/video-config.js:141` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [vimeoId](#blocks-tcs-content-video-video-config-js-vimeoid) | `blocks/tcs-content/video/video-config.js:149` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [resolveVideo](#blocks-tcs-content-video-video-config-js-resolvevideo) | `blocks/tcs-content/video/video-config.js:166` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [playerUrl](#blocks-tcs-content-video-video-config-js-playerurl) | `blocks/tcs-content/video/video-config.js:194` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOf](#blocks-tcs-content-video-video-config-js-settingof) | `blocks/tcs-content/video/video-config.js:59` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseBoolean](#blocks-tcs-content-video-video-config-js-parseboolean) | `blocks/tcs-content/video/video-config.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-content-video-video-config-js-normalizeconfig) | `blocks/tcs-content/video/video-config.js:81` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseUrl](#blocks-tcs-content-video-video-config-js-parseurl) | `blocks/tcs-content/video/video-config.js:128` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [youtubeId](#blocks-tcs-content-video-video-config-js-youtubeid) | `blocks/tcs-content/video/video-config.js:142` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [vimeoId](#blocks-tcs-content-video-video-config-js-vimeoid) | `blocks/tcs-content/video/video-config.js:150` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [resolveVideo](#blocks-tcs-content-video-video-config-js-resolvevideo) | `blocks/tcs-content/video/video-config.js:167` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [playerUrl](#blocks-tcs-content-video-video-config-js-playerurl) | `blocks/tcs-content/video/video-config.js:195` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [readRows](#blocks-tcs-content-video-video-js-readrows) | `blocks/tcs-content/video/video.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [createPlayer](#blocks-tcs-content-video-video-js-createplayer) | `blocks/tcs-content/video/video.js:74` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [play](#blocks-tcs-content-video-video-js-play) | `blocks/tcs-content/video/video.js:124` | no | no | NOT VERIFIED | NOT VERIFIED |
@@ -129,6 +131,18 @@ listed separately; their parent's entry names them where it matters.
 | [renderMeta](#blocks-tcs-content-video-video-js-rendermeta) | `blocks/tcs-content/video/video.js:316` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [renderFallback](#blocks-tcs-content-video-video-js-renderfallback) | `blocks/tcs-content/video/video.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-content-video-video-js-decorate) | `blocks/tcs-content/video/video.js:366` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:41` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:45` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [linkClasses](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:63` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isUnderlined](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:70` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [iconOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:74` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [opensInModal](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:79` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [readRows](#blocks-tcs-proxy-proxy-button-proxy-button-js-readrows) | `blocks/tcs-proxy/proxy-button/proxy-button.js:19` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [isSafe](#blocks-tcs-proxy-proxy-button-proxy-button-js-issafe) | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [hiddenText](#blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext) | `blocks/tcs-proxy/proxy-button/proxy-button.js:44` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [openInModal](#blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-button-proxy-button-js-decorate) | `blocks/tcs-proxy/proxy-button/proxy-button.js:66` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -428,7 +442,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:358`: `decorateTemplateAndTheme();` |
+| 18 | Usage example | `scripts/scripts.js:359`: `decorateTemplateAndTheme();` |
 | 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -703,7 +717,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the LCP image is requested eagerly |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:363`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
+| 18 | Usage example | `scripts/scripts.js:364`: `await loadSection(main.querySelector('.section'), waitForFirstImage);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
@@ -759,14 +773,14 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 397edc5 2026-12-31 (+ uncommitted changes).
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getBlockPath`, exported |
-| 2 | Source file | `scripts/scripts.js:40` |
+| 2 | Source file | `scripts/scripts.js:41` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Returns the folder (relative to /blocks) that holds a block's code. |
 | 5 | Ownership | TCS |
@@ -784,14 +798,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isEditor`, exported |
-| 2 | Source file | `scripts/scripts.js:65` |
+| 2 | Source file | `scripts/scripts.js:66` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page is open in Universal Editor (AEM adds data-aue-* attributes). |
 | 5 | Ownership | TCS |
@@ -800,23 +814,23 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | {boolean} |
 | 9 | Side effects | none (reads the DOM) |
 | 10 | Dependencies | none |
-| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js`, `blocks/tcs-content/video/video.js` |
+| 11 | Consumers | setupBlockAnimation, `blocks/tcs-containers/columns-container/columns-container.js`, `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/separator/separator.js`, `blocks/tcs-content/video/video.js`, `blocks/tcs-proxy/proxy-button/proxy-button.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:122`: `|| isEditor()` |
+| 18 | Usage example | `scripts/scripts.js:123`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:73` |
+| 2 | Source file | `scripts/scripts.js:74` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Anchor ID option: sets the block's anchor-* class as its id, so #anchor-… links reach it. |
 | 5 | Ownership | TCS |
@@ -832,16 +846,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | makes `#anchor-…` links reach the block |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:158`: `decorateBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:159`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scrollToBlockAnchor`, module-private |
-| 2 | Source file | `scripts/scripts.js:89` |
+| 2 | Source file | `scripts/scripts.js:90` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Scrolls to the block when the page was opened with its #anchor-… link. The browser can't do it itself because the id is set after page load. |
 | 5 | Ownership | TCS |
@@ -857,16 +871,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `[id^=anchor-]` blocks get `scroll-margin-top: calc(var(--nav-height) + var(--space-400))` (`styles/block-options.css`), so the block lands below the fixed header |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:176`: `scrollToBlockAnchor(block);` |
+| 18 | Usage example | `scripts/scripts.js:177`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `getAnimationItems`, module-private |
-| 2 | Source file | `scripts/scripts.js:102` |
+| 2 | Source file | `scripts/scripts.js:103` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The parts of a decorated block that animate one after another: list items, rows (cards, accordion items, fragment sections) or the cells of a single row (columns). Falls back to the block's only child. |
 | 5 | Ownership | TCS |
@@ -882,16 +896,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:126`: `const items = getAnimationItems(block);` |
+| 18 | Usage example | `scripts/scripts.js:127`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupBlockAnimation`, module-private |
-| 2 | Source file | `scripts/scripts.js:117` |
+| 2 | Source file | `scripts/scripts.js:118` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation option: hides the block's items until the block scrolls into view, then plays the chosen animation, staggering repeated items. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | TCS |
@@ -907,16 +921,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | skipped when the visitor prefers reduced motion, in the editor and for hidden blocks |
 | 16 | Performance | no work for blocks without an animation class; guarded by `animate-ready` (idempotent) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:175`: `setupBlockAnimation(block);` |
+| 18 | Usage example | `scripts/scripts.js:176`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadBlock`, async, exported |
-| 2 | Source file | `scripts/scripts.js:152` |
+| 2 | Source file | `scripts/scripts.js:153` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads JS and CSS for a block, resolving grouped block folders. Same behaviour as loadBlock in aem.js, which only supports /blocks/{name}/. |
 | 5 | Ownership | TCS fork of Adobe's `loadBlock` (grouped folders, anchor, animation; risk R-05) |
@@ -934,14 +948,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSection`, async, exported |
-| 2 | Source file | `scripts/scripts.js:187` |
+| 2 | Source file | `scripts/scripts.js:188` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all blocks in a section. |
 | 5 | Ownership | TCS fork of Adobe's `loadSection` (same logic; calls the grouped-folder `loadBlock`) |
@@ -959,14 +973,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadSections`, async, exported |
-| 2 | Source file | `scripts/scripts.js:206` |
+| 2 | Source file | `scripts/scripts.js:207` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads all sections. |
 | 5 | Ownership | TCS fork of Adobe's `loadSections` (same logic) |
@@ -982,16 +996,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:404`: `await loadSections(main);` |
+| 18 | Usage example | `scripts/scripts.js:405`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadHeader`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:221` |
+| 2 | Source file | `scripts/scripts.js:222` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'header' into header |
 | 5 | Ownership | TCS fork of Adobe's `loadHeader` (calls the grouped-folder `loadBlock`) |
@@ -1007,16 +1021,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:401`: `loadHeader(doc.querySelector('header'));` |
+| 18 | Usage example | `scripts/scripts.js:402`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFooter`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:232` |
+| 2 | Source file | `scripts/scripts.js:233` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads a block named 'footer' into footer |
 | 5 | Ownership | TCS fork of Adobe's `loadFooter` |
@@ -1032,16 +1046,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:410`: `loadFooter(doc.querySelector('footer'));` |
+| 18 | Usage example | `scripts/scripts.js:411`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveAttributes`, exported |
-| 2 | Source file | `scripts/scripts.js:244` |
+| 2 | Source file | `scripts/scripts.js:245` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Moves all the attributes from a given elmenet to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1059,14 +1073,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `moveInstrumentation`, exported |
-| 2 | Source file | `scripts/scripts.js:263` |
+| 2 | Source file | `scripts/scripts.js:264` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Move instrumentation attributes from a given element to another given element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1084,14 +1098,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadFonts`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:276` |
+| 2 | Source file | `scripts/scripts.js:277` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | load fonts.css and set a session storage flag |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1107,16 +1121,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | `loadCSS` deduplicates, so the second call costs nothing |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:369`: `loadFonts();` |
+| 18 | Usage example | `scripts/scripts.js:370`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAutoBlocks`, module-private |
-| 2 | Source file | `scripts/scripts.js:289` |
+| 2 | Source file | `scripts/scripts.js:290` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds all synthetic blocks in a container element. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1132,16 +1146,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:344`: `buildAutoBlocks(main);` |
+| 18 | Usage example | `scripts/scripts.js:345`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateButtons`, exported |
-| 2 | Source file | `scripts/scripts.js:302` |
+| 2 | Source file | `scripts/scripts.js:303` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates formatted links to style them as buttons. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1159,14 +1173,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMain`, exported |
-| 2 | Source file | `scripts/scripts.js:342` |
+| 2 | Source file | `scripts/scripts.js:343` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the main element. |
 | 5 | Ownership | Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`) |
@@ -1184,14 +1198,14 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadEager`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:356` |
+| 2 | Source file | `scripts/scripts.js:357` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything needed to get to LCP. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1207,16 +1221,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | `lang` is set by JavaScript only, so it is missing from the initial HTML (G-11) |
 | 16 | Performance | everything up to LCP happens here |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:427`: `await loadEager(document);` |
+| 18 | Usage example | `scripts/scripts.js:428`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `autolinkModals`, module-private |
-| 2 | Source file | `scripts/scripts.js:382` |
+| 2 | Source file | `scripts/scripts.js:383` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Links to a /modal/ page open the page in a modal (blocks/tcs-content/modal). One delegated listener; the modal code loads on the first such click. A click with a modifier key (open in a new tab or window) keeps the browser's behaviour. |
 | 5 | Ownership | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
@@ -1232,16 +1246,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | the link keeps its role and name; focus returns to it when the dialog closes; modifier-key and non-primary clicks keep the browser behaviour (new tab) |
 | 16 | Performance | the Modal code loads on the first such click only |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:400`: `autolinkModals(doc);` |
+| 18 | Usage example | `scripts/scripts.js:401`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadLazy`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:399` |
+| 2 | Source file | `scripts/scripts.js:400` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that doesn't need to be delayed. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1257,16 +1271,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | header and fragments are fetched client-side here, so their content isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:428`: `await loadLazy(document);` |
+| 18 | Usage example | `scripts/scripts.js:429`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadDelayed`, module-private |
-| 2 | Source file | `scripts/scripts.js:420` |
+| 2 | Source file | `scripts/scripts.js:421` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads everything that happens a lot later, without impacting the user experience. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1282,16 +1296,16 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | the place for non-essential and consent-bound code (`PERF-08`) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:429`: `loadDelayed();` |
+| 18 | Usage example | `scripts/scripts.js:430`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPage`, async, module-private |
-| 2 | Source file | `scripts/scripts.js:426` |
+| 2 | Source file | `scripts/scripts.js:427` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the three loading phases in order: `loadEager`, `loadLazy`, `loadDelayed`. |
 | 5 | Ownership | Adobe boilerplate, unchanged |
@@ -1307,9 +1321,9 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `scripts/scripts.js:432`: `loadPage();` |
+| 18 | Usage example | `scripts/scripts.js:433`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
 
 ## `scripts/delayed.js`
 
@@ -1951,16 +1965,16 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/history-timeline/history-timeline.js`
 
-History Timeline: reads key-value settings and four-cell milestone rows, and moves their content into an ordered list. Last commit: not committed.
+History Timeline: reads key-value settings and four-cell milestone rows, and moves their content into an ordered list. Last commit: 73917fb 2026-12-31.
 
 ### readContent (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-readcontent"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readContent`, module-private |
-| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:11` |
+| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:37` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | settings (key-value rows) and milestone rows (four cells) |
 | 5 | Ownership | TCS |
 | 6 | Lifecycle stage | block load: eager in the first section, otherwise lazy |
 | 7 | Input parameters | `block` |
@@ -1974,18 +1988,18 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 15 | Accessibility | preserves authored headings, image alt text and Universal Editor instrumentation |
 | 16 | Performance | synchronous DOM moves; no network requests |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:65`: `const { settings, milestones } = readContent(block);` |
+| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:146`: `const { settings, milestones } = readContent(block);` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### decorateMilestone (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateMilestone`, module-private |
-| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:26` |
+| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:53` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | one milestone card: the authored cells, moved, in reading order |
 | 5 | Ownership | TCS |
 | 6 | Lifecycle stage | block load: eager in the first section, otherwise lazy |
 | 7 | Input parameters | `row` |
@@ -1995,28 +2009,78 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 11 | Consumers | decorate |
 | 12 | Related blocks | history-timeline |
 | 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | preserves authored headings, image alt text and Universal Editor instrumentation |
+| 16 | Performance | synchronous DOM moves; no network requests |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:191`: `milestones.forEach((row) => list.append(decorateMilestone(row)));` |
+| 19 | Known limitations | Universal Editor output and editing remain to be verified |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
+
+### createButton (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-createbutton"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `createButton`, module-private |
+| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:92` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | a round Previous / Next button |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | block load: eager in the first section, otherwise lazy |
+| 7 | Input parameters | `className`; `label`; `controls` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | history-timeline |
+| 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | preserves authored headings, image alt text and Universal Editor instrumentation |
 | 16 | Performance | synchronous DOM moves; no network requests |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:82`: `milestones.forEach((row) => list.append(decorateMilestone(row)));` |
+| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:205`: `createButton('history-timeline-previous', LABELS.previous, id),` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
+
+### setupControls (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-setupcontrols"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `setupControls`, module-private |
+| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:107` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Previous / Next scroll the row by one card; each is disabled at its end, and both are hidden when every card fits. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | block load: eager in the first section, otherwise lazy |
+| 7 | Input parameters | `viewport`: {HTMLElement} viewport the scrolling row; `controls`: {HTMLElement} controls the buttons' container |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | history-timeline |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | preserves authored headings, image alt text and Universal Editor instrumentation |
+| 16 | Performance | synchronous DOM moves; no network requests |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:210`: `setupControls(viewport, controls);` |
+| 19 | Known limitations | Universal Editor output and editing remain to be verified |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### decorate (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:63` |
+| 2 | Source file | `blocks/tcs-content/history-timeline/history-timeline.js:143` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Decorates key-value settings followed by four-cell milestone rows. |
+| 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | TCS |
 | 6 | Lifecycle stage | block load: eager in the first section, otherwise lazy |
 | 7 | Input parameters | `block`: {Element} block History timeline block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `readContent`, `decorateMilestone` |
+| 10 | Dependencies | `readContent`, `decorateMilestone`, `createButton`, `setupControls`, `isEditor (scripts/scripts.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | history-timeline |
 | 13 | Related variations | none |
@@ -2026,7 +2090,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
@@ -2542,14 +2606,14 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/video/video-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ### settingOf (video-config.js) <a id="blocks-tcs-content-video-video-config-js-settingof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOf`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:58` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:59` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The setting an authored property name belongs to. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2565,16 +2629,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video/video-config.js:84`: `const setting = settingOf(name);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:85`: `const setting = settingOf(name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### parseBoolean (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseboolean"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseBoolean`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:68` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A boolean property value ("true", "false", "on", …). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2590,16 +2654,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video/video-config.js:89`: `config[name] = parseBoolean(config[name], DEFAULTS[name]);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:90`: `config[name] = parseBoolean(config[name], DEFAULTS[name]);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### normalizeConfig (video-config.js) <a id="blocks-tcs-content-video-video-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:80` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:81` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The block settings from the authored properties. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2617,14 +2681,14 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:371`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### parseUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:127` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:128` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A URL authors or links may use: https, or http(s) on the page's own origin. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2640,16 +2704,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video/video-config.js:167`: `const url = parseUrl(href, base);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:168`: `const url = parseUrl(href, base);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### youtubeId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-youtubeid"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `youtubeId`, module-private |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:141` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:142` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the video id of a YouTube watch, share, shorts, live or embed URL, else '' |
 | 5 | Ownership | NOT VERIFIED |
@@ -2665,16 +2729,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video/video-config.js:172`: `const id = youtubeId(url);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:173`: `const id = youtubeId(url);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### vimeoId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-vimeoid"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `vimeoId`, module-private |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:149` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:150` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the numeric id and, for unlisted videos, the hash of a Vimeo URL |
 | 5 | Ownership | NOT VERIFIED |
@@ -2690,16 +2754,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/video/video-config.js:177`: `const vimeo = vimeoId(url);` |
+| 18 | Usage example | `blocks/tcs-content/video/video-config.js:178`: `const vimeo = vimeoId(url);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### resolveVideo (video-config.js) <a id="blocks-tcs-content-video-video-config-js-resolvevideo"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `resolveVideo`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:166` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:167` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The video an authored URL points to. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2717,14 +2781,14 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:375`: `const source = resolveVideo(config.videoUrl, document.baseURI);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### playerUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-playerurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `playerUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/video/video-config.js:194` |
+| 2 | Source file | `blocks/tcs-content/video/video-config.js:195` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The player address of a YouTube or Vimeo video. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2742,11 +2806,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:104`: `iframe.src = playerUrl(source, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ## `blocks/tcs-content/video/video.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ### readRows (video.js) <a id="blocks-tcs-content-video-video-js-readrows"></a>
 
@@ -2771,7 +2835,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:370`: `const { raw, picture, caption } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### createPlayer (video.js) <a id="blocks-tcs-content-video-video-js-createplayer"></a>
 
@@ -2796,7 +2860,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:233`: `const player = createPlayer(source, config, { autoplay: true, background: false });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### play (video.js) <a id="blocks-tcs-content-video-video-js-play"></a>
 
@@ -2821,7 +2885,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:152`: `if (current.paused) play(current); else current.pause();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### createToggle (video.js) <a id="blocks-tcs-content-video-video-js-createtoggle"></a>
 
@@ -2846,7 +2910,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:238`: `const toggle = config.controls ? null : createToggle(frame, mount, player);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### watchVisibility (video.js) <a id="blocks-tcs-content-video-video-js-watchvisibility"></a>
 
@@ -2871,7 +2935,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:309`: `watchVisibility(block, player, config.pauseOffscreen);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### whenInView (video.js) <a id="blocks-tcs-content-video-video-js-wheninview"></a>
 
@@ -2896,7 +2960,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:299`: `whenInView(block, () => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### openInModal (video.js) <a id="blocks-tcs-content-video-video-js-openinmodal"></a>
 
@@ -2921,7 +2985,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:266`: `openInModal(source, config, button);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderClickToPlay (video.js) <a id="blocks-tcs-content-video-video-js-renderclicktoplay"></a>
 
@@ -2946,7 +3010,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:416`: `renderClickToPlay(frame, source, config, picture);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderAutoplay (video.js) <a id="blocks-tcs-content-video-video-js-renderautoplay"></a>
 
@@ -2971,7 +3035,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:414`: `renderAutoplay(block, frame, source, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderMeta (video.js) <a id="blocks-tcs-content-video-video-js-rendermeta"></a>
 
@@ -2996,7 +3060,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:407`: `const meta = renderMeta(caption, config, name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderFallback (video.js) <a id="blocks-tcs-content-video-video-js-renderfallback"></a>
 
@@ -3021,7 +3085,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:379`: `renderFallback(block, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### decorate (video.js) <a id="blocks-tcs-content-video-video-js-decorate"></a>
 
@@ -3037,6 +3101,314 @@ NOT VERIFIED Last commit: not committed.
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `readRows`, `renderClickToPlay`, `renderAutoplay`, `renderMeta`, `renderFallback`, `isEditor (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-content/video/video-config.js)`, `resolveVideo (blocks/tcs-content/video/video-config.js)` |
+| 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | logs with console.warn/error, optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
+
+## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `settingOf`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:41` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `key` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:24`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `loose`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:45` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:53`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeConfig`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:47` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `values = {}` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `loose` |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:71`: `const { config, warnings } = normalizeConfig(values);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `linkClasses`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:63` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ linkView, linkStyle }` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `link.className = linkClasses(config).join(' ');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isUnderlined`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:70` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ textDecoration }` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:123`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `iconOf`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:74` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ linkView, linkIcon }` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:96`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `opensInModal`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:79` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href`; `origin` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+## `blocks/tcs-proxy/proxy-button/proxy-button.js`
+
+NOT VERIFIED Last commit: not committed.
+
+### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readRows`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:19` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `block` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `settingOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:70`: `const { values, anchor } = readRows(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isSafe`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:77`: `if (!href || !isSafe(href)) {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hiddenText`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:44` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `text` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:101`: `link.replaceChildren(hiddenText(name), icon);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `openInModal`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:51` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `link` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `decorate (default export)`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:66` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Decorates a Proxy Button block. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `block`: {Element} block The Proxy Button block |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `readRows`, `isSafe`, `hiddenText`, `openInModal`, `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3556,10 +3928,10 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `sectionFilter` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:68` | no | The `section` filter of a filters document. | validate, compare |
 | `conditionVars` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:69` | no | Variable names used in a `condition`, as an array split at `\|`. Not the same contract as the `model-validator.js` function of the same name. | validate |
 | `validate` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:78` | no | `validate` command: the Proxy Section model, config, CSS and registration checks run by `npm run build:json`. | module top level |
-| `diffFields` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:276` | no | Field differences between Adobe's section model and a newer one, marking TCS field names. | compare |
-| `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:309` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
-| `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:316` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |
-| `verifyBaseline` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:376` | no | `verify-baseline` command: checks the recorded Adobe baseline files against GitHub. | module top level |
+| `diffFields` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:275` | no | Field differences between Adobe's section model and a newer one, marking TCS field names. | compare |
+| `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:308` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
+| `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:315` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |
+| `verifyBaseline` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:375` | no | `verify-baseline` command: checks the recorded Adobe baseline files against GitHub. | module top level |
 | `CompositionError` (class) | `blocks/tcs-proxy/shared/model-composer.js:45` | yes | Error thrown when a proxy reference can't be composed; prefixes the file name. | parseRef, findByPointer, createReader, composeProxy, `blocks/tcs-proxy/shared/model-validator.js` |
 | `isObject` | `blocks/tcs-proxy/shared/model-composer.js:52` | no | True for a plain object (not null, not an array). | isPureRef, findByPointer, composeProxy |
 | `isPureRef` | `blocks/tcs-proxy/shared/model-composer.js:53` | no | True for an object whose only key is the reference key `...`. | composeProxy |
@@ -3584,27 +3956,27 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `listFiles` | `blocks/tcs-proxy/shared/model-validator.js:198` | no | All files under a folder, recursively. | checkGovernance, validate |
 | `allDefinitions` | `blocks/tcs-proxy/shared/model-validator.js:205` | no | Every component definition of a definitions document (all groups). | checkGovernance, validate |
 | `checkComponent` | `blocks/tcs-proxy/shared/model-validator.js:211` | yes | Composes one component's proxy and compares it with the Adobe document. Shared by `validate` (local Adobe file) and `compare` (newer Adobe file). | validate, compare |
-| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:361` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
-| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:367` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
-| `validate` | `blocks/tcs-proxy/shared/model-validator.js:444` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
-| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:589` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
-| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:590` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:592` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:599` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
-| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:603` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
-| `byId` | `blocks/tcs-proxy/shared/model-validator.js:626` | no | Map of items by `id`. | diffAdobeDocs |
-| `byName` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | Map of items by `name`. | diffAdobeDocs |
-| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:631` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
-| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:643` | yes | Differences between two Adobe documents of one component. | compare |
-| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:720` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
-| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:734` | no | Parses `--key value` command-line options. | main |
-| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
-| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:756` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
-| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:784` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
-| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:808` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
-| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:813` | no | Renders the upstream comparison as Markdown. | compare |
-| `compare` | `blocks/tcs-proxy/shared/model-validator.js:845` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
-| `main` | `blocks/tcs-proxy/shared/model-validator.js:896` | no | CLI entry: parses the command and runs it. | module top level |
+| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:363` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
+| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:369` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
+| `validate` | `blocks/tcs-proxy/shared/model-validator.js:446` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
+| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:591` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
+| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:592` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:594` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:601` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
+| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:605` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
+| `byId` | `blocks/tcs-proxy/shared/model-validator.js:628` | no | Map of items by `id`. | diffAdobeDocs |
+| `byName` | `blocks/tcs-proxy/shared/model-validator.js:629` | no | Map of items by `name`. | diffAdobeDocs |
+| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:633` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
+| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:645` | yes | Differences between two Adobe documents of one component. | compare |
+| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:722` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
+| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:736` | no | Parses `--key value` command-line options. | main |
+| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:746` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
+| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:758` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
+| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:786` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
+| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:810` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
+| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:815` | no | Renders the upstream comparison as Markdown. | compare |
+| `compare` | `blocks/tcs-proxy/shared/model-validator.js:847` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
+| `main` | `blocks/tcs-proxy/shared/model-validator.js:898` | no | CLI entry: parses the command and runs it. | module top level |
 | `runReport` | `.github/scripts/lint-score.mjs:29` | no | Runs one package.json lint script with a JSON report file and returns the parsed report. | module top level |
 | `summarize` | `.github/scripts/lint-score.mjs:38` | no | Totals files, clean files, errors and warnings for one linter. | module top level |
 | `score` | `.github/scripts/lint-score.mjs:76` | no | Lint score: percentage of clean files, rounded down to one decimal (100 when no files). | module top level |

@@ -8,7 +8,7 @@ Rules: coding standards `CORE-08`, `UE-03`, `UE-05`. Verified 2026-12-27 at `635
 
 | Group (add menu title) | Folder | Today | Registered in `models/_component-definition.json` by |
 |---|---|---|---|
-| TCS Proxy | `blocks/tcs-proxy` | proxy-text, proxy-title, proxy-image, proxy-button (registered, no longer in any add menu: replaced by cta-button), proxy-section (+ proxy-page, page model, not insertable) | one explicit reference per proxy `*.model.json#/definitions` |
+| TCS Proxy | `blocks/tcs-proxy` | proxy-text, proxy-title, proxy-image, proxy-button, proxy-section (+ proxy-page, page model, not insertable) | one explicit reference per proxy `*.model.json#/definitions` |
 | TCS Containers | `blocks/tcs-containers` | fragment | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
 | TCS Content | `blocks/tcs-content` | modal, separator, video, history-timeline and its milestone item | glob `../blocks/tcs-content/**/_*.json#/definitions` |
 | TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |

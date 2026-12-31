@@ -112,7 +112,7 @@ export function createReader(overrides = new Map()) {
  *   doc: the composed document (same top-level keys as the proxy file)
  *   refs: every reference used ({ ref, file (repo-relative), pointer, from })
  *   origins: one entry per composed model field
- *     ({ key, modelId, name, origin: 'adobe' | 'tcs', file })
+ *     ({ key, modelId, name, origin: 'adobe' | 'shared' | 'tcs', file })
  *   overrides: one entry per definition override ({ ref, from, adobeId, id, keys })
  */
 export function composeProxy(proxyFile, { root, read = createReader() }) {
@@ -199,8 +199,10 @@ export function composeProxy(proxyFile, { root, read = createReader() }) {
       model.fields.forEach((field) => {
         if (isPureRef(field)) {
           const { value, file: source } = resolveRef(field[REF_KEY], file);
+          const origin = source.endsWith('/models/_additional-properties.json')
+            || source === 'models/_additional-properties.json' ? 'shared' : 'adobe';
           (Array.isArray(value) ? value : [value]).forEach((resolved) => origins.push({
-            key, modelId: model.id, name: resolved.name, origin: 'adobe', file: source,
+            key, modelId: model.id, name: resolved.name, origin, file: source,
           }));
         } else {
           origins.push({
