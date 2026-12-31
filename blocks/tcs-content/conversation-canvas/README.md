@@ -17,26 +17,54 @@ floating from the top of the page.
 
 ## Design
 
-Figma "TCS Design System V2": frame `8052:22482` (desktop, 1440px) and frame `8525:22170`
-(tablet, 1024px). The footer strip in those frames is not part of this block.
+The look matches the Canvas in the footer of the TCS reference page
+(`main--tcs-corp--sradha-tcs.aem.live/language-master/en/curated-design-pages/home`), which
+follows Figma "TCS Design System V2": frame `8052:22482` (desktop, 1440px) and frame
+`8525:22170` (tablet, 1024px). The footer strip below the Canvas is not part of this block.
 
 | Part | Mobile | Tablet (≥ 600px) | Desktop (≥ 1200px) |
 | --- | --- | --- | --- |
-| Inset (top / sides) | 64 / 16px | 80 / 16px | 120 / 80px |
-| Title (Display 1) | 44px | 64px, growing to 96px at 1024px wide | 96px |
-| Title → search bar | 40px | 64px | 80px |
-| Search bar → pills | 40px | 80px | 40px |
-| Search field | 56px high | 72px high, max 599px | 72px high, max 599px |
-| Menu button | hidden | hidden | 59px, 16px before the field |
+| Panel height (minimum) | 800px | 800px | 1000px |
+| Inset (top / sides) | 56 / 16px | 96 / 24px | 120 / 80px |
+| Title | 52px, 2 lines max 354px | 80px, max 580px | 96px, max 984px |
+| Gap between title, search bar and pills | 64px | 64px | 80px |
+| Search field | 299 × 72px, 10px gaps | 600 × 72px, 16px gaps | 599 × 72px, 16px gaps |
+| Text in the field | 16px Medium | 16px Light | 16px Light |
+| Menu button | hidden | hidden | 59px, 17px before the field |
+| Pills | 50px high, 16px text, may wrap | 50px high, 14px text, one line | 53px high, 16px text, one line |
 
-- Search field: white, 2px Border/Strong, a 4px blue halo at 18%; 36px microphone and
-  submit buttons (the submit button is grey until a question is typed).
-- Pills: 12px / 32px padding, 1px Border/Strong, 40% white (Surface/Footer pill), Label 1.
-- Background: white with a blue (Action/Primary) and a yellow (Yellow/500) light at 30%
-  along the bottom edge (Secondary: the other way round).
-- **Put the Canvas in a section with Content Width "Full Width"**, as in Figma. A
-  Fixed Width section adds its own side padding to the block's inset.
-- Mobile has no Figma frame; it uses the design system's mobile sizes.
+- Title: regular weight, line height 1.1, letter spacing -4%, colour #1e2222.
+- Search field: 60% white glass with a 16px blur, a 2px border (black at 80%), a soft
+  shadow below it; 36px microphone and submit buttons with 16px icons. The submit button
+  is grey (#e8e8e8, arrow #5a5a5a) until a question is typed, then blue (#216ac3).
+- Menu button: blue (#216ac3) with a white **hamburger** icon; while the menu is open it
+  turns a lighter blue (#4e84ff) and shows a cross.
+- Pills: 1px #767676 border, 40% white, #303030 text (Medium); hover and focus: white with
+  black text and the glow. On wide tablets (768–1199px) the fifth pill sits centred on a
+  line of its own.
+- Background: white with a blue and a yellow light at 30% along the bottom edge
+  (Secondary: the other way round).
+- **Put the Canvas in a section with Content Width "Full Width"**, as on the reference
+  page. A Fixed Width section adds its own side padding to the block's inset.
+
+### Colours outside the design system
+
+The reference uses eight colours that have no token in `styles/global.css` yet. They are
+named once, at the top of `conversation-canvas.css`, and used by name everywhere else
+(a documented exception to CORE-09, agreed for this block):
+
+| Setting | Value | Used for |
+| --- | --- | --- |
+| `--conversation-canvas-brand` | #216ac3 | Menu button; submit button with a question |
+| `--conversation-canvas-brand-open` | #4e84ff | Menu button while the menu is open |
+| `--conversation-canvas-title-color` | #1e2222 | Title |
+| `--conversation-canvas-pill-border` | #767676 | Pill and menu item borders |
+| `--conversation-canvas-pill-text` | #303030 | Pill and menu item text |
+| `--conversation-canvas-pill-grey` | #b2b2b2 | Pill hover "Grey" |
+| `--conversation-canvas-control-surface` | #e8e8e8 | Submit button before a question is typed |
+| `--conversation-canvas-control-icon` | #5a5a5a | Microphone; the waiting submit arrow |
+
+When the design system adds tokens for them, replace the values in that one place.
 
 ## File map
 
@@ -220,7 +248,9 @@ Fills the suggestion list of a Secondary Canvas (links, or toggle buttons withou
 - Menu button: `aria-expanded`, `aria-controls`; Escape closes and returns focus.
 - Live region for validation and status messages; `aria-invalid` on unclear input.
 - Targets (WCAG 2.5.8, minimum 24 × 24 px): 36 × 36 px for the audio and submit
-  buttons (Figma), 59 × 59 px for the menu button, 44px high for the pills.
+  buttons, 59 × 59 px for the menu button, 50px (53px on desktop) high for the pills.
+- Contrast (WCAG 1.4.3 / 1.4.11): pill text #303030 and the pill border #767676 on white
+  pass; the white hamburger on #216ac3 and #4e84ff, and the submit icons, pass 3:1.
 - The field accepts up to 2000 characters (`maxlength`).
 - Focus ring from `--color-focus-ring`, shown on the whole bar when the field has focus.
 - Floating bars that aren't the owner are `inert`, so they can't be tabbed into twice.
@@ -259,10 +289,12 @@ page down and up on desktop, tablet and mobile. Check the states on `<html>`
 - Menu labels sort by title (`localeCompare`), not by a fixed English page list.
 - Scroll padding is set on `<html>` directly instead of through a CSS variable.
 - Menu button and navigation are desktop only.
-- Figma values without a design token, kept as named settings at the top of the CSS:
-  the halo colour (Figma rgb(70 115 219), drawn with Blue/400 at 18%), the title letter
-  spacing (-1.92px = -0.02em; the global token is -1px) and the 59px menu button.
-- The 17px gap between the menu button and the field in Figma uses the 16px token.
+- Reference values without a design token are named settings at the top of the CSS:
+  the eight colours above, the title letter spacing (-4%; the global token is -1px), the
+  59px menu button and the 17px gap before the field.
+- One extra width, 48rem (768px), is used for a single rule: the fifth pill on a line of
+  its own on wide tablets, as on the reference page.
+- The reference shows at most five quick actions; this block shows every authored one.
 
 ## Follow-ups
 

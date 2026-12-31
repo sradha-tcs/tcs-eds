@@ -1,7 +1,9 @@
 /*
  * Conversation Canvas
- * Design: Figma "TCS Design System V2", frames 8052:22482 (desktop, 1440px) and
- * 8525:22170 (tablet, 1024px). The footer strip in those frames is not part of the block.
+ * Look: the Canvas in the footer of the TCS reference page
+ * (main--tcs-corp--sradha-tcs.aem.live/language-master/en/curated-design-pages/home), which
+ * follows the Figma frames 8052:22482 (desktop) and 8525:22170 (tablet). The footer strip below
+ * the Canvas (logos and links) is not part of this block.
  * Code: conversation-canvas.js builds the markup; README.md lists every class.
  *
  * Sections of this file:
@@ -12,43 +14,74 @@
  *   5. Glow around the bar  10. Tablet and desktop
  *
  * How to read it:
- * - Every colour, size and space is a TCS token from styles/global.css.
- *   Values that exist only in this design are named once in section 1 (with the Figma
- *   value in the comment) and used by name below.
- * - Mobile first: the rules apply to every screen; sections 10a and 10b change only what
- *   is different on tablet (600px and up) and desktop (1200px and up).
+ * - Sizes and spaces are TCS tokens from styles/global.css. Every value that belongs only to
+ *   this block is named once in section 1 and used by that name below.
+ * - Mobile first: the rules apply to every screen; sections 10a and 10b change only the
+ *   settings that differ on tablet (600px and up) and desktop (1200px and up).
  * - Icons are SVG masks painted in the text colour, so they follow light and dark themes.
  */
 
 /* 1. Block settings ------------------------------------------------------------------- */
 
 .conversation-canvas {
-  /* layout */
-  --conversation-canvas-gutter: var(--space-400); /* space at the left and right */
-  --conversation-canvas-padding-top: var(--space-1600);
-  --conversation-canvas-padding-bottom: var(--space-1600);
-  --conversation-canvas-heading-gap: var(--space-1000); /* heading -> search bar */
-  --conversation-canvas-actions-gap: var(--space-1000); /* search bar -> pills */
-  --conversation-canvas-bar-width: 42.1875rem; /* 675px: Figma "Footer/Prompt max width" */
-  --conversation-canvas-field-width: 37.4375rem; /* 599px: Figma "Prompt input" max width */
-  --conversation-canvas-field-height: 3.5rem; /* 56px on mobile, 72px from tablet (10a) */
-  --conversation-canvas-title-size: var(--font-size-display-1); /* grows on tablet (10a) */
+  /*
+   * Reference colours. The design system has no token for these yet, so each one is named
+   * here, once (README: "Colours outside the design system").
+   */
+  --conversation-canvas-brand: #216ac3; /* menu button; submit button once a question is typed */
+  --conversation-canvas-brand-open: #4e84ff; /* menu button while the menu is open */
+  --conversation-canvas-title-color: #1e2222;
+  --conversation-canvas-pill-border: #767676;
+  --conversation-canvas-pill-text: #303030;
+  --conversation-canvas-pill-grey: #b2b2b2; /* Pill hover "Grey" */
+  --conversation-canvas-control-surface: #e8e8e8; /* submit button before a question is typed */
+  --conversation-canvas-control-icon: #5a5a5a; /* microphone and the waiting submit arrow */
+
+  /* layout on mobile (tablet and desktop: section 10) */
+  --conversation-canvas-gutter: var(--space-400); /* 16px at the left and right */
+  --conversation-canvas-padding-top: 3.5rem; /* 56px */
+  --conversation-canvas-min-height: 50rem; /* 800px: room for the background lights */
+  --conversation-canvas-gap: var(--space-1600); /* 64px between heading, search bar and pills */
+
+  /* heading */
+  --conversation-canvas-title-size: var(--font-size-scale-14); /* 52px */
+  --conversation-canvas-title-width: 22.125rem; /* 354px: two lines, "Let's build the / future together" */
+
+  /* search bar */
+  --conversation-canvas-bar-width: 42.1875rem; /* 675px: menu button + gap + field */
+  --conversation-canvas-row-gap: var(--space-300); /* 12px between the menu button and the field */
+  --conversation-canvas-field-width: 18.6875rem; /* 299px */
+  --conversation-canvas-field-height: 4.5rem; /* 72px */
+  --conversation-canvas-field-gap: 0.625rem; /* 10px between the text, microphone and submit */
+  --conversation-canvas-field-weight: var(--font-weight-medium);
+  --conversation-canvas-text: var(--color-text-primary);
+  --conversation-canvas-surface: color-mix(in srgb, var(--color-white) 60%, transparent); /* glass */
+  --conversation-canvas-border: color-mix(in srgb, var(--color-black) 80%, transparent);
+  --conversation-canvas-icon-color: var(--conversation-canvas-control-icon);
+
+  /* the soft shadow under the field: a thin edge and a wide, faint drop */
+  --conversation-canvas-shadow:
+    0 var(--depth-100) var(--depth-100) calc(-1 * var(--depth-100))
+    color-mix(in srgb, var(--color-black) 5%, transparent),
+    0 var(--depth-400) var(--depth-800) calc(-1 * var(--depth-100))
+    color-mix(in srgb, var(--color-black) 10%, transparent);
 
   /* buttons */
   --conversation-canvas-control: 2.75rem; /* 44px: navigation and icon buttons */
-  --conversation-canvas-bar-button: 2.25rem; /* 36px: Figma microphone and submit buttons */
-  --conversation-canvas-menu-button: 3.6875rem; /* 59px: Figma "Close control" */
-
-  /* colours */
-  --conversation-canvas-text: var(--color-text-primary);
-  --conversation-canvas-icon-color: var(--color-text-secondary); /* Figma "Microphone icon" */
-  --conversation-canvas-surface: var(--color-surface-panel); /* the search field */
-  --conversation-canvas-border: var(--color-border-strong);
-  --conversation-canvas-pill-surface: color-mix(in srgb, var(--color-surface-panel) 40%, transparent); /* Figma "Surface/Footer pill" */
+  --conversation-canvas-bar-button: 2.25rem; /* 36px: microphone and submit */
+  --conversation-canvas-bar-icon: 1rem; /* 16px: the icons in the bar and in the menu button */
+  --conversation-canvas-menu-button: 3.6875rem; /* 59px */
   --conversation-canvas-active: var(--color-action-primary);
 
-  /* the soft blue ring round the search field: Figma rgb(70 115 219 / 18%), 4px */
-  --conversation-canvas-halo: 0 0 0 var(--depth-100) color-mix(in srgb, var(--color-blue-400) 18%, transparent);
+  /* quick-action pills on mobile (tablet and desktop: section 10) */
+  --conversation-canvas-pill-height: 3.125rem; /* 50px */
+  --conversation-canvas-pill-padding: 0.6875rem var(--space-600); /* 11px 24px */
+  --conversation-canvas-pill-font-size: var(--font-size-scale-3); /* 16px */
+  --conversation-canvas-pill-line-height: 1.6;
+  --conversation-canvas-pill-gap: var(--space-300); /* 12px */
+  --conversation-canvas-pill-wrap: normal; /* a long pill may break onto two lines */
+  --conversation-canvas-pill-surface: color-mix(in srgb, var(--color-white) 40%, transparent);
+  --conversation-canvas-pills-width: 22.125rem; /* 354px */
 
   /* the floating bar */
   --conversation-canvas-float-offset: calc(var(--space-500) + env(safe-area-inset-bottom, 0rem));
@@ -72,24 +105,22 @@
     var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
 
   /*
-   * The two background lights at the bottom of the panel (section 2).
-   * Figma: a blue (Action/Primary) and a yellow (Yellow/500) shape at 30% opacity,
-   * blurred. A radial gradient that fades to transparent gives the same soft light.
-   * On mobile they sit in the two bottom corners; section 10a places them as in Figma.
+   * The two background lights along the bottom of the panel (section 2): a blue one on the
+   * left and a yellow one on the right, both at 30% and centred below the bottom edge.
+   * On mobile the blue one sits near the left edge and the yellow one off the right edge.
    */
-  --conversation-canvas-light-start: color-mix(in srgb, var(--color-action-primary) 30%, transparent);
+  --conversation-canvas-light-start: color-mix(in srgb, var(--conversation-canvas-brand) 30%, transparent);
   --conversation-canvas-light-end: color-mix(in srgb, var(--color-yellow-500) 30%, transparent);
-  --conversation-canvas-light-start-size: 20rem 16rem;
-  --conversation-canvas-light-end-size: 20rem 16rem;
-  --conversation-canvas-light-start-position: 0% 100%;
-  --conversation-canvas-light-end-position: 100% 100%;
+  --conversation-canvas-light-start-x: 6%;
+  --conversation-canvas-light-end-x: 130%;
 
-  /* the panel itself: white, content centred (its background lights: section 2) */
+  /* the panel itself: white, content centred from the top (its lights: section 2) */
   position: relative;
   isolation: isolate; /* keeps the background layers (z-index -1) inside the block */
+  min-height: var(--conversation-canvas-min-height);
   padding:
     var(--conversation-canvas-padding-top) var(--conversation-canvas-gutter)
-    var(--conversation-canvas-padding-bottom);
+    var(--space-1600);
   background-color: var(--color-surface-panel);
   color: var(--conversation-canvas-text);
   text-align: center;
@@ -107,7 +138,7 @@
 /* Secondary: the same lights, the other way round (yellow left, blue right) */
 .conversation-canvas.secondary {
   --conversation-canvas-light-start: color-mix(in srgb, var(--color-yellow-500) 30%, transparent);
-  --conversation-canvas-light-end: color-mix(in srgb, var(--color-action-primary) 30%, transparent);
+  --conversation-canvas-light-end: color-mix(in srgb, var(--conversation-canvas-brand) 30%, transparent);
 }
 
 /* both background layers fill the panel, behind the content */
@@ -119,17 +150,17 @@
   overflow: hidden;
 }
 
-/* the two lights */
+/* the two lights: soft ellipses that fade to transparent */
 .conversation-canvas::before {
   content: '';
   background:
     radial-gradient(
-      var(--conversation-canvas-light-start-size) at var(--conversation-canvas-light-start-position),
+      ellipse 45rem 31.25rem at var(--conversation-canvas-light-start-x) calc(100% + 13.75rem),
       var(--conversation-canvas-light-start),
       transparent
     ),
     radial-gradient(
-      var(--conversation-canvas-light-end-size) at var(--conversation-canvas-light-end-position),
+      ellipse 42.5rem 28.75rem at var(--conversation-canvas-light-end-x) calc(100% + 9.8125rem),
       var(--conversation-canvas-light-end),
       transparent
     );
@@ -147,17 +178,12 @@
   object-fit: cover;
 }
 
-/* the content column: heading, search bar, then pills, centred */
+/* the content column: heading, search bar, then pills, centred and evenly spaced */
 .conversation-canvas .conversation-canvas-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-/* Figma uses two different gaps: one under the heading (section 4) and one before the
-   pills. Every part after the first starts with the pills gap. */
-.conversation-canvas .conversation-canvas-content > * + * {
-  margin-block-start: var(--conversation-canvas-actions-gap);
+  gap: var(--conversation-canvas-gap);
 }
 
 /* text for screen readers only */
@@ -177,7 +203,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-600);
-  max-width: 80rem; /* 1280px: the Figma content width */
+  width: 100%;
+  max-width: 80rem; /* 1280px */
 }
 
 /* Secondary keeps more room between its title and text */
@@ -199,22 +226,27 @@
   line-height: var(--line-height-body-2);
 }
 
-/* Figma "Display 1": Inter Medium, 96/115px on desktop, letter spacing -1.92px (-0.02em) */
+/* the title: regular weight, line height 1.1, letter spacing -4%, at most two lines wide */
 .conversation-canvas .conversation-canvas-title {
-  margin: 0;
+  width: 100%;
+  max-width: var(--conversation-canvas-title-width);
+  margin: 0 auto;
+  color: var(--conversation-canvas-title-color);
   font-size: var(--conversation-canvas-title-size);
-  font-weight: var(--font-weight-display-1);
-  line-height: var(--line-height-display-1);
-  letter-spacing: -0.02em;
-  text-wrap: balance; /* lines of similar length: "Let's build the / future together" */
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance; /* lines of similar length */
 }
 
-/* Title size "Bigger" and "Medium" (Content tab) */
+/* Title size "Bigger" and "Medium" (Content tab): no two-line width limit */
 .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
+  max-width: none;
   font-size: calc(1.2 * var(--conversation-canvas-title-size));
 }
 
 .conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {
+  max-width: none;
   font-size: var(--font-size-heading-2);
   line-height: var(--line-height-heading-2);
   letter-spacing: var(--letter-spacing-heading-2);
@@ -269,18 +301,13 @@
   scroll-margin-bottom: var(--conversation-canvas-float-offset);
 }
 
-/* a search bar under a heading gets the larger heading gap */
-.conversation-canvas .conversation-canvas-intro + .conversation-canvas-search-slot {
-  margin-block-start: var(--conversation-canvas-heading-gap);
-}
-
-/* the row: menu button and field side by side, 16px apart */
+/* the row: menu button and field side by side */
 .conversation-canvas .conversation-canvas-search {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-400);
+  gap: var(--conversation-canvas-row-gap);
   width: 100%;
   max-width: var(--conversation-canvas-bar-width);
 }
@@ -289,27 +316,26 @@
   max-width: 33.125rem;
 }
 
-/* the field: a white pill with a strong border and a soft blue halo */
+/* the field: a glass pill with a dark border and a soft shadow */
 .conversation-canvas .conversation-canvas-search-form {
   position: relative;
   isolation: isolate; /* keeps the glow (::before) and glass (::after) behind the controls */
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--conversation-canvas-field-gap);
   min-width: 0;
   max-width: var(--conversation-canvas-field-width);
   min-height: var(--conversation-canvas-field-height);
-  padding-block: var(--space-200);
-  padding-inline: var(--space-800) var(--space-600); /* Figma: 32px before the text, 24px after the buttons */
+  padding: var(--space-300); /* 12px */
   border: var(--border-width-200) solid var(--conversation-canvas-border);
   border-radius: var(--radius-full);
-  box-shadow: var(--conversation-canvas-halo);
+  box-shadow: var(--conversation-canvas-shadow);
   color: var(--conversation-canvas-text);
   transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-/* the field's surface, a layer of its own so the floating bar can turn it to glass (8) */
+/* the glass: see-through white that blurs what lies behind it */
 .conversation-canvas .conversation-canvas-search-form::after {
   content: '';
   position: absolute;
@@ -326,17 +352,19 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+/* the question: 16px, 8px in from the left of the field */
 .conversation-canvas .conversation-canvas-search-form input {
   flex: 1;
   min-width: 0;
-  padding: 0;
+  padding: 0 0 0 var(--space-200);
   border: 0;
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: var(--font-size-label-1); /* Figma: Inter Medium 16/22px */
-  font-weight: var(--font-weight-label-1);
-  line-height: var(--line-height-label-1);
+  font-size: var(--font-size-scale-3);
+  font-weight: var(--conversation-canvas-field-weight);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
   text-overflow: ellipsis;
 }
 
@@ -344,7 +372,7 @@
   outline: none;
 }
 
-/* Figma shows the example question in the text colour */
+/* the example question shows in the text colour */
 .conversation-canvas .conversation-canvas-search-form input::placeholder {
   color: inherit;
   opacity: 1;
@@ -359,6 +387,12 @@
   mask: var(--conversation-canvas-icon) center / contain no-repeat;
 }
 
+/* the icons in the bar and in the menu button are smaller: 16px */
+.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit, .conversation-canvas-menu-toggle)::before {
+  width: var(--conversation-canvas-bar-icon);
+  height: var(--conversation-canvas-bar-icon);
+}
+
 /* the microphone and submit buttons: 36px circles */
 .conversation-canvas .conversation-canvas-audio,
 .conversation-canvas .conversation-canvas-submit {
@@ -371,12 +405,6 @@
   padding: 0;
   border-radius: var(--radius-full);
 }
-
-/*
- * The submit button is a global .button (styles/global.css). Its disabled look, a grey
- * circle with a grey arrow, is the Figma "Submit button / Inactive"; once a question is
- * typed it turns into the chosen button style (Primary by default). No rule is needed here.
- */
 
 .conversation-canvas .conversation-canvas-audio {
   border: var(--border-width-100) solid transparent;
@@ -395,6 +423,24 @@
   color: var(--conversation-canvas-active);
 }
 
+/*
+ * The submit button, Search bar button style "Primary" (the default): a grey circle with a
+ * grey arrow until a question is typed, then a blue circle with a light arrow. It is a global
+ * .button (styles/global.css); these two rules only change its colours. The styles Secondary
+ * and Tertiary keep the global look.
+ */
+.conversation-canvas .conversation-canvas-submit.primary {
+  border-color: var(--conversation-canvas-brand);
+  background-color: var(--conversation-canvas-brand);
+  color: var(--color-grey-100);
+}
+
+.conversation-canvas .conversation-canvas-submit.primary:disabled {
+  border-color: var(--conversation-canvas-control-surface);
+  background-color: var(--conversation-canvas-control-surface);
+  color: var(--conversation-canvas-control-icon);
+}
+
 /* an authored icon image (Content tab) replaces the mask and keeps its own colours */
 .conversation-canvas .conversation-canvas-audio:has(img)::before,
 .conversation-canvas .conversation-canvas-submit-image::before {
@@ -407,7 +453,7 @@
   object-fit: contain;
 }
 
-.conversation-canvas .conversation-canvas-submit-image {
+.conversation-canvas .conversation-canvas-submit.conversation-canvas-submit-image {
   border-color: transparent;
   background-color: transparent;
 }
@@ -440,9 +486,9 @@
 }
 
 /*
- * The site menu button: a blue circle (Figma "Close control", 59px).
- * Desktop only: it is hidden here and shown in section 10b. On tablet and mobile the
- * header's own menu is used.
+ * The site menu button: a blue circle with a hamburger icon. While the menu is open it turns
+ * a lighter blue and shows a cross. Desktop only: it is hidden here and shown in section 10b.
+ * On tablet and mobile the header's own menu is used.
  */
 .conversation-canvas .conversation-canvas-menu-toggle {
   --conversation-canvas-icon: url('../../../icons/menu.svg');
@@ -454,20 +500,18 @@
   width: var(--conversation-canvas-menu-button);
   height: var(--conversation-canvas-menu-button);
   padding: 0;
-  border: var(--border-width-100) solid var(--color-action-primary);
+  border: 0;
   border-radius: var(--radius-full);
-  background-color: var(--color-action-primary);
-  color: var(--color-action-on-primary);
+  background-color: var(--conversation-canvas-brand);
+  color: var(--color-white);
   cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.conversation-canvas .conversation-canvas-menu-toggle:hover {
-  background-color: var(--color-action-hover);
-}
-
-/* while the menu is open the button shows a cross */
 .conversation-canvas .conversation-canvas-menu-toggle[aria-expanded='true'] {
   --conversation-canvas-icon: url('../../../icons/close.svg');
+
+  background-color: var(--conversation-canvas-brand-open);
 }
 
 /* a blue ring would not show on the blue button: use the text colour */
@@ -643,23 +687,20 @@
   gap: var(--space-100);
 }
 
-/* pages in the menu and quick-action pills share one pill shape (Figma "Prompt pill") */
-.conversation-canvas .conversation-canvas-nav-item,
-.conversation-canvas .conversation-canvas-pill {
-  position: relative;
+/* a page in the menu: a pill with the page name */
+.conversation-canvas .conversation-canvas-nav-item {
   display: inline-flex;
   align-items: center;
   min-height: var(--conversation-canvas-control);
-  padding: var(--space-300) var(--space-800); /* Figma: 12px top and bottom, 32px sides */
-  border: var(--border-width-100) solid var(--color-border-strong);
+  padding: var(--space-200) var(--space-600);
+  border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
   border-radius: var(--radius-full);
   background-color: var(--color-surface-panel);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-label-1); /* Figma: Inter Medium 16/22px */
+  color: var(--conversation-canvas-pill-text);
+  font-size: var(--font-size-label-1);
   font-weight: var(--font-weight-label-1);
   line-height: var(--line-height-label-1);
   text-decoration: none;
-  cursor: pointer;
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
     color var(--motion-duration-fast) var(--motion-easing-standard);
@@ -683,7 +724,7 @@
   width: var(--conversation-canvas-control);
   height: var(--conversation-canvas-control);
   padding: 0;
-  border: var(--border-width-100) solid var(--color-border-strong);
+  border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
   border-radius: var(--radius-full);
   background-color: var(--color-surface-panel);
   color: var(--color-text-primary);
@@ -729,28 +770,67 @@
 
 /* 7. Quick actions (pills) ------------------------------------------------------------------ */
 
-/* a centred row that wraps, 12px apart (Figma "Prompt pills") */
+/* centred rows that wrap; on mobile the list is narrow, so it holds one pill per line */
 .conversation-canvas .conversation-canvas-actions,
 .conversation-canvas .conversation-canvas-filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-300);
-  max-width: 80rem;
-  margin-block-end: 0; /* the top margin is the pills gap (section 2) */
-  margin-inline: 0;
+  gap: var(--conversation-canvas-pill-gap);
+  width: 100%;
+  max-width: var(--conversation-canvas-pills-width);
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.conversation-canvas .conversation-canvas-actions > li {
+  display: inline-flex;
+  max-width: 100%;
 }
 
 .conversation-canvas .conversation-canvas-filters[hidden] {
   display: none;
 }
 
-/* a quick-action pill is see-through: the background lights show through it */
+/* while the site menu is open below the bar, the pills make way (their place is kept) */
+.conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden])) .conversation-canvas-actions {
+  visibility: hidden;
+}
+
+/* a pill: see-through white with a grey border, so the background lights show through */
 .conversation-canvas .conversation-canvas-pill {
+  position: relative;
   isolation: isolate; /* keeps its glow (section 5) behind the text */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: var(--conversation-canvas-pill-height);
+  padding: var(--conversation-canvas-pill-padding);
+  border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
+  border-radius: var(--radius-full);
   background-color: var(--conversation-canvas-pill-surface);
+  color: var(--conversation-canvas-pill-text);
+  font-size: var(--conversation-canvas-pill-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--conversation-canvas-pill-line-height);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: var(--conversation-canvas-pill-wrap);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* hover and keyboard focus: solid white with black text (plus the glow, section 5) */
+.conversation-canvas .conversation-canvas-pill:hover,
+.conversation-canvas .conversation-canvas-pill:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  text-decoration: none;
 }
 
 .conversation-canvas .conversation-canvas-pill[aria-pressed='true'],
@@ -761,8 +841,8 @@
 /* Pill hover "Grey": the pill turns grey, without the glow */
 .conversation-canvas.pill-hover-grey .conversation-canvas-pill:hover,
 .conversation-canvas.pill-hover-grey .conversation-canvas-pill:focus-visible {
-  border-color: var(--color-grey-400);
-  background-color: var(--color-grey-400);
+  border-color: var(--conversation-canvas-pill-grey);
+  background-color: var(--conversation-canvas-pill-grey);
   color: var(--color-black);
 }
 
@@ -860,6 +940,7 @@
 
 /* Primary (sticky): only the dock, fixed at the bottom of the window */
 .conversation-canvas.primary {
+  min-height: 0;
   padding: 0;
   background: none;
 }
@@ -1071,43 +1152,63 @@
   }
 }
 
-/* 10a. Tablet: 600px and up (Figma frame 8525:22170, 1024px wide) */
+/* 10a. Tablet: 600px and up (the reference at 1024px wide) */
 @media (width >= 37.5rem) {
   .conversation-canvas {
-    --conversation-canvas-padding-top: var(--space-2000); /* 80px */
-    --conversation-canvas-padding-bottom: var(--space-2000);
-    --conversation-canvas-heading-gap: var(--space-1600); /* 64px */
-    --conversation-canvas-actions-gap: var(--space-2000); /* 80px */
-    --conversation-canvas-field-height: 4.5rem; /* 72px */
+    --conversation-canvas-gutter: var(--space-600); /* 24px */
+    --conversation-canvas-padding-top: var(--space-2400); /* 96px */
+    --conversation-canvas-title-size: var(--font-size-scale-16); /* 80px */
+    --conversation-canvas-title-width: 36.25rem; /* 580px: still two lines */
+    --conversation-canvas-row-gap: var(--space-400); /* 16px */
+    --conversation-canvas-field-width: 37.5rem; /* 600px */
+    --conversation-canvas-field-gap: var(--space-400); /* 16px */
+    --conversation-canvas-field-weight: var(--font-weight-light);
 
-    /* Display 1 grows with the window: from the tablet token (64px) to 96px at 1024px
-       wide, the size in the Figma tablet frame */
-    --conversation-canvas-title-size: clamp(var(--font-size-display-1), 9.375vw, var(--font-size-scale-17));
+    /* pills: 14px text, each on one line */
+    --conversation-canvas-pill-padding: var(--space-200) var(--space-400); /* 8px 16px */
+    --conversation-canvas-pill-font-size: var(--font-size-scale-2); /* 14px */
+    --conversation-canvas-pill-line-height: 1.25rem; /* 20px */
+    --conversation-canvas-pill-gap: var(--space-300) var(--space-200); /* 12px between lines, 8px side by side */
+    --conversation-canvas-pill-wrap: nowrap;
+    --conversation-canvas-pills-width: 61rem; /* 976px */
 
-    /* the lights as in Figma: blue 360px from the left edge, yellow 172px from the right,
-       both centred below the bottom edge. Size = the Figma shape plus its blur. */
-    --conversation-canvas-light-start-size: 32.5rem 26rem;
-    --conversation-canvas-light-end-size: 30.75rem 24.8125rem;
-    --conversation-canvas-light-start-position: 22.5rem calc(100% + 13.75rem);
-    --conversation-canvas-light-end-position: calc(100% - 10.75rem) calc(100% + 9.8125rem);
-  }
-
-  /* a Canvas in the page fills most of the screen, content from the top as in Figma */
-  main .conversation-canvas:not(.primary) {
-    min-height: 50rem;
+    /* the lights: blue a quarter in from the left, yellow near the right edge */
+    --conversation-canvas-light-start-x: 25%;
+    --conversation-canvas-light-end-x: 88%;
   }
 }
 
-/* 10b. Desktop: 1200px and up (Figma frame 8052:22482, 1440px wide) */
+/*
+ * Wide tablets (768px to 1199px): four pills on the first line and the fifth centred on a
+ * line of its own, as in the tablet design. On narrower tablets the pills wrap by themselves.
+ * 48rem is not one of the TCS breakpoints; the reference uses it for this one rule only.
+ */
+@media (48rem <= width < 75rem) {
+  .conversation-canvas .conversation-canvas-actions > li:nth-child(5) {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+/* 10b. Desktop: 1200px and up (the reference at 1440px wide) */
 @media (width >= 75rem) {
   .conversation-canvas {
     --conversation-canvas-gutter: var(--space-2000); /* 80px */
     --conversation-canvas-padding-top: var(--space-3000); /* 120px */
-    --conversation-canvas-padding-bottom: var(--space-3000);
-    --conversation-canvas-heading-gap: var(--space-2000); /* 80px */
-    --conversation-canvas-actions-gap: var(--space-1000); /* 40px */
+    --conversation-canvas-min-height: 62.5rem; /* 1000px */
+    --conversation-canvas-gap: var(--space-2000); /* 80px */
+    --conversation-canvas-title-size: var(--font-size-scale-17); /* 96px */
+    --conversation-canvas-title-width: 61.5rem; /* 984px */
+    --conversation-canvas-row-gap: 1.0625rem; /* 17px */
     --conversation-canvas-float-offset: calc(var(--space-1200) + env(safe-area-inset-bottom, 0rem));
-    --conversation-canvas-title-size: var(--font-size-display-1); /* the token is 96px here */
+
+    /* pills: 53px high, 16px text */
+    --conversation-canvas-pill-height: 3.3125rem; /* 53px */
+    --conversation-canvas-pill-padding: 0.6875rem var(--space-600); /* 11px 24px */
+    --conversation-canvas-pill-font-size: var(--font-size-scale-3); /* 16px */
+    --conversation-canvas-pill-line-height: 1.125rem; /* 18px */
+    --conversation-canvas-pill-gap: var(--space-300); /* 12px */
+    --conversation-canvas-pills-width: 56.25rem; /* 900px */
   }
 
   .conversation-canvas.primary {
