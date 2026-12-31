@@ -1,0 +1,1021 @@
+/*
+ * Conversation Canvas (blocks/tcs-content/conversation-canvas, README.md)
+ *
+ *  1. Block tokens            6. Site navigation (menu and dock)
+ *  2. Panel and background    7. Quick actions
+ *  3. Intro and title         8. Floating bar and Primary dock
+ *  4. Search bar              9. Block options (hide, motion)
+ *  5. Glow                   10. Tablet and desktop
+ *
+ * Colours, type and spacing come from the TCS tokens (styles/global.css). Buttons use the
+ * global .button styles; only what differs here is declared. Icons are SVG masks in the
+ * text colour, so they follow the theme.
+ */
+
+/* 1. Block tokens (and the panel, section 2) ------------------------------------------ */
+
+.conversation-canvas {
+  --conversation-canvas-gutter: var(--space-400);
+  --conversation-canvas-control: 2.75rem; /* 44px touch target */
+  --conversation-canvas-bar-width: 37.5rem;
+  --conversation-canvas-surface: color-mix(in srgb, var(--color-surface-panel) 60%, transparent);
+  --conversation-canvas-text: var(--color-text-primary);
+  --conversation-canvas-icon-color: var(--color-text-secondary);
+  --conversation-canvas-border: color-mix(in srgb, var(--color-text-primary) 80%, transparent);
+  --conversation-canvas-active: var(--color-action-primary);
+  --conversation-canvas-float-offset: calc(var(--space-500) + env(safe-area-inset-bottom, 0rem));
+  --conversation-canvas-z: var(--z-index-dropdown);
+  --conversation-canvas-glow-blue: color-mix(in srgb, var(--color-blue-400) 45%, transparent);
+  --conversation-canvas-glow-yellow: color-mix(in srgb, var(--color-yellow-500) 45%, transparent);
+  --conversation-canvas-glow-duration: 4.5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --conversation-canvas-glow-blur: 0.875rem;
+  --conversation-canvas-glow-spread: 0.625rem;
+  --conversation-canvas-glow-opacity: 1;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-yellow) 60deg,
+    var(--conversation-canvas-glow-blue) 115deg, transparent 125deg, transparent 180deg,
+    var(--conversation-canvas-glow-yellow) 240deg, var(--conversation-canvas-glow-blue) 295deg,
+    transparent 305deg;
+  --conversation-canvas-glow-animation: conversation-canvas-glow-turn
+    var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+  --conversation-canvas-motion-duration: 0.6s;
+
+  /* 2. the panel */
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-1600) var(--conversation-canvas-gutter);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-panel);
+  color: var(--conversation-canvas-text);
+  text-align: center;
+}
+
+@property --conversation-canvas-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* 2. Panel and background ----------------------------------------------------------- */
+
+/* the brand glows: blue on the left, yellow on the right (Secondary: the reverse) */
+.conversation-canvas::before,
+.conversation-canvas .conversation-canvas-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.conversation-canvas::before {
+  content: '';
+  background:
+    radial-gradient(60% 50% at 0% 100%, var(--conversation-canvas-glow-blue), transparent),
+    radial-gradient(60% 50% at 100% 100%, var(--conversation-canvas-glow-yellow), transparent);
+}
+
+.conversation-canvas.secondary::before {
+  background:
+    radial-gradient(60% 50% at 0% 100%, var(--conversation-canvas-glow-yellow), transparent),
+    radial-gradient(60% 50% at 100% 100%, var(--conversation-canvas-glow-blue), transparent);
+}
+
+.conversation-canvas.conversation-canvas-has-background::before {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-background :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.conversation-canvas .conversation-canvas-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1000);
+}
+
+.conversation-canvas .conversation-canvas-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 3. Intro and title ---------------------------------------------------------------- */
+
+.conversation-canvas .conversation-canvas-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-600);
+  max-width: 61.5rem;
+}
+
+.conversation-canvas.secondary .conversation-canvas-intro {
+  gap: var(--space-1000);
+}
+
+.conversation-canvas .conversation-canvas-icon :is(picture, img) {
+  display: block;
+  width: var(--icon-size-l);
+  height: var(--icon-size-l);
+  object-fit: contain;
+}
+
+.conversation-canvas .conversation-canvas-eyebrow {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+}
+
+.conversation-canvas .conversation-canvas-title {
+  margin: 0;
+  font-size: var(--font-size-display-1);
+  font-weight: var(--font-weight-display-1);
+  line-height: var(--line-height-display-1);
+  letter-spacing: var(--letter-spacing-display-1);
+}
+
+.conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
+  font-size: calc(1.2 * var(--font-size-display-1));
+}
+
+.conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {
+  font-size: var(--font-size-heading-2);
+  line-height: var(--line-height-heading-2);
+  letter-spacing: var(--letter-spacing-heading-2);
+}
+
+.conversation-canvas .conversation-canvas-text {
+  max-width: 40rem;
+  color: var(--color-text-secondary);
+}
+
+.conversation-canvas .conversation-canvas-text > :first-child {
+  margin-block-start: 0;
+}
+
+.conversation-canvas .conversation-canvas-text > :last-child {
+  margin-block-end: 0;
+}
+
+/* word by word reveal (conversation-canvas.js revealTitle) */
+.conversation-canvas .conversation-canvas-title-word {
+  display: inline-block;
+}
+
+.conversation-canvas .conversation-canvas-title-revealed .conversation-canvas-title-word {
+  animation: conversation-canvas-word-in 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--conversation-canvas-word) * 0.12s);
+}
+
+.conversation-canvas .conversation-canvas-title-hidden:not(.conversation-canvas-title-revealed) .conversation-canvas-title-word {
+  opacity: 0;
+}
+
+@keyframes conversation-canvas-word-in {
+  from {
+    opacity: 0;
+    filter: blur(0.25rem);
+    transform: translateX(1rem);
+  }
+}
+
+/* 4. Search bar ---------------------------------------------------------------------- */
+
+.conversation-canvas .conversation-canvas-search-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  /* read by canvas-controller.js: the floating bar's distance from the window bottom */
+  scroll-margin-bottom: var(--conversation-canvas-float-offset);
+}
+
+.conversation-canvas .conversation-canvas-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  width: 100%;
+  max-width: var(--conversation-canvas-bar-width);
+}
+
+.conversation-canvas .conversation-canvas-dock .conversation-canvas-search {
+  max-width: 33.125rem;
+}
+
+.conversation-canvas .conversation-canvas-search-form {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-200);
+  min-width: 0;
+  min-height: 3.5rem;
+  padding-block: var(--space-100);
+  padding-inline: var(--space-500) var(--space-100);
+  border: var(--border-width-100) solid var(--conversation-canvas-border);
+  border-radius: var(--radius-full);
+  color: var(--conversation-canvas-text);
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* the glass of the bar, in front of the glow (section 5) */
+.conversation-canvas .conversation-canvas-search-form::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--conversation-canvas-surface);
+  backdrop-filter: blur(var(--space-400));
+}
+
+/* the field shows no ring of its own: the bar shows the focus */
+.conversation-canvas .conversation-canvas-search-form:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.conversation-canvas .conversation-canvas-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-body-1);
+  text-overflow: ellipsis;
+}
+
+.conversation-canvas .conversation-canvas-search-form input:focus-visible {
+  outline: none;
+}
+
+.conversation-canvas .conversation-canvas-search-form input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* icon-only controls: the icon is a mask in the text colour */
+.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit, .conversation-canvas-menu-toggle, .conversation-canvas-icon-button, .conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-next)::before {
+  content: '';
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: var(--conversation-canvas-icon) center / contain no-repeat;
+}
+
+.conversation-canvas .conversation-canvas-audio,
+.conversation-canvas .conversation-canvas-submit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--conversation-canvas-control);
+  height: var(--conversation-canvas-control);
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.conversation-canvas .conversation-canvas-audio {
+  border: var(--border-width-100) solid transparent;
+  background: transparent;
+  color: var(--conversation-canvas-icon-color);
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-audio[hidden] {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-audio[aria-pressed='true'] {
+  border-color: currentcolor;
+  color: var(--conversation-canvas-active);
+}
+
+/* an authored icon image replaces the mask and keeps its own colours */
+.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit-image)::before {
+  content: none;
+}
+
+.conversation-canvas .conversation-canvas-audio:not(:has(img))::before,
+.conversation-canvas .conversation-canvas-submit:not(.conversation-canvas-submit-image)::before {
+  content: '';
+}
+
+.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit) img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+.conversation-canvas .conversation-canvas-submit-image {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+/* the hint above the bar; nothing moves when it shows */
+.conversation-canvas .conversation-canvas-message {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + var(--space-300));
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--space-200) var(--space-400);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface-panel);
+  box-shadow: var(--shadow-m);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+}
+
+.conversation-canvas .conversation-canvas-message:empty {
+  display: none;
+}
+
+/* Search bar state "Focused state with glow animation": only the field */
+.conversation-canvas.search-focus-glow :is(.conversation-canvas-audio, .conversation-canvas-submit) {
+  display: none;
+}
+
+/* the site menu button: desktop only (tablet and mobile use the header's menu) */
+.conversation-canvas .conversation-canvas-menu-toggle {
+  --conversation-canvas-icon: url('../../../icons/menu.svg');
+
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: var(--border-width-200) solid var(--color-action-primary);
+  border-radius: var(--radius-full);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle:hover {
+  background-color: var(--color-action-hover);
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle[aria-expanded='true'] {
+  --conversation-canvas-icon: url('../../../icons/close.svg');
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle:focus-visible {
+  outline-color: var(--color-text-primary);
+}
+
+/* 5. Glow ------------------------------------------------------------------------------
+ * A blurred conic gradient turning round the bar and the pills: while the bar has the
+ * focus, and on hover on desktop. Turns only while shown; static with reduced motion.
+ */
+
+.conversation-canvas :is(.conversation-canvas-search-form, .conversation-canvas-pill)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--conversation-canvas-glow-spread));
+  z-index: -2;
+  border-radius: var(--radius-full);
+  background: conic-gradient(from var(--conversation-canvas-glow-angle), var(--conversation-canvas-glow-comets));
+  filter: blur(var(--conversation-canvas-glow-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-standard);
+}
+
+.conversation-canvas .conversation-canvas-search-form:focus-within::before,
+.conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:focus-visible::before {
+  opacity: var(--conversation-canvas-glow-opacity);
+  animation: var(--conversation-canvas-glow-animation);
+}
+
+@media (hover: hover) and (width >= 75rem) {
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search-form:hover::before,
+  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover::before {
+    opacity: var(--conversation-canvas-glow-opacity);
+    animation: var(--conversation-canvas-glow-animation);
+  }
+}
+
+@keyframes conversation-canvas-glow-turn {
+  to {
+    --conversation-canvas-glow-angle: 360deg;
+  }
+}
+
+@keyframes conversation-canvas-glow-quarters {
+  25% { --conversation-canvas-glow-angle: 90deg; }
+  50% { --conversation-canvas-glow-angle: 180deg; }
+  75% { --conversation-canvas-glow-angle: 270deg; }
+  100% { --conversation-canvas-glow-angle: 360deg; }
+}
+
+@keyframes conversation-canvas-glow-breathe {
+  0%,
+  100% {
+    opacity: calc(0.45 * var(--conversation-canvas-glow-opacity));
+  }
+
+  50% {
+    opacity: var(--conversation-canvas-glow-opacity);
+  }
+}
+
+/* Glow variants: only the values that differ from Twin comets */
+.conversation-canvas.glow-long-and-soft {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --conversation-canvas-glow-blur: 1.5rem;
+  --conversation-canvas-glow-spread: 1rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-yellow) 110deg,
+    var(--conversation-canvas-glow-blue) 200deg, transparent 215deg;
+}
+
+.conversation-canvas.glow-short-and-sharp {
+  --conversation-canvas-glow-duration: 4s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.83, 0, 0.17, 1);
+  --conversation-canvas-glow-blur: 0.375rem;
+  --conversation-canvas-glow-spread: 0.25rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-yellow) 30deg,
+    var(--conversation-canvas-glow-blue) 60deg, transparent 64deg;
+}
+
+.conversation-canvas.glow-four-lobes {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --conversation-canvas-glow-comets:
+    var(--conversation-canvas-glow-blue) 0deg, transparent 45deg,
+    var(--conversation-canvas-glow-yellow) 90deg, transparent 135deg,
+    var(--conversation-canvas-glow-blue) 180deg, transparent 225deg,
+    var(--conversation-canvas-glow-yellow) 270deg, transparent 315deg,
+    var(--conversation-canvas-glow-blue) 360deg;
+  --conversation-canvas-glow-animation: conversation-canvas-glow-quarters
+    var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+}
+
+.conversation-canvas.glow-fat-head-comet {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-blur: 1rem;
+  --conversation-canvas-glow-spread: 0.75rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, color-mix(in srgb, var(--color-yellow-500) 10%, transparent) 140deg,
+    var(--conversation-canvas-glow-yellow) 215deg, var(--conversation-canvas-glow-blue) 235deg,
+    var(--conversation-canvas-glow-blue) 255deg, transparent 268deg;
+}
+
+.conversation-canvas.glow-wide-halo {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-blur: 2.25rem;
+  --conversation-canvas-glow-spread: 1.5rem;
+  --conversation-canvas-glow-opacity: 0.6;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-yellow) 90deg,
+    var(--conversation-canvas-glow-blue) 170deg, transparent 200deg, transparent 360deg;
+}
+
+.conversation-canvas.glow-slow-breathing {
+  --conversation-canvas-glow-duration: 8s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --conversation-canvas-glow-blur: 1.25rem;
+  --conversation-canvas-glow-spread: 0.875rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-yellow) 160deg,
+    var(--conversation-canvas-glow-blue) 290deg, transparent 310deg;
+  --conversation-canvas-glow-animation:
+    conversation-canvas-glow-turn var(--conversation-canvas-glow-duration)
+    var(--conversation-canvas-glow-ease) infinite,
+    conversation-canvas-glow-breathe 4s ease-in-out infinite;
+}
+
+.conversation-canvas.glow-blue-only {
+  --conversation-canvas-glow-comets:
+    transparent 0deg, var(--conversation-canvas-glow-blue) 120deg, transparent 128deg;
+}
+
+/* 6. Site navigation (menu and dock) ------------------------------------------------- */
+
+.conversation-canvas .conversation-canvas-menu {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + var(--space-300));
+  z-index: 1;
+  width: max-content;
+  max-width: min(80rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  padding: var(--space-400);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-panel);
+  box-shadow: var(--shadow-m);
+}
+
+.conversation-canvas .conversation-canvas-menu[hidden] {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.conversation-canvas .conversation-canvas-nav-item,
+.conversation-canvas .conversation-canvas-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--conversation-canvas-control);
+  padding: var(--space-200) var(--space-600);
+  border: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.conversation-canvas .conversation-canvas-nav-item:hover,
+.conversation-canvas .conversation-canvas-nav-item[aria-current],
+.conversation-canvas .conversation-canvas-nav-item.conversation-canvas-nav-current {
+  border-color: var(--conversation-canvas-active);
+  color: var(--conversation-canvas-active);
+  text-decoration: none;
+}
+
+.conversation-canvas :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-next) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--conversation-canvas-control);
+  height: var(--conversation-canvas-control);
+  padding: 0;
+  border: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-nav-home {
+  --conversation-canvas-icon: url('../../../icons/home.svg');
+}
+
+.conversation-canvas .conversation-canvas-nav-back {
+  --conversation-canvas-icon: url('../../../icons/arrow-left.svg');
+}
+
+.conversation-canvas .conversation-canvas-nav-next {
+  --conversation-canvas-icon: url('../../../icons/chevron-right.svg');
+
+  border-color: transparent;
+}
+
+.conversation-canvas .conversation-canvas-nav-empty {
+  padding: var(--space-200) var(--space-400);
+  color: var(--color-text-secondary);
+}
+
+/* Primary, Navigation style "Text links": no border or surface, underlined on hover */
+.conversation-canvas.text-links .conversation-canvas-nav-item {
+  min-height: 2.5rem;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.conversation-canvas.text-links .conversation-canvas-nav-item:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-200);
+  text-underline-offset: 0.375rem;
+}
+
+.conversation-canvas.text-links .conversation-canvas-nav-item[aria-current] {
+  background-color: var(--conversation-canvas-active);
+  color: var(--color-action-on-primary);
+}
+
+/* 7. Quick actions ------------------------------------------------------------------------ */
+
+.conversation-canvas .conversation-canvas-actions,
+.conversation-canvas .conversation-canvas-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-300);
+  max-width: 56.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-canvas .conversation-canvas-filters[hidden] {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-pill {
+  isolation: isolate;
+  border-color: var(--color-border-default);
+  background-color: color-mix(in srgb, var(--color-surface-panel) 40%, transparent);
+  font-size: var(--font-size-body-1);
+}
+
+.conversation-canvas .conversation-canvas-pill[aria-pressed='true'],
+.conversation-canvas .conversation-canvas-pill[aria-current] {
+  border-color: var(--conversation-canvas-active);
+}
+
+/* Pill hover "Grey": the pill turns grey, without the glow */
+.conversation-canvas.pill-hover-grey .conversation-canvas-pill:hover,
+.conversation-canvas.pill-hover-grey .conversation-canvas-pill:focus-visible {
+  border-color: var(--color-grey-400);
+  background-color: var(--color-grey-400);
+  color: var(--color-black);
+}
+
+.conversation-canvas .conversation-canvas-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  min-height: var(--conversation-canvas-control);
+  font-weight: var(--font-weight-medium);
+}
+
+.conversation-canvas .conversation-canvas-link::after {
+  content: '';
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../../icons/chevron-right.svg') center / contain no-repeat;
+}
+
+.conversation-canvas .conversation-canvas-icon-button {
+  width: var(--conversation-canvas-control);
+  height: var(--conversation-canvas-control);
+  padding: 0;
+}
+
+.conversation-canvas .conversation-canvas-editor-item {
+  padding: var(--space-200) var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  border-radius: var(--radius-m);
+  color: var(--color-text-secondary);
+}
+
+/* 8. Floating bar and Primary dock ------------------------------------------------------- */
+
+/* the boilerplate header's mobile menu covers the page: no floating bar over it */
+.conversation-canvas:where(:root:has(header nav[aria-expanded='true']) *) {
+  --conversation-canvas-covered: hidden;
+}
+
+.conversation-canvas.conversation-canvas-owner {
+  z-index: var(--conversation-canvas-z);
+}
+
+.conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--conversation-canvas-float-offset);
+  z-index: var(--conversation-canvas-z);
+  width: auto;
+  max-width: min(var(--conversation-canvas-bar-width), calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  margin-inline: auto;
+  visibility: var(--conversation-canvas-covered, visible);
+  translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
+  animation: conversation-canvas-float-in var(--motion-duration-slow) var(--motion-easing-standard);
+}
+
+/* a hand-over glides with the Web Animations API instead (canvas-controller.js) */
+.conversation-canvas .conversation-canvas-floating:is(.conversation-canvas-handoff, .conversation-canvas-glide) {
+  animation: none;
+}
+
+.conversation-canvas .conversation-canvas-floating .conversation-canvas-menu {
+  top: auto;
+  bottom: calc(100% + var(--space-300));
+}
+
+/* the next bar hides while the floating one lands on it */
+.conversation-canvas .conversation-canvas-approaching > .conversation-canvas-search:not(:focus-within) {
+  opacity: 0;
+}
+
+/* over a dark section or picture the floating bar turns to dark glass */
+.conversation-canvas .conversation-canvas-search[data-background='dark'] {
+  --conversation-canvas-surface: color-mix(in srgb, var(--color-black) 55%, transparent);
+  --conversation-canvas-text: var(--color-white);
+  --conversation-canvas-border: color-mix(in srgb, var(--color-white) 80%, transparent);
+  --conversation-canvas-icon-color: var(--color-white);
+
+  /* the focus ring has to stay visible on the dark glass (WCAG 2.4.7) */
+  --color-focus-ring: var(--color-blue-200);
+}
+
+@keyframes conversation-canvas-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-400));
+  }
+}
+
+/* Primary (sticky): only the dock, fixed at the bottom of the window */
+.conversation-canvas.primary {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.conversation-canvas.primary::before {
+  content: none;
+}
+
+.conversation-canvas .conversation-canvas-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--conversation-canvas-z);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-400);
+  padding: var(--space-1000) var(--space-400) calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
+  background: linear-gradient(0deg, var(--color-surface-panel) 55%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--space-600));
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-standard),
+    transform var(--motion-duration-slow) var(--motion-easing-standard),
+    visibility 0s var(--motion-duration-slow);
+}
+
+.conversation-canvas .conversation-canvas-dock.conversation-canvas-floating {
+  opacity: 1;
+  visibility: var(--conversation-canvas-covered, visible);
+  transform: none;
+  translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-standard),
+    transform var(--motion-duration-slow) var(--motion-easing-standard);
+}
+
+/* the dock navigation: desktop only, like the menu button */
+.conversation-canvas .conversation-canvas-dock .conversation-canvas-nav {
+  display: none;
+}
+
+/* 9. Block options -------------------------------------------------------------------------- */
+
+/* Hide block: hidden on the page, faded in Universal Editor (as styles/block-options.css) */
+.conversation-canvas.hideblock:not([data-aue-resource]) {
+  display: none;
+}
+
+.conversation-canvas.hideblock[data-aue-resource] {
+  opacity: 0.4;
+}
+
+.conversation-canvas.motion-fast {
+  --conversation-canvas-motion-duration: 0.3s;
+}
+
+.conversation-canvas.motion-slow {
+  --conversation-canvas-motion-duration: 0.9s;
+}
+
+/* "backwards": once played nothing stays applied (a transform would break the floating bar) */
+.conversation-canvas.conversation-canvas-motion-in .conversation-canvas-content {
+  animation: var(--conversation-canvas-content-motion) var(--conversation-canvas-motion-duration)
+    var(--motion-easing-standard) backwards;
+}
+
+.conversation-canvas.conversation-canvas-motion-in::before,
+.conversation-canvas.conversation-canvas-motion-in .conversation-canvas-background {
+  animation: var(--conversation-canvas-background-motion)
+    calc(1.5 * var(--conversation-canvas-motion-duration)) var(--motion-easing-standard) backwards;
+}
+
+/* hidden until the block is in view (conversation-canvas.js setupMotion) */
+.conversation-canvas.conversation-canvas-motion-content:not(.conversation-canvas-motion-in) .conversation-canvas-content,
+.conversation-canvas.conversation-canvas-motion-background:not(.conversation-canvas-motion-in)::before,
+.conversation-canvas.conversation-canvas-motion-background:not(.conversation-canvas-motion-in) .conversation-canvas-background {
+  opacity: 0;
+}
+
+@keyframes conversation-canvas-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes conversation-canvas-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes conversation-canvas-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+}
+
+@keyframes conversation-canvas-fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+
+@keyframes conversation-canvas-fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+}
+
+@keyframes conversation-canvas-slide-up {
+  from {
+    transform: translateY(4rem);
+  }
+}
+
+@keyframes conversation-canvas-slide-down {
+  from {
+    transform: translateY(-4rem);
+  }
+}
+
+@keyframes conversation-canvas-slide-left {
+  from {
+    transform: translateX(4rem);
+  }
+}
+
+@keyframes conversation-canvas-slide-right {
+  from {
+    transform: translateX(-4rem);
+  }
+}
+
+@keyframes conversation-canvas-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes conversation-canvas-bg-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes conversation-canvas-bg-reveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+}
+
+@keyframes conversation-canvas-bg-wipe-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes conversation-canvas-bg-wipe-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes conversation-canvas-bg-wipe-up {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+@keyframes conversation-canvas-bg-scale {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas :is(.conversation-canvas-search-form, .conversation-canvas-pill)::before,
+  .conversation-canvas .conversation-canvas-search-form:focus-within::before,
+  .conversation-canvas .conversation-canvas-floating,
+  .conversation-canvas .conversation-canvas-title-word {
+    animation: none;
+  }
+
+  .conversation-canvas .conversation-canvas-dock {
+    transition: none;
+  }
+}
+
+/* 10. Tablet and desktop -------------------------------------------------------------------- */
+
+/* the header menu breakpoint (blocks/tcs-structure/header): its nav stays expanded */
+@media (width >= 56.25rem) {
+  .conversation-canvas:where(:root:has(header nav[aria-expanded='true']) *) {
+    --conversation-canvas-covered: visible;
+  }
+}
+
+@media (width >= 37.5rem) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: var(--space-1600);
+    --conversation-canvas-bar-width: 42.1875rem;
+  }
+
+  /* a section Canvas fills most of the screen, its content centred */
+  main .conversation-canvas:not(.primary) {
+    display: grid;
+    align-content: center;
+    min-height: 50rem;
+  }
+
+  .conversation-canvas .conversation-canvas-search-form {
+    min-height: 4.5rem;
+  }
+}
+
+@media (width >= 75rem) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: var(--space-2400);
+    --conversation-canvas-bar-width: 37.5rem;
+    --conversation-canvas-float-offset: calc(var(--space-1200) + env(safe-area-inset-bottom, 0rem));
+
+    padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
+  }
+
+  main .conversation-canvas:not(.primary),
+  .conversation-canvas.secondary {
+    padding: var(--space-4000) var(--conversation-canvas-gutter);
+  }
+
+  .conversation-canvas.primary {
+    --conversation-canvas-float-offset: calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
+
+    padding: 0;
+  }
+
+  .conversation-canvas .conversation-canvas-content {
+    gap: var(--space-2000);
+  }
+
+  .conversation-canvas .conversation-canvas-menu-toggle {
+    display: inline-flex;
+  }
+
+  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
+    max-width: min(33.75rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  }
+
+  .conversation-canvas .conversation-canvas-dock {
+    gap: var(--space-1000);
+    padding-block-start: var(--space-2000);
+  }
+
+  .conversation-canvas .conversation-canvas-dock .conversation-canvas-nav:not([hidden]) {
+    display: block;
+    max-width: 80rem;
+  }
+}
