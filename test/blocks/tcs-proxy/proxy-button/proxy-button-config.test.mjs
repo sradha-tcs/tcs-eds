@@ -12,14 +12,20 @@ describe('Proxy Button model', () => {
   it('matches the spreadsheet fields and options', () => {
     const model = readJson('blocks/tcs-proxy/proxy-button/proxy-button.model.json');
     assert.equal(model.definitions[0].id, 'proxy-button');
+    // a key-value block: Adobe's button resource would drop every TCS field
+    const { page } = model.definitions[0].plugins.xwalk;
+    assert.equal(page.resourceType, 'core/franklin/components/block/v1/block');
+    assert.equal(page.template.name, 'Proxy Button');
+    assert.equal(page.template.model, 'proxy-button');
+    assert.equal(page.template['key-value'], true);
     const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'buttonType', 'linkView', 'linkStyle',
+      'linkTarget', 'styleTab', 'linkView', 'linkStyle',
       'linkIcon', 'linkAlignment', 'textDecoration',
     ]);
     const field = (name) => fields.find((entry) => entry.name === name);
-    assert.equal(field('buttonType').value, 'default');
-    assert.deepEqual(field('buttonType').options.map((option) => option.value), ['default', 'newWindow', 'modal']);
+    assert.equal(field('linkTarget').value, 'default');
+    assert.deepEqual(field('linkTarget').options.map((option) => option.value), ['default', 'newWindow', 'modal']);
     assert.equal(field('linkView').value, 'button');
     assert.equal(field('linkStyle').value, 'primary');
     assert.equal(field('linkIcon').value, 'arrow-right');
@@ -40,13 +46,15 @@ describe('Proxy Button model', () => {
 describe('Proxy Button settings', () => {
   it('normalizes defaults and spreadsheet options', () => {
     assert.deepEqual(normalizeConfig({}), { config: { ...DEFAULTS }, warnings: [] });
-    assert.equal(normalizeConfig({ buttonType: 'New Window' }).config.buttonType, 'newWindow');
+    assert.equal(normalizeConfig({ linkTarget: 'New Window' }).config.linkTarget, 'newWindow');
     assert.equal(normalizeConfig({ linkView: 'Icon' }).config.linkView, 'icon');
     assert.equal(normalizeConfig({ textDecoration: 'Underline' }).config.textDecoration, 'underline');
   });
 
   it('maps spreadsheet row names', () => {
-    assert.equal(settingOf('Button Type'), 'buttonType');
+    assert.equal(settingOf('Button Type'), 'linkTarget');
+    assert.equal(settingOf('linkType'), 'linkTarget');
+    assert.equal(settingOf('linkTarget'), 'linkTarget');
     assert.equal(settingOf('Link View'), 'linkView');
     assert.equal(settingOf('Text Decoration'), 'textDecoration');
   });

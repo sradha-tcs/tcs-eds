@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Button is a key-value block (working tree on `feature/5-blocks`, after `7c738f1`)
+
+- Proxy Button inserts `core/franklin/components/block/v1/block` (block `proxy-button`, key-value), approved in `definitionBlocks` of `upstream-manifest.json`; `model-validator.js` checks the approval. With Adobe's button resource none of the TCS fields reached the page.
+- Button Type is stored as `linkTarget` (`buttonType` failed `xwalk/no-orphan-collapsible-fields`); `linkType` and `buttonType` are read as aliases. Added the Style tab.
+
 ## 2026-12-31: Proxy Button replaced CTA Button (working tree on `feature/5-blocks`)
 
 - Replaced `cta-button` with `proxy-button` in `blocks/tcs-proxy/`.

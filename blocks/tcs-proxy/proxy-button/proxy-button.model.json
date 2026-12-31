@@ -7,9 +7,17 @@
       "plugins": {
         "xwalk": {
           "page": {
-            "resourceType": "core/franklin/components/button/v1/button",
+            "resourceType": "core/franklin/components/block/v1/block",
             "template": {
-              "model": "proxy-button"
+              "name": "Proxy Button",
+              "model": "proxy-button",
+              "key-value": true,
+              "linkTarget": "default",
+              "linkView": "button",
+              "linkStyle": "primary",
+              "linkIcon": "arrow-right",
+              "linkAlignment": "left",
+              "textDecoration": "none"
             }
           }
         }
@@ -40,15 +48,29 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "buttonType",
+          "name": "linkTarget",
           "label": "Button Type",
-          "description": "Default: opens in the same window. New Window, or Modal: opens over the page.",
+          "description": "Default: opens in the same window. New Window, or Modal: opens over the page (a page of this site).",
           "value": "default",
           "options": [
-            { "name": "Default", "value": "default" },
-            { "name": "New Window", "value": "newWindow" },
-            { "name": "Modal", "value": "modal" }
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "New Window",
+              "value": "newWindow"
+            },
+            {
+              "name": "Modal",
+              "value": "modal"
+            }
           ]
+        },
+        {
+          "component": "tab",
+          "name": "styleTab",
+          "label": "Style"
         },
         {
           "component": "select",
@@ -58,9 +80,18 @@
           "description": "Button, an icon-only button (choose its Icon) or a text link.",
           "value": "button",
           "options": [
-            { "name": "Button", "value": "button" },
-            { "name": "Icon", "value": "icon" },
-            { "name": "Link", "value": "link" }
+            {
+              "name": "Button",
+              "value": "button"
+            },
+            {
+              "name": "Icon",
+              "value": "icon"
+            },
+            {
+              "name": "Link",
+              "value": "link"
+            }
           ]
         },
         {
@@ -70,11 +101,27 @@
           "label": "Style",
           "description": "The emphasis of the Button and Icon views.",
           "value": "primary",
-          "condition": { "!==": [{ "var": "linkView" }, "link"] },
+          "condition": {
+            "!==": [
+              {
+                "var": "linkView"
+              },
+              "link"
+            ]
+          },
           "options": [
-            { "name": "Primary", "value": "primary" },
-            { "name": "Secondary", "value": "secondary" },
-            { "name": "Tertiary", "value": "tertiary" }
+            {
+              "name": "Primary",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "name": "Tertiary",
+              "value": "tertiary"
+            }
           ]
         },
         {
@@ -84,12 +131,31 @@
           "label": "Icon",
           "description": "The icon of the Icon view; the Text becomes its accessible name.",
           "value": "arrow-right",
-          "condition": { "===": [{ "var": "linkView" }, "icon"] },
+          "condition": {
+            "===": [
+              {
+                "var": "linkView"
+              },
+              "icon"
+            ]
+          },
           "options": [
-            { "name": "Arrow right", "value": "arrow-right" },
-            { "name": "Chevron right", "value": "chevron-right" },
-            { "name": "Chevron down", "value": "chevron-down" },
-            { "name": "Search", "value": "search" }
+            {
+              "name": "Arrow right",
+              "value": "arrow-right"
+            },
+            {
+              "name": "Chevron right",
+              "value": "chevron-right"
+            },
+            {
+              "name": "Chevron down",
+              "value": "chevron-down"
+            },
+            {
+              "name": "Search",
+              "value": "search"
+            }
           ]
         },
         {
@@ -100,9 +166,18 @@
           "description": "Where the button sits in its section or column.",
           "value": "left",
           "options": [
-            { "name": "Left", "value": "left" },
-            { "name": "Center", "value": "center" },
-            { "name": "Right", "value": "right" }
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
           ]
         },
         {
@@ -110,11 +185,17 @@
           "valueType": "string",
           "name": "textDecoration",
           "label": "Text Decoration",
-          "description": "Default: no decoration override. Underline overrides it.",
+          "description": "The text decoration of the button. Default: none; Underline underlines the label.",
           "value": "none",
           "options": [
-            { "name": "Default", "value": "none" },
-            { "name": "Underline", "value": "underline" }
+            {
+              "name": "Default",
+              "value": "none"
+            },
+            {
+              "name": "Underline",
+              "value": "underline"
+            }
           ]
         },
         {

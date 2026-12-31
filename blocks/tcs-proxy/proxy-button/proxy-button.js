@@ -106,13 +106,13 @@ export default function decorate(block) {
     link.replaceChildren(label, icon);
   }
 
-  if (config.buttonType === 'newWindow') {
+  if (config.linkTarget === 'newWindow') {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.append(hiddenText(LABELS.newWindow));
   } else {
     link.removeAttribute('target');
-    if (config.buttonType === 'modal') {
+    if (config.linkTarget === 'modal') {
       if (opensInModal(link.href, window.location.origin)) openInModal(link);
       // eslint-disable-next-line no-console
       else console.warn('Proxy Button: Modal needs a page of this site; the link opens normally.');

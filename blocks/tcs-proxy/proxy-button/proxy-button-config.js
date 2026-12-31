@@ -6,7 +6,7 @@ export const ALIGNMENTS = ['left', 'center', 'right'];
 export const DECORATIONS = ['none', 'underline'];
 
 export const DEFAULTS = Object.freeze({
-  buttonType: 'default',
+  linkTarget: 'default',
   linkView: 'button',
   linkStyle: 'primary',
   linkIcon: 'arrow-right',
@@ -15,7 +15,7 @@ export const DEFAULTS = Object.freeze({
 });
 
 const OPTIONS = {
-  buttonType: TARGETS,
+  linkTarget: TARGETS,
   linkView: VIEWS,
   linkStyle: STYLES,
   linkIcon: ICONS,
@@ -27,8 +27,9 @@ const KEYS = {
   link: 'link',
   linktext: 'linkText',
   linktitle: 'linkTitle',
-  linktype: 'buttonType',
-  buttontype: 'buttonType',
+  linktarget: 'linkTarget',
+  linktype: 'linkTarget',
+  buttontype: 'linkTarget',
   linkview: 'linkView',
   buttonview: 'linkView',
   linkstyle: 'linkStyle',

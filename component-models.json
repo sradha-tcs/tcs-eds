@@ -140,9 +140,9 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "buttonType",
+        "name": "linkTarget",
         "label": "Button Type",
-        "description": "Default: opens in the same window. New Window, or Modal: opens over the page.",
+        "description": "Default: opens in the same window. New Window, or Modal: opens over the page (a page of this site).",
         "value": "default",
         "options": [
           {
@@ -158,6 +158,11 @@
             "value": "modal"
           }
         ]
+      },
+      {
+        "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
       },
       {
         "component": "select",
@@ -272,7 +277,7 @@
         "valueType": "string",
         "name": "textDecoration",
         "label": "Text Decoration",
-        "description": "Default: no decoration override. Underline overrides it.",
+        "description": "The text decoration of the button. Default: none; Underline underlines the label.",
         "value": "none",
         "options": [
           {

@@ -3,11 +3,10 @@
   "verifiedOn": "2026-12-27",
   "components": {
     "proxy-button": {
-      "purpose": "A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link.",
+      "purpose": "A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link. A key-value EDS block (`core/franklin/components/block/v1/block`, approved in `definitionBlocks` of the manifest) that replaces Adobe's Button in the add menu.",
       "accessibility": "Uses a real anchor, preserves its authored text and destination, keeps a visible focus ring, and gives icon-only views an accessible name. New-window and modal behaviour must retain keyboard operation.",
-      "limitations": "Modal links open only same-site pages. Legacy blank text-decoration values preserve the old Link-view default behaviour, while new authored values default to none.",
+      "limitations": "Modal links open only same-site pages. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified.",
       "related": [
-        "proxy-button",
         "modal"
       ],
       "example": "Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration.",
@@ -59,20 +58,6 @@
       "edgeFunctions": "none",
       "lifecycle": "eager: `decorateMain()` (default content); the first image of the first section is the LCP candidate (`waitForFirstImage`)",
       "decorators": "none: the server-rendered `<picture>` is used as is; `waitForFirstImage` sets `loading=eager` on the first section's first image"
-    },
-    "proxy-button": {
-      "purpose": "Link styled as a button (default, primary, secondary). Proxy of Adobe's Button default-content component.",
-      "accessibility": "Link text must describe the destination. Styles come from styles/global.css button rules (focus ring included).",
-      "limitations": "No TCS extensions yet. Button styling depends on decorateButtons() in scripts/scripts.js.",
-      "related": [
-        "proxy-text"
-      ],
-      "example": "Select a section > Add > TCS Proxy > Proxy Button; set Link, Text and Type.",
-      "classification": "static (class 1, `repository-boundaries.md`)",
-      "crawlability": "In the initial HTML: an authored `<a href>`; `decorateButtons` only adds classes and `p.button-wrapper`.",
-      "edgeFunctions": "none",
-      "lifecycle": "eager: `decorateMain()` → `decorateButtons()`; again on editor updates",
-      "decorators": "`decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent`"
     },
     "proxy-section": {
       "purpose": "Page section: groups content and sets its layout and theme (Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name).",

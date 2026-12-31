@@ -149,16 +149,18 @@ Adobe OOTB to TCS:
 | `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `core/franklin/components/text/v1/text`, no model |
 | `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
 | `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
-| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../button/v1/button`, `button` |
+| `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../block/v1/block` (approved block, `definitionBlocks`), `proxy-button`; Adobe's `button` model stays registered |
 | `section` (Section) | `proxy-section` (Proxy Section, TCS Proxy) | `.../section/v1/section`, `section`; new sections get Section Name "Proxy Section" |
 | page (`page-metadata`) | not insertable: page properties only | `.../page/v1/page` |
 
 Availability matrix (container: what the add menu offers):
 
 Proxy Button replaces the earlier CTA Button component and provides the TCS button,
-icon and text-link views. Adobe's `button` is a documented filter exclusion in
-`proxy-section/upstream-baseline.json`. Proxy Button stays registered, so existing buttons
-render and stay editable.
+icon and text-link views. It is a key-value block: Adobe's button resource renders only
+link, text, title and strong/em, so the manifest approves a block definition for it
+(`definitionBlocks`; the validator allows only the resource type and template to change).
+Adobe's `button` is a documented filter exclusion in `proxy-section/upstream-baseline.json`;
+its model stays registered, so existing default-content buttons render and stay editable.
 
 | Container (filter id) | Proxy Text | Proxy Title | Proxy Image | Proxy Button | Proxy Section | Fragment |
 |---|---|---|---|---|---|---|

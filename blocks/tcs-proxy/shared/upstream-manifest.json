@@ -15,7 +15,7 @@
   "governance": "blocks/tcs-proxy/shared/component-governance.json",
   "components": {
     "button": {
-      "role": "Default content component (AEM core/franklin/components/button/v1/button). Not an EDS block.",
+      "role": "Adobe Button (core/franklin/components/button/v1/button) proxy. Authors insert Proxy Button, an approved EDS block (definitionBlocks); the Adobe button model stays registered for existing default-content buttons.",
       "upstreamFile": "models/_button.json",
       "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
       "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
@@ -38,7 +38,8 @@
         "proxy-button": "Proxy Button"
       },
       "tcsExtensions": [
-        "buttonType",
+        "linkTarget",
+        "styleTab",
         "linkView",
         "linkStyle",
         "linkIcon",
@@ -53,16 +54,33 @@
       "definitionModels": {
         "proxy-button": "proxy-button"
       },
+      "definitionBlocks": {
+        "proxy-button": {
+          "reason": "Adobe's button resource renders only link, text, title and strong/em; the spreadsheet's Button Type, View, Style, Icon, Alignment and Text Decoration need a key-value block.",
+          "resourceType": "core/franklin/components/block/v1/block",
+          "template": {
+            "name": "Proxy Button",
+            "model": "proxy-button",
+            "key-value": true,
+            "linkTarget": "default",
+            "linkView": "button",
+            "linkStyle": "primary",
+            "linkIcon": "arrow-right",
+            "linkAlignment": "left",
+            "textDecoration": "none"
+          }
+        }
+      },
       "derivedModels": {
         "proxy-button": {
           "basedOn": "button",
           "reason": "TCS Proxy Button dialog for the spreadsheet fields. The Adobe button model stays unchanged for existing content.",
           "adobeFieldExclusions": {
-            "linkType": "Replaced by buttonType for the TCS Button Type behavior."
+            "linkType": "Replaced by linkTarget (Button Type): Adobe's linkType only wraps the link in strong/em."
           }
         }
       },
-      "rendering": "AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
+      "rendering": "Proxy Button: AEM renders a key-value block div.proxy-button; proxy-button.js builds p.button-wrapper > a. Existing default-content buttons: AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
     },
     "image": {
       "role": "Default content component (AEM core/franklin/components/image/v1/image). Not an EDS block.",

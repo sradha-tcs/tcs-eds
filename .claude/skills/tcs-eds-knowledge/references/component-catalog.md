@@ -22,17 +22,17 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 397edc5 2026-12-31 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 7c738f1 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | f7f7fe8 2026-12-31 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 397edc5 2026-12-31 (+ uncommitted changes) |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 7c738f1 2026-12-31 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 397edc5 2026-12-31 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -96,7 +96,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 7c738f1 2026-12-31 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -311,9 +311,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-proxy/proxy-button/`; model file `blocks/tcs-proxy/proxy-button/proxy-button.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Link styled as a button (default, primary, secondary). Proxy of Adobe's Button default-content component. |
-| 7 | Authoring properties | model `proxy-button` (tabs: Additional properties): `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `buttonType`, select, "Button Type", options `default` / `newWindow` / `modal`, default `"default"`; `linkView`, select, "View", options `button` / `icon` / `link`, default `"button"`; `linkStyle`, select, "Style", options `primary` / `secondary` / `tertiary`, default `"primary"`, conditional; `linkIcon`, select, "Icon", options `arrow-right` / `chevron-right` / `chevron-down` / `search`, default `"arrow-right"`, conditional; `linkAlignment`, select, "Alignment", options `left` / `center` / `right`, default `"left"`; `textDecoration`, select, "Text Decoration", options `none` / `underline`, default `"none"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
-| 8 | Default values | `buttonType` = `"default"`, `linkView` = `"button"`, `linkStyle` = `"primary"`, `linkIcon` = `"arrow-right"`, `linkAlignment` = `"left"`, `textDecoration` = `"none"` |
+| 6 | Business purpose | A single call-to-action shown as a primary, secondary or tertiary button, an icon-only button, or a text link. A key-value EDS block (`core/franklin/components/block/v1/block`, approved in `definitionBlocks` of the manifest) that replaces Adobe's Button in the add menu. |
+| 7 | Authoring properties | model `proxy-button` (tabs: Style, Additional properties): `link`, aem-content, "Link"; `linkText`, text, "Text"; `linkTitle`, text, "Title"; `linkTarget`, select, "Button Type", options `default` / `newWindow` / `modal`, default `"default"`; `linkView`, select, "View", options `button` / `icon` / `link`, default `"button"`; `linkStyle`, select, "Style", options `primary` / `secondary` / `tertiary`, default `"primary"`, conditional; `linkIcon`, select, "Icon", options `arrow-right` / `chevron-right` / `chevron-down` / `search`, default `"arrow-right"`, conditional; `linkAlignment`, select, "Alignment", options `left` / `center` / `right`, default `"left"`; `textDecoration`, select, "Text Decoration", options `none` / `underline`, default `"none"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `linkTarget` = `"default"`, `linkView` = `"button"`, `linkStyle` = `"primary"`, `linkIcon` = `"arrow-right"`, `linkAlignment` = `"left"`, `textDecoration` = `"none"`; template default Section Name `Proxy Button` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
@@ -322,16 +322,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | no media queries (fluid) |
-| 17 | Accessibility requirements | Link text must describe the destination. Styles come from styles/global.css button rules (focus ring included). (JS sets: `aria-haspopup`, `aria-hidden`) |
-| 18 | Crawlability | In the initial HTML: an authored `<a href>`; `decorateButtons` only adds classes and `p.button-wrapper`. |
+| 17 | Accessibility requirements | Uses a real anchor, preserves its authored text and destination, keeps a visible focus ring, and gives icon-only views an accessible name. New-window and modal behaviour must retain keyboard operation. (JS sets: `aria-haspopup`, `aria-hidden`) |
+| 18 | Crawlability | The authored link remains in the initial HTML; JavaScript only applies view/style classes and modal or new-window behaviour. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | No TCS extensions yet. Button styling depends on decorateButtons() in scripts/scripts.js. |
-| 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Button; set Link, Text and Type. |
-| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
-| 23 | Related components | `proxy-text` |
-| 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: `buttonType`, `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` |
-| 25 | Lifecycle stage | eager: `decorateMain()` → `decorateButtons()`; again on editor updates |
-| 26 | Decorator dependencies | `decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent` |
+| 20 | Known limitations | Modal links open only same-site pages. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified. |
+| 21 | Example usage | Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration. |
+| 22 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 23 | Related components | `modal` |
+| 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: `linkTarget`, `styleTab`, `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` |
+| 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock`; Proxy Button's own `decorate` |
 | 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `settingOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
@@ -426,7 +426,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 397edc5 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 7c738f1 2026-12-31 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
