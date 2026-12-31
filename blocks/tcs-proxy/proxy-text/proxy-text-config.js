@@ -47,6 +47,20 @@ export function normalizeConfig(values = {}) {
 }
 
 /**
+ * The setting a bare value stands for, for blocks rendered without key cells
+ * (one value per row, as Proxy Texts added before key-value was set): a
+ * true/false is Enable Text Animation, a width option is Maximum width.
+ * @param {string} value the row's only cell
+ * @returns {'textAnimation'|'maxTextContentWidth'|undefined}
+ */
+export function settingOfValue(value) {
+  const compact = loose(value);
+  if (['true', 'false'].includes(compact)) return 'textAnimation';
+  if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';
+  return undefined;
+}
+
+/**
  * Splits a text into words and the whitespace between them, keeping both, so
  * the text reads the same once the words are wrapped.
  * @param {string} text the text of one text node

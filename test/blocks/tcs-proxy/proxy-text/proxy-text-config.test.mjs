@@ -2,7 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, isSpace, normalizeConfig, splitWords, wordDelay,
+  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, isSpace, normalizeConfig, settingOfValue,
+  splitWords, wordDelay,
 } from '../../../../blocks/tcs-proxy/proxy-text/proxy-text-config.js';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
@@ -16,7 +17,10 @@ describe('Proxy Text model', () => {
     const { page } = model.definitions[0].plugins.xwalk;
     assert.equal(model.definitions[0].id, 'proxy-text');
     assert.equal(page.resourceType, 'core/franklin/components/block/v1/block');
-    assert.deepEqual(page.template, { name: 'Proxy Text', model: 'proxy-text', filter: 'proxy-text' });
+    // key-value: the script reads the settings by name (without it AEM renders bare values)
+    assert.deepEqual(page.template, {
+      name: 'Proxy Text', model: 'proxy-text', filter: 'proxy-text', 'key-value': true,
+    });
   });
 
   it('has the spreadsheet tabs and fields in order', () => {
@@ -58,6 +62,14 @@ describe('Proxy Text word animation', () => {
     assert.equal(normalizeConfig({ textAnimation: 'No' }).config.textAnimation, false);
     assert.equal(normalizeConfig({ maxTextContentWidth: 'Right Space (30%)' }).config.maxTextContentWidth, 'space-right-block-25');
   });
+  it('reads bare values of blocks rendered without key-value', () => {
+    assert.equal(settingOfValue('true'), 'textAnimation');
+    assert.equal(settingOfValue('false'), 'textAnimation');
+    assert.equal(settingOfValue('space-right-block-25'), 'maxTextContentWidth');
+    assert.equal(settingOfValue(''), undefined);
+    assert.equal(settingOfValue('Some text'), undefined);
+  });
+
   it('splits words and keeps the whitespace between them', () => {
     assert.deepEqual(splitWords('From client  partnerships'), ['From', ' ', 'client', '  ', 'partnerships']);
     assert.equal(splitWords(' a b ').join(''), ' a b ');

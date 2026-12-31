@@ -11,7 +11,8 @@
             "template": {
               "name": "Proxy Text",
               "model": "proxy-text",
-              "filter": "proxy-text"
+              "filter": "proxy-text",
+              "key-value": true
             }
           }
         }
@@ -55,7 +56,7 @@
           "valueType": "string",
           "name": "maxTextContentWidth",
           "label": "Maximum width",
-          "description": "Limits the line length from 641px; full width on smaller screens. Right Space: reserves 30% of the block width on the right.",
+          "description": "Limits the line length from 600px; full width on smaller screens. Right Space: reserves 30% of the block width on the right.",
           "value": "",
           "options": [
             {

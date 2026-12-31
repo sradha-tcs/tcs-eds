@@ -5,7 +5,7 @@
  */
 
 /* Maximum width: Right Space from 600px; full width on smaller screens */
-@media (width >= 40.0625rem) {
+@media (width >= 37.5rem) {
   .proxy-text.space-right-block-25 > div {
     max-inline-size: 70%;
   }

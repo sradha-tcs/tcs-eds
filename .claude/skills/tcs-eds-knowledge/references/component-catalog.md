@@ -33,7 +33,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | n/a (default content) | c8f271a 2026-12-31 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | n/a (default content) | 7974866 2026-12-31 (+ uncommitted changes) |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -453,18 +453,18 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-text/proxy-text.css`; global tokens: `--motion-duration-slow`, `--motion-easing-standard`; block-local custom properties: `--proxy-text-word-delay` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | media queries: `(width >= 40.0625rem)`, `(prefers-reduced-motion: reduce)` |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(prefers-reduced-motion: reduce)` |
 | 17 | Accessibility requirements | Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons). |
 | 18 | Crawlability | In the initial HTML: the authored rich text inside the block; the animation only wraps words in spans. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 641px and larger. The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
+| 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 7974866 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | `models/_text.json` (last changed upstream in `986b77f`); TCS extensions: `contentTab`, `text`, `styleTab`, `textAnimation`, `maxTextContentWidth` |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |
 | 26 | Decorator dependencies | `loadBlock` / `getBlockPath` (`BLOCK_PATHS`), `decorateIcons`, `decorateButtons`; Proxy Text's own `decorate` |
-| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `isSpace (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `splitWords (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `wordDelay (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `isSpace (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `settingOfValue (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `splitWords (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `wordDelay (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## proxy-title

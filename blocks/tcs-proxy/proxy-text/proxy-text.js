@@ -1,6 +1,6 @@
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  isSpace, normalizeConfig, splitWords, wordDelay,
+  isSpace, normalizeConfig, settingOfValue, splitWords, wordDelay,
 } from './proxy-text-config.js';
 
 /*
@@ -18,7 +18,9 @@ const normalizeKey = (key) => String(key || '').toLowerCase()
   .replace(/[^a-z0-9]/g, '');
 
 /**
- * Reads Proxy Text key-value rows and finds the rich-text content cell.
+ * Reads Proxy Text key-value rows and finds the rich-text content cell. Rows
+ * with a single cell (a block rendered without key-value: the rich text
+ * first, then one value per row) are read by their values.
  * @param {Element} block the Proxy Text block
  * @returns {{ values: Object, content: Element|null, textRow: Element|null }}
  */
@@ -26,8 +28,10 @@ function readBlock(block) {
   const values = {};
   let content = null;
   let textRow = null;
+  const single = [];
   [...block.children].forEach((row) => {
     const [keyCell, valueCell] = row.children;
+    if (keyCell && !valueCell) single.push(row);
     if (!keyCell || !valueCell) return;
     const key = normalizeKey(keyCell.textContent);
     if (key === 'text') {
@@ -38,6 +42,15 @@ function readBlock(block) {
     } else if (key === 'maxtextcontentwidth') {
       values.maxTextContentWidth = valueCell.textContent.trim();
     }
+  });
+  if (!content && single.length) {
+    textRow = single.shift();
+    content = textRow.firstElementChild;
+  }
+  single.forEach((row) => {
+    const value = row.textContent.trim();
+    const name = settingOfValue(value);
+    if (name && values[name] === undefined) values[name] = value;
   });
   if (!content) content = block.querySelector(':scope > div > div');
   return { values, content, textRow };
