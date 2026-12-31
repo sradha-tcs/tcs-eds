@@ -3186,17 +3186,21 @@
         "component": "select",
         "name": "backgroundColor",
         "label": "Background color",
-        "description": "The colour behind the collage.",
+        "description": "The colour behind the collage. Light: white, with dark text. Dark: TCS dark blue, with light text. Navy: a deeper navy, with light text.",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Dark",
+            "name": "Light",
             "value": ""
           },
           {
+            "name": "Dark",
+            "value": "bg-dark"
+          },
+          {
             "name": "Navy",
-            "value": "bg-navy"
+            "value": "bg-navy-color"
           }
         ]
       },

@@ -2,8 +2,17 @@
  * Image Composition (tcs-content/image-composition)
  * Mobile first; tablet from 37.5rem, desktop from 75rem.
  *
- * Phase 3 (static rendering): layer order and editor markers only. Sizes, photo
- * slots, colours, type and CTAs are added in Phases 4 to 6, motion in Phase 7.
+ * Layout [Figma: Careers / Local, Light 8635:12173, Dark 9170:46442; TCS Designs &
+ * Prototypes 1:3114, 163:30678]: a 1440 x 1024 frame with nine photo slots around a
+ * centred 600-wide text column. The frame scales with the block and is never
+ * narrower than --careers-collage-min-width (1024): below that it stays centred and
+ * its sides are cropped, so no breakpoint rules are needed for the collage.
+ *
+ * Photos never sit behind the text: slots above the text are pinned to the top of the
+ * block, slots below it to the bottom, and the text column keeps clear of both. Longer
+ * text makes the block taller and moves the two groups apart.
+ *
+ * Phases still to come: type and CTA styles (Phase 6), motion (Phase 7).
  *
  * Sections: 01 tokens, 02 base layout, 03 background and texture, 04 content and
  * type, 05 CTA layout, 06 photo slots, 07 colour treatments, 08 float and parallax,
@@ -12,30 +21,95 @@
 
 /* ============================================================== 01 tokens */
 
-/* Block-level tokens are added with the phases that need them. */
+/*
+ * Declared on the block (section 02), one rule per selector:
+ * --image-composition-frame: the Figma frame width.
+ * --image-composition-unit: one Figma px of the frame. Both use cqi, so they resolve
+ *   against the block (the size container) where the children use them.
+ * --image-composition-photo-clearance: clear space above and below the text. The
+ *   nearest photo edge in the centre column is 310 Figma px from the bottom (slot 9)
+ *   and 260 from the top (slot 5); the larger is used on both sides, so the text
+ *   stays centred as in Figma.
+ * --image-composition-texture-opacity: 6% per the requirements sheet (the Figma
+ *   texture fill is 3%).
+ */
 
 /* ========================================================== 02 base layout */
 
-/* The block is its own stacking context: backdrop, then photos, then content. */
+/*
+ * The block is its own stacking context and size container: backdrop, then photos,
+ * then content. Background: Surface/Panel and Text/Primary, resolved by the theme
+ * class the script sets (see section 03).
+ */
 .image-composition {
+  --image-composition-frame: max(100cqi, var(--careers-collage-min-width));
+  --image-composition-unit: calc(var(--image-composition-frame) / 1440);
+  --image-composition-photo-clearance: calc(var(--image-composition-unit) * 310 + var(--space-800));
+  --image-composition-texture-opacity: 6%;
+
   position: relative;
   isolation: isolate;
   overflow: clip;
+  container-type: inline-size;
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
 }
 
-.image-composition .image-composition-backdrop,
-.image-composition .image-composition-collage {
+.image-composition .image-composition-backdrop {
   position: absolute;
   inset: 0;
   z-index: var(--z-index-base);
 }
 
+/* The collage frame: full block height, frame width, centred (sides cropped). */
+.image-composition .image-composition-collage {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  z-index: var(--z-index-base);
+  inline-size: var(--image-composition-frame);
+  translate: -50% 0;
+}
+
+/*
+ * The content is the only element in the flow, so it sets the block height: at least
+ * the frame height when photos are placed, never zero otherwise (TB Padding).
+ * Clicks pass through its empty area to the photos; the text and CTAs take them.
+ */
 .image-composition .image-composition-content {
   position: relative;
   z-index: var(--z-index-raised);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-600);
+  padding: var(--padding-tb) var(--padding-lr);
+  text-align: center;
+  pointer-events: none;
+}
+
+.image-composition.has-photos .image-composition-content {
+  min-block-size: calc(var(--image-composition-unit) * 1024);
+  padding-block: var(--image-composition-photo-clearance);
+}
+
+.image-composition .image-composition-text,
+.image-composition .image-composition-ctas {
+  pointer-events: auto;
 }
 
 /* ============================================== 03 background and texture */
+
+/*
+ * Background color: Light and Dark paint Surface/Panel (section 02), which
+ * theme-light (white) or theme-dark (Blue 950) resolves. Navy [Figma: TCS Designs &
+ * Prototypes 163:30678] has its own background, with the theme-dark text and
+ * button roles.
+ */
+.image-composition.bg-navy-color {
+  background-color: var(--careers-navy-background);
+}
 
 .image-composition .image-composition-backdrop > * {
   position: absolute;
@@ -49,27 +123,180 @@
   object-fit: cover;
 }
 
+/*
+ * Over a background image, a scrim in the theme's own colour keeps the text readable
+ * (WCAG 1.4.3): 80% white under dark text, 80% dark grey under light text.
+ */
+.image-composition .image-composition-overlay {
+  background-color: var(--color-surface-image-overlay);
+}
+
+.image-composition .image-composition-texture {
+  opacity: var(--image-composition-texture-opacity);
+}
+
 /* ================================================== 04 content and type */
 
-/* Phase 6. */
+/* Text column [Figma: Content 600 wide; Introduction gap 20]. Type: Phase 6. */
+.image-composition .image-composition-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-500);
+  inline-size: 100%;
+  max-inline-size: var(--careers-content-max-width);
+}
+
+.image-composition .image-composition-text > * {
+  margin: 0;
+}
 
 /* ======================================================== 05 CTA layout */
 
-/* Phase 6. */
+/* CTA row [Figma: CTA row gap 16]. Button styles: Phase 6. */
+.image-composition .image-composition-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-400);
+}
+
+.image-composition .image-composition-ctas .button-wrapper {
+  margin: 0;
+}
 
 /* ======================================================= 06 photo slots */
+
+/*
+ * Each slot: x and width in Figma px of the 1440 frame, the photo's aspect ratio,
+ * its opacity, and its distance from the top (slots above the text) or from the
+ * bottom (slots below it) in Figma px. Negative distances crop the photo at the edge.
+ */
+.image-composition .image-composition-item[data-slot] {
+  position: absolute;
+  inset-inline-start: calc(var(--image-composition-slot-x) / 1440 * 100%);
+  inline-size: calc(var(--image-composition-slot-width) / 1440 * 100%);
+  aspect-ratio: var(--image-composition-slot-ratio);
+  opacity: var(--image-composition-slot-opacity, 1);
+}
+
+.image-composition .image-composition-item[data-slot='1'],
+.image-composition .image-composition-item[data-slot='2'],
+.image-composition .image-composition-item[data-slot='5'],
+.image-composition .image-composition-item[data-slot='7'] {
+  inset-block-start: calc(var(--image-composition-unit) * var(--image-composition-slot-top));
+}
+
+.image-composition .image-composition-item[data-slot='3'],
+.image-composition .image-composition-item[data-slot='4'],
+.image-composition .image-composition-item[data-slot='6'],
+.image-composition .image-composition-item[data-slot='8'],
+.image-composition .image-composition-item[data-slot='9'] {
+  inset-block-end: calc(var(--image-composition-unit) * var(--image-composition-slot-bottom));
+}
+
+/* Figma: Photo 01, 438 x 527 at 751, -320 */
+.image-composition .image-composition-item[data-slot='1'] {
+  --image-composition-slot-x: 751;
+  --image-composition-slot-width: 438;
+  --image-composition-slot-ratio: 438 / 527;
+  --image-composition-slot-top: -320;
+}
+
+/* Figma: Photo 02, 438 x 527 at 1334, -57, 70% */
+.image-composition .image-composition-item[data-slot='2'] {
+  --image-composition-slot-x: 1334;
+  --image-composition-slot-width: 438;
+  --image-composition-slot-ratio: 438 / 527;
+  --image-composition-slot-top: -57;
+  --image-composition-slot-opacity: 0.7;
+}
+
+/* Figma: Photo 03, 454 x 235 at -232, 624, 60% */
+.image-composition .image-composition-item[data-slot='3'] {
+  --image-composition-slot-x: -232;
+  --image-composition-slot-width: 454;
+  --image-composition-slot-ratio: 454 / 235;
+  --image-composition-slot-bottom: 165;
+  --image-composition-slot-opacity: 0.6;
+}
+
+/* Figma: Photo 04, 397 x 553 at 272, 748 */
+.image-composition .image-composition-item[data-slot='4'] {
+  --image-composition-slot-x: 272;
+  --image-composition-slot-width: 397;
+  --image-composition-slot-ratio: 397 / 553;
+  --image-composition-slot-bottom: -277;
+}
+
+/* Figma: Photo 05, 354 x 406 at 317, -146, 40% */
+.image-composition .image-composition-item[data-slot='5'] {
+  --image-composition-slot-x: 317;
+  --image-composition-slot-width: 354;
+  --image-composition-slot-ratio: 354 / 406;
+  --image-composition-slot-top: -146;
+  --image-composition-slot-opacity: 0.4;
+}
+
+/* Figma: Photo 06, 504 x 347 at 1268, 512, 50% */
+.image-composition .image-composition-item[data-slot='6'] {
+  --image-composition-slot-x: 1268;
+  --image-composition-slot-width: 504;
+  --image-composition-slot-ratio: 504 / 347;
+  --image-composition-slot-bottom: 165;
+  --image-composition-slot-opacity: 0.5;
+}
+
+/* Figma: Photo 07, 428 x 367 at -171, 145 */
+.image-composition .image-composition-item[data-slot='7'] {
+  --image-composition-slot-x: -171;
+  --image-composition-slot-width: 428;
+  --image-composition-slot-ratio: 428 / 367;
+  --image-composition-slot-top: 145;
+}
+
+/* Figma: Photo 08, 241 x 262 at 719, 820 */
+.image-composition .image-composition-item[data-slot='8'] {
+  --image-composition-slot-x: 719;
+  --image-composition-slot-width: 241;
+  --image-composition-slot-ratio: 241 / 262;
+  --image-composition-slot-bottom: -58;
+}
+
+/* Figma: Photo 09, 197.8 x 116.8 at 1008.2, 713.9 */
+.image-composition .image-composition-item[data-slot='9'] {
+  --image-composition-slot-x: 1008.2;
+  --image-composition-slot-width: 197.8;
+  --image-composition-slot-ratio: 197.8 / 116.8;
+  --image-composition-slot-bottom: 193.3;
+}
+
+/* The photo fills its slot; the backing shows while it loads [Figma: Radius/XL]. */
+.image-composition .image-composition-parallax,
+.image-composition .image-composition-float,
+.image-composition .image-composition-item picture {
+  display: block;
+  block-size: 100%;
+}
+
+.image-composition .image-composition-float {
+  overflow: clip;
+  border-radius: var(--radius-xl);
+  background-color: var(--careers-photo-backing);
+}
 
 .image-composition .image-composition-item img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  border-radius: var(--radius-xl);
 }
 
 /* ================================================= 07 colour treatments */
 
-/* Phase 5. */
+/* Black and white [Figma: photo fills at saturation -1]. */
+.image-composition .image-composition-item.is-black-white img {
+  filter: grayscale(1);
+}
 
 /* ================================================ 08 float and parallax */
 
@@ -77,11 +304,11 @@
 
 /* ============================================================ 09 tablet */
 
-/* Phase 4. */
+/* None: the collage frame scales (see the header). */
 
 /* =========================================================== 10 desktop */
 
-/* Phase 4. */
+/* None: the collage frame scales (see the header). */
 
 /* ==================================================== 11 reduced motion */
 
@@ -94,10 +321,24 @@
   opacity: 0.5;
 }
 
-/* Items that cannot be shown on the page stay visible to the author. */
-.image-composition .image-composition-item.is-unplaced {
+/* Items that cannot be shown on the page: a list below the content, above the photos. */
+.image-composition .image-composition-unplaced {
   position: relative;
+  z-index: var(--z-index-raised);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-400);
+  padding: 0 var(--padding-lr) var(--padding-tb);
+}
+
+.image-composition .image-composition-item.is-unplaced {
   padding: var(--space-400);
   border: var(--border-width-100) dashed var(--color-border-strong);
   border-radius: var(--radius-xl);
+  background-color: var(--color-surface-panel);
+}
+
+.image-composition .image-composition-note {
+  margin: 0;
 }

@@ -21,7 +21,8 @@ export const CTA_SHAPES = ['', 'button-rectangle'];
 
 export const TITLE_WEIGHTS = ['', 'title-regular', 'title-semibold'];
 export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
-export const BACKGROUND_COLORS = ['', 'bg-navy'];
+/** Background color: '' is Light (the model default); the others are dark backgrounds. */
+export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-navy-color'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 export const IMAGE_COLOURS = ['', 'images-normal', 'images-black-white'];
 export const IMAGE_TREATMENTS = ['black-white', 'normal'];
@@ -91,17 +92,75 @@ export function toBoolean(value, fallback) {
   return fallback;
 }
 
+/** Link protocols a CTA may use; relative links resolve to the base below (https:). */
+const SAFE_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
+
+/**
+ * Base for resolving relative links. Only the protocol of the result is used, so any
+ * https origin works; a fixed one keeps the function pure (no window, Node can test it).
+ */
+const RESOLVE_BASE = 'https://example.invalid/';
+
 /**
  * True for a link a CTA may use: relative, a fragment or query, or an http(s),
  * mailto or tel URL. Rejects other schemes such as javascript: and data:.
+ * The link is parsed as the browser parses it (the URL parser drops tabs and line
+ * breaks and trims leading control characters), so "java\nscript:" can't slip through.
  * @param {string} href
  * @returns {boolean}
  */
 export function isSafeHref(href) {
   const value = String(href ?? '').trim();
   if (!value) return false;
-  const scheme = value.match(/^([a-z][a-z0-9+.-]*):/i);
-  return !scheme || ['http', 'https', 'mailto', 'tel'].includes(scheme[1].toLowerCase());
+  try {
+    return SAFE_PROTOCOLS.includes(new URL(value, RESOLVE_BASE).protocol);
+  } catch {
+    return false;
+  }
+}
+
+/** File types a linked image may have. */
+const IMAGE_EXTENSION = /\.(avif|gif|jpe?g|png|svg|webp)$/i;
+
+/** Path parts of AEM Assets and Dynamic Media delivery URLs, which may have no extension. */
+const ASSET_PATHS = ['/content/dam/', '/adobe/assets/', '/is/image/'];
+
+/**
+ * Parses an image address as the browser does, or returns null when it can't be read.
+ * @param {string} src
+ * @returns {URL|null}
+ */
+function parseImageUrl(src) {
+  const value = String(src ?? '').trim();
+  if (!value) return null;
+  try {
+    return new URL(value, RESOLVE_BASE);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True for an <img> src the block can show: any address the browser can read.
+ * @param {string} src
+ * @returns {boolean}
+ */
+export function isUsableImageSrc(src) {
+  return parseImageUrl(src) !== null;
+}
+
+/**
+ * True for a link that delivers an image: an http(s) URL to an image file, or to an
+ * AEM Assets or Dynamic Media asset (DAM path, Dynamic Media with OpenAPI, Scene7).
+ * A link to a page is not an image, so an item made of one counts as missing its image.
+ * @param {string} href
+ * @returns {boolean}
+ */
+export function isImageHref(href) {
+  const url = parseImageUrl(href);
+  if (!url || !['http:', 'https:'].includes(url.protocol)) return false;
+  const path = url.pathname;
+  return IMAGE_EXTENSION.test(path) || ASSET_PATHS.some((part) => path.includes(part));
 }
 
 /**
@@ -189,19 +248,32 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
 }
 
 /**
- * The classes the settings add to the block. Both backgrounds are dark, so the block
- * always takes the global dark theme roles (theme-dark): light text and focus ring.
+ * The global theme of a Background color: Light takes the light colour roles
+ * (theme-light), Dark and Navy the dark ones (theme-dark: light text, buttons and
+ * focus ring). Set on the block itself, so it doesn't follow its section's Style Mode.
+ * @param {string} backgroundColor From normalizeConfig
+ * @returns {'theme-light'|'theme-dark'}
+ */
+export function themeOf(backgroundColor) {
+  return backgroundColor ? 'theme-dark' : 'theme-light';
+}
+
+/**
+ * The classes the settings and the authored images add to the block.
+ * has-photos: at least one collage image is placed, so the block keeps the collage
+ * height even without text.
  * @param {object} config From normalizeConfig
- * @param {{hasBackgroundImage?: boolean}} [context]
+ * @param {{hasBackgroundImage?: boolean, hasPhotos?: boolean}} [context]
  * @returns {string[]}
  */
-export function blockClassesOf(config, { hasBackgroundImage = false } = {}) {
+export function blockClassesOf(config, { hasBackgroundImage = false, hasPhotos = false } = {}) {
   return [
-    'theme-dark',
+    themeOf(config.backgroundColor),
     config.backgroundColor,
     config.imageAnimation,
     config.imageColour,
     hasBackgroundImage ? 'has-background-image' : '',
+    hasPhotos ? 'has-photos' : '',
   ].filter(Boolean);
 }
 

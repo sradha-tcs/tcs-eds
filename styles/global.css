@@ -114,6 +114,7 @@
   --autonomy-canvas-background: rgb(255 255 255 / 80%); /* Figma: Surface/Autonomy canvas; no primitive alias in Figma */
   --autonomy-outline-color: var(--color-grey-600); /* Figma: Border/Autonomy outline */
   --careers-photo-backing: var(--color-black); /* Figma: Surface/Careers photo backing */
+  --careers-navy-background: #011627; /* [extension] Navy Careers background, Figma "TCS Designs & Prototypes" 163:30678; no Design System V2 variable; same in both themes */
   --prompt-bar-close-icon-color: var(--color-white); /* Figma: Prompt bar/Close icon */
   --prompt-bar-microphone-icon-color: var(--color-grey-600); /* Figma: Prompt bar/Microphone icon */
 

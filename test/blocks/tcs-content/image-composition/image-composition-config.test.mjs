@@ -13,13 +13,22 @@ import {
   hasCta,
   headingLevel,
   isConfigKey,
+  isImageHref,
   isSafeHref,
+  isUsableImageSrc,
   normalizeConfig,
   normalizeCta,
   normalizeKey,
   pick,
   toBoolean,
 } from '../../../../blocks/tcs-content/image-composition/image-composition-config.js';
+
+/*
+ * Unsafe link samples, assembled at run time: ESLint's no-script-url rule flags a
+ * "javascript:" string literal even when it is only test data.
+ */
+const SCRIPT_HREF = `${['java', 'script'].join('')}:alert(1)`;
+const SCRIPT_HREF_MIXED_CASE = `${['Java', 'Script'].join('')}:void(0)`;
 
 describe('normalizeKey / isConfigKey', () => {
   it('lower-cases and keeps letters and digits only', () => {
@@ -59,8 +68,60 @@ describe('isSafeHref', () => {
   });
 
   it('rejects empty and script or data links', () => {
-    ['', '  ', 'javascript:alert(1)', 'JavaScript:void(0)', 'data:text/html,x', 'vbscript:x']
+    ['', '  ', SCRIPT_HREF, SCRIPT_HREF_MIXED_CASE, 'data:text/html,x', 'vbscript:x']
       .forEach((href) => assert.equal(isSafeHref(href), false, href));
+  });
+
+  it('rejects script links hidden by characters the browser removes', () => {
+    // the URL parser drops tabs and line breaks and trims leading control characters
+    ['java\nscript:alert(1)', 'java\tscript:alert(1)', 'jav\r\nascript:alert(1)',
+      `\u0001${SCRIPT_HREF}`, ` \u0000${SCRIPT_HREF}`]
+      .forEach((href) => assert.equal(isSafeHref(href), false, JSON.stringify(href)));
+  });
+
+  it('rejects links that are not valid URLs', () => {
+    assert.equal(isSafeHref('http://[bad'), false);
+  });
+});
+
+describe('isImageHref', () => {
+  it('accepts links to image files and to AEM Assets or Dynamic Media assets', () => {
+    [
+      '/content/dam/tcs/careers/team.jpg',
+      '/content/dam/tcs/careers/team',
+      'https://example.com/media/photo.WEBP',
+      'https://example.com/media/photo.png?width=750',
+      'https://delivery-p1-e2.adobeaemcloud.com/adobe/assets/urn:aaid:aem:1234/as/team.avif',
+      'https://delivery-p1-e2.adobeaemcloud.com/adobe/assets/urn:aaid:aem:1234',
+      'https://s7d1.scene7.com/is/image/TCS/team',
+    ].forEach((href) => assert.equal(isImageHref(href), true, href));
+  });
+
+  it('rejects links to pages and links that are not readable or not http(s)', () => {
+    [
+      '/careers',
+      'https://example.com/about-us',
+      'https://example.com/report.pdf',
+      '',
+      undefined,
+      'http://[bad.jpg',
+      'mailto:jobs@example.com',
+      `${SCRIPT_HREF}.jpg`,
+    ].forEach((href) => assert.equal(isImageHref(href), false, String(href)));
+  });
+});
+
+describe('isUsableImageSrc', () => {
+  it('accepts any image address the browser can read', () => {
+    ['/media_1.jpeg?width=750', 'https://example.com/a.jpg', 'data:image/svg+xml,%3Csvg%3E'].forEach((src) => {
+      assert.equal(isUsableImageSrc(src), true, src);
+    });
+  });
+
+  it('rejects empty and unreadable addresses, so the block is never broken by one', () => {
+    ['', '   ', undefined, 'http://[bad', 'https://exa mple.com/a.jpg'].forEach((src) => {
+      assert.equal(isUsableImageSrc(src), false, String(src));
+    });
   });
 });
 
@@ -121,7 +182,7 @@ describe('normalizeCta / hasCta / ctaClassesOf', () => {
     assert.equal(hasCta({ href: '/a', text: 'Go' }), true);
     assert.equal(hasCta({ href: '', text: 'Go' }), false);
     assert.equal(hasCta({ href: '/a', text: '' }), false);
-    assert.equal(hasCta({ href: 'javascript:alert(1)', text: 'Go' }), false);
+    assert.equal(hasCta({ href: SCRIPT_HREF, text: 'Go' }), false);
   });
 });
 
@@ -136,7 +197,7 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.imageColour, '');
     assert.equal(config.primaryCta.variant, 'primary');
     assert.equal(config.secondaryCta.variant, 'secondary');
-    assert.deepEqual(blockClassesOf(config), ['theme-dark']);
+    assert.deepEqual(blockClassesOf(config), ['theme-light']);
   });
 
   it('reads authored values', () => {
@@ -147,7 +208,7 @@ describe('normalizeConfig / blockClassesOf', () => {
       showdescription: 'false',
       titleweight: 'title-semibold',
       descriptionsize: 'title-18',
-      backgroundcolor: 'bg-navy',
+      backgroundcolor: 'bg-navy-color',
       imageanimation: 'images-zigzag-parallax',
       imagecolour: 'images-black-white',
     }, { cellHeading: 'H1' });
@@ -159,7 +220,25 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.descriptionSize, 'title-18');
     assert.deepEqual(
       blockClassesOf(config, { hasBackgroundImage: true }),
-      ['theme-dark', 'bg-navy', 'images-zigzag-parallax', 'images-black-white', 'has-background-image'],
+      ['theme-dark', 'bg-navy-color', 'images-zigzag-parallax', 'images-black-white', 'has-background-image'],
+    );
+  });
+
+  it('gives Light the light theme and Dark and Navy the dark theme', () => {
+    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-light']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark' })), ['theme-dark', 'bg-dark']);
+    assert.deepEqual(
+      blockClassesOf(normalizeConfig({ backgroundcolor: 'BG-NAVY-COLOR' })),
+      ['theme-dark', 'bg-navy-color'],
+    );
+  });
+
+  it('marks a block with placed photos, so it keeps the collage height', () => {
+    const config = normalizeConfig({});
+    assert.deepEqual(blockClassesOf(config, { hasPhotos: true }), ['theme-light', 'has-photos']);
+    assert.deepEqual(
+      blockClassesOf(config, { hasBackgroundImage: true, hasPhotos: true }),
+      ['theme-light', 'has-background-image', 'has-photos'],
     );
   });
 
@@ -167,6 +246,8 @@ describe('normalizeConfig / blockClassesOf', () => {
     const config = normalizeConfig({ backgroundcolor: 'bg-green', imageanimation: 'spin' });
     assert.equal(config.backgroundColor, '');
     assert.equal(config.imageAnimation, '');
+    // the earlier Navy value is no longer offered: Light
+    assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
   });
 });
 
