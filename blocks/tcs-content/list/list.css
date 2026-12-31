@@ -1,0 +1,4 @@
+/*
+ * List block: no styles yet. The file must exist because the block loader
+ * requests it (loadCSS rejects on a 404). Card layouts come in a later step.
+ */

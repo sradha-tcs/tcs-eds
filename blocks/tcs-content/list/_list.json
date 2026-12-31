@@ -1824,7 +1824,7 @@
         },
         {
           "component": "select",
-          "name": "animationType",
+          "name": "classes_animation",
           "label": "Animation Type",
           "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
           "valueType": "string",
