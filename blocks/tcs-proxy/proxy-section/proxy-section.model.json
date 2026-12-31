@@ -29,19 +29,37 @@
         },
         {
           "component": "select",
-          "name": "contentWidth",
-          "label": "Content Width",
-          "description": "Fixed Width centres the content at up to 1440px. Full Width uses the whole screen width.",
+          "name": "sectionWidth",
+          "label": "Width Type",
+          "description": "Full Width uses the whole screen width. Fixed Width centres the content at up to 1440px.",
           "valueType": "string",
-          "value": "fixed-width",
+          "value": "full-width",
           "options": [
-            {
-              "name": "Fixed Width",
-              "value": "fixed-width"
-            },
             {
               "name": "Full Width",
               "value": "full-width"
+            },
+            {
+              "name": "Fixed Width",
+              "value": "fixed-width"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "textWidth",
+          "label": "Text width",
+          "description": "From desktop width (1200px), With Right Space keeps the section's text, headings and buttons in the left half of the row. Blocks keep their own width.",
+          "valueType": "string",
+          "value": "text-width-default",
+          "options": [
+            {
+              "name": "Full Width",
+              "value": "text-width-default"
+            },
+            {
+              "name": "With Right Space",
+              "value": "text-width-right-space"
             }
           ]
         },
@@ -137,8 +155,8 @@
         {
           "component": "text",
           "name": "backgroundImageDescription",
-          "label": "Background Image Alt Text",
-          "description": "Describe the image only if it adds information. Leave empty for a decorative image, so screen readers skip it.",
+          "label": "Image alt text",
+          "description": "Describe the image for screen readers. Leave empty if the image is decorative.",
           "valueType": "string",
           "condition": {
             "!!": [
@@ -203,12 +221,12 @@
         {
           "component": "text",
           "name": "id",
-          "label": "Anchor Name",
-          "description": "Unique name for links to this section, e.g. our-services; link to it with #our-services. Lowercase letters, numbers and hyphens.",
+          "label": "Anchor name",
+          "description": "Lets links jump to this section, e.g. overview; link to it with #overview (lowercase, no spaces).",
           "valueType": "string",
           "validation": {
-            "regExp": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-            "customErrorMsg": "Start with a letter and use only lowercase letters, numbers and single hyphens, e.g. our-services."
+            "regExp": "^#?[a-z0-9][a-z0-9-]*$",
+            "customErrorMsg": "Lower-case letters, digits and hyphens, e.g. our-offices."
           }
         }
       ]

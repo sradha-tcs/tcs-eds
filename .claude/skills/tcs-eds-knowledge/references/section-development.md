@@ -16,7 +16,8 @@ validator both import. Verified 2026-12-27 at `635bf3c`.
 | `upstream-baseline.json` | Adobe ref and `filterExclusions` (hero, cards, columns) |
 
 ```
-section-metadata rows ─► aem.js decorateSections ─► data-contentwidth, data-stylemode, data-backgroundcolorlight,
+section-metadata rows ─► aem.js decorateSections ─► data-sectionwidth (or data-contentwidth, saved before 2026-12-31),
+                                                     data-textwidth, data-stylemode, data-backgroundcolorlight,
                                                      data-backgroundcolordark, data-roundededge, data-backgroundimage,
                                                      data-backgroundimagedescription, data-backgroundoverlay,
                                                      data-backgroundposition, (id on published pages / data-id in editor)
@@ -27,7 +28,8 @@ section-metadata rows ─► aem.js decorateSections ─► data-contentwidth, d
 
 | Feature | Field (default) | Result | Rule |
 |---|---|---|---|
-| Full / Fixed Width | `contentWidth` (`fixed-width`) | `.fixed-width` / `.full-width` on every section (the default applies even when nothing was saved) | `global.css` section 7: `main > .section > div { width: 100%; max-width: var(--layout-fixed-max-width) /* 90rem = 1440px */; margin-inline: auto; padding-inline: var(--layout-gutter) }`; `.full-width > div { max-width: none; padding-inline: 0 }`, default content keeps the gutter |
+| Width Type: Full / Fixed Width | `sectionWidth` (`full-width`); sections saved earlier store `contentWidth`, still read (`readValue()`) | `.full-width` / `.fixed-width` on every section (the default applies even when nothing was saved; it was Fixed Width before 2026-12-31) | `global.css` section 7: `main > .section > div { width: 100%; max-width: var(--layout-fixed-max-width) /* 90rem = 1440px */; margin-inline: auto; padding-inline: var(--layout-gutter) }`; `.full-width > div { max-width: none; padding-inline: 0 }`, default content keeps the gutter |
+| Text width | `textWidth` (`text-width-default`; `text-width-right-space`) | `.text-width-right-space` (the default adds no class) | `proxy-section.css`: from 75rem, `.default-content-wrapper > *` takes `max-inline-size: 50%`; blocks keep their width; no effect in a Columns Container |
 | Light / Dark Mode | `styleMode` (`light`) | `.theme-light` / `.theme-dark`, **only if** Style Mode or a Background Color was saved; otherwise no theme class, so the section inherits (a fragment inside a dark section stays dark) | role tokens redeclared per theme in `global.css` |
 | Background Color | `backgroundColorLight` (`light-panel`; `none`, `light-canvas`) shown in Light Mode; `backgroundColorDark` (`dark-canvas`; `dark-panel`) shown in Dark Mode | `.bg-<value>` | colours are roles: panel = `--color-surface-panel`, canvas = `--color-surface-canvas`, none = transparent. A value from the other mode or an unknown value falls back to that mode's default, with a console warning. |
 | Rounded Edge | `roundedEdge` (`false`) | `.rounded-edge` (`--section-border-radius` = `--radius-xl` 1.5rem [placeholder]); Fixed Width panels are capped at 1440px and centred | |
@@ -35,7 +37,7 @@ section-metadata rows ─► aem.js decorateSections ─► data-contentwidth, d
 | Image Alt Text | `backgroundImageDescription` (shown when an image is set) | empty: decorative CSS background, layer `aria-hidden="true"`. Filled: `<picture>` with that alt text | |
 | Image Overlay | `backgroundOverlay` (`true`) | `::after` scrim `--color-surface-image-overlay`; off adds `.no-background-overlay` | |
 | Image Focal Point | `backgroundPosition` (`center`; top, bottom, left, right) | `--section-background-position` | |
-| Anchor Name | `id` (regExp `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`) | section `id`, normalised by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
+| Anchor name | `id` (regExp `^#?[a-z0-9][a-z0-9-]*$`) | section `id`, kept as typed without the optional `#` by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
 
 Sections with a visible background (dark, light-canvas, image) become bands: margins 0,
 padding `--section-spacing`.

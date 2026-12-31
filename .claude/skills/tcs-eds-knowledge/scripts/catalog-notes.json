@@ -60,7 +60,7 @@
       "decorators": "`decorateButtons` (`scripts/scripts.js`): `p.button-wrapper > a.button.primary/secondary/accent`"
     },
     "proxy-section": {
-      "purpose": "Page section: groups content and sets its layout and theme (Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name).",
+      "purpose": "Page section: groups content and sets its layout and theme (Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name).",
       "accessibility": "Decorative background images are aria-hidden CSS backgrounds; filling the alt text renders a `<picture>` with that alt. Anchor ids are normalised and unique. Light Mode None keeps light text colours, so use it on light page backgrounds only.",
       "limitations": "Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11).",
       "related": [

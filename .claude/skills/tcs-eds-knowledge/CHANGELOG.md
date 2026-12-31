@@ -2,6 +2,23 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Section requirements, first part (verified on branch `feature/section` from `tcs-eds` `219eb7b`)
+
+- **Width Type:** `contentWidth` renamed to `sectionWidth`, default Full Width (was Fixed
+  Width). `resolveSectionConfig()` still reads `contentWidth` through the new
+  `readValue()`, so existing sections render as before. Fixed Width behaviour unchanged.
+- **Text width** (new, `textWidth`): With Right Space keeps default content in the left
+  half of the row from 75rem (`proxy-section.css`); blocks keep their width.
+- **Anchor name:** rule `^#?[a-z0-9][a-z0-9-]*$`; `toAnchorId()` keeps a valid name as
+  typed without its `#`. The property stays `id` (the id is in the initial HTML).
+- **Image alt text:** label and description only; the property stays
+  `backgroundImageDescription` (an `Alt` suffix would collapse into `backgroundImage`).
+- **Not done (decision pending):** the single Style field (colours not defined), Fixed
+  Width fix, renames of `name` / `id`. Columns Container now fails `xwalk/max-cells`
+  (18 of 17) because it reuses every Proxy Section field; left as it is on request.
+- First unit tests for `section-config.js`. `section-development.md`, `universal-editor.md`,
+  `accessibility.md`, onboarding, catalog and function notes updated.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

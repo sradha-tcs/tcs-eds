@@ -217,7 +217,8 @@
         }
       },
       "tcsExtensions": [
-        "contentWidth",
+        "sectionWidth",
+        "textWidth",
         "styleMode",
         "backgroundColorLight",
         "backgroundColorDark",

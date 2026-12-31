@@ -67,7 +67,7 @@ scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 
 | Need | Control | Example in repo |
 |---|---|---|
-| Dropdown | `select` + `options[{name,value}]` + `value` default | `contentWidth`, `styleMode`, `backgroundPosition` (proxy-section) |
+| Dropdown | `select` + `options[{name,value}]` + `value` default | `sectionWidth`, `textWidth`, `styleMode`, `backgroundPosition` (proxy-section) |
 | Toggle | `boolean`, default `true`/`false` | `roundedEdge`, `backgroundOverlay`, `classes_hide-block` |
 | Image picker | `reference` (`multi: false`) + `<name>Alt`/description text | `backgroundImage` + `backgroundImageDescription`; Adobe `image` + `imageAlt` |
 | Page/link picker | `aem-content` | fragment `reference`, button `link` |
@@ -75,7 +75,7 @@ scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 | Multi choice | `multiselect` | Adobe section `style` |
 | Tabs | `tab` (field with `component: "tab"`) | fragment: Content, Additional properties |
 | Default | `value` (must be one of the options). Validated only in the proxy models (`model-validator.js`). In a block `_<name>.json` an invalid default passes both `npm run build:json` and `npm run lint` (validation scenario 4), so check it in review | every TCS select |
-| Validation | `validation.regExp` + `customErrorMsg` | `id` (Anchor Name) `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` |
+| Validation | `validation.regExp` + `customErrorMsg` | `id` (Anchor name) `^#?[a-z0-9][a-z0-9-]*$` |
 | Show/hide | `condition` (JsonLogic over other fields; validated) | `backgroundColorLight` shown when `styleMode !== "dark"` |
 
 **Dependent dropdowns:** Universal Editor can't change one dropdown's options from

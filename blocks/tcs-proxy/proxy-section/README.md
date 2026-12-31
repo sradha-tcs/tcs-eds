@@ -12,7 +12,7 @@ at build time, and the decoration runs after the OOTB decoration at runtime.
 | File | Purpose |
 |---|---|
 | `proxy-section.model.json` | `proxy-section` definition (OOTB definition by reference, TCS id), the TCS model extension (OOTB fields by reference, then the TCS fields) and the effective section filter. |
-| `section-config.js` | Approved values: Content Width, Style Mode → theme class, Background Color per mode → Figma colour role, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
+| `section-config.js` | Approved values: Width Type, Text width, Style Mode → theme class, Background Color per mode → Figma colour role, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
 | `proxy-section.js` | Runtime proxy: maps the properties to classes and adds the background image layer and the anchor id. |
 | `proxy-section.css` | Presentation of the TCS properties. Uses only tokens from `styles/global.css`. |
 | `upstream-baseline.json` | The Adobe revision this proxy is built on, plus the documented filter exclusions. |
@@ -115,16 +115,17 @@ that lazy-loads a decorative background image.
 
 | Field | Label | Data attribute | Result |
 |---|---|---|---|
-| `contentWidth` | Content Width | `data-contentwidth` | `.fixed-width` (default) / `.full-width`; layout in global.css |
+| `sectionWidth` | Width Type | `data-sectionwidth`, else `data-contentwidth` (saved before the rename) | `.full-width` (default) / `.fixed-width`; layout in global.css |
+| `textWidth` | Text width | `data-textwidth` | `.text-width-right-space`: from 75rem the default content takes the left half of the row; blocks keep their width. Default `text-width-default` adds no class. |
 | `styleMode` | Style Mode | `data-stylemode` | `.theme-light` / `.theme-dark`; token sets in global.css |
 | `backgroundColorLight` | Background Color, shown for Light Mode | `data-backgroundcolorlight` | `.bg-none` (transparent) / `.bg-light-panel` (default) / `.bg-light-canvas` |
 | `backgroundColorDark` | Background Color, shown for Dark Mode | `data-backgroundcolordark` | `.bg-dark-canvas` (default) / `.bg-dark-panel` |
 | `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
 | `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
-| `backgroundImageDescription` | Background Image Alt Text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
+| `backgroundImageDescription` | Image alt text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
 | `backgroundOverlay` | Image Overlay (default on) | `data-backgroundoverlay` | `.no-background-overlay` when off |
 | `backgroundPosition` | Image Focal Point | `data-backgroundposition` | `--section-background-position` |
-| `id` | Anchor Name | `id` (published) / `data-id` (editor) | Section `id`: normalised, unique, `scroll-margin-top` |
+| `id` | Anchor name | `id` (published) / `data-id` (editor) | Section `id`: rule `^#?[a-z0-9][a-z0-9-]*$`, kept as typed without the optional `#`, unique, `scroll-margin-top` |
 
 Notes:
 
@@ -143,7 +144,16 @@ Notes:
   a fragment) shows. Light text colours still apply, so use it on light backgrounds.
   Dark Mode has no None: dark text needs its dark background. A saved `none` in Dark
   Mode falls back to Dark blue with a console warning.
-- **Anchor Name:** the field is named `id` because the EDS delivery pipeline
+- **Width Type (renamed from Content Width, 2026-12-31):** the property is now
+  `sectionWidth` and the default is Full Width. Sections saved earlier keep their
+  `contentWidth` value, which `resolveSectionConfig()` still reads (`readValue()`),
+  so they render as before. Their dialog shows Full Width until an author saves a
+  value. A section with no width saved at all is now Full Width (was Fixed Width).
+- **Text width:** only default content (`.default-content-wrapper`) narrows; it has
+  no effect in a Columns Container, whose content is inside its block.
+- **Image alt text:** the property keeps the name `backgroundImageDescription`. A name
+  ending in `Alt` is collapsed into `backgroundImage` by the Universal Editor rules.
+- **Anchor name:** the field is named `id` because the EDS delivery pipeline
   turns a section-metadata `id` into the section id on published pages.
 
 ### Colour roles (Figma TCS Design System V2, "Color roles")
@@ -213,6 +223,8 @@ the next build, and the validation confirms they're present.
 - Light and Dark, each Background Color, with Fixed Width and Full Width.
 - Rounded Edge on and off, with and without a background image.
 - Background image, decorative and meaningful, with the overlay on and off, and each focal point.
-- Anchor Name: direct URL, in-page link, keyboard (Tab after following the link), a duplicate, and invalid input.
+- Width Type: a section saved with `contentWidth` (old), one saved with `sectionWidth`, and one with neither (Full Width).
+- Text width With Right Space below and above 75rem, with default content and a block in the section.
+- Anchor name: direct URL, in-page link, keyboard (Tab after following the link), a leading `#` or digit, a duplicate, and invalid input.
 - A section with no TCS properties, and the OOTB Highlight style.
 - At 375, 768, 1024, 1440, 1920 and 2560px, plus 200% zoom.

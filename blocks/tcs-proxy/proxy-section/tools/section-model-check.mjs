@@ -148,8 +148,15 @@ async function validate() {
   // 4. model <-> section-config.js
   const field = (name) => tcsFields.find((f) => f.name === name) || {};
   const optionValues = (name) => (field(name).options || []).map((o) => o.value);
-  check(same(optionValues('contentWidth'), config.CONTENT_WIDTHS), 'Content Width options match section-config.js');
-  check(field('contentWidth').value === config.SECTION_DEFAULTS.contentWidth, 'Content Width default matches');
+  check(same(optionValues('sectionWidth'), config.SECTION_WIDTHS), 'Width Type options match section-config.js');
+  check(field('sectionWidth').value === config.SECTION_DEFAULTS.sectionWidth, 'Width Type default matches');
+  check(same(optionValues('textWidth'), config.TEXT_WIDTHS), 'Text width options match section-config.js');
+  check(field('textWidth').value === config.SECTION_DEFAULTS.textWidth, 'Text width default matches');
+  const textWidthClasses = config.TEXT_WIDTHS
+    .filter((value) => value !== config.SECTION_DEFAULTS.textWidth);
+  textWidthClasses.forEach((value) => {
+    check(new RegExp(`\\.${value}\\b`).test(css), `proxy-section.css styles .${value}`);
+  });
   check(same(optionValues('styleMode'), Object.keys(config.STYLE_MODES)), 'Style Mode options match');
   check(field('styleMode').value === config.SECTION_DEFAULTS.styleMode, 'Style Mode default matches');
   Object.entries(config.BACKGROUND_COLORS).forEach(([mode, palette]) => {
@@ -165,7 +172,7 @@ async function validate() {
   check(same(optionValues('backgroundPosition'), Object.keys(config.BACKGROUND_POSITIONS)), 'Image Focal Point options match');
   check(field('roundedEdge').value === config.SECTION_DEFAULTS.roundedEdge, 'Rounded Edge default matches');
   check(field('backgroundOverlay').value === config.SECTION_DEFAULTS.backgroundOverlay, 'Image Overlay default matches');
-  check(field('id').validation?.regExp === config.ANCHOR_PATTERN, 'Anchor Name validation matches section-config.js');
+  check(field('id').validation?.regExp === config.ANCHOR_PATTERN, 'Anchor name validation matches section-config.js');
 
   // 5. registration
   check(

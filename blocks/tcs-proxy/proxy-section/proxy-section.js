@@ -2,9 +2,9 @@
  * TCS proxy section: TCS enhancements on top of the OOTB EDS section.
  *
  * Runs after the OOTB decorateSections() (scripts/aem.js, unchanged), which has
- * already created the section, its wrappers and its data attributes from the
- * section-metadata rows. This file only maps the TCS properties to classes and
- * adds the background image layer and the anchor id. See README.md.
+ * already created the section and its wrappers. The section properties arrive as
+ * data attributes on the section. This file only maps the TCS properties to
+ * classes and adds the background image layer and the anchor id. See README.md.
  *
  * Integration points (the only calls into this file):
  *   scripts/scripts.js         decorateMain(), after decorateSections(main)
@@ -13,6 +13,7 @@
 import { createOptimizedPicture } from '../../../scripts/aem.js';
 import {
   BACKGROUND_POSITIONS,
+  SECTION_DEFAULTS,
   STYLE_MODES,
   resolveSectionConfig,
   toAnchorId,
@@ -35,11 +36,11 @@ const warn = (message) => console.warn(`[tcs proxy section] ${message}`);
 /* eslint-enable no-console */
 
 /**
- * Anchor Name: the section id. Published pages already get it from the delivery
- * pipeline (section-metadata "id"); in the editor it arrives as data-id.
- * Normalises it, keeps it unique (first section wins) and replaces an identical
- * heading id generated from the heading text. Never takes an id another
- * element owns.
+ * Anchor name: the section id. Published pages already get it from the delivery
+ * pipeline (the property is named "id"); in the editor it arrives as data-id.
+ * Normalises it (an optional leading "#" is dropped), keeps it unique (first
+ * section wins) and replaces an identical heading id generated from the heading
+ * text. Never takes an id another element owns.
  * @param {Element} section The section element
  */
 function decorateAnchor(section) {
@@ -165,7 +166,8 @@ function enhanceSection(section, eager) {
   const config = resolveSectionConfig(section.dataset);
   config.warnings.forEach(warn);
 
-  section.classList.add(config.contentWidth);
+  section.classList.add(config.sectionWidth);
+  if (config.textWidth !== SECTION_DEFAULTS.textWidth) section.classList.add(config.textWidth);
   if (config.styleMode) {
     section.classList.add(STYLE_MODES[config.styleMode], `bg-${config.backgroundColor}`);
   }

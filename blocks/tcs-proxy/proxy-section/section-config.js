@@ -11,8 +11,18 @@
  * styles/global.css), so each value maps to a role, never to a hex value.
  */
 
-/** Content Width (contentWidth): values are also the classes set on the section */
-export const CONTENT_WIDTHS = ['fixed-width', 'full-width'];
+/**
+ * Width Type (sectionWidth): values are also the classes set on the section
+ * (layout rules: styles/global.css). Sections saved before the rename store the
+ * same values as contentWidth, which is still read (resolveSectionConfig).
+ */
+export const SECTION_WIDTHS = ['full-width', 'fixed-width'];
+
+/**
+ * Text width (textWidth): every value except the default is a class on the
+ * section (proxy-section.css); the default adds nothing.
+ */
+export const TEXT_WIDTHS = ['text-width-default', 'text-width-right-space'];
 
 /** Style Mode (styleMode): value -> theme class from styles/global.css */
 export const STYLE_MODES = {
@@ -57,19 +67,21 @@ export const BACKGROUND_POSITIONS = {
 
 /** Defaults, applied when a property was never saved */
 export const SECTION_DEFAULTS = {
-  contentWidth: 'fixed-width',
+  sectionWidth: 'full-width',
+  textWidth: 'text-width-default',
   styleMode: 'light',
   roundedEdge: false,
   backgroundOverlay: true,
   backgroundPosition: 'center',
 };
 
-/** Anchor Name: same rule as the field validation in proxy-section.model.json */
-export const ANCHOR_PATTERN = '^[a-z][a-z0-9]*(-[a-z0-9]+)*$';
+/** Anchor name: same rule as the field validation in proxy-section.model.json */
+export const ANCHOR_PATTERN = '^#?[a-z0-9][a-z0-9-]*$';
 
 /**
- * Normalises an author anchor name to a valid, predictable id:
- * lowercase letters, digits and single hyphens, starting with a letter.
+ * Turns an author anchor name into the section id. A valid name is kept as typed,
+ * without its optional leading "#", so links to it keep working; anything else
+ * becomes lowercase letters, digits and hyphens, starting with a letter or digit.
  * @param {string} text Author value
  * @returns {string} The id, empty when nothing valid is left
  */
@@ -77,19 +89,32 @@ export function toAnchorId(text) {
   return String(text || '')
     .trim()
     .toLowerCase()
-    .replace(/[^0-9a-z]+/g, '-')
-    .replace(/^[^a-z]+/, '')
-    .replace(/-+$/, '');
+    .replace(/^#/, '')
+    .replace(/[^0-9a-z-]+/g, '-')
+    .replace(/^-+/, '');
 }
 
 const isTrue = (value) => String(value).trim().toLowerCase() === 'true';
 const isFalse = (value) => String(value).trim().toLowerCase() === 'false';
 
 /**
+ * A property under its current name, else under the name existing content saved
+ * it with (renamed fields keep working without a content migration).
+ * @param {DOMStringMap|Object} data The section dataset (lowercase keys)
+ * @param {string} key Current property name, lowercase
+ * @param {string} legacyKey Former property name, lowercase
+ * @returns {string|undefined}
+ */
+export function readValue(data, key, legacyKey) {
+  const value = data[key];
+  return value === undefined || value === '' ? data[legacyKey] : value;
+}
+
+/**
  * Resolves the effective TCS configuration of a section from its data attributes
- * (section-metadata rows: set by the delivery pipeline on published pages, by
- * decorateSections() in the editor). Invalid or incompatible values fall back
- * to the approved default and are reported in `warnings`.
+ * (set from the section properties by the delivery pipeline on published pages,
+ * and by AEM in the editor). Invalid or incompatible values fall back to the
+ * approved default and are reported in `warnings`.
  * @param {DOMStringMap|Object} data The section dataset (lowercase keys)
  * @returns {Object} The resolved configuration
  */
@@ -103,7 +128,8 @@ export function resolveSectionConfig(data = {}) {
     return fallback;
   };
 
-  const contentWidth = pick(data.contentwidth, CONTENT_WIDTHS, SECTION_DEFAULTS.contentWidth, 'Content Width');
+  const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');
+  const textWidth = pick(data.textwidth, TEXT_WIDTHS, SECTION_DEFAULTS.textWidth, 'Text width');
 
   // Style Mode: only themed when the section was configured, otherwise it inherits
   // (a fragment section in a dark section stays dark).
@@ -133,7 +159,8 @@ export function resolveSectionConfig(data = {}) {
   } : null;
 
   return {
-    contentWidth,
+    sectionWidth,
+    textWidth,
     styleMode,
     backgroundColor,
     roundedEdge: isTrue(data.roundededge ?? SECTION_DEFAULTS.roundedEdge),

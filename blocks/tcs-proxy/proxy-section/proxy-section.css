@@ -8,7 +8,8 @@
  * Only classes set by proxy-section.js are used here; global.css provides
  * every token (themes, surfaces, overlay, radius, spacing, layout widths).
  *
- *   Content Width     .fixed-width | .full-width   (layout rules: global.css)
+ *   Width Type        .full-width | .fixed-width   (layout rules: global.css)
+ *   Text width        .text-width-right-space      (default: no class)
  *   Style Mode        .theme-light | .theme-dark   (token sets: global.css)
  *   Background Color  .bg-{value}                  (values: section-config.js)
  *   Rounded Edge      .rounded-edge
@@ -125,7 +126,20 @@ main .section:is(.theme-dark, .dark).has-background-image {
   --color-border-strong: var(--color-text-secondary);
 }
 
-/* Anchor Name: linked sections stop below the fixed header (--sticky-header-offset: global.css) */
+/*
+ * Text width "With Right Space": from Desktop (75rem) the section's default content
+ * (text, headings, buttons) takes the left half of the row; blocks keep their own
+ * width. Global CSS has no partial-width rule (.content-layout only caps at 1440px),
+ * so this is the one rule the option needs. The row is the wrapper's content box,
+ * so the gutters from global.css stay as they are.
+ */
+@media (width >= 75rem) {
+  main > .section.text-width-right-space > .default-content-wrapper > * {
+    max-inline-size: 50%;
+  }
+}
+
+/* Anchor name: linked sections stop below the fixed header (--sticky-header-offset: global.css) */
 main .section[id] {
   scroll-margin-top: var(--sticky-header-offset);
 }
