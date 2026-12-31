@@ -24,18 +24,10 @@ the block opens the TCS model `proxy-text`.
 | Tab | Field | Property | Rendered as |
 |---|---|---|---|
 | Content | Text | `text` (richtext) | the block's only cell |
-| Style | Enable Text Animation | `classes_text-animation` (boolean) | class `text-animation` |
-| Style | Maximum width | `classes_maxTextContentWidth` | `text-width-full` (Full width) or `space-right-block-25` (Right Space: 75% from 600px) |
-| Style | Text Style | `classes_textStyle` | `text-style-default`, `text-display-1..3`, `text-body-1..3`, `text-label-1` (paragraphs and lists) |
-| Style | Text Colour | `classes_textColor` | `text-color-default`, `-black`, `-grey-600`, `-white`, `-grey-200` |
-| Style | Alignment | `classes_textAlignment` | `text-align-left`, `-center`, `-right` |
+| Style | Enable Text Animation | `textAnimation` (boolean) | reveals text word by word |
+| Style | Maximum width | `maxTextContentWidth` | blank (Full width) or `space-right-block-25` (Right Space: 30% on the right) |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-Text Style, Text Colour and Alignment are in the spreadsheet's rich-text toolbar, but
-published pages keep only semantic inline formatting (bold, italic, underline,
-strikethrough, sub/superscript, code): per-paragraph fonts, colours and alignment are
-dropped. So they are block-level options here. Figma's Text Section (7813:13981) is
-Display 3 with Right Space.
 
 ## Rich-text toolbar (filter `proxy-text`)
 

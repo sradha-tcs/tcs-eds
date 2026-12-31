@@ -7,6 +7,45 @@
 export const WORD_STAGGER_MS = 40;
 export const MAX_WORD_DELAY_MS = 1200;
 
+export const TEXT_WIDTHS = ['', 'space-right-block-25'];
+
+export const DEFAULTS = Object.freeze({
+  textAnimation: false,
+  maxTextContentWidth: '',
+});
+
+const loose = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * Normalizes the authored Proxy Text settings.
+ * @param {Object<string, string|boolean>} values authored key-value values
+ * @returns {{ config: Object, warnings: string[] }}
+ */
+export function normalizeConfig(values = {}) {
+  const config = { ...DEFAULTS };
+  const warnings = [];
+  const animation = values.textAnimation;
+  if (animation !== undefined && animation !== '') {
+    const enabled = typeof animation === 'boolean'
+      ? animation
+      : ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));
+    config.textAnimation = enabled;
+  }
+  const rawWidth = values.maxTextContentWidth;
+  if (rawWidth !== undefined && String(rawWidth).trim() !== '') {
+    const compact = loose(rawWidth);
+    const match = compact.includes('rightspace30')
+      ? 'space-right-block-25'
+      : TEXT_WIDTHS.find((option) => loose(option) === compact);
+    if (match === undefined) {
+      warnings.push(`maxTextContentWidth "${rawWidth}" is not an option; using full width`);
+    } else {
+      config.maxTextContentWidth = match;
+    }
+  }
+  return { config, warnings };
+}
+
 /**
  * Splits a text into words and the whitespace between them, keeping both, so
  * the text reads the same once the words are wrapped.

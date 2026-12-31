@@ -103,7 +103,7 @@
       {
         "component": "boolean",
         "valueType": "boolean",
-        "name": "classes_text-animation",
+        "name": "textAnimation",
         "label": "Enable Text Animation",
         "description": "Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion).",
         "value": false
@@ -111,112 +111,18 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "classes_maxTextContentWidth",
+        "name": "maxTextContentWidth",
         "label": "Maximum width",
-        "description": "Limits the line length from 600px; full width on smaller screens. Right Space: the text keeps to the left three quarters, as in Figma.",
-        "value": "text-width-full",
+        "description": "Limits the line length from 641px; full width on smaller screens. Right Space: reserves 30% of the block width on the right.",
+        "value": "",
         "options": [
           {
             "name": "Full width",
-            "value": "text-width-full"
+            "value": ""
           },
           {
             "name": "Right Space (30%)",
             "value": "space-right-block-25"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_textStyle",
-        "label": "Text Style",
-        "description": "The type style of the paragraphs and lists (headings keep their own). Applies to the whole text, as published pages keep no per-paragraph font settings.",
-        "value": "text-style-default",
-        "options": [
-          {
-            "name": "Default",
-            "value": "text-style-default"
-          },
-          {
-            "name": "Display 1",
-            "value": "text-display-1"
-          },
-          {
-            "name": "Display 2",
-            "value": "text-display-2"
-          },
-          {
-            "name": "Display 3",
-            "value": "text-display-3"
-          },
-          {
-            "name": "Body 1",
-            "value": "text-body-1"
-          },
-          {
-            "name": "Body 2",
-            "value": "text-body-2"
-          },
-          {
-            "name": "Body 3",
-            "value": "text-body-3"
-          },
-          {
-            "name": "Label 1",
-            "value": "text-label-1"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_textColor",
-        "label": "Text Colour",
-        "description": "The colour of the whole text. White and Grey 200 are for dark backgrounds.",
-        "value": "text-color-default",
-        "options": [
-          {
-            "name": "Default",
-            "value": "text-color-default"
-          },
-          {
-            "name": "Black (#0C0C0C)",
-            "value": "text-color-black"
-          },
-          {
-            "name": "Grey 600 (#626262)",
-            "value": "text-color-grey-600"
-          },
-          {
-            "name": "White (#FFFFFF)",
-            "value": "text-color-white"
-          },
-          {
-            "name": "Grey 200 (#CDCDCD)",
-            "value": "text-color-grey-200"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_textAlignment",
-        "label": "Alignment",
-        "description": "The alignment of the whole text.",
-        "value": "text-align-left",
-        "options": [
-          {
-            "name": "Left",
-            "value": "text-align-left"
-          },
-          {
-            "name": "Center",
-            "value": "text-align-center"
-          },
-          {
-            "name": "Right",
-            "value": "text-align-right"
           }
         ]
       },

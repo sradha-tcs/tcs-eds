@@ -17,14 +17,14 @@
       "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
     },
     "proxy-text": {
-      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with block-level Style options: text animation, maximum width (Right Space), type style, colour and alignment. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
-      "accessibility": "Authors own heading order, link text and image alt text; White and Grey 200 are for dark backgrounds only (contrast). The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
-      "limitations": "Published pages keep only semantic inline formatting, so type style, colour and alignment are block-level options, not toolbar items. The toolbar filter and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
+      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation and maximum width (Right Space). An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
+      "accessibility": "Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
+      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 641px and larger. The rich-text toolbar and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
       "related": [
         "proxy-title",
         "proxy-button"
       ],
-      "example": "Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set the Style tab (e.g. Display 3 and Right Space for Figma's Text Section).",
+      "example": "Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set Enable Text Animation or Maximum width to Right Space (30%).",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: the authored rich text inside the block; the animation only wraps words in spans.",
       "edgeFunctions": "none",

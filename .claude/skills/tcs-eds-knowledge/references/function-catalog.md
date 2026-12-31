@@ -154,12 +154,16 @@ listed separately; their parent's entry names them where it matters.
 | [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:85` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:86` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:96` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:16` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:25` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:34` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:23` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:56` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:72` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:17` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:24` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:55` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:64` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:73` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeKey](#blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey) | `blocks/tcs-proxy/proxy-text/proxy-text.js:17` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [readBlock](#blocks-tcs-proxy-proxy-text-proxy-text-js-readblock) | `blocks/tcs-proxy/proxy-text/proxy-text.js:25` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:52` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:85` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:101` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
 | [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
@@ -779,7 +783,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 7c738f1 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c8f271a 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -804,7 +808,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -829,7 +833,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:124`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -854,7 +858,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:160`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -879,7 +883,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:178`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -904,7 +908,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:128`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -929,7 +933,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:177`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -954,7 +958,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -979,7 +983,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1004,7 +1008,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:406`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1029,7 +1033,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1054,7 +1058,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:412`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1079,7 +1083,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1095,7 +1099,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video/video.js` |
+| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/video/video.js`, `blocks/tcs-proxy/proxy-text/proxy-text.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -1104,7 +1108,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1129,7 +1133,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:371`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1154,7 +1158,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:346`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1179,7 +1183,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1204,7 +1208,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1229,7 +1233,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:429`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1254,7 +1258,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:402`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1279,7 +1283,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:430`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1304,7 +1308,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1329,7 +1333,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:434`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 7c738f1 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c8f271a 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -3711,14 +3715,64 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: c8f271a 2026-12-31 (+ uncommitted changes).
+
+### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `loose`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:17` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | normalizeConfig |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:31`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+
+### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeConfig`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:24` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Normalizes the authored Proxy Text settings. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `values = {}`: {Object<string, string\|boolean>} values authored key-value values |
+| 8 | Return value | {{ config: Object, warnings: string[] }} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `loose` |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:109`: `const { config, warnings } = normalizeConfig(values);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `splitWords`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:16` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:55` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Splits a text into words and the whitespace between them, keeping both, so the text reads the same once the words are wrapped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3734,16 +3788,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:33`: `splitWords(node.textContent).forEach((token) => {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:62`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSpace`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:25` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:64` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for a run of whitespace (kept as text, not animated). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3759,16 +3813,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:34`: `if (isSpace(token)) {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:63`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wordDelay`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:34` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:73` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | When a word starts to appear: one stagger step per word, capped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3784,20 +3838,70 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:40`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:69`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: c8f271a 2026-12-31 (+ uncommitted changes).
+
+### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeKey`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:17` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `key` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | readBlock |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:32`: `const key = normalizeKey(keyCell.textContent);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+
+### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `readBlock`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:25` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Reads Proxy Text key-value rows and finds the rich-text content cell. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `block`: {Element} block the Proxy Text block |
+| 8 | Return value | {{ values: Object, content: Element\|null, textRow: Element\|null }} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `normalizeKey` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:105`: `const { values, content, textRow } = readBlock(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wrapWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:23` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:52` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Wraps every word of the text in a span with its animation delay. Text nodes are replaced in place, so links, lists and formatting stay as authored. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3813,16 +3917,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:58`: `if (!wrapWords(content)) return;` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:87`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `animateWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:56` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:85` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Enable Text Animation: the words appear one after another once the block is in view. Not in the editor (the text stays editable) or for reduced motion. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3838,16 +3942,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:86`: `if (block.classList.contains('text-animation')) animateWords(block, content);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:126`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:72` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:101` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates a Proxy Text block. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3855,17 +3959,17 @@ NOT VERIFIED Last commit: not committed.
 | 7 | Input parameters | `block`: {Element} block The Proxy Text block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `animateWords`, `isEditor (scripts/scripts.js)` |
+| 10 | Dependencies | `readBlock`, `animateWords`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
+| 14 | Error handling | logs with console.warn/error (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/footer/footer.js`
 

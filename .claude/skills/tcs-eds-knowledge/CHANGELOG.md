@@ -5,7 +5,7 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 ## 2026-12-31: Proxy Text is a block (working tree on `feature/5-blocks`)
 
 - Proxy Text inserts `core/franklin/components/block/v1/block` (block `proxy-text`, model `proxy-text`, filter `proxy-text`), approved in `definitionBlocks`; `model-validator.js` lets an approved block open a TCS-only model when Adobe ships none.
-- Style tab from the Proxy text sheet: Enable Text Animation, Maximum width (Right Space), plus Text Style, Text Colour and Alignment as block options (published pages drop per-paragraph fonts, colours and alignment).
+- Style tab aligned to the Proxy text sheet: Enable Text Animation and Maximum width (Full width or Right Space 30%).
 - Rich-text toolbar in the `proxy-text` filter (`rte`): only formatting that reaches the page. Governance lists `proxy-text` as a container with no children.
 
 ## 2026-12-31: Proxy Button is a key-value block (working tree on `feature/5-blocks`, after `7c738f1`)

@@ -1,18 +1,47 @@
-import { isEditor } from '../../../scripts/scripts.js';
-import { isSpace, splitWords, wordDelay } from './proxy-text-config.js';
+import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
+import {
+  isSpace, normalizeConfig, splitWords, wordDelay,
+} from './proxy-text-config.js';
 
 /*
  * Proxy Text: authored rich text in a block, so its Style options (block
  * classes) reach the page. Content contract: one row, one cell holding the
- * rich text (field "text"). The cell is kept as it is, so Universal Editor
- * can still edit the text in place; this script only adds classes and, for
- * Enable Text Animation, wraps the words in spans. Options are block classes
- * styled in proxy-text.css: space-right-block-25, text-display-1 to
- * text-label-1, text-color-*, text-align-*, text-animation.
+ * rich text (field "text"). The authored rich-text cell is kept in place, so
+ * Universal Editor can edit it. This script reads key-value options and wraps
+ * words only for Enable Text Animation.
  * Runs once per element (data-proxy-text-ready).
  */
 
 const FILTER = 'proxy-text';
+
+const normalizeKey = (key) => String(key || '').toLowerCase()
+  .replace(/[^a-z0-9]/g, '');
+
+/**
+ * Reads Proxy Text key-value rows and finds the rich-text content cell.
+ * @param {Element} block the Proxy Text block
+ * @returns {{ values: Object, content: Element|null, textRow: Element|null }}
+ */
+function readBlock(block) {
+  const values = {};
+  let content = null;
+  let textRow = null;
+  [...block.children].forEach((row) => {
+    const [keyCell, valueCell] = row.children;
+    if (!keyCell || !valueCell) return;
+    const key = normalizeKey(keyCell.textContent);
+    if (key === 'text') {
+      content = valueCell;
+      textRow = row;
+    } else if (key === 'textanimation') {
+      values.textAnimation = valueCell.textContent.trim();
+    } else if (key === 'maxtextcontentwidth') {
+      values.maxTextContentWidth = valueCell.textContent.trim();
+    }
+  });
+  if (!content) content = block.querySelector(':scope > div > div');
+  return { values, content, textRow };
+}
 
 /**
  * Wraps every word of the text in a span with its animation delay. Text nodes
@@ -73,9 +102,20 @@ export default function decorate(block) {
   if (block.dataset.proxyTextReady === 'true') return;
   block.dataset.proxyTextReady = 'true';
 
-  const content = block.querySelector(':scope > div > div');
+  const { values, content, textRow } = readBlock(block);
   if (!content) return;
   content.classList.add('proxy-text-content');
+
+  const { config, warnings } = normalizeConfig(values);
+  // eslint-disable-next-line no-console
+  warnings.forEach((warning) => console.warn(`Proxy Text: ${warning}`));
+
+  if (textRow) moveInstrumentation(textRow, content);
+  block.replaceChildren(content);
+
+  const legacyAnimation = block.classList.contains('text-animation');
+  block.classList.remove('text-animation', 'text-width-full', 'space-right-block-25');
+  if (config.maxTextContentWidth) block.classList.add(config.maxTextContentWidth);
 
   // the rich-text toolbar comes from the proxy-text filter; AEM sets it on the
   // block, so the editable cell gets it too if it has none
@@ -83,5 +123,5 @@ export default function decorate(block) {
     content.dataset.aueFilter = FILTER;
   }
 
-  if (block.classList.contains('text-animation')) animateWords(block, content);
+  if (config.textAnimation || legacyAnimation) animateWords(block, content);
 }

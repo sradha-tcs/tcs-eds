@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  MAX_WORD_DELAY_MS, WORD_STAGGER_MS, isSpace, splitWords, wordDelay,
+  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, isSpace, normalizeConfig, splitWords, wordDelay,
 } from '../../../../blocks/tcs-proxy/proxy-text/proxy-text-config.js';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
@@ -21,22 +21,17 @@ describe('Proxy Text model', () => {
 
   it('has the spreadsheet tabs and fields in order', () => {
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'text', 'styleTab', 'classes_text-animation', 'classes_maxTextContentWidth',
-      'classes_textStyle', 'classes_textColor', 'classes_textAlignment',
+      'contentTab', 'text', 'styleTab', 'textAnimation', 'maxTextContentWidth',
     ]);
     assert.equal(field('text').component, 'richtext');
-    assert.equal(field('classes_text-animation').component, 'boolean');
-    assert.equal(field('classes_text-animation').value, false);
+    assert.equal(field('textAnimation').component, 'boolean');
+    assert.equal(field('textAnimation').value, false);
     assert.ok(fields.some((entry) => entry['...']?.includes('_additional-properties.json')));
   });
 
-  it('offers the spreadsheet widths, type styles and colours', () => {
-    assert.deepEqual(values('classes_maxTextContentWidth'), ['text-width-full', 'space-right-block-25']);
-    assert.deepEqual(values('classes_textStyle'), ['text-style-default', 'text-display-1', 'text-display-2',
-      'text-display-3', 'text-body-1', 'text-body-2', 'text-body-3', 'text-label-1']);
-    assert.deepEqual(values('classes_textColor'), ['text-color-default', 'text-color-black',
-      'text-color-grey-600', 'text-color-white', 'text-color-grey-200']);
-    assert.deepEqual(values('classes_textAlignment'), ['text-align-left', 'text-align-center', 'text-align-right']);
+  it('offers the spreadsheet widths', () => {
+    assert.deepEqual(values('maxTextContentWidth'), ['', 'space-right-block-25']);
+    assert.equal(field('maxTextContentWidth').value, '');
   });
 
   it('enables only rich-text tools whose formatting reaches the page', () => {
@@ -57,6 +52,12 @@ describe('Proxy Text model', () => {
 });
 
 describe('Proxy Text word animation', () => {
+  it('normalizes the exact workbook settings', () => {
+    assert.deepEqual(normalizeConfig({}), { config: { ...DEFAULTS }, warnings: [] });
+    assert.equal(normalizeConfig({ textAnimation: 'Yes' }).config.textAnimation, true);
+    assert.equal(normalizeConfig({ textAnimation: 'No' }).config.textAnimation, false);
+    assert.equal(normalizeConfig({ maxTextContentWidth: 'Right Space (30%)' }).config.maxTextContentWidth, 'space-right-block-25');
+  });
   it('splits words and keeps the whitespace between them', () => {
     assert.deepEqual(splitWords('From client  partnerships'), ['From', ' ', 'client', '  ', 'partnerships']);
     assert.equal(splitWords(' a b ').join(''), ' a b ');
