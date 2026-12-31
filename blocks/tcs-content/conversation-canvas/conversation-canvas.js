@@ -180,13 +180,15 @@ function buildSearch(fields, id) {
 }
 
 /**
- * The site menu button and its menu. The menu is loaded the first time it opens (or at
- * once with `loadNow`, for the Primary dock). Escape and a click outside close it.
+ * The site menu button, its menu and the blurred backdrop that covers the page while the
+ * menu is open. The menu is loaded the first time it opens (or at once with `loadNow`, for
+ * the Primary dock). Escape, a click outside the row, a click on the backdrop and moving
+ * the focus out of the row close it.
  * @param {HTMLElement} row The row that holds the button and the menu
  * @param {Object<string, HTMLElement>} fields
  * @param {string} id A unique id prefix
  * @param {boolean} loadNow
- * @returns {{ toggle: HTMLButtonElement, nav: HTMLElement }}
+ * @returns {{ backdrop: HTMLDivElement, toggle: HTMLButtonElement, nav: HTMLElement }}
  */
 function buildMenu(row, fields, id, loadNow) {
   const nav = createMenu(`${id}-menu`);
@@ -218,7 +220,8 @@ function buildMenu(row, fields, id, loadNow) {
     else closeSubPages(nav);
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  row.addEventListener('keydown', (event) => {
+  // on the document, so Escape works even when the focus is not in the row (e.g. Safari)
+  document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
     setOpen(false);
     toggle.focus();
@@ -226,14 +229,24 @@ function buildMenu(row, fields, id, loadNow) {
   document.addEventListener('click', (event) => {
     if (toggle.getAttribute('aria-expanded') === 'true' && !row.contains(event.target)) setOpen(false);
   });
+  // the page is blurred while the menu is open, so the focus must not move onto it
+  row.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !row.contains(event.relatedTarget)) setOpen(false);
+  });
+
+  // decorative: the page behind the open menu, lightened and blurred (block CSS)
+  const backdrop = document.createElement('div');
+  backdrop.className = 'conversation-canvas-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.addEventListener('click', () => setOpen(false));
 
   if (loadNow) load();
-  return { toggle, nav };
+  return { backdrop, toggle, nav };
 }
 
 /**
- * The search bar row: menu button, menu and search form (in that order, so the keyboard
- * reaches the menu right after its button).
+ * The search bar row: the menu backdrop, menu button, menu and search form (in that order,
+ * so the keyboard reaches the menu right after its button).
  * @param {Object<string, HTMLElement>} fields
  * @param {Object} options
  * @param {string} options.id A unique id prefix
@@ -243,8 +256,8 @@ function buildMenu(row, fields, id, loadNow) {
 function buildRow(fields, { id, loadMenuNow = false }) {
   const row = document.createElement('div');
   row.className = 'conversation-canvas-row';
-  const { toggle, nav } = buildMenu(row, fields, id, loadMenuNow);
-  row.append(toggle, nav, buildSearch(fields, `${id}-question`));
+  const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);
+  row.append(backdrop, toggle, nav, buildSearch(fields, `${id}-question`));
   return row;
 }
 

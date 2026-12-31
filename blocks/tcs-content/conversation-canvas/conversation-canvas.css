@@ -5,10 +5,10 @@
  *  1. Block values
  *  2. Panel (Default, Secondary)
  *  3. Intro
- *  4. Search bar row
- *  5. Site menu
- *  6. Quick actions and suggestions
- *  7. Glow
+ *  4. Glow
+ *  5. Search bar row
+ *  6. Site menu
+ *  7. Quick actions and suggestions
  *  8. Floating journey
  *  9. Primary (sticky) dock
  * 10. Desktop
@@ -26,22 +26,29 @@
 
   /* Search bar colours (dark variants change them, section 8 and 9) */
   --conversation-canvas-bar-border: var(--color-border-strong);
-  --conversation-canvas-bar-background: var(--color-surface-panel);
+  --conversation-canvas-bar-background: var(--color-surface-image-overlay); /* 80% white */
   --conversation-canvas-bar-text: var(--color-text-primary);
   --conversation-canvas-bar-icon: var(--prompt-bar-microphone-icon-color);
 
-  /* Glow "Twin comets" (default): a blue and a yellow comet on opposite sides (section 7) */
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    transparent 0deg,
-    var(--canvas-glow-blue) 70deg,
-    transparent 100deg 180deg,
-    var(--canvas-glow-yellow) 250deg,
-    transparent 280deg
-  );
-  --conversation-canvas-glow-width: var(--border-width-300);
-  --conversation-canvas-glow-blur: var(--blur-100);
-  --conversation-canvas-glow-speed: 4s;
+  /* "Glass": the search bar and the pills are see-through and blur what is behind them */
+  --conversation-canvas-glass-blur: calc(3 * var(--blur-100)); /* 12px */
+  --conversation-canvas-pill-background: var(--footer-pill-background); /* 40% white */
+
+  /* The page behind an open site menu: lightened and strongly blurred (section 6) */
+  --conversation-canvas-backdrop-color: color-mix(in srgb, var(--color-surface-panel) 40%, transparent);
+  --conversation-canvas-backdrop-blur: calc(5 * var(--blur-100)); /* 20px */
+
+  /* Glow "Twin comets" (default): a soft blue and a soft yellow halo that circle the bar
+     or pill on opposite sides (section 4) */
+  --conversation-canvas-glow-first: color-mix(in srgb, var(--canvas-glow-blue) 30%, transparent);
+  --conversation-canvas-glow-second: var(--canvas-glow-yellow); /* already 30% */
+  --conversation-canvas-glow-third: transparent; /* used by Four lobes only */
+  --conversation-canvas-glow-fourth: transparent;
+  --conversation-canvas-glow-gap: 180deg; /* angle from the first halo to the second */
+  --conversation-canvas-glow-distance: var(--space-800); /* how far each halo is off centre */
+  --conversation-canvas-glow-blur: var(--space-1000); /* how soft the halos are */
+  --conversation-canvas-glow-spread: var(--space-100); /* how far they reach past the edge */
+  --conversation-canvas-glow-speed: 4s; /* one full circle */
 }
 
 /* 2. Panel (Default, Secondary) -------------------------------------------- */
@@ -155,7 +162,98 @@ main > .section.full-width .conversation-canvas {
   line-height: var(--line-height-body-2);
 }
 
-/* 4. Search bar row (Figma "Prompt bar") ----------------------------------- */
+/* 4. Glow ------------------------------------------------------------------- */
+
+/*
+ * The glow is made of soft coloured shadows round the bar or pill. A shadow only shows
+ * outside the rounded shape, so the see-through bar and pills are not tinted inside.
+ * Two values are animated, so they are registered:
+ * - the angle turns, so the halos circle the bar;
+ * - the strength fades the glow in and out (0% = hidden).
+ */
+@property --conversation-canvas-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --conversation-canvas-glow-strength {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/*
+ * Up to four halos on an ellipse round the centre (half as tall as wide, for wide bars):
+ * the first at the angle, the second a "gap" further on, the third and fourth opposite
+ * them. The third and fourth are transparent unless a variant gives them a colour.
+ */
+.conversation-canvas .conversation-canvas-search,
+.conversation-canvas .conversation-canvas-pill {
+  --conversation-canvas-glow:
+    calc(cos(var(--conversation-canvas-glow-angle)) * var(--conversation-canvas-glow-distance))
+    calc(sin(var(--conversation-canvas-glow-angle)) * var(--conversation-canvas-glow-distance) / 2)
+    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
+    color-mix(in srgb, var(--conversation-canvas-glow-first) var(--conversation-canvas-glow-strength), transparent),
+    calc(cos(var(--conversation-canvas-glow-angle) + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance))
+    calc(sin(var(--conversation-canvas-glow-angle) + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance) / 2)
+    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
+    color-mix(in srgb, var(--conversation-canvas-glow-second) var(--conversation-canvas-glow-strength), transparent),
+    calc(cos(var(--conversation-canvas-glow-angle) + 180deg) * var(--conversation-canvas-glow-distance))
+    calc(sin(var(--conversation-canvas-glow-angle) + 180deg) * var(--conversation-canvas-glow-distance) / 2)
+    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
+    color-mix(in srgb, var(--conversation-canvas-glow-third) var(--conversation-canvas-glow-strength), transparent),
+    calc(cos(var(--conversation-canvas-glow-angle) + 180deg + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance))
+    calc(sin(var(--conversation-canvas-glow-angle) + 180deg + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance) / 2)
+    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
+    color-mix(in srgb, var(--conversation-canvas-glow-fourth) var(--conversation-canvas-glow-strength), transparent);
+
+  transition: --conversation-canvas-glow-strength var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* Glow variants: each one changes the settings of section 1 */
+.conversation-canvas.glow-long-and-soft {
+  --conversation-canvas-glow-distance: var(--space-1000);
+  --conversation-canvas-glow-blur: var(--space-1600);
+  --conversation-canvas-glow-speed: 6s;
+}
+
+.conversation-canvas.glow-short-and-sharp {
+  --conversation-canvas-glow-first: var(--canvas-glow-blue);
+  --conversation-canvas-glow-distance: var(--space-100);
+  --conversation-canvas-glow-blur: var(--space-200);
+  --conversation-canvas-glow-spread: 0;
+  --conversation-canvas-glow-speed: 3s;
+}
+
+/* Four lobes: blue, yellow, blue and yellow halos, a quarter turn apart */
+.conversation-canvas.glow-four-lobes {
+  --conversation-canvas-glow-gap: 90deg;
+  --conversation-canvas-glow-third: var(--conversation-canvas-glow-first);
+  --conversation-canvas-glow-fourth: var(--conversation-canvas-glow-second);
+}
+
+/* Fat-head comet: both halos close together, so they read as one big comet */
+.conversation-canvas.glow-fat-head-comet {
+  --conversation-canvas-glow-gap: 40deg;
+  --conversation-canvas-glow-spread: var(--space-200);
+}
+
+.conversation-canvas.glow-wide-halo {
+  --conversation-canvas-glow-blur: var(--space-1600);
+  --conversation-canvas-glow-spread: var(--space-400);
+}
+
+.conversation-canvas.glow-slow-breathing {
+  --conversation-canvas-glow-speed: 10s;
+}
+
+.conversation-canvas.glow-blue-only {
+  --conversation-canvas-glow-second: var(--conversation-canvas-glow-first);
+  --conversation-canvas-glow-fourth: var(--conversation-canvas-glow-third);
+}
+
+/* 5. Search bar row (Figma "Prompt bar") ----------------------------------- */
 .conversation-canvas .conversation-canvas-slot {
   display: flex;
   justify-content: center;
@@ -233,8 +331,43 @@ main > .section.full-width .conversation-canvas {
   border: var(--border-width-200) solid var(--conversation-canvas-bar-border);
   border-radius: var(--radius-full);
   background-color: var(--conversation-canvas-bar-background);
-  box-shadow: 0 0 0 var(--depth-100) var(--prompt-bar-ring-color);
+  box-shadow:
+    0 0 0 var(--depth-100) var(--prompt-bar-ring-color),
+    var(--conversation-canvas-glow),
+    var(--shadow-l);
   color: var(--conversation-canvas-bar-text);
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
+}
+
+/* Glow triggers (the glow itself: section 4) */
+
+/* Shown on focus or tap on tablet and mobile, and always for "Focused state with glow" */
+.conversation-canvas .conversation-canvas-search:focus-within {
+  --conversation-canvas-glow-strength: 100%;
+
+  animation: conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite;
+}
+
+.conversation-canvas.glow-slow-breathing .conversation-canvas-search:focus-within {
+  animation:
+    conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite,
+    conversation-canvas-breathe 4s ease-in-out infinite;
+}
+
+@keyframes conversation-canvas-turn {
+  to { --conversation-canvas-glow-angle: 360deg; }
+}
+
+@keyframes conversation-canvas-breathe {
+  50% { --conversation-canvas-glow-strength: 40%; }
+}
+
+/* Reduced motion: the glow shows, but stands still */
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas .conversation-canvas-search,
+  .conversation-canvas .conversation-canvas-pill {
+    animation: none !important; /* beats every glow trigger and variant above and below */
+  }
 }
 
 .conversation-canvas .conversation-canvas-input {
@@ -346,7 +479,7 @@ main > .section.full-width .conversation-canvas {
   display: none;
 }
 
-/* 5. Site menu (opened by the menu button; Primary: section 9) ------------- */
+/* 6. Site menu (opened by the menu button; Primary: section 9) ------------- */
 .conversation-canvas .conversation-canvas-nav {
   display: none;
 }
@@ -358,10 +491,26 @@ main > .section.full-width .conversation-canvas {
   inset-inline: 0;
   z-index: var(--z-index-dropdown);
   display: block;
-  padding: var(--space-400);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface-image-overlay);
-  backdrop-filter: blur(var(--blur-100));
+}
+
+/* While the menu is open, its row sits above the whole page, the header included
+   (floating rows: section 8, the Primary dock: section 9) */
+.conversation-canvas .conversation-canvas-menu-open {
+  z-index: var(--z-index-overlay);
+}
+
+/* The backdrop covers the whole window behind the row and blurs the page */
+.conversation-canvas .conversation-canvas-backdrop {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-menu-open .conversation-canvas-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind the bar and the menu, in front of the page */
+  display: block;
+  background-color: var(--conversation-canvas-backdrop-color);
+  backdrop-filter: blur(var(--conversation-canvas-backdrop-blur));
 }
 
 .conversation-canvas .conversation-canvas-nav-list,
@@ -381,7 +530,7 @@ main > .section.full-width .conversation-canvas {
   gap: var(--space-300);
 }
 
-/* Each page is a pill; the current page and an open section are filled */
+/* Each page is a see-through pill; the current page and an open section are filled */
 .conversation-canvas .conversation-canvas-nav-link {
   display: inline-flex;
   align-items: center;
@@ -389,8 +538,9 @@ main > .section.full-width .conversation-canvas {
   padding: var(--space-200) var(--space-600);
   border: var(--border-width-100) solid var(--color-border-strong);
   border-radius: var(--radius-full);
-  background-color: var(--color-surface-panel);
+  background-color: var(--conversation-canvas-pill-background);
   color: var(--color-text-primary);
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
   font-size: var(--font-size-label-1);
   font-weight: var(--font-weight-label-1);
   line-height: var(--line-height-label-1);
@@ -447,6 +597,7 @@ main > .section.full-width .conversation-canvas {
   border-radius: 0;
   background: none;
   color: var(--color-text-primary);
+  backdrop-filter: none;
 }
 
 .conversation-canvas .conversation-canvas-subnav .conversation-canvas-nav-link:hover,
@@ -467,7 +618,7 @@ main > .section.full-width .conversation-canvas {
   text-align: center;
 }
 
-/* 6. Quick actions and suggestions (Figma "Prompt pills") ------------------ */
+/* 7. Quick actions and suggestions (Figma "Prompt pills") ------------------ */
 .conversation-canvas .conversation-canvas-actions,
 .conversation-canvas .conversation-canvas-filters {
   display: flex;
@@ -488,13 +639,15 @@ main > .section.full-width .conversation-canvas {
   padding: var(--space-300) var(--space-800);
   border: var(--border-width-100) solid var(--color-border-strong);
   border-radius: var(--radius-full);
-  background-color: var(--footer-pill-background);
+  background-color: var(--conversation-canvas-pill-background);
   color: var(--color-text-primary);
   font-size: var(--font-size-label-1);
   font-weight: var(--font-weight-label-1);
   line-height: var(--line-height-label-1);
   text-decoration: none;
   cursor: pointer;
+  box-shadow: var(--conversation-canvas-glow);
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
 }
 
 /* Pill hover "Grey" */
@@ -527,134 +680,6 @@ main > .section.full-width .conversation-canvas {
   font-size: var(--font-size-body-3);
 }
 
-/* 7. Glow ------------------------------------------------------------------- */
-
-/* The angle turns, so the comets travel round the bar */
-@property --conversation-canvas-glow-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.conversation-canvas.glow-long-and-soft {
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    transparent 0deg,
-    var(--canvas-glow-blue) 140deg,
-    transparent 170deg 180deg,
-    var(--canvas-glow-yellow) 320deg,
-    transparent 350deg
-  );
-  --conversation-canvas-glow-blur: calc(2 * var(--blur-100));
-  --conversation-canvas-glow-speed: 6s;
-}
-
-.conversation-canvas.glow-short-and-sharp {
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    transparent 0deg 60deg,
-    var(--canvas-glow-blue) 85deg,
-    transparent 90deg 240deg,
-    var(--canvas-glow-yellow) 265deg,
-    transparent 270deg
-  );
-  --conversation-canvas-glow-width: var(--border-width-200);
-  --conversation-canvas-glow-blur: 0;
-  --conversation-canvas-glow-speed: 3s;
-}
-
-.conversation-canvas.glow-four-lobes {
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    var(--canvas-glow-blue),
-    transparent 45deg,
-    var(--canvas-glow-yellow) 90deg,
-    transparent 135deg,
-    var(--canvas-glow-blue) 180deg,
-    transparent 225deg,
-    var(--canvas-glow-yellow) 270deg,
-    transparent 315deg,
-    var(--canvas-glow-blue)
-  );
-}
-
-.conversation-canvas.glow-fat-head-comet {
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    transparent 0deg,
-    var(--canvas-glow-yellow) 60deg,
-    var(--canvas-glow-blue) 110deg 130deg,
-    transparent 135deg
-  );
-  --conversation-canvas-glow-width: var(--border-width-500);
-}
-
-.conversation-canvas.glow-wide-halo {
-  --conversation-canvas-glow-width: var(--space-200);
-  --conversation-canvas-glow-blur: calc(3 * var(--blur-100));
-}
-
-.conversation-canvas.glow-slow-breathing {
-  --conversation-canvas-glow-speed: 10s;
-}
-
-.conversation-canvas.glow-blue-only {
-  --conversation-canvas-glow: conic-gradient(
-    from var(--conversation-canvas-glow-angle),
-    transparent 0deg,
-    var(--canvas-glow-blue) 70deg,
-    transparent 100deg 180deg,
-    var(--canvas-glow-blue) 250deg,
-    transparent 280deg
-  );
-}
-
-/* The glow is a ring just outside the bar or pill, cut out of the gradient with a mask */
-.conversation-canvas .conversation-canvas-search::before,
-.conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill::before {
-  position: absolute;
-  inset: calc(-1 * var(--conversation-canvas-glow-width) - var(--border-width-200));
-  padding: var(--conversation-canvas-glow-width);
-  border-radius: inherit;
-  background: var(--conversation-canvas-glow);
-  content: '';
-  filter: blur(var(--conversation-canvas-glow-blur));
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
-}
-
-/* Shown on focus or tap on tablet and mobile, and always for "Focused state with glow" */
-.conversation-canvas .conversation-canvas-search:focus-within::before {
-  opacity: 1;
-  animation: conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite;
-}
-
-.conversation-canvas.glow-slow-breathing .conversation-canvas-search:focus-within::before {
-  animation:
-    conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite,
-    conversation-canvas-breathe 4s ease-in-out infinite;
-}
-
-@keyframes conversation-canvas-turn {
-  to { --conversation-canvas-glow-angle: 360deg; }
-}
-
-@keyframes conversation-canvas-breathe {
-  50% { opacity: 0.4; }
-}
-
-/* Reduced motion: the glow shows, but stands still */
-@media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-search::before,
-  .conversation-canvas .conversation-canvas-pill::before {
-    animation: none !important; /* beats every glow trigger and variant above and below */
-  }
-}
-
 /* 8. Floating journey (canvas-controller.js) ------------------------------- */
 
 /* The floating row sits 24px above the window bottom (FLOAT_OFFSET in canvas-controller.js),
@@ -668,6 +693,11 @@ main > .section.full-width .conversation-canvas {
   margin-inline: auto;
 }
 
+/* An open menu lifts the floating row above the page blur too (section 6) */
+.conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open {
+  z-index: var(--z-index-overlay);
+}
+
 /* The Canvas the floating row is landing on hides its own row until it docks */
 .conversation-canvas.conversation-canvas-approaching .conversation-canvas-row {
   visibility: hidden;
@@ -676,7 +706,7 @@ main > .section.full-width .conversation-canvas {
 /* Over a dark part of the page the floating bar turns dark */
 .conversation-canvas.conversation-canvas-floating [data-background='dark'] {
   --conversation-canvas-bar-border: var(--color-grey-400);
-  --conversation-canvas-bar-background: var(--color-grey-900);
+  --conversation-canvas-bar-background: color-mix(in srgb, var(--color-grey-900) 80%, transparent);
   --conversation-canvas-bar-text: var(--color-white);
   --conversation-canvas-bar-icon: var(--color-grey-200);
 }
@@ -686,13 +716,16 @@ main > .section.full-width .conversation-canvas {
   --conversation-canvas-fade: var(--color-surface-panel);
 }
 
-/* BG Style "Dark": black fade, dark bar with a grey outline and light text */
+/* BG Style "Dark": black fade, a darkened page behind the open menu, and a dark see-through
+   bar and pills with a grey outline and light text */
 .conversation-canvas.primary.conversation-canvas-bg-dark {
   --conversation-canvas-fade: var(--color-black);
+  --conversation-canvas-backdrop-color: color-mix(in srgb, var(--color-black) 40%, transparent);
   --conversation-canvas-bar-border: var(--color-grey-400);
-  --conversation-canvas-bar-background: var(--color-grey-900);
+  --conversation-canvas-bar-background: color-mix(in srgb, var(--color-grey-900) 80%, transparent);
   --conversation-canvas-bar-text: var(--color-white);
   --conversation-canvas-bar-icon: var(--color-grey-200);
+  --conversation-canvas-pill-background: var(--conversation-canvas-bar-background);
 }
 
 .conversation-canvas .conversation-canvas-dock {
@@ -718,6 +751,11 @@ main > .section.full-width .conversation-canvas {
   pointer-events: auto;
 }
 
+/* An open menu lifts the whole dock above the header and the page blur (section 6) */
+.conversation-canvas .conversation-canvas-dock:has(.conversation-canvas-menu-open) {
+  z-index: var(--z-index-overlay);
+}
+
 /* While a section or footer Canvas is docked on screen, the dock steps aside */
 .conversation-canvas.conversation-canvas-yielding .conversation-canvas-dock {
   visibility: hidden;
@@ -731,15 +769,13 @@ main > .section.full-width .conversation-canvas {
   flex-basis: 100%;
   order: -1;
   margin-block-end: var(--space-400);
-  padding: 0;
-  background: none;
-  backdrop-filter: none;
 }
 
-/* Navigation style "Text links": no borders, underline on hover, filled when current or open */
+/* Navigation style "Text links": no borders or glass, underline on hover, filled when current or open */
 .conversation-canvas.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link {
   border-color: transparent;
   background: none;
+  backdrop-filter: none;
 }
 
 .conversation-canvas.text-links .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:hover {
@@ -755,7 +791,6 @@ main > .section.full-width .conversation-canvas {
 
 .conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav-list > li > .conversation-canvas-nav-link:not([aria-current], [aria-expanded='true']) {
   border-color: var(--color-grey-400);
-  background-color: var(--color-grey-900);
   color: var(--color-white);
 }
 
@@ -773,15 +808,24 @@ main > .section.full-width .conversation-canvas {
 
 /* Desktop with a mouse: the glow turns while the pointer is on the bar or a pill */
 @media (width >= 75rem) and (hover: hover) {
-  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:hover::before,
-  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover::before {
-    opacity: 1;
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:hover,
+  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover {
+    --conversation-canvas-glow-strength: 100%;
+
     animation: conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite;
   }
 
+  .conversation-canvas.glow-slow-breathing:not(.search-focus-glow) .conversation-canvas-search:hover,
+  .conversation-canvas.glow-slow-breathing:not(.pill-hover-grey) .conversation-canvas-pill:hover {
+    animation:
+      conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite,
+      conversation-canvas-breathe 4s ease-in-out infinite;
+  }
+
   /* On desktop the default bar glows on hover only; "Focused state" glows on focus */
-  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:not(:hover):focus-within::before {
-    opacity: 0;
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:not(:hover):focus-within {
+    --conversation-canvas-glow-strength: 0%;
+
     animation: none;
   }
 }

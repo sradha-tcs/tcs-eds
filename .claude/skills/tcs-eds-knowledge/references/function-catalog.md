@@ -138,16 +138,16 @@ listed separately; their parent's entry names them where it matters.
 | [buildBackground](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildbackground) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:102` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buildIntro](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:120` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buildSearch](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:167` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildMenu](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:191` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:243` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildAction](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:257` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildEditorHint](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:303` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildActions](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:318` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [joinsJourney](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:345` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decoratePanel](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:358` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decoratePrimary](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:390` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:414` | yes | no | any time after `decorate()` (e.g. a personalisation script) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:449` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildMenu](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:193` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:256` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildAction](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:270` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildEditorHint](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:316` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildActions](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:331` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [joinsJourney](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:358` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decoratePanel](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:371` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decoratePrimary](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:403` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:427` | yes | no | any time after `decorate()` (e.g. a personalisation script) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:462` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -798,7 +798,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 8f431e0 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -823,7 +823,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -848,7 +848,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -873,7 +873,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -898,7 +898,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -923,7 +923,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -948,7 +948,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -973,7 +973,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -998,7 +998,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1023,7 +1023,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1048,7 +1048,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1073,7 +1073,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1098,7 +1098,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1123,7 +1123,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1148,7 +1148,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1173,7 +1173,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1198,7 +1198,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1223,7 +1223,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1248,7 +1248,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1273,7 +1273,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1298,7 +1298,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1323,7 +1323,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1348,7 +1348,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -1990,7 +1990,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/conversation-canvas/canvas-config.js`
 
-Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: not committed.
+Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 8f431e0 2026-12-31.
 
 ### normalizeKey (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-normalizekey"></a>
 
@@ -2015,7 +2015,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:63`: `const key = cells.length === 2 && !isItem ? normalizeKey(cells[0].textContent) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### parseMenuDepth (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth"></a>
 
@@ -2038,9 +2038,9 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:195`: `depth: parseMenuDepth(textOf(fields.menudepth)),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:197`: `depth: parseMenuDepth(textOf(fields.menudepth)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### isSafeUrl (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-issafeurl"></a>
 
@@ -2065,7 +2065,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:84`: `if (!src || !isSafeUrl(src)) return null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### toSitePath (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath"></a>
 
@@ -2090,7 +2090,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:176`: `const currentPath = toSitePath(window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### pageLink (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink"></a>
 
@@ -2115,7 +2115,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:67`: `link.href = pageLink(page.path, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### childrenOf (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof"></a>
 
@@ -2140,7 +2140,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:134`: `let children = childrenOf(paths, root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### defaultMenuRoot (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot"></a>
 
@@ -2165,7 +2165,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:178`: `const menuRoot = toSitePath(root) || defaultMenuRoot(paths, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### menuTitle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle"></a>
 
@@ -2190,7 +2190,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:172`: `title: menuTitle(byPath.get(path)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### buildMenuTree (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree"></a>
 
@@ -2215,7 +2215,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:179`: `const tree = buildMenuTree(rows, menuRoot, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### actionStyle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle"></a>
 
@@ -2238,13 +2238,13 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:266`: `const { view, type, icon } = actionStyle(values, formatting);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:279`: `const { view, type, icon } = actionStyle(values, formatting);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
-Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: 8f431e0 2026-12-31.
 
 ### isShown (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-isshown"></a>
 
@@ -2269,7 +2269,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:78`: `if (!canvas.slot || !isShown(canvas.block)) return measured;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### placement (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-placement"></a>
 
@@ -2294,7 +2294,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:58`: `const roles = assignRoles(canvases.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### updateRoles (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-updateroles"></a>
 
@@ -2319,7 +2319,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:257`: `updateRoles();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### measureCanvases (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measurecanvases"></a>
 
@@ -2344,7 +2344,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:158`: `const measured = measureCanvases();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### footerTop (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-footertop"></a>
 
@@ -2369,7 +2369,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:164`: `footerTop: footerTop(),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### pageToneAt (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-pagetoneat"></a>
 
@@ -2394,7 +2394,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:197`: `active.row.dataset.background = pageToneAt(rect.top + rect.height / 2);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### setFloating (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-setfloating"></a>
 
@@ -2419,7 +2419,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:177`: `setFloating(canvas, floating);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### glide (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-glide"></a>
 
@@ -2444,7 +2444,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:200`: `glide(before, active.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### restsAtWindow (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-restsatwindow"></a>
 
@@ -2469,7 +2469,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:174`: `const atWindow = restsAtWindow(canvas, measured[index].top, result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### update (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-update"></a>
 
@@ -2494,7 +2494,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:209`: `window.requestAnimationFrame(update);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### scheduleUpdate (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-scheduleupdate"></a>
 
@@ -2519,7 +2519,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:215`: `window.addEventListener('scroll', scheduleUpdate, { passive: true });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### listenOnce (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-listenonce"></a>
 
@@ -2544,7 +2544,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:259`: `listenOnce();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### trackFocus (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-trackfocus"></a>
 
@@ -2569,7 +2569,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:258`: `trackFocus(canvas.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### registerCanvas (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas"></a>
 
@@ -2594,11 +2594,11 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `registerCanvas({ block, row, slot, primary: false, floats: true })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-journey.js`
 
-Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: 8f431e0 2026-12-31.
 
 ### assignRoles (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles"></a>
 
@@ -2623,7 +2623,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:58`: `const roles = assignRoles(canvases.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### dockTargets (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-docktargets"></a>
 
@@ -2648,7 +2648,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-journey.js:103`: `const targets = dockTargets(canvases, scrollY);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### resolveJourney (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney"></a>
 
@@ -2673,11 +2673,11 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:159`: `const result = resolveJourney({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-menu.js`
 
-The Canvas site menu: a `nav` built from the query index, with disclosure buttons for the sub-pages. Last commit: not committed.
+The Canvas site menu: a `nav` built from the query index, with disclosure buttons for the sub-pages. Last commit: 8f431e0 2026-12-31.
 
 ### fetchQueryIndex (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fetchqueryindex"></a>
 
@@ -2702,7 +2702,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:175`: `const rows = await fetchQueryIndex();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### menuLink (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-menulink"></a>
 
@@ -2727,7 +2727,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:86`: `overview.append(menuLink(page, currentPath, LABELS.overview(page.title)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### subPageList (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-subpagelist"></a>
 
@@ -2752,7 +2752,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:153`: `panel.append(subPageList(page, currentPath));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### containsPath (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-containspath"></a>
 
@@ -2777,7 +2777,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:109`: `return page.path === path || page.children.some((child) => containsPath(child, path));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### closeSubPages (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-closesubpages"></a>
 
@@ -2802,7 +2802,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:157`: `closeSubPages(item.closest('nav'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### menuItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-menuitem"></a>
 
@@ -2827,7 +2827,7 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:190`: `` list.append(...tree.map((page, index) => menuItem(page, currentPath, `${id}-panel-${index + 1}`))); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### fillMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fillmenu"></a>
 
@@ -2850,9 +2850,9 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 15 | Accessibility | named `nav`, disclosure buttons with `aria-expanded`/`aria-controls`, `aria-current` on the current page, Esc closes a sub-panel and returns focus |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:202`: `fillMenu(nav, options);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:204`: `fillMenu(nav, options);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### createMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu"></a>
 
@@ -2875,13 +2875,13 @@ The Canvas site menu: a `nav` built from the query index, with disclosure button
 | 15 | Accessibility | named `nav`, disclosure buttons with `aria-expanded`/`aria-controls`, `aria-current` on the current page, Esc closes a sub-panel and returns focus |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:192`: `` const nav = createMenu(`${id}-menu`); `` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:194`: `` const nav = createMenu(`${id}-menu`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 8f431e0 2026-12-31.
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -2906,7 +2906,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:35`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -2931,7 +2931,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:135`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -2956,7 +2956,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:136`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -2981,11 +2981,11 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 
-Pure colour rules: whether the page behind a floating search bar is light or dark (luminance below 0.179, opacity at least 0.5, media covering at least half). No DOM. Unit-tested. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+Pure colour rules: whether the page behind a floating search bar is light or dark (luminance below 0.179, opacity at least 0.5, media covering at least half). No DOM. Unit-tested. Last commit: 8f431e0 2026-12-31.
 
 ### parseColor (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-parsecolor"></a>
 
@@ -3010,7 +3010,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-tone.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:60`: `const text = parseColor(textColor);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### luminance (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-luminance"></a>
 
@@ -3035,7 +3035,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-tone.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tone.js:62`: `return luminance(text) < DARK_BELOW ? TONES.LIGHT : TONES.DARK;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### toneOf (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof"></a>
 
@@ -3060,7 +3060,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-tone.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:108`: `tone: toneOf({ backgroundColor: style.backgroundColor, mediaCover, textColor: style.color }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ### toneAt (canvas-tone.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tone-js-toneat"></a>
 
@@ -3085,11 +3085,11 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-tone.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:112`: `return toneAt(bands, y, pageTone || TONES.LIGHT);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: fe2b98b 2026-12-31 (+ uncommitted changes).
+Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: 8f431e0 2026-12-31 (+ uncommitted changes).
 
 ### nextId (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-nextid"></a>
 
@@ -3112,9 +3112,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:359`: `const id = nextId();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:372`: `const id = nextId();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### textOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof"></a>
 
@@ -3139,7 +3139,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:47`: `const hrefOf = (cell) => cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### hrefOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-hrefof"></a>
 
@@ -3164,7 +3164,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:83`: `const src = hrefOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### readRows (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readrows"></a>
 
@@ -3187,9 +3187,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:450`: `const { fields, items } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:463`: `const { fields, items } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### imageOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-imageof"></a>
 
@@ -3214,7 +3214,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:106`: `const image = imageOf(fields.backgroundimage);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### imgOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-imgof"></a>
 
@@ -3239,7 +3239,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:108`: `imgOf(image).alt = '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildBackground (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildbackground"></a>
 
@@ -3262,9 +3262,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:366`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:379`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -3287,9 +3287,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:366`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:379`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildSearch (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch"></a>
 
@@ -3312,23 +3312,23 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:247`: `` row.append(toggle, nav, buildSearch(fields, `${id}-question`)); `` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:260`: `` row.append(backdrop, toggle, nav, buildSearch(fields, `${id}-question`)); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildMenu (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildMenu`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:191` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:193` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The site menu button and its menu. The menu is loaded the first time it opens (or at once with `loadNow`, for the Primary dock). Escape and a click outside close it. |
+| 4 | Purpose | The site menu button, its menu and the blurred backdrop that covers the page while the menu is open. The menu is loaded the first time it opens (or at once with `loadNow`, for the Primary dock). Escape, a click outside the row, a click on the backdrop and moving the focus out of the row close it. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) |
 | 7 | Input parameters | `row`: {HTMLElement} row The row that holds the button and the menu; `fields`: {Object<string, HTMLElement>} fields; `id`: {string} id A unique id prefix; `loadNow`: {boolean} loadNow |
-| 8 | Return value | {{ toggle: HTMLButtonElement, nav: HTMLElement }} |
-| 9 | Side effects | toggle click, Esc and outside-click listeners; fills the menu on first open |
+| 8 | Return value | {{ backdrop: HTMLDivElement, toggle: HTMLButtonElement, nav: HTMLElement }} |
+| 9 | Side effects | toggle click, document Escape and outside-click listeners, focusout on the row, backdrop click; fills the menu on first open |
 | 10 | Dependencies | `textOf`, `hrefOf`, `parseMenuDepth (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `closeSubPages (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `createMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `fillMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)` |
 | 11 | Consumers | buildRow |
 | 12 | Related blocks | none |
@@ -3337,18 +3337,18 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:246`: `const { toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:259`: `const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildRow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:243` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:256` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The search bar row: menu button, menu and search form (in that order, so the keyboard reaches the menu right after its button). |
+| 4 | Purpose | The search bar row: the menu backdrop, menu button, menu and search form (in that order, so the keyboard reaches the menu right after its button). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) |
 | 7 | Input parameters | `fields`: {Object<string, HTMLElement>} fields; `{ id, loadMenuNow = false }` |
@@ -3362,16 +3362,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:360`: `const row = buildRow(fields, { id });` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:373`: `const row = buildRow(fields, { id });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAction`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:257` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:270` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | One quick action: a pill, a button, an icon button or a text link. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3387,16 +3387,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:323`: `const action = buildAction(item, pills);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:336`: `const action = buildAction(item, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildEditorHint (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildEditorHint`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:303` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:316` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | In Universal Editor, a button item without a link yet: a hint authors can select. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3412,16 +3412,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:325`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:338`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildActions`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:318` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:331` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The quick actions list (at most MAX_ACTIONS). Auto shows pills on a page and buttons in the header and footer. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3437,16 +3437,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:374`: `parts.push(buildActions(block, items));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:387`: `parts.push(buildActions(block, items));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### joinsJourney (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `joinsJourney`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:345` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:358` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the block takes part in the floating journey: not on AEM author, not hidden by Hide block, and not on a page with "Hide Conversation Canvas". |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3462,16 +3462,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:377`: `if (joinsJourney(block)) {` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:390`: `if (joinsJourney(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### decoratePanel (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decoratePanel`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:358` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:371` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Default and Secondary: background, intro, search bar row (in its slot), the Secondary suggestions list, and the quick actions. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3487,16 +3487,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:452`: `else decoratePanel(block, fields, items);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:465`: `else decoratePanel(block, fields, items);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### decoratePrimary (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decoratePrimary`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:390` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:403` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Primary (sticky): only the dock, fixed at the bottom of the window. Intro, background, suggestions and buttons are not shown. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3512,16 +3512,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:451`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:464`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setConversationCanvasFilters`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:414` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:427` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills the suggestions list of a Secondary Canvas, e.g. from a personalisation script. A tag with a link opens it; a tag without one puts its text in the search field. An empty list hides the suggestions again. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3539,14 +3539,14 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `setConversationCanvasFilters(block, ['Careers', { label: 'Investors', href: '/us/en/home/investors' }])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:449` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:462` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the Conversation Canvas block. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3564,7 +3564,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `` called by `loadBlock()`; not called directly `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | fe2b98b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

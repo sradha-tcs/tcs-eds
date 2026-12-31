@@ -134,7 +134,14 @@ browsers that can recognise speech (Web Speech API).
 
 - **Desktop only:** the menu button shows from 1200px.
 - **Toggle:** it opens the menu above the search bar. The hamburger turns into an X.
-  `aria-expanded` gives the state, and Escape or a click outside closes the menu.
+  `aria-expanded` gives the state.
+- **Blurred page:** while the menu is open, a backdrop (`.conversation-canvas-backdrop`,
+  decorative) covers the whole window, the header included. It lightens and blurs the page
+  behind the bar and the menu (darkens it for a Primary Canvas with BG Style Dark).
+- **Closing:** Escape (wherever the focus is), the menu button, a click on the blurred page,
+  or moving the focus out of the bar and menu.
+- **Glass:** the search bar (80% white) and the menu and quick-action pills (40% white) are
+  see-through and blur what is behind them.
 - **Pages:** they come from `/query-index.json`, loaded the first time the menu opens (Primary
   loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
@@ -210,9 +217,12 @@ never floats itself.
 
 ### Glow
 
-- **Look:** a turning conic gradient, blue `#0076DF` and yellow `#F5A623` at 30%. The tokens
-  are `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`. There are 8
-  variants.
+- **Look:** soft blue and yellow halos round the bar or pill, both at 30% (`#0076DF` and
+  `#F5A623`, tokens `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`).
+  They are blurred `box-shadow`s that circle the shape. A shadow only shows outside the
+  rounded shape, so the see-through bar and pills are not tinted inside.
+- **Variants:** 8. Each one changes the settings in section 1 of the CSS (colours, angle
+  between the halos, distance, blur, spread, speed). Four lobes uses all four halos.
 - **When:** on hover on desktop (from 1200px, with a mouse), and on focus or tap below 1200px.
   "Focused state with glow animation" glows only on focus, on every screen size.
 - **Pills:** they glow on hover unless Pill hover is Grey.
@@ -234,7 +244,10 @@ never floats itself.
 - **Focus:** the global focus ring stays. The search field's ring goes around the whole bar,
   and blue buttons get a dark ring.
 - **Keyboard:** the menu follows its button in the tab order. Escape closes a sub-page panel,
-  then the menu, and puts the focus back on its button.
+  then the menu, and puts the focus back on its button. Tabbing out of the bar closes the
+  menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
+- **Contrast:** the see-through bar stays 80% opaque, and the page behind an open menu is
+  lightened (or darkened on dark), so text keeps its contrast.
 - **Targets:** at least 36 × 36px.
 - **Motion:** the glow runs only while hovered or focused; reduced motion is respected.
 
@@ -266,6 +279,7 @@ The specification's `--black-400` and `--grey-300` (Dark Primary) aren't in the 
 On the local preview, add a Conversation Canvas to a page. For the floating journey, add a
 second Canvas lower on the page and one in the footer. Check at 1440px:
 - the spacing against Figma: 120px top, 80px title to bar, 72px bar, 40px bar to pills;
-- the menu (open, Escape, outside click);
-- hover glow;
+- the menu (open, Escape, outside click, a click on the blurred page, tabbing out);
+- the page behind the open menu is blurred, the header included;
+- hover glow on the bar and the pills;
 - the journey states while scrolling.
