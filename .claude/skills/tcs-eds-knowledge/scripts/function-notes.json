@@ -146,6 +146,22 @@
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js": {
+      "summary": "Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settings, panel IDs, initial item, tab keyboard moves.",
+      "defaults": {
+        "owner": "TCS (new block, 2026-12-31)",
+        "stage": "lazy: called by `panel-block.js` `decorate()` and its listeners",
+        "sideEffects": "none (pure)"
+      }
+    },
+    "blocks/tcs-content/panel-block/panel-block.js": {
+      "summary": "Panel Block: Panel Items as tabs or an accordion.",
+      "defaults": {
+        "owner": "TCS (new block, 2026-12-31)",
+        "accessibility": "WAI-ARIA tabs pattern or native exclusive `<details name>`",
+        "performance": "no network calls besides its own CSS/JS and two mask icons; content stays in the HTML"
+      }
     }
   },
   "functions": {
@@ -960,6 +976,51 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js#resolveConfig": {
+      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal."
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js#nextTabIndex": {
+      "exampleText": "nextTabIndex(\"ArrowRight\", 3, 4, \"horizontal\") → 0"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#labelFrom": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves the title cell's and its paragraph's instrumentation to the new label"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "console warning for an item without Title or a panel ID already used on the page",
+      "limitations": "IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
+      "stage": "lazy: decorate and tab selection",
+      "sideEffects": "sets `hidden` (`until-found` where supported) and removes the panel tabindex, or shows it with tabindex 0"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#selectTab": {
+      "stage": "on click, arrow/Home/End keys, `beforematch` (Find in page) and `hashchange`",
+      "sideEffects": "updates `aria-selected`, tab tabindex and panel visibility; optionally focuses the tab"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#buildTabs": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves each row's instrumentation to its tab button (`moveInstrumentation`); click and keydown listeners on the tab list, `beforematch` on the panels"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#buildAccordion": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves each row's instrumentation to its `details`; a capture `toggle` listener on the block closes the other items"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#showFromHash": {
+      "stage": "on `hashchange`",
+      "sideEffects": "opens the accordion item or selects the tab the hash names and scrolls it into view"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#emptyHint": {
+      "stage": "lazy: inside `decorate()` when there are no items",
+      "sideEffects": "none; the hint is shown only in Universal Editor edit mode (CSS)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "adds the variant class (`tabs` / `accordian`) and, for tabs, the orientation class; replaces the rows; adds one window `hashchange` listener per page",
+      "limitations": "Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint.",
+      "exampleText": "loaded by loadBlock(); authors insert a Panel Block and add Panel Items"
     }
   }
 }

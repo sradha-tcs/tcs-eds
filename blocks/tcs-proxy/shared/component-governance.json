@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "panel-block"
       ]
     },
     "columns-container": {
@@ -68,7 +69,15 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "panel-block"
+      ]
+    },
+    "panel-block": {
+      "description": "Panel Block (blocks/tcs-content/panel-block): tabs or accordion; its only children are Panel Items. Filter defined in _panel-block.json.",
+      "definition": "panel-block",
+      "components": [
+        "panel-item"
       ]
     }
   },

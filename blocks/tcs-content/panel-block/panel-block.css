@@ -1,0 +1,149 @@
+/*
+ * Panel Block: tabs (horizontal or vertical) or an accordion.
+ * Figma: TCS Design System V2, "Tabs-2 Trigger" (8888:31873) and "Accordion" (7813:17199).
+ * Global role tokens only (styles/global.css), so the dark theme needs no extra rules.
+ * No hover style (agreed design). Focus uses the global :focus-visible ring.
+ */
+
+.panel-block {
+  scroll-margin-block-start: var(--sticky-header-offset);
+}
+
+/* ------------------------------------------------------------------ tabs */
+
+.panel-block.tabs .panel-block-tablist {
+  display: flex;
+  gap: var(--space-300);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.panel-block .panel-block-tab {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: max-content;
+  margin: 0;
+  padding-block: var(--space-100);
+  padding-inline: 0;
+  border: 0;
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-section-supporting);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.panel-block .panel-block-tab[aria-selected='true'] {
+  color: var(--color-text-primary);
+}
+
+/* the tab list scrolls, which would clip an outside ring: draw it inside the tab */
+.panel-block .panel-block-tab:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.panel-block.tabs .panel-block-panels {
+  margin-block-start: var(--space-600);
+}
+
+/* vertical: the tab list stacks above the content, and sits on its left from desktop */
+.panel-block.tabs.vertical .panel-block-tablist {
+  flex-direction: column;
+  overflow-x: visible;
+}
+
+.panel-block.tabs.vertical .panel-block-tab {
+  flex: none;
+  min-inline-size: 0;
+  padding-inline: var(--space-300);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 75rem) {
+  .panel-block.tabs.vertical {
+    display: grid;
+    grid-template-columns: fit-content(33%) minmax(0, 1fr);
+    gap: var(--space-600);
+    align-items: start;
+  }
+
+  .panel-block.tabs.vertical .panel-block-panels {
+    margin-block-start: 0;
+  }
+}
+
+/* ------------------------------------------------------------- accordion */
+
+.panel-block.accordian {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+}
+
+.panel-block .panel-block-item {
+  scroll-margin-block-start: var(--sticky-header-offset);
+}
+
+.panel-block .panel-block-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding-block: var(--space-300);
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.panel-block .panel-block-summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel-block .panel-block-summary-label {
+  overflow-wrap: anywhere;
+}
+
+/* plus in a circle when closed, minus when open; coloured by the icon role token */
+.panel-block .panel-block-summary::after {
+  content: '';
+  flex: none;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: var(--color-icon-muted);
+  mask: url('../../../icons/plus-circle.svg') center / contain no-repeat;
+}
+
+.panel-block .panel-block-item[open] > .panel-block-summary::after {
+  mask-image: url('../../../icons/minus-circle.svg');
+}
+
+.panel-block .panel-block-body {
+  padding-block-start: var(--space-400);
+}
+
+/* --------------------------------------------------------------- editor */
+
+/* the hint of a Panel Block without Panel Items: only in Universal Editor edit mode */
+.panel-block .panel-block-hint {
+  display: none;
+}
+
+html.adobe-ue-edit .panel-block .panel-block-hint {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary);
+}

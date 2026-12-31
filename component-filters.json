@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "panel-block"
     ]
   },
   {
@@ -34,7 +35,14 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "panel-block"
+    ]
+  },
+  {
+    "id": "panel-block",
+    "components": [
+      "panel-item"
     ]
   }
 ]

@@ -208,6 +208,21 @@
       "crawlability": "In the initial HTML as the authored block; the `<hr>` is added client-side.",
       "lifecycle": "lazy: `loadBlock()` → `decorate()`; animation on view (IntersectionObserver)",
       "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
+    },
+    "panel-block": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "Panel Items shown as tabs (horizontal, or vertical: tab list left of the content from 75rem) or as an accordion with one item open at a time. Each item has a Title, a panel ID (deep link `#id`) and an Active Panel toggle.",
+      "accessibility": "WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop) or native exclusive `<details name>` with a JS fallback. axe 0 violations, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2026-12-31; screen readers not tested. Active and inactive tab differ by colour only (2.5:1 light, 1.59:1 dark), agreed design.",
+      "limitations": "Panels have no content yet: a Text field is deferred (block items can hold no components). Items without a Title are skipped (Title is required); a new item shows on the canvas once its Title is set. The stored value of the accordion option is `accordian` (Excel spelling).",
+      "related": [
+        "columns-container",
+        "proxy-section"
+      ],
+      "example": "Add > Panel Block in a section or Columns Container; add Panel Items, set each Title, optionally an ID (e.g. `overview`) and Active Panel; choose Panel Type and Orientation on the Styles tab.",
+      "crawlability": "Titles are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported.",
+      "lifecycle": "lazy (eager in the first section): `loadBlock()` → `decorate()`; one `hashchange` listener per page",
+      "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
     }
   }
 }

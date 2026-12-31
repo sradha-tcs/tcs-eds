@@ -2,6 +2,21 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Panel Block (verified on branch `feature/panel-block` from `tcs-eds` `658db23`, uncommitted)
+
+- **New block `panel-block`** (`blocks/tcs-content/panel-block/`, TCS Content, static): Panel
+  Items (`panel-item`: Title, Description = panel ID, Active Panel) shown as tabs
+  (horizontal / vertical) or an accordion (one open, `<details name>`). Allowed in the
+  section filter and `columns-container`, appended at the end of both lists and governance;
+  governance container `panel-block` → `panel-item`. Registered in `BLOCK_PATHS`.
+- **`panelVariant`** instead of the Excel name `panelType`: `xwalk/no-orphan-collapsible-fields`
+  treats a `…Type` suffix as a collapsed field of `panel`. The accordion value is `accordian`
+  (Excel spelling).
+- **Universal Editor updates:** `editor-support.js` decorates the new block while the old copy
+  is still on the page; panel ID de-duplication ignores elements of the same
+  `data-aue-resource`, so IDs stay the same after an edit (reproduced, fixed, retested).
+- Panel content (a Text field) is deferred: block items can't hold components.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

@@ -227,7 +227,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "panel-block"
       ]
     }
   ]
