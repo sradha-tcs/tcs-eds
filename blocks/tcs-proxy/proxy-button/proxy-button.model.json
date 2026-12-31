@@ -40,15 +40,17 @@
         },
         {
           "component": "text",
-          "name": "linkText",
+          "name": "linkLabel",
           "label": "Text",
-          "description": "The label of the button (the accessible name of an icon button)."
+          "description": "The label of the button (the accessible name of an icon button).",
+          "valueType": "string"
         },
         {
           "component": "text",
-          "name": "linkTitle",
+          "name": "linkTooltip",
           "label": "Title",
-          "description": "Optional tooltip (most buttons need none)."
+          "description": "Optional tooltip (most buttons need none).",
+          "valueType": "string"
         },
         {
           "component": "select",

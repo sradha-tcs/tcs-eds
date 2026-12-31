@@ -34,6 +34,10 @@ const OPTIONS = {
 // linkType, buttonType, buttonView and buttonStyle are the spreadsheet's names
 const KEYS = {
   link: 'link',
+  // Text and Title are stored as linkLabel / linkTooltip, so they reach the page
+  // whatever the link is (see the model); linkText / linkTitle are older buttons
+  linklabel: 'linkText',
+  linktooltip: 'linkTitle',
   linktext: 'linkText',
   linktitle: 'linkTitle',
   linktarget: 'linkTarget',
@@ -128,4 +132,27 @@ export function opensInModal(href, origin) {
   } catch {
     return false;
   }
+}
+
+// a scheme (https:, mailto:, ...) or a path, query or fragment of this site
+// (no dots in the scheme, so example.com:8080 is a host with a port)
+const HAS_SCHEME_OR_PATH = /^(?:[a-z][a-z0-9+-]*:|[/?#.])/i;
+// a host name such as www.google.com or tcs.com/en, ending in a letters-only top-level domain
+const WEB_ADDRESS = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.([a-z]{2,24})(?=[/?#:]|$)/i;
+// file names that look like host names, kept as relative links
+const FILE_EXTENSIONS = ['html', 'htm', 'pdf', 'php', 'aspx', 'jsp', 'json', 'xml', 'txt'];
+
+/**
+ * The address the link goes to. AEM passes a typed address without a scheme
+ * (www.google.com) as plain text, which a browser would open as a page of this
+ * site; a value that looks like a web address gets https:// instead.
+ * @param {string} value the authored link
+ * @returns {string}
+ */
+export function normalizeHref(value) {
+  const href = String(value ?? '').trim();
+  if (!href || HAS_SCHEME_OR_PATH.test(href)) return href;
+  const match = WEB_ADDRESS.exec(href);
+  if (!match || FILE_EXTENSIONS.includes(match[1].toLowerCase())) return href;
+  return `https://${href}`;
 }

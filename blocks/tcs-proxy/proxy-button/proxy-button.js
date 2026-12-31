@@ -1,6 +1,6 @@
 import { isEditor } from '../../../scripts/scripts.js';
 import {
-  iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
+  iconOf, isUnderlined, linkClasses, normalizeConfig, normalizeHref, opensInModal, settingOf,
 } from './proxy-button-config.js';
 
 /*
@@ -9,8 +9,10 @@ import {
  * chevron). A key-value block, not Adobe's default content button: that one can
  * only carry the link, text, title and bold / italic.
  *
- * Content contract (key-value rows): link (an <a>, with linkText and linkTitle
- * collapsed into it, or plain rows), linkTarget (default / newWindow / modal),
+ * Content contract (key-value rows): link (an <a>, or plain text when AEM can't
+ * resolve it, e.g. www.google.com), linkLabel and linkTooltip (Text and Title,
+ * rows of their own; older buttons have linkText / linkTitle collapsed into
+ * the <a>), linkTarget (default / newWindow / modal),
  * linkView, linkStyle, linkIcon, linkAlignment, textDecoration. Runs once per
  * element (data-proxy-button-ready). The authored <a> is kept, so its href stays
  * in the delivered HTML.
@@ -89,8 +91,11 @@ export default function decorate(block) {
   // eslint-disable-next-line no-console
   warnings.forEach((warning) => console.warn(`Proxy Button: ${warning}`));
 
-  const href = values.link || '';
-  const text = (values.linkText || anchor?.textContent || '').trim();
+  const href = normalizeHref(values.link);
+  // the anchor's own text is its address when AEM had no Text to put in it
+  const anchorText = anchor && anchor.textContent.trim() !== anchor.getAttribute('href')
+    ? anchor.textContent : '';
+  const text = (values.linkText || anchorText || '').trim();
   if (!href || !isSafe(href)) {
     block.replaceChildren();
     if (isEditor()) {
@@ -104,9 +109,11 @@ export default function decorate(block) {
 
   // the authored link keeps its attributes (and editor instrumentation)
   const link = anchor || document.createElement('a');
+  // decorateButtons() copies a link's text into its title: that one isn't authored
+  const anchorTitle = anchor && anchor.title.trim() !== anchor.textContent.trim() ? anchor.title : '';
   link.setAttribute('href', href);
   link.className = linkClasses(config).join(' ');
-  const title = (values.linkTitle || link.getAttribute('title') || '').trim();
+  const title = (values.linkTitle || anchorTitle || '').trim();
   // a tooltip that repeats the text adds nothing for anyone
   if (title && title !== text) link.title = title;
   else link.removeAttribute('title');

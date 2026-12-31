@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Button shows its Text for external addresses (working tree on `feature/5-blocks`, after `50c5aee`)
+
+- Text and Title are `linkLabel` / `linkTooltip`: AEM renders a link that is neither an AEM resource nor an `http(s)://`/`#` address (for example `www.google.com`) as plain text and drops the collapsed `linkText` / `linkTitle`, so the button showed the address. `linkText` / `linkTitle` rows and folded anchors are still read; the title `decorateButtons()` copies from the link text is ignored.
+- `normalizeHref()` in `proxy-button-config.js` adds `https://` to bare web addresses; paths, anchors, schemes and file names are unchanged.
+
 ## 2026-12-31: Proxy Button matches the Proxy button sheet and is a standalone TCS block (working tree on `feature/5-blocks`, after `c87d656`)
 
 - `proxy-button.model.json` no longer references `models/_button.json`: own definition and fields (`link`, `linkText`, `linkTitle` with the sheet's help texts). Manifest: Adobe Button moved to `replacedByBlocks` (`keptModels: ["button"]`, registered directly for existing default-content buttons); the approved-block exception (`definitionBlocks`) is removed from `model-validator.js`.

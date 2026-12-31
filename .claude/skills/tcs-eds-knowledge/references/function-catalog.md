@@ -131,18 +131,19 @@ listed separately; their parent's entry names them where it matters.
 | [renderMeta](#blocks-tcs-content-video-video-js-rendermeta) | `blocks/tcs-content/video/video.js:316` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [renderFallback](#blocks-tcs-content-video-video-js-renderfallback) | `blocks/tcs-content/video/video.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-content-video-video-js-decorate) | `blocks/tcs-content/video/video.js:366` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [settingOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:56` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [loose](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [linkClasses](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:90` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isUnderlined](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:103` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [iconOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:113` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [opensInModal](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:124` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [readRows](#blocks-tcs-proxy-proxy-button-proxy-button-js-readrows) | `blocks/tcs-proxy/proxy-button/proxy-button.js:34` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [isSafe](#blocks-tcs-proxy-proxy-button-proxy-button-js-issafe) | `blocks/tcs-proxy/proxy-button/proxy-button.js:52` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [hiddenText](#blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext) | `blocks/tcs-proxy/proxy-button/proxy-button.js:60` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [openInModal](#blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button.js:68` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-proxy-proxy-button-proxy-button-js-decorate) | `blocks/tcs-proxy/proxy-button/proxy-button.js:83` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:60` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:65` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:73` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [linkClasses](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:94` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isUnderlined](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:107` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [iconOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:117` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [opensInModal](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:128` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeHref](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizehref) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:152` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [readRows](#blocks-tcs-proxy-proxy-button-proxy-button-js-readrows) | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [isSafe](#blocks-tcs-proxy-proxy-button-proxy-button-js-issafe) | `blocks/tcs-proxy/proxy-button/proxy-button.js:54` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [hiddenText](#blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext) | `blocks/tcs-proxy/proxy-button/proxy-button.js:62` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [openInModal](#blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button.js:70` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-button-proxy-button-js-decorate) | `blocks/tcs-proxy/proxy-button/proxy-button.js:85` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -789,7 +790,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c8f271a 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 50c5aee 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -814,7 +815,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -839,7 +840,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:130`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -864,7 +865,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:177`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -889,7 +890,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:195`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -914,7 +915,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:134`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -939,7 +940,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:194`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -964,7 +965,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -989,7 +990,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1014,7 +1015,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:423`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1039,7 +1040,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:420`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1064,7 +1065,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:429`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1089,7 +1090,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1114,7 +1115,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1139,7 +1140,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:388`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1164,7 +1165,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:363`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1189,7 +1190,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1214,7 +1215,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1239,7 +1240,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:446`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1264,7 +1265,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:419`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1289,7 +1290,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:447`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1314,7 +1315,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:448`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1339,7 +1340,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:451`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | c8f271a 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 50c5aee 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -3130,14 +3131,14 @@ NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
 
-NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
+NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 
 ### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOf`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:56` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:60` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The setting a row key stands for, whatever its case or separators. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3153,16 +3154,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:39`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:41`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loose`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:61` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:65` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3178,16 +3179,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:75`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:79`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:69` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:73` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Valid settings from the authored values: unknown values fall back to the default, with a warning for the console. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3203,16 +3204,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:88`: `const { config, warnings } = normalizeConfig(values);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `const { config, warnings } = normalizeConfig(values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `linkClasses`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:90` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:94` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The classes of the link for a view and style. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3228,16 +3229,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:108`: `link.className = linkClasses(config).join(' ');` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:115`: `link.className = linkClasses(config).join(' ');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isUnderlined`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:103` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:107` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the label is underlined: only when Text Decoration is Underline (the spreadsheet's default is none). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3253,16 +3254,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:149`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `iconOf`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:113` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:117` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The icon shown with the label: the chosen icon for the Icon view, the Figma arrow for buttons and the Figma chevron for links. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3278,16 +3279,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:115`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:122`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `opensInModal`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:124` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:128` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the address can open in the modal: a page of this site. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3303,20 +3304,45 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:135`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
+
+### normalizeHref (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizehref"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeHref`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:152` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The address the link goes to. AEM passes a typed address without a scheme (www.google.com) as plain text, which a browser would open as a page of this site; a value that looks like a web address gets https:// instead. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string} value the authored link |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:94`: `const href = normalizeHref(values.link);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button.js`
 
-NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
+NOT VERIFIED Last commit: 5abfa1c 2026-12-31 (+ uncommitted changes).
 
 ### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readRows`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:34` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the authored values by setting name, and the authored link element |
 | 5 | Ownership | NOT VERIFIED |
@@ -3332,16 +3358,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:87`: `const { values, anchor } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:89`: `const { values, anchor } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSafe`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:52` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:54` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | only web, mail and phone addresses (and relative paths) become links |
 | 5 | Ownership | NOT VERIFIED |
@@ -3357,16 +3383,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:94`: `if (!href || !isSafe(href)) {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:99`: `if (!href || !isSafe(href)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `hiddenText`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:60` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:62` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3382,16 +3408,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:120`: `link.replaceChildren(hiddenText(name), icon);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:127`: `link.replaceChildren(hiddenText(name), icon);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openInModal`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:68` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:70` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Button Type Modal: the page opens in the site's modal |
 | 5 | Ownership | NOT VERIFIED |
@@ -3407,16 +3433,16 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:135`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:83` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:85` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | NOT VERIFIED |
@@ -3424,17 +3450,17 @@ NOT VERIFIED Last commit: 5abfa1c 2026-12-31.
 | 7 | Input parameters | `block`: {Element} block The Proxy Button block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `readRows`, `isSafe`, `hiddenText`, `openInModal`, `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
+| 10 | Dependencies | `readRows`, `isSafe`, `hiddenText`, `openInModal`, `isEditor (scripts/scripts.js)`, `iconOf (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `isUnderlined (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `linkClasses (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `normalizeHref (blocks/tcs-proxy/proxy-button/proxy-button-config.js)`, `opensInModal (blocks/tcs-proxy/proxy-button/proxy-button-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | logs with console.warn/error, optional chaining (derived from the code) |
+| 14 | Error handling | logs with console.warn/error (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5abfa1c 2026-12-31 |
+| 20 | Last verified revision | 5abfa1c 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 

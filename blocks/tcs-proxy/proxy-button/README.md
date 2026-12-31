@@ -25,7 +25,8 @@ of `../shared/upstream-manifest.json`.
 
 | Field | Property | Notes |
 |---|---|---|
-| Link, Text, Title | `link`, `linkText`, `linkTitle` | TCS fields with the same names and types as Adobe's button fields, and the sheet's help texts. |
+| Link | `link` | aem-content, with the sheet's help text. A bare web address (`www.google.com`, `google.com/about`) gets `https://` (`normalizeHref()`); paths, `#anchors`, `mailto:`/`tel:` and file names such as `about.html` are kept as authored. |
+| Text, Title | `linkLabel`, `linkTooltip` | The sheet's help texts. Not named `linkText` / `linkTitle`: AEM folds those into the link and drops them when the link isn't an AEM resource or an `http(s)://`/`#` address (so `www.google.com` showed the address instead of the Text). As their own rows they always render. Content saved as `linkText` / `linkTitle`, or folded into the link, is still read; the tooltip `decorateButtons()` copies from the link text is not used. |
 | Button Type | `linkTarget` | `default` / `newWindow` / `modal`. The spreadsheet's `linkType` (and `buttonType`) are read as aliases; `linkType` itself is Adobe's strong/em field and `buttonType` fails `xwalk/no-orphan-collapsible-fields`. |
 | Style tab: View, Style, Icon, Alignment, Text Decoration | `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` | Style is hidden for the Link view; Icon is shown only for the Icon view. |
 | Additional properties | shared | Every field of `models/_additional-properties.json`, referenced one by one in its order (a unit test fails if the shared tab gains a field this list lacks). |
@@ -35,7 +36,10 @@ of `../shared/upstream-manifest.json`.
 Dialog tabs as in the spreadsheet: Content (Link, Text, Title, Button Type), Style, Additional
 properties.
 
-Matches the Proxy button sheet, except two property names:
+Matches the Proxy button sheet, except these property names:
+- Text and Title are stored as `linkLabel` / `linkTooltip`, not `linkText` / `linkTitle`
+  (see the table above): buttons saved before this change keep showing their text, but
+  their dialog's Text and Title are empty until entered again.
 - Button Type is stored as `linkTarget`, not the sheet's `linkType`: `linkType` is
   Adobe's link field that only wraps the link in strong/em (a key-value block would fold
   it into the link), and `buttonType` fails `xwalk/no-orphan-collapsible-fields`. Content

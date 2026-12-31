@@ -2,7 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  DEFAULTS, iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
+  DEFAULTS, iconOf, isUnderlined, linkClasses, normalizeConfig, normalizeHref, opensInModal,
+  settingOf,
 } from '../../../../blocks/tcs-proxy/proxy-button/proxy-button-config.js';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8'));
@@ -20,7 +21,7 @@ describe('Proxy Button model', () => {
     assert.equal(page.template['key-value'], true);
     const { fields } = model.models.find((entry) => entry.id === 'proxy-button');
     assert.deepEqual(fields.filter((entry) => entry.name).map((entry) => entry.name), [
-      'contentTab', 'link', 'linkText', 'linkTitle', 'linkTarget', 'styleTab', 'linkView',
+      'contentTab', 'link', 'linkLabel', 'linkTooltip', 'linkTarget', 'styleTab', 'linkView',
       'linkStyle', 'linkIcon', 'linkAlignment', 'textDecoration',
       'classes_motionSpeed', 'classes_animationTrigger',
     ]);
@@ -36,8 +37,14 @@ describe('Proxy Button model', () => {
     assert.ok(!JSON.stringify(model).includes('models/_button.json'), 'references Adobe\'s button file');
     assert.equal(field('link').component, 'aem-content');
     assert.equal(field('link').description, 'An AEM page, an asset or a URL.');
-    assert.equal(field('linkText').description, 'The label of the button (the accessible name of an icon button).');
-    assert.equal(field('linkTitle').description, 'Optional tooltip (most buttons need none).');
+    assert.equal(field('linkLabel').label, 'Text');
+    assert.equal(field('linkLabel').description, 'The label of the button (the accessible name of an icon button).');
+    assert.equal(field('linkTooltip').label, 'Title');
+    assert.equal(field('linkTooltip').description, 'Optional tooltip (most buttons need none).');
+    // not linkText / linkTitle: AEM folds those into the link and drops them when the
+    // link isn't a page, an asset or an https:// address (for example www.google.com)
+    const collapsing = /(Text|Title|Type|Alt|MimeType)$/;
+    assert.deepEqual(fields.filter((entry) => collapsing.test(entry.name || '')).map((entry) => entry.name), []);
     // tabs as in the spreadsheet: Content, Style, then Additional properties
     assert.deepEqual(fields.filter((entry) => entry.component === 'tab').map((entry) => entry.label), ['Content', 'Style']);
     assert.equal(fields[0].name, 'contentTab');
@@ -81,6 +88,9 @@ describe('Proxy Button settings', () => {
   });
 
   it('maps spreadsheet row names', () => {
+    assert.equal(settingOf('linkLabel'), 'linkText');
+    assert.equal(settingOf('linkTooltip'), 'linkTitle');
+    assert.equal(settingOf('linkText'), 'linkText');
     assert.equal(settingOf('Button Type'), 'linkTarget');
     assert.equal(settingOf('linkType'), 'linkTarget');
     assert.equal(settingOf('linkTarget'), 'linkTarget');
@@ -102,5 +112,29 @@ describe('Proxy Button settings', () => {
     assert.equal(isUnderlined({ textDecoration: 'none' }), false);
     assert.equal(opensInModal('/en/modal/contact', ORIGIN), true);
     assert.equal(opensInModal('https://www.example.com/', ORIGIN), false);
+  });
+});
+
+describe('Proxy Button link address', () => {
+  it('adds https:// to a web address typed without it', () => {
+    assert.equal(normalizeHref('www.google.com'), 'https://www.google.com');
+    assert.equal(normalizeHref(' google.com '), 'https://google.com');
+    assert.equal(normalizeHref('www.tcs.com/en/about?x=1#top'), 'https://www.tcs.com/en/about?x=1#top');
+    assert.equal(normalizeHref('sub.example.co.uk:8080/path'), 'https://sub.example.co.uk:8080/path');
+  });
+
+  it('keeps addresses with a scheme, paths of this site and file names', () => {
+    assert.equal(normalizeHref('https://www.google.com'), 'https://www.google.com');
+    assert.equal(normalizeHref('http://example.com'), 'http://example.com');
+    assert.equal(normalizeHref('mailto:info@tcs.com'), 'mailto:info@tcs.com');
+    assert.equal(normalizeHref('tel:+911234'), 'tel:+911234');
+    assert.equal(normalizeHref('/content/tcs-eds/en/about.html'), '/content/tcs-eds/en/about.html');
+    assert.equal(normalizeHref('#anchor-our-services'), '#anchor-our-services');
+    assert.equal(normalizeHref('./about'), './about');
+    assert.equal(normalizeHref('about.html'), 'about.html');
+    assert.equal(normalizeHref('brochure.pdf'), 'brochure.pdf');
+    assert.equal(normalizeHref('about'), 'about');
+    assert.equal(normalizeHref(''), '');
+    assert.equal(normalizeHref(undefined), '');
   });
 });
