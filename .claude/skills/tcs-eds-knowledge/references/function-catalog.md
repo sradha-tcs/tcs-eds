@@ -2047,7 +2047,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 
 ## `blocks/tcs-content/quote/quote-config.js`
 
-Pure settings of the Quote block: the authored option rows (image positions, BG Color, Motion Speed, Animation Trigger) normalized against allowlists, the block classes, and the file-name alt test. No DOM. Unit-tested. Last commit: 3c2df00 2026-12-31 (+ uncommitted changes).
+Pure settings of the Quote block: the authored option rows (image positions, BG Color, Motion Speed, Animation Trigger) normalized against allowlists, the block classes, and the file-name alt test. No DOM. Unit-tested. Last commit: 18ab33f 2026-12-31.
 
 ### normalizeKey (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-normalizekey"></a>
 
@@ -2072,7 +2072,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote-config.js:59`: `return SETTINGS[normalizeKey(name)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### settingOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-settingof"></a>
 
@@ -2097,7 +2097,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote-config.js:71`: `const setting = settingOf(name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### normalizeConfig (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-normalizeconfig"></a>
 
@@ -2122,7 +2122,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:170`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | Unknown values fall back to the default with a warning; no authored text becomes a class. |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### classesOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-classesof"></a>
 
@@ -2147,7 +2147,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:185`: `block.classList.add(...classesOf(config, { hasImage: !!media }));` |
 | 19 | Known limitations | Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`). |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### cardClassesOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-cardclassesof"></a>
 
@@ -2172,7 +2172,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:180`: `card.classList.add(...cardClassesOf(config, { hasText: content.hasText }));` |
 | 19 | Known limitations | BG Color goes on the quote card only; the block stays transparent. |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### trimLeadingQuoteMarks (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-trimleadingquotemarks"></a>
 
@@ -2197,7 +2197,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:85`: `first.textContent = trimLeadingQuoteMarks(first.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### trimTrailingQuoteMarks (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-trimtrailingquotemarks"></a>
 
@@ -2222,7 +2222,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:87`: `last.textContent = trimTrailingQuoteMarks(last.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### isFileNameAlt (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-isfilenamealt"></a>
 
@@ -2247,11 +2247,11 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:66`: `img.alt = isFileNameAlt(alt, img.getAttribute('src')) ? '' : alt;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ## `blocks/tcs-content/quote/quote.js`
 
-Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: 3c2df00 2026-12-31 (+ uncommitted changes).
+Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: 18ab33f 2026-12-31.
 
 ### readRows (quote.js) <a id="blocks-tcs-content-quote-quote-js-readrows"></a>
 
@@ -2276,7 +2276,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:169`: `const { raw, cells } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### textOf (quote.js) <a id="blocks-tcs-content-quote-quote-js-textof"></a>
 
@@ -2301,7 +2301,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:65`: `const alt = altCell ? textOf(altCell) : (img.getAttribute('alt') || '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### buildMedia (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildmedia"></a>
 
@@ -2326,7 +2326,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:174`: `const media = buildMedia(cells.image, cells.imagealt);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### trimTypedQuoteMarks (quote.js) <a id="blocks-tcs-content-quote-quote-js-trimtypedquotemarks"></a>
 
@@ -2351,7 +2351,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:113`: `if (hasQuote && !isEditor()) trimTypedQuoteMarks(blockquote);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### buildQuote (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildquote"></a>
 
@@ -2376,7 +2376,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:175`: `const content = buildQuote(cells);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### playOnLoad (quote.js) <a id="blocks-tcs-content-quote-quote-js-playonload"></a>
 
@@ -2401,7 +2401,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:187`: `if (config.animationTrigger === 'motion-on-load') playOnLoad(block);` |
 | 19 | Known limitations | Only with Animation Trigger "On Page Load". Inside a fragment the section may still be hidden when it fires; the quote then appears without the transition. |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ### decorate (quote.js) <a id="blocks-tcs-content-quote-quote-js-decorate"></a>
 
@@ -2426,7 +2426,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Quote and fill the Content tab |
 | 19 | Known limitations | Second call is a no-op. Layout from the Figma "Text-Image-Overlap" variables; tablet 37.5rem, desktop 75rem (design system). |
-| 20 | Last verified revision | 3c2df00 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 18ab33f 2026-12-31 |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 
