@@ -2864,72 +2864,24 @@
     "id": "gen-carousel",
     "fields": [
       {
-        "component": "tab",
-        "name": "contentTab",
-        "label": "Content"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "style",
-        "label": "Style",
-        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark, Dark Green and Navy.",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Grey",
-            "value": "bg-grey"
-          },
-          {
-            "name": "Dark",
-            "value": "bg-dark"
-          },
-          {
-            "name": "Dark Green",
-            "value": "bg-dark-green"
-          },
-          {
-            "name": "Navy",
-            "value": "bg-navy-color"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "sectionWidth",
-        "label": "Width Type",
-        "value": "full-width",
-        "options": [
-          {
-            "name": "Full Width",
-            "value": "full-width"
-          },
-          {
-            "name": "Fixed Width",
-            "value": "fixed-width"
-          }
-        ]
-      },
-      {
         "component": "select",
         "valueType": "string",
         "name": "scrollBehavior",
         "label": "Scroll Behavior",
-        "description": "Allow to Scroll: the standard carousel. Complete to Scroll: Sticky Scroll Teaser on desktop (stays pinned below the header while scrolling moves through its slides, back when scrolling up, then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel).",
-        "value": "allow-to-scroll",
+        "description": "How slides transition: manual-scroll (swipe/buttons only) or auto-scroll (automatic rotation with optional pause button).",
+        "value": "auto-scroll",
         "options": [
           {
-            "name": "Allow to Scroll",
-            "value": "allow-to-scroll"
+            "name": "Manual (swipe and buttons)",
+            "value": "manual-scroll"
           },
           {
-            "name": "Complete to Scroll",
-            "value": "complete-to-scroll"
+            "name": "Auto-rotating (with pause button)",
+            "value": "auto-scroll"
+          },
+          {
+            "name": "Combined (all controls)",
+            "value": "manual-auto"
           }
         ]
       },
@@ -2937,17 +2889,55 @@
         "component": "select",
         "valueType": "string",
         "name": "scrollMode",
-        "label": "Scroll Type",
-        "description": "Manual: previous / next buttons, dots and swipe. Auto: slides advance on their own, with a pause button.",
-        "value": "manual-scroll",
+        "label": "Scroll Mode",
+        "description": "On desktop at 1200px+: complete-to-scroll enables smooth scroll-driven animation with sticky carousel; sticky-scroll is the legacy equivalent.",
+        "value": "standard",
         "options": [
           {
-            "name": "Manual Scroll",
-            "value": "manual-scroll"
+            "name": "Standard carousel",
+            "value": "standard"
           },
           {
-            "name": "Auto Scroll",
-            "value": "auto-scroll"
+            "name": "Sticky scroll with animation",
+            "value": "sticky-scroll"
+          },
+          {
+            "name": "Scroll-driven (desktop only)",
+            "value": "complete-to-scroll"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowNavigationStyle",
+        "label": "Arrow Navigation Style",
+        "description": "How navigation arrows are displayed.",
+        "value": "arrow-inline",
+        "options": [
+          {
+            "name": "Inline with dots",
+            "value": "arrow-inline"
+          },
+          {
+            "name": "Block arrows (larger)",
+            "value": "arrow-block"
+          },
+          {
+            "name": "Overlay arrows",
+            "value": "overlay"
+          },
+          {
+            "name": "Outside carousel",
+            "value": "outside"
+          },
+          {
+            "name": "In header",
+            "value": "header"
+          },
+          {
+            "name": "Counter (number of slides)",
+            "value": "counter"
           }
         ]
       },
@@ -2955,72 +2945,65 @@
         "component": "number",
         "valueType": "number",
         "name": "carouselInterval",
-        "label": "Autoplay interval (seconds)",
-        "description": "Time each slide is shown before the next one appears.",
+        "label": "Autoplay Interval (seconds)",
+        "description": "Time between slides (2-30 seconds). Only applies if auto-scroll is enabled. Requires JavaScript enabled.",
         "value": 5,
         "min": 2,
         "max": 30,
         "condition": {
-          "!==": [
+          "===": [
             {
-              "var": "scrollMode"
+              "var": "scrollBehavior"
             },
-            "manual-scroll"
+            "auto-scroll"
           ]
         }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "arrowNavigationStyle",
-        "label": "Arrow navigation style",
-        "description": "How the previous / next arrows look and where they sit.",
-        "value": "default",
-        "options": [
-          {
-            "name": "Default (No Navigation)",
-            "value": "default"
-          },
-          {
-            "name": "Arrows",
-            "value": "arrows"
-          },
-          {
-            "name": "01 / 05 Counter with Arrows",
-            "value": "arrows-counter"
-          }
-        ]
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "carouselAriaLabel",
-        "label": "Accessible name",
-        "description": "Names the carousel for screen reader users, e.g. Customer stories (default: Carousel)."
-      },
-      {
-        "component": "tab",
-        "name": "additionalTab",
-        "label": "Additional"
+        "label": "Accessible Label",
+        "description": "Accessible name for the carousel region (e.g. 'Featured products'). Leave empty to use the default.",
+        "value": ""
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "containerAnchor",
         "label": "Anchor ID",
-        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "description": "Unique name for linking to this carousel, e.g. featured-slides; use in URL as #featured-slides. Lowercase letters, numbers and hyphens.",
+        "value": "",
         "validation": {
-          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
-          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+          "regExp": "^(anchor-[a-z0-9][a-z0-9-]*)?$",
+          "customErrorMsg": "Start with 'anchor-' followed by lowercase letters, numbers and single hyphens, e.g. anchor-featured-slides."
         }
       },
       {
         "component": "boolean",
         "valueType": "boolean",
         "name": "containerHide",
-        "label": "Hide block",
-        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "label": "Hide Section",
+        "description": "Hides the section with display:none if checked.",
         "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "sectionWidth",
+        "label": "Section Width",
+        "description": "Full Width uses the whole screen width. Fixed Width centres the content.",
+        "value": "fixed-width",
+        "options": [
+          {
+            "name": "Fixed Width",
+            "value": "fixed-width"
+          },
+          {
+            "name": "Full Width",
+            "value": "full-width"
+          }
+        ]
       }
     ]
   },
