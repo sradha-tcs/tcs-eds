@@ -145,7 +145,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "audio-clip"
       ]
     }
   ]
