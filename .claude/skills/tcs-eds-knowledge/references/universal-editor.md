@@ -67,8 +67,8 @@ scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 
 | Need | Control | Example in repo |
 |---|---|---|
-| Dropdown | `select` + `options[{name,value}]` + `value` default | `sectionWidth`, `textWidth`, `sectionStyle` (blank Default option), `backgroundPosition` (proxy-section) |
-| Toggle | `boolean`, default `true`/`false` | `roundedEdge`, `backgroundOverlay`, `classes_hide-block` |
+| Dropdown | `select` + `options[{name,value}]` + `value` default | `sectionWidth`, `textWidth`, `sectionStyle` (blank Default option) (proxy-section) |
+| Toggle | `boolean`, default `true`/`false` | `roundedEdge`, `classes_hide-block` |
 | Image picker | `reference` (`multi: false`) + `<name>Alt`/description text | `backgroundImage` + `backgroundImageDescription`; Adobe `image` + `imageAlt` |
 | Page/link picker | `aem-content` | fragment `reference`, button `link` |
 | Rich text | `richtext` (inline in UE) | Adobe Text (no dialog) |

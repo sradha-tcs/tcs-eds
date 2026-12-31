@@ -65,7 +65,7 @@ main > .section > .section-background {
   border-radius: inherit;
   pointer-events: none;
   background-image: var(--section-background-image, none);
-  background-position: var(--section-background-position, center);
+  background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -81,19 +81,15 @@ main > .section > .section-background .section-background-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--section-background-position, center);
+  object-position: center;
 }
 
-/* Theme overlay [figma: Surface/Hero image overlay] keeps text readable over any image */
+/* Theme overlay [figma: Surface/Hero image overlay], always on: keeps text readable over any image */
 main > .section > .section-background::after {
   content: '';
   position: absolute;
   inset: 0;
   background-color: var(--color-surface-image-overlay);
-}
-
-main > .section.no-background-overlay > .section-background::after {
-  content: none;
 }
 
 /*

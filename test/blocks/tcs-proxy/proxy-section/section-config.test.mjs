@@ -98,13 +98,14 @@ describe('readValue', () => {
 });
 
 describe('unchanged properties', () => {
-  it('background image with alt text, overlay and focal point', () => {
-    const c = resolveSectionConfig({
-      backgroundimage: '/media_1.jpg', backgroundimagedescription: ' Team ', backgroundoverlay: 'false', backgroundposition: 'top',
-    });
-    assert.deepEqual(c.image, {
-      src: '/media_1.jpg', alt: 'Team', overlay: false, position: 'top',
-    });
+  it('background image with alt text', () => {
+    const c = resolveSectionConfig({ backgroundimage: '/media_1.jpg', backgroundimagedescription: ' Team ' });
+    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: 'Team' });
+  });
+  it('Image Overlay and Focal Point saved before their removal are ignored, without warnings', () => {
+    const c = resolveSectionConfig({ backgroundimage: '/media_1.jpg', backgroundoverlay: 'false', backgroundposition: 'top' });
+    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: '' });
+    assert.deepEqual(c.warnings, []);
   });
 });
 

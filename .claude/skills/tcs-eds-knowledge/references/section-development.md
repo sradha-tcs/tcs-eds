@@ -20,8 +20,8 @@ section-metadata rows ─► aem.js decorateSections ─► data-sectionwidth (o
                                                      data-textwidth, data-sectionstyle (or data-stylemode /
                                                      data-backgroundcolorlight, saved before 2026-12-31),
                                                      data-roundededge, data-backgroundimage,
-                                                     data-backgroundimagedescription, data-backgroundoverlay,
-                                                     data-backgroundposition, (id on published pages / data-id in editor)
+                                                     data-backgroundimagedescription,
+                                                     (id on published pages / data-id in editor)
                        ─► resolveSectionConfig(dataset) ─► classes + image layer + anchor id (proxy-section.js)
 ```
 
@@ -35,8 +35,7 @@ section-metadata rows ─► aem.js decorateSections ─► data-sectionwidth (o
 | Rounded Edge | `roundedEdge` (`false`) | `.rounded-edge` (`--section-border-radius` = `--radius-xl` 1.5rem [placeholder]); Fixed Width panels are capped at 1440px and centred | |
 | Background Image | `backgroundImage` (reference) | `.has-background-image` + `.section-background` layer (`z-index: -1`, cover); site media gets 750/2000px renditions; the first section loads eagerly (possible LCP) | |
 | Image Alt Text | `backgroundImageDescription` (shown when an image is set) | empty: decorative CSS background, layer `aria-hidden="true"`. Filled: `<picture>` with that alt text | |
-| Image Overlay | `backgroundOverlay` (`true`) | `::after` scrim `--color-surface-image-overlay`; off adds `.no-background-overlay` | |
-| Image Focal Point | `backgroundPosition` (`center`; top, bottom, left, right) | `--section-background-position` | |
+| Image overlay and position (no fields) | none: Image Overlay and Image Focal Point were removed on 2026-12-31; saved `backgroundoverlay` / `backgroundposition` values are ignored | always: `::after` scrim `--color-surface-image-overlay`; image cropped around its centre | `proxy-section.css` |
 | Anchor name | `id` (regExp `^#?[a-z0-9][a-z0-9-]*$`) | section `id`, kept as typed without the optional `#` by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
 
 Sections with a visible background (dark, light-canvas, image) become bands: margins 0,
@@ -83,13 +82,13 @@ a section has the TCS fields. Moving old sections to the new dialog means changi
 - **Add a section property:**
   1. Follow `proxy-overlays.md` 4.1: model field + `tcsExtensions` + `section-config.js`
      (default and options) + `resolveSectionConfig` + `enhanceSection` + CSS.
-  2. Remember the `xwalk/max-cells` allowance of 12 for `proxy-section` (10 cells used) and
-     17 for `columns-container`, which reuses every Proxy Section field (16 used).
+  2. Remember the `xwalk/max-cells` allowance of 12 for `proxy-section` (8 cells used) and
+     17 for `columns-container`, which reuses every Proxy Section field (14 used).
 - **Change theme behaviour:**
   1. The tokens live in `global.css` (`.theme-light`, `.theme-dark`); the section maps to
      them.
-  2. Check both section models, each Style, nested fragments, images with overlay on and
-     off, and contrast (the Dark-over-image adjustment in `proxy-section.css`).
+  2. Check both section models, each Style, nested fragments, images (overlay always on),
+     and contrast (the Dark-over-image adjustment in `proxy-section.css`).
 - **Validate:**
   1. Run `npm run build:json` (section checks) and `npm run lint`.
   2. On the preview, check the classes on `main > .section`, the computed

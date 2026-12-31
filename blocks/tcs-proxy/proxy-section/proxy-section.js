@@ -12,7 +12,6 @@
  */
 import { createOptimizedPicture } from '../../../scripts/aem.js';
 import {
-  BACKGROUND_POSITIONS,
   SECTION_DEFAULTS,
   SECTION_STYLES,
   resolveSectionConfig,
@@ -118,7 +117,6 @@ function decorateBackgroundImage(section, image, eager) {
 
   const layer = document.createElement('div');
   layer.className = 'section-background';
-  layer.style.setProperty('--section-background-position', BACKGROUND_POSITIONS[image.position]);
 
   if (image.alt) {
     let picture;
@@ -153,7 +151,6 @@ function decorateBackgroundImage(section, image, eager) {
   }
 
   section.classList.add('has-background-image');
-  if (!image.overlay) section.classList.add('no-background-overlay');
   section.prepend(layer);
 }
 

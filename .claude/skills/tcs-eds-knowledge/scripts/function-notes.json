@@ -517,7 +517,7 @@
       "performance": "none"
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateBackgroundImage": {
-      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image` and maybe `no-background-overlay`",
+      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image` (the overlay is always on)",
       "returns": "nothing",
       "accessibility": "decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`)",
       "performance": "the first section loads its image eagerly (possible LCP), others lazily",
@@ -542,10 +542,6 @@
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#isTrue": {
       "purpose": "True for the string or boolean `true` (case and whitespace ignored).",
-      "returns": "boolean"
-    },
-    "blocks/tcs-proxy/proxy-section/section-config.js#isFalse": {
-      "purpose": "True for the string or boolean `false` (case and whitespace ignored).",
       "returns": "boolean"
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#legacyStyle": {

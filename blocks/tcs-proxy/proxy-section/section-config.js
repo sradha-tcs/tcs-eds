@@ -37,23 +37,12 @@ export const SECTION_STYLES = {
   'bg-dark': { label: 'Dark', classes: ['dark'], figma: 'Surface/Canvas, Dark = Blue/950' },
 };
 
-/** Image Focal Point (backgroundPosition): value -> CSS object/background position */
-export const BACKGROUND_POSITIONS = {
-  center: 'center',
-  top: 'center top',
-  bottom: 'center bottom',
-  left: 'left center',
-  right: 'right center',
-};
-
 /** Defaults, applied when a property was never saved */
 export const SECTION_DEFAULTS = {
   sectionWidth: 'full-width',
   textWidth: 'text-width-default',
   sectionStyle: '',
   roundedEdge: false,
-  backgroundOverlay: true,
-  backgroundPosition: 'center',
 };
 
 /** Anchor name: same rule as the field validation in proxy-section.model.json */
@@ -76,7 +65,6 @@ export function toAnchorId(text) {
 }
 
 const isTrue = (value) => String(value).trim().toLowerCase() === 'true';
-const isFalse = (value) => String(value).trim().toLowerCase() === 'false';
 
 /**
  * A property under its current name, else under the name existing content saved
@@ -132,8 +120,6 @@ export function resolveSectionConfig(data = {}) {
   const image = imageSrc ? {
     src: imageSrc,
     alt: String(data.backgroundimagedescription || '').trim(),
-    overlay: !isFalse(data.backgroundoverlay ?? SECTION_DEFAULTS.backgroundOverlay),
-    position: pick(data.backgroundposition, Object.keys(BACKGROUND_POSITIONS), SECTION_DEFAULTS.backgroundPosition, 'Image Focal Point'),
   } : null;
 
   return {

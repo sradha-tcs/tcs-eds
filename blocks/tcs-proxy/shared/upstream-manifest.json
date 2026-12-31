@@ -223,8 +223,6 @@
         "roundedEdge",
         "backgroundImage",
         "backgroundImageDescription",
-        "backgroundOverlay",
-        "backgroundPosition",
         "id"
       ],
       "runtimeFiles": [

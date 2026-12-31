@@ -703,58 +703,6 @@
         }
       },
       {
-        "component": "boolean",
-        "name": "backgroundOverlay",
-        "label": "Image Overlay",
-        "description": "Tints the image with the theme overlay so text stays readable. Turn off only if you have checked the text contrast over the whole image.",
-        "valueType": "boolean",
-        "value": true,
-        "condition": {
-          "!!": [
-            {
-              "var": "backgroundImage"
-            }
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "name": "backgroundPosition",
-        "label": "Image Focal Point",
-        "description": "The part of the image that stays visible when it is cropped.",
-        "valueType": "string",
-        "value": "center",
-        "options": [
-          {
-            "name": "Center",
-            "value": "center"
-          },
-          {
-            "name": "Top",
-            "value": "top"
-          },
-          {
-            "name": "Bottom",
-            "value": "bottom"
-          },
-          {
-            "name": "Left",
-            "value": "left"
-          },
-          {
-            "name": "Right",
-            "value": "right"
-          }
-        ],
-        "condition": {
-          "!!": [
-            {
-              "var": "backgroundImage"
-            }
-          ]
-        }
-      },
-      {
         "component": "text",
         "name": "id",
         "label": "Anchor name",
@@ -901,58 +849,6 @@
         "label": "Image alt text",
         "description": "Describe the image for screen readers. Leave empty if the image is decorative.",
         "valueType": "string",
-        "condition": {
-          "!!": [
-            {
-              "var": "backgroundImage"
-            }
-          ]
-        }
-      },
-      {
-        "component": "boolean",
-        "name": "backgroundOverlay",
-        "label": "Image Overlay",
-        "description": "Tints the image with the theme overlay so text stays readable. Turn off only if you have checked the text contrast over the whole image.",
-        "valueType": "boolean",
-        "value": true,
-        "condition": {
-          "!!": [
-            {
-              "var": "backgroundImage"
-            }
-          ]
-        }
-      },
-      {
-        "component": "select",
-        "name": "backgroundPosition",
-        "label": "Image Focal Point",
-        "description": "The part of the image that stays visible when it is cropped.",
-        "valueType": "string",
-        "value": "center",
-        "options": [
-          {
-            "name": "Center",
-            "value": "center"
-          },
-          {
-            "name": "Top",
-            "value": "top"
-          },
-          {
-            "name": "Bottom",
-            "value": "bottom"
-          },
-          {
-            "name": "Left",
-            "value": "left"
-          },
-          {
-            "name": "Right",
-            "value": "right"
-          }
-        ],
         "condition": {
           "!!": [
             {

@@ -169,9 +169,7 @@ async function validate() {
       check(new RegExp(`\\.${cls}\\b`).test(globalCss), `Style ${style.label}: global.css styles .${cls}`);
     });
   });
-  check(same(optionValues('backgroundPosition'), Object.keys(config.BACKGROUND_POSITIONS)), 'Image Focal Point options match');
   check(field('roundedEdge').value === config.SECTION_DEFAULTS.roundedEdge, 'Rounded Edge default matches');
-  check(field('backgroundOverlay').value === config.SECTION_DEFAULTS.backgroundOverlay, 'Image Overlay default matches');
   check(field('id').validation?.regExp === config.ANCHOR_PATTERN, 'Anchor name validation matches section-config.js');
 
   // 5. registration

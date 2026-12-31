@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Section Image Overlay and Focal Point removed (verified on branch `feature/section` from `tcs-eds` `a6238c9`)
+
+- `backgroundOverlay` and `backgroundPosition` removed from the dialog, `section-config.js`
+  (`BACKGROUND_POSITIONS`), `proxy-section.js`, the model check and `tcsExtensions`.
+- Every background image keeps the theme overlay (always on) and is cropped around its
+  centre. The `.no-background-overlay` class and `--section-background-position` are gone.
+- Saved values stay in the content and are ignored, without warnings. Proxy Section uses
+  8 dialog cells, Columns Container 14 (limit 17).
+
 ## 2026-12-31: Proxy Section Style field (verified on branch `feature/section` from `tcs-eds` `82bbda8`)
 
 - **Style** (`sectionStyle`) replaces Style Mode, Background Color (Light) and Background

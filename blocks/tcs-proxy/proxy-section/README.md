@@ -12,7 +12,7 @@ at build time, and the decoration runs after the OOTB decoration at runtime.
 | File | Purpose |
 |---|---|
 | `proxy-section.model.json` | `proxy-section` definition (OOTB definition by reference, TCS id), the TCS model extension (OOTB fields by reference, then the TCS fields) and the effective section filter. |
-| `section-config.js` | Approved values: Width Type, Text width, Style → global.css classes, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
+| `section-config.js` | Approved values: Width Type, Text width, Style → global.css classes, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
 | `proxy-section.js` | Runtime proxy: maps the properties to classes and adds the background image layer and the anchor id. |
 | `proxy-section.css` | Presentation of the TCS properties. Uses only tokens from `styles/global.css`. |
 | `upstream-baseline.json` | The Adobe revision this proxy is built on, plus the documented filter exclusions. |
@@ -121,8 +121,6 @@ that lazy-loads a decorative background image.
 | `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
 | `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
 | `backgroundImageDescription` | Image alt text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
-| `backgroundOverlay` | Image Overlay (default on) | `data-backgroundoverlay` | `.no-background-overlay` when off |
-| `backgroundPosition` | Image Focal Point | `data-backgroundposition` | `--section-background-position` |
 | `id` | Anchor name | `id` (published) / `data-id` (editor) | Section `id`: rule `^#?[a-z0-9][a-z0-9-]*$`, kept as typed without the optional `#`, unique, `scroll-margin-top` |
 
 Notes:
@@ -135,6 +133,10 @@ Notes:
   Dark (both former dark colours were Blue 950), Light grey is Grey, White and
   None are Default. Once Style is saved, even as Default, it decides. Their dialog
   shows Default until an author saves a Style.
+- **Image Overlay and Image Focal Point removed (2026-12-31, on request):** every
+  background image has the theme overlay (`--color-surface-image-overlay`) so text stays
+  readable, and is cropped around its centre. Values saved earlier
+  (`backgroundOverlay`, `backgroundPosition`) stay in the content and are ignored.
 - **Default inherits:** no class, so the section shows the page background, and a
   fragment section inside a Dark section stays dark.
 - **Highlight:** OOTB behaviour, unchanged: Default doesn't paint over the
@@ -219,7 +221,7 @@ the next build, and the validation confirms they're present.
 
 - Style Default, Grey and Dark, with Fixed Width and Full Width; a section saved with the former Style Mode / Background Color.
 - Rounded Edge on and off, with and without a background image.
-- Background image, decorative and meaningful, with the overlay on and off, and each focal point.
+- Background image, decorative and meaningful, in each Style (the overlay is always on; the image is centred).
 - Width Type: a section saved with `contentWidth` (old), one saved with `sectionWidth`, and one with neither (Full Width).
 - Text width With Right Space below and above 75rem, with default content and a block in the section.
 - Anchor name: direct URL, in-page link, keyboard (Tab after following the link), a leading `#` or digit, a duplicate, and invalid input.
