@@ -3,6 +3,20 @@ import {
   iconOf, isUnderlined, linkClasses, normalizeConfig, opensInModal, settingOf,
 } from './proxy-button-config.js';
 
+/*
+ * Proxy Button: one link shown as a button (Figma Button 1:621, with its trailing
+ * arrow), an icon-only button, or a text link (Figma Link Button 1:791, with its
+ * chevron). A key-value block, not Adobe's default content button: that one can
+ * only carry the link, text, title and bold / italic.
+ *
+ * Content contract (key-value rows): link (an <a>, with linkText and linkTitle
+ * collapsed into it, or plain rows), linkTarget (default / newWindow / modal),
+ * linkView, linkStyle, linkIcon, linkAlignment, textDecoration. Runs once per
+ * element (data-proxy-button-ready). The authored <a> is kept, so its href stays
+ * in the delivered HTML.
+ */
+
+// TODO localisation: no placeholders sheet yet, so these labels are English
 const LABELS = {
   newWindow: ' (opens in a new window)',
   icons: {
@@ -16,6 +30,7 @@ const LABELS = {
 
 const SAFE_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
 
+/** the authored values by setting name, and the authored link element */
 function readRows(block) {
   const values = {};
   let anchor = null;
@@ -33,6 +48,7 @@ function readRows(block) {
   return { values, anchor };
 }
 
+/** only web, mail and phone addresses (and relative paths) become links */
 function isSafe(href) {
   try {
     return SAFE_PROTOCOLS.includes(new URL(href, window.location.href).protocol);
@@ -48,6 +64,7 @@ function hiddenText(text) {
   return span;
 }
 
+/** Button Type Modal: the page opens in the site's modal */
 function openInModal(link) {
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', async (event) => {
@@ -60,7 +77,7 @@ function openInModal(link) {
 }
 
 /**
- * Decorates a Proxy Button block.
+ * loads and decorates the block
  * @param {Element} block The Proxy Button block
  */
 export default function decorate(block) {
@@ -85,10 +102,12 @@ export default function decorate(block) {
     return;
   }
 
+  // the authored link keeps its attributes (and editor instrumentation)
   const link = anchor || document.createElement('a');
   link.setAttribute('href', href);
   link.className = linkClasses(config).join(' ');
   const title = (values.linkTitle || link.getAttribute('title') || '').trim();
+  // a tooltip that repeats the text adds nothing for anyone
   if (title && title !== text) link.title = title;
   else link.removeAttribute('title');
 

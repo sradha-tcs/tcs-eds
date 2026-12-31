@@ -29,7 +29,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 0da44b3 2026-12-31 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 8e8caaa 2026-12-31 (+ uncommitted changes) |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | n/a (default content) | 54af790 2026-12-31 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 7c738f1 2026-12-31 |
@@ -318,16 +318,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-button/proxy-button.js` imports `scripts/scripts.js`, `blocks/tcs-proxy/proxy-button/proxy-button-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-proxy/proxy-button/proxy-button.css`; global tokens: `--space-400`, `--button-padding-inline-tertiary`, `--icon-size-l`, `--color-action-primary`, `--color-surface-panel`, `--color-text-primary`, `--space-600`, `--space-100`, `--color-link`, `--font-family-body`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`; block-local custom properties: `--proxy-button-icon` |
+| 13 | CSS dependencies | `blocks/tcs-proxy/proxy-button/proxy-button.css`; global tokens: `--space-400`, `--button-padding-inline-tertiary`, `--icon-size-l`, `--color-action-primary`, `--color-surface-panel`, `--color-surface-canvas`, `--color-text-primary`, `--color-border-subtle`, `--color-text-secondary`, `--space-600`, `--space-100`, `--color-link`, `--font-family-body`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--color-link-hover`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`; block-local custom properties: `--proxy-button-icon` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | no media queries (fluid) |
+| 16 | Responsive behaviour | media queries: `(forced-colors: active)` |
 | 17 | Accessibility requirements | Uses a real anchor, preserves its authored text and destination, keeps a visible focus ring, and gives icon-only views an accessible name. New-window and modal behaviour must retain keyboard operation. (JS sets: `aria-haspopup`, `aria-hidden`) |
 | 18 | Crawlability | The authored link remains in the initial HTML; JavaScript only applies view/style classes and modal or new-window behaviour. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Modal links open only same-site pages. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified. |
 | 21 | Example usage | Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration. |
-| 22 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 54af790 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `modal` |
 | 24 | Upstream Adobe dependencies | `models/_button.json` (last changed upstream in `986b77f`); TCS extensions: `contentTab`, `linkTarget`, `styleTab`, `linkView`, `linkStyle`, `linkIcon`, `linkAlignment`, `textDecoration` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support |

@@ -131,18 +131,18 @@ listed separately; their parent's entry names them where it matters.
 | [renderMeta](#blocks-tcs-content-video-video-js-rendermeta) | `blocks/tcs-content/video/video.js:316` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [renderFallback](#blocks-tcs-content-video-video-js-renderfallback) | `blocks/tcs-content/video/video.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-content-video-video-js-decorate) | `blocks/tcs-content/video/video.js:366` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [settingOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:42` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [loose](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:46` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:48` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [linkClasses](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:64` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isUnderlined](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:71` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [iconOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:75` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [opensInModal](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:80` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [readRows](#blocks-tcs-proxy-proxy-button-proxy-button-js-readrows) | `blocks/tcs-proxy/proxy-button/proxy-button.js:19` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [isSafe](#blocks-tcs-proxy-proxy-button-proxy-button-js-issafe) | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [hiddenText](#blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext) | `blocks/tcs-proxy/proxy-button/proxy-button.js:44` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [openInModal](#blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button.js:51` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-proxy-proxy-button-proxy-button-js-decorate) | `blocks/tcs-proxy/proxy-button/proxy-button.js:66` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:56` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [linkClasses](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:90` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isUnderlined](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:103` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [iconOf](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:113` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [opensInModal](#blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:124` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [readRows](#blocks-tcs-proxy-proxy-button-proxy-button-js-readrows) | `blocks/tcs-proxy/proxy-button/proxy-button.js:34` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [isSafe](#blocks-tcs-proxy-proxy-button-proxy-button-js-issafe) | `blocks/tcs-proxy/proxy-button/proxy-button.js:52` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [hiddenText](#blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext) | `blocks/tcs-proxy/proxy-button/proxy-button.js:60` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [openInModal](#blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal) | `blocks/tcs-proxy/proxy-button/proxy-button.js:68` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-button-proxy-button-js-decorate) | `blocks/tcs-proxy/proxy-button/proxy-button.js:83` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -3114,20 +3114,20 @@ NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
 
-NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
+NOT VERIFIED Last commit: 8e8caaa 2026-12-31 (+ uncommitted changes).
 
 ### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOf`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:42` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:56` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | The setting a row key stands for, whatever its case or separators. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `key` |
-| 8 | Return value | NOT VERIFIED |
+| 7 | Input parameters | `key`: {string} key the row's first cell |
+| 8 | Return value | {string\|undefined} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3137,16 +3137,16 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:24`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:39`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loose`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:46` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:61` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3162,22 +3162,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:54`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:75`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:48` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | Valid settings from the authored values: unknown values fall back to the default, with a warning for the console. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `values = {}` |
-| 8 | Return value | nothing |
+| 7 | Input parameters | `values = {}`: {Object<string, string>} values authored values by setting name |
+| 8 | Return value | {{ config: Object, warnings: string[] }} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `loose` |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3187,22 +3187,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:71`: `const { config, warnings } = normalizeConfig(values);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:88`: `const { config, warnings } = normalizeConfig(values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `linkClasses`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:64` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:90` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | The classes of the link for a view and style. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `{ linkView, linkStyle }` |
-| 8 | Return value | NOT VERIFIED |
+| 8 | Return value | {string[]} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3212,22 +3212,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `link.className = linkClasses(config).join(' ');` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:108`: `link.className = linkClasses(config).join(' ');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isUnderlined`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:71` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:103` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | True when the label is underlined: only when Text Decoration is Underline (the spreadsheet's default is none). |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `{ textDecoration }` |
-| 8 | Return value | NOT VERIFIED |
+| 8 | Return value | {boolean} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3237,22 +3237,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:123`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `iconOf`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:75` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:113` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | The icon shown with the label: the chosen icon for the Icon view, the Figma arrow for buttons and the Figma chevron for links. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `{ linkView, linkIcon }` |
-| 8 | Return value | NOT VERIFIED |
+| 8 | Return value | {string} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3262,22 +3262,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:96`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:115`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `opensInModal`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:80` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:124` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | True when the address can open in the modal: a page of this site. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `href`; `origin` |
-| 8 | Return value | NOT VERIFIED |
+| 7 | Input parameters | `href`: {string} href the link address; `origin`: {string} origin the page origin |
+| 8 | Return value | {boolean} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-button/proxy-button.js` |
@@ -3287,22 +3287,22 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:135`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button.js`
 
-NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
+NOT VERIFIED Last commit: 8e8caaa 2026-12-31 (+ uncommitted changes).
 
 ### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readRows`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:19` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:34` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | the authored values by setting name, and the authored link element |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `block` |
@@ -3316,18 +3316,18 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:70`: `const { values, anchor } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:87`: `const { values, anchor } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSafe`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:36` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:52` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | only web, mail and phone addresses (and relative paths) become links |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `href` |
@@ -3341,16 +3341,16 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:77`: `if (!href || !isSafe(href)) {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:94`: `if (!href || !isSafe(href)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `hiddenText`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:44` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:60` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3366,18 +3366,18 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:101`: `link.replaceChildren(hiddenText(name), icon);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:120`: `link.replaceChildren(hiddenText(name), icon);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openInModal`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:51` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:68` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | Button Type Modal: the page opens in the site's modal |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `link` |
@@ -3391,18 +3391,18 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:116`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:135`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:66` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-button/proxy-button.js:83` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Decorates a Proxy Button block. |
+| 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `block`: {Element} block The Proxy Button block |
@@ -3418,7 +3418,7 @@ NOT VERIFIED Last commit: 8e8caaa 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8e8caaa 2026-12-31 |
+| 20 | Last verified revision | 8e8caaa 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
