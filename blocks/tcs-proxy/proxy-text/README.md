@@ -1,34 +1,53 @@
 # TCS proxy: Text
 
-Proxy for Adobe's Text (`models/_text.json`), a **default content component**
-(`core/franklin/components/text/v1/text`) edited inline as rich text, not an EDS block.
+Proxy for Adobe's Text (`models/_text.json`). Authors insert **Proxy Text**, an EDS block
+(`core/franklin/components/block/v1/block`, block `proxy-text`) with one rich-text field,
+edited in place in Universal Editor, and the Style options of the Proxy text spreadsheet.
+
+Why a block: Adobe's text resource (`core/franklin/components/text/v1/text`) renders only
+the rich text, so Style options and Additional properties would never reach the page.
+The block definition is an approved exception, recorded with its reason in
+`definitionBlocks` of `../shared/upstream-manifest.json`. Adobe ships no Text model, so
+the block opens the TCS model `proxy-text`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `proxy-text.model.json` | `proxy-text` definition (Adobe's `text` definition, TCS id), and Adobe's `models` passed through unchanged (today an empty list). |
+| `proxy-text.model.json` | `proxy-text` definition (Adobe's `text` by reference, with the approved block resource type and template), Adobe's `models` passed through (empty), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar). |
+| `proxy-text.js` | Marks the rich-text cell, sets the toolbar filter on it in the editor if missing, and runs Enable Text Animation. |
+| `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment and the word animation. |
+| `proxy-text-config.js` | Pure word splitting and animation delays (unit tested). |
 
-No JavaScript or CSS. Typography comes from `styles/global.css`.
+## Fields (model `proxy-text`)
 
-## Preserved Adobe behaviour
+| Tab | Field | Property | Rendered as |
+|---|---|---|---|
+| Content | Text | `text` (richtext) | the block's only cell |
+| Style | Enable Text Animation | `classes_text-animation` (boolean) | class `text-animation` |
+| Style | Maximum width | `classes_maxTextContentWidth` | `text-width-full` (Full width) or `space-right-block-25` (Right Space: 75% from 600px) |
+| Style | Text Style | `classes_textStyle` | `text-style-default`, `text-display-1..3`, `text-body-1..3`, `text-label-1` (paragraphs and lists) |
+| Style | Text Colour | `classes_textColor` | `text-color-default`, `-black`, `-grey-600`, `-white`, `-grey-200` |
+| Style | Alignment | `classes_textAlignment` | `text-align-left`, `-center`, `-right` |
+| Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-- Adobe ships **no properties model** for Text (`"models": []`). The definition has no
-  `template.model`. Authors edit the text inline in Universal Editor
-  (`data-richtext-model="text"` on the rendered element).
-- The stored rich text (paragraphs, lists, links, bold and italic) renders as Adobe's
-  semantic HTML. Nothing adds wrappers.
-- If Adobe ships a `text` model later, it flows through this proxy unchanged and the
-  comparison report flags it for review.
+Text Style, Text Colour and Alignment are in the spreadsheet's rich-text toolbar, but
+published pages keep only semantic inline formatting (bold, italic, underline,
+strikethrough, sub/superscript, code): per-paragraph fonts, colours and alignment are
+dropped. So they are block-level options here. Figma's Text Section (7813:13981) is
+Display 3 with Right Space.
 
-## TCS extensions
+## Rich-text toolbar (filter `proxy-text`)
 
-None yet. Ready for approved properties such as typography variant, alignment or
-theme-aware style. Add a model after the reference:
-`{ "id": "text", "fields": [ ... ] }`. Add `"text"` to `modelIds` and the field names
-to `tcsExtensions` in the manifest. Then check in Universal Editor that the properties
-panel shows it (AEM already emits `data-richtext-model="text"`). Don't add rich-text
-features the editor doesn't support.
+Format: bold, italic, underline, strikethrough, inline code. Blocks: paragraph, H1-H6.
+Lists: bullet, ordered. Indent, outdent. Insert: link, unlink, image, special characters.
+Superscript, subscript. Editor: remove formatting, clean up unsupported tags, paste as text.
+Governance lists `proxy-text` as a container with no children: its filter only sets the toolbar.
+
+## Existing default-content texts
+
+Texts authored with Adobe's Text keep rendering as default content
+(`data-richtext-model="text"`), edited inline as before.
 
 ## Adobe baseline
 
@@ -42,10 +61,10 @@ features the editor doesn't support.
 in place of Adobe's file (same position, so the generated file order is unchanged).
 
 Authors insert it as **Proxy Text** (`proxy-text`, group TCS Proxy): `models/_component-definition.json`
-references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/definitions`. That is
-Adobe's `text` definition by reference with only the id and menu title changed, so it creates the same
-resource type and template as before. Adobe's `text` definition is no longer registered.
-The section filter offers `proxy-text` (see `../shared/README.md`, Component governance).
+references `../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/definitions`, and
+`models/_component-filters.json` its `#/filters`. Adobe's `text` definition is no longer
+registered. The section and columns filters offer `proxy-text` (see `../shared/README.md`,
+Component governance). `scripts/scripts.js` maps the block to this folder in `BLOCK_PATHS`.
 
 ## Validation
 

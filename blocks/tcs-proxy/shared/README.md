@@ -14,7 +14,7 @@ blocks/tcs-proxy/
   proxy-section/   Section: TCS fields, runtime and CSS (see its README)
   proxy-button/    Button model proxy (no TCS fields yet, no runtime)
   proxy-image/     Image model proxy (no TCS fields yet, no runtime)
-  proxy-text/      Text model proxy (Adobe ships no Text model; no runtime)
+  proxy-text/      Text proxy: an approved block with a rich-text field and toolbar filter
   proxy-title/     Title model proxy (no TCS fields yet, no runtime)
   proxy-page/      Page metadata model proxy (page-level, not a block)
   shared/
@@ -38,7 +38,7 @@ None of these files are served to the site (`.hlxignore`): `*.model.json`, `shar
 |---|---|---|---|---|---|
 | button | `models/_button.json` | Default content component `core/franklin/components/button/v1/button` | `button` | `proxy-button` (Adobe `button`, template model `button`) | AEM writes `<p><strong\|em><a>`. `decorateButtons()` in `scripts/scripts.js` adds `button primary\|secondary\|accent` and `p.button-wrapper`. Styled in `styles/global.css`. |
 | image | `models/_image.json` | Default content component `core/franklin/components/image/v1/image` | `image` | `proxy-image` (Adobe `image`) | AEM writes `<picture>` with `imageAlt` as `alt`; Edge Delivery serves the optimized renditions. No project code. |
-| text | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | `proxy-text` (Adobe `text`) | Rich text edited inline (`data-richtext-model="text"`); AEM writes the stored HTML. No project code. |
+| text | `models/_text.json` | Default content component `core/franklin/components/text/v1/text` | none (Adobe ships `models: []`) | `proxy-text` (Adobe `text`) | Proxy Text is an approved block (`definitionBlocks`): the rich text in one cell, Style options as block classes, toolbar from filter `proxy-text`. Existing default-content texts render as before. |
 | title | `models/_title.json` | Default content component `core/franklin/components/title/v1/title` | `title` | `proxy-title` (Adobe `title`, template model `title`) | AEM writes `<h1>`–`<h6>` from `titleType` (h1 when empty). Styled in `styles/global.css`. |
 | page | `models/_page.json` | Page-level model, shown when the page is selected (`<body data-aue-model="page-metadata">`) | `page-metadata` | none: never insertable | AEM writes `jcr:title`, `jcr:description`, `keywords` to `<head>`. Not a component or block. |
 | section | `models/_section.json` | Section container | `section` | `proxy-section` (Adobe `section`) | `decorateSections()`, then the TCS proxy. See `proxy-section/README.md`. |
@@ -146,7 +146,7 @@ Adobe OOTB to TCS:
 
 | Adobe OOTB (no longer registered) | Authors insert | Same resource type and model |
 |---|---|---|
-| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `core/franklin/components/text/v1/text`, no model |
+| `text` (Text) | `proxy-text` (Proxy Text, TCS Proxy) | `.../block/v1/block` (approved block, `definitionBlocks`), model `proxy-text`, filter `proxy-text` |
 | `title` (Title) | `proxy-title` (Proxy Title, TCS Proxy) | `.../title/v1/title`, `title` |
 | `image` (Image) | `proxy-image` (Proxy Image, TCS Proxy) | `.../image/v1/image`, `image` |
 | `button` (Button) | `proxy-button` (Proxy Button, TCS Proxy) | `.../block/v1/block` (approved block, `definitionBlocks`), `proxy-button`; Adobe's `button` model stays registered |

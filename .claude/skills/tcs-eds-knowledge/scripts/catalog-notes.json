@@ -17,19 +17,19 @@
       "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
     },
     "proxy-text": {
-      "purpose": "Rich text (paragraphs, lists, links, inline formatting) authored inline in Universal Editor. Proxy of Adobe's Text default-content component.",
-      "accessibility": "Authors own heading order and link text. Links formatted bold/italic become buttons (decorateButtons in scripts/scripts.js).",
-      "limitations": "No dialog fields: Adobe ships no Text model, so `richtext` is edited inline (data-richtext-model=\"text\"). TCS has no Text extensions yet.",
+      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with block-level Style options: text animation, maximum width (Right Space), type style, colour and alignment. An approved EDS block (`definitionBlocks`) that replaces Adobe's Text in the add menu.",
+      "accessibility": "Authors own heading order, link text and image alt text; White and Grey 200 are for dark backgrounds only (contrast). The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
+      "limitations": "Published pages keep only semantic inline formatting, so type style, colour and alignment are block-level options, not toolbar items. The toolbar filter and in-place editing need verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
       "related": [
         "proxy-title",
         "proxy-button"
       ],
-      "example": "Select a section > Add > TCS Proxy > Proxy Text, then type in the page.",
+      "example": "Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set the Style tab (e.g. Display 3 and Right Space for Figma's Text Section).",
       "classification": "static (class 1, `repository-boundaries.md`)",
-      "crawlability": "In the initial HTML: authored rich text is server-rendered default content.",
+      "crawlability": "In the initial HTML: the authored rich text inside the block; the animation only wraps words in spans.",
       "edgeFunctions": "none",
-      "lifecycle": "eager: `decorateMain()` (default content, no block loading)",
-      "decorators": "`decorateIcons` (icons in text), `decorateButtons` (bold/italic links alone in a paragraph); in the editor `decorateRichtext`"
+      "lifecycle": "block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view",
+      "decorators": "`loadBlock` / `getBlockPath` (`BLOCK_PATHS`), `decorateIcons`, `decorateButtons`; Proxy Text's own `decorate`"
     },
     "proxy-title": {
       "purpose": "Heading with a selectable level. Proxy of Adobe's Title default-content component.",

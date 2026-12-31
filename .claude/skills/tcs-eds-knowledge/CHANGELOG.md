@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text is a block (working tree on `feature/5-blocks`)
+
+- Proxy Text inserts `core/franklin/components/block/v1/block` (block `proxy-text`, model `proxy-text`, filter `proxy-text`), approved in `definitionBlocks`; `model-validator.js` lets an approved block open a TCS-only model when Adobe ships none.
+- Style tab from the Proxy text sheet: Enable Text Animation, Maximum width (Right Space), plus Text Style, Text Colour and Alignment as block options (published pages drop per-paragraph fonts, colours and alignment).
+- Rich-text toolbar in the `proxy-text` filter (`rte`): only formatting that reaches the page. Governance lists `proxy-text` as a container with no children.
+
 ## 2026-12-31: Proxy Button is a key-value block (working tree on `feature/5-blocks`, after `7c738f1`)
 
 - Proxy Button inserts `core/franklin/components/block/v1/block` (block `proxy-button`, key-value), approved in `definitionBlocks` of `upstream-manifest.json`; `model-validator.js` checks the approval. With Adobe's button resource none of the TCS fields reached the page.

@@ -270,7 +270,11 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
       const block = (entry.definitionBlocks || {})[id];
       if (block !== undefined) {
         const blockTemplate = block.template || {};
-        report.check(`${label} definition "${id}" is an approved block with a reason, a block resource type and its TCS model`, Boolean(block.reason) && /\/block\/v\d+\/block$/.test(block.resourceType || '') && blockTemplate.model === modelOverride && Boolean(blockTemplate.name), `${block.resourceType}, model ${JSON.stringify(blockTemplate.model)}`);
+        // its model: the approved derived model, or (Adobe ships none, e.g. Text) a TCS model of this proxy
+        const adobeModelIds = (adobeDoc.models || []).map((model) => model.id);
+        const ownModel = modelOverride !== undefined ? blockTemplate.model === modelOverride
+          : entry.modelIds.includes(blockTemplate.model) && !adobeModelIds.includes(blockTemplate.model);
+        report.check(`${label} definition "${id}" is an approved block with a reason, a block resource type and its TCS model`, Boolean(block.reason) && /\/block\/v\d+\/block$/.test(block.resourceType || '') && ownModel && Boolean(blockTemplate.name), `${block.resourceType}, model ${JSON.stringify(blockTemplate.model)}`);
         expected.plugins.xwalk.page = { ...expected.plugins.xwalk.page, resourceType: block.resourceType, template: clone(blockTemplate) };
       }
       const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model', block !== undefined && 'approved block'].filter(Boolean);

@@ -1,0 +1,119 @@
+/*
+ * Proxy Text (Figma Text Section 7813:13981). The text keeps the site's
+ * typography (styles/global.css); the Style tab adds block classes:
+ * Maximum width (Right Space: the left three quarters, Figma's 954px of
+ * 1280px), Text Style (Display / Body / Label tokens for paragraphs and
+ * lists), Text Colour, Alignment and the word animation.
+ */
+
+/* Maximum width: Right Space from 600px; full width on smaller screens */
+@media (width >= 37.5rem) {
+  .proxy-text.space-right-block-25 > div {
+    max-inline-size: 75%;
+  }
+}
+
+/* Text Style: paragraphs and lists; headings keep their own styles */
+.proxy-text.text-display-1 :is(p, li) {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display-1);
+  font-weight: var(--font-weight-display-1);
+  line-height: var(--line-height-display-1);
+  letter-spacing: var(--letter-spacing-display-1);
+}
+
+.proxy-text.text-display-2 :is(p, li) {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display-2);
+  font-weight: var(--font-weight-display-2);
+  line-height: var(--line-height-display-2);
+  letter-spacing: var(--letter-spacing-display-2);
+}
+
+.proxy-text.text-display-3 :is(p, li) {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display-3);
+  font-weight: var(--font-weight-display-3);
+  line-height: var(--line-height-display-3);
+  letter-spacing: var(--letter-spacing-display-3);
+}
+
+.proxy-text.text-body-1 :is(p, li) {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-1);
+  font-weight: var(--font-weight-body-1);
+  line-height: var(--line-height-body-1);
+  letter-spacing: var(--letter-spacing-body-1);
+}
+
+.proxy-text.text-body-2 :is(p, li) {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-body-2);
+  line-height: var(--line-height-body-2);
+  letter-spacing: var(--letter-spacing-body-2);
+}
+
+.proxy-text.text-body-3 :is(p, li) {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-body-3);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.proxy-text.text-label-1 :is(p, li) {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+}
+
+/* Text Colour: the whole text, headings included; links keep the link colour */
+.proxy-text.text-color-black,
+.proxy-text.text-color-black :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-black);
+}
+
+.proxy-text.text-color-grey-600,
+.proxy-text.text-color-grey-600 :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-grey-600);
+}
+
+.proxy-text.text-color-white,
+.proxy-text.text-color-white :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-white);
+}
+
+.proxy-text.text-color-grey-200,
+.proxy-text.text-color-grey-200 :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--color-grey-200);
+}
+
+/* Alignment */
+.proxy-text.text-align-center {
+  text-align: center;
+}
+
+.proxy-text.text-align-right {
+  text-align: end;
+}
+
+/* Enable Text Animation: words fade in one after another (proxy-text.js) */
+.proxy-text.proxy-text-animated .proxy-text-word {
+  opacity: 0;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-standard);
+  transition-delay: var(--proxy-text-word-delay, 0ms);
+}
+
+.proxy-text.proxy-text-animated.proxy-text-revealed .proxy-text-word {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proxy-text.proxy-text-animated .proxy-text-word {
+    opacity: 1;
+    transition: none;
+  }
+}

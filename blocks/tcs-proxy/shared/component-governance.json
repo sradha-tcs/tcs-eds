@@ -75,6 +75,11 @@
         "proxy-button"
       ]
     },
+    "proxy-text": {
+      "description": "Proxy Text block: no children; its filter only sets the rich-text toolbar (rte). Filter defined in proxy-text.model.json.",
+      "definition": "proxy-text",
+      "components": []
+    },
     "history-timeline": {
       "description": "History Timeline milestones.",
       "definition": "history-timeline",

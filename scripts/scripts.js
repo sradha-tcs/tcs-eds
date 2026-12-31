@@ -31,6 +31,7 @@ const BLOCK_PATHS = {
   video: 'tcs-content/video',
   'history-timeline': 'tcs-content/history-timeline',
   'proxy-button': 'tcs-proxy/proxy-button',
+  'proxy-text': 'tcs-proxy/proxy-text',
 };
 
 /**

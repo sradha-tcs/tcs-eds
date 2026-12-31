@@ -81,6 +81,946 @@
     ]
   },
   {
+    "id": "proxy-text",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Text",
+        "description": "The text. Bold, italic, underline, strikethrough, inline code, superscript and subscript show on the page; use the Style tab for type style, colour and alignment."
+      },
+      {
+        "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_text-animation",
+        "label": "Enable Text Animation",
+        "description": "Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_maxTextContentWidth",
+        "label": "Maximum width",
+        "description": "Limits the line length from 600px; full width on smaller screens. Right Space: the text keeps to the left three quarters, as in Figma.",
+        "value": "text-width-full",
+        "options": [
+          {
+            "name": "Full width",
+            "value": "text-width-full"
+          },
+          {
+            "name": "Right Space (30%)",
+            "value": "space-right-block-25"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textStyle",
+        "label": "Text Style",
+        "description": "The type style of the paragraphs and lists (headings keep their own). Applies to the whole text, as published pages keep no per-paragraph font settings.",
+        "value": "text-style-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "text-style-default"
+          },
+          {
+            "name": "Display 1",
+            "value": "text-display-1"
+          },
+          {
+            "name": "Display 2",
+            "value": "text-display-2"
+          },
+          {
+            "name": "Display 3",
+            "value": "text-display-3"
+          },
+          {
+            "name": "Body 1",
+            "value": "text-body-1"
+          },
+          {
+            "name": "Body 2",
+            "value": "text-body-2"
+          },
+          {
+            "name": "Body 3",
+            "value": "text-body-3"
+          },
+          {
+            "name": "Label 1",
+            "value": "text-label-1"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textColor",
+        "label": "Text Colour",
+        "description": "The colour of the whole text. White and Grey 200 are for dark backgrounds.",
+        "value": "text-color-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "text-color-default"
+          },
+          {
+            "name": "Black (#0C0C0C)",
+            "value": "text-color-black"
+          },
+          {
+            "name": "Grey 600 (#626262)",
+            "value": "text-color-grey-600"
+          },
+          {
+            "name": "White (#FFFFFF)",
+            "value": "text-color-white"
+          },
+          {
+            "name": "Grey 200 (#CDCDCD)",
+            "value": "text-color-grey-200"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textAlignment",
+        "label": "Alignment",
+        "description": "The alignment of the whole text.",
+        "value": "text-align-left",
+        "options": [
+          {
+            "name": "Left",
+            "value": "text-align-left"
+          },
+          {
+            "name": "Center",
+            "value": "text-align-center"
+          },
+          {
+            "name": "Right",
+            "value": "text-align-right"
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "label": "Additional properties",
+        "name": "additional-properties"
+      },
+      {
+        "component": "text",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "valueType": "string",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9]+(-[a-z0-9]+)*$",
+          "customErrorMsg": "Start with anchor- and use only lowercase letters, numbers and hyphens, e.g. anchor-our-services."
+        }
+      },
+      {
+        "component": "boolean",
+        "name": "classes_hide-block",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "classes_animation",
+        "label": "Animation type",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "valueType": "string",
+        "value": "animate-none",
+        "options": [
+          {
+            "name": "None",
+            "value": "animate-none"
+          },
+          {
+            "name": "Fade in",
+            "value": "animate-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "animate-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "animate-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "animate-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "animate-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "animate-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "animate-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "animate-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "animate-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "animate-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingLeft",
+        "label": "Padding left",
+        "description": "Padding on the left of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-left-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-left-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-left-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-left-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-left-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-left-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-left-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-left-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-left-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-left-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-left-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-left-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-left-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-left-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-left-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-left-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-left-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-left-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-left-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-left-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-left-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingRight",
+        "label": "Padding right",
+        "description": "Padding on the right of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-right-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-right-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-right-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-right-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-right-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-right-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-right-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-right-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-right-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-right-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-right-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-right-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-right-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-right-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-right-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-right-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-right-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-right-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-right-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-right-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-right-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingTop",
+        "label": "Padding top",
+        "description": "Padding on the top of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-top-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-top-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-top-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-top-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-top-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-top-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-top-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-top-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-top-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-top-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-top-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-top-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-top-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-top-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-top-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-top-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-top-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-top-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-top-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-top-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-top-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_paddingBottom",
+        "label": "Padding bottom",
+        "description": "Padding on the bottom of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "padding-bottom-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "padding-bottom-default"
+          },
+          {
+            "name": "0",
+            "value": "padding-bottom-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "padding-bottom-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "padding-bottom-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "padding-bottom-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "padding-bottom-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "padding-bottom-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "padding-bottom-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "padding-bottom-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "padding-bottom-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "padding-bottom-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "padding-bottom-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "padding-bottom-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "padding-bottom-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "padding-bottom-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "padding-bottom-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "padding-bottom-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "padding-bottom-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "padding-bottom-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "padding-bottom-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginLeft",
+        "label": "Margin left",
+        "description": "Margin on the left of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-left-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-left-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-left-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-left-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-left-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-left-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-left-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-left-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-left-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-left-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-left-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-left-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-left-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-left-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-left-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-left-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-left-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-left-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-left-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-left-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-left-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginRight",
+        "label": "Margin right",
+        "description": "Margin on the right of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-right-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-right-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-right-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-right-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-right-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-right-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-right-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-right-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-right-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-right-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-right-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-right-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-right-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-right-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-right-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-right-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-right-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-right-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-right-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-right-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-right-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginTop",
+        "label": "Margin top",
+        "description": "Margin on the top of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-top-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-top-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-top-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-top-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-top-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-top-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-top-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-top-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-top-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-top-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-top-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-top-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-top-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-top-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-top-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-top-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-top-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-top-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-top-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-top-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-top-6000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_marginBottom",
+        "label": "Margin bottom",
+        "description": "Margin on the bottom of the block, from the style guide spacing scale. Default keeps the block's own spacing.",
+        "valueType": "string",
+        "value": "margin-bottom-default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "margin-bottom-default"
+          },
+          {
+            "name": "0",
+            "value": "margin-bottom-0"
+          },
+          {
+            "name": "4px (space-100)",
+            "value": "margin-bottom-100"
+          },
+          {
+            "name": "8px (space-200)",
+            "value": "margin-bottom-200"
+          },
+          {
+            "name": "12px (space-300)",
+            "value": "margin-bottom-300"
+          },
+          {
+            "name": "16px (space-400)",
+            "value": "margin-bottom-400"
+          },
+          {
+            "name": "20px (space-500)",
+            "value": "margin-bottom-500"
+          },
+          {
+            "name": "24px (space-600)",
+            "value": "margin-bottom-600"
+          },
+          {
+            "name": "28px (space-700)",
+            "value": "margin-bottom-700"
+          },
+          {
+            "name": "32px (space-800)",
+            "value": "margin-bottom-800"
+          },
+          {
+            "name": "36px (space-900)",
+            "value": "margin-bottom-900"
+          },
+          {
+            "name": "40px (space-1000)",
+            "value": "margin-bottom-1000"
+          },
+          {
+            "name": "48px (space-1200)",
+            "value": "margin-bottom-1200"
+          },
+          {
+            "name": "64px (space-1600)",
+            "value": "margin-bottom-1600"
+          },
+          {
+            "name": "80px (space-2000)",
+            "value": "margin-bottom-2000"
+          },
+          {
+            "name": "96px (space-2400)",
+            "value": "margin-bottom-2400"
+          },
+          {
+            "name": "120px (space-3000)",
+            "value": "margin-bottom-3000"
+          },
+          {
+            "name": "160px (space-4000)",
+            "value": "margin-bottom-4000"
+          },
+          {
+            "name": "200px (space-5000)",
+            "value": "margin-bottom-5000"
+          },
+          {
+            "name": "240px (space-6000)",
+            "value": "margin-bottom-6000"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "button",
     "fields": [
       {
