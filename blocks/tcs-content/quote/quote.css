@@ -69,24 +69,33 @@
   grid-template-columns: var(--quote-leading) minmax(0, 1fr) var(--quote-trailing);
 }
 
-/* Quotation marks: Display 1 "“", the closing one turned 180°; not read aloud */
+/*
+ * Quotation marks: the SVG icons icons/quote-open.svg and icons/quote-close.svg
+ * (the closing one is already turned), drawn as a mask in Text/Testimonial quote
+ * so they follow the card theme. Each box is a Figma Display 1 text box (1.2em
+ * of the Display 1 size: 96 / 64 / 44px); the glyph is 31.125 of 96 wide and sits
+ * 21.2 of 96 inside the box, at the top (opening) or bottom (closing), as in
+ * Figma. Empty content: decorative, not read aloud.
+ */
 .quote .quote-card.quote-has-marks::before,
 .quote .quote-card.quote-has-marks::after {
-  content: '\201C';
-  content: '\201C' / '';
-  color: var(--color-text-testimonial-quote);
-  font-family: var(--font-family-heading);
+  --quote-mark-inset: 0.2208em; /* 21.2 / 96 */
+
+  content: '';
+  display: block;
+  block-size: calc(var(--line-height-display-1) * 1em);
+  background-color: var(--color-text-testimonial-quote);
   font-size: var(--font-size-display-1);
-  font-weight: var(--font-weight-display-1);
-  line-height: var(--line-height-display-1);
-  letter-spacing: -0.02em; /* Figma Display 1: -2% */
-  text-align: center;
+  mask-repeat: no-repeat;
+  mask-size: 0.3242em auto; /* 31.125 / 96 */
 }
 
 .quote .quote-card.quote-has-marks::before {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
+  mask-image: url('../../../icons/quote-open.svg');
+  mask-position: 50% var(--quote-mark-inset);
 }
 
 .quote .quote-card.quote-has-marks::after {
@@ -94,7 +103,8 @@
   grid-row: 1;
   align-self: end;
   margin-block-end: var(--quote-attribution-clearance);
-  transform: rotate(180deg);
+  mask-image: url('../../../icons/quote-close.svg');
+  mask-position: 50% calc(100% - var(--quote-mark-inset));
 }
 
 /* Quote and attribution: Heading 3 and Heading 4, Text/Primary, 40 apart */
@@ -253,5 +263,14 @@
 
   .quote.quote-has-image.quote-image-left > .quote-card {
     grid-column: 2 / 4;
+  }
+}
+
+/* Windows high contrast: the quotation marks in the system text colour */
+@media (forced-colors: active) {
+  .quote .quote-card.quote-has-marks::before,
+  .quote .quote-card.quote-has-marks::after {
+    background-color: CanvasText;
+    forced-color-adjust: none;
   }
 }

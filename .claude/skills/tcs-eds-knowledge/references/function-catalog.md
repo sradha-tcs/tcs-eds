@@ -99,13 +99,13 @@ listed separately; their parent's entry names them where it matters.
 | [trimLeadingQuoteMarks](#blocks-tcs-content-quote-quote-config-js-trimleadingquotemarks) | `blocks/tcs-content/quote/quote-config.js:156` | yes | no | Quote `trimTypedQuoteMarks()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
 | [trimTrailingQuoteMarks](#blocks-tcs-content-quote-quote-config-js-trimtrailingquotemarks) | `blocks/tcs-content/quote/quote-config.js:165` | yes | no | Quote `trimTypedQuoteMarks()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
 | [isFileNameAlt](#blocks-tcs-content-quote-quote-config-js-isfilenamealt) | `blocks/tcs-content/quote/quote-config.js:176` | yes | no | Quote `buildMedia()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [readRows](#blocks-tcs-content-quote-quote-js-readrows) | `blocks/tcs-content/quote/quote.js:37` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [textOf](#blocks-tcs-content-quote-quote-js-textof) | `blocks/tcs-content/quote/quote.js:52` | no | no | Quote `buildMedia()`, `buildQuote()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [buildMedia](#blocks-tcs-content-quote-quote-js-buildmedia) | `blocks/tcs-content/quote/quote.js:60` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [trimTypedQuoteMarks](#blocks-tcs-content-quote-quote-js-trimtypedquotemarks) | `blocks/tcs-content/quote/quote.js:79` | no | no | Quote `buildQuote()`, published pages only (not in the editor), only when Display Quotes is on | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [buildQuote](#blocks-tcs-content-quote-quote-js-buildquote) | `blocks/tcs-content/quote/quote.js:98` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [playOnLoad](#blocks-tcs-content-quote-quote-js-playonload) | `blocks/tcs-content/quote/quote.js:150` | no | no | after Quote `decorate()`, when its section is loaded (MutationObserver on `data-section-status`) | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
-| [decorate](#blocks-tcs-content-quote-quote-js-decorate) | `blocks/tcs-content/quote/quote.js:171` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [readRows](#blocks-tcs-content-quote-quote-js-readrows) | `blocks/tcs-content/quote/quote.js:38` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [textOf](#blocks-tcs-content-quote-quote-js-textof) | `blocks/tcs-content/quote/quote.js:53` | no | no | Quote `buildMedia()`, `buildQuote()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [buildMedia](#blocks-tcs-content-quote-quote-js-buildmedia) | `blocks/tcs-content/quote/quote.js:61` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [trimTypedQuoteMarks](#blocks-tcs-content-quote-quote-js-trimtypedquotemarks) | `blocks/tcs-content/quote/quote.js:80` | no | no | Quote `buildQuote()`, published pages only (not in the editor), only when Display Quotes is on | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [buildQuote](#blocks-tcs-content-quote-quote-js-buildquote) | `blocks/tcs-content/quote/quote.js:99` | no | no | Quote `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [playOnLoad](#blocks-tcs-content-quote-quote-js-playonload) | `blocks/tcs-content/quote/quote.js:151` | no | no | after Quote `decorate()`, when its section is loaded (MutationObserver on `data-section-status`) | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
+| [decorate](#blocks-tcs-content-quote-quote-js-decorate) | `blocks/tcs-content/quote/quote.js:172` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
 | [preset](#blocks-tcs-content-separator-separator-config-js-preset) | `blocks/tcs-content/separator/separator-config.js:38` | no | no | module load (`VARIANT_PRESETS`) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
 | [text](#blocks-tcs-content-separator-separator-config-js-text) | `blocks/tcs-content/separator/separator-config.js:56` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
 | [key](#blocks-tcs-content-separator-separator-config-js-key) | `blocks/tcs-content/separator/separator-config.js:57` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
@@ -2146,7 +2146,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:174`: `const { config, warnings } = normalizeConfig(raw);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:175`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | Unknown values fall back to the default with a warning; no authored text becomes a class. Display Quotes (toggle) is read with `flag()`: missing or empty is on; the text "false" is off. |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
@@ -2171,7 +2171,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:189`: `block.classList.add(...classesOf(config, { hasImage: !!media }));` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:190`: `block.classList.add(...classesOf(config, { hasImage: !!media }));` |
 | 19 | Known limitations | Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`). |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
@@ -2196,7 +2196,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:184`: `card.classList.add(...cardClassesOf(config, { hasText: content.hasText }));` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:185`: `card.classList.add(...cardClassesOf(config, { hasText: content.hasText }));` |
 | 19 | Known limitations | BG Color goes on the quote card only; the block stays transparent. Without `quote-has-marks` the card reserves no mark columns. |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
@@ -2221,7 +2221,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:87`: `first.textContent = trimLeadingQuoteMarks(first.textContent);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:88`: `first.textContent = trimLeadingQuoteMarks(first.textContent);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
@@ -2246,7 +2246,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:89`: `last.textContent = trimTrailingQuoteMarks(last.textContent);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:90`: `last.textContent = trimTrailingQuoteMarks(last.textContent);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
@@ -2271,20 +2271,20 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:68`: `img.alt = isFileNameAlt(alt, img.getAttribute('src')) ? '' : alt;` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:69`: `img.alt = isFileNameAlt(alt, img.getAttribute('src')) ? '' : alt;` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | afb4a4d 2026-12-31 |
 
 ## `blocks/tcs-content/quote/quote.js`
 
-Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: afb4a4d 2026-12-31.
+Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: afb4a4d 2026-12-31 (+ uncommitted changes).
 
 ### readRows (quote.js) <a id="blocks-tcs-content-quote-quote-js-readrows"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readRows`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:37` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:38` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Reads the key-value rows: option values as text, content cells as nodes. |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2300,16 +2300,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:173`: `const { raw, cells } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:174`: `const { raw, cells } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### textOf (quote.js) <a id="blocks-tcs-content-quote-quote-js-textof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `textOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:52` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:53` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | the text of a plain-text row, or '' |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2325,16 +2325,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:67`: `const alt = altCell ? textOf(altCell) : (img.getAttribute('alt') || '').trim();` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:68`: `const alt = altCell ? textOf(altCell) : (img.getAttribute('alt') || '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### buildMedia (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildmedia"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildMedia`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:60` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:61` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The image, with an authored alt text or an empty one (decorative), never the file name. |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2350,16 +2350,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:178`: `const media = buildMedia(cells.image, cells.imagealt);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:179`: `const media = buildMedia(cells.image, cells.imagealt);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### trimTypedQuoteMarks (quote.js) <a id="blocks-tcs-content-quote-quote-js-trimtypedquotemarks"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `trimTypedQuoteMarks`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:79` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:80` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Removes the double quotation marks an author typed around the quote, so they don't repeat the card's own marks. Only the displayed text changes, and not in the editor (the authored content is saved as typed). |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2375,16 +2375,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:117`: `if (hasQuote && config.displayQuotes && !isEditor()) trimTypedQuoteMarks(blockquote);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:118`: `if (hasQuote && config.displayQuotes && !isEditor()) trimTypedQuoteMarks(blockquote);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### buildQuote (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildquote"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildQuote`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:98` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:99` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The quote and its attribution. |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2400,16 +2400,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:179`: `const content = buildQuote(cells, config);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:180`: `const content = buildQuote(cells, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### playOnLoad (quote.js) <a id="blocks-tcs-content-quote-quote-js-playonload"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `playOnLoad`, module-private |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:150` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:151` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation Trigger "On Page Load": plays the shared animation as soon as the block is shown instead of when it scrolls into view. setupBlockAnimation() prepares the block (animate-ready) right after decorate() and only when the animation may play (not in the editor, not with reduced motion), so this only adds the global animate-in class once the section is visible. |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2425,16 +2425,16 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 15 | Accessibility | semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA) |
 | 16 | Performance | no network requests; moves the authored picture (no new rendition); no layout reads |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/quote/quote.js:191`: `if (config.animationTrigger === 'motion-on-load') playOnLoad(block);` |
+| 18 | Usage example | `blocks/tcs-content/quote/quote.js:192`: `if (config.animationTrigger === 'motion-on-load') playOnLoad(block);` |
 | 19 | Known limitations | Only with Animation Trigger "On Page Load". Inside a fragment the section may still be hidden when it fires; the quote then appears without the transition. |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (quote.js) <a id="blocks-tcs-content-quote-quote-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/quote/quote.js:171` |
+| 2 | Source file | `blocks/tcs-content/quote/quote.js:172` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop` |
@@ -2452,7 +2452,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Quote and fill the Content tab |
 | 19 | Known limitations | Second call is a no-op. Layout from the Figma "Text-Image-Overlap" variables; tablet 37.5rem, desktop 75rem (design system). |
-| 20 | Last verified revision | afb4a4d 2026-12-31 |
+| 20 | Last verified revision | afb4a4d 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 

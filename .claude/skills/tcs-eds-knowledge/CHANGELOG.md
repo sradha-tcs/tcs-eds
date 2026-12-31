@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Quote SVG quotation marks (verified on branch `feature/quote` at `5b37581`, not committed)
+
+- **`quote`** draws its quotation marks with the SVG icons `icons/quote-open.svg` and
+  `icons/quote-close.svg` (added in `5b37581`) as CSS masks in Text/Testimonial quote, so
+  they follow the card theme (Blue 600 on White/Grey, Blue 200 on Dark) and use CanvasText
+  in forced colours. Mark boxes, columns, glyph size and position match the former text
+  marks and Figma (31.125 of 96 wide, 21.2 of 96 inset). CSS only (`quote.css`); no model,
+  JS or layout change.
+
 ## 2026-12-31: Quote Display Quotes toggle (verified on branch `feature/quote` at `2679c98`, not committed)
 
 - **`quote`** has a new Content-tab toggle **Display Quotes** (`displayQuotes`, boolean,
