@@ -83,12 +83,6 @@
   --conversation-canvas-pill-surface: color-mix(in srgb, var(--color-white) 40%, transparent);
   --conversation-canvas-pills-width: 22.125rem; /* 354px */
 
-  /* the site menu (section 6) */
-  --conversation-canvas-menu-gap: 2.3125rem; /* 37px between the bar, the pills and the panel */
-  --conversation-canvas-nav-height: 3rem; /* 48px: pills and the Home and Back buttons */
-  --conversation-canvas-veil: color-mix(in srgb, var(--color-white) 70%, transparent);
-  --conversation-canvas-veil-dark: rgb(29 29 29 / 70%); /* the backdrop over a dark section */
-
   /* the floating bar */
   --conversation-canvas-float-offset: calc(var(--space-500) + env(safe-area-inset-bottom, 0rem));
   --conversation-canvas-z: var(--z-index-dropdown);
@@ -385,7 +379,7 @@
 }
 
 /* every icon-only button draws its icon the same way: a mask in the text colour */
-.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit, .conversation-canvas-menu-toggle, .conversation-canvas-icon-button, .conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-chevron)::before {
+.conversation-canvas :is(.conversation-canvas-audio, .conversation-canvas-submit, .conversation-canvas-menu-toggle, .conversation-canvas-icon-button, .conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-next)::before {
   content: '';
   width: var(--icon-size-s);
   height: var(--icon-size-s);
@@ -656,75 +650,25 @@
 }
 
 /* 6. Site navigation ------------------------------------------------------------------------
- * The menu that opens from the menu button: a row of pills centred below the bar, over a
- * frosted backdrop. The Primary dock shows the same navigation, always open.
- * Markup (canvas-nav.js):
- *   nav > ul.nav-list > li > [Home link or Back button] [page pills or suggestions]
- *   nav > div.nav-panel (the sub-pages of a pill, above the row)
+ * The menu that opens from the menu button, and the always-open list of the Primary dock.
  */
 
-/* the menu: centred below the search bar */
+/* the menu panel: opens below the bar (above it while the bar floats, section 8) */
 .conversation-canvas .conversation-canvas-menu {
   position: absolute;
-  top: calc(100% + var(--conversation-canvas-menu-gap));
-  left: 50%;
+  inset-inline-start: 0;
+  top: calc(100% + var(--space-300));
   z-index: 1;
   width: max-content;
-  max-width: calc(100vw - 2 * var(--space-600));
-  translate: -50% 0;
+  max-width: min(80rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  padding: var(--space-400);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-panel);
+  box-shadow: var(--shadow-m);
 }
 
 .conversation-canvas .conversation-canvas-menu[hidden] {
   display: none;
-}
-
-/* while the menu is open the bar moves up when the pills would leave the window
-   (conversation-canvas.js placeMenu), and stays above the backdrop */
-.conversation-canvas .conversation-canvas-search:has(> .conversation-canvas-menu:not([hidden])) {
-  z-index: var(--conversation-canvas-z);
-  translate: 0 calc(-1 * (var(--conversation-canvas-lift, 0rem) + var(--conversation-canvas-menu-lift, 0rem)));
-}
-
-/* the backdrop: frosted glass over the whole window, the page blurred behind it. It covers
-   the block's own content too, but not the bar (the block sits above the page, section 8). */
-.conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden]))::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-color: var(--conversation-canvas-veil);
-  backdrop-filter: blur(0.75rem);
-  pointer-events: none; /* a click on the page still closes the menu */
-}
-
-/* over a dark section (the floating bar's tone, canvas-tone.js) the backdrop is dark */
-.conversation-canvas:has(.conversation-canvas-search[data-background='dark'] > .conversation-canvas-menu:not([hidden]))::after {
-  background-color: var(--conversation-canvas-veil-dark);
-}
-
-/* while a panel is open only the menu shows: the panel takes the place of the bar */
-.conversation-canvas .conversation-canvas-search:has(.conversation-canvas-nav-panel:not([hidden])) > :not(.conversation-canvas-menu) {
-  visibility: hidden;
-}
-
-/*
- * The row of pills. Its look depends on the level shown (data-view, set by canvas-nav.js):
- * the main sections ("root") have larger pills with a grey border; the other levels white
- * pills with a light border.
- */
-.conversation-canvas .conversation-canvas-nav {
-  --conversation-canvas-nav-padding: var(--space-200) var(--space-600); /* 8px 24px */
-  --conversation-canvas-nav-border: var(--color-border-subtle);
-  --conversation-canvas-nav-text: var(--conversation-canvas-text);
-  --conversation-canvas-nav-weight: var(--font-weight-regular);
-
-  text-align: start;
-}
-
-.conversation-canvas .conversation-canvas-nav[data-view='root'] {
-  --conversation-canvas-nav-padding: var(--space-300) var(--space-800); /* 12px 32px */
-  --conversation-canvas-nav-border: var(--conversation-canvas-pill-border);
-  --conversation-canvas-nav-text: var(--conversation-canvas-pill-text);
-  --conversation-canvas-nav-weight: var(--font-weight-medium);
 }
 
 .conversation-canvas .conversation-canvas-nav-list {
@@ -732,7 +676,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-300);
-  max-width: 80rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -741,134 +684,51 @@
 .conversation-canvas .conversation-canvas-nav-list > li {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-100);
 }
 
-/* a pill: a page, or a suggested question; hover, focus and the current page: a blue border */
+/* a page in the menu: a pill with the page name */
 .conversation-canvas .conversation-canvas-nav-item {
   display: inline-flex;
   align-items: center;
-  min-height: var(--conversation-canvas-nav-height);
-  padding: var(--conversation-canvas-nav-padding);
-  border: var(--border-width-100) solid var(--conversation-canvas-nav-border);
+  min-height: var(--conversation-canvas-control);
+  padding: var(--space-200) var(--space-600);
+  border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
   border-radius: var(--radius-full);
-  background-color: var(--color-white);
-  color: var(--conversation-canvas-nav-text);
-  font-family: inherit;
-  font-size: var(--font-size-scale-4); /* 18px */
-  font-weight: var(--conversation-canvas-nav-weight);
-  line-height: 1.8125rem; /* 29px */
-  letter-spacing: -0.005em;
+  background-color: var(--color-surface-panel);
+  color: var(--conversation-canvas-pill-text);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
   text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.conversation-canvas .conversation-canvas-nav-item:hover,
-.conversation-canvas .conversation-canvas-nav-item:focus-visible,
-.conversation-canvas .conversation-canvas-nav-item.conversation-canvas-nav-current {
-  border-color: var(--conversation-canvas-brand-open);
-  text-decoration: none;
-}
-
-/* a suggested question (a page without sub-pages): a dashed border */
-.conversation-canvas .conversation-canvas-nav-suggestion {
-  border-style: dashed;
-  border-color: var(--conversation-canvas-pill-border);
-}
-
-.conversation-canvas .conversation-canvas-nav-suggestion:hover {
-  border-style: solid;
-  color: var(--conversation-canvas-brand);
-}
-
-/*
- * A pill with sub-pages: the list item is the pill, holding the page link and a chevron
- * button that opens the panel. While its panel is open the pill is blue and the chevron
- * points up.
- */
-.conversation-canvas .conversation-canvas-nav-group {
-  min-height: var(--conversation-canvas-nav-height);
-  border: var(--border-width-100) solid var(--conversation-canvas-nav-border);
-  border-radius: var(--radius-full);
-  background-color: var(--color-white);
   transition:
     border-color var(--motion-duration-fast) var(--motion-easing-standard),
-    background-color var(--motion-duration-fast) var(--motion-easing-standard);
+    color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.conversation-canvas .conversation-canvas-nav-group > .conversation-canvas-nav-item {
-  min-height: 0;
-  padding-inline-end: var(--space-200);
-  border: 0;
-  background-color: transparent;
+/* the current page (and its section) and hover: blue */
+.conversation-canvas .conversation-canvas-nav-item:hover,
+.conversation-canvas .conversation-canvas-nav-item[aria-current],
+.conversation-canvas .conversation-canvas-nav-item.conversation-canvas-nav-current {
+  border-color: var(--conversation-canvas-active);
+  color: var(--conversation-canvas-active);
+  text-decoration: none;
 }
 
-.conversation-canvas .conversation-canvas-nav-group:is(:hover, :focus-within),
-.conversation-canvas .conversation-canvas-nav-group:has(.conversation-canvas-nav-current) {
-  border-color: var(--conversation-canvas-brand-open);
-}
-
-.conversation-canvas .conversation-canvas-nav-chevron {
-  --conversation-canvas-icon: url('../../../icons/chevron-down.svg');
-
+/* the round Home, Back and "Show pages" buttons */
+.conversation-canvas :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-next) {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--icon-size-s);
-  height: var(--icon-size-s);
-  margin-inline-end: var(--space-600);
+  width: var(--conversation-canvas-control);
+  height: var(--conversation-canvas-control);
   padding: 0;
-  border: 0;
+  border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
   border-radius: var(--radius-full);
-  background: none;
-  color: var(--conversation-canvas-text);
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
   cursor: pointer;
-}
-
-.conversation-canvas .conversation-canvas-nav-chevron::before {
-  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.conversation-canvas .conversation-canvas-nav-open {
-  border-color: var(--conversation-canvas-brand);
-  background-color: var(--conversation-canvas-brand);
-}
-
-.conversation-canvas .conversation-canvas-nav-open > :is(.conversation-canvas-nav-item, .conversation-canvas-nav-chevron) {
-  color: var(--color-white);
-}
-
-.conversation-canvas .conversation-canvas-nav-open > .conversation-canvas-nav-chevron::before {
-  transform: rotate(180deg);
-}
-
-/* the round Home and Back buttons at the start of the row */
-.conversation-canvas :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back) {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: var(--conversation-canvas-nav-height);
-  height: var(--conversation-canvas-nav-height);
-  padding: 0;
-  border: var(--border-width-100) solid var(--color-border-subtle);
-  border-radius: var(--radius-full);
-  background-color: var(--color-white);
-  color: var(--conversation-canvas-text);
-  cursor: pointer;
-  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
-}
-
-.conversation-canvas :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back)::before {
-  width: 1.125rem; /* 18px */
-  height: 1.125rem;
-}
-
-.conversation-canvas :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back):is(:hover, :focus-visible) {
-  border-color: var(--conversation-canvas-brand-open);
-  color: var(--conversation-canvas-brand);
 }
 
 .conversation-canvas .conversation-canvas-nav-home {
@@ -879,81 +739,15 @@
   --conversation-canvas-icon: url('../../../icons/arrow-left.svg');
 }
 
+.conversation-canvas .conversation-canvas-nav-next {
+  --conversation-canvas-icon: url('../../../icons/chevron-right.svg');
+
+  border-color: transparent;
+}
+
 .conversation-canvas .conversation-canvas-nav-empty {
   padding: var(--space-200) var(--space-400);
   color: var(--color-text-secondary);
-}
-
-/*
- * The panel: the sub-pages of a pill, in a frosted card above the row (two columns from
- * seven pages). Each page has an arrow; hover, focus and the current page are blue.
- */
-.conversation-canvas .conversation-canvas-nav-panel {
-  position: absolute;
-  bottom: calc(100% + var(--conversation-canvas-menu-gap));
-  left: 50%;
-  width: min(25.625rem, calc(100vw - 2 * var(--space-600))); /* 410px */
-  max-height: 60vh;
-  overflow: auto;
-  padding: var(--space-500);
-  border: var(--border-width-200) solid var(--color-border-subtle);
-  border-radius: var(--space-500);
-  background-color: color-mix(in srgb, var(--color-white) 85%, transparent);
-  backdrop-filter: blur(var(--space-500));
-  translate: -50% 0;
-}
-
-.conversation-canvas .conversation-canvas-nav-panel:has(.conversation-canvas-nav-panel-columns) {
-  width: min(51.1875rem, calc(100vw - 2 * var(--space-600))); /* 819px */
-}
-
-.conversation-canvas .conversation-canvas-nav-panel[hidden] {
-  display: none;
-}
-
-.conversation-canvas .conversation-canvas-nav-panel ul {
-  display: grid;
-  gap: var(--space-400) var(--space-1000);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* two columns, filled top to bottom (the script sets the number of rows) */
-.conversation-canvas .conversation-canvas-nav-panel .conversation-canvas-nav-panel-columns {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(var(--conversation-canvas-panel-rows, 4), auto);
-  grid-auto-flow: column;
-}
-
-.conversation-canvas .conversation-canvas-nav-panel li {
-  padding-block-end: var(--space-300);
-  border-block-end: var(--border-width-100) solid color-mix(in srgb, var(--color-black) 20%, transparent);
-}
-
-.conversation-canvas .conversation-canvas-nav-panel a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-200);
-  color: var(--conversation-canvas-text);
-  font-size: var(--font-size-scale-2); /* 14px */
-  line-height: 1.25rem;
-  letter-spacing: -0.005em;
-  text-decoration: none;
-}
-
-.conversation-canvas .conversation-canvas-nav-panel a::after {
-  content: '';
-  flex: none;
-  width: var(--icon-size-s);
-  height: var(--icon-size-s);
-  background-color: currentcolor;
-  mask: url('../../../icons/arrow-right.svg') center / contain no-repeat;
-}
-
-.conversation-canvas .conversation-canvas-nav-panel a:is(:hover, :focus-visible, [aria-current]) {
-  color: var(--conversation-canvas-brand);
 }
 
 /* Navigation style "Text links" (Primary): no border or surface, underlined on hover */
@@ -1093,8 +887,7 @@
   --conversation-canvas-covered: hidden;
 }
 
-.conversation-canvas.conversation-canvas-owner,
-.conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden])) {
+.conversation-canvas.conversation-canvas-owner {
   z-index: var(--conversation-canvas-z);
 }
 
@@ -1117,6 +910,11 @@
   animation: none;
 }
 
+.conversation-canvas .conversation-canvas-floating .conversation-canvas-menu {
+  top: auto;
+  bottom: calc(100% + var(--space-300));
+}
+
 /* the next bar hides while the floating one lands on it */
 .conversation-canvas .conversation-canvas-approaching > .conversation-canvas-search:not(:focus-within) {
   opacity: 0;
@@ -1131,17 +929,6 @@
 
   /* the focus ring has to stay visible on the dark glass (WCAG 2.4.7) */
   --color-focus-ring: var(--color-blue-200);
-}
-
-/* its menu: see-through pills with white text */
-.conversation-canvas .conversation-canvas-search[data-background='dark'] .conversation-canvas-menu :is(.conversation-canvas-nav-item, .conversation-canvas-nav-group, .conversation-canvas-nav-home, .conversation-canvas-nav-back, .conversation-canvas-nav-chevron, .conversation-canvas-nav-empty) {
-  border-color: color-mix(in srgb, var(--color-white) 40%, transparent);
-  background-color: transparent;
-  color: var(--color-white);
-}
-
-.conversation-canvas .conversation-canvas-search[data-background='dark'] .conversation-canvas-menu .conversation-canvas-nav-group > .conversation-canvas-nav-item {
-  border-color: transparent;
 }
 
 @keyframes conversation-canvas-float-in {
@@ -1194,7 +981,6 @@
 
 /* the dock's page list: desktop only, like the menu button (section 10b) */
 .conversation-canvas .conversation-canvas-dock .conversation-canvas-nav {
-  position: relative; /* its panel opens above it */
   display: none;
 }
 

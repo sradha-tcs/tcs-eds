@@ -107,12 +107,10 @@ listed separately; their parent's entry names them where it matters.
 | [isAllowedTransition](#blocks-tcs-content-conversation-canvas-canvas-journey-js-isallowedtransition) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:51` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [assignRoles](#blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:63` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [resolveJourney](#blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:94` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [label](#blocks-tcs-content-conversation-canvas-canvas-labels-js-label) | `blocks/tcs-content/conversation-canvas/canvas-labels.js:53` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [linkTo](#blocks-tcs-content-conversation-canvas-canvas-nav-js-linkto) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:26` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [item](#blocks-tcs-content-conversation-canvas-canvas-nav-js-item) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:33` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [iconButton](#blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:45` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [pageLinkPill](#blocks-tcs-content-conversation-canvas-canvas-nav-js-pagelinkpill) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:59` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildNavigation](#blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:82` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [label](#blocks-tcs-content-conversation-canvas-canvas-labels-js-label) | `blocks/tcs-content/conversation-canvas/canvas-labels.js:35` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [item](#blocks-tcs-content-conversation-canvas-canvas-nav-js-item) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:18` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [iconButton](#blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:30` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [buildNavigation](#blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation) | `blocks/tcs-content/conversation-canvas/canvas-nav.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [isMeaningful](#blocks-tcs-content-conversation-canvas-canvas-prompt-js-ismeaningful) | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:17` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [validatePrompt](#blocks-tcs-content-conversation-canvas-canvas-prompt-js-validateprompt) | `blocks/tcs-content/conversation-canvas/canvas-prompt.js:30` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [shareValue](#blocks-tcs-content-conversation-canvas-canvas-search-js-sharevalue) | `blocks/tcs-content/conversation-canvas/canvas-search.js:27` | no | no | NOT VERIFIED | NOT VERIFIED |
@@ -124,16 +122,13 @@ listed separately; their parent's entry names them where it matters.
 | [isDark](#blocks-tcs-content-conversation-canvas-canvas-tone-js-isdark) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:45` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [toneOf](#blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:56` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [toneAt](#blocks-tcs-content-conversation-canvas-canvas-tone-js-toneat) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:77` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizePath](#blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:14` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:25` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isHidden](#blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:33` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [parentPathOf](#blocks-tcs-content-conversation-canvas-canvas-tree-js-parentpathof) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:36` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [byNameOrder](#blocks-tcs-content-conversation-canvas-canvas-tree-js-bynameorder) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:43` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:71` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [findNode](#blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:126` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isWithin](#blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:143` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [openingLevel](#blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:158` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [backTarget](#blocks-tcs-content-conversation-canvas-canvas-tree-js-backtarget) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:170` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizePath](#blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:13` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:24` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isHidden](#blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:32` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:42` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [findNode](#blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:75` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isWithin](#blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:92` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [openingLevel](#blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel) | `blocks/tcs-content/conversation-canvas/canvas-tree.js:105` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [normalize](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-normalize) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:41` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [textOf](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:42` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [iconBase](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-iconbase) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:43` | no | no | NOT VERIFIED | NOT VERIFIED |
@@ -147,14 +142,12 @@ listed separately; their parent's entry names them where it matters.
 | [menuSettings](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-menusettings) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:238` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [searchSettings](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-searchsettings) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:250` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [buildMenuToggle](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenutoggle) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:275` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [fillQuestion](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-fillquestion) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:291` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [placeMenu](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-placemenu) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:306` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildSearchRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:320` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildDock](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:388` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [applySpacing](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:419` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setupMotion](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:432` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:468` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:496` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [buildSearchRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:292` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [buildDock](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [applySpacing](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [setupMotion](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:381` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:417` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:445` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -2530,14 +2523,14 @@ NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ## `blocks/tcs-content/conversation-canvas/canvas-labels.js`
 
-NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ### label (canvas-labels.js) <a id="blocks-tcs-content-conversation-canvas-canvas-labels-js-label"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `label`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-labels.js:53` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-labels.js:35` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A label with its {placeholders} filled in. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2555,48 +2548,23 @@ NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-nav.js`
 
-NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
-
-### linkTo (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-linkto"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `linkTo`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:26` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A link to a page, for where the visitor is (the author page while editing). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `path` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `pageLink (scripts/utils.js)` |
-| 11 | Consumers | pageLinkPill, buildNavigation |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:62`: `link.href = linkTo(node.path);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
 
 ### item (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-item"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `item`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:33` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:18` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Creates one list item. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `...children`: {...(Node\|string)} children |
+| 7 | Input parameters | `...children`: {...Node} children |
 | 8 | Return value | {HTMLLIElement} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
@@ -2607,16 +2575,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:146`: `rows.append(item(link));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:71`: `items.push(item(home));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### iconButton (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-iconbutton"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `iconButton`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:45` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:30` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A button that shows only an icon, named for screen readers. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2632,49 +2600,24 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:185`: `const chevron = iconButton('conversation-canvas-nav-chevron', label('showSubmenu', { label: node.title }));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:74`: `const back = iconButton('conversation-canvas-nav-back', label('back', { label: parent.title || LABELS.home }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### pageLinkPill (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-pagelinkpill"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `pageLinkPill`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:59` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A pill that links to a page; the current page and its section are marked. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `node`: {Object} node The page; `current`: {Object\|null} current The current page |
-| 8 | Return value | {HTMLAnchorElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `linkTo`, `isWithin (blocks/tcs-content/conversation-canvas/canvas-tree.js)` |
-| 11 | Consumers | buildNavigation |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:183`: `const group = item(pageLinkPill(node, current));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildNavigation (canvas-nav.js) <a id="blocks-tcs-content-conversation-canvas-canvas-nav-js-buildnavigation"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildNavigation (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:82` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-nav.js:47` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds the navigation. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `{ id, root, depth, name, onSuggestion, }` |
-| 8 | Return value | {{ element: HTMLElement, load: () => Promise<void>, reset: () => void, |
+| 7 | Input parameters | `{ id, root, depth, name, }` |
+| 8 | Return value | {{ element: HTMLElement, load: () => Promise<void>, reset: () => void }} |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `linkTo`, `item`, `iconButton`, `pageLinkPill`, `fetchQueryIndex (scripts/utils.js)`, `toSitePath (scripts/utils.js)`, `backTarget (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `buildMenuTree (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `findNode (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `openingLevel (blocks/tcs-content/conversation-canvas/canvas-tree.js)` |
+| 10 | Dependencies | `item`, `iconButton`, `fetchQueryIndex (scripts/utils.js)`, `pageLink (scripts/utils.js)`, `toSitePath (scripts/utils.js)`, `buildMenuTree (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `findNode (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `isWithin (blocks/tcs-content/conversation-canvas/canvas-tree.js)`, `openingLevel (blocks/tcs-content/conversation-canvas/canvas-tree.js)` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2684,7 +2627,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompt.js`
 
@@ -2975,14 +2918,14 @@ NOT VERIFIED Last commit: 5cd2648 2026-12-31.
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tree.js`
 
-NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
 
 ### normalizePath (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-normalizepath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizePath`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:14` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:13` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A page path without `.html` and without a trailing slash (`/` for the site root). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2998,16 +2941,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:73`: `const base = normalizePath(root) === '/' ? '' : normalizePath(root);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:43`: `const base = normalizePath(root) === '/' ? '' : normalizePath(root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### menuTitle (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-menutitle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `menuTitle`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:25` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:24` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The menu label of a page: its title without a "\| suffix", else its last path segment as words with a capital first letter (`what-we-do` becomes "What we do"). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3023,16 +2966,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:109`: `if (parent) addNode(parent, path, menuTitle(title, path));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:59`: `path, title: menuTitle(title, path), level: levelOf(path), parent, children: [],` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### isHidden (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-ishidden"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isHidden`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:33` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:32` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Pages a menu must not list: robots noindex (helix-query.yaml `robots`). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3048,74 +2991,24 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:90`: `.filter((row) => typeof row.path === 'string' && !isHidden(row))` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:51`: `.filter((row) => typeof row.path === 'string' && !isHidden(row))` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### parentPathOf (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-parentpathof"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `parentPathOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:36` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The path one level up: `/en/what-we-do/cloud` -> `/en/what-we-do`. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `path` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildMenuTree |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:108`: `const parent = nodes.get(parentPathOf(path));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### byNameOrder (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-bynameorder"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `byNameOrder`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:43` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Sorts pages by a list of page names first (in that order), then the others by title. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `order`: {string[]} order Page names, e.g. ['industries', 'services'] |
-| 8 | Return value | {(a: Object, b: Object) => number} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildMenuTree |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-tree.js:115`: `node.children.sort(byNameOrder(node.level === 1 ? secondLevelOrder : []));` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildMenuTree (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-buildmenutree"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildMenuTree`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:71` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:42` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Builds the menu tree of the pages below a root, down to a depth. - First level: when the root has any of the pages in `firstLevel`, the first level shows exactly those, in that order and with those labels (the site's main sections). A listed section is shown when it, or any page below it, is in the index. Otherwise the first level shows every page below the root, sorted by title. - Second level: the pages named in `secondLevelOrder` first, in that order, then the others by title. Deeper levels: by title. - A page whose parent page isn't in the tree is left out, and so are noindex pages. |
+| 4 | Purpose | Builds the menu tree of the pages below a root, down to a depth. A page whose parent page isn't in the index is left out. Children are sorted by title. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `rows`; `root`: {string} root The menu root path, e.g. `/us/en/home`; `depth`: {number} depth 1 to 3 levels below the root; `options = {}`: {Object} [options] |
+| 7 | Input parameters | `rows`; `root`: {string} root The menu root path, e.g. `/en`; `depth`: {number} depth 1 to 3 levels below the root |
 | 8 | Return value | {Object} The root node |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `normalizePath`, `menuTitle`, `isHidden`, `parentPathOf`, `byNameOrder` |
+| 10 | Dependencies | `normalizePath`, `menuTitle`, `isHidden` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3123,16 +3016,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:261`: `tree = buildMenuTree(rows, root, depth, {` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:112`: `tree = buildMenuTree(rows, root, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### findNode (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-findnode"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `findNode`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:126` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:75` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The node of a page in the tree. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3148,16 +3041,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:265`: `current = findNode(tree, toSitePath(window.location.pathname));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:113`: `current = findNode(tree, toSitePath(window.location.pathname));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### isWithin (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-iswithin"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isWithin`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:143` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:92` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when a node is the ancestor (or the node itself): marks the current branch. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3173,22 +3066,22 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:64`: `if (isWithin(current, node)) {` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:84`: `else if (isWithin(current, child)) link.classList.add('conversation-canvas-nav-current');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### openingLevel (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-openinglevel"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openingLevel`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:158` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:105` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The level the menu opens on for the current page: - the home page, or a page outside the tree: the main sections (the root); - a page from the second level down that has sub-pages: the level it is on (its parent), so it shows marked between its siblings, its sub-pages one click away; - any other page: its own level (its sub-pages, or the suggestions when it has none). |
+| 4 | Purpose | The level a menu opens on for the current page: the root on the home page (or a page outside the tree); the page's own sub-pages for a first-level page; the page and its siblings deeper down or when it has no sub-pages. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `tree`: {Object} tree; `current`: {Object\|null} current |
-| 8 | Return value | {Object} The node whose level is shown |
+| 8 | Return value | {Object} The node whose children are listed |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
@@ -3198,38 +3091,13 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:253`: `if (tree) render(openingLevel(tree, current));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:104`: `if (tree) render(openingLevel(tree, current));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### backTarget (canvas-tree.js) <a id="blocks-tcs-content-conversation-canvas-canvas-tree-js-backtarget"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `backTarget`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-tree.js:170` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Where Back goes from a level: one level up, but never deeper than the first level (from a third-level page straight back to its main section). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `node`: {Object} node The level shown now |
-| 8 | Return value | {Object\|null} The level to show, null on the root |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-nav.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-nav.js:227`: `const target = backTarget(node) || tree;` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: 5cd2648 2026-12-31 (+ uncommitted changes).
 
 ### normalize (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-normalize"></a>
 
@@ -3254,7 +3122,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:57`: `const key = cells.length === 2 ? normalize(cells[0].textContent) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### textOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textof"></a>
 
@@ -3279,7 +3147,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:66`: `const hrefOf = (cell) => cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### iconBase (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-iconbase"></a>
 
@@ -3304,7 +3172,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:265`: `iconBase: iconBase(),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### readBlock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readblock"></a>
 
@@ -3327,9 +3195,9 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:497`: `const { config, buttonRows } = readBlock(block);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:446`: `const { config, buttonRows } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### hrefOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-hrefof"></a>
 
@@ -3354,7 +3222,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:79`: `const src = hrefOf(cell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### imageOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-imageof"></a>
 
@@ -3379,7 +3247,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:206`: `const icon = imageOf(config.icon, textOf(config.iconalt));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
@@ -3404,7 +3272,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:151`: `const li = buildAction(row, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
@@ -3427,9 +3295,9 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:547`: `const actions = buildActions(block, buttonRows);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:496`: `const actions = buildActions(block, buttonRows);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### revealTitle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-revealtitle"></a>
 
@@ -3454,7 +3322,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:223`: `revealTitle(title);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -3477,9 +3345,9 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:531`: `const intro = buildIntro(config);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:480`: `const intro = buildIntro(config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### menuSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-menusettings"></a>
 
@@ -3502,9 +3370,9 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:332`: `` id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu, onSuggestion, `` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:295`: `` const navigation = buildNavigation({ id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu }); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### searchSettings (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-searchsettings"></a>
 
@@ -3527,9 +3395,9 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:323`: `const form = buildSearchForm(searchSettings(config, id));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:331`: `row.append(toggle, menu, buildSearchForm(searchSettings(config, id)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildMenuToggle (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenutoggle"></a>
 
@@ -3552,74 +3420,24 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:337`: `const toggle = buildMenuToggle(menu.id, false);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:299`: `const toggle = buildMenuToggle(menu.id, false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### fillQuestion (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-fillquestion"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `fillQuestion`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:291` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Puts a suggested question in a search field as if it was typed (the submit button turns on and the other bars get it too), then moves the focus there, ready to send. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `input`: {HTMLInputElement} input; `question`: {string} question |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildSearchRow, buildDock |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:329`: `fillQuestion(input, question);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
-
-### placeMenu (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-placemenu"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `placeMenu`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:306` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Places the open menu: when the pills below the bar would leave the window, the bar moves up just enough (the CSS reads --conversation-canvas-menu-lift). |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `row`: {HTMLElement} row; `menu`: {HTMLElement} menu |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | buildSearchRow |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:358`: `window.addEventListener('resize', () => placeMenu(row, menu), { signal });` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildSearchRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearchrow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildSearchRow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:320` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:292` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The search bar of Default and Secondary: menu button, site menu and search form. The menu opens below the bar, over a frosted backdrop. It closes on Escape, a click outside, focus leaving the bar, and scrolling. |
+| 4 | Purpose | The search bar of Default and Secondary: menu button, site menu and search form. The menu closes on Escape, a click outside, focus leaving the bar, and scrolling. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `config`: {Object<string, Element>} config; `id`: {string} id |
 | 8 | Return value | {HTMLDivElement} |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `fillQuestion`, `placeMenu`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3627,16 +3445,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:536`: `const row = buildSearchRow(config, id);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:485`: `const row = buildSearchRow(config, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### buildDock (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-builddock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildDock`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:388` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Primary (sticky): the search bar and the site navigation, fixed at the bottom. The navigation shows from 1200px; it loads only then. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3644,7 +3462,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 7 | Input parameters | `config`: {Object<string, Element>} config; `id`: {string} id |
 | 8 | Return value | {HTMLDivElement} |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `fillQuestion`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 10 | Dependencies | `menuSettings`, `searchSettings`, `buildMenuToggle`, `buildNavigation (default) (blocks/tcs-content/conversation-canvas/canvas-nav.js)`, `buildSearchForm (default) (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3652,16 +3470,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:511`: `const dock = buildDock(config, id);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:460`: `const dock = buildDock(config, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### applySpacing (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-applyspacing"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `applySpacing`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:419` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Padding and margin options (pl-400 …): only in the page content. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3677,16 +3495,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:506`: `applySpacing(block);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:455`: `applySpacing(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### setupMotion (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setupmotion"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setupMotion`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:432` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:381` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Animation options: the content (motion-*) and the background (bg-motion-*) appear when the block scrolls into view, or at once with motion-on-load. Skipped in the editor and when the visitor prefers reduced motion. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3702,16 +3520,16 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:551`: `setupMotion(block);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:500`: `setupMotion(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setConversationCanvasFilters`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:468` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:417` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills the suggestion list of a Secondary Canvas (for a personalisation script). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3729,14 +3547,14 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:496` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:445` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads and decorates the Conversation Canvas. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3754,7 +3572,7 @@ NOT VERIFIED Last commit: 60e58b6 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 60e58b6 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 5cd2648 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

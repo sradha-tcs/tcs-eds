@@ -283,36 +283,8 @@ function buildMenuToggle(controls, expanded) {
 }
 
 /**
- * Puts a suggested question in a search field as if it was typed (the submit button turns
- * on and the other bars get it too), then moves the focus there, ready to send.
- * @param {HTMLInputElement} input
- * @param {string} question
- */
-function fillQuestion(input, question) {
-  input.value = question;
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  input.focus();
-}
-
-/** The open menu keeps this far from the bottom of the window (px). */
-const MENU_WINDOW_MARGIN = 24;
-
-/**
- * Places the open menu: when the pills below the bar would leave the window, the bar moves
- * up just enough (the CSS reads --conversation-canvas-menu-lift).
- * @param {HTMLElement} row
- * @param {HTMLElement} menu
- */
-function placeMenu(row, menu) {
-  row.style.removeProperty('--conversation-canvas-menu-lift');
-  const overflow = menu.getBoundingClientRect().bottom - (window.innerHeight - MENU_WINDOW_MARGIN);
-  if (overflow > 0) row.style.setProperty('--conversation-canvas-menu-lift', `${Math.round(overflow)}px`);
-}
-
-/**
  * The search bar of Default and Secondary: menu button, site menu and search form.
- * The menu opens below the bar, over a frosted backdrop. It closes on Escape, a click
- * outside, focus leaving the bar, and scrolling.
+ * The menu closes on Escape, a click outside, focus leaving the bar, and scrolling.
  * @param {Object<string, Element>} config
  * @param {string} id
  * @returns {HTMLDivElement}
@@ -320,17 +292,7 @@ function placeMenu(row, menu) {
 function buildSearchRow(config, id) {
   const row = document.createElement('div');
   row.className = 'conversation-canvas-search';
-  const form = buildSearchForm(searchSettings(config, id));
-  const input = form.querySelector('input');
-
-  let close;
-  const onSuggestion = (question) => {
-    close();
-    fillQuestion(input, question);
-  };
-  const navigation = buildNavigation({
-    id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu, onSuggestion,
-  });
+  const navigation = buildNavigation({ id: `${id}-menu`, ...menuSettings(config), name: LABELS.menu });
   const menu = navigation.element;
   menu.classList.add('conversation-canvas-menu');
   menu.hidden = true;
@@ -338,11 +300,9 @@ function buildSearchRow(config, id) {
 
   // the page listeners exist only while the menu is open
   let listeners = null;
-  close = () => {
-    navigation.close();
+  const close = () => {
     menu.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
-    row.style.removeProperty('--conversation-canvas-menu-lift');
     listeners?.abort();
     listeners = null;
   };
@@ -355,13 +315,7 @@ function buildSearchRow(config, id) {
       if (!row.contains(event.target)) close();
     }, { signal });
     window.addEventListener('scroll', close, { passive: true, signal });
-    window.addEventListener('resize', () => placeMenu(row, menu), { signal });
-    placeMenu(row, menu);
-    navigation.load().then(() => {
-      if (menu.hidden) return;
-      navigation.reset();
-      placeMenu(row, menu);
-    });
+    navigation.load().then(navigation.reset);
   };
 
   toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
@@ -374,7 +328,7 @@ function buildSearchRow(config, id) {
     if (!menu.hidden && event.relatedTarget && !row.contains(event.relatedTarget)) close();
   });
 
-  row.append(toggle, menu, form);
+  row.append(toggle, menu, buildSearchForm(searchSettings(config, id)));
   return row;
 }
 
@@ -388,12 +342,7 @@ function buildSearchRow(config, id) {
 function buildDock(config, id) {
   const dock = document.createElement('div');
   dock.className = 'conversation-canvas-dock';
-  const form = buildSearchForm(searchSettings(config, id));
-  const input = form.querySelector('input');
-  const onSuggestion = (question) => fillQuestion(input, question);
-  const navigation = buildNavigation({
-    id: `${id}-nav`, ...menuSettings(config), name: LABELS.siteNavigation, onSuggestion,
-  });
+  const navigation = buildNavigation({ id: `${id}-nav`, ...menuSettings(config), name: LABELS.siteNavigation });
   const nav = navigation.element;
   const toggle = buildMenuToggle(nav.id, true);
   toggle.addEventListener('click', () => {
@@ -403,7 +352,7 @@ function buildDock(config, id) {
 
   const bar = document.createElement('div');
   bar.className = 'conversation-canvas-search';
-  bar.append(toggle, form);
+  bar.append(toggle, buildSearchForm(searchSettings(config, id)));
   dock.append(bar, nav);
 
   const desktop = window.matchMedia(DESKTOP);
