@@ -141,10 +141,10 @@ when `.footer-brand` is above it.
 | Bottom space | 24px | 40px |
 
 - Page gutters come from `.content-layout` (global.css): 16px, 24px, 80px.
-- With a Canvas, the footer is at least as tall as the window and the strip sits at its
-  bottom (Figma "Flexible vertical space"). Not in Universal Editor (edit and preview
-  mode): its frame grows with the page, so a window-tall footer would keep making the page
-  taller.
+- Figma "Flexible vertical space": from the Canvas quick actions to the logos 280px on
+  mobile, 200px on tablet and 360px on desktop. It is a fixed space, never tied to the
+  window height: Universal Editor's frame grows with the page, so a window-tall footer made
+  the page grow without end there.
 - The footer paints the blue and yellow glows behind its whole height, so the Canvas panel in
   the footer is see-through and its own glows are hidden (an authored Canvas background
   image still shows).

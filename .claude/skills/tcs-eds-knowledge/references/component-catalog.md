@@ -34,7 +34,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 8f431e0 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
-| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | d8a687b 2026-12-31 (+ uncommitted changes) |
+| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | e34435e 2026-12-31 (+ uncommitted changes) |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
 
 ## column-break
@@ -482,16 +482,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `footer`: `footer-link`, `footer-social-media` |
 | 12 | JavaScript dependencies | `blocks/tcs-structure/footer/footer.js` imports `scripts/aem.js`, `scripts/scripts.js`, `scripts/utils.js`, `blocks/tcs-containers/fragment/fragment.js`, `blocks/tcs-structure/footer/footer-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-structure/footer/footer.css`; global tokens: `--color-action-primary`, `--color-yellow-500`, `--color-surface-panel`, `--color-text-primary`, `--space-500`, `--space-1000`, `--space-600`, `--font-size-body-3`, `--line-height-body-3`, `--letter-spacing-body-3`, `--space-300`, `--space-800`, `--space-400`, `--icon-size-s`, `--color-text-section-supporting`, `--border-width-100`, `--color-border-strong`, `--color-text-secondary` |
+| 13 | CSS dependencies | `blocks/tcs-structure/footer/footer.css`; global tokens: `--color-action-primary`, `--color-yellow-500`, `--color-surface-panel`, `--color-text-primary`, `--space-500`, `--space-1000`, `--space-600`, `--font-size-body-3`, `--line-height-body-3`, `--letter-spacing-body-3`, `--space-5000`, `--space-300`, `--space-800`, `--space-400`, `--icon-size-s`, `--color-text-section-supporting`, `--border-width-100`, `--color-border-strong`, `--color-text-secondary`, `--space-3000`, `--space-6000` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
-| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)` |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)` |
 | 17 | Accessibility requirements | Links in a `nav` named "Footer"; icons in a list named "Social media"; every logo and icon link named by its alt text (fallbacks: "Tata Consultancy Services", "Tata Group", the site name of the link); new-tab links say "(opens in a new tab)"; 24px icons (2.5.8); global focus ring. (JS sets: `aria-label`) |
 | 18 | Crawlability | **Not in the initial HTML:** `<footer></footer>` is empty until `loadFooter` fetches `/references/footer-references/footer` and the Conversation Canvas page (G-12). The output is semantic HTML (real links, `nav`, `ul`, image alt text), ready for Edge Function stitching. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Renders nothing when the footer page is missing (R-01 resolved). The Footer on the footer page (decorated as a fragment, not in the page yet) is left as it is for the site footer to read; this also stops the footer loading itself. A footer page without a Footer block is shown as it is. Only same-site Conversation Canvas pages are loaded. The country selector of the Figma frames is not built (no fields yet). A section Footer loads after its section, so content below it moves (CLS). |
 | 21 | Example usage | Loaded automatically on every page by loadFooter() in scripts/scripts.js. On the footer page: Add > TCS Structure > Footer, set Footer Style, Conversation Canvas Page and Copyright Text, then Add > Footer Link / Footer Social Media. |
-| 22 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | e34435e 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `fragment`, `header`, `conversation-canvas` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()` |

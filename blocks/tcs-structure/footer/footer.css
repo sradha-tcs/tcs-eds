@@ -17,9 +17,6 @@
  * Same shapes as the Conversation Canvas glows (conversation-canvas.css, section 2).
  */
 .footer {
-  position: relative;
-  display: flex;
-  flex-direction: column;
   background:
     radial-gradient(32rem 32rem at 25% calc(100% + 14rem), color-mix(in srgb, var(--color-action-primary) 30%, transparent), transparent),
     radial-gradient(30rem 24rem at 88% calc(100% + 10rem), color-mix(in srgb, var(--color-yellow-500) 30%, transparent), transparent),
@@ -28,16 +25,6 @@
 }
 
 /* 2. Conversation Canvas ---------------------------------------------------- */
-
-/*
- * Figma "Flexible vertical space": with a Canvas the footer fills the window, and the
- * utility strip sits at its bottom (section 3, margin-block-start: auto).
- * Not in Universal Editor: its frame grows with the page, so a footer as tall as the frame
- * would make the frame taller again and again (the page would never stop growing).
- */
-html:not(.adobe-ue-edit, .adobe-ue-preview) .footer:has(> .footer-canvas) {
-  min-block-size: 100svh;
-}
 
 /* The footer paints the glows behind its whole height, so the Canvas panel is see-through */
 .footer .footer-canvas .conversation-canvas:not(.primary) {
@@ -55,7 +42,6 @@ html:not(.adobe-ue-edit, .adobe-ue-preview) .footer:has(> .footer-canvas) {
   display: flex;
   flex-direction: column;
   gap: var(--space-500); /* 20px, Figma: above and below the divider */
-  margin-block-start: auto;
   padding-block: var(--space-1000) var(--space-600);
   font-size: var(--font-size-body-3);
   line-height: var(--line-height-body-3);
@@ -64,6 +50,17 @@ html:not(.adobe-ue-edit, .adobe-ue-preview) .footer:has(> .footer-canvas) {
 
 .footer .footer-strip p {
   margin: 0;
+}
+
+/*
+ * Figma "Flexible vertical space": from the Canvas quick actions to the logos 285px mobile,
+ * 191px tablet, 363px desktop. With the Canvas's and the strip's 40px padding: 280px,
+ * 200px and 360px.
+ * A fixed space, never tied to the window height: Universal Editor's frame grows with the
+ * page, so a window-tall footer would make the page grow without end there.
+ */
+.footer .footer-canvas + .footer-strip {
+  margin-block-start: var(--space-5000); /* 200px */
 }
 
 /* Figma "Brand and utilities": logos, then the icons (on their own row on mobile) */
@@ -158,5 +155,16 @@ html:not(.adobe-ue-edit, .adobe-ue-preview) .footer:has(> .footer-canvas) {
 
   .footer .footer-links ul {
     justify-content: flex-end;
+  }
+
+  .footer .footer-canvas + .footer-strip {
+    margin-block-start: var(--space-3000); /* 120px */
+  }
+}
+
+/* Desktop */
+@media (width >= 75rem) {
+  .footer .footer-canvas + .footer-strip {
+    margin-block-start: calc(var(--space-6000) + var(--space-1000)); /* 280px */
   }
 }
