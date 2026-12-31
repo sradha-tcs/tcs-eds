@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Header logo bar (verified on branch `feature/header` from `tcs-eds` `6fee746`)
+
+- **`header`** (TCS Structure): new key-value model (Content: TCS/TATA logo, alt text, link,
+  Menu multifield with root path and depth; Display: Overlay/Standard, Transparent/Solid,
+  Sticky on desktop/tablet/mobile). Renders the Figma "Brand bars" logo bar from a Header
+  on the nav page (or the block's own settings in a section); without settings the nav
+  renders as before. Menu button is a placeholder (no panel); Menu fields not used yet.
+  Pure config in `header-config.js`, unit-tested.
+- Catalog and function notes updated.
+
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
 - **`styles/global.css`** regenerated from the nine Figma V2 variable collections

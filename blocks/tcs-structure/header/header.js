@@ -1,5 +1,19 @@
 import { getMetadata } from '../../../scripts/aem.js';
 import { loadFragment } from '../../tcs-containers/fragment/fragment.js';
+import {
+  classesOf, isBrandBar, keyOf, normalizeHeaderConfig,
+} from './header-config.js';
+
+/*
+ * Two layouts:
+ * - Logo bar (TCS Design System V2 "Brand bars"): the TCS and TATA logos and, below
+ *   1200px, a round menu button. Settings come from a Header block with logo bar
+ *   properties (header-config.js): the block itself when it sits in a page section
+ *   (for example on the navigation page), else the first such Header on the
+ *   navigation page. The menu panel is not built yet: the button is its placeholder.
+ * - Navigation (before the logo bar): the navigation page's brand, sections and tools,
+ *   used when the navigation page has no Header with logo bar properties.
+ */
 
 // media query match that indicates mobile/tablet width
 // keep in sync with the desktop media query in header.css (56.25rem = 900px)
@@ -120,21 +134,120 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
- * loads and decorates the header, mainly the nav
+ * The rows of a key-value Header block (property | value), keyed by keyOf().
+ * @param {Element} block
+ * @returns {Object<string, Element>} the value cell of each property
+ */
+function rowsOf(block) {
+  const rows = {};
+  [...block.children].forEach((row) => {
+    const [name, value] = row.children;
+    if (name && value) rows[keyOf(name.textContent)] = value;
+  });
+  return rows;
+}
+
+/** one logo: the authored image, in a link when there is a link target */
+function logoOf(cell, { alt, href, name }) {
+  const media = cell?.querySelector('picture') || cell?.querySelector('img');
+  if (!media) {
+    // eslint-disable-next-line no-console
+    console.warn(`[header] the ${name.toUpperCase()} logo has no image`);
+    return null;
+  }
+  const img = media.tagName === 'IMG' ? media : media.querySelector('img');
+  if (img) {
+    img.alt = alt;
+    img.classList.add('header-bar-logo-image');
+  }
+  const logo = document.createElement(href ? 'a' : 'span');
+  logo.className = `header-bar-logo header-bar-logo-${name}`;
+  if (href) logo.href = href;
+  logo.append(media);
+  return logo;
+}
+
+/**
+ * Light or dark. A Header in a section follows its section. The site header follows
+ * the page's first section when it overlays it, else the page (light).
+ */
+function themeOf(block, siteHeader, display) {
+  const dark = '.theme-dark, .section.dark';
+  if (!siteHeader) return block.closest(dark) ? 'dark' : 'light';
+  if (display !== 'overlay') return 'light';
+  return document.querySelector('main > .section')?.matches(dark) ? 'dark' : 'light';
+}
+
+/**
+ * Renders the logo bar into the block.
+ * @param {Element} block the Header block to render into
+ * @param {Object<string, Element>} rows the settings (rowsOf), from this or another Header
+ * @param {boolean} siteHeader whether the block is the site header (body > header)
+ */
+function renderBrandBar(block, rows, siteHeader) {
+  const raw = Object.fromEntries(Object.entries(rows).map(([name, cell]) => [
+    name, cell.querySelector('a')?.getAttribute('href') ?? cell.textContent,
+  ]));
+  const config = normalizeHeaderConfig(raw);
+
+  const logos = document.createElement('div');
+  logos.className = 'header-bar-logos';
+  logos.append(...[
+    logoOf(rows.tcslogo, { alt: config.tcsLogoAlt, href: config.tcsLogoLink, name: 'tcs' }),
+    logoOf(rows.tatalogo, { alt: config.tataLogoAlt, href: config.tataLogoLink, name: 'tata' }),
+  ].filter(Boolean));
+
+  // placeholder for the menu panel (not built yet), so no aria-expanded / aria-controls
+  const menuButton = document.createElement('button');
+  menuButton.type = 'button';
+  menuButton.className = 'header-bar-menu';
+  menuButton.setAttribute('aria-label', 'Open menu');
+  menuButton.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentcolor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+  const inner = document.createElement('div');
+  inner.className = 'header-bar-inner';
+  inner.append(logos, menuButton);
+
+  // theme-light / theme-dark (global.css) switch the colour tokens; header.css sets the background
+  const bar = document.createElement('div');
+  bar.className = `header-bar theme-${themeOf(block, siteHeader, config.display)}`;
+  bar.append(inner);
+
+  block.classList.add(...classesOf(config, { siteHeader }));
+  block.replaceChildren(bar);
+}
+
+/**
+ * loads and decorates the header: the logo bar, or the nav of the navigation page
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
   // A Header in a fragment (for example on the navigation page itself) would load the nav
   // fragment inside itself again and again. Fragments are decorated before they are
-  // attached to the page, so a detached Header renders nothing.
+  // attached to the page, so a detached Header renders nothing (and keeps its rows, which
+  // the site header reads below).
   if (!block.isConnected) return;
   const inSection = !block.closest('header');
+
+  // a Header with logo bar settings of its own renders them
+  const ownRows = rowsOf(block);
+  if (isBrandBar(ownRows)) {
+    renderBrandBar(block, ownRows, !inSection);
+    return;
+  }
 
   // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/references/header-references/nav';
   const fragment = await loadFragment(navPath);
   if (!fragment) return;
+
+  // the navigation page's Header with logo bar settings, if any, replaces the nav
+  const brandRows = [...fragment.querySelectorAll('div.header')].map(rowsOf).find(isBrandBar);
+  if (brandRows) {
+    renderBrandBar(block, brandRows, !inSection);
+    return;
+  }
 
   // decorate nav DOM
   block.textContent = '';

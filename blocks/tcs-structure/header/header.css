@@ -310,3 +310,183 @@ main .header nav[aria-expanded='true'] {
     height: var(--nav-height);
   }
 }
+
+/*
+ * Logo bar (TCS Design System V2 "Brand bars", header.js renderBrandBar): TCS and TATA
+ * logos; below 1200px the logos sit together and a round menu button shows. Sizes are
+ * the Figma frames: 90px high below 1200px, 124px from 1200px.
+ * Display (site header only): overlay lies over the page's first section, standard
+ * takes its own space. Style: transparent or solid. Sticky per breakpoint.
+ */
+header:has(> .header-brand-bar),
+.header.header-brand-bar {
+  --header-bar-height: 5.625rem;
+  --header-logo-tcs-height: 1.6875rem;
+  --header-logo-tata-height: 1.625rem;
+  --header-menu-size: 3.6875rem;
+}
+
+/* the eager --nav-height reservation (styles.css) is replaced by the bar's own height */
+header:has(> .header-standard) {
+  height: var(--header-bar-height);
+}
+
+header:has(> .header-overlay) {
+  position: relative;
+  height: 0;
+}
+
+.header.header-brand-bar {
+  --header-bar-rest: relative;
+}
+
+.header.header-overlay {
+  --header-bar-rest: absolute;
+}
+
+.header .header-bar {
+  position: var(--header-bar-rest);
+  inset: 0 0 auto;
+  z-index: var(--z-index-header);
+  background-color: transparent;
+}
+
+.header.header-solid .header-bar {
+  background-color: var(--color-surface-panel);
+}
+
+.header .header-bar-inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  max-width: var(--layout-fixed-max-width);
+  min-height: var(--header-bar-height);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter) var(--space-400);
+}
+
+.header .header-bar-logos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-400);
+  min-width: 0;
+}
+
+.header .header-bar-logo {
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+}
+
+.header .header-bar-logo-tcs {
+  --header-logo-height: var(--header-logo-tcs-height);
+}
+
+.header .header-bar-logo-tata {
+  --header-logo-height: var(--header-logo-tata-height);
+}
+
+.header .header-bar-logo-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--header-logo-height);
+}
+
+/* logos are authored for light surfaces; on dark ones they show white */
+.header .header-bar.theme-dark .header-bar-logo-image {
+  filter: brightness(0) invert(1);
+}
+
+.header .header-bar-menu {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-menu-size);
+  height: var(--header-menu-size);
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  cursor: pointer;
+}
+
+.header .header-bar-menu:hover {
+  background-color: var(--color-action-hover);
+}
+
+.header .header-bar-menu svg {
+  display: block;
+}
+
+/* sticky: the bar stays at the top while scrolling, at the chosen breakpoints */
+header .header.header-sticky-mobile .header-bar {
+  position: fixed;
+}
+
+/* anchors and sections scroll below a sticky bar (WCAG 2.4.11); global.css reads it on :root */
+:root:has(body > header > .header-sticky-mobile) {
+  --sticky-header-offset: 5.625rem;
+}
+
+@media (width >= 37.5rem) {
+  header .header.header-sticky-mobile .header-bar {
+    position: var(--header-bar-rest);
+  }
+
+  header .header.header-sticky-tablet .header-bar {
+    position: fixed;
+  }
+
+  :root:has(body > header > .header-brand-bar) {
+    --sticky-header-offset: 0;
+  }
+
+  :root:has(body > header > .header-sticky-tablet) {
+    --sticky-header-offset: 5.625rem;
+  }
+}
+
+@media (width >= 75rem) {
+  header:has(> .header-brand-bar),
+  .header.header-brand-bar {
+    --header-bar-height: 7.75rem;
+    --header-logo-tcs-height: 2.1875rem;
+    --header-logo-tata-height: 2.75rem;
+  }
+
+  .header .header-bar-inner {
+    padding-inline: var(--layout-gutter);
+  }
+
+  /* desktop: TCS at the start, TATA at the end, no menu button */
+  .header .header-bar-logos {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+
+  .header .header-bar-menu {
+    display: none;
+  }
+
+  header .header.header-sticky-tablet .header-bar {
+    position: var(--header-bar-rest);
+  }
+
+  header .header.header-sticky-desktop .header-bar {
+    position: fixed;
+  }
+
+  :root:has(body > header > .header-brand-bar) {
+    --sticky-header-offset: 0;
+  }
+
+  :root:has(body > header > .header-sticky-desktop) {
+    --sticky-header-offset: 7.75rem;
+  }
+}

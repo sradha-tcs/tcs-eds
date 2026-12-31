@@ -67,7 +67,7 @@
       }
     },
     "blocks/tcs-structure/header/header.js": {
-      "summary": "Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`).",
+      "summary": "Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`).",
       "defaults": {
         "owner": "Adobe boilerplate with TCS changes",
         "stage": "lazy: event handler of the header menu",
@@ -145,6 +145,18 @@
         "owner": "TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS",
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
+      }
+    },
+    "blocks/tcs-structure/header/header-config.js": {
+      "summary": "Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS",
+        "stage": "Header `decorate()` via `renderBrandBar()`",
+        "blocks": "header",
+        "sideEffects": "none (pure)",
+        "accessibility": "default logo alt texts",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`)"
       }
     }
   },
@@ -583,10 +595,10 @@
       "accessibility": "button label switches Open / Close navigation; body scroll is locked while the site header's mobile menu is open (not for a Header in a section, whose menu opens inline)"
     },
     "blocks/tcs-structure/header/header.js#decorate": {
-      "purpose": "Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label \"Site navigation\" (\"Site navigation N\" from the second), no scroll lock and inline styling.",
+      "purpose": "Header block. A Header with logo bar settings (its own rows, or the first Header with settings on the nav page) renders the logo bar (`renderBrandBar`). Otherwise: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label \"Site navigation\" (\"Site navigation N\" from the second), no scroll lock and inline styling.",
       "stage": "lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section)",
       "sideEffects": "replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item",
-      "errors": "none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard)",
+      "errors": "none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard; the detached Header keeps its rows, which the site header reads)",
       "accessibility": "`aria-expanded`, `aria-controls`, `aria-label` on the button, Escape and focus-loss handling",
       "performance": "fetches the nav fragment in the lazy phase; the header isn't in the initial HTML (G-12)",
       "limitations": "Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number.",
@@ -960,6 +972,74 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-structure/header/header.js#rowsOf": {
+      "purpose": "The value cell of each key-value row, keyed by `keyOf()` of the property name.",
+      "stage": "Header `decorate()`",
+      "sideEffects": "none",
+      "returns": "Object<string, Element>"
+    },
+    "blocks/tcs-structure/header/header.js#logoOf": {
+      "purpose": "One logo: moves the authored picture into a link (or a span without a safe link), sets the alt text and the `header-bar-logo-image` class; warns when there is no image.",
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "moves the picture; `console.warn` without an image",
+      "accessibility": "the link is named by the image alt",
+      "returns": "Element|null"
+    },
+    "blocks/tcs-structure/header/header.js#themeOf": {
+      "purpose": "Light or dark for the logo bar: a section Header follows its section; the site header follows the first section when it overlays it, else light.",
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (reads classes)",
+      "returns": "'light'|'dark'"
+    },
+    "blocks/tcs-structure/header/header.js#renderBrandBar": {
+      "purpose": "Builds the logo bar (logos, menu button placeholder) from the settings and adds the configuration classes to the block.",
+      "stage": "Header `decorate()`",
+      "sideEffects": "replaces the block content; adds block classes",
+      "accessibility": "menu `<button>` named \"Open menu\"; no aria-expanded until the menu panel exists",
+      "performance": "no fetch of its own; DOM only"
+    },
+    "blocks/tcs-structure/header/header-config.js#text": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "A value as a trimmed string (null and undefined become \"\").",
+      "returns": "string"
+    },
+    "blocks/tcs-structure/header/header-config.js#keyOf": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "A property name as a lookup key: lower case letters and digits only.",
+      "returns": "string"
+    },
+    "blocks/tcs-structure/header/header-config.js#isBrandBar": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Whether the authored properties contain any logo bar property (`BRAND_BAR_KEYS`).",
+      "returns": "boolean"
+    },
+    "blocks/tcs-structure/header/header-config.js#safeHref": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "A safe link target: site path, fragment or http(s) URL; anything else gives \"\".",
+      "returns": "string"
+    },
+    "blocks/tcs-structure/header/header-config.js#menuDepthOf": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The menu depth clamped to 1-3; invalid or empty: 3.",
+      "returns": "number"
+    },
+    "blocks/tcs-structure/header/header-config.js#normalizeHeaderConfig": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The normalised logo bar configuration with defaults.",
+      "returns": "Object"
+    },
+    "blocks/tcs-structure/header/header-config.js#classesOf": {
+      "stage": "Header `decorate()` via `renderBrandBar()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The block classes: header-brand-bar, style; for the site header also display and header-sticky-<breakpoint>.",
+      "returns": "string[]"
     }
   }
 }

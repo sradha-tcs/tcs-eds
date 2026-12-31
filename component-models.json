@@ -5936,6 +5936,143 @@
     "fields": [
       {
         "component": "tab",
+        "name": "content",
+        "label": "Content"
+      },
+      {
+        "component": "reference",
+        "name": "tcsLogo",
+        "label": "TCS Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tcsLogoAlt",
+        "label": "TCS Logo Alt Text",
+        "value": "Tata Consultancy Services",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "name": "tcsLogoLink",
+        "label": "TCS Logo Link",
+        "description": "Usually the locale Home page."
+      },
+      {
+        "component": "reference",
+        "name": "tataLogo",
+        "label": "TATA Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tataLogoAlt",
+        "label": "TATA Logo Alt Text",
+        "value": "TATA Group",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "name": "tataLogoLink",
+        "label": "TATA Logo Link",
+        "description": "Usually https://www.tata.com/."
+      },
+      {
+        "component": "container",
+        "name": "menu",
+        "label": "Menu",
+        "collapsible": false,
+        "multi": true,
+        "fields": [
+          {
+            "component": "aem-content",
+            "name": "menuRootPath",
+            "label": "Menu root path",
+            "description": "Select the parent folder of the navigation pages (e.g., /curated-design-pages)."
+          },
+          {
+            "component": "number",
+            "valueType": "number",
+            "name": "menuDepth",
+            "label": "Menu depth",
+            "value": 3,
+            "description": "Min: 1 | Max: 3",
+            "validation": {
+              "numberMin": 1,
+              "numberMax": 3,
+              "customErrorMsg": "Enter a depth from 1 to 3."
+            }
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "display",
+        "label": "Display"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerDisplay",
+        "label": "Display",
+        "value": "default",
+        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
+        "options": [
+          {
+            "name": "Overlay Header",
+            "value": "default"
+          },
+          {
+            "name": "Standard Header",
+            "value": "standard-header"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerStyle",
+        "label": "Style",
+        "value": "default",
+        "options": [
+          {
+            "name": "Transparent",
+            "value": "default"
+          },
+          {
+            "name": "Solid",
+            "value": "solid"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "stickyDesktop",
+        "label": "Sticky on desktop",
+        "value": false,
+        "description": "From 1200px: the logo bar stays at the top of the screen while scrolling."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "stickyTablet",
+        "label": "Sticky on tablet",
+        "value": false,
+        "description": "From 600px to 1199px: the logo bar stays at the top of the screen while scrolling."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "stickyMobile",
+        "label": "Sticky on mobile",
+        "value": false,
+        "description": "Below 600px: the logo bar stays at the top of the screen while scrolling."
+      },
+      {
+        "component": "tab",
         "label": "Additional properties",
         "name": "additional-properties"
       },

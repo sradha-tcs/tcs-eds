@@ -118,13 +118,24 @@ listed separately; their parent's entry names them where it matters.
 | [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:86` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:96` | yes | no | any (pure helper); used during eager section decoration | TCS |
 | [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
-| [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [openOnKeydown](#blocks-tcs-structure-header-header-js-openonkeydown) | `blocks/tcs-structure/header/header.js:49` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [focusNavSection](#blocks-tcs-structure-header-header-js-focusnavsection) | `blocks/tcs-structure/header/header.js:60` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [toggleAllNavSections](#blocks-tcs-structure-header-header-js-toggleallnavsections) | `blocks/tcs-structure/header/header.js:69` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [toggleMenu](#blocks-tcs-structure-header-header-js-togglemenu) | `blocks/tcs-structure/header/header.js:82` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
-| [decorate](#blocks-tcs-structure-header-header-js-decorate) | `blocks/tcs-structure/header/header.js:126` | yes | yes | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) | Adobe boilerplate with TCS changes |
+| [text](#blocks-tcs-structure-header-header-config-js-text) | `blocks/tcs-structure/header/header-config.js:31` | no | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [keyOf](#blocks-tcs-structure-header-header-config-js-keyof) | `blocks/tcs-structure/header/header-config.js:39` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [isBrandBar](#blocks-tcs-structure-header-header-config-js-isbrandbar) | `blocks/tcs-structure/header/header-config.js:48` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [safeHref](#blocks-tcs-structure-header-header-config-js-safehref) | `blocks/tcs-structure/header/header-config.js:59` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [menuDepthOf](#blocks-tcs-structure-header-header-config-js-menudepthof) | `blocks/tcs-structure/header/header-config.js:66` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [normalizeHeaderConfig](#blocks-tcs-structure-header-header-config-js-normalizeheaderconfig) | `blocks/tcs-structure/header/header-config.js:83` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [classesOf](#blocks-tcs-structure-header-header-config-js-classesof) | `blocks/tcs-structure/header/header-config.js:108` | yes | no | Header `decorate()` via `renderBrandBar()` | TCS |
+| [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:27` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:47` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [openOnKeydown](#blocks-tcs-structure-header-header-js-openonkeydown) | `blocks/tcs-structure/header/header.js:63` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [focusNavSection](#blocks-tcs-structure-header-header-js-focusnavsection) | `blocks/tcs-structure/header/header.js:74` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [toggleAllNavSections](#blocks-tcs-structure-header-header-js-toggleallnavsections) | `blocks/tcs-structure/header/header.js:83` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [toggleMenu](#blocks-tcs-structure-header-header-js-togglemenu) | `blocks/tcs-structure/header/header.js:96` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
+| [rowsOf](#blocks-tcs-structure-header-header-js-rowsof) | `blocks/tcs-structure/header/header.js:141` | no | no | Header `decorate()` | Adobe boilerplate with TCS changes |
+| [logoOf](#blocks-tcs-structure-header-header-js-logoof) | `blocks/tcs-structure/header/header.js:151` | no | no | Header `decorate()` via `renderBrandBar()` | Adobe boilerplate with TCS changes |
+| [themeOf](#blocks-tcs-structure-header-header-js-themeof) | `blocks/tcs-structure/header/header.js:174` | no | no | Header `decorate()` via `renderBrandBar()` | Adobe boilerplate with TCS changes |
+| [renderBrandBar](#blocks-tcs-structure-header-header-js-renderbrandbar) | `blocks/tcs-structure/header/header.js:187` | no | no | Header `decorate()` | Adobe boilerplate with TCS changes |
+| [decorate](#blocks-tcs-structure-header-header-js-decorate) | `blocks/tcs-structure/header/header.js:224` | yes | yes | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) | Adobe boilerplate with TCS changes |
 
 Runtime files with no functions: `scripts/delayed.js`.
 
@@ -2750,16 +2761,195 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 | 19 | Known limitations | A Footer inside a fragment (footer page, Fragment block, modal) renders nothing. |
 | 20 | Last verified revision | 87a72c7 2026-12-28 |
 
+## `blocks/tcs-structure/header/header-config.js`
+
+Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: not committed.
+
+### text (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-text"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `text`, module-private |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:31` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A value as a trimmed string (null and undefined become ""). |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `value` |
+| 8 | Return value | string |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | keyOf, safeHref, menuDepthOf, normalizeHeaderConfig |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:40`: `return text(name).toLowerCase().replace(/[^a-z0-9]/g, '');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### keyOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-keyof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `keyOf`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:39` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A property name as a lookup key: lower case letters and digits only. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `name`: {string} name |
+| 8 | Return value | string |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | `blocks/tcs-structure/header/header.js` |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:145`: `if (name && value) rows[keyOf(name.textContent)] = value;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### isBrandBar (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isbrandbar"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isBrandBar`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:48` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Whether the authored properties contain any logo bar property (`BRAND_BAR_KEYS`). |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `raw = {}`: {Object<string, string>} raw properties keyed by keyOf() |
+| 8 | Return value | boolean |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-structure/header/header.js` |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:234`: `if (isBrandBar(ownRows)) {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### safeHref (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-safehref"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `safeHref`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:59` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A safe link target: site path, fragment or http(s) URL; anything else gives "". |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `value`: {string} value |
+| 8 | Return value | string |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | normalizeHeaderConfig |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:88`: `tcsLogoLink: safeHref(raw.tcslogolink),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### menuDepthOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-menudepthof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `menuDepthOf`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:66` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The menu depth clamped to 1-3; invalid or empty: 3. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `value` |
+| 8 | Return value | number |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text` |
+| 11 | Consumers | normalizeHeaderConfig |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header-config.js:97`: `menu: { rootPath: safeHref(raw.menurootpath), depth: menuDepthOf(raw.menudepth) },` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### normalizeHeaderConfig (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-normalizeheaderconfig"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeHeaderConfig`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:83` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The normalised logo bar configuration with defaults. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `raw = {}`: {Object<string, string>} raw properties keyed by keyOf(), as text |
+| 8 | Return value | Object |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `text`, `safeHref`, `menuDepthOf` |
+| 11 | Consumers | `blocks/tcs-structure/header/header.js` |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:191`: `const config = normalizeHeaderConfig(raw);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
+### classesOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-classesof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `classesOf`, exported |
+| 2 | Source file | `blocks/tcs-structure/header/header-config.js:108` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The block classes: header-brand-bar, style; for the site header also display and header-sticky-<breakpoint>. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `config`: {ReturnType<typeof normalizeHeaderConfig>} config; `{ siteHeader }` |
+| 8 | Return value | string[] |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-structure/header/header.js` |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | default logo alt texts |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:216`: `block.classList.add(...classesOf(config, { siteHeader }));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | not committed |
+
 ## `blocks/tcs-structure/header/header.js`
 
-Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix). Predates the coding standards (`CORE-14`). Last commit: 87a72c7 2026-12-28.
+Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`). Last commit: 87a72c7 2026-12-28 (+ uncommitted changes).
 
 ### closeOnEscape (header.js) <a id="blocks-tcs-structure-header-header-js-closeonescape"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `closeOnEscape`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:13` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:27` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Escape key handler on `window`: closes the open dropdown (desktop) or the mobile menu. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2775,16 +2965,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | Escape closes the menu and returns focus (keyboard: WCAG 2.1.1; focus order: 2.4.3) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:113`: `window.addEventListener('keydown', closeOnEscape);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:127`: `window.addEventListener('keydown', closeOnEscape);` |
 | 19 | Known limitations | Acts on the nav that contains the focus, else `#nav`; does nothing if neither exists. |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### closeOnFocusLost (header.js) <a id="blocks-tcs-structure-header-header-js-closeonfocuslost"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `closeOnFocusLost`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:33` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:47` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | `focusout` handler on the nav: closes menus when focus leaves it. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2800,16 +2990,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | no hidden open menu behind the focus |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:115`: `nav.addEventListener('focusout', closeOnFocusLost);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:129`: `nav.addEventListener('focusout', closeOnFocusLost);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### openOnKeydown (header.js) <a id="blocks-tcs-structure-header-header-js-openonkeydown"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `openOnKeydown`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:49` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:63` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Keydown handler on a focused dropdown: Enter or Space toggles it. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2825,16 +3015,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | keyboard operation of dropdowns (WCAG 2.1.1) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:61`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:75`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### focusNavSection (header.js) <a id="blocks-tcs-structure-header-header-js-focusnavsection"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `focusNavSection`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:60` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:74` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Focus handler on a dropdown: adds the `openOnKeydown` listener. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2850,16 +3040,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | enables keyboard opening of dropdowns (see `openOnKeydown`) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:99`: `drop.addEventListener('focus', focusNavSection);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:113`: `drop.addEventListener('focus', focusNavSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### toggleAllNavSections (header.js) <a id="blocks-tcs-structure-header-header-js-toggleallnavsections"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toggleAllNavSections`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:69` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:83` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Toggles all nav sections |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2875,16 +3065,16 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | keeps the state exposed to assistive technology |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:23`: `toggleAllNavSections(navSections);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:37`: `toggleAllNavSections(navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### toggleMenu (header.js) <a id="blocks-tcs-structure-header-header-js-togglemenu"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toggleMenu`, module-private |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:82` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:96` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Toggles the entire nav |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
@@ -2900,34 +3090,134 @@ Header block: loads the nav fragment and adds the menu behaviour. Adobe boilerpl
 | 15 | Accessibility | button label switches Open / Close navigation; body scroll is locked while the site header's mobile menu is open (not for a Header in a section, whose menu opens inline) |
 | 16 | Performance | runs on user input; small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-structure/header/header.js:27`: `toggleMenu(nav, navSections);` |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:41`: `toggleMenu(nav, navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+
+### rowsOf (header.js) <a id="blocks-tcs-structure-header-header-js-rowsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `rowsOf`, module-private |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:141` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The value cell of each key-value row, keyed by `keyOf()` of the property name. |
+| 5 | Ownership | Adobe boilerplate with TCS changes |
+| 6 | Lifecycle stage | Header `decorate()` |
+| 7 | Input parameters | `block`: {Element} block |
+| 8 | Return value | Object<string, Element> |
+| 9 | Side effects | none |
+| 10 | Dependencies | `keyOf (blocks/tcs-structure/header/header-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | runs on user input; small |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:233`: `const ownRows = rowsOf(block);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+
+### logoOf (header.js) <a id="blocks-tcs-structure-header-header-js-logoof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `logoOf`, module-private |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:151` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | One logo: moves the authored picture into a link (or a span without a safe link), sets the alt text and the `header-bar-logo-image` class; warns when there is no image. |
+| 5 | Ownership | Adobe boilerplate with TCS changes |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `cell`; `{ alt, href, name }` |
+| 8 | Return value | Element\|null |
+| 9 | Side effects | moves the picture; `console.warn` without an image |
+| 10 | Dependencies | none |
+| 11 | Consumers | renderBrandBar |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | logs with console.warn/error, optional chaining (derived from the code) |
+| 15 | Accessibility | the link is named by the image alt |
+| 16 | Performance | runs on user input; small |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:196`: `logoOf(rows.tcslogo, { alt: config.tcsLogoAlt, href: config.tcsLogoLink, name: 'tcs' }),` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+
+### themeOf (header.js) <a id="blocks-tcs-structure-header-header-js-themeof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `themeOf`, module-private |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:174` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Light or dark for the logo bar: a section Header follows its section; the site header follows the first section when it overlays it, else light. |
+| 5 | Ownership | Adobe boilerplate with TCS changes |
+| 6 | Lifecycle stage | Header `decorate()` via `renderBrandBar()` |
+| 7 | Input parameters | `block`; `siteHeader`; `display` |
+| 8 | Return value | 'light'\|'dark' |
+| 9 | Side effects | none (reads classes) |
+| 10 | Dependencies | none |
+| 11 | Consumers | renderBrandBar |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | runs on user input; small |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:213`: `` bar.className = `header-bar theme-${themeOf(block, siteHeader, config.display)}`; `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+
+### renderBrandBar (header.js) <a id="blocks-tcs-structure-header-header-js-renderbrandbar"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `renderBrandBar`, module-private |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:187` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Builds the logo bar (logos, menu button placeholder) from the settings and adds the configuration classes to the block. |
+| 5 | Ownership | Adobe boilerplate with TCS changes |
+| 6 | Lifecycle stage | Header `decorate()` |
+| 7 | Input parameters | `block`: {Element} block the Header block to render into; `rows`: {Object<string, Element>} rows the settings (rowsOf), from this or another Header; `siteHeader`: {boolean} siteHeader whether the block is the site header (body > header) |
+| 8 | Return value | nothing |
+| 9 | Side effects | replaces the block content; adds block classes |
+| 10 | Dependencies | `logoOf`, `themeOf`, `classesOf (blocks/tcs-structure/header/header-config.js)`, `normalizeHeaderConfig (blocks/tcs-structure/header/header-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | header |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | menu `<button>` named "Open menu"; no aria-expanded until the menu panel exists |
+| 16 | Performance | no fetch of its own; DOM only |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-structure/header/header.js:235`: `renderBrandBar(block, ownRows, !inSection);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ### decorate (header.js) <a id="blocks-tcs-structure-header-header-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, async, exported |
-| 2 | Source file | `blocks/tcs-structure/header/header.js:126` |
+| 2 | Source file | `blocks/tcs-structure/header/header.js:224` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Header block: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label "Site navigation" ("Site navigation N" from the second), no scroll lock and inline styling. |
+| 4 | Purpose | Header block. A Header with logo bar settings (its own rows, or the first Header with settings on the nav page) renders the logo bar (`renderBrandBar`). Otherwise: loads the nav fragment (page metadata `nav` or `/references/header-references/nav`), builds the nav with brand, sections and tools, and adds the hamburger and dropdown behaviour. In the site header the nav is `nav#nav`; a Header placed in a section gets `nav#nav-section-N`, the landmark label "Site navigation" ("Site navigation N" from the second), no scroll lock and inline styling. |
 | 5 | Ownership | Adobe boilerplate with TCS changes |
 | 6 | Lifecycle stage | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) |
 | 7 | Input parameters | `block`: {Element} block The header block element |
 | 8 | Return value | Promise (no value) |
 | 9 | Side effects | replaces the block content; one `matchMedia` `change` listener per call; click listeners per nav item |
-| 10 | Dependencies | `toggleAllNavSections`, `toggleMenu`, `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
+| 10 | Dependencies | `toggleAllNavSections`, `toggleMenu`, `rowsOf`, `renderBrandBar`, `getMetadata (scripts/aem.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)`, `isBrandBar (blocks/tcs-structure/header/header-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | header |
 | 13 | Related variations | none |
-| 14 | Error handling | none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard) |
+| 14 | Error handling | none: renders nothing when the nav fragment is missing (R-01 resolved) or when the block isn't attached to the page, i.e. inside a fragment (loop guard; the detached Header keeps its rows, which the site header reads) |
 | 15 | Accessibility | `aria-expanded`, `aria-controls`, `aria-label` on the button, Escape and focus-loss handling |
 | 16 | Performance | fetches the nav fragment in the lazy phase; the header isn't in the initial HTML (G-12) |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadHeader() |
 | 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number. |
-| 20 | Last verified revision | 87a72c7 2026-12-28 |
+| 20 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 
 ## Build-time (Node only, not served)
 
