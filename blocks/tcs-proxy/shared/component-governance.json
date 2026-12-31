@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "image-composition"
       ]
     },
     "columns-container": {
@@ -68,7 +69,15 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "image-composition"
+      ]
+    },
+    "image-composition": {
+      "description": "Image Composition block (blocks/tcs-content/image-composition): its Collage Image Items, at most nine (the block flags extra items in the editor). Filter defined in _image-composition.json.",
+      "definition": "image-composition",
+      "components": [
+        "image-collage-item"
       ]
     }
   },

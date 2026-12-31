@@ -1,0 +1,567 @@
+{
+  "definitions": [
+    {
+      "title": "Image Composition",
+      "id": "image-composition",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Image Composition",
+              "model": "image-composition",
+              "filter": "image-composition",
+              "key-value": true,
+              "titleType": "h2",
+              "titleHidden": false,
+              "showDescription": true,
+              "primaryCtaStyle": "primary",
+              "secondaryCtaStyle": "secondary"
+            }
+          }
+        }
+      }
+    },
+
+    {
+      "title": "Collage Image Item",
+      "id": "image-collage-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Collage Image Item",
+              "model": "image-collage-item",
+              "imageTreatment": "black-white"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "image-composition",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+
+        {
+          "component": "text",
+          "name": "eyebrow",
+          "label": "Eyebrow",
+          "description": "Optional. A short line above the title, e.g. the topic or category.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "description": "The heading of the block.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "Title heading level",
+          "description": "The heading level for screen readers and the page outline. Use H1 only once per page.",
+          "valueType": "string",
+          "value": "h2",
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+
+            {
+              "name": "H5",
+              "value": "h5"
+            }
+          ]
+        },
+
+        {
+          "component": "boolean",
+          "name": "titleHidden",
+          "label": "Hide title visually",
+          "description": "On: the title is not shown but screen readers still announce it.",
+          "valueType": "boolean",
+          "value": false
+        },
+
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Description",
+          "description": "Optional. The text under the title.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "boolean",
+          "name": "showDescription",
+          "label": "Show description",
+          "description": "Off: the description is not shown on the page.",
+          "valueType": "boolean",
+          "value": true
+        },
+
+        {
+          "component": "text",
+          "name": "primaryCtaText",
+          "label": "Primary CTA text",
+          "description": "The text of the first button; say where it leads. Empty: the link's own text.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "aem-content",
+          "name": "primaryCta",
+          "label": "Primary CTA link",
+          "description": "The page or URL the first button opens. Without a link the button is not shown."
+        },
+
+        {
+          "component": "select",
+          "name": "primaryCtaTarget",
+          "label": "Primary CTA link type",
+          "description": "Open in New Window: screen readers are told the link opens a new tab.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "Open in New Window",
+              "value": "new-window"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "primaryCtaStyle",
+          "label": "Primary CTA style",
+          "valueType": "string",
+          "value": "primary",
+          "options": [
+            {
+              "name": "Primary Button",
+              "value": "primary"
+            },
+
+            {
+              "name": "Primary Button (no arrow)",
+              "value": "primary-no-arrow"
+            },
+
+            {
+              "name": "Secondary Button",
+              "value": "secondary"
+            },
+
+            {
+              "name": "Secondary Button (no arrow)",
+              "value": "secondary-no-arrow"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "primaryCtaBackground",
+          "label": "Primary CTA background",
+          "description": "Default: the colours of the chosen style.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "White",
+              "value": "button-bg-white"
+            },
+
+            {
+              "name": "Blue",
+              "value": "button-bg-blue"
+            },
+
+            {
+              "name": "Translucent white",
+              "value": "button-bg-translucent"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "primaryCtaShape",
+          "label": "Primary CTA shape",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Pill",
+              "value": ""
+            },
+
+            {
+              "name": "Rectangle",
+              "value": "button-rectangle"
+            }
+          ]
+        },
+
+        {
+          "component": "text",
+          "name": "secondaryCtaText",
+          "label": "Secondary CTA text",
+          "description": "The text of the second button; say where it leads. Empty: the link's own text.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "aem-content",
+          "name": "secondaryCta",
+          "label": "Secondary CTA link",
+          "description": "The page or URL the second button opens. Without a link the button is not shown."
+        },
+
+        {
+          "component": "select",
+          "name": "secondaryCtaTarget",
+          "label": "Secondary CTA link type",
+          "description": "Open in New Window: screen readers are told the link opens a new tab.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "Open in New Window",
+              "value": "new-window"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "secondaryCtaStyle",
+          "label": "Secondary CTA style",
+          "valueType": "string",
+          "value": "secondary",
+          "options": [
+            {
+              "name": "Primary Button",
+              "value": "primary"
+            },
+
+            {
+              "name": "Primary Button (no arrow)",
+              "value": "primary-no-arrow"
+            },
+
+            {
+              "name": "Secondary Button",
+              "value": "secondary"
+            },
+
+            {
+              "name": "Secondary Button (no arrow)",
+              "value": "secondary-no-arrow"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "secondaryCtaBackground",
+          "label": "Secondary CTA background",
+          "description": "Default: the colours of the chosen style.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "White",
+              "value": "button-bg-white"
+            },
+
+            {
+              "name": "Blue",
+              "value": "button-bg-blue"
+            },
+
+            {
+              "name": "Translucent white",
+              "value": "button-bg-translucent"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "secondaryCtaShape",
+          "label": "Secondary CTA shape",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Pill",
+              "value": ""
+            },
+
+            {
+              "name": "Rectangle",
+              "value": "button-rectangle"
+            }
+          ]
+        },
+
+        {
+          "component": "tab",
+          "name": "styleTab",
+          "label": "Style"
+        },
+
+        {
+          "component": "select",
+          "name": "titleWeight",
+          "label": "Title weight",
+          "description": "Default: the weight of the chosen heading level.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "Regular",
+              "value": "title-regular"
+            },
+
+            {
+              "name": "Semibold",
+              "value": "title-semibold"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "descriptionSize",
+          "label": "Description size",
+          "description": "Default: 14px. Medium: 16px. Body Large: 18px.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+
+            {
+              "name": "Medium",
+              "value": "title-16"
+            },
+
+            {
+              "name": "Body Large",
+              "value": "title-18"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "backgroundColor",
+          "label": "Background color",
+          "description": "The colour behind the collage.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Dark",
+              "value": ""
+            },
+
+            {
+              "name": "Navy",
+              "value": "bg-navy"
+            }
+          ]
+        },
+
+        {
+          "component": "reference",
+          "name": "backgroundImage",
+          "label": "Background image",
+          "description": "Optional. Fills the block behind the collage, under a dark overlay that keeps the text readable. It doesn't move.",
+          "multi": false
+        },
+
+        {
+          "component": "text",
+          "name": "backgroundImageAlt",
+          "label": "Background image alt text",
+          "description": "Describe the image for screen readers. Leave empty if the image is decorative.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "reference",
+          "name": "textureImage",
+          "label": "Texture image",
+          "description": "Optional. A texture (e.g. grain) over the background at 6% opacity, under the collage. Always decorative.",
+          "multi": false
+        },
+
+        {
+          "component": "select",
+          "name": "imageAnimation",
+          "label": "Image animation",
+          "description": "How the collage images move. Float and Zig-zag + parallax show a pause / play button. Nothing moves in the editor or when the visitor prefers reduced motion.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Disable animation",
+              "value": ""
+            },
+
+            {
+              "name": "Float",
+              "value": "images-float"
+            },
+
+            {
+              "name": "Zig-zag + parallax",
+              "value": "images-zigzag-parallax"
+            },
+
+            {
+              "name": "Parallax",
+              "value": "images-parallax"
+            }
+          ]
+        },
+
+        {
+          "component": "select",
+          "name": "imageColour",
+          "label": "Image color",
+          "description": "Per image: each Collage image item's Image treatment decides. The other options apply to every image.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Per image",
+              "value": ""
+            },
+
+            {
+              "name": "All in colour",
+              "value": "images-normal"
+            },
+
+            {
+              "name": "All black and white",
+              "value": "images-black-white"
+            }
+          ]
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        }
+      ]
+    },
+
+    {
+      "id": "image-collage-item",
+      "fields": [
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Image",
+          "description": "Up to nine images; the order decides each image's place in the collage.",
+          "required": true,
+          "multi": false
+        },
+
+        {
+          "component": "text",
+          "name": "imageAlt",
+          "label": "Image alt text",
+          "description": "Describe the image for screen readers. Leave empty if it is decorative.",
+          "valueType": "string"
+        },
+
+        {
+          "component": "select",
+          "name": "imageTreatment",
+          "label": "Image treatment",
+          "description": "Used when the block's Image color is Per image.",
+          "valueType": "string",
+          "value": "black-white",
+          "options": [
+            {
+              "name": "Black and white",
+              "value": "black-white"
+            },
+
+            {
+              "name": "Normal",
+              "value": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "image-composition",
+      "components": [
+        "image-collage-item"
+      ]
+    }
+  ]
+}

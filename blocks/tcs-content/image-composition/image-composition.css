@@ -1,0 +1,103 @@
+/*
+ * Image Composition (tcs-content/image-composition)
+ * Mobile first; tablet from 37.5rem, desktop from 75rem.
+ *
+ * Phase 3 (static rendering): layer order and editor markers only. Sizes, photo
+ * slots, colours, type and CTAs are added in Phases 4 to 6, motion in Phase 7.
+ *
+ * Sections: 01 tokens, 02 base layout, 03 background and texture, 04 content and
+ * type, 05 CTA layout, 06 photo slots, 07 colour treatments, 08 float and parallax,
+ * 09 tablet, 10 desktop, 11 reduced motion, 12 Universal Editor.
+ */
+
+/* ============================================================== 01 tokens */
+
+/* Block-level tokens are added with the phases that need them. */
+
+/* ========================================================== 02 base layout */
+
+/* The block is its own stacking context: backdrop, then photos, then content. */
+.image-composition {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.image-composition .image-composition-backdrop,
+.image-composition .image-composition-collage {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-index-base);
+}
+
+.image-composition .image-composition-content {
+  position: relative;
+  z-index: var(--z-index-raised);
+}
+
+/* ============================================== 03 background and texture */
+
+.image-composition .image-composition-backdrop > * {
+  position: absolute;
+  inset: 0;
+}
+
+.image-composition .image-composition-backdrop img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ================================================== 04 content and type */
+
+/* Phase 6. */
+
+/* ======================================================== 05 CTA layout */
+
+/* Phase 6. */
+
+/* ======================================================= 06 photo slots */
+
+.image-composition .image-composition-item img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+}
+
+/* ================================================= 07 colour treatments */
+
+/* Phase 5. */
+
+/* ================================================ 08 float and parallax */
+
+/* Phase 7. */
+
+/* ============================================================ 09 tablet */
+
+/* Phase 4. */
+
+/* =========================================================== 10 desktop */
+
+/* Phase 4. */
+
+/* ==================================================== 11 reduced motion */
+
+/* Phase 7. */
+
+/* ================================================== 12 Universal Editor */
+
+/* Shown in the editor only: a hidden title or description, faded. */
+.image-composition .is-hidden-in-page {
+  opacity: 0.5;
+}
+
+/* Items that cannot be shown on the page stay visible to the author. */
+.image-composition .image-composition-item.is-unplaced {
+  position: relative;
+  padding: var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+}

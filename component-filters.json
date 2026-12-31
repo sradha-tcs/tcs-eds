@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "image-composition"
     ]
   },
   {
@@ -34,7 +35,14 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "image-composition"
+    ]
+  },
+  {
+    "id": "image-composition",
+    "components": [
+      "image-collage-item"
     ]
   }
 ]
