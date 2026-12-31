@@ -10,7 +10,8 @@ import {
  * rich text (field "text"). The authored rich-text cell is kept in place, so
  * Universal Editor can edit it. This script reads key-value options, turns
  * colour links (#black, #grey-600, #white, #grey-200) into coloured words and
- * wraps words only for Enable Text Animation.
+ * wraps words only for Enable Text Animation. In the editor it adds the colour
+ * palette for selected words (proxy-text-editor.js).
  * Runs once per element (data-proxy-text-ready).
  */
 
@@ -79,19 +80,17 @@ function wrapIn(tag, node) {
 /**
  * Colour links: words linked to #black, #grey-600, #white or #grey-200 show in
  * that colour. On the page the link becomes a plain span (not a link for
- * keyboard or screen-reader users); in the editor it stays a link, coloured,
- * so authors can still edit or remove it.
+ * keyboard or screen-reader users). In the editor it stays a link, coloured by
+ * its href in proxy-text.css (no class is added, so none is saved with the
+ * text), so authors can still edit it or change it with the colour palette.
  * @param {Element} content the rich-text cell
  */
 function colorLinks(content) {
+  if (isEditor()) return;
   content.querySelectorAll('a[href]').forEach((link) => {
     const color = colorOfLink(link.getAttribute('href'), window.location.href);
     if (!color) return;
     const classes = ['proxy-text-color', `proxy-text-color-${color}`];
-    if (isEditor()) {
-      link.classList.add(...classes);
-      return;
-    }
     const words = document.createElement('span');
     words.classList.add(...classes);
     words.append(...link.childNodes);
@@ -197,6 +196,11 @@ export default function decorate(block) {
   // block, so the editable cell gets it too if it has none
   if (isEditor() && content.dataset.aueType === 'richtext' && !content.dataset.aueFilter) {
     content.dataset.aueFilter = FILTER;
+  }
+
+  // the colour palette for selected words: editor only, so the page never loads it
+  if (isEditor()) {
+    import('./proxy-text-editor.js').then(({ default: installPalette }) => installPalette());
   }
 
   if (config.textAnimation || legacyAnimation) animateWords(block, content);

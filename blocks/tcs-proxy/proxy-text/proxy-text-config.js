@@ -161,3 +161,45 @@ export function isSpace(token) {
 export function wordDelay(index) {
   return Math.min(Math.max(0, index) * WORD_STAGGER_MS, MAX_WORD_DELAY_MS);
 }
+
+// the editor's colour palette for selected words: the TCS colours, then Remove
+// colour; each has a keyboard shortcut (Alt+Shift+1..4, Alt+Shift+0)
+export const PALETTE = Object.freeze([
+  { color: 'black', label: 'Black', key: '1' },
+  { color: 'grey-600', label: 'Grey 600', key: '2' },
+  { color: 'white', label: 'White', key: '3' },
+  { color: 'grey-200', label: 'Grey 200', key: '4' },
+  { color: '', label: 'Remove colour', key: '0' },
+]);
+
+/**
+ * The palette entry a key press stands for: Alt+Shift plus a digit (read from
+ * the physical key, as Alt+Shift changes the typed character on some layouts).
+ * @param {{ altKey: boolean, shiftKey: boolean, ctrlKey: boolean,
+ *   metaKey: boolean, code: string }} event a keydown event
+ * @returns {{ color: string, label: string, key: string }|undefined}
+ */
+export function paletteOfKey(event) {
+  if (!event?.altKey || !event.shiftKey || event.ctrlKey || event.metaKey) return undefined;
+  const digit = /^(?:Digit|Numpad)(\d)$/.exec(event.code || '')?.[1];
+  return PALETTE.find((entry) => entry.key === digit);
+}
+
+/**
+ * Where the palette goes: centred above the selected words, below them when
+ * there's no room above, and always inside the viewport.
+ * @param {{ top: number, bottom: number, left: number, width: number }} rect
+ *   the selection's box
+ * @param {{ width: number, height: number }} size the palette's size
+ * @param {{ width: number, height: number }} viewport the window size
+ * @param {number} [gap] the space between the words and the palette
+ * @returns {{ top: number, left: number }}
+ */
+export function palettePosition(rect, size, viewport, gap = 8) {
+  const above = rect.top - size.height - gap;
+  const below = Math.min(rect.bottom + gap, viewport.height - size.height - gap);
+  const top = above >= gap ? above : below;
+  const centred = rect.left + rect.width / 2 - size.width / 2;
+  const left = Math.min(Math.max(centred, gap), Math.max(viewport.width - size.width - gap, gap));
+  return { top: Math.round(Math.max(top, gap)), left: Math.round(left) };
+}

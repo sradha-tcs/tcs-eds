@@ -32,7 +32,7 @@
           "valueType": "string",
           "name": "text",
           "label": "Text",
-          "description": "The text. Use the Text Colour menu in the rich-text toolbar to colour selected text; use the Style tab for whole-block type style, colour and alignment."
+          "description": "The text. To colour some words, select them on the page while editing: a colour palette appears (or press Alt+Shift+1 to 4, Alt+Shift+0 to remove). Use the Style tab for whole-block type style, colour and alignment."
         },
         {
           "component": "tab",
@@ -112,7 +112,7 @@
           "valueType": "string",
           "name": "textColor",
           "label": "Text Colour",
-          "description": "The colour of the whole text; links keep their link colour. To colour selected text, use the Text Colour menu in the rich-text toolbar. White and Grey 200 are for dark backgrounds.",
+          "description": "The colour of the whole text; links keep their link colour. To colour some words, select them on the page while editing and pick a colour in the palette. White and Grey 200 are for dark backgrounds.",
           "value": "",
           "options": [
             {
@@ -205,9 +205,6 @@
             "superscript",
             "subscript"
           ],
-          "advanced": [
-            "classes"
-          ],
           "editor": [
             "removeformat",
             "clean_unsupported_tags",
@@ -220,32 +217,8 @@
             "indentation",
             "insert",
             "sr_script",
-            "editor",
-            "advanced"
+            "editor"
           ]
-        },
-        "actions": {
-          "classes": {
-            "label": "Text Colour",
-            "options": [
-              {
-                "value": "proxy-text-color-black",
-                "label": "Black"
-              },
-              {
-                "value": "proxy-text-color-grey-600",
-                "label": "Grey 600"
-              },
-              {
-                "value": "proxy-text-color-white",
-                "label": "White"
-              },
-              {
-                "value": "proxy-text-color-grey-200",
-                "label": "Grey 200"
-              }
-            ]
-          }
         }
       }
     }

@@ -100,31 +100,120 @@
 }
 
 /*
- * Selected-text colour classes and backward-compatible colour links.
- * Legacy colour links are shown without underline in the editor.
+ * Coloured words. On the page, colour links become span.proxy-text-color-*
+ * (proxy-text.js); spans saved by the earlier toolbar colour menu keep the
+ * same classes. In the editor, colour links stay links, coloured by their
+ * href (no class is added, so none is saved), without the link underline.
  */
-.proxy-text a.proxy-text-color:any-link {
+.proxy-text a.proxy-text-color:any-link,
+.proxy-text a:is([href$="#black" i], [href$="#grey-600" i], [href$="#white" i], [href$="#grey-200" i]) {
   text-decoration-line: none;
 }
 
 .proxy-text .proxy-text-color-black,
-.proxy-text a.proxy-text-color-black:any-link {
+.proxy-text a.proxy-text-color-black:any-link,
+.proxy-text a[href$="#black" i] {
   color: var(--color-black);
 }
 
 .proxy-text .proxy-text-color-grey-600,
-.proxy-text a.proxy-text-color-grey-600:any-link {
+.proxy-text a.proxy-text-color-grey-600:any-link,
+.proxy-text a[href$="#grey-600" i] {
   color: var(--color-grey-600);
 }
 
 .proxy-text .proxy-text-color-white,
-.proxy-text a.proxy-text-color-white:any-link {
+.proxy-text a.proxy-text-color-white:any-link,
+.proxy-text a[href$="#white" i] {
   color: var(--color-white);
 }
 
 .proxy-text .proxy-text-color-grey-200,
-.proxy-text a.proxy-text-color-grey-200:any-link {
+.proxy-text a.proxy-text-color-grey-200:any-link,
+.proxy-text a[href$="#grey-200" i] {
   color: var(--color-grey-200);
+}
+
+/*
+ * Colour palette for selected words (proxy-text-editor.js, editor only). It
+ * is appended to <body>, outside the block, so its selectors start with the
+ * block's prefix instead of .proxy-text.
+ */
+.proxy-text-palette {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-index-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  max-inline-size: 18rem;
+  padding: var(--space-200);
+  border: var(--border-width-100) solid var(--color-grey-200);
+  border-radius: var(--radius-m);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-m);
+}
+
+.proxy-text-palette[hidden] {
+  display: none;
+}
+
+.proxy-text-palette-colors {
+  display: flex;
+  gap: var(--space-200);
+}
+
+.proxy-text-palette-swatch {
+  inline-size: var(--space-600);
+  block-size: var(--space-600);
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-100) solid var(--color-grey-400);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+.proxy-text-palette-swatch:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-200);
+}
+
+.proxy-text-palette-black {
+  background-color: var(--color-black);
+}
+
+.proxy-text-palette-grey-600 {
+  background-color: var(--color-grey-600);
+}
+
+.proxy-text-palette-white {
+  background-color: var(--color-white);
+}
+
+.proxy-text-palette-grey-200 {
+  background-color: var(--color-grey-200);
+}
+
+/* Remove colour: a white swatch with a diagonal line */
+.proxy-text-palette-remove {
+  background: linear-gradient(
+    to top right,
+    var(--color-white) calc(50% - 0.0625rem),
+    var(--color-black) calc(50% - 0.0625rem) calc(50% + 0.0625rem),
+    var(--color-white) calc(50% + 0.0625rem)
+  );
+}
+
+.proxy-text-palette-status {
+  margin: 0;
+  color: var(--color-grey-700);
+  font-size: var(--font-size-body-3);
+}
+
+.proxy-text-palette-status:empty {
+  display: none;
 }
 
 /* Enable Text Animation: words fade in one after another (proxy-text.js) */

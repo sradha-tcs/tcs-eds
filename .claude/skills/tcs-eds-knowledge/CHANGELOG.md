@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text colour palette on the page (working tree on `feature/5-blocks`, after `a32a4f6`)
+
+- Removed the rich-text toolbar's Text Colour class picker (`advanced: ["classes"]`) from the `proxy-text` filter.
+- Added `proxy-text-editor.js` (editor only): selecting words while editing shows a palette (Black, Grey 600, White, Grey 200, Remove colour; Alt+Shift+1-4 / Alt+Shift+0) that saves the colour as a colour link, which the published page turns into coloured words. Real links are protected.
+- In the editor, colour links are coloured by their address in CSS; no class is added to the content.
+
 ## 2026-12-31: Proxy Text is a standalone TCS block (working tree on `feature/5-blocks`, after `c5a5a64`)
 
 - `proxy-text.model.json` no longer references `models/_text.json`: it holds its own definition, model, fields and filter. The generated `component-*.json` files are unchanged. Proxy Button stays a proxy of Adobe's Button.

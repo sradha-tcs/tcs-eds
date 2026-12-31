@@ -15,10 +15,11 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 
 | File | Purpose |
 |---|---|
-| `proxy-text.model.json` | The `proxy-text` definition (block resource type and template), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar, including selected-text colour), all TCS-owned. Its only reference is the shared Additional properties tab. |
+| `proxy-text.model.json` | The `proxy-text` definition (block resource type and template), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar), all TCS-owned. Its only reference is the shared Additional properties tab. |
 | `proxy-text.js` | Reads the key-value settings, marks the rich-text cell, sets the toolbar filter on it in the editor if missing, turns colour links into coloured words and runs Enable Text Animation. |
 | `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment, colour links and the word animation. |
-| `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting and animation delays (unit tested). |
+| `proxy-text-editor.js` | Editor only: the colour palette for selected words (loaded by `proxy-text.js` in Universal Editor). |
+| `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting, animation delays, palette entries, shortcuts and placement (unit tested). |
 
 ## Fields (model `proxy-text`)
 
@@ -32,25 +33,39 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | Style | Alignment | `textAlignment` | blank (Left), `center`, `right`: block class `text-align-*` |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-The rich-text toolbar's **Text Colour** menu applies the four TCS colour classes to
-selected text; those classes are saved in the rich text and styled on the published page.
-The Style tab's Text Colour remains a whole-block setting. White and Grey 200 are intended
+Selected words are coloured with the **colour palette** on the page (below). The Style
+tab's Text Colour remains a whole-block setting. White and Grey 200 are intended
 for dark backgrounds; authors must maintain sufficient contrast.
 
-## Existing colour links
+## Colour palette for selected words (editor)
 
-For backward compatibility, links to `#black`, `#grey-600`, `#white` or `#grey-200`
-(or this page's URL with that fragment) still render as coloured words. On the page
-`proxy-text.js` replaces those links with `span.proxy-text-color-*`; in the editor they
-remain editable links. Other links and `#anchor-*` links are untouched. For new content,
-use the toolbar's Text Colour menu instead.
+In Universal Editor, `proxy-text.js` loads `proxy-text-editor.js` (never on the published
+page). While an author edits a Proxy Text on the page, selecting words shows a small
+palette next to them: Black, Grey 600, White, Grey 200 and Remove colour.
+
+- Keyboard: Alt+Shift+1 to 4 apply the colours, Alt+Shift+0 removes the colour (the
+  palette's buttons announce their shortcut). Escape hides the palette. A status message
+  confirms each change for screen-reader users.
+- The colour is saved as a colour link (`<a href="#grey-600">these words</a>`): published
+  rich text keeps no colour styles or classes, but it keeps links. A newer colour replaces
+  the older one. The palette changes the text with `document.execCommand`, the way
+  typing does, so the editor sees an ordinary edit.
+- Selections that include a real link are refused (its address would be replaced).
+  Outside in-place editing, the palette asks the author to double-click the text first.
+- The palette is appended to `<body>`, outside the content, so it is never saved.
+
+On the page `proxy-text.js` replaces colour links (`#black`, `#grey-600`, `#white`,
+`#grey-200`, or this page's URL with that fragment) with `span.proxy-text-color-*`; in the
+editor they stay links, coloured by their address in `proxy-text.css`, with no class
+added. Other links and `#anchor-*` links are untouched. Spans saved by the earlier
+toolbar Text Colour menu keep their colour.
 
 
 ## Rich-text toolbar (filter `proxy-text`)
 
 Format: bold, italic, underline, strikethrough, inline code. Blocks: paragraph, H1-H6.
 Lists: bullet, ordered. Indent, outdent. Insert: link, unlink, image, special characters.
-Superscript, subscript. Advanced: Text Colour (Black, Grey 600, White, Grey 200). Editor:
+Superscript, subscript. Editor:
 remove formatting, clean up unsupported tags, paste as text.
 Governance lists `proxy-text` as a container with no children: its filter only sets the toolbar.
 
