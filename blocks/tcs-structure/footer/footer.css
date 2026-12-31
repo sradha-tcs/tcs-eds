@@ -32,8 +32,10 @@
 /*
  * Figma "Flexible vertical space": with a Canvas the footer fills the window, and the
  * utility strip sits at its bottom (section 3, margin-block-start: auto).
+ * Not in Universal Editor: its frame grows with the page, so a footer as tall as the frame
+ * would make the frame taller again and again (the page would never stop growing).
  */
-.footer:has(> .footer-canvas) {
+html:not(.adobe-ue-edit, .adobe-ue-preview) .footer:has(> .footer-canvas) {
   min-block-size: 100svh;
 }
 

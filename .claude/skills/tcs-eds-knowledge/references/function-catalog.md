@@ -4545,7 +4545,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-structure/footer/footer-config.js`
 
-Pure settings and rules of the Footer: field names, labels, the `{year}` replacement, the new-window toggle and link names from addresses. No DOM. Last commit: b6c54e9 2026-12-31 (+ uncommitted changes).
+Pure settings and rules of the Footer: field names, labels, the `{year}` replacement, the new-window toggle and link names from addresses. No DOM. Last commit: d8a687b 2026-12-31.
 
 ### withCurrentYear (footer-config.js) <a id="blocks-tcs-structure-footer-footer-config-js-withcurrentyear"></a>
 
@@ -4570,7 +4570,7 @@ Pure settings and rules of the Footer: field names, labels, the `{year}` replace
 | 17 | Existing tests | `test/blocks/tcs-structure/footer/footer-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:276`: `texts.currentNode.nodeValue = withCurrentYear(texts.currentNode.nodeValue, year);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### isSwitchedOn (footer-config.js) <a id="blocks-tcs-structure-footer-footer-config-js-isswitchedon"></a>
 
@@ -4595,7 +4595,7 @@ Pure settings and rules of the Footer: field names, labels, the `{year}` replace
 | 17 | Existing tests | `test/blocks/tcs-structure/footer/footer-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:208`: `return [...entry.children].some((part) => isSwitchedOn(textOf(part)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### siteName (footer-config.js) <a id="blocks-tcs-structure-footer-footer-config-js-sitename"></a>
 
@@ -4620,11 +4620,11 @@ Pure settings and rules of the Footer: field names, labels, the `{year}` replace
 | 17 | Existing tests | `test/blocks/tcs-structure/footer/footer-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:224`: `img.alt = img.getAttribute('alt') || siteName(href) || href;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ## `blocks/tcs-structure/footer/footer.js`
 
-Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links (from the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). A footer page without a Footer block is shown as it is. Last commit: b6c54e9 2026-12-31 (+ uncommitted changes).
+Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links (from the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). A footer page without a Footer block is shown as it is. Last commit: d8a687b 2026-12-31.
 
 ### isFieldRow (footer.js) <a id="blocks-tcs-structure-footer-footer-js-isfieldrow"></a>
 
@@ -4649,7 +4649,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:52`: `if (isFieldRow(row)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### readRows (footer.js) <a id="blocks-tcs-structure-footer-footer-js-readrows"></a>
 
@@ -4674,7 +4674,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:343`: `const { fields, links, socials } = readRows(source);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### hasContent (footer.js) <a id="blocks-tcs-structure-footer-footer-js-hascontent"></a>
 
@@ -4699,7 +4699,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:385`: `if (hasContent(readRows(block))) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### multifieldEntries (footer.js) <a id="blocks-tcs-structure-footer-footer-js-multifieldentries"></a>
 
@@ -4724,7 +4724,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:346`: `const linkEntries = [...multifieldEntries(fields.secondaryfooterlinks), ...links];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### createLink (footer.js) <a id="blocks-tcs-structure-footer-footer-js-createlink"></a>
 
@@ -4749,7 +4749,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:170`: `const logo = href && isSafeUrl(href) ? createLink(href, false) : document.createElement('span');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### addNewWindowHint (footer.js) <a id="blocks-tcs-structure-footer-footer-js-addnewwindowhint"></a>
 
@@ -4774,7 +4774,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:227`: `addNewWindowHint(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildCanvas (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildcanvas"></a>
 
@@ -4799,7 +4799,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:355`: `const canvas = await buildCanvas(fields.conversationcanvaspath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildLogo (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlogo"></a>
 
@@ -4824,7 +4824,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:184`: `const tcs = buildLogo({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildLogos (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlogos"></a>
 
@@ -4849,7 +4849,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:253`: `const logos = isFlyout ? buildLogos(fields) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### opensNewWindow (footer.js) <a id="blocks-tcs-structure-footer-footer-js-opensnewwindow"></a>
 
@@ -4874,7 +4874,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:225`: `const link = createLink(href, opensNewWindow(entry));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildSocialItem (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildsocialitem"></a>
 
@@ -4899,7 +4899,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:244`: `list.append(...entries.map(buildSocialItem).filter(Boolean));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildSocialList (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildsociallist"></a>
 
@@ -4924,7 +4924,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:254`: `const social = buildSocialList(socialEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildBrand (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildbrand"></a>
 
@@ -4949,7 +4949,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:351`: `const brand = buildBrand(fields, socialEntries, isFlyout);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildCopyright (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildcopyright"></a>
 
@@ -4974,7 +4974,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:325`: `const copyright = buildCopyright(fields.copyright);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildLinkItem (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlinkitem"></a>
 
@@ -4999,7 +4999,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:311`: `list.append(...entries.map(buildLinkItem).filter(Boolean));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildLinks (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlinks"></a>
 
@@ -5024,7 +5024,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:326`: `const links = buildLinks(linkEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### buildLegal (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlegal"></a>
 
@@ -5049,7 +5049,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:352`: `const legal = buildLegal(fields, linkEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### renderFooter (footer.js) <a id="blocks-tcs-structure-footer-footer-js-renderfooter"></a>
 
@@ -5074,7 +5074,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:386`: `await renderFooter(block, block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### renderPageContent (footer.js) <a id="blocks-tcs-structure-footer-footer-js-renderpagecontent"></a>
 
@@ -5099,7 +5099,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:399`: `else renderPageContent(block, fragment);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ### decorate (footer.js) <a id="blocks-tcs-structure-footer-footer-js-decorate"></a>
 
@@ -5124,7 +5124,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | loaded by loadFooter() |
 | 19 | Known limitations | A Footer inside a fragment (footer page, Fragment block, modal) renders nothing. |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d8a687b 2026-12-31 |
 
 ## `blocks/tcs-structure/header/header.js`
 
