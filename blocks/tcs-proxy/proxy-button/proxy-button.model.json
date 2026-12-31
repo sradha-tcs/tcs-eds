@@ -1,8 +1,9 @@
 {
   "definitions": [
     {
-      "title": "Proxy Button",
+      "...": "../../../models/_button.json#/definitions/button",
       "id": "proxy-button",
+      "title": "Proxy Button",
       "plugins": {
         "xwalk": {
           "page": {
@@ -25,6 +26,14 @@
   ],
   "models": [
     {
+      "id": "button",
+      "fields": [
+        {
+          "...": "../../../models/_button.json#/models/button/fields"
+        }
+      ]
+    },
+    {
       "id": "proxy-button",
       "fields": [
         {
@@ -33,19 +42,13 @@
           "label": "Content"
         },
         {
-          "component": "aem-content",
-          "name": "link",
-          "label": "Link"
+          "...": "../../../models/_button.json#/models/button/fields/link"
         },
         {
-          "component": "text",
-          "name": "linkText",
-          "label": "Text"
+          "...": "../../../models/_button.json#/models/button/fields/linkText"
         },
         {
-          "component": "text",
-          "name": "linkTitle",
-          "label": "Title"
+          "...": "../../../models/_button.json#/models/button/fields/linkTitle"
         },
         {
           "component": "select",

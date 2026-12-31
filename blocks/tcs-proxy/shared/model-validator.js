@@ -9,8 +9,6 @@
  *   node blocks/tcs-proxy/shared/model-validator.js validate
  *     Composes every proxy listed in upstream-manifest.json and checks the Adobe files,
  *     the TCS extensions, the registration files and the generated component-*.json files.
- *     Adobe components replaced by a standalone TCS block (replacedByBlocks) are checked too:
- *     their block file references no Adobe file and Adobe's file stays fingerprinted.
  *     Exit code 1 on any failure. Runs after `npm run build:json` (postbuild:json).
  *
  *   node blocks/tcs-proxy/shared/model-validator.js verify-baseline
@@ -187,12 +185,6 @@ export function loadManifest() {
   return readJsonFile(manifestPath);
 }
 
-/** Every Adobe file the manifest tracks: the proxies and the components replaced by a block. */
-const trackedEntries = (manifest) => [
-  ...Object.entries(manifest.components || {}),
-  ...Object.entries(manifest.replacedByBlocks || {}),
-];
-
 /** Every "..." reference string in a registration file, in order. */
 function registrationRefs(node, found = []) {
   if (Array.isArray(node)) node.forEach((item) => registrationRefs(item, found));
@@ -211,9 +203,6 @@ function listFiles(dir) {
 }
 
 const allDefinitions = (doc) => (doc.groups || []).flatMap((group) => group.components || []);
-const pageOf = (definition) => definition.plugins?.xwalk?.page || {};
-// shared TCS dialog fields any proxy or block file may reference
-const SHARED_REFS = ['models/_additional-properties.json'];
 
 /**
  * Composes one component's proxy and compares it with the Adobe document.
@@ -239,8 +228,9 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   report.check(`${label} every key in the proxy file is registered`, !unregistered.length, unregistered.length
     ? `${unregistered.join(', ')} would be ignored by the build; register it or remove it` : entry.registers.join(', '));
 
+  const allowedSharedRefs = ['models/_additional-properties.json'];
   const foreignRefs = refs.filter((ref) => ref.file !== entry.upstreamFile
-    && !SHARED_REFS.includes(ref.file));
+    && !allowedSharedRefs.includes(ref.file));
   report.check(`${label} references only ${entry.upstreamFile} plus approved shared properties`, !foreignRefs.length, foreignRefs.map((ref) => ref.ref).join(', '));
 
   const again = composeProxy(abs(entry.proxyModel), { root, read });
@@ -275,9 +265,21 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
           ...adobeTemplate, ...defaults, ...(modelOverride !== undefined ? { model: modelOverride } : {}),
         };
       }
-      const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model'].filter(Boolean);
+      // approved block: the definition inserts an EDS block (definitionBlocks) because Adobe's
+      // resource can't render the TCS fields; only the resource type and template change
+      const block = (entry.definitionBlocks || {})[id];
+      if (block !== undefined) {
+        const blockTemplate = block.template || {};
+        // its model: the approved derived model, or (Adobe ships none, e.g. Text) a TCS model of this proxy
+        const adobeModelIds = (adobeDoc.models || []).map((model) => model.id);
+        const ownModel = modelOverride !== undefined ? blockTemplate.model === modelOverride
+          : entry.modelIds.includes(blockTemplate.model) && !adobeModelIds.includes(blockTemplate.model);
+        report.check(`${label} definition "${id}" is an approved block with a reason, a block resource type and its TCS model`, Boolean(block.reason) && /\/block\/v\d+\/block$/.test(block.resourceType || '') && ownModel && Boolean(blockTemplate.name), `${block.resourceType}, model ${JSON.stringify(blockTemplate.model)}`);
+        expected.plugins.xwalk.page = { ...expected.plugins.xwalk.page, resourceType: block.resourceType, template: clone(blockTemplate) };
+      }
+      const approved = [Object.keys(defaults).length && 'approved template defaults', modelOverride !== undefined && 'approved model', block !== undefined && 'approved block'].filter(Boolean);
       const changed = effective ? Object.keys({ ...expected, ...effective }).filter((name) => !['id', 'title'].includes(name) && !same(expected[name], effective[name])) : ['missing'];
-      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${approved.length ? ` and ${approved.join(', ')}` : ''} changed (same resource type and template)`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
+      report.check(`${label} definition "${id}" = Adobe "${definition.id}" with only the id, title${approved.length ? ` and ${approved.join(', ')}` : ''} changed${block === undefined ? ' (same resource type and template)' : ''}`, effective && !changed.length && same(Object.keys(effective), Object.keys(definition)), changed.length ? `differs from Adobe's in ${changed.join(', ')}` : '');
       report.check(`${label} definition "${id}" is titled "${title}" (manifest)`, effective && effective.title === title, effective ? `"${effective.title}"` : '');
     });
   } else if ((doc.definitions || []).length) {
@@ -370,53 +372,9 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   return { doc, refs, origins };
 }
 
-/**
- * An Adobe OOTB component replaced by a standalone TCS block (manifest replacedByBlocks):
- * the block file references no Adobe file, defines exactly the replacement block and its own
- * models, and Adobe's file is only fingerprinted (so upgrades are still flagged).
- * Shared by `validate` (local Adobe file) and `compare` (newer Adobe file).
- */
-export function checkReplaced(key, entry, { adobeDoc, read, report }) {
-  const label = `[${key}]`;
-  report.check(`${label} Adobe definition ids match the manifest`, same((adobeDoc.definitions || []).map((definition) => definition.id).sort(), [...entry.definitionIds].sort()));
-  const adobeModelIds = (adobeDoc.models || []).map((model) => model.id);
-  const unknownKept = entry.keptModels.filter((id) => !adobeModelIds.includes(id));
-  report.check(`${label} kept Adobe models [${entry.keptModels.join(', ')}] are Adobe models`, !unknownKept.length, unknownKept.join(', '));
-  // the Adobe file's models are registered as a whole, so keep all of them or none
-  report.check(`${label} keeps all of Adobe's models or none`, !entry.keptModels.length || same([...entry.keptModels].sort(), [...adobeModelIds].sort()), `Adobe [${adobeModelIds.join(', ')}]`);
-  report.check(`${label} replaced by "${entry.replacedBy}" with a reason`, Boolean(entry.reason) && Boolean(entry.replacedBy));
-
-  let composed;
-  try {
-    composed = composeProxy(abs(entry.blockModel), { root, read });
-  } catch (error) {
-    report.check(`${label} ${entry.blockModel} composes`, false, error instanceof CompositionError ? error.message : String(error));
-    return null;
-  }
-  const { doc, refs } = composed;
-  const extraKeys = Object.keys(doc).filter((name) => !PROXY_TOP_LEVEL_KEYS.has(name));
-  report.check(`${label} ${entry.blockModel} has only models/filters/definitions`, !extraKeys.length, extraKeys.join(', '));
-  const foreignRefs = refs.filter((ref) => !SHARED_REFS.includes(ref.file));
-  report.check(`${label} ${entry.blockModel} references no Adobe file (only the shared TCS properties)`, !foreignRefs.length, foreignRefs.map((ref) => ref.ref).join(', ') || `${refs.length} shared reference(s)`);
-
-  const definitions = doc.definitions || [];
-  const page = pageOf(definitions[0] || {});
-  const modelIds = (doc.models || []).map((model) => model.id);
-  report.check(`${label} ${entry.blockModel} defines exactly the "${entry.replacedBy}" definition`, same(definitions.map((definition) => definition.id), [entry.replacedBy]), `[${definitions.map((definition) => definition.id).join(', ')}]`);
-  report.check(`${label} "${entry.replacedBy}" is a block with a name and its own model`, /\/block\/v\d+\/block$/.test(page.resourceType || '') && Boolean(page.template?.name) && modelIds.includes(page.template?.model), `${page.resourceType}, model ${JSON.stringify(page.template?.model)}`);
-  if (page.template?.filter) {
-    report.check(`${label} "${entry.replacedBy}" filter "${page.template.filter}" is in the block file`, (doc.filters || []).some((filter) => filter.id === page.template.filter));
-  }
-  const clashing = modelIds.filter((id) => adobeModelIds.includes(id));
-  report.check(`${label} block models do not reuse Adobe model ids`, !clashing.length, clashing.join(', '));
-  (doc.models || []).forEach((model) => {
-    const { errors } = modelFieldProblems(model, () => true);
-    report.check(`${label} "${model.id}": field schema, defaults, options and conditions are valid`, !errors.length, errors.join('; '));
-  });
-  return { doc };
-}
-
 /* ---------------------------------------------------------------- governance */
+
+const pageOf = (definition) => definition.plugins?.xwalk?.page || {};
 
 /**
  * Component governance: only TCS components are insertable, only where the allowlist says.
@@ -454,9 +412,7 @@ export function checkGovernance(report, {
   Object.entries(governance.ootbReplacements).forEach(([ootb, proxy]) => {
     const group = groups.find((item) => (item.components || []).some((definition) => definition.id === proxy));
     const entry = Object.values(manifest.components).find((item) => item.definitionMap && item.definitionMap[ootb]);
-    const replaced = Object.values(manifest.replacedByBlocks || {}).find((item) => item.definitionIds.includes(ootb));
-    const recorded = (entry && entry.definitionMap[ootb] === proxy) || (replaced && replaced.replacedBy === proxy);
-    report.check(`${label} Adobe "${ootb}" is offered only as "${proxy}" (TCS Proxy)`, group && group.id === 'tcs-proxy' && recorded && !(entry && replaced), group ? group.id : 'not registered');
+    report.check(`${label} Adobe "${ootb}" is offered only as "${proxy}" (TCS Proxy)`, group && group.id === 'tcs-proxy' && entry && entry.definitionMap[ootb] === proxy, group ? group.id : 'not registered');
   });
 
   // one entry per component
@@ -513,15 +469,11 @@ async function validate() {
     return 1;
   }
   const components = Object.entries(manifest.components || {});
-  const replacements = Object.entries(manifest.replacedByBlocks || {});
   report.check('manifest records the upstream repository and ref', manifest.upstream && manifest.upstream.repository && /^[0-9a-f]{40}$/.test(manifest.upstream.ref || ''), manifest.upstream && manifest.upstream.ref);
-  const both = components.map(([key]) => key).filter((key) => replacements.some(([other]) => other === key));
-  report.check('no Adobe component is both a proxy and replaced by a block', !both.length, both.join(', '));
 
   // JSON syntax of every file the composition and registration read
   const jsonFiles = [
     ...components.flatMap(([, entry]) => [entry.upstreamFile, entry.proxyModel, entry.proxyBaseline]),
-    ...replacements.flatMap(([, entry]) => [entry.upstreamFile, entry.blockModel]),
     ...Object.values(manifest.registration), ...Object.values(GENERATED), manifest.governance,
   ].filter(Boolean);
   const parsed = new Map();
@@ -555,13 +507,6 @@ async function validate() {
       report.check(`[${key}] ${entry.proxyBaseline} records the same Adobe ref`, baseline.ref === manifest.upstream.ref, baseline.ref);
     }
   });
-  const effectiveByReplacement = new Map();
-  replacements.forEach(([key, entry]) => {
-    const text = readFileSync(abs(entry.upstreamFile), 'utf-8');
-    report.check(`[${key}] ${entry.upstreamFile} is unchanged since the baseline (sha256)`, sha256(text) === entry.sha256, sha256(text) === entry.sha256 ? '' : 'the Adobe OOTB file was edited locally, or the manifest is out of date');
-    const result = checkReplaced(key, entry, { adobeDoc: parsed.get(entry.upstreamFile), read, report });
-    if (result) effectiveByReplacement.set(key, result);
-  });
 
   // registration
   const registered = Object.fromEntries(Object.entries(manifest.registration)
@@ -579,21 +524,6 @@ async function validate() {
       } else if (adobeDoc[kind] !== undefined) {
         report.check(`[${key}] ${kind}: Adobe ${kind} registered once`, countAdobe === 1 && countProxy === 0, `${manifest.registration[kind]}: ${adobeRef(kind)} x${countAdobe}`);
       }
-    });
-  });
-  replacements.forEach(([key, entry]) => {
-    const blockDoc = effectiveByReplacement.get(key)?.doc || {};
-    const blockRef = (kind) => `${relative(dirname(abs(manifest.registration[kind])), abs(entry.blockModel)).split('\\').join('/')}#/${kind}`;
-    const adobeRef = (kind) => `./${basename(entry.upstreamFile)}#/${kind}`;
-    ['models', 'definitions', 'filters'].forEach((kind) => {
-      const refs = registered[kind];
-      const countBlock = refs.filter((ref) => ref === blockRef(kind)).length;
-      const countAdobe = refs.filter((ref) => ref === adobeRef(kind)).length;
-      const blockCount = blockDoc[kind] !== undefined ? 1 : 0;
-      report.check(`[${key}] ${kind}: "${entry.replacedBy}" block file registered ${blockCount ? 'once' : 'nowhere'}`, countBlock === blockCount, `${manifest.registration[kind]}: ${blockRef(kind)} x${countBlock}`);
-      // only Adobe's models may stay registered (as Adobe ships them, for existing content)
-      const adobeCount = kind === 'models' && entry.keptModels.length ? 1 : 0;
-      report.check(`[${key}] ${kind}: Adobe file ${adobeCount ? 'registered once (kept models, for existing content)' : 'not registered'}`, countAdobe === adobeCount, `${manifest.registration[kind]}: ${adobeRef(kind)} x${countAdobe}`);
     });
   });
 
@@ -624,14 +554,6 @@ async function validate() {
       report.check(`[${key}] generated model "${model.id}" equals the composed proxy model`, same(generatedModels.find((item) => item.id === model.id), model));
     });
   });
-  replacements.forEach(([key, entry]) => {
-    (effectiveByReplacement.get(key)?.doc.models || []).forEach((model) => {
-      report.check(`[${key}] generated model "${model.id}" equals the "${entry.replacedBy}" block model`, same(generatedModels.find((item) => item.id === model.id), model));
-    });
-    (parsed.get(entry.upstreamFile).models || []).filter((model) => entry.keptModels.includes(model.id)).forEach((model) => {
-      report.check(`[${key}] kept Adobe model "${model.id}" is registered exactly as Adobe ships it`, same(generatedModels.find((item) => item.id === model.id), model));
-    });
-  });
 
   // generated definitions: unique ids, Adobe definitions unchanged, model references resolve
   const definitions = allDefinitions(parsed.get(GENERATED.definitions));
@@ -651,11 +573,6 @@ async function validate() {
       report.check(`[${key}] Adobe definition "${definition.id}" is not registered (authors insert "${id}")`, !definitionIds.includes(definition.id));
       report.check(`[${key}] generated definition "${id}" equals the composed proxy definition`, composedDefinition && same(definitions.find((item) => item.id === id), composedDefinition));
     });
-  });
-  replacements.forEach(([key, entry]) => {
-    entry.definitionIds.forEach((id) => report.check(`[${key}] Adobe definition "${id}" is not registered (authors insert "${entry.replacedBy}")`, !definitionIds.includes(id)));
-    const blockDefinition = (effectiveByReplacement.get(key)?.doc.definitions || [])[0];
-    report.check(`[${key}] generated definition "${entry.replacedBy}" equals the block file's definition`, blockDefinition && same(definitions.find((item) => item.id === entry.replacedBy), blockDefinition));
   });
   const missingModels = definitions.map((definition) => definition.plugins?.xwalk?.page?.template?.model)
     .filter((model) => model && !modelIds.includes(model));
@@ -703,7 +620,7 @@ async function verifyBaseline() {
   const manifest = loadManifest();
   const { repository, ref } = manifest.upstream;
   const report = createReport();
-  await Promise.all(trackedEntries(manifest).map(async ([key, entry]) => {
+  await Promise.all(Object.entries(manifest.components).map(async ([key, entry]) => {
     const upstream = await fetchText(rawUrl(repository, ref, entry.upstreamFile));
     const local = readFileSync(abs(entry.upstreamFile), 'utf-8');
     report.check(`[${key}] ${entry.upstreamFile} is identical to Adobe @ ${ref.slice(0, 7)}`, upstream === local);
@@ -854,7 +771,7 @@ function assertSafeOutput(out) {
 
 async function loadCandidate(manifest, args) {
   const { repository } = manifest.upstream;
-  const components = trackedEntries(manifest);
+  const components = Object.entries(manifest.components);
   if (args.dir) {
     const dir = resolve(process.cwd(), args.dir);
     const docs = new Map(components.map(([key, entry]) => {
@@ -885,7 +802,7 @@ async function upstreamInventory(manifest, candidateRef) {
   const notes = [];
   try {
     const listing = await fetchJson(apiUrl(repository, `/contents/models?ref=${encodeURIComponent(candidateRef)}`));
-    const tracked = new Set(trackedEntries(manifest).map(([, entry]) => entry.upstreamFile));
+    const tracked = new Set(Object.values(manifest.components).map((entry) => entry.upstreamFile));
     const registrationFiles = new Set(Object.values(manifest.registration));
     listing.map((item) => item.path).filter((path) => /\/_[^/]+\.json$/.test(path) && !tracked.has(path) && !registrationFiles.has(path))
       .forEach((path) => notes.push({ severity: 'review', area: 'inventory', message: `Adobe model file ${path} is not covered by a TCS proxy` }));
@@ -954,8 +871,7 @@ async function compare(args) {
     components: [],
     inventory: candidate.ref ? await upstreamInventory(manifest, candidate.ref) : [],
   };
-  trackedEntries(manifest).forEach(([key, entry]) => {
-    const replaced = Boolean(entry.replacedBy);
+  Object.entries(manifest.components).forEach(([key, entry]) => {
     const localText = readFileSync(abs(entry.upstreamFile), 'utf-8');
     const before = JSON.parse(localText);
     const component = {
@@ -972,17 +888,10 @@ async function compare(args) {
     // compose the proxy against the candidate, in memory
     const report = createReport();
     const read = createReader(new Map([[abs(entry.upstreamFile), after]]));
-    (replaced ? checkReplaced : checkComponent)(key, entry, { adobeDoc: after, read, report });
+    checkComponent(key, entry, { adobeDoc: after, read, report });
     component.validation = { ok: !report.failed.length, failures: report.failed.map((failure) => `${failure.name}${failure.detail ? ` - ${failure.detail}` : ''}`) };
-    if (replaced) {
-      // a newer Adobe model can't be used for existing content if its id is taken by a project model
-      const beforeIds = new Set((before.models || []).map((model) => model.id));
-      (after.models || []).filter((model) => !beforeIds.has(model.id) && generatedModels.some((item) => item.id === model.id))
-        .forEach((model) => component.conflicts.push(`Adobe now ships model "${model.id}", an id already used by a project model`));
-    } else {
-      const otherIds = new Set(generatedModels.map((model) => model.id).filter((id) => !entry.modelIds.includes(id)));
-      component.conflicts.push(...tcsConflicts(entry, before, after, otherIds));
-    }
+    const otherIds = new Set(generatedModels.map((model) => model.id).filter((id) => !entry.modelIds.includes(id)));
+    component.conflicts.push(...tcsConflicts(entry, before, after, otherIds));
     result.components.push(component);
   });
   result.blocking = result.components.reduce((count, component) => count
