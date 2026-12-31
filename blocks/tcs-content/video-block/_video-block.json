@@ -20,7 +20,7 @@
               "pauseOffscreen": true,
               "aspectRatio": "16:9",
               "alignment": "center",
-              "roundedCorners": true
+              "roundedCorners": false
             }
           }
         }
@@ -254,8 +254,8 @@
           "valueType": "boolean",
           "name": "roundedCorners",
           "label": "Rounded corners",
-          "description": "Round the corners of the video.",
-          "value": true
+          "description": "Off by default: the design uses square corners.",
+          "value": false
         },
         {
           "...": "../../../models/_additional-properties.json#/fields"

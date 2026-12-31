@@ -35,7 +35,8 @@ export const DEFAULTS = {
   pauseOffscreen: true,
   aspectRatio: '16:9',
   alignment: 'center',
-  roundedCorners: true,
+  // square by default, as in the Figma design (Video and image blocks, 7813:14126)
+  roundedCorners: false,
 };
 
 /** normalized property name ("videoURL", "Video URL", "video-url" → "videourl") → setting */

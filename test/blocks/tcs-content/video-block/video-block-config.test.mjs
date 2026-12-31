@@ -13,15 +13,16 @@ import {
 const BASE = 'https://main--tcs-eds--sradha-tcs.aem.page/en/page';
 
 describe('settings', () => {
-  it('authoring defaults and playback field visibility follow the spreadsheet', () => {
+  // corners: square by default, as in Figma; field visibility: as in the spreadsheet
+  it('authoring defaults and playback field visibility', () => {
     const model = JSON.parse(readFileSync(
       new URL('../../../../blocks/tcs-content/video-block/_video-block.json', import.meta.url),
       'utf8',
     ));
     const { fields } = model.models[0];
     const field = (name) => fields.find((entry) => entry.name === name);
-    assert.equal(model.definitions[0].plugins.xwalk.page.template.roundedCorners, true);
-    assert.equal(field('roundedCorners').value, true);
+    assert.equal(model.definitions[0].plugins.xwalk.page.template.roundedCorners, false);
+    assert.equal(field('roundedCorners').value, false);
     ['muted', 'loop', 'controls'].forEach((name) => {
       assert.equal(field(name).condition, undefined);
     });
@@ -40,16 +41,16 @@ describe('settings', () => {
     assert.equal(parseBoolean('', true), true);
     assert.equal(parseBoolean('maybe', false), false);
   });
-  it('empty block: the defaults (rounded corners, click to play)', () => {
+  it('empty block: the defaults (square corners, click to play)', () => {
     const { config, warnings } = normalizeConfig({});
     assert.deepEqual(config, DEFAULTS);
-    assert.equal(config.roundedCorners, true);
+    assert.equal(config.roundedCorners, false);
     assert.deepEqual(warnings, []);
   });
   it('accepts videoTitle and the existing videoName property', () => {
     assert.equal(normalizeConfig({ videoTitle: 'Overview' }).config.videoName, 'Overview');
     assert.equal(normalizeConfig({ videoName: 'Existing' }).config.videoName, 'Existing');
-    assert.equal(normalizeConfig({ roundedCorners: 'false' }).config.roundedCorners, false);
+    assert.equal(normalizeConfig({ roundedCorners: 'true' }).config.roundedCorners, true);
   });
   it('unknown option values fall back with a warning', () => {
     const { config, warnings } = normalizeConfig({ playback: 'loud', aspectRatio: '3:2', alignment: 'top' });

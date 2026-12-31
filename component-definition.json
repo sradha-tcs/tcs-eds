@@ -246,7 +246,7 @@
                   "pauseOffscreen": true,
                   "aspectRatio": "16:9",
                   "alignment": "center",
-                  "roundedCorners": true
+                  "roundedCorners": false
                 }
               }
             }
