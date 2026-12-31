@@ -14,7 +14,7 @@ import { createOptimizedPicture } from '../../../scripts/aem.js';
 import {
   BACKGROUND_POSITIONS,
   SECTION_DEFAULTS,
-  STYLE_MODES,
+  SECTION_STYLES,
   resolveSectionConfig,
   toAnchorId,
 } from './section-config.js';
@@ -168,8 +168,8 @@ function enhanceSection(section, eager) {
 
   section.classList.add(config.sectionWidth);
   if (config.textWidth !== SECTION_DEFAULTS.textWidth) section.classList.add(config.textWidth);
-  if (config.styleMode) {
-    section.classList.add(STYLE_MODES[config.styleMode], `bg-${config.backgroundColor}`);
+  if (config.sectionStyle) {
+    section.classList.add(config.sectionStyle, ...SECTION_STYLES[config.sectionStyle].classes);
   }
   if (config.roundedEdge) section.classList.add('rounded-edge');
   if (config.image) decorateBackgroundImage(section, config.image, eager);

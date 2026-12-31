@@ -113,11 +113,12 @@ listed separately; their parent's entry names them where it matters.
 | [decorateBackgroundImage](#blocks-tcs-proxy-proxy-section-proxy-section-js-decoratebackgroundimage) | `blocks/tcs-proxy/proxy-section/proxy-section.js:111` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [enhanceSection](#blocks-tcs-proxy-proxy-section-proxy-section-js-enhancesection) | `blocks/tcs-proxy/proxy-section/proxy-section.js:165` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [decorateProxySections](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateproxysections) | `blocks/tcs-proxy/proxy-section/proxy-section.js:184` | yes | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
-| [toAnchorId](#blocks-tcs-proxy-proxy-section-section-config-js-toanchorid) | `blocks/tcs-proxy/proxy-section/section-config.js:88` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:97` | no | no | any (pure helper); used during eager section decoration | TCS |
-| [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:98` | no | no | any (pure helper); used during eager section decoration | TCS |
-| [readValue](#blocks-tcs-proxy-proxy-section-section-config-js-readvalue) | `blocks/tcs-proxy/proxy-section/section-config.js:108` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:121` | yes | no | any (pure helper); used during eager section decoration | TCS |
+| [toAnchorId](#blocks-tcs-proxy-proxy-section-section-config-js-toanchorid) | `blocks/tcs-proxy/proxy-section/section-config.js:69` | yes | no | any (pure helper); used during eager section decoration | TCS |
+| [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:78` | no | no | any (pure helper); used during eager section decoration | TCS |
+| [isFalse](#blocks-tcs-proxy-proxy-section-section-config-js-isfalse) | `blocks/tcs-proxy/proxy-section/section-config.js:79` | no | no | any (pure helper); used during eager section decoration | TCS |
+| [readValue](#blocks-tcs-proxy-proxy-section-section-config-js-readvalue) | `blocks/tcs-proxy/proxy-section/section-config.js:89` | yes | no | any (pure helper); used during eager section decoration | TCS |
+| [legacyStyle](#blocks-tcs-proxy-proxy-section-section-config-js-legacystyle) | `blocks/tcs-proxy/proxy-section/section-config.js:101` | yes | no | any (pure helper); used during eager section decoration | TCS |
+| [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:114` | yes | no | any (pure helper); used during eager section decoration | TCS |
 | [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
 | [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
@@ -407,7 +408,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:356`: `decorateTemplateAndTheme();` |
-| 19 | Known limitations | Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections). |
+| 19 | Known limitations | Page-level theme classes are separate from the section Style (`theme-light` for Grey, `dark` for Dark on sections). |
 | 20 | Last verified revision | b3ce3cb 2026-12-24 |
 
 ### wrapTextNodes (aem.js) <a id="scripts-aem-js-wraptextnodes"></a>
@@ -2441,7 +2442,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
-TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
+TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 82bbda8 2026-12-31 (+ uncommitted changes).
 
 ### warn (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-warn"></a>
 
@@ -2459,14 +2460,14 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | none |
 | 11 | Consumers | decorateAnchor, decorateBackgroundImage, enhanceSection |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | logs with console.warn/error (derived from the code) |
 | 15 | Accessibility | none |
 | 16 | Performance | none |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:62`: `warn(id` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### decorateAnchor (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor"></a>
 
@@ -2484,14 +2485,14 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | `warn`, `toAnchorId (blocks/tcs-proxy/proxy-section/section-config.js)` |
 | 11 | Consumers | enhanceSection |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | `#anchor` links reach the section; `scroll-margin-top` keeps it below the header |
 | 16 | Performance | small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:176`: `decorateAnchor(section);` |
 | 19 | Known limitations | For a section that isn't in the document yet (fragment), uniqueness is checked inside the fragment only, so a fragment can repeat a page anchor (G-22, validation R3-4). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### imageSources (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources"></a>
 
@@ -2509,14 +2510,14 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | none |
 | 11 | Consumers | decorateBackgroundImage |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | has try/catch (derived from the code) |
 | 15 | Accessibility | none |
 | 16 | Performance | site media gets 750 / 2000 px webp renditions |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:113`: `const sources = imageSources(image.src);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### cssUrl (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-cssurl"></a>
 
@@ -2534,14 +2535,14 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | none |
 | 11 | Consumers | decorateBackgroundImage |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | none |
 | 16 | Performance | none |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:140`: `layer.style.setProperty('--section-background-image', cssUrl(sources.narrow));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### decorateBackgroundImage (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decoratebackgroundimage"></a>
 
@@ -2559,14 +2560,14 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | `warn`, `imageSources`, `cssUrl`, `createOptimizedPicture (scripts/aem.js)` |
 | 11 | Consumers | enhanceSection |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`) |
 | 16 | Performance | the first section loads its image eagerly (possible LCP), others lazily |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:175`: `if (config.image) decorateBackgroundImage(section, config.image, eager);` |
 | 19 | Known limitations | Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### enhanceSection (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-enhancesection"></a>
 
@@ -2580,18 +2581,18 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 6 | Lifecycle stage | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) |
 | 7 | Input parameters | `section`: {Element} section The section element, already decorated by the OOTB code; `eager`: {boolean} eager First section of the page |
 | 8 | Return value | nothing |
-| 9 | Side effects | adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `theme-*` and `bg-*` (only when Style Mode or a colour was saved), `rounded-edge`; background image; anchor |
+| 9 | Side effects | adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `bg-grey theme-light light` / `bg-dark dark` (Style Grey / Dark; Default adds none), `rounded-edge`; background image; anchor |
 | 10 | Dependencies | `warn`, `decorateAnchor`, `decorateBackgroundImage`, `resolveSectionConfig (blocks/tcs-proxy/proxy-section/section-config.js)` |
 | 11 | Consumers | decorateProxySections |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | theme classes switch the colour roles, so contrast comes from the tokens |
 | 16 | Performance | small |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:189`: `enhanceSection(section, section === firstSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### decorateProxySections (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateproxysections"></a>
 
@@ -2609,25 +2610,25 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 10 | Dependencies | `enhanceSection` |
 | 11 | Consumers | `scripts/scripts.js`, `scripts/editor-support.js` |
 | 12 | Related blocks | every section (page, fragment, nav, footer) |
-| 13 | Related variations | section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name |
+| 13 | Related variations | section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | see `enhanceSection` |
 | 16 | Performance | synchronous, part of `decorateMain()` before LCP |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateProxySections(main)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-section/section-config.js`
 
-TCS: approved section values and pure helpers. No DOM access, so Node imports it too (`section-model-check.mjs`). The reference pattern for testable utilities (`JS-13`). Last commit: b101c0f 2026-12-27 (+ uncommitted changes).
+TCS: approved section values and pure helpers. No DOM access, so Node imports it too (`section-model-check.mjs`). The reference pattern for testable utilities (`JS-13`). Last commit: 82bbda8 2026-12-31 (+ uncommitted changes).
 
 ### toAnchorId (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-toanchorid"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toAnchorId`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:88` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Turns an author anchor name into the section id. A valid name is kept as typed, without its optional leading "#", so links to it keep working; anything else becomes lowercase letters, digits and hyphens, starting with a letter or digit. |
 | 5 | Ownership | TCS |
@@ -2645,14 +2646,14 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `toAnchorId('#our-offices') // 'our-offices'; toAnchorId('Our Offices') // 'our-offices'` |
 | 19 | Known limitations | A valid name (`ANCHOR_PATTERN`) is kept as typed without its leading `#` (digits and repeated hyphens stay). Other input is normalised; may return `''`. |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### isTrue (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-istrue"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isTrue`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:97` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:78` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for the string or boolean `true` (case and whitespace ignored). |
 | 5 | Ownership | TCS |
@@ -2668,16 +2669,16 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | pure and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:166`: `roundedEdge: isTrue(data.roundededge ?? SECTION_DEFAULTS.roundedEdge),` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:143`: `roundedEdge: isTrue(data.roundededge ?? SECTION_DEFAULTS.roundedEdge),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### isFalse (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-isfalse"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isFalse`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:98` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:79` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for the string or boolean `false` (case and whitespace ignored). |
 | 5 | Ownership | TCS |
@@ -2693,16 +2694,16 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | pure and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:157`: `overlay: !isFalse(data.backgroundoverlay ?? SECTION_DEFAULTS.backgroundOverlay),` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:135`: `overlay: !isFalse(data.backgroundoverlay ?? SECTION_DEFAULTS.backgroundOverlay),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### readValue (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-readvalue"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readValue`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:108` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:89` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A property under its current name, else under the name existing content saved it with (`sectionwidth`, else `contentwidth`). |
 | 5 | Ownership | TCS |
@@ -2718,24 +2719,49 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | pure and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:131`: `const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:124`: `const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');` |
 | 19 | Known limitations | An empty current value counts as not set, so the old value is used. |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
+
+### legacyStyle (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-legacystyle"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `legacyStyle`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:101` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The Style of a section saved before the Style field, from the former Style Mode and Background Color values, matching how they looked. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | any (pure helper); used during eager section decoration |
+| 7 | Input parameters | `data`: {DOMStringMap\|Object} data The section dataset (lowercase keys) |
+| 8 | Return value | `'bg-dark'` for Dark Mode, `'bg-grey'` for Light grey, `''` (Default) otherwise |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | resolveSectionConfig |
+| 12 | Related blocks | proxy-section |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output) |
+| 16 | Performance | pure and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:128`: `? legacyStyle(data)` |
+| 19 | Known limitations | Used only while `sectionstyle` was never saved; a saved Style, even Default, wins. |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ### resolveSectionConfig (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `resolveSectionConfig`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:121` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-section/section-config.js:114` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Resolves the effective TCS configuration of a section from its data attributes (set from the section properties by the delivery pipeline on published pages, and by AEM in the editor). Invalid or incompatible values fall back to the approved default and are reported in `warnings`. |
 | 5 | Ownership | TCS |
 | 6 | Lifecycle stage | any (pure helper); used during eager section decoration |
 | 7 | Input parameters | `data = {}`: {DOMStringMap\|Object} data The section dataset (lowercase keys) |
-| 8 | Return value | `{ sectionWidth, textWidth, styleMode, backgroundColor, roundedEdge, image, warnings }` |
+| 8 | Return value | `{ sectionWidth, textWidth, sectionStyle, roundedEdge, image, warnings }` |
 | 9 | Side effects | none (pure) |
-| 10 | Dependencies | `isTrue`, `isFalse`, `readValue` |
+| 10 | Dependencies | `isTrue`, `isFalse`, `readValue`, `legacyStyle` |
 | 11 | Consumers | `blocks/tcs-proxy/proxy-section/proxy-section.js` |
 | 12 | Related blocks | proxy-section |
 | 13 | Related variations | none |
@@ -2745,7 +2771,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `resolveSectionConfig(section.dataset)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 82bbda8 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/footer/footer.js`
 
@@ -2962,16 +2988,16 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 
 | Function | File | Exported | Purpose | Consumers |
 |---|---|---|---|---|
-| `isRef` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:49` | no | True for a pure `{ "...": ref }` field reference. | validate, compare |
-| `readJson` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:56` | no | Reads and parses a JSON file (async). | validate, compare, verifyBaseline |
-| `same` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:57` | no | JSON equality. Copy of the one in `model-validator.js`. | validate, diffFields, compare |
-| `rawUrl` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:58` | no | raw.githubusercontent.com URL of a file at a ref. Copy of the one in `model-validator.js`. | compare, verifyBaseline |
-| `fetchText` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:60` | no | GET a URL as text; throws on a non-OK status. Simpler copy of the one in `model-validator.js`. | compare, verifyBaseline |
-| `sectionModel` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:66` | no | The `section` model of a models document. | validate, compare |
-| `proxySectionModel` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:67` | no | The `proxy-section` model of a models document. | validate, compare |
-| `sectionFilter` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:68` | no | The `section` filter of a filters document. | validate, compare |
-| `conditionVars` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:69` | no | Variable names used in a `condition`, as an array split at `\|`. Not the same contract as the `model-validator.js` function of the same name. | validate |
-| `validate` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:78` | no | `validate` command: the Proxy Section model, config, CSS and registration checks run by `npm run build:json`. | module top level |
+| `isRef` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:50` | no | True for a pure `{ "...": ref }` field reference. | validate, compare |
+| `readJson` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:57` | no | Reads and parses a JSON file (async). | validate, compare, verifyBaseline |
+| `same` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:58` | no | JSON equality. Copy of the one in `model-validator.js`. | validate, diffFields, compare |
+| `rawUrl` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:59` | no | raw.githubusercontent.com URL of a file at a ref. Copy of the one in `model-validator.js`. | compare, verifyBaseline |
+| `fetchText` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:61` | no | GET a URL as text; throws on a non-OK status. Simpler copy of the one in `model-validator.js`. | compare, verifyBaseline |
+| `sectionModel` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:67` | no | The `section` model of a models document. | validate, compare |
+| `proxySectionModel` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:68` | no | The `proxy-section` model of a models document. | validate, compare |
+| `sectionFilter` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:69` | no | The `section` filter of a filters document. | validate, compare |
+| `conditionVars` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:70` | no | Variable names used in a `condition`, as an array split at `\|`. Not the same contract as the `model-validator.js` function of the same name. | validate |
+| `validate` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:79` | no | `validate` command: the Proxy Section model, config, CSS and registration checks run by `npm run build:json`. | module top level |
 | `diffFields` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:283` | no | Field differences between Adobe's section model and a newer one, marking TCS field names. | compare |
 | `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:316` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
 | `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:323` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |

@@ -67,7 +67,7 @@ scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 
 | Need | Control | Example in repo |
 |---|---|---|
-| Dropdown | `select` + `options[{name,value}]` + `value` default | `sectionWidth`, `textWidth`, `styleMode`, `backgroundPosition` (proxy-section) |
+| Dropdown | `select` + `options[{name,value}]` + `value` default | `sectionWidth`, `textWidth`, `sectionStyle` (blank Default option), `backgroundPosition` (proxy-section) |
 | Toggle | `boolean`, default `true`/`false` | `roundedEdge`, `backgroundOverlay`, `classes_hide-block` |
 | Image picker | `reference` (`multi: false`) + `<name>Alt`/description text | `backgroundImage` + `backgroundImageDescription`; Adobe `image` + `imageAlt` |
 | Page/link picker | `aem-content` | fragment `reference`, button `link` |
@@ -76,12 +76,12 @@ scenario 4 (`../VALIDATION-REPORT.md`). This is also why Proxy Section uses
 | Tabs | `tab` (field with `component: "tab"`) | fragment: Content, Additional properties |
 | Default | `value` (must be one of the options). Validated only in the proxy models (`model-validator.js`). In a block `_<name>.json` an invalid default passes both `npm run build:json` and `npm run lint` (validation scenario 4), so check it in review | every TCS select |
 | Validation | `validation.regExp` + `customErrorMsg` | `id` (Anchor name) `^#?[a-z0-9][a-z0-9-]*$` |
-| Show/hide | `condition` (JsonLogic over other fields; validated) | `backgroundColorLight` shown when `styleMode !== "dark"` |
+| Show/hide | `condition` (JsonLogic over other fields; validated) | `backgroundImageDescription` shown when `backgroundImage` is set |
 
 **Dependent dropdowns:** Universal Editor can't change one dropdown's options from
-another. The supported approach (used by Proxy Section) is one field per case, each shown
-by a `condition`, with the runtime ignoring the inactive field
-(`section-config.js` `BACKGROUND_COLORS`). A Universal Editor extension would be the
+another. The supported approach is one field per case, each shown by a `condition`, with
+the runtime ignoring the inactive field (Proxy Section used it for Background Color per
+Style Mode until 2026-12-31; it now has a single Style field). A Universal Editor extension would be the
 alternative. None exists in this repo, so it would need an architecture decision.
 
 ## 4. Definitions, filters and allowed children

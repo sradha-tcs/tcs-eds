@@ -7,8 +7,7 @@
  * Pure data and functions: no DOM access, so Node can import it too.
  *
  * Colours are approved roles from the TCS Design System V2 Figma "Color roles"
- * collection. The tokens resolve per theme (.theme-light / .theme-dark in
- * styles/global.css), so each value maps to a role, never to a hex value.
+ * collection, applied through global.css classes, never as hex values.
  */
 
 /**
@@ -24,36 +23,18 @@ export const SECTION_WIDTHS = ['full-width', 'fixed-width'];
  */
 export const TEXT_WIDTHS = ['text-width-default', 'text-width-right-space'];
 
-/** Style Mode (styleMode): value -> theme class from styles/global.css */
-export const STYLE_MODES = {
-  light: 'theme-light',
-  dark: 'theme-dark',
-};
-
 /**
- * Background Color per Style Mode. One authoring field per mode
- * (backgroundColorLight / backgroundColorDark), shown by a Universal Editor
- * condition on Style Mode, so a colour of the other mode can't be selected.
- * The class is "bg-{value}" (proxy-section.css).
+ * Style (sectionStyle): value -> classes set on the section. The value itself is
+ * set too, as a stable hook; the look comes only from global.css classes:
+ *   .light        band (no gap, padded inside) on --color-background-alt
+ *   .theme-light  light roles, so Grey stays light inside a dark context
+ *   .dark         dark roles (light text, links, buttons) and a Blue 950 band
+ * Default ("") adds nothing: the section inherits the page (or parent) colours.
  */
-export const BACKGROUND_COLORS = {
-  light: {
-    field: 'backgroundColorLight',
-    default: 'light-panel',
-    options: {
-      none: { label: 'None (transparent)', token: null, figma: 'No fill: the page (or parent) background shows' },
-      'light-panel': { label: 'White (Surface Panel)', token: '--color-surface-panel', figma: 'Surface/Panel, Light = Monochrome/White' },
-      'light-canvas': { label: 'Light grey (Surface Canvas)', token: '--color-surface-canvas', figma: 'Surface/Canvas, Light = Monochrome/Grey 050' },
-    },
-  },
-  dark: {
-    field: 'backgroundColorDark',
-    default: 'dark-canvas',
-    options: {
-      'dark-canvas': { label: 'Dark blue (Surface Canvas)', token: '--color-surface-canvas', figma: 'Surface/Canvas, Dark = Blue/950' },
-      'dark-panel': { label: 'Dark grey (Surface Panel)', token: '--color-surface-panel', figma: 'Surface/Panel, Dark = Monochrome/Grey 900' },
-    },
-  },
+export const SECTION_STYLES = {
+  '': { label: 'Default', classes: [], figma: 'No fill: the page (or parent) background shows' },
+  'bg-grey': { label: 'Grey', classes: ['theme-light', 'light'], figma: 'Surface/Canvas, Light = Monochrome/Grey 050' },
+  'bg-dark': { label: 'Dark', classes: ['dark'], figma: 'Surface/Canvas, Dark = Blue/950' },
 };
 
 /** Image Focal Point (backgroundPosition): value -> CSS object/background position */
@@ -69,7 +50,7 @@ export const BACKGROUND_POSITIONS = {
 export const SECTION_DEFAULTS = {
   sectionWidth: 'full-width',
   textWidth: 'text-width-default',
-  styleMode: 'light',
+  sectionStyle: '',
   roundedEdge: false,
   backgroundOverlay: true,
   backgroundPosition: 'center',
@@ -111,6 +92,18 @@ export function readValue(data, key, legacyKey) {
 }
 
 /**
+ * The Style of a section saved before the Style field, from the former Style Mode
+ * and Background Color fields, matching how they looked: Dark Mode (both dark
+ * colours were Blue 950) is Dark, Light grey is Grey, White and None are Default.
+ * @param {DOMStringMap|Object} data The section dataset (lowercase keys)
+ * @returns {string} A SECTION_STYLES value
+ */
+export function legacyStyle(data) {
+  if (String(data.stylemode || '').trim() === 'dark') return 'bg-dark';
+  return String(data.backgroundcolorlight || '').trim() === 'light-canvas' ? 'bg-grey' : '';
+}
+
+/**
  * Resolves the effective TCS configuration of a section from its data attributes
  * (set from the section properties by the delivery pipeline on published pages,
  * and by AEM in the editor). Invalid or incompatible values fall back to the
@@ -130,25 +123,10 @@ export function resolveSectionConfig(data = {}) {
 
   const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');
   const textWidth = pick(data.textwidth, TEXT_WIDTHS, SECTION_DEFAULTS.textWidth, 'Text width');
-
-  // Style Mode: only themed when the section was configured, otherwise it inherits
-  // (a fragment section in a dark section stays dark).
-  const configured = ['stylemode', 'backgroundcolorlight', 'backgroundcolordark']
-    .some((key) => data[key] !== undefined && data[key] !== '');
-  const styleMode = configured
-    ? pick(data.stylemode, Object.keys(STYLE_MODES), SECTION_DEFAULTS.styleMode, 'Style Mode')
-    : null;
-
-  let backgroundColor = null;
-  if (styleMode) {
-    const palette = BACKGROUND_COLORS[styleMode];
-    backgroundColor = pick(
-      data[palette.field.toLowerCase()],
-      Object.keys(palette.options),
-      palette.default,
-      `Background Color (${styleMode})`,
-    );
-  }
+  // Once saved (even as Default), Style decides; before that the former fields do.
+  const sectionStyle = data.sectionstyle === undefined
+    ? legacyStyle(data)
+    : pick(data.sectionstyle, Object.keys(SECTION_STYLES), SECTION_DEFAULTS.sectionStyle, 'Style');
 
   const imageSrc = String(data.backgroundimage || '').trim();
   const image = imageSrc ? {
@@ -161,8 +139,7 @@ export function resolveSectionConfig(data = {}) {
   return {
     sectionWidth,
     textWidth,
-    styleMode,
-    backgroundColor,
+    sectionStyle,
     roundedEdge: isTrue(data.roundededge ?? SECTION_DEFAULTS.roundedEdge),
     image,
     warnings,

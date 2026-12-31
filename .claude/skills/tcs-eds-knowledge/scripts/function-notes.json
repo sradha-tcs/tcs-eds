@@ -51,7 +51,7 @@
         "owner": "TCS",
         "stage": "eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates)",
         "blocks": "every section (page, fragment, nav, footer)",
-        "variations": "section properties: Width Type, Text width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor name"
+        "variations": "section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name"
       }
     },
     "blocks/tcs-proxy/proxy-section/section-config.js": {
@@ -217,7 +217,7 @@
       "stage": "eager: first call in `loadEager()`",
       "sideEffects": "adds the `template` and `theme` metadata values as classes on `<body>`",
       "returns": "nothing",
-      "limitations": "Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections)."
+      "limitations": "Page-level theme classes are separate from the section Style (`theme-light` for Grey, `dark` for Dark on sections)."
     },
     "scripts/aem.js#wrapTextNodes": {
       "stage": "eager or lazy: `decorateBlock()`",
@@ -524,7 +524,7 @@
       "limitations": "Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML."
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#enhanceSection": {
-      "sideEffects": "adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `theme-*` and `bg-*` (only when Style Mode or a colour was saved), `rounded-edge`; background image; anchor",
+      "sideEffects": "adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `bg-grey theme-light light` / `bg-dark dark` (Style Grey / Dark; Default adds none), `rounded-edge`; background image; anchor",
       "returns": "nothing",
       "accessibility": "theme classes switch the colour roles, so contrast comes from the tokens",
       "performance": "small"
@@ -548,13 +548,18 @@
       "purpose": "True for the string or boolean `false` (case and whitespace ignored).",
       "returns": "boolean"
     },
+    "blocks/tcs-proxy/proxy-section/section-config.js#legacyStyle": {
+      "purpose": "The Style of a section saved before the Style field, from the former Style Mode and Background Color values, matching how they looked.",
+      "returns": "`'bg-dark'` for Dark Mode, `'bg-grey'` for Light grey, `''` (Default) otherwise",
+      "limitations": "Used only while `sectionstyle` was never saved; a saved Style, even Default, wins."
+    },
     "blocks/tcs-proxy/proxy-section/section-config.js#readValue": {
       "purpose": "A property under its current name, else under the name existing content saved it with (`sectionwidth`, else `contentwidth`).",
       "returns": "the value, or `undefined` when neither is set",
       "limitations": "An empty current value counts as not set, so the old value is used."
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#resolveSectionConfig": {
-      "returns": "`{ sectionWidth, textWidth, styleMode, backgroundColor, roundedEdge, image, warnings }`",
+      "returns": "`{ sectionWidth, textWidth, sectionStyle, roundedEdge, image, warnings }`",
       "errors": "never throws: invalid values fall back to the approved default and are listed in `warnings`",
       "example": "resolveSectionConfig(section.dataset)"
     },

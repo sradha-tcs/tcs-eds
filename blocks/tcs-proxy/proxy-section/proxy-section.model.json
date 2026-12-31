@@ -65,77 +65,25 @@
         },
         {
           "component": "select",
-          "name": "styleMode",
-          "label": "Style Mode",
-          "description": "Colour theme of this section only: text, links, buttons and backgrounds follow the selected mode.",
+          "name": "sectionStyle",
+          "label": "Style",
+          "description": "The background colour of the section; the section keeps its own spacing, inside the colour. On Dark, text, links and buttons turn light.",
           "valueType": "string",
-          "value": "light",
+          "value": "",
           "options": [
             {
-              "name": "Light Mode",
-              "value": "light"
+              "name": "Default",
+              "value": ""
             },
             {
-              "name": "Dark Mode",
-              "value": "dark"
+              "name": "Grey",
+              "value": "bg-grey"
+            },
+            {
+              "name": "Dark",
+              "value": "bg-dark"
             }
           ]
-        },
-        {
-          "component": "select",
-          "name": "backgroundColorLight",
-          "label": "Background Color",
-          "description": "Approved Light Mode backgrounds from the TCS style guide. None leaves the section transparent, so the page background shows.",
-          "valueType": "string",
-          "value": "light-panel",
-          "options": [
-            {
-              "name": "None (transparent)",
-              "value": "none"
-            },
-            {
-              "name": "White (Surface Panel)",
-              "value": "light-panel"
-            },
-            {
-              "name": "Light grey (Surface Canvas)",
-              "value": "light-canvas"
-            }
-          ],
-          "condition": {
-            "!==": [
-              {
-                "var": "styleMode"
-              },
-              "dark"
-            ]
-          }
-        },
-        {
-          "component": "select",
-          "name": "backgroundColorDark",
-          "label": "Background Color",
-          "description": "Approved Dark Mode backgrounds from the TCS style guide.",
-          "valueType": "string",
-          "value": "dark-canvas",
-          "options": [
-            {
-              "name": "Dark blue (Surface Canvas)",
-              "value": "dark-canvas"
-            },
-            {
-              "name": "Dark grey (Surface Panel)",
-              "value": "dark-panel"
-            }
-          ],
-          "condition": {
-            "===": [
-              {
-                "var": "styleMode"
-              },
-              "dark"
-            ]
-          }
         },
         {
           "component": "boolean",

@@ -391,7 +391,7 @@
 /*
  * Light roles [Figma: Color roles 2:25, Light]: the defaults restated, so a light
  * element stays light inside a dark context (e.g. a fragment in a dark section).
- * Opt-in: class "theme-light" (the TCS proxy section sets it for Style Mode).
+ * Opt-in: class "theme-light" (the TCS proxy section sets it for Style Grey).
  * Tokens that reference a role are redeclared too: var() resolves where declared.
  */
 .theme-light {
@@ -445,8 +445,8 @@
 
 /*
  * Dark roles [Figma: Color roles 2:25, Dark]. Opt-in only, never automatic:
- * class "theme-dark" on any element (the TCS proxy section sets it for Style
- * Mode), or the section style "dark".
+ * class "theme-dark" on any element, or the section class "dark" (the TCS
+ * proxy section sets it for Style Dark).
  */
 .theme-dark,
 main .section.dark {

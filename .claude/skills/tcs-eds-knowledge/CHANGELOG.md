@@ -2,6 +2,18 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Section Style field (verified on branch `feature/section` from `tcs-eds` `82bbda8`)
+
+- **Style** (`sectionStyle`) replaces Style Mode, Background Color (Light) and Background
+  Color (Dark): Default (blank, no class), Grey (`bg-grey theme-light light`), Dark
+  (`bg-dark dark`). Colours, roles and band spacing come from the global `.light` /
+  `.dark` / `.theme-light` rules; the `.bg-*` rules in `proxy-section.css` are gone.
+- **Existing content:** `legacyStyle()` maps the saved Style Mode / Background Color
+  (Dark Mode → Dark, Light grey → Grey, White / None → Default) until a Style is saved.
+- **Not added (on request):** Navy (`bg-navy-color`) and Dark Green (`bg-dark-green`); no
+  approved colour token exists. A saved unknown value falls back to Default with a warning.
+- Columns Container is back within `xwalk/max-cells` (16 of 17); `npm run lint` passes.
+
 ## 2026-12-31: Proxy Section requirements, first part (verified on branch `feature/section` from `tcs-eds` `219eb7b`)
 
 - **Width Type:** `contentWidth` renamed to `sectionWidth`, default Full Width (was Fixed
