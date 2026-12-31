@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text is one item in Universal Editor (working tree on `feature/5-blocks`, after `da3da68`)
+
+- `proxy-text.js` removes the on-page editing instrumentation (`data-aue-*`, `data-richtext-*`) from the rich-text cell, so the content tree shows Proxy Text without a "Text" item and a click selects the block; the text is edited in the properties panel.
+- Removed the on-page colour palette (`proxy-text-editor.js`), which needs on-page editing. Selected words are coloured with colour links.
+
 ## 2026-12-31: Proxy Text colour palette on the page (working tree on `feature/5-blocks`, after `a32a4f6`)
 
 - Removed the rich-text toolbar's Text Colour class picker (`advanced: ["classes"]`) from the `proxy-text` filter.

@@ -1,4 +1,4 @@
-import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
+import { isEditor } from '../../../scripts/scripts.js';
 import {
   TEXT_ALIGNMENTS, TEXT_COLORS, TEXT_STYLES, colorOfLink, isSpace, normalizeConfig, settingOfValue,
   splitWords, wordDelay,
@@ -7,15 +7,13 @@ import {
 /*
  * Proxy Text: authored rich text in a block, so its Style options (block
  * classes) reach the page. Content contract: one row, one cell holding the
- * rich text (field "text"). The authored rich-text cell is kept in place, so
- * Universal Editor can edit it. This script reads key-value options, turns
- * colour links (#black, #grey-600, #white, #grey-200) into coloured words and
- * wraps words only for Enable Text Animation. In the editor it adds the colour
- * palette for selected words (proxy-text-editor.js).
+ * rich text (field "text"). This script reads key-value options, turns colour
+ * links (#black, #grey-600, #white, #grey-200) into coloured words and wraps
+ * words only for Enable Text Animation. In Universal Editor the text is edited
+ * in the properties panel, not on the page, so the block is one item in the
+ * content tree (see removeInlineEditing).
  * Runs once per element (data-proxy-text-ready).
  */
-
-const FILTER = 'proxy-text';
 
 const normalizeKey = (key) => String(key || '').toLowerCase()
   .replace(/[^a-z0-9]/g, '');
@@ -65,6 +63,24 @@ function readBlock(block) {
   return { values, content, textRow };
 }
 
+const isInstrumentation = (name) => name.startsWith('data-aue-') || name.startsWith('data-richtext-');
+
+/**
+ * Universal Editor lists every on-page editable field as its own item in the
+ * content tree ("Text" under Proxy Text), and a click on the words selects it
+ * instead of the block. So the rich text is not instrumented for on-page
+ * editing: a click selects Proxy Text, and the text is edited in the
+ * properties panel (field "text"). The block keeps its own instrumentation.
+ * @param {Element} content the rich-text cell
+ * @param {Element|null} textRow the row that held it
+ */
+function removeInlineEditing(content, textRow) {
+  [textRow, content, ...content.querySelectorAll('*')].filter(Boolean).forEach((element) => {
+    [...element.attributes].map(({ name }) => name).filter(isInstrumentation)
+      .forEach((name) => element.removeAttribute(name));
+  });
+}
+
 /**
  * A new element of the given tag holding the node.
  * @param {string} tag the tag name
@@ -81,8 +97,7 @@ function wrapIn(tag, node) {
  * Colour links: words linked to #black, #grey-600, #white or #grey-200 show in
  * that colour. On the page the link becomes a plain span (not a link for
  * keyboard or screen-reader users). In the editor it stays a link, coloured by
- * its href in proxy-text.css (no class is added, so none is saved with the
- * text), so authors can still edit it or change it with the colour palette.
+ * its href in proxy-text.css (no class is added), so authors see the colour.
  * @param {Element} content the rich-text cell
  */
 function colorLinks(content) {
@@ -177,7 +192,7 @@ export default function decorate(block) {
   // eslint-disable-next-line no-console
   warnings.forEach((warning) => console.warn(`Proxy Text: ${warning}`));
 
-  if (textRow) moveInstrumentation(textRow, content);
+  removeInlineEditing(content, textRow);
   block.replaceChildren(content);
 
   const legacyAnimation = block.classList.contains('text-animation');
@@ -191,17 +206,6 @@ export default function decorate(block) {
   if (config.textAlignment) block.classList.add(`text-align-${config.textAlignment}`);
 
   colorLinks(content);
-
-  // the rich-text toolbar comes from the proxy-text filter; AEM sets it on the
-  // block, so the editable cell gets it too if it has none
-  if (isEditor() && content.dataset.aueType === 'richtext' && !content.dataset.aueFilter) {
-    content.dataset.aueFilter = FILTER;
-  }
-
-  // the colour palette for selected words: editor only, so the page never loads it
-  if (isEditor()) {
-    import('./proxy-text-editor.js').then(({ default: installPalette }) => installPalette());
-  }
 
   if (config.textAnimation || legacyAnimation) animateWords(block, content);
 }

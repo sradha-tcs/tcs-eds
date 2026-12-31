@@ -32,7 +32,7 @@
           "valueType": "string",
           "name": "text",
           "label": "Text",
-          "description": "The text. To colour some words, select them on the page while editing: a colour palette appears (or press Alt+Shift+1 to 4, Alt+Shift+0 to remove). Use the Style tab for whole-block type style, colour and alignment."
+          "description": "The text. To colour some words, select them, choose Link and enter #black, #grey-600, #white or #grey-200 (the words show in that colour, not as a link). Use the Style tab for whole-block type style, colour and alignment."
         },
         {
           "component": "tab",
@@ -112,7 +112,7 @@
           "valueType": "string",
           "name": "textColor",
           "label": "Text Colour",
-          "description": "The colour of the whole text; links keep their link colour. To colour some words, select them on the page while editing and pick a colour in the palette. White and Grey 200 are for dark backgrounds.",
+          "description": "The colour of the whole text; links keep their link colour. To colour some words, link them to #black, #grey-600, #white or #grey-200 in the Text field. White and Grey 200 are for dark backgrounds.",
           "value": "",
           "options": [
             {

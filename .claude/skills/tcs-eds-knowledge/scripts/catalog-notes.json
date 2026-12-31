@@ -17,14 +17,14 @@
       "decorators": "`decorateBlock`, `loadBlock`; Proxy Button's own `decorate`"
     },
     "proxy-text": {
-      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in place in Universal Editor, with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and an on-page colour palette for selected words in the editor. A standalone TCS key-value block in TCS Proxy that replaces Adobe's Text in the add menu and references no Adobe file (`replacedByBlocks` in the manifest).",
+      "purpose": "Rich text (paragraphs, headings, lists, links, images, inline formatting) edited in the Universal Editor properties panel (one item in the content tree), with workbook Style options: text animation, maximum width (Right Space), text style (Display, Body, Label), text colour and alignment, and colour links for selected words. A standalone TCS key-value block in TCS Proxy that replaces Adobe's Text in the add menu and references no Adobe file (`replacedByBlocks` in the manifest).",
       "accessibility": "Authors own heading order, link text and image alt text. The word animation only changes opacity, is skipped for reduced motion and in the editor, and keeps the text in the DOM. Links formatted bold/italic become buttons (decorateButtons).",
-      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. Selected words are coloured with the editor's on-page palette (or Alt+Shift+1-4, Alt+Shift+0 to remove), saved as colour links to #black, #grey-600, #white or #grey-200; the palette is not yet verified in Universal Editor. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
+      "limitations": "Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The text is not editable on the page: it is edited in the properties panel, so a click selects the block. Selected words are coloured by linking them to #black, #grey-600, #white or #grey-200. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour.",
       "related": [
         "proxy-title",
         "proxy-button"
       ],
-      "example": "Select a section > Add > TCS Proxy > Proxy Text, type in the page, then set Enable Text Animation or Maximum width to Right Space (30%).",
+      "example": "Select a section > Add > TCS Proxy > Proxy Text, type the text in the properties panel, then set Enable Text Animation or Maximum width to Right Space (30%).",
       "classification": "static (class 1, `repository-boundaries.md`)",
       "crawlability": "In the initial HTML: the authored rich text inside the block; the animation only wraps words in spans.",
       "edgeFunctions": "none",

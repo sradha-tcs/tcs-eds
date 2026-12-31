@@ -2,8 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  DEFAULTS, MAX_WORD_DELAY_MS, PALETTE, WORD_STAGGER_MS, colorOfLink, isSpace, normalizeConfig,
-  paletteOfKey, palettePosition,
+  DEFAULTS, MAX_WORD_DELAY_MS, WORD_STAGGER_MS, colorOfLink, isSpace, normalizeConfig,
   settingOfValue, splitWords, wordDelay,
 } from '../../../../blocks/tcs-proxy/proxy-text/proxy-text-config.js';
 
@@ -59,7 +58,7 @@ describe('Proxy Text model', () => {
     assert.equal(field('textColor').value, '');
   });
 
-  it('has no colour menu in the rich-text toolbar (the page palette colours words)', () => {
+  it('has no colour menu in the rich-text toolbar (colour links colour words)', () => {
     const { rte, components } = model.filters.find((entry) => entry.id === 'proxy-text');
     assert.deepEqual(components, []);
     assert.deepEqual(rte.toolbar.format, ['bold', 'italic', 'underline', 'strike', 'code_inline']);
@@ -138,42 +137,5 @@ describe('Proxy Text word animation', () => {
     assert.equal(wordDelay(2), 2 * WORD_STAGGER_MS);
     assert.equal(wordDelay(10_000), MAX_WORD_DELAY_MS);
     assert.equal(wordDelay(-1), 0);
-  });
-});
-
-describe('Proxy Text colour palette', () => {
-  const key = (code, extra = {}) => ({
-    altKey: true, shiftKey: true, ctrlKey: false, metaKey: false, code, ...extra,
-  });
-
-  it('offers the four TCS colours, then Remove colour', () => {
-    assert.deepEqual(PALETTE.map((entry) => entry.color), ['black', 'grey-600', 'white', 'grey-200', '']);
-    // every colour it writes is one colour links understand
-    PALETTE.filter((entry) => entry.color).forEach((entry) => {
-      assert.equal(colorOfLink(`#${entry.color}`, 'https://example.com/en/page'), entry.color);
-    });
-  });
-
-  it('maps Alt+Shift+digit (any layout) to a palette entry', () => {
-    assert.equal(paletteOfKey(key('Digit2')).color, 'grey-600');
-    assert.equal(paletteOfKey(key('Numpad1')).color, 'black');
-    assert.equal(paletteOfKey(key('Digit0')).color, '');
-    assert.equal(paletteOfKey(key('Digit5')), undefined);
-    assert.equal(paletteOfKey(key('KeyA')), undefined);
-    assert.equal(paletteOfKey(key('Digit2', { ctrlKey: true })), undefined);
-    assert.equal(paletteOfKey(key('Digit2', { shiftKey: false })), undefined);
-    assert.equal(paletteOfKey(undefined), undefined);
-  });
-
-  it('sits above the words, below them at the top, and inside the window', () => {
-    const size = { width: 200, height: 60 };
-    const viewport = { width: 1000, height: 800 };
-    const words = (top, left, width = 100) => ({
-      top, bottom: top + 20, left, width,
-    });
-    assert.deepEqual(palettePosition(words(400, 400), size, viewport), { top: 332, left: 350 });
-    assert.deepEqual(palettePosition(words(20, 400), size, viewport), { top: 48, left: 350 });
-    assert.deepEqual(palettePosition(words(400, 0, 20), size, viewport), { top: 332, left: 8 });
-    assert.deepEqual(palettePosition(words(400, 980, 20), size, viewport), { top: 332, left: 792 });
   });
 });

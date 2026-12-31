@@ -2,7 +2,7 @@
 
 **Proxy Text** is a standalone TCS block in the TCS Proxy group
 (`core/franklin/components/block/v1/block`, block `proxy-text`, key-value) with one
-rich-text field, edited in place in Universal Editor, and the Style options of the Proxy
+rich-text field, edited in the Universal Editor properties panel, and the Style options of the Proxy
 text spreadsheet. It replaces Adobe's Text in the add menu and does not reference Adobe's
 file (`models/_text.json`).
 
@@ -18,8 +18,7 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | `proxy-text.model.json` | The `proxy-text` definition (block resource type and template), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar), all TCS-owned. Its only reference is the shared Additional properties tab. |
 | `proxy-text.js` | Reads the key-value settings, marks the rich-text cell, sets the toolbar filter on it in the editor if missing, turns colour links into coloured words and runs Enable Text Animation. |
 | `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment, colour links and the word animation. |
-| `proxy-text-editor.js` | Editor only: the colour palette for selected words (loaded by `proxy-text.js` in Universal Editor). |
-| `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting, animation delays, palette entries, shortcuts and placement (unit tested). |
+| `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting and animation delays (unit tested). |
 
 ## Fields (model `proxy-text`)
 
@@ -33,33 +32,29 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | Style | Alignment | `textAlignment` | blank (Left), `center`, `right`: block class `text-align-*` |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-Selected words are coloured with the **colour palette** on the page (below). The Style
+Selected words are coloured with colour links (below). The Style
 tab's Text Colour remains a whole-block setting. White and Grey 200 are intended
 for dark backgrounds; authors must maintain sufficient contrast.
 
-## Colour palette for selected words (editor)
+## Editing in Universal Editor: one item, text in the panel
 
-In Universal Editor, `proxy-text.js` loads `proxy-text-editor.js` (never on the published
-page). While an author edits a Proxy Text on the page, selecting words shows a small
-palette next to them: Black, Grey 600, White, Grey 200 and Remove colour.
+Universal Editor lists every on-page editable field as its own item in the content tree
+(a "Text" item under Proxy Text), and a click on the words selects that item instead of
+the block. So `proxy-text.js` removes the on-page editing instrumentation
+(`data-aue-*`, `data-richtext-*`) from the rich-text cell in the editor; the block keeps
+its own. Proxy Text is one item in the content tree, a click anywhere on it selects the
+block, and the text is edited in the properties panel (Content tab, field Text), with
+the Style tab next to it. The text can't be typed directly on the page.
 
-- Keyboard: Alt+Shift+1 to 4 apply the colours, Alt+Shift+0 removes the colour (the
-  palette's buttons announce their shortcut). Escape hides the palette. A status message
-  confirms each change for screen-reader users.
-- The colour is saved as a colour link (`<a href="#grey-600">these words</a>`): published
-  rich text keeps no colour styles or classes, but it keeps links. A newer colour replaces
-  the older one. The palette changes the text with `document.execCommand`, the way
-  typing does, so the editor sees an ordinary edit.
-- Selections that include a real link are refused (its address would be replaced).
-  Outside in-place editing, the palette asks the author to double-click the text first.
-- The palette is appended to `<body>`, outside the content, so it is never saved.
+## Colour for selected words (colour links)
 
-On the page `proxy-text.js` replaces colour links (`#black`, `#grey-600`, `#white`,
-`#grey-200`, or this page's URL with that fragment) with `span.proxy-text-color-*`; in the
-editor they stay links, coloured by their address in `proxy-text.css`, with no class
-added. Other links and `#anchor-*` links are untouched. Spans saved by the earlier
-toolbar Text Colour menu keep their colour.
-
+Select the words in the Text field, choose Link and enter `#black`, `#grey-600`,
+`#white` or `#grey-200` (or this page's URL with that fragment). Published rich text
+keeps no colour styles or classes, but it keeps links. On the page `proxy-text.js`
+replaces those links with `span.proxy-text-color-*` (not links for keyboard or
+screen-reader users); in the editor they stay links, coloured by their address in
+`proxy-text.css`, with no class added. Other links and `#anchor-*` links are untouched.
+Spans saved by the earlier toolbar Text Colour menu keep their colour.
 
 ## Rich-text toolbar (filter `proxy-text`)
 
