@@ -30,11 +30,11 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
-| [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 |
+| [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 6202365 2026-12-27 (+ uncommitted changes) |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 8f431e0 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
-| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | e34435e 2026-12-31 (+ uncommitted changes) |
+| [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 7aee9a3 2026-12-31 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
 
 ## column-break
@@ -343,9 +343,9 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-proxy/proxy-page/`; model file `blocks/tcs-proxy/proxy-page/proxy-page.model.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Page properties (title, description, keywords) shown when the page itself is selected in Universal Editor. Proxy of Adobe's page-metadata model. |
-| 7 | Authoring properties | model `page-metadata`: `jcr:title`, text, "Title"; `jcr:description`, text, "Description"; `keywords`, text, "Keywords" |
-| 8 | Default values | none |
+| 6 | Business purpose | Page properties shown when the page itself is selected in Universal Editor: Adobe's Title, Description (multi-line, approved override) and Keywords, plus 30 TCS fields (SEO, teaser, share image, categories, robots, nav/footer/404 paths, visibility, authoring, locale, listing priorities). Proxy of Adobe's page-metadata model. |
+| 7 | Authoring properties | model `page-metadata`: `jcr:title`, text, "Title"; `jcr:description`, textarea, "Description"; `keywords`, text, "Keywords"; `tags`, aem-tag, "Tags"; `canonical-url`, text, "Canonical URL"; `teaser-title`, text, "Teaser Title"; `teaser-desc`, textarea, "Teaser Description"; `teaser-image`, aem-content, "Teaser Image"; `image`, reference, "Share Image"; `image-alt`, text, "Share Image Alt Text"; `page-type`, select, "Page Type", options `home` / `landing` / `listing` / `article` / `press-release` / `profile`; `content-type`, select, "Content Type", options `article` / `whitepaper` / `blog` / `case-study` / `event` / `news` / `analyst-report` / `testimonial` / `research` / `news-alert` / `press-release` / `collection` / `careers` / `products` / `who-we-are` / `investors` / `industry` / `services` / `what-we-do` / `news-and-events` / `author` / `home`; `robots`, multiselect, "Robots", options `noindex` / `nofollow` / `nosnippet` / `noimageindex` / `max-image-preview:large` / `max-image-preview:standard` / `max-image-preview:none`, default `["max-image-preview:large"]`; `nav`, aem-content, "Navigation Path", conditional; `footer`, aem-content, "Footer Path", conditional; `error-page`, aem-content, "404 Path", conditional; `hide-in-nav`, boolean, "Hide in Nav", default `false`; `hide-header`, boolean, "Hide Header", default `false`; `hide-footer`, boolean, "Hide Footer", default `false`; `hide-canvas`, boolean, "Hide Canvas", default `false`; `aep-dc-script`, textarea, "AEP DC SDK Script", conditional; `author-list`, text, "Author ID"; `publish-date`, date-time, "Publish Date"; `audio-file-path`, aem-content, "Audio File Path"; `reading-time`, text, "Reading Time"; `region`, select, "Region", options `global`, conditional; `country`, select, "Country", options `us`, conditional; `language`, select, "Language", options `en`, conditional; `card-priority`, number, "Card Priority"; `featured`, boolean, "Featured", default `false`; `feature-type`, select, "Feature Type", options `none` / `top` / `bottom`, default `"none"`, conditional; `featured-image`, aem-content, "Featured Image", conditional; `featured-priority`, number, "Featured Priority", conditional |
+| 8 | Default values | `robots` = `["max-image-preview:large"]`, `hide-in-nav` = `false`, `hide-header` = `false`, `hide-footer` = `false`, `hide-canvas` = `false`, `featured` = `false`, `feature-type` = `"none"` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | none (not insertable) |
 | 11 | Allowed children | none |
@@ -357,11 +357,11 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 17 | Accessibility requirements | Title and description become the page `<title>` and meta description. |
 | 18 | Crawlability | Page metadata becomes `<title>`, `description`, Open Graph and Twitter `<meta>` in the initial `<head>`. The canonical currently points to `*.aem.live` (G-14). |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels). |
+| 20 | Known limitations | Not a component: no definition, filter or decoration; never insertable (governance pageLevelModels). Read by Edge Delivery as standard tags: `robots`, `image` / `image-alt` (og:image, twitter:image), `tags` (article:tag); by code: `nav`, `footer`. The other TCS fields are stored as page metadata for later use. Separate OG / Twitter titles and descriptions are not possible from page properties. Region, Country and Language have one placeholder option each. Feature Type, Featured Image and Featured Priority show only when Featured is on; Navigation Path, Footer Path, 404 Path, AEP DC SDK Script, Region, Country and Language only when Page Type is Home. Hidden fields keep saved values, which still render. |
 | 21 | Example usage | In Universal Editor select the page (no component selected) and open the properties panel. |
-| 22 | Last verified revision | 6202365 2026-12-27 |
+| 22 | Last verified revision | 6202365 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | none |
-| 24 | Upstream Adobe dependencies | `models/_page.json` (last changed upstream in `39837e6`); TCS extensions: none |
+| 24 | Upstream Adobe dependencies | `models/_page.json` (last changed upstream in `39837e6`); TCS extensions: `tags`, `canonical-url`, `teaser-title`, `teaser-desc`, `teaser-image`, `image`, `image-alt`, `page-type`, `content-type`, `robots`, `nav`, `footer`, `error-page`, `hide-in-nav`, `hide-header`, `hide-footer`, `hide-canvas`, `aep-dc-script`, `author-list`, `publish-date`, `audio-file-path`, `reading-time`, `region`, `country`, `language`, `card-priority`, `featured`, `feature-type`, `featured-image`, `featured-priority` |
 | 25 | Lifecycle stage | eager: metadata in `<head>` read by `decorateTemplateAndTheme()`; lazy: header/footer read `nav` / `footer` |
 | 26 | Decorator dependencies | `decorateTemplateAndTheme`, `getMetadata` readers (`header` / `footer` `decorate`) |
 | 27 | Utility dependencies | none (no runtime JS) |
@@ -491,7 +491,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Renders nothing when the footer page is missing (R-01 resolved). The Footer on the footer page (decorated as a fragment, not in the page yet) is left as it is for the site footer to read; this also stops the footer loading itself. A footer page without a Footer block is shown as it is. Only same-site Conversation Canvas pages are loaded. The country selector of the Figma frames is not built (no fields yet). A section Footer loads after its section, so content below it moves (CLS). |
 | 21 | Example usage | Loaded automatically on every page by loadFooter() in scripts/scripts.js. On the footer page: Add > TCS Structure > Footer, set Footer Style, Conversation Canvas Page and Copyright Text, then Add > Footer Link / Footer Social Media. |
-| 22 | Last verified revision | e34435e 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 7aee9a3 2026-12-31 |
 | 23 | Related components | `fragment`, `header`, `conversation-canvas` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadFooter()` after every section has loaded (not awaited) → `loadBlock()` → `decorate()` |
