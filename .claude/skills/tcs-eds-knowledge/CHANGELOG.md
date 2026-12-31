@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Proxy Text is a standalone TCS block (working tree on `feature/5-blocks`, after `c5a5a64`)
+
+- `proxy-text.model.json` no longer references `models/_text.json`: it holds its own definition, model, fields and filter. The generated `component-*.json` files are unchanged. Proxy Button stays a proxy of Adobe's Button.
+- New manifest section `replacedByBlocks` records Adobe Text (fingerprint, definition ids, replacing block, reason, `keptModels`); the `text` proxy entry is removed.
+- `model-validator.js`: new `checkReplaced` (no Adobe reference, exactly the replacing block with its own model, valid schema, registration, generated files equal); `verify-baseline` and `compare` cover replaced components; governance accepts a replacing block for `ootbReplacements`.
+
 ## 2026-12-31: Proxy Text selected-text colour (working tree on `feature/5-blocks`)
 
 - Added a Universal Editor rich-text class picker labelled Text Colour, limited to the four TCS colour classes. A selected text range is styled with the chosen class and the styling persists in published HTML.

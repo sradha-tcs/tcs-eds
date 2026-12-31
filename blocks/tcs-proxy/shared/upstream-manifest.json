@@ -1,5 +1,5 @@
 {
-  "description": "Adobe OOTB baseline of every TCS proxy component. Change it only through the upgrade procedure in blocks/tcs-proxy/shared/README.md.",
+  "description": "Adobe OOTB baseline of every TCS proxy component (components) and of every Adobe component replaced by a standalone TCS block (replacedByBlocks). Change it only through the upgrade procedure in blocks/tcs-proxy/shared/README.md.",
   "upstream": {
     "repository": "https://github.com/adobe-rnd/aem-boilerplate-xwalk",
     "ref": "941e2bcbf088bb3c282453eb352ef95ec47d39df",
@@ -109,58 +109,6 @@
       "runtimeFiles": [],
       "rendering": "AEM renders a <picture> with imageAlt as alt; Edge Delivery serves the optimized renditions. No project decoration."
     },
-    "text": {
-      "role": "Adobe Text (core/franklin/components/text/v1/text) proxy. Authors insert Proxy Text, an approved EDS block (definitionBlocks) with a rich-text field; existing default-content texts keep rendering.",
-      "upstreamFile": "models/_text.json",
-      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
-      "sha256": "e78f616e857ade777386c0ee1a90d8409459570cf91f8b88f790b81e1cb69d9a",
-      "proxyModel": "blocks/tcs-proxy/proxy-text/proxy-text.model.json",
-      "registers": [
-        "models",
-        "definitions",
-        "filters"
-      ],
-      "modelIds": [
-        "proxy-text"
-      ],
-      "definitionIds": [
-        "text"
-      ],
-      "definitionMap": {
-        "text": "proxy-text"
-      },
-      "definitionTitles": {
-        "proxy-text": "Proxy Text"
-      },
-      "tcsExtensions": [
-        "contentTab",
-        "text",
-        "styleTab",
-        "textAnimation",
-        "maxTextContentWidth",
-        "textStyle",
-        "textColor",
-        "textAlignment"
-      ],
-      "runtimeFiles": [
-        "proxy-text.js",
-        "proxy-text.css",
-        "proxy-text-config.js"
-      ],
-      "definitionBlocks": {
-        "proxy-text": {
-          "reason": "Adobe's text resource renders only rich text; the spreadsheet's Text Animation, Maximum width and Additional properties need block behavior.",
-          "resourceType": "core/franklin/components/block/v1/block",
-          "template": {
-            "name": "Proxy Text",
-            "model": "proxy-text",
-            "filter": "proxy-text",
-            "key-value": true
-          }
-        }
-      },
-      "rendering": "Proxy Text: AEM renders block div.proxy-text (options as block classes) with the rich text in one cell; proxy-text.js adds the word animation; filter proxy-text sets the rich-text toolbar. Existing default-content texts: AEM renders the stored rich text with data-richtext-model=\"text\"."
-    },
     "title": {
       "role": "Default content component (AEM core/franklin/components/title/v1/title). Not an EDS block.",
       "upstreamFile": "models/_title.json",
@@ -264,6 +212,22 @@
         "section-config.js"
       ],
       "rendering": "Adobe decorateSections(), then decorateProxySections() from proxy-section.js."
+    }
+  },
+  "replacedByBlocks": {
+    "text": {
+      "role": "Adobe Text (core/franklin/components/text/v1/text): not offered to authors. Authors insert Proxy Text, a standalone TCS block in the TCS Proxy group that does not reference Adobe's file.",
+      "upstreamFile": "models/_text.json",
+      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
+      "sha256": "e78f616e857ade777386c0ee1a90d8409459570cf91f8b88f790b81e1cb69d9a",
+      "definitionIds": [
+        "text"
+      ],
+      "replacedBy": "proxy-text",
+      "blockModel": "blocks/tcs-proxy/proxy-text/proxy-text.model.json",
+      "reason": "Adobe's text resource renders only rich text; the spreadsheet's Text Animation, Maximum width, Text Style, Text Colour, Alignment and Additional properties need a block of its own (2026-12-31).",
+      "keptModels": [],
+      "rendering": "Proxy Text: AEM renders a key-value block div.proxy-text (options as block classes) with the rich text in one cell; proxy-text.js applies the settings and the word animation; filter proxy-text sets the rich-text toolbar. Existing default-content texts: AEM renders the stored rich text with data-richtext-model=\"text\"."
     }
   }
 }
