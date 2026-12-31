@@ -7,8 +7,9 @@
  *
  * Mobile and tablet: the image is full width at a fixed height (imageHeight) and
  * the quote card overlaps its bottom (overlap), inset by quoteLeft/quoteInset.
- * Image Position (Mobile) Bottom mirrors it: the card first, overlapping the
- * image's top. quote.js puts the DOM in that order, so it is the reading order.
+ * Image Position (Mobile) Bottom: the card first, slightly overlapping the
+ * image's top (24). quote.js puts the DOM in that order, so it is the reading
+ * order.
  * Desktop: the image (702 of 1280) and the card (782 of 1280) overlap by 204;
  * the card sits cardBottomClearance above the image bottom.
  *
@@ -175,8 +176,14 @@
   grid-row: 2 / 4;
 }
 
-/* Image Position (Mobile) Bottom: the card, then the image under its bottom */
+/*
+ * Image Position (Mobile) Bottom: the card, then the image under it. Figma has
+ * no Image-Bottom specimen; the card's bottom edge only slightly overlaps the
+ * image's top (Space/600, 24px, mobile and tablet) instead of the full overlap.
+ */
 .quote.quote-has-image.quote-image-mobile-bottom {
+  --quote-overlap: var(--space-600); /* slight overlap 24 */
+
   grid-template-rows:
     auto
     var(--quote-overlap)

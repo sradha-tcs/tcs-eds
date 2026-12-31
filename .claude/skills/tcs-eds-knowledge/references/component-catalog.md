@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 32436ae 2026-12-31 |
+| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 32436ae 2026-12-31 (+ uncommitted changes) |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -211,7 +211,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-content/quote/`; model file `blocks/tcs-content/quote/_quote.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | A quote card (optional rich-text quote with Figma SVG quotation marks that the Display Quotes toggle shows or hides, author name and designation) overlapping an optional image: Figma "Text & Image Overlap" (7813:14136). Desktop: image left or right, card overlapping it; tablet and mobile: card over the image's bottom (or top, Image Position (Mobile) Bottom). BG Color White, Grey or Dark on the card only. Resource: Madhumita. |
+| 6 | Business purpose | A quote card (optional rich-text quote with Figma SVG quotation marks that the Display Quotes toggle shows or hides, author name and designation) overlapping an optional image: Figma "Text & Image Overlap" (7813:14136). Desktop: image left or right, card overlapping it; tablet and mobile: card over the image's bottom (Image Position (Mobile) Top) or the card first, slightly overlapping the image's top by 24px (Bottom). BG Color White, Grey or Dark on the card only. Resource: Madhumita. |
 | 7 | Authoring properties | model `quote` (tabs: Content, Additional properties): `quote`, richtext, "Quote"; `displayQuotes`, boolean, "Display Quotes", default `true`; `authorName`, text, "Quote Author Name"; `authorDesignation`, text, "Quote Author Designation"; `image`, reference, "Image"; `imageAlt`, text, "Image Alt Text"; `imagePosition`, select, "Image Position (Desktop)", options `right` / `left`, default `"right"`; `imagePositionMobile`, select, "Image Position (Mobile)", options `top` / `bottom`, default `"top"`; `bgColor`, select, "BG Color", options `bg-white` / `bg-grey` / `bg-dark`, default `"bg-white"`; `motionSpeed`, select, "Motion Speed", options `(empty)` / `motion-fast` / `motion-slow`, default `""`, conditional; `animationTrigger`, select, "Animation Trigger", options `(empty)` / `motion-on-load`, default `""`, conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `displayQuotes` = `true`, `imagePosition` = `"right"`, `imagePositionMobile` = `"top"`, `bgColor` = `"bg-white"`, `motionSpeed` = `""`, `animationTrigger` = `""` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
@@ -227,7 +227,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma's mobile image is edge to edge; here it keeps the section margin. Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
 | 21 | Example usage | Add > Quote in a section or a Columns Container; fill Quote, author and image in the Content tab; switch Display Quotes off to hide the quotation marks. |
-| 22 | Last verified revision | 32436ae 2026-12-31 |
+| 22 | Last verified revision | 32436ae 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; shared block animation, optionally on page load |

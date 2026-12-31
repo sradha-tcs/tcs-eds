@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Quote Image-Bottom slight overlap (verified on branch `feature/quote` at `e7c8f01`, not committed)
+
+- **`quote`** with Image Position (Mobile) Bottom: on mobile and tablet the card comes first
+  and its bottom edge overlaps the image's top by only Space/600 (24px) instead of the full
+  Figma overlap (204 / 180). Figma has no Image-Bottom specimen; 24px chosen by the
+  resource. Image heights (390 / 440), card widths and padding, Image Position (Mobile)
+  Top and desktop are unchanged. CSS only (`quote.css`).
+
 ## 2026-12-31: Quote SVG quotation marks (verified on branch `feature/quote` at `5b37581`, not committed)
 
 - **`quote`** draws its quotation marks with the SVG icons `icons/quote-open.svg` and
