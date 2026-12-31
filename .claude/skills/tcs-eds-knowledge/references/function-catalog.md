@@ -2772,7 +2772,7 @@ Footer block: loads the footer fragment. Adobe boilerplate with the TCS footer p
 
 ## `blocks/tcs-structure/header/header-config.js`
 
-Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: 706b6ca 2026-12-31 (+ uncommitted changes).
+Pure configuration of the Header logo bar: normalises the authored key-value properties (logos alt/link, Display, Style, Sticky per breakpoint, Menu) against allowed values and returns the block classes. No DOM. Unit-tested. Last commit: 864a8fd 2026-12-31.
 
 ### text (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-text"></a>
 
@@ -2797,7 +2797,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header-config.js:40`: `return text(name).toLowerCase().replace(/[^a-z0-9]/g, '');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### keyOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-keyof"></a>
 
@@ -2822,7 +2822,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:146`: `if (name && value) rows[keyOf(name.textContent)] = value;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### isBrandBar (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isbrandbar"></a>
 
@@ -2847,7 +2847,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:296`: `if (isBrandBar(ownRows)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### safeHref (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-safehref"></a>
 
@@ -2872,7 +2872,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header-config.js:180`: `tcsLogoLink: safeHref(raw.tcslogolink),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### isNavPage (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isnavpage"></a>
 
@@ -2897,7 +2897,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:312`: `if (!inSection && isNavPage(window.location.pathname, navPath)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### relativeLuminance (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-relativeluminance"></a>
 
@@ -2922,7 +2922,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header-config.js:139`: `sum += relativeLuminance([data[i], data[i + 1], data[i + 2]]);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### isDarkLuminance (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-isdarkluminance"></a>
 
@@ -2947,7 +2947,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:192`: `if (color && color.alpha >= 0.5) return isDarkLuminance(relativeLuminance(color.rgb)) ? 'dark' : 'light';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### parseColor (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-parsecolor"></a>
 
@@ -2972,7 +2972,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:191`: `const color = parseColor(getComputedStyle(surface).backgroundColor);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### averageLuminance (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-averageluminance"></a>
 
@@ -2997,7 +2997,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:222`: `const luminance = averageLuminance(data);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### cssUrlOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-cssurlof"></a>
 
@@ -3022,7 +3022,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:209`: `const src = img?.currentSrc || img?.src || cssUrlOf(layer?.style.getPropertyValue('--section-background-image'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### menuDepthOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-menudepthof"></a>
 
@@ -3047,7 +3047,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header-config.js:189`: `menu: { rootPath: safeHref(raw.menurootpath), depth: menuDepthOf(raw.menudepth) },` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### normalizeHeaderConfig (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-normalizeheaderconfig"></a>
 
@@ -3072,7 +3072,7 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:246`: `const config = normalizeHeaderConfig(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### classesOf (header-config.js) <a id="blocks-tcs-structure-header-header-config-js-classesof"></a>
 
@@ -3097,11 +3097,11 @@ Pure configuration of the Header logo bar: normalises the authored key-value pro
 | 17 | Existing tests | `test/blocks/tcs-structure/header/header-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:273`: `block.classList.add(...classesOf(config, { siteHeader }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ## `blocks/tcs-structure/header/header.js`
 
-Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`). Last commit: 706b6ca 2026-12-31 (+ uncommitted changes).
+Header block: renders the logo bar from Header settings (own or on the nav page), else loads the nav fragment and adds the menu behaviour. Adobe boilerplate with TCS changes (nav path, rem media query, `button-wrapper` fix, logo bar). The nav part predates the coding standards (`CORE-14`). Last commit: 864a8fd 2026-12-31.
 
 ### closeOnEscape (header.js) <a id="blocks-tcs-structure-header-header-js-closeonescape"></a>
 
@@ -3126,7 +3126,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:128`: `window.addEventListener('keydown', closeOnEscape);` |
 | 19 | Known limitations | Acts on the nav that contains the focus, else `#nav`; does nothing if neither exists. |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### closeOnFocusLost (header.js) <a id="blocks-tcs-structure-header-header-js-closeonfocuslost"></a>
 
@@ -3151,7 +3151,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:130`: `nav.addEventListener('focusout', closeOnFocusLost);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### openOnKeydown (header.js) <a id="blocks-tcs-structure-header-header-js-openonkeydown"></a>
 
@@ -3176,7 +3176,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:76`: `document.activeElement.addEventListener('keydown', openOnKeydown);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### focusNavSection (header.js) <a id="blocks-tcs-structure-header-header-js-focusnavsection"></a>
 
@@ -3201,7 +3201,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:114`: `drop.addEventListener('focus', focusNavSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### toggleAllNavSections (header.js) <a id="blocks-tcs-structure-header-header-js-toggleallnavsections"></a>
 
@@ -3226,7 +3226,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:38`: `toggleAllNavSections(navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### toggleMenu (header.js) <a id="blocks-tcs-structure-header-header-js-togglemenu"></a>
 
@@ -3251,7 +3251,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:42`: `toggleMenu(nav, navSections);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### rowsOf (header.js) <a id="blocks-tcs-structure-header-header-js-rowsof"></a>
 
@@ -3276,7 +3276,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:295`: `const ownRows = rowsOf(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### logoOf (header.js) <a id="blocks-tcs-structure-header-header-js-logoof"></a>
 
@@ -3301,7 +3301,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:251`: `logoOf(rows.tcslogo, { alt: config.tcsLogoAlt, href: config.tcsLogoLink, name: 'tcs' }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### surfaceOf (header.js) <a id="blocks-tcs-structure-header-header-js-surfaceof"></a>
 
@@ -3326,7 +3326,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:269`: `const surface = surfaceOf(block, siteHeader, config.display);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### themeOf (header.js) <a id="blocks-tcs-structure-header-header-js-themeof"></a>
 
@@ -3351,7 +3351,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:270`: `setBarTheme(bar, themeOf(surface));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### imageThemeOf (header.js) <a id="blocks-tcs-structure-header-header-js-imagethemeof"></a>
 
@@ -3376,7 +3376,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:277`: `imageThemeOf(surface).then((theme) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### setBarTheme (header.js) <a id="blocks-tcs-structure-header-header-js-setbartheme"></a>
 
@@ -3401,7 +3401,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:270`: `setBarTheme(bar, themeOf(surface));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### renderBrandBar (header.js) <a id="blocks-tcs-structure-header-header-js-renderbrandbar"></a>
 
@@ -3426,7 +3426,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-structure/header/header.js:297`: `renderBrandBar(block, ownRows, !inSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ### decorate (header.js) <a id="blocks-tcs-structure-header-header-js-decorate"></a>
 
@@ -3451,7 +3451,7 @@ Header block: renders the logo bar from Header settings (own or on the nav page)
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadHeader() |
 | 19 | Known limitations | Not idempotent on the same element: a second call adds another `matchMedia` listener bound to the removed nav (validation R3-4). Runs once in practice (`loadBlock()` status guard). A Header inside a fragment (nav page, Fragment block, modal) renders nothing. In the editor a re-rendered section Header takes the next number. |
-| 20 | Last verified revision | 706b6ca 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 864a8fd 2026-12-31 |
 
 ## Build-time (Node only, not served)
 
@@ -3474,15 +3474,15 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `extractFunction` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:309` | no | Source text of a named function (used to compare `decorateSections` between `aem.js` versions). | compare |
 | `compare` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:316` | no | `compare` command: compares the Proxy Section with a newer Adobe section model (`npm run compare:section-model`). | module top level |
 | `verifyBaseline` | `blocks/tcs-proxy/proxy-section/tools/section-model-check.mjs:376` | no | `verify-baseline` command: checks the recorded Adobe baseline files against GitHub. | module top level |
-| `CompositionError` (class) | `blocks/tcs-proxy/shared/model-composer.js:45` | yes | Error thrown when a proxy reference can't be composed; prefixes the file name. | parseRef, findByPointer, createReader, composeProxy, `blocks/tcs-proxy/shared/model-validator.js` |
-| `isObject` | `blocks/tcs-proxy/shared/model-composer.js:52` | no | True for a plain object (not null, not an array). | isPureRef, findByPointer, composeProxy |
-| `isPureRef` | `blocks/tcs-proxy/shared/model-composer.js:53` | no | True for an object whose only key is the reference key `...`. | composeProxy |
-| `hasGlob` | `blocks/tcs-proxy/shared/model-composer.js:54` | no | True when a path contains glob characters. | composeProxy |
-| `clone` | `blocks/tcs-proxy/shared/model-composer.js:56` | yes | Deep copy of JSON data (JSON round trip). | createReader, `blocks/tcs-proxy/shared/model-validator.js` |
-| `parseRef` | `blocks/tcs-proxy/shared/model-composer.js:59` | yes | Splits "file#/pointer" (pointer defaults to the whole document). | composeProxy |
-| `findByPointer` | `blocks/tcs-proxy/shared/model-composer.js:69` | yes | Resolves a JSON pointer with merge-json-cli semantics: an array segment matches the item whose `id` or `name` equals the segment (numeric indexes are not sup… | composeProxy |
-| `createReader` | `blocks/tcs-proxy/shared/model-composer.js:84` | yes | Creates a JSON reader. `overrides` maps absolute file paths to parsed documents, which lets callers compose against a newer Adobe model without touching the … | composeProxy, `blocks/tcs-proxy/shared/model-validator.js` |
-| `composeProxy` | `blocks/tcs-proxy/shared/model-composer.js:118` | yes | Composes one proxy model file. | `blocks/tcs-proxy/shared/model-validator.js` |
+| `CompositionError` (class) | `blocks/tcs-proxy/shared/model-composer.js:60` | yes | Error thrown when a proxy reference can't be composed; prefixes the file name. | parseRef, findByPointer, createReader, composeProxy, module top level, `blocks/tcs-proxy/shared/model-validator.js` |
+| `isObject` | `blocks/tcs-proxy/shared/model-composer.js:67` | no | True for a plain object (not null, not an array). | isPureRef, findByPointer, composeProxy, module top level |
+| `isPureRef` | `blocks/tcs-proxy/shared/model-composer.js:68` | no | True for an object whose only key is the reference key `...`. | module top level |
+| `hasGlob` | `blocks/tcs-proxy/shared/model-composer.js:69` | no | True when a path contains glob characters. | composeProxy |
+| `clone` | `blocks/tcs-proxy/shared/model-composer.js:71` | yes | Deep copy of JSON data (JSON round trip). | createReader, `blocks/tcs-proxy/shared/model-validator.js` |
+| `parseRef` | `blocks/tcs-proxy/shared/model-composer.js:74` | yes | Splits "file#/pointer" (pointer defaults to the whole document). | composeProxy |
+| `findByPointer` | `blocks/tcs-proxy/shared/model-composer.js:84` | yes | Resolves a JSON pointer with merge-json-cli semantics: an array segment matches the item whose `id` or `name` equals the segment (numeric indexes are not sup… | composeProxy |
+| `createReader` | `blocks/tcs-proxy/shared/model-composer.js:99` | yes | Creates a JSON reader. `overrides` maps absolute file paths to parsed documents, which lets callers compose against a newer Adobe model without touching the … | composeProxy, `blocks/tcs-proxy/shared/model-validator.js` |
+| `composeProxy` | `blocks/tcs-proxy/shared/model-composer.js:134` | yes | Composes one proxy model file. | `blocks/tcs-proxy/shared/model-validator.js` |
 | `rel` | `blocks/tcs-proxy/shared/model-validator.js:39` | no | Repository-relative path with forward slashes. | checkGovernance, validate, assertSafeOutput |
 | `abs` | `blocks/tcs-proxy/shared/model-validator.js:40` | no | Absolute path of a repository-relative path. | rel, checkComponent, checkGovernance, validate, verifyBaseline, compare |
 | `same` | `blocks/tcs-proxy/shared/model-validator.js:41` | no | JSON equality. Duplicated in `section-model-check.mjs` (known duplication, `utilities.md` section 5). | checkComponent, checkGovernance, validate, diffAdobeDocs, upstreamInventory, module top level |
@@ -3498,27 +3498,27 @@ excludes `blocks/tcs-proxy/shared/*` and `blocks/tcs-proxy/proxy-section/tools/*
 | `listFiles` | `blocks/tcs-proxy/shared/model-validator.js:198` | no | All files under a folder, recursively. | checkGovernance, validate |
 | `allDefinitions` | `blocks/tcs-proxy/shared/model-validator.js:205` | no | Every component definition of a definitions document (all groups). | checkGovernance, validate |
 | `checkComponent` | `blocks/tcs-proxy/shared/model-validator.js:211` | yes | Composes one component's proxy and compares it with the Adobe document. Shared by `validate` (local Adobe file) and `compare` (newer Adobe file). | validate, compare |
-| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:361` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
-| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:367` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
-| `validate` | `blocks/tcs-proxy/shared/model-validator.js:444` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
-| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:589` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
-| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:590` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:592` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
-| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:599` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
-| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:603` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
-| `byId` | `blocks/tcs-proxy/shared/model-validator.js:626` | no | Map of items by `id`. | diffAdobeDocs |
-| `byName` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | Map of items by `name`. | diffAdobeDocs |
-| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:631` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
-| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:643` | yes | Differences between two Adobe documents of one component. | compare |
-| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:720` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
-| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:734` | no | Parses `--key value` command-line options. | main |
-| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
-| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:756` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
-| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:784` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
-| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:808` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
-| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:813` | no | Renders the upstream comparison as Markdown. | compare |
-| `compare` | `blocks/tcs-proxy/shared/model-validator.js:845` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
-| `main` | `blocks/tcs-proxy/shared/model-validator.js:896` | no | CLI entry: parses the command and runs it. | module top level |
+| `pageOf` | `blocks/tcs-proxy/shared/model-validator.js:385` | no | The `plugins.xwalk.page` object of a definition (or `{}`). | checkGovernance |
+| `checkGovernance` | `blocks/tcs-proxy/shared/model-validator.js:391` | yes | Component governance: only TCS components are insertable, only where the allowlist says. Works on the generated files, so it covers every block, not only the… | validate |
+| `validate` | `blocks/tcs-proxy/shared/model-validator.js:468` | no | `validate` command: proxy and governance checks (`npm run check:proxy-models`, also run by `build:json`). | main |
+| `rawUrl` | `blocks/tcs-proxy/shared/model-validator.js:613` | no | raw.githubusercontent.com URL of a file at a ref. Duplicated in `section-model-check.mjs`. | verifyBaseline, loadCandidate, upstreamInventory |
+| `apiUrl` | `blocks/tcs-proxy/shared/model-validator.js:614` | no | GitHub REST API URL for a repository path. | verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchText` | `blocks/tcs-proxy/shared/model-validator.js:616` | no | GET a URL as text; throws on a non-OK status (optionally `null` on 404). A simpler copy is in `section-model-check.mjs`. | fetchJson, verifyBaseline, loadCandidate, upstreamInventory |
+| `fetchJson` | `blocks/tcs-proxy/shared/model-validator.js:623` | no | GET a URL and parse it as JSON (via `fetchText`). | verifyBaseline, loadCandidate, upstreamInventory |
+| `verifyBaseline` | `blocks/tcs-proxy/shared/model-validator.js:627` | no | `verify-baseline` command: checks the manifest's Adobe fingerprints against the recorded upstream ref (`npm run verify:proxy-baseline`). | main |
+| `byId` | `blocks/tcs-proxy/shared/model-validator.js:650` | no | Map of items by `id`. | diffAdobeDocs |
+| `byName` | `blocks/tcs-proxy/shared/model-validator.js:651` | no | Map of items by `name`. | diffAdobeDocs |
+| `classifyFieldChange` | `blocks/tcs-proxy/shared/model-validator.js:655` | no | Classifies a changed field property as breaking or compatible. | diffAdobeDocs |
+| `diffAdobeDocs` | `blocks/tcs-proxy/shared/model-validator.js:667` | yes | Differences between two Adobe documents of one component. | compare |
+| `tcsConflicts` | `blocks/tcs-proxy/shared/model-validator.js:744` | no | Conflicts between a newer Adobe document and the TCS extensions of one component. | compare |
+| `parseArgs` | `blocks/tcs-proxy/shared/model-validator.js:758` | no | Parses `--key value` command-line options. | main |
+| `assertSafeOutput` | `blocks/tcs-proxy/shared/model-validator.js:768` | no | Refuses to write a compare report into code folders or to non-.md/.json files. | compare |
+| `loadCandidate` | `blocks/tcs-proxy/shared/model-validator.js:780` | no | Loads the newer Adobe model files to compare against (from `--dir` or GitHub). | compare |
+| `upstreamInventory` | `blocks/tcs-proxy/shared/model-validator.js:808` | no | New Adobe model files and registration changes between the baseline and a GitHub ref. | compare |
+| `validityLabel` | `blocks/tcs-proxy/shared/model-validator.js:832` | no | `yes` / `NO` / `n/a` label for a validation result. | renderMarkdown |
+| `renderMarkdown` | `blocks/tcs-proxy/shared/model-validator.js:837` | no | Renders the upstream comparison as Markdown. | compare |
+| `compare` | `blocks/tcs-proxy/shared/model-validator.js:869` | no | `compare` command: compares the proxies with a newer Adobe boilerplate ref (`npm run compare:proxy-models`). | main |
+| `main` | `blocks/tcs-proxy/shared/model-validator.js:920` | no | CLI entry: parses the command and runs it. | module top level |
 | `runReport` | `.github/scripts/lint-score.mjs:29` | no | Runs one package.json lint script with a JSON report file and returns the parsed report. | module top level |
 | `summarize` | `.github/scripts/lint-score.mjs:38` | no | Totals files, clean files, errors and warnings for one linter. | module top level |
 | `score` | `.github/scripts/lint-score.mjs:76` | no | Lint score: percentage of clean files, rounded down to one decimal (100 when no files). | module top level |
