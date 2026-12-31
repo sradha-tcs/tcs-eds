@@ -41,7 +41,11 @@
   cursor: pointer;
 }
 
+/* active: darker text plus a 2px line, so the state isn't shown by colour alone
+   (WCAG 1.4.1); the padding gives back the extra pixel, so the height stays the same */
 .panel-block .panel-block-tab[aria-selected='true'] {
+  padding-block-end: calc(var(--space-100) - var(--border-width-100));
+  border-block-end: var(--border-width-200) solid var(--color-text-primary);
   color: var(--color-text-primary);
 }
 
@@ -54,7 +58,22 @@
   margin-block-start: var(--space-600);
 }
 
-/* vertical: the tab list stacks above the content, and sits on its left from desktop */
+/* vertical: the tab list sits on the left of the content on every screen size (agreed
+   design). It is as wide as its labels, up to half the block (a third from desktop), so
+   the content keeps room even with large text; longer labels wrap */
+.panel-block.tabs.vertical {
+  display: grid;
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  gap: var(--space-600);
+  align-items: start;
+}
+
+@media (width >= 75rem) {
+  .panel-block.tabs.vertical {
+    grid-template-columns: fit-content(33%) minmax(0, 1fr);
+  }
+}
+
 .panel-block.tabs.vertical .panel-block-tablist {
   flex-direction: column;
   overflow-x: visible;
@@ -68,17 +87,8 @@
   overflow-wrap: anywhere;
 }
 
-@media (width >= 75rem) {
-  .panel-block.tabs.vertical {
-    display: grid;
-    grid-template-columns: fit-content(33%) minmax(0, 1fr);
-    gap: var(--space-600);
-    align-items: start;
-  }
-
-  .panel-block.tabs.vertical .panel-block-panels {
-    margin-block-start: 0;
-  }
+.panel-block.tabs.vertical .panel-block-panels {
+  margin-block-start: 0;
 }
 
 /* ------------------------------------------------------------- accordion */

@@ -20,6 +20,15 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   Title is empty, the item was skipped and its row (with the instrumentation) removed, so it
   was neither on the canvas nor in the content tree. In the editor (`isEditor()`) untitled
   items now show as "Untitled Panel Item"; published pages still skip them.
+- **Panel Item dialog:** the "Tab" heading was removed (`bdb8c3e`); tab fields store nothing.
+- **Active tab indicator:** a 2px line in `--color-text-primary` (`--border-width-200`, padding
+  reduced by 1px so the height stays the same) besides the darker text. Before, the state was
+  shown by colour only (2.5:1 light, 1.59:1 dark between active and inactive), a WCAG 1.4.1
+  risk. Verified: 19.56:1 light, 16.45:1 dark, visible in forced colours, no layout shift.
+- **Vertical tabs on every screen size:** the tab list is left of the content on mobile and
+  tablet too (before: stacked above, full width, below 75rem). Column `fit-content(50%)`,
+  `fit-content(33%)` from 75rem, so the content keeps room at 320px with 200% text
+  (1.4.4 / 1.4.10). Orientation field note updated to match.
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

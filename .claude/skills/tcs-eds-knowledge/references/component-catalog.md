@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 46141d5 2026-12-31 (+ uncommitted changes) |
+| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | bdb8c3e 2026-12-31 (+ uncommitted changes) |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -211,23 +211,23 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-content/panel-block/`; model file `blocks/tcs-content/panel-block/_panel-block.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Panel Items shown as tabs (horizontal, or vertical: tab list left of the content from 75rem) or as an accordion with one item open at a time. Each item has a Title, a panel ID (deep link `#id`) and an Active Panel toggle. |
+| 6 | Business purpose | Panel Items shown as tabs (horizontal, or vertical: tab list left of the content on every screen size) or as an accordion with one item open at a time. Each item has a Title, a panel ID (deep link `#id`) and an Active Panel toggle. |
 | 7 | Authoring properties | model `panel-block` (tabs: Content, Styles, Additional properties): `tabsAriaLabel`, text, "Label"; `panelVariant`, select, "Panel Type", options `tabs` / `accordian`, default `"tabs"`; `tabsOrientation`, select, "Orientation", options `horizontal` / `vertical`, default `"horizontal"`, conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `panelVariant` = `"tabs"`, `tabsOrientation` = `"horizontal"` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `panel-block`: `panel-item` |
 | 12 | JavaScript dependencies | `blocks/tcs-content/panel-block/panel-block.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/panel-block/panel-block-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/panel-block/panel-block.css`; global tokens: `--sticky-header-offset`, `--space-300`, `--space-100`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--color-text-primary`, `--focus-ring-width`, `--space-600`, `--space-400`, `--font-size-heading-5`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--icon-size-s`, `--color-icon-muted`, `--color-text-secondary` |
+| 13 | CSS dependencies | `blocks/tcs-content/panel-block/panel-block.css`; global tokens: `--sticky-header-offset`, `--space-300`, `--space-100`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--border-width-200`, `--color-text-primary`, `--focus-ring-width`, `--space-600`, `--space-400`, `--font-size-heading-5`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--icon-size-s`, `--color-icon-muted`, `--color-text-secondary` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(width >= 75rem)` |
-| 17 | Accessibility requirements | WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop) or native exclusive `<details name>` with a JS fallback. axe 0 violations, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2026-12-31; screen readers not tested. Active and inactive tab differ by colour only (2.5:1 light, 1.59:1 dark), agreed design. (JS sets: `role`, `aria-selected`, `aria-label`, `aria-orientation`, `aria-controls`, `aria-labelledby`) |
+| 17 | Accessibility requirements | WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop) or native exclusive `<details name>` with a JS fallback. The active tab has darker text and a 2px line in `--color-text-primary` (others 1px `--color-border-strong`), so the state is not shown by colour alone (1.4.1); also visible in forced colours. axe 0 violations, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2026-12-31; screen readers not tested. (JS sets: `role`, `aria-selected`, `aria-label`, `aria-orientation`, `aria-controls`, `aria-labelledby`) |
 | 18 | Crawlability | Titles are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Panels have no content yet: a Text field is deferred (block items can hold no components). An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The stored value of the accordion option is `accordian` (Excel spelling). |
 | 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title, optionally an ID (e.g. `overview`) and Active Panel; choose Panel Type and Orientation on the Styles tab. |
-| 22 | Last verified revision | 46141d5 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | bdb8c3e 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one `hashchange` listener per page |

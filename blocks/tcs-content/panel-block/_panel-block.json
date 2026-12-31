@@ -78,7 +78,7 @@
           "component": "select",
           "name": "tabsOrientation",
           "label": "Orientation",
-          "description": "Vertical: the tab list is on the left of the content on desktop, above it on mobile.",
+          "description": "Vertical: the tab list is on the left of the content, on every screen size.",
           "valueType": "string",
           "value": "horizontal",
           "options": [
