@@ -148,7 +148,7 @@
       }
     },
     "blocks/tcs-content/audio-clip/audio-clip-config.js": {
-      "summary": "Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select Audio file, playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested.",
+      "summary": "Pure configuration and formatting of the Audio Clip: skip seconds, style, playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested.",
       "defaults": {
         "owner": "TCS (new block, Figma TCS Design System V2)",
         "accessibility": "none (no visible output)",
@@ -983,12 +983,6 @@
       "sideEffects": "none (pure)",
       "returns": "number (10, 15, 20 or 30; 20 when missing)"
     },
-    "blocks/tcs-content/audio-clip/audio-clip-config.js#codeAudioFileOf": {
-      "stage": "Audio Clip `decorate()`",
-      "sideEffects": "none (pure)",
-      "returns": "string (file name in `./audio/`, or \"\")",
-      "limitations": "A new code-base audio is a `CODE_AUDIO_FILES` entry, a dialog option and a file in `audio/` (mind the 10 MB Code Sync limit)."
-    },
     "blocks/tcs-content/audio-clip/audio-clip-config.js#nextSpeed": {
       "stage": "Speed button click",
       "sideEffects": "none (pure)",
@@ -1017,8 +1011,8 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#readContent": {
       "stage": "Audio Clip `decorate()`",
-      "sideEffects": "none (reads the DOM; the audio link only from the first row, since the rich-text title may hold links)",
-      "returns": "Object (`link`, `authoredSrc`, `nameSource` (the rich-text cell), `name` (its plain text, paragraphs joined by a space), `picture`)"
+      "sideEffects": "none (reads the DOM by row: 1 the audio link (or path) and picture, 2 the title, 3 the description; the audio link only from the first cell, since the description may hold links; older 3-row content still reads)",
+      "returns": "Object (`link`, `authoredSrc`, `titleSource`, `title` (plain text), `descriptionSource` (the rich-text cell), `picture`)"
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#buildThumbnail": {
       "stage": "Audio Clip `decorate()`",
@@ -1039,7 +1033,7 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the track name (`div.audio-clip-name` holding the authored rich text, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
+      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the title and description (`div.audio-clip-heading`: `h2.audio-clip-title` and `div.audio-clip-description` holding the authored rich text, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     },
@@ -1051,6 +1045,11 @@
       "stage": "Audio Clip `decorate()`",
       "sideEffects": "none (pure)",
       "returns": "string (`audio-dark-mode` default, `audio-light-mode`)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip.js#textCell": {
+      "stage": "Audio Clip `readContent()`",
+      "sideEffects": "none",
+      "returns": "Element or null (the row's cell, the element with `data-aue-prop` in Universal Editor; null when the row is missing, empty or holds the picture)"
     }
   }
 }

@@ -1,8 +1,7 @@
 import { createOptimizedPicture } from '../../../scripts/aem.js';
-import { getBlockPath, isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
+import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  codeAudioFileOf, formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel, spokenTime,
-  styleOf,
+  formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel, spokenTime, styleOf,
 } from './audio-clip-config.js';
 
 /*
@@ -11,22 +10,25 @@ import {
  * total time) loads when the block nears the viewport, the audio itself when the visitor
  * presses Play, and nothing plays by itself.
  *
- * Content contract (Universal Editor model "audio-clip", one field per row):
- *   1. audioFilePath: the audio file from AEM Assets (a link, or its path as text)
- *   2. audioTrackName: the track name (rich text: paragraphs, links, bold/italic)
- *   3. audioThumbnail + audioThumbnailAlt: an optional picture
+ * Content contract (Universal Editor model "audio-clip"):
+ *   1. audio_filePath + audio_thumbnail (+ audio_thumbnailAlt), grouped in one
+ *      cell: the audio file from AEM Assets (a link, or its path as text) and
+ *      an optional picture
+ *   2. audioTrackName: the track title (text), shown as the Figma heading (<h2>)
+ *   3. audioDescription: the description (rich text: paragraphs, links, bold/italic)
+ * Older content (file, title, picture rows) still renders.
  * Block classes: audio-dark-mode (default, the Figma card) | audio-light-mode;
- * skip-10|15|20|30 (default 20); hide-download; hide-share; audio-1 (Select
- * Audio: a file stored with the code, replaces audioFilePath).
- * Layout: the track name above the card (in the section's text colour), then
- * the player card. The card gets theme-light, so the Figma action colours
- * (Action/Primary) hold inside a dark section too; its own colours are set in
- * audio-clip.css.
+ * skip-10|15|20|30 (default 20); hide-download; hide-share.
+ * Layout: the title and description above the card (Figma header-body-text
+ * lockup, in the section's text colours), then the player card. The card gets
+ * theme-light, so the Figma action colours (Action/Primary) hold inside a dark
+ * section too; its own colours are set in audio-clip.css.
  *
- * Crawlable: the track name is visible text, the thumbnail an <img> with its
- * alt, and the <audio> keeps a real link to the file as fallback content (also
- * shown in the error message). Share is a static icon: no behaviour until the
- * design is defined (decorative, not a control).
+ * Crawlable: the title is a heading, the description visible text, the
+ * thumbnail an <img> with its alt, and the <audio> keeps a real link to the
+ * file as fallback content (also shown in the error message). Share is a
+ * static icon: no behaviour until the design is defined (decorative, not a
+ * control).
  *
  * Runs once per element: a second call leaves the player unchanged.
  * TODO: localise the English labels when the site gets placeholders.
@@ -60,27 +62,33 @@ function iconButton(className, label) {
 }
 
 /**
- * The authored values, read from the rows (any may be missing).
+ * The cell of a text row (in Universal Editor, the element with the field's
+ * data-aue-prop), or null when the row is missing, empty or holds the picture.
+ * @param {Element} [row]
+ */
+function textCell(row) {
+  if (!row || row.querySelector('picture') || !row.textContent.trim()) return null;
+  return row.querySelector('[data-aue-prop]') || row.firstElementChild || row;
+}
+
+/**
+ * The authored values, read from the rows by position (any may be missing).
  * @param {Element} block
  */
 function readContent(block) {
   const rows = [...block.children];
-  // the audio link is in the first row only (the rich-text title may have links too)
+  // the audio link is in the first cell only (the description may have links too)
   const link = rows[0]?.querySelector('a[href]') || null;
   const pathText = rows[0]?.textContent.trim() || '';
   const path = /^(\/|https?:\/\/)\S+$/.test(pathText) ? pathText : '';
-  const picture = block.querySelector('picture');
-  const nameRow = rows.find((row) => row !== rows[0] && !row.querySelector('picture') && row.textContent.trim());
-  // the rich-text cell (in Universal Editor, the element with the field's data-aue-prop)
-  const nameSource = nameRow?.querySelector('[data-aue-prop]') || nameRow?.firstElementChild || nameRow;
-  const nameParts = nameSource?.children.length ? [...nameSource.children] : [nameSource];
+  const titleSource = textCell(rows[1]);
   return {
     link,
     authoredSrc: link?.href || path,
-    nameSource,
-    // plain text of the title (for the player's accessible name), one space between paragraphs
-    name: nameParts.map((part) => part?.textContent.trim() || '').filter(Boolean).join(' ').replace(/\s+/g, ' '),
-    picture,
+    titleSource,
+    title: titleSource?.textContent.trim().replace(/\s+/g, ' ') || '',
+    descriptionSource: textCell(rows[2]),
+    picture: block.querySelector('picture'),
   };
 }
 
@@ -309,12 +317,8 @@ function loadMetadataNearViewport(block, audio) {
 export default function decorate(block) {
   if (block.querySelector(':scope > .audio-clip-player')) return;
   const {
-    link, authoredSrc, nameSource, name, picture,
+    link, authoredSrc: src, titleSource, title, descriptionSource, picture,
   } = readContent(block);
-  const codeFile = codeAudioFileOf(block.classList);
-  const src = codeFile
-    ? `${window.hlx.codeBasePath}/blocks/${getBlockPath('audio-clip')}/audio/${codeFile}`
-    : authoredSrc;
 
   // the Style class (Dark Mode when missing)
   block.classList.add(styleOf(block.classList));
@@ -322,7 +326,7 @@ export default function decorate(block) {
   if (!src) {
     block.replaceChildren();
     if (isEditor()) {
-      block.append(el('p', 'audio-clip-empty', 'Audio Clip: choose an audio file, or an audio in Select Audio.'));
+      block.append(el('p', 'audio-clip-empty', 'Audio Clip: choose an audio file.'));
     }
     return;
   }
@@ -330,14 +334,20 @@ export default function decorate(block) {
   const skip = skipSecondsOf(block.classList);
   // the card; the light roles keep the Figma action colours in any section
   const player = el('div', 'audio-clip-player theme-light');
-  const label = name || 'Audio';
+  const label = title || 'Audio';
 
-  // the track name (rich text: the authored paragraphs, links and formatting), above the card
-  let title = null;
-  if (name) {
-    title = el('div', 'audio-clip-name');
-    title.append(...nameSource.childNodes);
-    moveInstrumentation(nameSource, title);
+  // the title (Figma heading) and description (rich text), above the card
+  const heading = el('div', 'audio-clip-heading');
+  if (title) {
+    const h2 = el('h2', 'audio-clip-title', title);
+    moveInstrumentation(titleSource, h2);
+    heading.append(h2);
+  }
+  if (descriptionSource) {
+    const description = el('div', 'audio-clip-description');
+    description.append(...descriptionSource.childNodes);
+    moveInstrumentation(descriptionSource, description);
+    heading.append(description);
   }
 
   // the small thumbnail, above the Play button (not in Figma: shown only when authored)
@@ -398,7 +408,7 @@ export default function decorate(block) {
   message.setAttribute('role', 'status');
 
   player.append(bar, controls, audio, message);
-  block.replaceChildren(...(title ? [title] : []), player);
+  block.replaceChildren(...(heading.childElementCount ? [heading] : []), player);
 
   /** Fills the message once; returns its download link. */
   const showError = () => {

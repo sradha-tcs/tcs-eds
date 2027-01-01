@@ -27,48 +27,38 @@
         },
         {
           "component": "aem-content",
-          "name": "audioFilePath",
+          "name": "audio_filePath",
           "label": "Audio file",
-          "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. Not used when an audio is chosen in Select Audio.",
+          "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published.",
           "valueType": "string",
           "validation": {
             "rootPath": "/content/dam"
-          }
+          },
+          "required": true
         },
         {
-          "component": "select",
-          "name": "classes_audioSelect",
-          "label": "Select Audio",
-          "description": "An audio file stored with the site code, for use while audio can't be added to AEM Assets. When chosen, it replaces the Audio file.",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "None (use the Audio file)",
-              "value": ""
-            },
-            {
-              "name": "Audio 1",
-              "value": "audio-1"
-            }
-          ]
+          "component": "text",
+          "name": "audioTrackName",
+          "label": "Audio Track Title",
+          "description": "The heading shown above the player.",
+          "valueType": "string"
         },
         {
           "component": "richtext",
-          "name": "audioTrackName",
-          "label": "Audio Track Title",
-          "valueType": "string",
-          "description": "The track name shown above the player. Bold, italic and links are kept."
+          "name": "audioDescription",
+          "label": "Description",
+          "description": "The text below the title. Bold, italic and links are kept.",
+          "valueType": "string"
         },
         {
           "component": "reference",
-          "name": "audioThumbnail",
+          "name": "audio_thumbnail",
           "label": "Audio Thumbnail",
           "multi": false
         },
         {
           "component": "text",
-          "name": "audioThumbnailAlt",
+          "name": "audio_thumbnailAlt",
           "label": "Audio Thumbnail alt text",
           "valueType": "string"
         },

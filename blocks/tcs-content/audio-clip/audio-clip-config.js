@@ -15,14 +15,6 @@ export const DEFAULT_SKIP_SECONDS = 20;
 export const STYLES = ['audio-dark-mode', 'audio-light-mode'];
 export const DEFAULT_STYLE = 'audio-dark-mode';
 
-/**
- * Select Audio: block class -> audio file stored with the code in ./audio/.
- * Used while audio can't be added to AEM Assets; it replaces the Audio file.
- */
-export const CODE_AUDIO_FILES = {
-  'audio-1': 'audio-1.mp3',
-};
-
 /** Playback speeds, in the order the Speed button cycles through them */
 export const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
@@ -46,16 +38,6 @@ export function skipSecondsOf(classes) {
  */
 export function styleOf(classes) {
   return [...classes].find((name) => STYLES.includes(name)) || DEFAULT_STYLE;
-}
-
-/**
- * The code-base audio file chosen in Select Audio, if any.
- * @param {Iterable<string>} classes The block classes
- * @returns {string} The file name in ./audio/, or '' when none is chosen
- */
-export function codeAudioFileOf(classes) {
-  const option = [...classes].find((name) => CODE_AUDIO_FILES[name]);
-  return option ? CODE_AUDIO_FILES[option] : '';
 }
 
 /**

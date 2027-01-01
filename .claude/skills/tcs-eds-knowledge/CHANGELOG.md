@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip title and description, Select Audio removed (verified on branch `feature/naveen` from `tcs-eds` `7178d93` + uncommitted changes)
+
+- **Title and description** above the card, as in the Figma header-body-text lockup
+  (8842:10768): `audioTrackName` is a `text` field again, shown as `<h2>` in the Heading 2
+  sizes (28 / 32 / 40px) in Medium, with no level dropdown (user choice); the new
+  `audioDescription` is `richtext`, Text/Secondary, 14/20, 16/24, 18/28. 12px between
+  them, 40px above the card.
+- **Select Audio removed**, with the bundled `audio/audio-1.mp3` (7.1 MB) and
+  `codeAudioFileOf`: audio comes from AEM Assets only, so Audio file is required again.
+- **Fields renamed for max-cells 4:** the file and thumbnail are grouped in one cell
+  (`audio_filePath`, `audio_thumbnail`, `audio_thumbnailAlt`, as in Embed). Audio Clips
+  authored before keep their values under the old names and must be re-authored.
+
 ## 2027-01-01: Audio Clip title is rich text (verified on branch `feature/naveen` from `tcs-eds` `69df19f` + uncommitted changes)
 
 - **`audioTrackName`** is a `richtext` field (was `text`). The block keeps the authored

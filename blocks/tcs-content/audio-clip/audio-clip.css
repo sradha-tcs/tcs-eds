@@ -5,8 +5,8 @@
  * white Speed box and white 1px waveform lines. Light Mode (no Figma frame) uses
  * the light roles. The block JS adds theme-light to the card, so the action
  * roles stay the Figma (light) values inside a dark section too.
- * Layout: the track name above the card (section text colour), then the card
- * (.audio-clip-player).
+ * Layout: the title and description above the card (.audio-clip-heading, in
+ * the section's text colours), then the card (.audio-clip-player).
  * Sizes are the Figma frames: mobile 8842:10957, tablet 9405:51243 and desktop
  * 8842:10769 (tablet = desktop, except the Speed text). Figma sizes between two
  * tokens are sums of tokens (88px Play = 80 + 8).
@@ -22,26 +22,41 @@
 }
 
 /*
- * track name above the card (not in the Figma card): rich text in the Heading 5
- * style; the authored paragraphs keep their tags, bold, italic and links
+ * Title and description above the card (Figma header-body-text-lockup
+ * 8842:10768): 12px apart, 40px above the card on every device.
+ * Title: the Heading 2 sizes (28 / 32 / 40px, 1.2 line height) in Medium, as
+ * in Figma. Description: Text/Secondary, regular, 14/20 mobile, 16/24 tablet,
+ * 18/28 desktop; the authored paragraphs keep their tags, bold, italic, links.
  */
-.audio-clip .audio-clip-name {
-  margin: 0 0 var(--space-400);
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-heading-5);
-  font-weight: var(--font-weight-heading-5);
-  line-height: var(--line-height-heading-5);
-  letter-spacing: var(--letter-spacing-heading-5);
+.audio-clip .audio-clip-heading {
+  display: grid;
+  gap: var(--space-300);
+  margin-block-end: var(--space-1000);
 }
 
-.audio-clip .audio-clip-name > * {
+.audio-clip .audio-clip-title {
   margin: 0;
-  font: inherit;
-  letter-spacing: inherit;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-2);
+  letter-spacing: var(--letter-spacing-heading-2);
 }
 
-.audio-clip .audio-clip-name > * + * {
-  margin-block-start: var(--space-200);
+.audio-clip .audio-clip-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-500);
+  letter-spacing: 0;
+}
+
+.audio-clip .audio-clip-description > * {
+  margin: 0;
+}
+
+.audio-clip .audio-clip-description > * + * {
+  margin-block-start: var(--space-300);
 }
 
 /* the card: 16px padding, 8px radius; time row, then 16px to the waveform */
@@ -361,8 +376,9 @@
     padding: var(--space-1000) var(--space-800) var(--space-1600);
   }
 
-  .audio-clip .audio-clip-name {
-    margin-block-end: var(--space-600);
+  .audio-clip .audio-clip-description {
+    font-size: var(--font-size-body-2);
+    line-height: var(--space-600);
   }
 
   .audio-clip .audio-clip-thumbnail {
@@ -424,6 +440,11 @@
   .audio-clip .audio-clip-speed {
     font-size: calc(var(--font-size-scale-5) + var(--border-width-200));
     line-height: var(--space-800);
+  }
+
+  .audio-clip .audio-clip-description {
+    font-size: var(--font-size-body-1);
+    line-height: calc(var(--space-600) + var(--space-100));
   }
 }
 
