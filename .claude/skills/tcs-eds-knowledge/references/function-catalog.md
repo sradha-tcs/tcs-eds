@@ -96,20 +96,21 @@ listed separately; their parent's entry names them where it matters.
 | [initialIndex](#blocks-tcs-content-panel-block-panel-block-config-js-initialindex) | `blocks/tcs-content/panel-block/panel-block-config.js:78` | yes | no | lazy: called by `panel-block.js` `decorate()` and its listeners | TCS (new block, 2026-12-31) |
 | [nextTabIndex](#blocks-tcs-content-panel-block-panel-block-config-js-nexttabindex) | `blocks/tcs-content/panel-block/panel-block-config.js:95` | yes | no | lazy: called by `panel-block.js` `decorate()` and its listeners | TCS (new block, 2026-12-31) |
 | [labelFrom](#blocks-tcs-content-panel-block-panel-block-js-labelfrom) | `blocks/tcs-content/panel-block/panel-block.js:51` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
-| [descriptionFrom](#blocks-tcs-content-panel-block-panel-block-js-descriptionfrom) | `blocks/tcs-content/panel-block/panel-block.js:69` | no | no | lazy: inside `buildTabs()` / `buildAccordion()` | TCS (new block, 2026-12-31) |
-| [readBlock](#blocks-tcs-content-panel-block-panel-block-js-readblock) | `blocks/tcs-content/panel-block/panel-block.js:86` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
-| [setPanelVisible](#blocks-tcs-content-panel-block-panel-block-js-setpanelvisible) | `blocks/tcs-content/panel-block/panel-block.js:129` | no | no | lazy: decorate and tab selection | TCS (new block, 2026-12-31) |
-| [selectTab](#blocks-tcs-content-panel-block-panel-block-js-selecttab) | `blocks/tcs-content/panel-block/panel-block.js:147` | no | no | on click, arrow/Home/End keys, `beforematch` (Find in page) and `hashchange` | TCS (new block, 2026-12-31) |
-| [bindTabEvents](#blocks-tcs-content-panel-block-panel-block-js-bindtabevents) | `blocks/tcs-content/panel-block/panel-block.js:167` | no | no | lazy: inside `buildTabs()` | TCS (new block, 2026-12-31) |
-| [buildTabs](#blocks-tcs-content-panel-block-panel-block-js-buildtabs) | `blocks/tcs-content/panel-block/panel-block.js:195` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
-| [buildAccordion](#blocks-tcs-content-panel-block-panel-block-js-buildaccordion) | `blocks/tcs-content/panel-block/panel-block.js:241` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
-| [showItem](#blocks-tcs-content-panel-block-panel-block-js-showitem) | `blocks/tcs-content/panel-block/panel-block.js:277` | no | no | on `hashchange` and Universal Editor selection | TCS (new block, 2026-12-31) |
-| [showFromHash](#blocks-tcs-content-panel-block-panel-block-js-showfromhash) | `blocks/tcs-content/panel-block/panel-block.js:294` | no | no | on `hashchange` | TCS (new block, 2026-12-31) |
-| [showSelected](#blocks-tcs-content-panel-block-panel-block-js-showselected) | `blocks/tcs-content/panel-block/panel-block.js:310` | no | no | Universal Editor only: `aue:ui-select` (capture listener on `document`) | TCS (new block, 2026-12-31) |
-| [shownBefore](#blocks-tcs-content-panel-block-panel-block-js-shownbefore) | `blocks/tcs-content/panel-block/panel-block.js:324` | no | no | Universal Editor only: inside `decorate()` during an editor update | TCS (new block, 2026-12-31) |
-| [listenOnce](#blocks-tcs-content-panel-block-panel-block-js-listenonce) | `blocks/tcs-content/panel-block/panel-block.js:337` | no | no | lazy: end of `decorate()` | TCS (new block, 2026-12-31) |
-| [emptyHint](#blocks-tcs-content-panel-block-panel-block-js-emptyhint) | `blocks/tcs-content/panel-block/panel-block.js:353` | no | no | lazy: inside `decorate()` when there are no items | TCS (new block, 2026-12-31) |
-| [decorate](#blocks-tcs-content-panel-block-panel-block-js-decorate) | `blocks/tcs-content/panel-block/panel-block.js:364` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (new block, 2026-12-31) |
+| [editorTitleFrom](#blocks-tcs-content-panel-block-panel-block-js-editortitlefrom) | `blocks/tcs-content/panel-block/panel-block.js:71` | no | no | Universal Editor only: inside `buildTabs()` | TCS (new block, 2026-12-31) |
+| [descriptionFrom](#blocks-tcs-content-panel-block-panel-block-js-descriptionfrom) | `blocks/tcs-content/panel-block/panel-block.js:84` | no | no | lazy: inside `buildTabs()` / `buildAccordion()` | TCS (new block, 2026-12-31) |
+| [readBlock](#blocks-tcs-content-panel-block-panel-block-js-readblock) | `blocks/tcs-content/panel-block/panel-block.js:101` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
+| [setPanelVisible](#blocks-tcs-content-panel-block-panel-block-js-setpanelvisible) | `blocks/tcs-content/panel-block/panel-block.js:144` | no | no | lazy: decorate and tab selection | TCS (new block, 2026-12-31) |
+| [selectTab](#blocks-tcs-content-panel-block-panel-block-js-selecttab) | `blocks/tcs-content/panel-block/panel-block.js:162` | no | no | on click, arrow/Home/End keys, `beforematch` (Find in page) and `hashchange` | TCS (new block, 2026-12-31) |
+| [bindTabEvents](#blocks-tcs-content-panel-block-panel-block-js-bindtabevents) | `blocks/tcs-content/panel-block/panel-block.js:182` | no | no | lazy: inside `buildTabs()` | TCS (new block, 2026-12-31) |
+| [buildTabs](#blocks-tcs-content-panel-block-panel-block-js-buildtabs) | `blocks/tcs-content/panel-block/panel-block.js:210` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
+| [buildAccordion](#blocks-tcs-content-panel-block-panel-block-js-buildaccordion) | `blocks/tcs-content/panel-block/panel-block.js:257` | no | no | lazy: inside `decorate()` | TCS (new block, 2026-12-31) |
+| [showItem](#blocks-tcs-content-panel-block-panel-block-js-showitem) | `blocks/tcs-content/panel-block/panel-block.js:293` | no | no | on `hashchange` and Universal Editor selection | TCS (new block, 2026-12-31) |
+| [showFromHash](#blocks-tcs-content-panel-block-panel-block-js-showfromhash) | `blocks/tcs-content/panel-block/panel-block.js:310` | no | no | on `hashchange` | TCS (new block, 2026-12-31) |
+| [showSelected](#blocks-tcs-content-panel-block-panel-block-js-showselected) | `blocks/tcs-content/panel-block/panel-block.js:326` | no | no | Universal Editor only: `aue:ui-select` (capture listener on `document`) | TCS (new block, 2026-12-31) |
+| [shownBefore](#blocks-tcs-content-panel-block-panel-block-js-shownbefore) | `blocks/tcs-content/panel-block/panel-block.js:340` | no | no | Universal Editor only: inside `decorate()` during an editor update | TCS (new block, 2026-12-31) |
+| [listenOnce](#blocks-tcs-content-panel-block-panel-block-js-listenonce) | `blocks/tcs-content/panel-block/panel-block.js:353` | no | no | lazy: end of `decorate()` | TCS (new block, 2026-12-31) |
+| [emptyHint](#blocks-tcs-content-panel-block-panel-block-js-emptyhint) | `blocks/tcs-content/panel-block/panel-block.js:369` | no | no | lazy: inside `decorate()` when there are no items | TCS (new block, 2026-12-31) |
+| [decorate](#blocks-tcs-content-panel-block-panel-block-js-decorate) | `blocks/tcs-content/panel-block/panel-block.js:380` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (new block, 2026-12-31) |
 | [preset](#blocks-tcs-content-separator-separator-config-js-preset) | `blocks/tcs-content/separator/separator-config.js:38` | no | no | module load (`VARIANT_PRESETS`) | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
 | [text](#blocks-tcs-content-separator-separator-config-js-text) | `blocks/tcs-content/separator/separator-config.js:56` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
 | [key](#blocks-tcs-content-separator-separator-config-js-key) | `blocks/tcs-content/separator/separator-config.js:57` | no | no | Separator `decorate()` via `normalizeConfig()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (analytics removed, classes prefixed) |
@@ -2075,7 +2076,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:88`: `const config = resolveConfig(rows` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:103`: `const config = resolveConfig(rows` |
 | 19 | Known limitations | With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; the earlier value `accordian` is read as `accordion` (Map lookup, so names like `constructor` are not matched). |
 | 20 | Last verified revision | c409b58 2027-01-01 |
 
@@ -2100,7 +2101,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:115`: `row, titleCell, descriptionCell, id, active: isActive(activeCell?.textContent),` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:130`: `row, titleCell, descriptionCell, id, active: isActive(activeCell?.textContent),` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | c409b58 2027-01-01 |
 
@@ -2125,7 +2126,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:111`: `const id = uniqueId(toClassName(titleCell.textContent) || 'panel', isTaken);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:126`: `const id = uniqueId(toClassName(titleCell.textContent) || 'panel', isTaken);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | c409b58 2027-01-01 |
 
@@ -2150,7 +2151,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:377`: `const index = keptIndex >= 0 ? keptIndex : initialIndex(items, window.location.hash.slice(1));` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:393`: `const index = keptIndex >= 0 ? keptIndex : initialIndex(items, window.location.hash.slice(1));` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | c409b58 2027-01-01 |
 
@@ -2181,7 +2182,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 
 ## `blocks/tcs-content/panel-block/panel-block.js`
 
-Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-01.
+Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-01 (+ uncommitted changes).
 
 ### labelFrom (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-labelfrom"></a>
 
@@ -2197,23 +2198,48 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 8 | Return value | {HTMLSpanElement} |
 | 9 | Side effects | with `instrumented` (default): moves the title cell's and its paragraph's instrumentation to the new label; tabs pass false |
 | 10 | Dependencies | `moveInstrumentation (scripts/scripts.js)` |
-| 11 | Consumers | buildTabs, buildAccordion |
+| 11 | Consumers | editorTitleFrom, buildTabs, buildAccordion |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:213`: `tab.append(labelFrom(item.titleCell, 'panel-block-tab-label', false));` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:73`: `const span = labelFrom(cell, 'panel-block-editor-title visually-hidden');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
+
+### editorTitleFrom (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-editortitlefrom"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `editorTitleFrom`, module-private |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:71` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Universal Editor, tabs only: the Title's instrumentation inside the tab panel, which is the Panel Item there. The visible title is in the tab list, outside the item, so without this the content tree shows no Title under the item. Visually hidden (global .visually-hidden) and hidden from screen readers: the tab already shows the title. |
+| 5 | Ownership | TCS (new block, 2026-12-31) |
+| 6 | Lifecycle stage | Universal Editor only: inside `buildTabs()` |
+| 7 | Input parameters | `cell`: {Element} cell The authored title cell |
+| 8 | Return value | {HTMLSpanElement\|null} null outside the editor |
+| 9 | Side effects | moves the title cell's instrumentation to a `span.panel-block-editor-title.visually-hidden[aria-hidden=true]` inside the tab panel, so the content tree lists Title under the Panel Item; returns null on published pages (verified 2027-01-01) |
+| 10 | Dependencies | `labelFrom`, `isEditor (scripts/scripts.js)` |
+| 11 | Consumers | buildTabs |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
+| 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:239`: `const editorTitle = editorTitleFrom(item.titleCell);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### descriptionFrom (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-descriptionfrom"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `descriptionFrom`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:69` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:84` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The item's Description as a paragraph, keeping the cell's editor instrumentation. An empty Description gives no paragraph, except in the editor. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2229,16 +2255,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:224`: `const description = descriptionFrom(item.descriptionCell);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:240`: `const description = descriptionFrom(item.descriptionCell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### readBlock (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-readblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readBlock`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:86` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:101` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The block's settings and Panel Items, with unique panel IDs. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2254,16 +2280,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:365`: `const { config, items } = readBlock(block);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:381`: `const { config, items } = readBlock(block);` |
 | 19 | Known limitations | IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label "Untitled Panel Item", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31). |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### setPanelVisible (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-setpanelvisible"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setPanelVisible`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:129` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:144` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Shows or hides a tab panel. A panel with hidden="until-found" keeps its own box (only its content is hidden), so a hidden panel also loses its tabindex (no Tab-key stop) and gets aria-hidden (screen readers don't find empty panels); Find in page still reaches it. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2279,16 +2305,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:156`: `panels.forEach((panel, i) => setPanelVisible(panel, i === index));` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:171`: `panels.forEach((panel, i) => setPanelVisible(panel, i === index));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### selectTab (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-selecttab"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `selectTab`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:147` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:162` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Shows one tab panel and hides the others; only the selected tab is a Tab-key stop. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2304,16 +2330,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:171`: `if (tab) selectTab(block, tabs().indexOf(tab));` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:186`: `if (tab) selectTab(block, tabs().indexOf(tab));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### bindTabEvents (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-bindtabevents"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `bindTabEvents`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:167` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:182` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Tab list events (one delegated listener each): click and arrow/Home/End keys select a tab; Find in page revealing a hidden panel selects its tab. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2329,24 +2355,24 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:230`: `bindTabEvents(block, tablist, panels, orientation);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:246`: `bindTabEvents(block, tablist, panels, orientation);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### buildTabs (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-buildtabs"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildTabs`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:195` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:210` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds the tab list and panels (WAI-ARIA tabs pattern, automatic activation). |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
 | 6 | Lifecycle stage | lazy: inside `decorate()` |
 | 7 | Input parameters | `block`: {Element} block; `items`: {object[]} items; `{ label, orientation }`; `selected`: {number} selected The index of the tab shown first |
 | 8 | Return value | {Element[]} The new children of the block |
-| 9 | Side effects | moves each row's instrumentation to its tab panel (which holds the Description), not the tab button, so the Universal Editor content tree and inline edits match the item; listeners via `bindTabEvents()` |
-| 10 | Dependencies | `labelFrom`, `descriptionFrom`, `setPanelVisible`, `bindTabEvents`, `moveInstrumentation (scripts/scripts.js)` |
+| 9 | Side effects | moves each row's instrumentation to its tab panel (which holds the Description and, in the editor, the hidden Title copy), not the tab button, so the Universal Editor content tree and edits match the item; listeners via `bindTabEvents()` |
+| 10 | Dependencies | `labelFrom`, `editorTitleFrom`, `descriptionFrom`, `setPanelVisible`, `bindTabEvents`, `moveInstrumentation (scripts/scripts.js)` |
 | 11 | Consumers | decorate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2354,16 +2380,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:380`: `: buildTabs(block, items, config, index)));` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:396`: `: buildTabs(block, items, config, index)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### buildAccordion (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-buildaccordion"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAccordion`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:241` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:257` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds the accordion: native disclosures in one exclusive group. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2379,16 +2405,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:379`: `? buildAccordion(block, items, index)` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:395`: `? buildAccordion(block, items, index)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### showItem (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showitem"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `showItem`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:277` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:293` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Shows a Panel Item: selects its tab or opens its accordion item. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2404,16 +2430,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:302`: `if (target) showItem(target)?.scrollIntoView();` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:318`: `if (target) showItem(target)?.scrollIntoView();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### showFromHash (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showfromhash"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `showFromHash`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:294` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:310` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Selects the tab or opens the accordion item the URL hash names, if it is in a Panel Block. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2429,16 +2455,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:340`: `window.addEventListener('hashchange', showFromHash);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:356`: `window.addEventListener('hashchange', showFromHash);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### showSelected (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showselected"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `showSelected`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:310` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:326` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Universal Editor: selecting a Panel Item (canvas or content tree) shows its tab or opens it, so a hidden item can be seen and edited. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2454,16 +2480,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:345`: `document.addEventListener('aue:ui-select', showSelected, true);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:361`: `document.addEventListener('aue:ui-select', showSelected, true);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### shownBefore (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-shownbefore"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `shownBefore`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:324` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:340` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Universal Editor decorates an edited block while its old copy is still on the page: the editor resource of the Panel Item shown there, so the new copy shows the same one. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2479,16 +2505,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:375`: `const kept = shownBefore(block);` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:391`: `const kept = shownBefore(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### listenOnce (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-listenonce"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `listenOnce`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:337` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:353` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The page-wide listeners, added once for all Panel Blocks: #id links, and in Universal Editor the selection of a Panel Item. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2504,16 +2530,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:381`: `listenOnce();` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:397`: `listenOnce();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### emptyHint (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-emptyhint"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `emptyHint`, module-private |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:353` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:369` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | An editor-only hint for a Panel Block without Panel Items. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2529,16 +2555,16 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 15 | Accessibility | WAI-ARIA tabs pattern or native exclusive `<details name>` |
 | 16 | Performance | no network calls besides its own CSS/JS and two mask icons; content stays in the HTML |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:370`: `block.replaceChildren(emptyHint());` |
+| 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:386`: `block.replaceChildren(emptyHint());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:364` |
+| 2 | Source file | `blocks/tcs-content/panel-block/panel-block.js:380` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the Panel Block as tabs or an accordion. |
 | 5 | Ownership | TCS (new block, 2026-12-31) |
@@ -2556,7 +2582,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Panel Block and add Panel Items |
 | 19 | Known limitations | Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint. |
-| 20 | Last verified revision | 90d0786 2027-01-01 |
+| 20 | Last verified revision | 90d0786 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 

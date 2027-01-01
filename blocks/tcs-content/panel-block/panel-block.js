@@ -61,6 +61,21 @@ function labelFrom(cell, className, instrumented = true) {
 }
 
 /**
+ * Universal Editor, tabs only: the Title's instrumentation inside the tab panel, which is
+ * the Panel Item there. The visible title is in the tab list, outside the item, so without
+ * this the content tree shows no Title under the item. Visually hidden (global
+ * .visually-hidden) and hidden from screen readers: the tab already shows the title.
+ * @param {Element} cell The authored title cell
+ * @returns {HTMLSpanElement|null} null outside the editor
+ */
+function editorTitleFrom(cell) {
+  if (!isEditor()) return null;
+  const span = labelFrom(cell, 'panel-block-editor-title visually-hidden');
+  span.setAttribute('aria-hidden', 'true');
+  return span;
+}
+
+/**
  * The item's Description as a paragraph, keeping the cell's editor instrumentation.
  * An empty Description gives no paragraph, except in the editor.
  * @param {Element} [cell] The authored Description cell
@@ -221,8 +236,9 @@ function buildTabs(block, items, { label, orientation }, selected) {
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     moveInstrumentation(item.row, panel);
+    const editorTitle = editorTitleFrom(item.titleCell);
     const description = descriptionFrom(item.descriptionCell);
-    if (description) panel.append(description);
+    panel.append(...[editorTitle, description].filter(Boolean));
     setPanelVisible(panel, i === selected);
     panels.append(panel);
   });

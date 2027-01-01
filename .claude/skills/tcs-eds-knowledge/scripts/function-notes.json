@@ -1002,7 +1002,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildTabs": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "moves each row's instrumentation to its tab panel (which holds the Description), not the tab button, so the Universal Editor content tree and inline edits match the item; listeners via `bindTabEvents()`"
+      "sideEffects": "moves each row's instrumentation to its tab panel (which holds the Description and, in the editor, the hidden Title copy), not the tab button, so the Universal Editor content tree and edits match the item; listeners via `bindTabEvents()`"
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildAccordion": {
       "stage": "lazy: inside `decorate()`",
@@ -1045,6 +1045,10 @@
     "blocks/tcs-content/panel-block/panel-block.js#listenOnce": {
       "stage": "lazy: end of `decorate()`",
       "sideEffects": "once per page: window `hashchange` → `showFromHash`; in Universal Editor also `aue:ui-select` → `showSelected`"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#editorTitleFrom": {
+      "stage": "Universal Editor only: inside `buildTabs()`",
+      "sideEffects": "moves the title cell's instrumentation to a `span.panel-block-editor-title.visually-hidden[aria-hidden=true]` inside the tab panel, so the content tree lists Title under the Panel Item; returns null on published pages (verified 2027-01-01)"
     }
   }
 }

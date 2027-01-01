@@ -63,6 +63,14 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   1440/375/320 px, contrast ≥ 7.81:1 text / ≥ 5.42:1 lines, reflow, 200% text, text
   spacing, targets ≥ 77×31 px, focus 0 hidden, slowest interaction 16 ms, Lighthouse
   100/100/100/100 mobile and desktop (production-like relay, two runs).
+- **Tabs: Title and Description under each Panel Item in the content tree** (user request,
+  as for the accordion). The tab title is in the tab list and the Description in the
+  panel, so no one element holds both; the editor files each field under its nearest
+  `data-aue-resource`. In the editor only (`isEditor()`), the tab panel (the item) now
+  also holds the Title instrumentation on a visually hidden, `aria-hidden` span
+  (`editorTitleFrom`, global `.visually-hidden`). Canvas unchanged; published markup
+  unchanged (no copy). Lighthouse 100 in 7 of 8 runs (one mobile 99, FCP +0.2 s, machine
+  load; rerun 100).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
