@@ -1,13 +1,27 @@
+/*
+ * Corporate Actions (Figma TCS Design System V2, 8826:12711). Sizes, colours
+ * and type come from the design-system tokens in styles/global.css; Figma
+ * values that have no token of their own are noted next to the rule.
+ */
 .corporate-actions {
-  display: grid;
-  gap: var(--space-600);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000); /* Figma: Section/header-content-gap, 40px */
   color: var(--color-text-primary);
 }
 
+/* Title: Headings/Inter-48 (Heading 1 style) by default, inset 12px as in Figma */
 .corporate-actions .corporate-actions-heading {
   margin: 0;
+  padding-inline: var(--space-300);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-medium);
+}
+
+.corporate-actions .corporate-actions-heading1 {
+  font-size: var(--font-size-heading-1);
+  line-height: var(--line-height-heading-1);
+  letter-spacing: var(--letter-spacing-heading-1);
 }
 
 .corporate-actions .corporate-actions-h2 {
@@ -61,7 +75,8 @@
 .corporate-actions .corporate-actions-body1,
 .corporate-actions .corporate-actions-body2,
 .corporate-actions .corporate-actions-body3 {
-  font-family: var(--font-family-primary);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
 }
 
 .corporate-actions .corporate-actions-body1 {
@@ -82,82 +97,283 @@
   letter-spacing: var(--letter-spacing-body-3);
 }
 
-.corporate-actions .corporate-actions-toolbar {
+/* Year button, then the applied filters: 24px apart (Figma Frame 3205) */
+.corporate-actions .corporate-actions-controls {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-400);
-  border-block-end: var(--border-width-100) solid var(--color-border-strong);
-  padding-block-end: var(--space-400);
+  flex-direction: column;
+  gap: var(--space-600);
 }
 
-.corporate-actions .corporate-actions-filter {
-  display: grid;
-  gap: var(--space-200);
-  min-width: 0;
+/* Year: the Figma Menu item (text and chevron, a Border/Strong line under it) opening a panel */
+.corporate-actions .corporate-actions-year {
+  position: relative;
+  align-self: start;
+  padding: var(--space-300);
 }
 
-.corporate-actions .corporate-actions-filter-heading {
-  display: flex;
+.corporate-actions .corporate-actions-year-toggle {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-200);
+  justify-content: space-between;
+  gap: var(--space-300);
+  min-inline-size: calc(var(--space-1600) * 2); /* Figma: 127px */
+  margin: 0;
+  border: 0;
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: 0;
+  padding: var(--space-300) 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+  text-align: start;
+  cursor: pointer;
 }
 
-.corporate-actions .corporate-actions-filter-icon,
-.corporate-actions .corporate-actions-reload-icon,
-.corporate-actions .corporate-actions-download-icon {
-  display: inline-grid;
+.corporate-actions .corporate-actions-year-toggle::after {
+  content: '';
   flex: none;
-  place-items: center;
-  inline-size: var(--icon-size-m);
-  block-size: var(--icon-size-m);
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../../icons/chevron-down.svg') center / contain no-repeat;
 }
 
-.corporate-actions .corporate-actions-filter-icon picture,
-.corporate-actions .corporate-actions-filter-icon img,
-.corporate-actions .corporate-actions-reload-icon picture,
-.corporate-actions .corporate-actions-reload-icon img,
-.corporate-actions .corporate-actions-download-icon picture,
-.corporate-actions .corporate-actions-download-icon img {
+.corporate-actions .corporate-actions-year-toggle[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+/* the panel of years, over the content below it */
+.corporate-actions .corporate-actions-year-panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--z-index-dropdown);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-400);
+  inline-size: max-content;
+  max-inline-size: min(calc(100vw - var(--space-600) * 2), calc(var(--space-1600) * 8));
+  border: var(--border-width-100) solid var(--color-border-default);
+  padding: var(--space-600);
+  background-color: var(--color-surface-panel);
+  box-shadow: var(--shadow-m);
+}
+
+.corporate-actions .corporate-actions-year-panel[hidden] {
+  display: none;
+}
+
+.corporate-actions .corporate-actions-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+}
+
+.corporate-actions .corporate-actions-tag[hidden],
+.corporate-actions .corporate-actions-more[hidden],
+.corporate-actions .corporate-actions-filters[hidden] {
+  display: none;
+}
+
+/* More / Less: a text button in Action/Primary */
+.corporate-actions .corporate-actions-more {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-action-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  cursor: pointer;
+}
+
+.corporate-actions .corporate-actions-more:hover {
+  text-decoration-line: underline;
+}
+
+.corporate-actions .corporate-actions-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-600);
+}
+
+/* Apply Filters: the primary button; Clear: a text button */
+.corporate-actions :is(.corporate-actions-apply, .corporate-actions-panel-clear) {
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-action-primary);
+  border-radius: var(--radius-full);
+  padding: var(--space-300) var(--space-800);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  cursor: pointer;
+}
+
+.corporate-actions .corporate-actions-apply {
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.corporate-actions .corporate-actions-panel-clear {
+  border-color: transparent;
+  padding-inline: 0;
+  background-color: transparent;
+  color: var(--color-action-primary);
+}
+
+.corporate-actions .corporate-actions-apply:disabled {
+  border-color: var(--color-border-default);
+  background-color: var(--color-border-default);
+  color: var(--color-text-section-supporting);
+}
+
+.corporate-actions .corporate-actions-panel-clear:disabled {
+  color: var(--color-text-section-supporting);
+}
+
+.corporate-actions .corporate-actions-apply:not(:disabled):hover {
+  border-color: var(--color-action-hover);
+  background-color: var(--color-action-hover);
+}
+
+.corporate-actions .corporate-actions-panel-clear:not(:disabled):hover {
+  text-decoration-line: underline;
+}
+
+.corporate-actions :is(.corporate-actions-apply, .corporate-actions-panel-clear):disabled {
+  cursor: default;
+}
+
+/* Filters: the label, the chips and the clear button, 12px apart */
+.corporate-actions .corporate-actions-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.corporate-actions .corporate-actions-filters-label {
+  font-family: var(--font-family-body);
+  font-size: var(--corporate-actions-text-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--corporate-actions-text-line-height);
+  letter-spacing: var(--letter-spacing-body-2);
+}
+
+.corporate-actions .corporate-actions-chips {
+  display: contents;
+}
+
+/* Filter Tag: a pill, Label 1 type */
+.corporate-actions .corporate-actions-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  padding: var(--space-300) var(--space-800);
+  background-color: var(--footer-pill-background);
+  color: var(--color-surface-media-metadata); /* Figma: Surface/Media metadata, #242424 */
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  cursor: pointer;
+}
+
+.corporate-actions .corporate-actions-chip:hover {
+  border-color: var(--color-action-primary);
+}
+
+/* a chosen filter; Figma shows no selected state, so the Action/Primary pair is used */
+.corporate-actions .corporate-actions-chip[aria-pressed='true'] {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+/* an applied year: the year, then an x that removes it */
+.corporate-actions .corporate-actions-applied {
+  gap: var(--space-200);
+  padding-inline-end: var(--space-600);
+}
+
+.corporate-actions .corporate-actions-chip-remove {
+  flex: none;
+  inline-size: var(--space-400);
+  block-size: var(--space-400);
+  background-color: currentcolor;
+  mask: url('../../../icons/close.svg') center / contain no-repeat;
+}
+
+/* Icon Button: clears the filters */
+.corporate-actions .corporate-actions-clear {
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-action-primary);
+  border-radius: var(--radius-full);
+  padding: var(--space-300);
+  background-color: var(--color-surface-panel);
+  color: var(--color-action-primary);
+  cursor: pointer;
+}
+
+.corporate-actions .corporate-actions-clear:hover {
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.corporate-actions .corporate-actions-clear-icon,
+.corporate-actions .corporate-actions-download-icon {
+  display: block;
+  flex: none;
+  inline-size: var(--space-500); /* Figma: 20px icons */
+  block-size: var(--space-500);
+  background-color: currentcolor;
+  mask: url('../../../icons/filter.svg') center / contain no-repeat;
+}
+
+.corporate-actions .corporate-actions-download-icon {
+  color: var(--color-icon-muted);
+  mask-image: url('../../../icons/download.svg');
+}
+
+/* an icon chosen in the block settings replaces the built-in one */
+.corporate-actions .corporate-actions-icon-authored {
+  background-color: transparent;
+  mask: none;
+}
+
+.corporate-actions .corporate-actions-icon-authored :is(picture, img) {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
 }
 
-.corporate-actions .corporate-actions-filter-label,
-.corporate-actions .corporate-actions-year-label {
-  display: block;
-  font-size: var(--font-size-body-2);
-  line-height: var(--line-height-body-2);
-}
-
-.corporate-actions .corporate-actions-select {
-  min-block-size: 2.75rem;
-  min-inline-size: 9rem;
-  border: var(--border-width-100) solid var(--color-border-strong);
-  border-radius: 0;
-  padding-inline: var(--space-300);
-  background-color: var(--color-background-page);
-  color: var(--color-text-primary);
-}
-
-.corporate-actions .corporate-actions-clear {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-200);
-  min-block-size: 2.75rem;
-  border: 0;
-  padding: var(--space-200) var(--space-300);
-  background: transparent;
-  color: var(--color-action-primary);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
+/*
+ * The list (Figma Investor Calendar rows): 12px above the text, a Border/Strong
+ * line under it, 16px between rows. Mobile: date above the title; from 600px:
+ * date | title | icon, date and title sharing the width.
+ */
 .corporate-actions .corporate-actions-list {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-400) + var(--space-300));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -165,45 +381,61 @@
 
 .corporate-actions .corporate-actions-item {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-100) var(--space-500);
   align-items: center;
-  gap: var(--space-400);
-  border-block-end: var(--border-width-100) solid var(--color-border-subtle);
-  padding-block: var(--space-400);
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  padding-block: var(--space-300) var(--space-200); /* Figma: 12px above, 10px to the line */
+  font-family: var(--font-family-body);
+  font-size: var(--corporate-actions-text-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--corporate-actions-text-line-height);
+  letter-spacing: var(--letter-spacing-body-2);
 }
 
 .corporate-actions .corporate-actions-item[hidden] {
   display: none;
 }
 
-.corporate-actions .corporate-actions-item-year {
-  font-size: var(--font-size-body-2);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-body-2);
+.corporate-actions .corporate-actions-item-date {
+  grid-column: 1 / -1;
+  color: var(--color-text-section-supporting); /* Figma: Content/Secondary, #525252 */
 }
 
 .corporate-actions .corporate-actions-download {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-400);
-  min-block-size: 2.75rem;
-  color: var(--color-link-primary);
+  color: var(--color-text-secondary); /* Figma: Monochrome/Grey 600 */
   text-decoration: none;
 }
 
 .corporate-actions .corporate-actions-download:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--color-link-hover);
 }
 
-.corporate-actions .corporate-actions-clear:focus-visible,
-.corporate-actions .corporate-actions-select:focus-visible,
-.corporate-actions .corporate-actions-download:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+.corporate-actions .corporate-actions-download:hover .corporate-actions-item-title {
+  text-decoration-line: underline;
 }
 
+.corporate-actions .corporate-actions-download:hover .corporate-actions-download-icon {
+  color: inherit;
+}
+
+@media (width >= 37.5rem) {
+  .corporate-actions .corporate-actions-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .corporate-actions .corporate-actions-item-date {
+    grid-column: 1;
+  }
+
+  .corporate-actions .corporate-actions-download {
+    grid-column: 2 / -1;
+  }
+}
 
 .corporate-actions .corporate-actions-status,
 .corporate-actions .corporate-actions-empty {
@@ -211,8 +443,126 @@
   color: var(--color-text-secondary);
 }
 
-@media (width >= 37.5rem) {
-  .corporate-actions .corporate-actions-item {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+.corporate-actions .corporate-actions-status[hidden] {
+  display: none;
+}
+
+/* the results count, then the pagination on the right; Body 3 type */
+.corporate-actions .corporate-actions-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+}
+
+.corporate-actions .corporate-actions-results {
+  margin: 0;
+  color: var(--color-text-section-supporting);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.corporate-actions .corporate-actions-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-200);
+  margin-inline-start: auto;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.corporate-actions .corporate-actions-pagination[hidden] {
+  display: none;
+}
+
+.corporate-actions :is(.corporate-actions-page, .corporate-actions-page-step) {
+  margin: 0;
+  border: var(--border-width-100) solid transparent;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.corporate-actions .corporate-actions-page {
+  display: inline-grid;
+  place-items: center;
+  inline-size: calc(var(--space-1000) - var(--space-100)); /* Figma: 36px */
+  block-size: calc(var(--space-1000) - var(--space-100));
+  border-radius: var(--border-width-100); /* Figma: 1px */
+}
+
+.corporate-actions .corporate-actions-page:hover {
+  border-color: var(--color-border-strong);
+}
+
+.corporate-actions .corporate-actions-page[aria-current='page'] {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-text-hero-accent);
+}
+
+.corporate-actions .corporate-actions-page-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  min-block-size: calc(var(--space-1000) - var(--space-100));
+  color: var(--color-action-primary); /* Figma: Next, #1853a0 */
+}
+
+.corporate-actions .corporate-actions-page-step:not(:disabled):hover > span:not([aria-hidden]) {
+  text-decoration-line: underline;
+}
+
+/* the step that leads nowhere (Figma: Previous on the first page) */
+.corporate-actions .corporate-actions-page-step:disabled {
+  color: var(--color-text-section-supporting);
+  cursor: default;
+}
+
+.corporate-actions .corporate-actions-page-arrow {
+  inline-size: var(--space-400); /* Figma: 16px */
+  block-size: var(--space-400);
+  background-color: currentcolor;
+  mask: url('../../../icons/arrow-right.svg') center / contain no-repeat;
+}
+
+.corporate-actions .corporate-actions-page-arrow-previous {
+  transform: scaleX(-1);
+}
+
+.corporate-actions .corporate-actions-page-gap {
+  color: var(--color-text-section-supporting);
+}
+
+.corporate-actions :is(.corporate-actions-year-toggle, .corporate-actions-chip, .corporate-actions-more, .corporate-actions-apply, .corporate-actions-panel-clear, .corporate-actions-clear, .corporate-actions-download, .corporate-actions-page, .corporate-actions-page-step):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* high-contrast mode: masked icons take the system text colour */
+@media (forced-colors: active) {
+  .corporate-actions .corporate-actions-year-toggle::after,
+  .corporate-actions :is(.corporate-actions-clear-icon, .corporate-actions-download-icon, .corporate-actions-chip-remove, .corporate-actions-page-arrow) {
+    background-color: CanvasText;
+  }
+
+  .corporate-actions .corporate-actions-year-panel {
+    border-color: CanvasText;
+  }
+
+  .corporate-actions .corporate-actions-chip[aria-pressed='true'],
+  .corporate-actions .corporate-actions-page[aria-current='page'] {
+    border-width: var(--border-width-200);
   }
 }

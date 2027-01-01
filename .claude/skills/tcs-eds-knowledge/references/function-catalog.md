@@ -86,10 +86,18 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [normalizeKey](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:6` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeTitleType](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:10` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [safeHttpUrl](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:14` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-content-corporate-actions-corporate-actions-js-decorate) | `blocks/tcs-content/corporate-actions/corporate-actions.js:10` | yes | no | lazy: `loadBlock()` → `decorate()` | TCS |
+| [normalizeKey](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:18` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeTitleType](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [headingTag](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-headingtag) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:32` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [safeHttpUrl](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:36` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeItemsPerPage](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizeitemsperpage) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:52` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-parsedate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:67` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [monthFormat](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthformat) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:82` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [formatDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-formatdate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:98` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [compareNewestFirst](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-comparenewestfirst) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:109` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [pageWindow](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-pagewindow) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:125` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [button](#blocks-tcs-content-corporate-actions-corporate-actions-js-button) | `blocks/tcs-content/corporate-actions/corporate-actions.js:29` | no | no | lazy: `loadBlock()` → `decorate()` | TCS |
+| [decorate](#blocks-tcs-content-corporate-actions-corporate-actions-js-decorate) | `blocks/tcs-content/corporate-actions/corporate-actions.js:41` | yes | no | lazy: `loadBlock()` → `decorate()` | TCS |
 | [readContent](#blocks-tcs-content-history-timeline-history-timeline-js-readcontent) | `blocks/tcs-content/history-timeline/history-timeline.js:37` | no | no | block load: eager in the first section, otherwise lazy | TCS |
 | [decorateMilestone](#blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone) | `blocks/tcs-content/history-timeline/history-timeline.js:53` | no | no | block load: eager in the first section, otherwise lazy | TCS |
 | [createButton](#blocks-tcs-content-history-timeline-history-timeline-js-createbutton) | `blocks/tcs-content/history-timeline/history-timeline.js:92` | no | no | block load: eager in the first section, otherwise lazy | TCS |
@@ -830,7 +838,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c11ba44 2027-01-01 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 08fe074 2027-01-01.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -855,7 +863,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -880,7 +888,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:133`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -905,7 +913,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:180`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -930,7 +938,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:198`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -955,7 +963,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:137`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -980,7 +988,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:197`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -1005,7 +1013,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -1030,7 +1038,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1055,7 +1063,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1080,7 +1088,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:423`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1105,7 +1113,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:432`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1130,7 +1138,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1155,7 +1163,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1180,7 +1188,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:391`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1205,7 +1213,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:366`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1230,7 +1238,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1255,7 +1263,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1280,7 +1288,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:449`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1305,7 +1313,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:422`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1330,7 +1338,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:450`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1355,7 +1363,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:451`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1380,7 +1388,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:454`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 08fe074 2027-01-01 |
 
 ## `scripts/delayed.js`
 
@@ -2022,14 +2030,14 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/corporate-actions/corporate-actions-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 
 ### normalizeKey (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeKey`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:6` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:18` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2045,16 +2053,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:20`: `const key = normalizeKey(keyCell.textContent);` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:54`: `settings[normalizeKey(keyCell.textContent)] = valueCell;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
 
 ### normalizeTitleType (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeTitleType`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:10` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:22` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2070,16 +2078,41 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:29`: `const titleType = normalizeTitleType(textOf('titletype', 'h2'));` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:78`: `const titleType = normalizeTitleType(textOf('titletype', 'heading1'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### headingTag (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-headingtag"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `headingTag`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:32` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The heading element of a title type: h2-h6 as chosen; Heading 1 style, Display and Body styles are an h2 (the page has its own h1). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `titleType`: {string} titleType a TITLE_TYPES entry |
+| 8 | Return value | {string} h2-h6 |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:95`: `const heading = document.createElement(headingTag(titleType));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
 
 ### safeHttpUrl (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `safeHttpUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:14` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:36` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2095,28 +2128,203 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:112`: `const href = safeHttpUrl(link?.getAttribute('href') || pdfCell.textContent.trim());` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:107`: `const href = safeHttpUrl(link?.getAttribute('href') || pdfCell.textContent.trim());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### normalizeItemsPerPage (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizeitemsperpage"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `normalizeItemsPerPage`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:52` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Documents per page: an ITEMS_PER_PAGE entry, 0 for All (no pagination), or the default for an empty or unknown value. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string} value the authored Items per page |
+| 8 | Return value | {number} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:79`: `const perPage = normalizeItemsPerPage(textOf('itemsperpage'));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### parseDate (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-parsedate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `parseDate`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:67` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The calendar date of an authored Date: the date part of an ISO value (2026-08-17 or 2026-08-17T00:00:00.000Z, as Universal Editor saves it), otherwise any date the browser can read, in UTC, so the day never shifts with the visitor's time zone. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`: {string} value the authored Date |
+| 8 | Return value | {{ year: number, month: number, day: number }\|null} month 1-12 |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:103`: `const date = parseDate(dateCell?.textContent);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### monthFormat (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthformat"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `monthFormat`, module-private |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:82` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `locale`; `month`; `style` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | formatDate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:99`: `` return `${String(day).padStart(2, '0')} ${monthFormat(locale, month, 'short')} ${year}`; `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### formatDate (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-formatdate"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formatDate`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:98` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A date as in the Figma design, day month year: "17 Aug 2026" (the month abbreviated in the page language). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ year, month, day }`; `locale`: {string} [locale] the page language |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `monthFormat` |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:119`: `time.textContent = formatDate(date, locale);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### compareNewestFirst (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-comparenewestfirst"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `compareNewestFirst`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:109` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Newest first, as on tcs.com: by date, then by year for items without a date (after dated items of the same year); equal items keep their order. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `a`; `b` |
+| 8 | Return value | {number} for Array.prototype.sort |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:142`: `}).filter(Boolean).sort(compareNewestFirst);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+
+### pageWindow (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-pagewindow"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `pageWindow`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:125` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The page buttons to show: every page up to 7 pages, otherwise the first, the last and the current one with its neighbours, with "gap" between. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `current`: {number} current the current page (1-based); `total`: {number} total the number of pages |
+| 8 | Return value | {Array<number\|'gap'>} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:283`: `pageWindow(state.page, pages).forEach((page) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/corporate-actions/corporate-actions.js`
 
-TCS Corporate Actions block: decorates the authored heading/settings and Corporate Action item rows into a native year select and PDF link list. Last commit: not committed.
+TCS Corporate Actions block: decorates the authored heading/settings and Corporate Action item rows into a native year select and PDF link list. Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
+
+### button (corporate-actions.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-js-button"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `button`, module-private |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:29` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A button with a class and text. |
+| 5 | Ownership | TCS |
+| 6 | Lifecycle stage | lazy: `loadBlock()` → `decorate()` |
+| 7 | Input parameters | `className`: {string} className the class; `text = ''`: {string} [text] the text |
+| 8 | Return value | {HTMLButtonElement} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | corporate-actions |
+| 13 | Related variations | titleType and shared block options |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | native select and links, live status, visible focus |
+| 16 | Performance | small; DOM-only filtering with no fetch |
+| 17 | Existing tests | `test/blocks/tcs-content/corporate-actions/corporate-actions-config.test.mjs` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:153`: `const toggle = button('corporate-actions-year-toggle');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (corporate-actions.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:10` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:41` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Corporate Actions: a year filter and an authored list of downloadable PDFs. Content contract: key-value settings rows, then one three-cell item row: year \| document title \| PDF link. |
+| 4 | Purpose | Decorates the block. |
 | 5 | Ownership | TCS |
 | 6 | Lifecycle stage | lazy: `loadBlock()` → `decorate()` |
 | 7 | Input parameters | `block`: {Element} block The Corporate Actions block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeKey (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeTitleType (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `safeHttpUrl (blocks/tcs-content/corporate-actions/corporate-actions-config.js)` |
+| 10 | Dependencies | `button`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `compareNewestFirst (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `formatDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `headingTag (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeItemsPerPage (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeKey (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeTitleType (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `pageWindow (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `parseDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `safeHttpUrl (blocks/tcs-content/corporate-actions/corporate-actions-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | corporate-actions |
 | 13 | Related variations | titleType and shared block options |
@@ -2126,7 +2334,7 @@ TCS Corporate Actions block: decorates the authored heading/settings and Corpora
 | 17 | Existing tests | `test/blocks/tcs-content/corporate-actions/corporate-actions-config.test.mjs` |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/history-timeline/history-timeline.js`
 
@@ -4811,7 +5019,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: c87d656 2026-12-31.
+NOT VERIFIED Last commit: b5ce427 2027-01-01.
 
 ### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
 
@@ -4836,7 +5044,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:44`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
 
@@ -4861,7 +5069,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:130`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
 
@@ -4886,7 +5094,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:106`: `const color = colorOfLink(link.getAttribute('href'), window.location.href);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### settingOfValue (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue"></a>
 
@@ -4911,7 +5119,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:59`: `const name = settingOfValue(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
@@ -4936,7 +5144,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:144`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
@@ -4961,7 +5169,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:145`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
@@ -4986,11 +5194,11 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:151`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: c87d656 2026-12-31.
+NOT VERIFIED Last commit: b5ce427 2027-01-01.
 
 ### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
 
@@ -5015,7 +5223,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:37`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
 
@@ -5040,7 +5248,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:187`: `const { values, content, textRow } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### isInstrumentation (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-isinstrumentation"></a>
 
@@ -5065,7 +5273,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:79`: `[...element.attributes].map(({ name }) => name).filter(isInstrumentation)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### removeInlineEditing (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-removeinlineediting"></a>
 
@@ -5090,7 +5298,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:195`: `removeInlineEditing(content, textRow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### wrapIn (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin"></a>
 
@@ -5115,7 +5323,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:121`: `if (italic) replacement = wrapIn('em', replacement);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### colorLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks"></a>
 
@@ -5140,7 +5348,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:208`: `colorLinks(content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
@@ -5165,7 +5373,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:169`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
@@ -5190,7 +5398,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:210`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
@@ -5215,7 +5423,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | b5ce427 2027-01-01 |
 
 ## `blocks/tcs-structure/footer/footer.js`
 

@@ -12,10 +12,22 @@
               "model": "corporate-actions",
               "filter": "corporate-actions",
               "key-value": true,
-              "titleType": "h2",
+              "titleType": "heading1",
               "yearLabel": "Year",
               "filtersLabel": "Filters",
-              "clearFiltersLabel": "Clear Filters"
+              "clearFiltersLabel": "Clear Filters",
+              "itemsPerPage": "10",
+              "applyFiltersLabel": "Apply Filters",
+              "moreLabel": "More",
+              "lessLabel": "Less",
+              "removeFilterLabel": "Remove",
+              "resultLabel": "result",
+              "resultsLabel": "results",
+              "noResultsLabel": "No corporate actions found.",
+              "newTabLabel": "PDF, opens in a new tab",
+              "previousLabel": "Previous",
+              "nextLabel": "Next",
+              "paginationLabel": "Pages"
             }
           }
         }
@@ -58,9 +70,10 @@
           "name": "titleType",
           "label": "Title type",
           "valueType": "string",
-          "value": "h2",
-          "description": "Select the heading level and visual title style.",
+          "value": "heading1",
+          "description": "Select the heading level and visual title style. Heading 1 style (an H2) is the Figma design.",
           "options": [
+            { "name": "Heading 1 style (H2)", "value": "heading1" },
             { "name": "H2", "value": "h2" },
             { "name": "H3", "value": "h3" },
             { "name": "H4", "value": "h4" },
@@ -80,7 +93,7 @@
           "label": "Year Label",
           "valueType": "string",
           "value": "Year",
-          "description": "Enter the text label. e.g. Year"
+          "description": "The text of the Year button that opens the year panel, and its accessible name. e.g. Year"
         },
         {
           "component": "reference",
@@ -96,7 +109,7 @@
           "label": "Download Icon",
           "valueType": "string",
           "multi": false,
-          "description": "Select the download icon."
+          "description": "Select the download icon. A download arrow is shown when empty."
         },
         {
           "component": "text",
@@ -104,7 +117,7 @@
           "label": "Filters Label",
           "valueType": "string",
           "value": "Filters",
-          "description": "Enter the text label. e.g. Filters"
+          "description": "The label before the chips of the applied years. e.g. Filters"
         },
         {
           "component": "reference",
@@ -112,7 +125,7 @@
           "label": "Filters Icon",
           "valueType": "string",
           "multi": false,
-          "description": "Select the filters icon."
+          "description": "Select the icon of the round button that clears all filters. A funnel is shown when empty."
         },
         {
           "component": "text",
@@ -120,7 +133,7 @@
           "label": "Clear Filters Label",
           "valueType": "string",
           "value": "Clear Filters",
-          "description": "Enter the text label for clearing filters."
+          "description": "Clears all years: the round button next to the chips and the button in the Year panel. e.g. Clear Filters"
         },
         {
           "component": "reference",
@@ -128,7 +141,115 @@
           "label": "Reload Icon",
           "valueType": "string",
           "multi": false,
-          "description": "Select the reload/clear icon."
+          "description": "Not shown in the current design (the clear-filters button uses the Filters Icon); kept for existing content."
+        },
+        {
+          "component": "select",
+          "name": "itemsPerPage",
+          "label": "Items per page",
+          "valueType": "string",
+          "value": "10",
+          "description": "How many documents a page shows (10, as on tcs.com); more pages get Previous / page / Next.",
+          "options": [
+            { "name": "10", "value": "10" },
+            { "name": "15", "value": "15" },
+            { "name": "20", "value": "20" },
+            { "name": "25", "value": "25" },
+            { "name": "All (no pagination)", "value": "all" }
+          ]
+        },
+        {
+          "component": "tab",
+          "label": "Labels",
+          "name": "labels"
+        },
+        {
+          "component": "text",
+          "name": "applyFiltersLabel",
+          "label": "Apply Filters Label",
+          "valueType": "string",
+          "value": "Apply Filters",
+          "description": "The button that applies the years chosen in the Year panel. e.g. Apply Filters"
+        },
+        {
+          "component": "text",
+          "name": "moreLabel",
+          "label": "More Label",
+          "valueType": "string",
+          "value": "More",
+          "description": "Shows the remaining years in the Year panel (the first 5 are shown). e.g. More"
+        },
+        {
+          "component": "text",
+          "name": "lessLabel",
+          "label": "Less Label",
+          "valueType": "string",
+          "value": "Less",
+          "description": "Shows only the first 5 years again. e.g. Less"
+        },
+        {
+          "component": "text",
+          "name": "removeFilterLabel",
+          "label": "Remove Filter Label",
+          "valueType": "string",
+          "value": "Remove",
+          "description": "Read before a year on its filter chip by screen readers. e.g. Remove"
+        },
+        {
+          "component": "text",
+          "name": "resultLabel",
+          "label": "Result Label (one)",
+          "valueType": "string",
+          "value": "result",
+          "description": "Shown after the number when one document matches. e.g. result"
+        },
+        {
+          "component": "text",
+          "name": "resultsLabel",
+          "label": "Results Label",
+          "valueType": "string",
+          "value": "results",
+          "description": "Shown after the number of documents. e.g. results"
+        },
+        {
+          "component": "text",
+          "name": "noResultsLabel",
+          "label": "No Results Message",
+          "valueType": "string",
+          "value": "No corporate actions found.",
+          "description": "Shown when no document matches the filters."
+        },
+        {
+          "component": "text",
+          "name": "newTabLabel",
+          "label": "New Tab Text",
+          "valueType": "string",
+          "value": "PDF, opens in a new tab",
+          "description": "Read after each document title by screen readers. e.g. PDF, opens in a new tab"
+        },
+        {
+          "component": "text",
+          "name": "previousLabel",
+          "label": "Previous Label",
+          "valueType": "string",
+          "value": "Previous",
+          "description": "The text of the previous-page button. e.g. Previous"
+        },
+        {
+          "component": "text",
+          "name": "nextLabel",
+          "label": "Next Label",
+          "valueType": "string",
+          "value": "Next",
+          "description": "The text of the next-page button. e.g. Next"
+        },
+        {
+          "component": "text",
+          "name": "paginationLabel",
+          "label": "Pagination Label",
+          "valueType": "string",
+          "value": "Pages",
+          "description": "The accessible name of the pagination, and read before each page number. e.g. Pages"
         },
         {
           "...": "../../../models/_additional-properties.json#/fields"
@@ -168,8 +289,8 @@
           "name": "year",
           "label": "Year",
           "valueType": "string",
-          "required": true,
-          "description": "The year in which the corporate action occurred."
+          "required": false,
+          "description": "The year of the corporate action, used by the year filter. Leave empty to use the Date's year."
         },
         {
           "component": "text",
@@ -185,6 +306,13 @@
           "valueType": "string",
           "required": true,
           "description": "Select or enter the PDF document."
+        },
+        {
+          "component": "date-time",
+          "valueType": "date",
+          "name": "date",
+          "label": "Date",
+          "description": "The date of the corporate action, shown in the list (e.g. 17 Aug 2026) and used by the month filters."
         }
       ]
     }

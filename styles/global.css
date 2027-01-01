@@ -381,6 +381,10 @@
   --video-max-width-square: 40rem; /* 640px */
   --video-max-width-vertical: 25rem; /* 400px */
 
+  /* Corporate Actions: the rows and "Filters" use Figma's Body/Inter-18 style (8826:12711) */
+  --corporate-actions-text-font-size: var(--font-size-body-2); /* 16px on mobile [extension] */
+  --corporate-actions-text-line-height: var(--line-height-body-2); /* [extension] */
+
   /* Buttons [Figma: Button component set 1:621 uses these primitives] */
   --button-gap: var(--space-200);
   --button-padding-block: var(--space-300);
@@ -1003,6 +1007,8 @@ button.button.tertiary:disabled {
     --text-image-overlap-leading: 1.75rem; /* 28px */
     --text-image-overlap-attribution-clearance: 5rem; /* 80px */
     --text-image-overlap-trailing: 1.75rem; /* 28px */
+    --corporate-actions-text-font-size: var(--font-size-scale-4); /* 18px; Figma: Tokens/Font Size/18 */
+    --corporate-actions-text-line-height: calc(28 / 18); /* Figma: Tokens/Line Height/28 */
     --history-timeline-card-1-width: 26.25rem; /* 420px; Figma: Article-1/width */
     --history-timeline-card-1-height: 41.8125rem; /* 669px; Figma: Article-1/height */
     --history-timeline-card-2-width: 23.75rem; /* 380px; Figma: Article-2/width */

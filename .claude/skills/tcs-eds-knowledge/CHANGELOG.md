@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Corporate Actions matches Figma and works like tcs.com (working tree on `feature/5-blocks`, after `08fe074`)
+
+- Look: Figma TCS Design System V2 `8826:12711`: title in Heading 1 style (new Title type `heading1`, the new default; rendered as an h2), an underlined Year button, pill chips, a round funnel button that clears the filters (replacing the Clear Filters link), rows date | title | download with Border/Strong lines, and Previous / pages / Next pagination.
+- Behaviour: tcs.com `investor-relations/view-all-corporate-actions`: the Year button opens a panel of year tags (multi-select, first 5 then More / Less), Apply Filters (disabled until the choice changes) and Clear; Escape or a click outside closes it without applying. Applied years show as chips with an x that removes them, with the clear-all button; "N results" count; rows newest first; PDFs open in a new tab. Kept from Figma: numbered pages (tcs.com has a page picker), no PDF badge, no mobile Filter modal.
+- Model (additive): items get an optional Date (`date-time`, fourth cell; Year is no longer required and falls back to the Date's year); the block gets Items per page (10 default, 15, 20, 25, All) and a Labels tab (Apply Filters, More, Less, Remove, Result / Results, No results, New tab, Previous, Next, Pages). Existing three-cell items and `h2` titles render as before.
+- `corporate-actions-config.js`: `headingTag`, `normalizeItemsPerPage`, `parseDate` (UTC, no time-zone shift), `formatDate` ("17 Aug 2026"), `compareNewestFirst`, `pageWindow`, `VISIBLE_YEARS`. Built-in icons `icons/download.svg`, `icons/filter.svg`; authored Download / Filters icons still replace them.
+- `styles/global.css`: `--corporate-actions-text-font-size` / `-line-height` (Figma Body/Inter-18, 18/28 from 600px; Body 2 on mobile [extension]), as the global Body 2 token is 16/22.
+
 ## 2027-01-01: Corporate Actions block (branch `feature/5-blocks`, uncommitted)
 
 - Added the static `corporate-actions` content block in `blocks/tcs-content/corporate-actions/`
