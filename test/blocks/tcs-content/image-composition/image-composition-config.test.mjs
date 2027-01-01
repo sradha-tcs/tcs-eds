@@ -225,8 +225,9 @@ describe('normalizeConfig / blockClassesOf', () => {
     );
   });
 
-  it('gives Light the light theme and Black and Navy the dark theme', () => {
+  it('gives Light the light theme and Black, Dark and Navy the dark theme', () => {
     assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-dark']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark' })), ['theme-dark', 'bg-dark']);
     assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-light' })), ['theme-light', 'bg-light']);
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'BG-NAVY-COLOR' })),
@@ -247,9 +248,8 @@ describe('normalizeConfig / blockClassesOf', () => {
     const config = normalizeConfig({ backgroundcolor: 'bg-green', imageanimation: 'spin' });
     assert.equal(config.backgroundColor, '');
     assert.equal(config.imageAnimation, '');
-    // earlier values no longer offered: the default, Black
+    // an earlier value no longer offered: the default, Black
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
-    assert.equal(normalizeConfig({ backgroundcolor: 'bg-dark' }).backgroundColor, '');
   });
 });
 

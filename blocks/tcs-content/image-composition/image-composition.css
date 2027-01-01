@@ -118,11 +118,15 @@
 /* ============================================== 03 background and texture */
 
 /*
- * Background color: Black, the default (section 02), is rgb(12 12 13) per the
- * requirements sheet. Light paints Surface/Panel (white with theme-light). Navy
- * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Black and Navy keep the
- * theme-dark text and button roles.
+ * Background color: Black, the default (section 02), and Dark are both
+ * rgb(12 12 13) per the requirements sheet. Light paints Surface/Panel (white with
+ * theme-light). Navy [Figma: TCS Designs & Prototypes 163:30678] is #011627. Black,
+ * Dark and Navy keep the theme-dark text and button roles.
  */
+.image-composition.bg-dark {
+  --image-composition-background: var(--careers-dark-background);
+}
+
 .image-composition.bg-light {
   --image-composition-background: var(--color-surface-panel);
 }

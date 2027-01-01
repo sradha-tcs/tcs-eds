@@ -20,11 +20,10 @@ export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondar
 export const TITLE_WEIGHTS = ['', 'title-regular', 'title-semibold'];
 export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
 /**
- * Background color: '' is Black (the model default), bg-light is Light, bg-navy-color is
- * Navy. Black (then named Dark) was saved as bg-dark before it became the default: not
- * offered any more, so it falls back to '' and stays Black.
+ * Background color: '' is Black (the model default), bg-dark is Dark, bg-light is Light,
+ * bg-navy-color is Navy. Black and Dark are both rgb(12 12 13), as the sheet asks.
  */
-export const BACKGROUND_COLORS = ['', 'bg-light', 'bg-navy-color'];
+export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-light', 'bg-navy-color'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 /** The Image animation values whose images follow the scroll (the parallax). */
 export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];

@@ -287,13 +287,18 @@
           "component": "select",
           "name": "backgroundColor",
           "label": "Background color",
-          "description": "The colour behind the collage. Black (default): #0C0C0D, with light text. Light: white, with dark text. Navy: a deeper navy, with light text.",
+          "description": "The colour behind the collage. Black (default) and Dark: #0C0C0D, with light text. Light: white, with dark text. Navy: a deeper navy, with light text.",
           "valueType": "string",
           "value": "",
           "options": [
             {
               "name": "Black",
               "value": ""
+            },
+
+            {
+              "name": "Dark",
+              "value": "bg-dark"
             },
 
             {
