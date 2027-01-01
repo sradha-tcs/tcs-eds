@@ -12,11 +12,11 @@ import {
  * in the reading order of the mobile layout (Image Position (Mobile)); CSS
  * overlaps the card on the image at every breakpoint. The card shows the
  * quotation marks (SVG icons drawn by CSS, only when the quote has text and
- * Display Quotes is on; off, the card reserves no space for them) and carries
- * BG Color
- * with the matching global theme (theme-light / theme-dark); the block itself
- * stays transparent. Block classes (quote-config.js): image positions and the
- * Quote-only animation options Motion Speed and Animation Trigger, which tune
+ * Display Quotes is on; off, the card reserves no space for them). Block
+ * classes (quote-config.js): image positions, BG Color with the matching
+ * global theme (theme-light / theme-dark) for the whole block (the card takes
+ * the same colour), and the Quote-only animation options Motion Speed and
+ * Animation Trigger, which tune
  * the shared Animation type of the Additional properties tab
  * (scripts.js setupBlockAnimation).
  *

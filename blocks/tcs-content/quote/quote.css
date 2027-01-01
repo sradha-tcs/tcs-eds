@@ -2,8 +2,11 @@
  * Quote: Figma "Text & Image Overlap" (TCS Design System V2, node 7813:14136).
  * The values come from its "Breakpoints/Text-Image-Overlap" variables (named in
  * the comments) in the modes Mobile (below 37.5rem), Tablet (37.5rem) and
- * Desktop (75rem). The component's outer padding (lr, top, bottom) is the
- * section's padding and gutter, so the block adds none.
+ * Desktop (75rem).
+ *
+ * Frame: as in Figma, BG Color fills the whole block, edge to edge across the
+ * section, with the component's outer padding (top, bottom, lr = the gutter)
+ * around the image and card; the content keeps the section's 1440px cap.
  *
  * Mobile and tablet: the image is full width at a fixed height (imageHeight) and
  * the quote card overlaps its bottom (overlap), inset by quoteLeft/quoteInset.
@@ -13,10 +16,15 @@
  * Desktop: the image (702 of 1280) and the card (782 of 1280) overlap by 204;
  * the card sits cardBottomClearance above the image bottom.
  *
- * BG Color styles the card only (.quote-card.bg-*, with the global theme
- * classes); the block and the image have no background.
+ * BG Color (.quote.bg-*, with the global theme class that sets the colour
+ * roles and text colours) colours the block; the card has the same colour, so
+ * it blends in while it still covers the image it overlaps.
  */
 .quote {
+  --quote-bg: var(--color-surface-panel); /* BG Color White; Dark: Blue 950 */
+  --quote-frame-top: 0rem; /* top 0 */
+  --quote-frame-bottom: var(--space-300); /* bottom 12 */
+  --quote-frame-x: var(--padding-lr); /* without an image: the gutter */
   --quote-image-height: 24.375rem; /* imageHeight 390 */
   --quote-overlap: 12.75rem; /* overlap 204 */
   --quote-card-inset: var(--space-300); /* quoteLeft / quoteInset 12 */
@@ -30,16 +38,30 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow-x: clip; /* no sideways scrolling, also while items slide in */
+  padding:
+    var(--quote-frame-top)
+    max(var(--quote-frame-x), calc(var(--quote-frame-center, 0rem) + var(--quote-frame-x)))
+    var(--quote-frame-bottom);
+  background-color: var(--quote-bg);
+  color: var(--color-text-primary);
+}
+
+.quote.bg-grey {
+  --quote-bg: var(--color-surface-canvas);
 }
 
 /*
- * Mobile: Figma lr is 0, so with an image the block spans the screen (image
- * 402 at 402, card inset by quoteLeft). The section wrapper's LR Padding
- * (global.css) is removed here and restored from tablet (lr 24 / 80 = the
- * gutter). Only for a Quote directly in a section, not in a column.
+ * A Quote directly in a section: the colour spans the section, so the
+ * wrapper's LR Padding and 1440px cap (global.css) move into the frame. In a
+ * Fixed Width section --quote-frame-center keeps the content within the cap.
  */
-main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) {
+main > .section > .quote-wrapper {
+  max-width: none;
   padding-inline: 0;
+}
+
+main > .section:not(.full-width) > .quote-wrapper {
+  --quote-frame-center: calc((100% - var(--layout-fixed-max-width)) / 2);
 }
 
 /* Image */
@@ -58,7 +80,7 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
   object-fit: cover; /* Figma: image fill (crop, never distorted) */
 }
 
-/* Card: BG Color, padding cardY / cardX, quotation mark columns */
+/* Card: the block's BG Color, padding cardY / cardX, quotation mark columns */
 .quote .quote-card {
   position: relative;
   z-index: var(--z-index-raised); /* above the image */
@@ -68,12 +90,8 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
   column-gap: var(--space-300); /* Figma: Space/300 */
   min-width: 0;
   padding: var(--quote-card-y) var(--quote-card-x);
-  background-color: var(--color-surface-panel);
+  background-color: var(--quote-bg);
   color: var(--color-text-primary);
-}
-
-.quote .quote-card.bg-grey {
-  background-color: var(--color-surface-canvas);
 }
 
 .quote .quote-card.quote-has-marks {
@@ -167,8 +185,13 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
   display: block;
 }
 
-/* Overlap, mobile and tablet: image rows, then the card over the image's bottom */
+/*
+ * Overlap, mobile and tablet: image rows, then the card over the image's
+ * bottom. Mobile frame lr 0: the image spans the screen (402 at 402).
+ */
 .quote.quote-has-image {
+  --quote-frame-x: 0rem;
+
   grid-template-columns: var(--quote-card-inset) minmax(0, 1fr) var(--quote-card-inset);
   grid-template-rows:
     calc(var(--quote-image-height) - var(--quote-overlap))
@@ -228,11 +251,13 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
     --quote-trailing: 1.75rem; /* trailing 28 */
     --quote-attribution-clearance: var(--space-2000); /* attributionClearance 80 */
     --quote-attribution-size: var(--font-size-heading-4); /* 24 */
+    --quote-frame-top: var(--space-1000); /* top 40 */
+    --quote-frame-bottom: var(--space-600); /* bottom 24 */
   }
 
-  /* lr 24 (tablet) / 80 (desktop): the section's LR Padding again */
-  main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) {
-    padding-inline: var(--padding-lr);
+  /* lr 24 (tablet) / 80 (desktop): the gutter, also with an image */
+  .quote.quote-has-image {
+    --quote-frame-x: var(--padding-lr);
   }
 }
 
@@ -245,6 +270,8 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
     --quote-attribution-clearance: 5.625rem; /* attributionClearance 90 */
     --quote-card-bottom-clearance: 11.4375rem; /* cardBottomClearance 183 */
     --quote-attribution-size: var(--font-size-heading-4); /* 28 */
+    --quote-frame-top: var(--space-3000); /* top 120 */
+    --quote-frame-bottom: var(--space-3000); /* bottom 120 */
   }
 
   /* imageInset 578, overlap 204, quoteInset 498 (of 1280) */
@@ -286,6 +313,12 @@ main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) 
   .quote.quote-has-image.quote-image-left > .quote-card {
     grid-column: 2 / 4;
   }
+}
+
+/* In a column: the column sets the width, so the frame adds no side padding */
+.columns-container .quote,
+.columns-container .quote.quote-has-image {
+  --quote-frame-x: 0rem;
 }
 
 /* Windows high contrast: the quotation marks in the system text colour */

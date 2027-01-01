@@ -110,8 +110,9 @@ export function normalizeConfig(raw = {}) {
 }
 
 /**
- * The block classes for a configuration: layout and motion. The background is
- * not here: it belongs to the quote card only (cardClassesOf).
+ * The block classes for a configuration: layout, BG Color with the global
+ * theme that matches it (the whole block takes the colour, as the Figma frame
+ * does, and its text keeps its contrast), and motion.
  * @param {typeof DEFAULTS} config from normalizeConfig()
  * @param {{ hasImage?: boolean }} [state]
  * @returns {string[]}
@@ -121,6 +122,8 @@ export function classesOf(config, { hasImage = false } = {}) {
     hasImage ? 'quote-has-image' : 'quote-no-image',
     `quote-image-${config.imagePosition}`,
     `quote-image-mobile-${config.imagePositionMobile}`,
+    config.bgColor,
+    BACKGROUNDS[config.bgColor],
   ];
   if (config.motionSpeed) classes.push(config.motionSpeed);
   if (config.animationTrigger) classes.push(config.animationTrigger);
@@ -128,16 +131,16 @@ export function classesOf(config, { hasImage = false } = {}) {
 }
 
 /**
- * The quote card classes: BG Color and the global theme that matches it, so
- * the card's text keeps its contrast while the block itself stays transparent,
- * and quote-has-marks when the card shows its quotation marks (the quote has
- * text and Display Quotes is on). Without it the card reserves no mark columns.
+ * The quote card classes: quote-has-marks when the card shows its quotation
+ * marks (the quote has text and Display Quotes is on). Without it the card
+ * reserves no mark columns. BG Color is on the block (classesOf); the card
+ * takes the same colour from it in CSS.
  * @param {typeof DEFAULTS} config from normalizeConfig()
  * @param {{ hasText?: boolean }} [state] hasText: the quote has text
  * @returns {string[]}
  */
 export function cardClassesOf(config, { hasText = false } = {}) {
-  const classes = [config.bgColor, BACKGROUNDS[config.bgColor]];
+  const classes = [];
   if (hasText && config.displayQuotes !== false) classes.push('quote-has-marks');
   return classes;
 }

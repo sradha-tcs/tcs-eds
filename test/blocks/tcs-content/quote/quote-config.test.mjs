@@ -82,17 +82,19 @@ describe('values', () => {
 describe('block classes (layout and motion)', () => {
   it('defaults with an image', () => {
     assert.deepEqual(classesOf(DEFAULTS, { hasImage: true }), [
-      'quote-has-image', 'quote-image-right', 'quote-image-mobile-top',
+      'quote-has-image', 'quote-image-right', 'quote-image-mobile-top', 'bg-white', 'theme-light',
     ]);
   });
   it('without an image', () => {
     assert.equal(classesOf(DEFAULTS)[0], 'quote-no-image');
   });
-  it('the background is never on the block', () => {
-    Object.keys(BACKGROUNDS).forEach((bg) => {
-      const c = classesOf(config({ bgColor: bg }), { hasImage: true });
-      assert.ok(!c.includes(bg) && !c.some((name) => name.startsWith('theme-')), bg);
-    });
+  it('BG Color is on the block: white and grey light theme, dark the dark theme', () => {
+    const bgOf = (bgColor) => classesOf(config({ bgColor }), { hasImage: true })
+      .filter((name) => /^(bg|theme)-/.test(name));
+    assert.deepEqual(bgOf('bg-white'), ['bg-white', 'theme-light']);
+    assert.deepEqual(bgOf('bg-grey'), ['bg-grey', 'theme-light']);
+    assert.deepEqual(bgOf('bg-dark'), ['bg-dark', 'theme-dark']);
+    assert.deepEqual(bgOf('bg-navy'), ['bg-white', 'theme-light']);
   });
   it('motion classes only when chosen', () => {
     assert.ok(!classesOf(DEFAULTS).some((name) => name.startsWith('motion-')));
@@ -111,11 +113,12 @@ describe('block classes (layout and motion)', () => {
   });
 });
 
-describe('card classes (BG Color and quotation marks)', () => {
-  it('white and grey use the light theme, dark the dark theme', () => {
-    assert.deepEqual(cardClassesOf(DEFAULTS), ['bg-white', 'theme-light']);
-    assert.deepEqual(cardClassesOf(config({ bgColor: 'bg-grey' })), ['bg-grey', 'theme-light']);
-    assert.deepEqual(cardClassesOf(config({ bgColor: 'bg-dark' })), ['bg-dark', 'theme-dark']);
+describe('card classes (quotation marks)', () => {
+  it('the card never repeats the BG Color classes of the block', () => {
+    Object.keys(BACKGROUNDS).forEach((bg) => {
+      const c = cardClassesOf(config({ bgColor: bg }), { hasText: true });
+      assert.ok(!c.some((name) => /^(bg|theme)-/.test(name)), bg);
+    });
   });
   it('quotation marks only when the quote has text', () => {
     assert.ok(!cardClassesOf(DEFAULTS).includes('quote-has-marks'));
@@ -123,7 +126,7 @@ describe('card classes (BG Color and quotation marks)', () => {
   });
   it('Display Quotes off: no quotation marks (and no reserved mark columns)', () => {
     const off = config({ displayQuotes: 'false' });
-    assert.deepEqual(cardClassesOf(off, { hasText: true }), ['bg-white', 'theme-light']);
+    assert.deepEqual(cardClassesOf(off, { hasText: true }), []);
     assert.ok(!cardClassesOf(off).includes('quote-has-marks'));
   });
   it('Display Quotes on or missing: quotation marks', () => {

@@ -1003,13 +1003,13 @@
       "stage": "Quote `decorate()`",
       "sideEffects": "none (pure)",
       "returns": "string[]: `quote-has-image|quote-no-image`, `quote-image-{right|left}`, `quote-image-mobile-{top|bottom}`, `bg-*`, `theme-light|theme-dark`, optional `motion-*`",
-      "limitations": "Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`)."
+      "limitations": "BG Color (`bg-*` and its `theme-*`) colours the whole block, as the Figma frame does. Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`)."
     },
     "blocks/tcs-content/quote/quote-config.js#cardClassesOf": {
       "stage": "Quote `decorate()`",
       "sideEffects": "none (pure)",
-      "returns": "string[]: `bg-*`, `theme-light|theme-dark`, optional `quote-has-marks` (shows the quotation marks: the quote has text and Display Quotes is on)",
-      "limitations": "BG Color goes on the quote card only; the block stays transparent. Without `quote-has-marks` the card reserves no mark columns."
+      "returns": "string[]: empty or `quote-has-marks` (shows the quotation marks: the quote has text and Display Quotes is on)",
+      "limitations": "BG Color is not here: it is on the block (`classesOf`) and the card takes the same colour in CSS. Without `quote-has-marks` the card reserves no mark columns."
     },
     "blocks/tcs-content/quote/quote-config.js#isFileNameAlt": {
       "stage": "Quote `buildMedia()`",
@@ -1056,7 +1056,7 @@
     },
     "blocks/tcs-content/quote/quote.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "replaces the key-value rows with the image and `div.quote-card > figure.quote-content`; layout and motion classes on the block, BG Color and theme on the card; logs invalid option values",
+      "sideEffects": "replaces the key-value rows with the image and `div.quote-card > figure.quote-content`; layout, BG Color with its theme and motion classes on the block, `quote-has-marks` on the card; logs invalid option values",
       "limitations": "Second call is a no-op. Layout from the Figma \"Text-Image-Overlap\" variables; tablet 37.5rem, desktop 75rem (design system).",
       "exampleText": "loaded by loadBlock(); authors insert a Quote and fill the Content tab"
     }

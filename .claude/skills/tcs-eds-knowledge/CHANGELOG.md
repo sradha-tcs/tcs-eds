@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Quote BG Color on the whole block (verified on branch `feature/quote` at `9ca740f`, not committed)
+
+- **`quote`**: BG Color (`bg-white`, `bg-grey`, `bg-dark`) and its global theme class
+  (`theme-light` / `theme-dark`) are now on the block (`classesOf`), not on the card;
+  `cardClassesOf` returns only `quote-has-marks`. As in the Figma frame (component fill =
+  card fill), the colour fills the whole block with the component's outer padding (top /
+  bottom / lr: desktop 120 / 120 / 80, tablet 40 / 24 / 24, mobile 0 / 12 / 0 with an
+  image), and the card has the same colour (`--quote-bg`) so it blends in while still
+  covering the image. A Quote directly in a section spans the section edge to edge (the
+  wrapper's LR Padding and 1440px cap move into the block; in a Fixed Width section the
+  content keeps the cap). In a Columns Container column the frame adds no side padding.
+  Image, card and content sizes unchanged. Property name and values unchanged.
+
 ## 2027-01-01: Quote mobile widths match Figma (verified on branch `feature/quote` at `90cef61`, not committed)
 
 - **`quote`** with an image, directly in a Fixed Width section: on mobile (below 37.5rem)
