@@ -109,9 +109,9 @@ export function sectionClasses(data = {}) {
 
 /**
  * The Background Image of the Content tab, in the form the Proxy Section's
- * decorateBackgroundImage() takes: without alt text it is decorative. The theme
- * overlay stays on, as for sections, unless a container saved with the earlier
- * Image Overlay field turned it off.
+ * decorateBackgroundImage() takes: without alt text it is decorative. As for
+ * sections, the theme overlay tints the image only with a BG Color; Default shows
+ * it as is (and a container saved with the earlier Image Overlay off stays off).
  * @param {Object} data The section's data attributes
  * @returns {{src: string, alt: string, overlay: boolean, position: string}|null}
  */
@@ -121,7 +121,8 @@ export function backgroundImageOf(data = {}) {
   return {
     src,
     alt: String(data.backgroundimagealt ?? data.backgroundimagedescription ?? '').trim(),
-    overlay: text(data.backgroundoverlay) !== 'false',
+    overlay: Object.hasOwn(BACKGROUNDS, text(data.containerbgcolor))
+      && text(data.backgroundoverlay) !== 'false',
     position: 'center',
   };
 }

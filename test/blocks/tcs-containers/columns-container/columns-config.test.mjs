@@ -45,13 +45,21 @@ describe('backgroundImageOf', () => {
 
   it('is decorative without alt text, meaningful with it', () => {
     assert.deepEqual(backgroundImageOf({ backgroundimage: '/media_1.jpg' }), {
-      src: '/media_1.jpg', alt: '', overlay: true, position: 'center',
+      src: '/media_1.jpg', alt: '', overlay: false, position: 'center',
     });
     assert.equal(backgroundImageOf({ backgroundimage: '/media_1.jpg', backgroundimagealt: ' Team at work ' }).alt, 'Team at work');
   });
 
+  it('tints the image only with a BG Color, as sections do', () => {
+    assert.equal(backgroundImageOf({ backgroundimage: '/a.jpg', containerbgcolor: 'bg-navy-color' }).overlay, true);
+    assert.equal(backgroundImageOf({ backgroundimage: '/a.jpg', containerbgcolor: '' }).overlay, false);
+    assert.equal(backgroundImageOf({ backgroundimage: '/a.jpg', containerbgcolor: 'bg-pink' }).overlay, false);
+  });
+
   it('falls back to the earlier alt text field and overlay switch', () => {
-    const image = backgroundImageOf({ backgroundimage: '/a.jpg', backgroundimagedescription: 'Old alt', backgroundoverlay: 'false' });
+    const image = backgroundImageOf({
+      backgroundimage: '/a.jpg', backgroundimagedescription: 'Old alt', backgroundoverlay: 'false', containerbgcolor: 'bg-grey',
+    });
     assert.equal(image.alt, 'Old alt');
     assert.equal(image.overlay, false);
   });

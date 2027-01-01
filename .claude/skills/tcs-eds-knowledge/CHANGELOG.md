@@ -2,7 +2,7 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
-## 2027-01-01: Columns Container without Proxy Section fields (verified on branch `feature/bala` from `tcs-eds` `a93c053`, uncommitted)
+## 2027-01-01: Columns Container without Proxy Section fields (verified on branch `feature/bala` from `tcs-eds` `17280da`, merged with `develop`)
 
 - **`columns-container` model:** the Proxy Section field import is gone. Own tabs:
   Content (`containerBgColor`, `sectionWidth` default `full-width`, `backgroundImage`,
@@ -18,7 +18,135 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 - **NOT VERIFIED:** whether AEM renders `classes_*` fields of a section model as
   section-metadata rows or as classes of the section-metadata element; both are read.
   Dark Green uses an inline placeholder colour until a TCS token exists.
+- **Merged with `develop`:** as in Proxy Section, the background image is tinted only when a
+  BG Color is chosen (`backgroundImageOf()` `overlay`). Columns Container Dark is Grey 900,
+  Proxy Section Dark is Blue 950 (not aligned yet).
 
+## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
+
+- The theme overlay tints a background image only with Style Grey or Dark
+  (`resolveSectionConfig()` `image.overlay`, class `.has-background-overlay`). With Style
+  Default the image shows as is; the Background Image description asks authors to check
+  the text contrast.
+
+## 2027-01-01: Proxy Section Style position and Default (verified on branch `feature/section` from `tcs-eds` `07f1f6f`)
+
+- **Style** is the first TCS field, right after Section Name (Proxy Section and Columns
+  Container), as in the requirements. The model check enforces the position.
+- **Default (blank) applies no colour:** `legacyStyle()` removed, so values saved with the
+  former Style Mode / Background Color no longer colour a section. The model check and
+  unit tests confirm Default sets no class.
+
+## 2026-12-31: Proxy Section Image Overlay and Focal Point removed (verified on branch `feature/section` from `tcs-eds` `a6238c9`)
+
+- `backgroundOverlay` and `backgroundPosition` removed from the dialog, `section-config.js`
+  (`BACKGROUND_POSITIONS`), `proxy-section.js`, the model check and `tcsExtensions`.
+- Every background image keeps the theme overlay (always on) and is cropped around its
+  centre. The `.no-background-overlay` class and `--section-background-position` are gone.
+- Saved values stay in the content and are ignored, without warnings. Proxy Section uses
+  8 dialog cells, Columns Container 14 (limit 17).
+
+## 2026-12-31: Proxy Section Style field (verified on branch `feature/section` from `tcs-eds` `82bbda8`)
+
+- **Style** (`sectionStyle`) replaces Style Mode, Background Color (Light) and Background
+  Color (Dark): Default (blank, no class), Grey (`bg-grey theme-light light`), Dark
+  (`bg-dark dark`). Colours, roles and band spacing come from the global `.light` /
+  `.dark` / `.theme-light` rules; the `.bg-*` rules in `proxy-section.css` are gone.
+- **Existing content:** `legacyStyle()` maps the saved Style Mode / Background Color
+  (Dark Mode → Dark, Light grey → Grey, White / None → Default) until a Style is saved.
+- **Not added (on request):** Navy (`bg-navy-color`) and Dark Green (`bg-dark-green`); no
+  approved colour token exists. A saved unknown value falls back to Default with a warning.
+- Columns Container is back within `xwalk/max-cells` (16 of 17); `npm run lint` passes.
+
+## 2026-12-31: Proxy Section requirements, first part (verified on branch `feature/section` from `tcs-eds` `219eb7b`)
+
+- **Width Type:** `contentWidth` renamed to `sectionWidth`, default Full Width (was Fixed
+  Width). `resolveSectionConfig()` still reads `contentWidth` through the new
+  `readValue()`, so existing sections render as before. Fixed Width behaviour unchanged.
+- **Text width** (new, `textWidth`): With Right Space keeps default content in the left
+  half of the row from 75rem (`proxy-section.css`); blocks keep their width.
+- **Anchor name:** rule `^#?[a-z0-9][a-z0-9-]*$`; `toAnchorId()` keeps a valid name as
+  typed without its `#`. The property stays `id` (the id is in the initial HTML).
+- **Image alt text:** label and description only; the property stays
+  `backgroundImageDescription` (an `Alt` suffix would collapse into `backgroundImage`).
+- **Not done (decision pending):** the single Style field (colours not defined), Fixed
+  Width fix, renames of `name` / `id`. Columns Container now fails `xwalk/max-cells`
+  (18 of 17) because it reuses every Proxy Section field; left as it is on request.
+- First unit tests for `section-config.js`. `section-development.md`, `universal-editor.md`,
+  `accessibility.md`, onboarding, catalog and function notes updated.
+
+## 2027-01-01: History Timeline Milestone is a block item (working tree on `feature/5-blocks`, after `3088749`)
+
+- `_history-timeline.json`: the Milestone definition (`history-timeline-item`) uses `core/franklin/components/block/v1/block/item`, as Adobe's container blocks (boilerplate `_cards.json`) do, so each Milestone renders as a row of the timeline. It was `core/franklin/components/block/v1/block`. Milestones saved before keep their stored resource type; add them again if one doesn't render as a card.
+- `history-timeline-model.test.mjs` checks both resource types.
+
+## 2026-12-31: No hard-coded values in the Video, History Timeline, Proxy Button and Proxy Text CSS (working tree on `feature/5-blocks`, after `f915954`)
+
+- `styles/global.css` component tokens: `--history-timeline-card-1..8-width/height` (Tablet and up: Figma Article-1..8; Mobile: [extension]), `--history-timeline-closing-width` (Figma Continuation/width), `--history-timeline-closing-font-size` / `-line-height` (Figma Tokens/Font Size/22, Line Height/32), `--history-timeline-header-max-width` (375 / 768px, then `--layout-fixed-max-width`), `--video-max-width-square` / `-vertical` ([extension]).
+- History Timeline: the block's own breakpoint overrides are gone (the tokens change per mode); the description uses the Body 3 tokens (line height 22.4px, was 22px). Video: the Pause / Play target uses `--space-1200`. Proxy Button: the underline offset comes from the global link style. Proxy Text: no `0ms` fallback on the word delay.
+- Rendering checked at 375 / 800 / 1300px: unchanged apart from the description line height.
+
+## 2026-12-31: Proxy Button shows its Text for external addresses (working tree on `feature/5-blocks`, after `50c5aee`)
+
+- Text and Title are `linkLabel` / `linkTooltip`: AEM renders a link that is neither an AEM resource nor an `http(s)://`/`#` address (for example `www.google.com`) as plain text and drops the collapsed `linkText` / `linkTitle`, so the button showed the address. `linkText` / `linkTitle` rows and folded anchors are still read; the title `decorateButtons()` copies from the link text is ignored.
+- `normalizeHref()` in `proxy-button-config.js` adds `https://` to bare web addresses; paths, anchors, schemes and file names are unchanged.
+
+## 2026-12-31: Proxy Button matches the Proxy button sheet and is a standalone TCS block (working tree on `feature/5-blocks`, after `c87d656`)
+
+- `proxy-button.model.json` no longer references `models/_button.json`: own definition and fields (`link`, `linkText`, `linkTitle` with the sheet's help texts). Manifest: Adobe Button moved to `replacedByBlocks` (`keptModels: ["button"]`, registered directly for existing default-content buttons); the approved-block exception (`definitionBlocks`) is removed from `model-validator.js`.
+- Additional properties: the shared fields referenced one by one, with Motion Speed (`classes_motionSpeed`: Medium / `motion-fast` / `motion-slow`) and Animation Trigger (`classes_animationTrigger`: On Scroll / `motion-on-load`) after Animation type, shown when an animation is chosen. Only Proxy Button offers them.
+- `setupBlockAnimation()` in `scripts/scripts.js` and `styles/block-options.css`: 0.3 s / 0.9 s durations and On Page Load; blocks without these classes are unchanged.
+
+## 2026-12-31: Proxy Text is one item in Universal Editor (working tree on `feature/5-blocks`, after `da3da68`)
+
+- `proxy-text.js` removes the on-page editing instrumentation (`data-aue-*`, `data-richtext-*`) from the rich-text cell, so the content tree shows Proxy Text without a "Text" item and a click selects the block; the text is edited in the properties panel.
+- Removed the on-page colour palette (`proxy-text-editor.js`), which needs on-page editing. Selected words are coloured with colour links.
+
+## 2026-12-31: Proxy Text colour palette on the page (working tree on `feature/5-blocks`, after `a32a4f6`)
+
+- Removed the rich-text toolbar's Text Colour class picker (`advanced: ["classes"]`) from the `proxy-text` filter.
+- Added `proxy-text-editor.js` (editor only): selecting words while editing shows a palette (Black, Grey 600, White, Grey 200, Remove colour; Alt+Shift+1-4 / Alt+Shift+0) that saves the colour as a colour link, which the published page turns into coloured words. Real links are protected.
+- In the editor, colour links are coloured by their address in CSS; no class is added to the content.
+
+## 2026-12-31: Proxy Text is a standalone TCS block (working tree on `feature/5-blocks`, after `c5a5a64`)
+
+- `proxy-text.model.json` no longer references `models/_text.json`: it holds its own definition, model, fields and filter. The generated `component-*.json` files are unchanged. Proxy Button stays a proxy of Adobe's Button.
+- New manifest section `replacedByBlocks` records Adobe Text (fingerprint, definition ids, replacing block, reason, `keptModels`); the `text` proxy entry is removed.
+- `model-validator.js`: new `checkReplaced` (no Adobe reference, exactly the replacing block with its own model, valid schema, registration, generated files equal); `verify-baseline` and `compare` cover replaced components; governance accepts a replacing block for `ootbReplacements`.
+
+## 2026-12-31: Proxy Text selected-text colour (working tree on `feature/5-blocks`)
+
+- Added a Universal Editor rich-text class picker labelled Text Colour, limited to the four TCS colour classes. A selected text range is styled with the chosen class and the styling persists in published HTML.
+- Kept the whole-block Text Colour field and legacy colour-link handling for existing authored content.
+
+## 2026-12-31: Proxy Text colours (working tree on `feature/5-blocks`)
+
+- Text Style (`textStyle`: Display 1-3, Body 1-3, Label 1) and Alignment (`textAlignment`: Left, Center, Right) as whole-block settings, as in the spreadsheet's toolbar list.
+
+- Text Colour (`textColor`: Black, Grey 600, White, Grey 200) colours the whole block.
+- Colour links: words linked to `#black`, `#grey-600`, `#white` or `#grey-200` become coloured spans on the page (links in the editor); published rich text keeps no colour styles.
+
+## 2026-12-31: Proxy Text is a block (working tree on `feature/5-blocks`)
+
+- Proxy Text inserts `core/franklin/components/block/v1/block` (block `proxy-text`, model `proxy-text`, filter `proxy-text`), approved in `definitionBlocks`; `model-validator.js` lets an approved block open a TCS-only model when Adobe ships none.
+- Style tab aligned to the Proxy text sheet: Enable Text Animation and Maximum width (Full width or Right Space 30%).
+- Rich-text toolbar in the `proxy-text` filter (`rte`): only formatting that reaches the page. Governance lists `proxy-text` as a container with no children.
+
+## 2026-12-31: Proxy Button is a key-value block (working tree on `feature/5-blocks`, after `7c738f1`)
+
+- Proxy Button inserts `core/franklin/components/block/v1/block` (block `proxy-button`, key-value), approved in `definitionBlocks` of `upstream-manifest.json`; `model-validator.js` checks the approval. With Adobe's button resource none of the TCS fields reached the page.
+- Button Type is stored as `linkTarget` (`buttonType` failed `xwalk/no-orphan-collapsible-fields`); `linkType` and `buttonType` are read as aliases. Added the Style tab.
+
+## 2026-12-31: Proxy Button replaced CTA Button (working tree on `feature/5-blocks`)
+
+- Replaced `cta-button` with `proxy-button` in `blocks/tcs-proxy/`.
+- Added Proxy Button views, styles, icons, alignment, modal/new-window behavior and additional properties.
+- Added the shared Additional Properties tab to Proxy Button.
+
+## 2026-12-31: History Timeline integration (working tree on `feature/5-blocks`, `02d484b`)
+
+- Registered History Timeline and its milestones in TCS Content, the section and columns filters, and component governance. Shared Additional properties remain unchanged.
+- The model uses `titleType` and `closingMessage` for EDS compatibility. Universal Editor markup and editing still need verification.
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

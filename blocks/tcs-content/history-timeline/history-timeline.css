@@ -1,0 +1,323 @@
+/*
+ * History Timeline (Figma "History timeline": Light 7813:13383, Dark 8843:12763).
+ * A "start ——— end" line, then one row of outlined milestone cards that
+ * scrolls sideways: bottom-aligned, in a repeating pattern of eight sizes
+ * (Figma Article-1..8; smaller on mobile), each with the year, title and
+ * description over the image. The row ends with "The story continues", and
+ * round Previous / Next buttons sit under it. Colours come from the theme
+ * tokens, so the Dark design follows .theme-dark / dark sections.
+ */
+.history-timeline {
+  /* 0 inside a section's content width; the page gutter in a Full Width section */
+  --history-timeline-gutter: 0;
+  --history-timeline-gap: var(--space-400);
+
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+}
+
+main > .section.full-width > .history-timeline-wrapper .history-timeline {
+  --history-timeline-gutter: var(--padding-lr);
+}
+
+/* Header: start label, the active line, end label, touching (Figma "Year row") */
+.history-timeline .history-timeline-header {
+  display: flex;
+  align-items: center;
+  box-sizing: content-box;
+  max-inline-size: var(--history-timeline-header-max-width);
+  margin: 0;
+  padding-block-start: var(--space-600);
+  padding-inline: var(--history-timeline-gutter);
+  font-size: var(--font-size-scale-6);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
+}
+
+.history-timeline .history-timeline-label {
+  flex: none;
+}
+
+/* the 36px spacer after the end label in Figma */
+.history-timeline .history-timeline-header::after {
+  content: '';
+  flex: none;
+  inline-size: calc(var(--space-800) + var(--space-100));
+}
+
+.history-timeline .history-timeline-line {
+  flex: 1 1 auto;
+  block-size: var(--border-width-100);
+  background-color: var(--careers-photo-backing);
+}
+
+/* The scrolling row */
+.history-timeline .history-timeline-viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: var(--history-timeline-gutter);
+  scrollbar-width: none;
+}
+
+.history-timeline .history-timeline-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.history-timeline .history-timeline-viewport:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.history-timeline .history-timeline-track {
+  display: flex;
+  gap: var(--history-timeline-gap);
+  inline-size: max-content;
+  padding-block: var(--space-2000) var(--space-600);
+  padding-inline: var(--history-timeline-gutter);
+}
+
+.history-timeline .history-timeline-list {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--history-timeline-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cards: the eight Figma sizes (Article-1..8, styles/global.css), repeating */
+.history-timeline .history-timeline-milestone {
+  --history-timeline-card-width: var(--history-timeline-card-1-width);
+  --history-timeline-card-height: var(--history-timeline-card-1-height);
+
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-400);
+  box-sizing: border-box;
+  inline-size: var(--history-timeline-card-width);
+  min-block-size: var(--history-timeline-card-height);
+
+  /* a rule along the top only, as in Figma (the end card has a full outline) */
+  border-block-start: var(--border-width-100) solid var(--color-border-strong);
+  scroll-snap-align: start;
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 2) {
+  --history-timeline-card-width: var(--history-timeline-card-2-width);
+  --history-timeline-card-height: var(--history-timeline-card-2-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 3) {
+  --history-timeline-card-width: var(--history-timeline-card-3-width);
+  --history-timeline-card-height: var(--history-timeline-card-3-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 4) {
+  --history-timeline-card-width: var(--history-timeline-card-4-width);
+  --history-timeline-card-height: var(--history-timeline-card-4-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 5) {
+  --history-timeline-card-width: var(--history-timeline-card-5-width);
+  --history-timeline-card-height: var(--history-timeline-card-5-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 6) {
+  --history-timeline-card-width: var(--history-timeline-card-6-width);
+  --history-timeline-card-height: var(--history-timeline-card-6-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n + 7) {
+  --history-timeline-card-width: var(--history-timeline-card-7-width);
+  --history-timeline-card-height: var(--history-timeline-card-7-height);
+}
+
+.history-timeline .history-timeline-milestone:nth-child(8n) {
+  --history-timeline-card-width: var(--history-timeline-card-8-width);
+  --history-timeline-card-height: var(--history-timeline-card-8-height);
+}
+
+.history-timeline .history-timeline-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  padding-block: var(--space-300) var(--space-200);
+  padding-inline: var(--space-300);
+}
+
+.history-timeline .history-timeline-year {
+  font-size: var(--font-size-scale-10);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-display-1);
+  letter-spacing: var(--letter-spacing-display-1);
+}
+
+.history-timeline .history-timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.history-timeline .history-timeline-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-scale-6);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
+}
+
+.history-timeline .history-timeline-description {
+  color: var(--color-text-section-supporting);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.history-timeline .history-timeline-description > * {
+  margin: 0;
+}
+
+.history-timeline .history-timeline-description > * + * {
+  margin-block-start: var(--space-200);
+}
+
+.history-timeline .history-timeline-figure {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: var(--space-5000);
+  background-color: var(--color-surface-canvas);
+}
+
+.history-timeline .history-timeline-figure :is(picture, img) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.history-timeline .history-timeline-figure img {
+  object-fit: cover;
+}
+
+/* "The story continues": the full height of the row */
+.history-timeline .history-timeline-closing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--history-timeline-closing-width);
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-border-strong);
+  padding: var(--space-400);
+  color: var(--color-text-section-supporting);
+  font-size: var(--history-timeline-closing-font-size);
+  line-height: var(--history-timeline-closing-line-height);
+  text-align: center;
+}
+
+/* Previous / Next: 40px rings with a chevron */
+.history-timeline .history-timeline-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-200);
+  padding-block-end: var(--space-600);
+  padding-inline: var(--history-timeline-gutter);
+}
+
+.history-timeline .history-timeline-controls[hidden] {
+  display: none;
+}
+
+.history-timeline .history-timeline-button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--icon-size-l);
+  block-size: var(--icon-size-l);
+  border: var(--border-width-100) solid var(--color-action-primary);
+  border-radius: var(--radius-full);
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-action-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.history-timeline .history-timeline-button::after {
+  content: '';
+  inline-size: var(--space-400);
+  block-size: var(--space-400);
+  background-color: currentcolor;
+  mask: url('../../../icons/chevron-right.svg') center / contain no-repeat;
+}
+
+.history-timeline .history-timeline-previous::after,
+.history-timeline:dir(rtl) .history-timeline-next::after {
+  transform: scaleX(-1);
+}
+
+.history-timeline:dir(rtl) .history-timeline-previous::after {
+  transform: none;
+}
+
+.history-timeline .history-timeline-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-200);
+}
+
+.history-timeline .history-timeline-button:disabled {
+  border-color: var(--color-border-strong);
+  color: var(--color-border-strong);
+  cursor: default;
+}
+
+.history-timeline .history-timeline-button:not(:disabled):hover {
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.history-timeline .history-timeline-empty {
+  margin: 0;
+  padding: var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  color: var(--color-text-section-supporting);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-timeline .history-timeline-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .history-timeline .history-timeline-line {
+    background-color: CanvasText;
+  }
+
+  .history-timeline .history-timeline-button {
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+
+  .history-timeline .history-timeline-button::after {
+    background-color: ButtonText;
+  }
+
+  .history-timeline .history-timeline-button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .history-timeline .history-timeline-button:disabled::after {
+    background-color: GrayText;
+  }
+}

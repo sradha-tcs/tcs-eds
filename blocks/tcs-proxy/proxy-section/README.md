@@ -12,7 +12,7 @@ at build time, and the decoration runs after the OOTB decoration at runtime.
 | File | Purpose |
 |---|---|
 | `proxy-section.model.json` | `proxy-section` definition (OOTB definition by reference, TCS id), the TCS model extension (OOTB fields by reference, then the TCS fields) and the effective section filter. |
-| `section-config.js` | Approved values: Content Width, Style Mode → theme class, Background Color per mode → Figma colour role, Image Focal Point, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
+| `section-config.js` | Approved values: Width Type, Text width, Style → global.css classes, defaults, anchor rule, `resolveSectionConfig()`. Used by the browser and the check tool. |
 | `proxy-section.js` | Runtime proxy: maps the properties to classes and adds the background image layer and the anchor id. |
 | `proxy-section.css` | Presentation of the TCS properties. Uses only tokens from `styles/global.css`. |
 | `upstream-baseline.json` | The Adobe revision this proxy is built on, plus the documented filter exclusions. |
@@ -115,47 +115,57 @@ that lazy-loads a decorative background image.
 
 | Field | Label | Data attribute | Result |
 |---|---|---|---|
-| `contentWidth` | Content Width | `data-contentwidth` | `.fixed-width` (default) / `.full-width`; layout in global.css |
-| `styleMode` | Style Mode | `data-stylemode` | `.theme-light` / `.theme-dark`; token sets in global.css |
-| `backgroundColorLight` | Background Color, shown for Light Mode | `data-backgroundcolorlight` | `.bg-none` (transparent) / `.bg-light-panel` (default) / `.bg-light-canvas` |
-| `backgroundColorDark` | Background Color, shown for Dark Mode | `data-backgroundcolordark` | `.bg-dark-canvas` (default) / `.bg-dark-panel` |
+| `sectionStyle` | Style (first TCS field, right after Section Name) | `data-sectionstyle` | Default (blank) applies no colour: no class, transparent background. Grey: `.bg-grey.theme-light.light` (Grey 050 band, light roles). Dark: `.bg-dark.dark` (Blue 950 band, light text, links and buttons). Colours, roles and band spacing all come from global.css. |
+| `sectionWidth` | Width Type | `data-sectionwidth`, else `data-contentwidth` (saved before the rename) | `.full-width` (default) / `.fixed-width`; layout in global.css |
+| `textWidth` | Text width | `data-textwidth` | `.text-width-right-space`: from 75rem the default content takes the left half of the row; blocks keep their width. Default `text-width-default` adds no class. |
 | `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
 | `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
-| `backgroundImageDescription` | Background Image Alt Text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
-| `backgroundOverlay` | Image Overlay (default on) | `data-backgroundoverlay` | `.no-background-overlay` when off |
-| `backgroundPosition` | Image Focal Point | `data-backgroundposition` | `--section-background-position` |
-| `id` | Anchor Name | `id` (published) / `data-id` (editor) | Section `id`: normalised, unique, `scroll-margin-top` |
+| `backgroundImageDescription` | Image alt text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
+| `id` | Anchor name | `id` (published) / `data-id` (editor) | Section `id`: rule `^#?[a-z0-9][a-z0-9-]*$`, kept as typed without the optional `#`, unique, `scroll-margin-top` |
 
 Notes:
 
-- **Dependent Background Color:** Universal Editor can't change the options of
-  one dropdown, but it supports a JsonLogic `condition` that shows or hides a
-  field. Each mode therefore has its own field, so an incompatible pair can't be
-  saved, and the inactive mode's value is ignored. Saved values can't be
-  rewritten from the browser; an unknown value falls back to the mode default
-  and logs a console warning.
-- **Theme only when configured:** a section with no Style Mode saved gets no
-  theme class, so it inherits (a fragment inside a dark section stays dark).
-- **Highlight:** OOTB behaviour, unchanged: the default White background doesn't paint
-  over the `highlight` style; every other Background Color wins over it. Proxy Section
-  has no Style field, so this matters only for sections on Adobe's dialog.
-- **None (Light Mode only, Proxy Section only):** no fill, so the page background (or the parent's, for
-  a fragment) shows. Light text colours still apply, so use it on light backgrounds.
-  Dark Mode has no None: dark text needs its dark background. A saved `none` in Dark
-  Mode falls back to Dark blue with a console warning.
-- **Anchor Name:** the field is named `id` because the EDS delivery pipeline
+- **Style (replaced Style Mode and Background Color, 2026-12-31):** one dropdown,
+  as in the requirements: Default, Grey, Dark. Navy (`bg-navy-color`) and Dark
+  Green (`bg-dark-green`) are not added yet (no approved colour token); a saved
+  value that isn't approved falls back to Default with a console warning.
+- **Default means no colour (2027-01-01, as in the requirements):** blank or never
+  saved, the section gets no class. Values saved with the former Style Mode /
+  Background Color fields are ignored, so a section saved as Dark Mode or Light grey
+  shows no colour until an author picks Grey or Dark.
+- **Image Overlay and Image Focal Point removed (2026-12-31, on request):** every
+  background image is cropped around its centre. The theme overlay
+  (`--color-surface-image-overlay`, class `.has-background-overlay`) applies only with
+  Style Grey or Dark (2027-01-01, on request); with Default the image shows as is, so
+  the author must check the text contrast over it (WCAG 1.4.3). Values saved earlier
+  (`backgroundOverlay`, `backgroundPosition`) stay in the content and are ignored.
+- **Default inherits:** no class, so the section shows the page background, and a
+  fragment section inside a Dark section stays dark.
+- **Highlight:** OOTB behaviour, unchanged: Default doesn't paint over the
+  `highlight` style. Proxy Section has no Highlight field, so this matters only for
+  sections on Adobe's dialog.
+- **Width Type (renamed from Content Width, 2026-12-31):** the property is now
+  `sectionWidth` and the default is Full Width. Sections saved earlier keep their
+  `contentWidth` value, which `resolveSectionConfig()` still reads (`readValue()`),
+  so they render as before. Their dialog shows Full Width until an author saves a
+  value. A section with no width saved at all is now Full Width (was Fixed Width).
+- **Text width:** only default content (`.default-content-wrapper`) narrows; it has
+  no effect in a Columns Container, whose content is inside its block.
+- **Image alt text:** the property keeps the name `backgroundImageDescription`. A name
+  ending in `Alt` is collapsed into `backgroundImage` by the Universal Editor rules.
+- **Anchor name:** the field is named `id` because the EDS delivery pipeline
   turns a section-metadata `id` into the section id on published pages.
 
 ### Colour roles (Figma TCS Design System V2, "Color roles")
 
-| Value | Token | Light | Dark |
+| Style | Global classes | Background | Image overlay |
 |---|---|---|---|
-| `light-panel` | `--color-surface-panel` | White | n/a |
-| `light-canvas` | `--color-surface-canvas` | Grey 050 | n/a |
-| `dark-canvas` | `--color-surface-canvas` | n/a | Blue 950 |
-| `dark-panel` | `--color-surface-panel` | n/a | Grey 900 |
+| Default (blank) | none | no colour (transparent) | none: the image shows as is |
+| Grey (`bg-grey`) | `.theme-light.light` | `--color-background-alt` = Grey 050 | 80% white |
+| Dark (`bg-dark`) | `.dark` | `--color-background-alt` = Blue 950 | 80% dark grey |
 
-Overlay: `--color-surface-image-overlay` (Figma "Surface/Hero image overlay"): 80% white, or 80% dark grey.
+Overlay: `--color-surface-image-overlay` (Figma "Surface/Hero image overlay"), class
+`.has-background-overlay`, set only with a Style colour.
 
 ## Validation
 
@@ -168,7 +178,8 @@ fails the build when any of these break:
 - Component types are supported, select defaults are among their options,
   booleans default to booleans, and conditions only reference existing fields.
 - Model options, defaults, labels and the anchor rule match `section-config.js`.
-- Every Background Color value has a `.bg-*` rule in `proxy-section.css`.
+- Model Style options, default and labels match `SECTION_STYLES`, and every class a Style
+  value sets is styled in `styles/global.css`.
 - Registration: the proxy model, definition and filter are registered and the OOTB ones
   are not. There's exactly one section model and filter, and one `proxy-section`
   definition, which equals the OOTB definition except for its id, menu title and the
@@ -210,9 +221,11 @@ the next build, and the validation confirms they're present.
 
 ## Regression scenarios
 
-- Light and Dark, each Background Color, with Fixed Width and Full Width.
+- Style Default, Grey and Dark, with Fixed Width and Full Width; a section saved with the former Style Mode / Background Color (no colour).
 - Rounded Edge on and off, with and without a background image.
-- Background image, decorative and meaningful, with the overlay on and off, and each focal point.
-- Anchor Name: direct URL, in-page link, keyboard (Tab after following the link), a duplicate, and invalid input.
+- Background image, decorative and meaningful, in each Style (overlay with Grey and Dark only, none with Default; the image is centred).
+- Width Type: a section saved with `contentWidth` (old), one saved with `sectionWidth`, and one with neither (Full Width).
+- Text width With Right Space below and above 75rem, with default content and a block in the section.
+- Anchor name: direct URL, in-page link, keyboard (Tab after following the link), a leading `#` or digit, a duplicate, and invalid input.
 - A section with no TCS properties, and the OOTB Highlight style.
 - At 375, 768, 1024, 1440, 1920 and 2560px, plus 200% zoom.

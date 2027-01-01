@@ -29,16 +29,20 @@ Supported reference forms (checked by `model-composer.js`):
 |---|---|---|
 | Whole list | `{ "...": "../../../models/_button.json#/models/button/fields" }` | every Adobe field, in Adobe's order. New Adobe fields arrive automatically. |
 | One field by name | `{ "...": "../../../models/_section.json#/models/section/fields/name" }` | that field only. Used when an Adobe field is excluded. |
-| Whole models array | `{ "...": "../../../models/_text.json#/models" }` | Adobe's models unchanged (Text has none today) |
-| Definition by id + overrides | `{ "...": "../../../models/_button.json#/definitions/button", "id": "proxy-button", "title": "Proxy Button" }` | Adobe's definition, with only `id`, `title` (and `plugins`) replaced. The overrides are shallow: `plugins` replaces the whole object. |
+| Whole models array | `{ "...": "../../../models/_image.json#/models" }` | Adobe's models unchanged |
+| Definition by id + overrides | `{ "...": "../../../models/_title.json#/definitions/title", "id": "proxy-title", "title": "Proxy Title" }` | Adobe's definition, with only `id`, `title` (and `plugins`) replaced. The overrides are shallow: `plugins` replaces the whole object. |
+
+Proxy Text and Proxy Button are not proxies: they are standalone TCS blocks whose
+`*.model.json` references no Adobe file (only the shared `models/_additional-properties.json`).
+See section 3 (`replacedByBlocks`).
 
 ## 2. Adobe models at the baseline (`941e2bc`, upstream `main` unchanged on 2026-12-27)
 
 | Adobe file (last upstream change) | Definition / resource type | Model and fields (control, default) | Rendering dependency | TCS proxy | TCS customisation |
 |---|---|---|---|---|---|
-| `_button.json` (`986b77f`) | `button`, `core/franklin/components/button/v1/button`, model `button` | `link` aem-content, `linkText` text, `linkTitle` text, `linkType` select (``/`primary`/`secondary`) | `decorateButtons()` in `scripts/scripts.js` (bold = primary, italic = secondary, both = accent) | `proxy-button` | id/title only |
+| `_button.json` (`986b77f`) | `button`, `core/franklin/components/button/v1/button`, model `button` | `link` aem-content, `linkText` text, `linkTitle` text, `linkType` select (``/`primary`/`secondary`) | `decorateButtons()` in `scripts/scripts.js` (bold = primary, italic = secondary, both = accent) | none: replaced by the standalone block `proxy-button` (`replacedByBlocks`); Adobe's `button` model stays registered for existing buttons | n/a |
 | `_image.json` (`986b77f`) | `image`, `.../image/v1/image`, no template model (the component emits `image`) | `image` reference, `imageAlt` text | Default content `<picture>`; `styles/global.css` media rules | `proxy-image` | id/title only |
-| `_text.json` (`986b77f`) | `text`, `.../text/v1/text`, no model | none: inline rich text (`data-richtext-model="text"`) | `decorateButtons()`, `editor-support-rte.js` | `proxy-text` | id/title only |
+| `_text.json` (`986b77f`) | `text`, `.../text/v1/text`, no model | none: inline rich text (`data-richtext-model="text"`) | `decorateButtons()`, `editor-support-rte.js` | none: replaced by the standalone block `proxy-text` (`replacedByBlocks`) | n/a |
 | `_title.json` (`986b77f`) | `title`, `.../title/v1/title`, model `title` | `title` text, `titleType` select (`h1`–`h6`) | headings in `styles/global.css` | `proxy-title` | id/title only |
 | `_page.json` (`39837e6`) | no definition (page model) | `page-metadata`: `jcr:title`, `jcr:description`, `keywords` (text) | AEM head metadata | `proxy-page` (models only) | none |
 | `_section.json` (`b8486fc`) | `section`, `.../section/v1/section`, model `section` | `name` text, `style` multiselect (`highlight`) | `decorateSections()` (aem.js), then `decorateProxySections()` | `proxy-section` | derived model `proxy-section` (no `style`) + 10 TCS fields, template name "Proxy Section", own filter |
@@ -60,6 +64,7 @@ so they are recorded in `filterExclusions` in `proxy-section/upstream-baseline.j
 | `definitionModels` | the definition opens a derived model instead of Adobe's |
 | `definitionTemplateDefaults` | extra `template` keys (for example `name`) that may not clash with Adobe's keys |
 | `runtimeFiles` | the only `.js`/`.css`/`.mjs` allowed in the proxy folder |
+| `replacedByBlocks.<key>` (`upstreamFile`, `sha256`, `upstreamLastChangedIn`, `definitionIds`, `replacedBy`, `blockModel`, `reason`, `keptModels`) | an Adobe component replaced by a standalone TCS block in TCS Proxy (today Text → `proxy-text`, Button → `proxy-button`): Adobe's file stays fingerprinted for upgrades, its definitions are never registered, `keptModels` (all of Adobe's models or none) stay registered exactly as shipped, and the block file must reference no Adobe file |
 
 ## 4. Procedures
 
@@ -121,8 +126,9 @@ Adobe's component, and the same decorators handle it (verified at `b1e9c29`,
 
 | Proxy | Rendered as | Decorated by |
 |---|---|---|
-| Proxy Text, Proxy Title, Proxy Image | default content (`<p>`, `<hN>`, `<picture>`) | `decorateMain()`: `decorateIcons` (icons in text). No block JS or CSS. |
-| Proxy Button | a link in `<p>` with `<strong>` / `<em>` | `decorateButtons()` → `p.button-wrapper > a.button.primary/secondary/accent` |
+| Proxy Title, Proxy Image | default content (`<hN>`, `<picture>`) | `decorateMain()`: `decorateIcons` (icons in text). No block JS or CSS. |
+| Proxy Text, Proxy Button (standalone TCS blocks) | key-value block `div.proxy-text` / `div.proxy-button` | `loadBlock()` via `BLOCK_PATHS` → `proxy-text.js` / `proxy-button.js` |
+| Existing default-content buttons | a link in `<p>` with `<strong>` / `<em>` | `decorateButtons()` → `p.button-wrapper > a.button.primary/secondary/accent` |
 | Proxy Section | a section with `data-*` properties | Adobe `decorateSections()`, then TCS `decorateProxySections()` |
 | Proxy Page | page metadata in `<head>` | `getMetadata()` readers (header `nav`, footer `footer`, `decorateTemplateAndTheme`) |
 

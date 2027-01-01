@@ -1,17 +1,301 @@
 {
   "definitions": [
     {
-      "...": "../../../models/_button.json#/definitions/button",
+      "title": "Proxy Button",
       "id": "proxy-button",
-      "title": "Proxy Button"
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Proxy Button",
+              "model": "proxy-button",
+              "key-value": true,
+              "linkTarget": "default",
+              "linkView": "button",
+              "linkStyle": "primary",
+              "linkIcon": "arrow-right",
+              "linkAlignment": "left",
+              "textDecoration": "none"
+            }
+          }
+        }
+      }
     }
   ],
   "models": [
     {
-      "id": "button",
+      "id": "proxy-button",
       "fields": [
         {
-          "...": "../../../models/_button.json#/models/button/fields"
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link",
+          "description": "An AEM page, an asset or a URL."
+        },
+        {
+          "component": "text",
+          "name": "linkLabel",
+          "label": "Text",
+          "description": "The label of the button (the accessible name of an icon button).",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "linkTooltip",
+          "label": "Title",
+          "description": "Optional tooltip (most buttons need none).",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkTarget",
+          "label": "Button Type",
+          "description": "Default: opens in the same window. New Window, or Modal: opens over the page (a page of this site).",
+          "value": "default",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "New Window",
+              "value": "newWindow"
+            },
+            {
+              "name": "Modal",
+              "value": "modal"
+            }
+          ]
+        },
+        {
+          "component": "tab",
+          "name": "styleTab",
+          "label": "Style"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkView",
+          "label": "View",
+          "description": "Button, an icon-only button (choose its Icon) or a text link.",
+          "value": "button",
+          "options": [
+            {
+              "name": "Button",
+              "value": "button"
+            },
+            {
+              "name": "Icon",
+              "value": "icon"
+            },
+            {
+              "name": "Link",
+              "value": "link"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkStyle",
+          "label": "Style",
+          "description": "The emphasis of the Button and Icon views.",
+          "value": "primary",
+          "condition": {
+            "!==": [
+              {
+                "var": "linkView"
+              },
+              "link"
+            ]
+          },
+          "options": [
+            {
+              "name": "Primary",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "name": "Tertiary",
+              "value": "tertiary"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkIcon",
+          "label": "Icon",
+          "description": "The icon of the Icon view; the Text becomes its accessible name.",
+          "value": "arrow-right",
+          "condition": {
+            "===": [
+              {
+                "var": "linkView"
+              },
+              "icon"
+            ]
+          },
+          "options": [
+            {
+              "name": "Arrow right",
+              "value": "arrow-right"
+            },
+            {
+              "name": "Chevron right",
+              "value": "chevron-right"
+            },
+            {
+              "name": "Chevron down",
+              "value": "chevron-down"
+            },
+            {
+              "name": "Search",
+              "value": "search"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "linkAlignment",
+          "label": "Alignment",
+          "description": "Where the button sits in its section or column.",
+          "value": "left",
+          "options": [
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textDecoration",
+          "label": "Text Decoration",
+          "description": "The text decoration of the button. Default: none; Underline underlines the label.",
+          "value": "none",
+          "options": [
+            {
+              "name": "Default",
+              "value": "none"
+            },
+            {
+              "name": "Underline",
+              "value": "underline"
+            }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/additional-properties"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_anchor"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_hide-block"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_animation"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_motionSpeed",
+          "label": "Motion Speed",
+          "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes_animation"
+              },
+              "animate-none"
+            ]
+          },
+          "options": [
+            {
+              "name": "Medium",
+              "value": ""
+            },
+            {
+              "name": "Fast",
+              "value": "motion-fast"
+            },
+            {
+              "name": "Slow",
+              "value": "motion-slow"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_animationTrigger",
+          "label": "Animation Trigger",
+          "description": "When the animation runs. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes_animation"
+              },
+              "animate-none"
+            ]
+          },
+          "options": [
+            {
+              "name": "On Scroll / Viewport Entry",
+              "value": ""
+            },
+            {
+              "name": "On Page Load",
+              "value": "motion-on-load"
+            }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingLeft"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingRight"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingTop"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingBottom"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginLeft"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginRight"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginTop"
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginBottom"
         }
       ]
     }
