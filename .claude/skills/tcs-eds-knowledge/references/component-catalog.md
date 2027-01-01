@@ -25,7 +25,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 8f431e0 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | 248c601 2027-01-01 (+ uncommitted changes) |
+| [conversation-canvas](#conversation-canvas) | TCS Content | `section`, `columns-container` | `conversation-canvas` | loadBlock() via BLOCK_PATHS `tcs-content/conversation-canvas` | 48dedbf 2027-01-01 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
@@ -194,7 +194,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Desktop (from 1200px) done; tablet and mobile tuning is the next step. The site menu reads `/query-index.json`, which AEM author doesn't have ("No pages found" in Universal Editor). The journey doesn't run in Universal Editor. |
 | 21 | Example usage | Add > Conversation Canvas; set the Title and the Search bar, then add Conversation Canvas Buttons as quick actions. |
-| 22 | Last verified revision | 248c601 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 48dedbf 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `header`, `footer`, `columns-container` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the journey runs on scroll and resize (`canvas-controller.js`) |

@@ -145,8 +145,9 @@ listed separately; their parent's entry names them where it matters.
 | [addPrompts](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-addprompts) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:85` | yes | no | `decorate()` (search form) | NOT VERIFIED |
 | [createIcon](#blocks-tcs-content-conversation-canvas-canvas-search-js-createicon) | `blocks/tcs-content/conversation-canvas/canvas-search.js:21` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buttonIcon](#blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon) | `blocks/tcs-content/conversation-canvas/canvas-search.js:35` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [setUpVoice](#blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice) | `blocks/tcs-content/conversation-canvas/canvas-search.js:50` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildSearchForm](#blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform) | `blocks/tcs-content/conversation-canvas/canvas-search.js:98` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [watchHowFocusMoves](#blocks-tcs-content-conversation-canvas-canvas-search-js-watchhowfocusmoves) | `blocks/tcs-content/conversation-canvas/canvas-search.js:51` | no | no | first search bar built (Conversation Canvas `decorate()`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [setUpVoice](#blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice) | `blocks/tcs-content/conversation-canvas/canvas-search.js:68` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildSearchForm](#blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform) | `blocks/tcs-content/conversation-canvas/canvas-search.js:116` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [parseColor](#blocks-tcs-content-conversation-canvas-canvas-tone-js-parsecolor) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:23` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [luminance](#blocks-tcs-content-conversation-canvas-canvas-tone-js-luminance) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:40` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [toneOf](#blocks-tcs-content-conversation-canvas-canvas-tone-js-toneof) | `blocks/tcs-content/conversation-canvas/canvas-tone.js:58` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3480,7 +3481,7 @@ NOT VERIFIED Last commit: 248c601 2027-01-01.
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 3ccf8d6 2027-01-01.
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 3ccf8d6 2027-01-01 (+ uncommitted changes).
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -3505,7 +3506,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:36`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -3528,16 +3529,41 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 15 | Accessibility | labelled field and buttons, `role="status"` messages, `aria-pressed` voice button left out when the browser has no speech recognition |
 | 16 | Performance | small and synchronous; speech recognition starts only on click |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:138`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:156`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+
+### watchHowFocusMoves (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-watchhowfocusmoves"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `watchHowFocusMoves`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:51` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Starts remembering (once, for all search bars) if a click, a tap or Tab moved the focus. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | first search bar built (Conversation Canvas `decorate()`) |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | adds one passive capture `pointerdown` and `keydown` (Tab) listener on the document, once |
+| 10 | Dependencies | none |
+| 11 | Consumers | buildSearchForm |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | labelled field and buttons, `role="status"` messages, `aria-pressed` voice button left out when the browser has no speech recognition |
+| 16 | Performance | small and synchronous; speech recognition starts only on click |
+| 17 | Existing tests | none (DOM; checked manually on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:197`: `watchHowFocusMoves();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setUpVoice`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:50` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:68` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Lets the visitor say the question. Only offered by browsers with speech recognition; elsewhere the voice button is left out. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3553,24 +3579,24 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 15 | Accessibility | labelled field and buttons, `role="status"` messages, `aria-pressed` voice button left out when the browser has no speech recognition |
 | 16 | Performance | small and synchronous; speech recognition starts only on click |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:139`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:157`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildSearchForm (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:98` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-search.js:116` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds the search form. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) |
 | 7 | Input parameters | `{ id, prompts, searchPage, buttonStyle = 'primary', buttonTooltip, buttonImage = null, voiceImage = null, voiceLabel, }` |
 | 8 | Return value | {HTMLFormElement} |
-| 9 | Side effects | submit listener; dispatches the cancelable `conversation-canvas:search` event |
-| 10 | Dependencies | `buttonIcon`, `setUpVoice`, `addPrompts (default) (blocks/tcs-content/conversation-canvas/canvas-prompts.js)` |
+| 9 | Side effects | submit and focusin listeners; dispatches the cancelable `conversation-canvas:search` event; toggles `.conversation-canvas-pointer-focus` (no bar focus ring after a click or tap) |
+| 10 | Dependencies | `buttonIcon`, `watchHowFocusMoves`, `setUpVoice`, `addPrompts (default) (blocks/tcs-content/conversation-canvas/canvas-prompts.js)` |
 | 11 | Consumers | none found in the repository |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3580,7 +3606,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 

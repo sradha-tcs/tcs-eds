@@ -512,16 +512,14 @@ main > .section.full-width .conversation-canvas {
   }
 }
 
-/* Figma "Search": the box around the field, 8px before the text. The sliding prompts lie
-   over the field (canvas-prompts.js). */
+/* The box around the field: as big as the field. The sliding prompts lie over it
+   (canvas-prompts.js). */
 .conversation-canvas .conversation-canvas-field {
   position: relative;
   display: flex;
   flex: 1;
   align-items: center;
   min-inline-size: 0;
-  min-block-size: 1.4375rem; /* 23px, Figma */
-  padding-inline-start: var(--space-200); /* 8px */
 }
 
 /* The question and the prompts: Figma "Label 1", in the text colour */
@@ -533,10 +531,13 @@ main > .section.full-width .conversation-canvas {
   line-height: var(--line-height-label-1);
 }
 
+/* Figma "Search": the field itself, 467px wide (it fills the row) and 23px high, with 8px
+   before the text */
 .conversation-canvas .conversation-canvas-input {
   flex: 1;
   min-inline-size: 0;
-  padding: 0;
+  block-size: 1.4375rem; /* 23px */
+  padding: 0 0 0 var(--space-200); /* 8px */
   border: 0;
   background: none;
   appearance: none;
@@ -569,12 +570,13 @@ main > .section.full-width .conversation-canvas {
   visibility: hidden;
 }
 
-/* The focus ring goes around the whole bar instead of inside it */
+/* The focus ring goes around the whole bar instead of inside it, and only for keyboard
+   users: not when the visitor clicked or tapped into the bar (canvas-search.js) */
 .conversation-canvas .conversation-canvas-input:focus-visible {
   outline: none;
 }
 
-.conversation-canvas .conversation-canvas-search:has(.conversation-canvas-input:focus-visible) {
+.conversation-canvas .conversation-canvas-search:not(.conversation-canvas-pointer-focus):has(.conversation-canvas-input:focus-visible) {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: var(--border-width-200);
 }

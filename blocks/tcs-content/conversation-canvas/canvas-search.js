@@ -39,6 +39,24 @@ function buttonIcon(image, fallback) {
   return image;
 }
 
+/*
+ * The focus ring round the search bar is for keyboard users (WCAG 2.4.7 Focus Visible).
+ * A text field counts as :focus-visible even when it is clicked, so the browser can't tell
+ * a click from a Tab for us: the page remembers how the visitor last moved the focus.
+ */
+let focusByPointer = false;
+let watchingFocus = false;
+
+/** Starts remembering (once, for all search bars) if a click, a tap or Tab moved the focus. */
+function watchHowFocusMoves() {
+  if (watchingFocus) return;
+  watchingFocus = true;
+  document.addEventListener('pointerdown', () => { focusByPointer = true; }, { capture: true, passive: true });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') focusByPointer = false;
+  }, { capture: true, passive: true });
+}
+
 /**
  * Lets the visitor say the question. Only offered by browsers with speech recognition;
  * elsewhere the voice button is left out.
@@ -173,6 +191,13 @@ export default function buildSearchForm({
   const area = document.createElement('div');
   area.className = 'conversation-canvas-input-area';
   area.append(field, controls);
+
+  // no focus ring when the visitor clicked or tapped into the bar (the caret shows where
+  // they are); a bar the focus moves on to (canvas-controller.js) follows the same rule
+  watchHowFocusMoves();
+  form.addEventListener('focusin', () => {
+    form.classList.toggle('conversation-canvas-pointer-focus', focusByPointer);
+  });
 
   form.append(label, area, status);
   addPrompts(field, input, prompts);

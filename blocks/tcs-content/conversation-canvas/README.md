@@ -165,7 +165,7 @@ Figma frames, one box in the other:
 |---|---|---|---|
 | Prompt input | `form.conversation-canvas-search` | 599 × 72px | 12px |
 | Input area CTA | `div.conversation-canvas-input-area` | 575 × 48px | 4px 12px |
-| Search | `div.conversation-canvas-field` | 467 × 23px | 8px before the text |
+| Search | `input.conversation-canvas-input` (in `div.conversation-canvas-field`, the same size) | 467 × 23px | 8px before the text |
 | Controls | `div.conversation-canvas-controls` | 84 × 36px | 12px between the buttons |
 
 Figma draws the border inside the frame, over the padding; an inset shadow does the same, so
@@ -354,8 +354,13 @@ stays docked in the page until its slot leaves the top of the window.
   - a section's row is a list named "… : sub-pages";
   - icons are `aria-hidden`.
 - **Messages:** they are in a `role="status"` region, shown under the bar.
-- **Focus:** the global focus ring stays. The search field's ring goes around the whole bar,
-  and blue buttons get a dark ring.
+- **Focus (2.4.7 Focus Visible):** the global focus ring stays, and blue buttons get a dark ring.
+  The search field's ring goes around the whole bar, for keyboard users only: a text field
+  counts as `:focus-visible` even when clicked, so `canvas-search.js` remembers whether a
+  click or tap or the Tab key last moved the focus. After a click or tap the bar gets
+  `.conversation-canvas-pointer-focus` and no ring (the caret shows where the visitor is);
+  Tab or Shift+Tab into the field shows the ring again. A bar the focus is handed to while
+  scrolling follows the same rule.
 - **Keyboard:** the order is the reading order: menu button, search field, voice, submit,
   then the pills under the bar. Escape goes back from a section's row, then closes the menu
   and puts the focus back on its button. Tabbing out of the bar closes the
