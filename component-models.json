@@ -9,7 +9,7 @@
         "label": "Title"
       },
       {
-        "component": "text",
+        "component": "textarea",
         "valueType": "string",
         "name": "jcr:description",
         "label": "Description"
@@ -22,12 +22,477 @@
         "label": "Keywords"
       },
       {
+        "component": "aem-tag",
+        "valueType": "string",
+        "name": "tags",
+        "label": "Tags",
+        "multi": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "canonical-url",
+        "label": "Canonical URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "teaser-title",
+        "label": "Teaser Title",
+        "description": "The title shown when this page is promoted in cards and lists. If empty, the page Title will be used as a fallback."
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "teaser-desc",
+        "label": "Teaser Description",
+        "description": "The short text shown when this page is promoted in cards and lists. If empty, the page Description will be used as a fallback."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "teaser-image",
+        "label": "Teaser Image"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Share Image",
+        "multi": false,
+        "description": "The image shown when this page is shared on social media (Open Graph and X/Twitter). If empty, the page's first image will be used as a fallback, or the site's default image."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "image-alt",
+        "label": "Share Image Alt Text",
+        "description": "Describes the share image for people who can't see it. If empty, the alt text of the page's first image will be used as a fallback."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "page-type",
+        "label": "Page Type",
+        "description": "The kind of page, e.g. Home, Article or Press Release. Also used as the Open Graph type when the page is shared on social media.",
+        "options": [
+          {
+            "name": "Home",
+            "value": "home"
+          },
+          {
+            "name": "Landing",
+            "value": "landing"
+          },
+          {
+            "name": "Listing",
+            "value": "listing"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "Press Release",
+            "value": "press-release"
+          },
+          {
+            "name": "Profile",
+            "value": "profile"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content-type",
+        "label": "Content Type",
+        "options": [
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "Whitepaper",
+            "value": "whitepaper"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Case Study",
+            "value": "case-study"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          },
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Analyst Report",
+            "value": "analyst-report"
+          },
+          {
+            "name": "Testimonial",
+            "value": "testimonial"
+          },
+          {
+            "name": "Research",
+            "value": "research"
+          },
+          {
+            "name": "News Alert",
+            "value": "news-alert"
+          },
+          {
+            "name": "Press Release",
+            "value": "press-release"
+          },
+          {
+            "name": "Collection",
+            "value": "collection"
+          },
+          {
+            "name": "Careers",
+            "value": "careers"
+          },
+          {
+            "name": "Products",
+            "value": "products"
+          },
+          {
+            "name": "Who We Are",
+            "value": "who-we-are"
+          },
+          {
+            "name": "Investors",
+            "value": "investors"
+          },
+          {
+            "name": "Industry",
+            "value": "industry"
+          },
+          {
+            "name": "Services",
+            "value": "services"
+          },
+          {
+            "name": "What We Do",
+            "value": "what-we-do"
+          },
+          {
+            "name": "News & Events",
+            "value": "news-and-events"
+          },
+          {
+            "name": "Author",
+            "value": "author"
+          },
+          {
+            "name": "Home",
+            "value": "home"
+          }
+        ]
+      },
+      {
+        "component": "multiselect",
+        "valueType": "string[]",
+        "name": "robots",
+        "label": "Robots",
+        "description": "Tells search engines how to handle this page. Leave No index and No follow unselected to let them index the page and follow its links. Choose at most one Max image preview option.",
+        "value": [
+          "max-image-preview:large"
+        ],
+        "options": [
+          {
+            "name": "No index (keep out of search results)",
+            "value": "noindex"
+          },
+          {
+            "name": "No follow (don't follow the page's links)",
+            "value": "nofollow"
+          },
+          {
+            "name": "No snippet (no text preview in results)",
+            "value": "nosnippet"
+          },
+          {
+            "name": "No image index (don't index the page's images)",
+            "value": "noimageindex"
+          },
+          {
+            "name": "Max image preview: Large",
+            "value": "max-image-preview:large"
+          },
+          {
+            "name": "Max image preview: Standard",
+            "value": "max-image-preview:standard"
+          },
+          {
+            "name": "Max image preview: None",
+            "value": "max-image-preview:none"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "nav",
+        "label": "Navigation Path",
+        "description": "Site setting, shown only when Page Type is Home. The navigation fragment shown in the page header.",
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "footer",
+        "label": "Footer Path",
+        "description": "Site setting, shown only when Page Type is Home. The footer fragment shown at the bottom of the page.",
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "error-page",
+        "label": "404 Path",
+        "description": "Site setting, shown only when Page Type is Home. The page shown when a page can't be found (404).",
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
         "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-in-nav",
+        "label": "Hide in Nav",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-header",
+        "label": "Hide Header",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-footer",
+        "label": "Hide Footer",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hide-canvas",
+        "label": "Hide Canvas",
+        "description": "Hides the conversation canvas on this page.",
+        "value": false
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
         "name": "darkmode",
         "label": "Dark Mode",
-        "description": "Shows the whole page, including every section and block, in the Dark colour theme. Off shows the page in Light.",
-        "valueType": "boolean",
+        "description": "Shows the whole page, including every section and block, in the Dark colour theme. Off shows the page in Light. Visitors can switch it for the page view with the Dark mode switch in the header.",
         "value": false
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "aep-dc-script",
+        "label": "AEP DC SDK Script",
+        "description": "Site setting, shown only when Page Type is Home. The Adobe Experience Platform Data Collection (Tags) script of the site.",
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author-list",
+        "label": "Author ID",
+        "multi": true
+      },
+      {
+        "component": "date-time",
+        "valueType": "date",
+        "name": "publish-date",
+        "label": "Publish Date"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "audio-file-path",
+        "label": "Audio File Path"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "reading-time",
+        "label": "Reading Time"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "region",
+        "label": "Region",
+        "description": "Site setting, shown only when Page Type is Home. The region the site is for.",
+        "options": [
+          {
+            "name": "Global",
+            "value": "global"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "country",
+        "label": "Country",
+        "description": "Site setting, shown only when Page Type is Home. The country the site is for.",
+        "options": [
+          {
+            "name": "United States",
+            "value": "us"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "language",
+        "label": "Language",
+        "description": "Site setting, shown only when Page Type is Home. The language of the site's content.",
+        "options": [
+          {
+            "name": "English",
+            "value": "en"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "page-type"
+            },
+            "home"
+          ]
+        }
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "card-priority",
+        "label": "Card Priority"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "featured",
+        "label": "Featured",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "feature-type",
+        "label": "Feature Type",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Top",
+            "value": "top"
+          },
+          {
+            "name": "Bottom",
+            "value": "bottom"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "featured-image",
+        "label": "Featured Image",
+        "description": "The image shown when this page is featured. If empty, the Teaser Image will be used as a fallback.",
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "featured-priority",
+        "label": "Featured Priority",
+        "condition": {
+          "===": [
+            {
+              "var": "featured"
+            },
+            true
+          ]
+        }
       }
     ]
   },

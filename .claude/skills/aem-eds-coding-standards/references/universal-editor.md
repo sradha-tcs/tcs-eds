@@ -42,6 +42,11 @@ postbuild:json ──> model-validator.js validate + section-model-check.mjs val
     example `"../../../models/_section.json#/models/section/fields/name"`), so a field
     Adobe adds later fails the build until it is added or excluded. Adobe's own model
     stays registered exactly as shipped.
+  - **Change how an Adobe field is shown (not how it is stored):** reference the field
+    by name with the changed display keys next to the reference (`component`, `label`,
+    `description`, `placeholder`; never `name`, `valueType` or `multi`), recorded in
+    `adobeFieldOverrides` (model id → field name → `values`, `reason`). The model then
+    references Adobe's fields one by one. Today: page Description as `textarea`.
   - **Point a definition at a derived model:** `definitionModels`.
   - **Add a TCS default to Adobe's `template`:** the definition carries a full
     `plugins` object (merge-json-cli replaces it as a whole), equal to Adobe's plus only
