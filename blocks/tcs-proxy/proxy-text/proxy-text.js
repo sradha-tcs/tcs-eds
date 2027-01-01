@@ -1,19 +1,25 @@
-import { isEditor } from '../../../scripts/scripts.js';
+import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  TEXT_ALIGNMENTS, TEXT_COLORS, TEXT_STYLES, colorOfLink, isSpace, normalizeConfig, settingOfValue,
-  splitWords, wordDelay,
+  TEXT_ALIGNMENTS, TEXT_COLORS, TEXT_STYLES, isSpace, normalizeConfig, settingOfValue,
+  splitWords, styleOfLink, wordDelay,
 } from './proxy-text-config.js';
 
 /*
  * Proxy Text: authored rich text in a block, so its Style options (block
  * classes) reach the page. Content contract: one row, one cell holding the
- * rich text (field "text"). This script reads key-value options, turns colour
- * links (#black, #grey-600, #white, #grey-200) into coloured words and wraps
- * words only for Enable Text Animation. In Universal Editor the text is edited
- * in the properties panel, not on the page, so the block is one item in the
- * content tree (see removeInlineEditing).
+ * rich text (field "text"). The rich-text cell is kept in place, so Universal
+ * Editor can edit it on the page. This script reads key-value options, turns
+ * style links (styleOfLink: the colour, text style and alignment of selected
+ * text) into styled text and wraps words only for Enable Text Animation. In
+ * the editor it adds the on-page toolbar that writes style links
+ * (proxy-text-editor.js).
  * Runs once per element (data-proxy-text-ready).
  */
+
+const FILTER = 'proxy-text';
+
+// the elements a style link's alignment (and a whole-paragraph style) applies to
+const PARAGRAPHS = 'p, h1, h2, h3, h4, h5, h6, li, blockquote';
 
 const normalizeKey = (key) => String(key || '').toLowerCase()
   .replace(/[^a-z0-9]/g, '');
@@ -63,24 +69,6 @@ function readBlock(block) {
   return { values, content, textRow };
 }
 
-const isInstrumentation = (name) => name.startsWith('data-aue-') || name.startsWith('data-richtext-');
-
-/**
- * Universal Editor lists every on-page editable field as its own item in the
- * content tree ("Text" under Proxy Text), and a click on the words selects it
- * instead of the block. So the rich text is not instrumented for on-page
- * editing: a click selects Proxy Text, and the text is edited in the
- * properties panel (field "text"). The block keeps its own instrumentation.
- * @param {Element} content the rich-text cell
- * @param {Element|null} textRow the row that held it
- */
-function removeInlineEditing(content, textRow) {
-  [textRow, content, ...content.querySelectorAll('*')].filter(Boolean).forEach((element) => {
-    [...element.attributes].map(({ name }) => name).filter(isInstrumentation)
-      .forEach((name) => element.removeAttribute(name));
-  });
-}
-
 /**
  * A new element of the given tag holding the node.
  * @param {string} tag the tag name
@@ -94,34 +82,62 @@ function wrapIn(tag, node) {
 }
 
 /**
- * Colour links: words linked to #black, #grey-600, #white or #grey-200 show in
- * that colour. On the page the link becomes a plain span (not a link for
- * keyboard or screen-reader users). In the editor it stays a link, coloured by
- * its href in proxy-text.css (no class is added), so authors see the colour.
+ * Undoes decorateButtons() for a link that is not a button any more: the
+ * paragraph is no button wrapper, and bold / italic come back.
+ * @param {Element} link the link decorateButtons() made a button
+ * @param {Node} node what replaces the link
+ * @returns {Node} node, wrapped in <em> / <strong> as authored
+ */
+function unbutton(link, node) {
+  const wrapper = link.closest('p.button-wrapper');
+  wrapper?.classList.remove('button-wrapper');
+  if (wrapper && !wrapper.classList.length) wrapper.removeAttribute('class');
+  const bold = link.classList.contains('primary') || link.classList.contains('accent');
+  const italic = link.classList.contains('secondary') || link.classList.contains('accent');
+  let result = node;
+  if (italic) result = wrapIn('em', result);
+  if (bold) result = wrapIn('strong', result);
+  return result;
+}
+
+/**
+ * Style links (styleOfLink) on the page. A style-only link (#display-3+grey-600)
+ * becomes its text: a span with the colour / text style, or the paragraph's
+ * own style when the link covers the whole paragraph (not a link for keyboard
+ * or screen-reader users). A real link with the tcs-style parameter keeps its
+ * address without the parameter and gets the classes. An alignment aligns the
+ * paragraph. In the editor the content is what Universal Editor saves, so it
+ * is not changed there: proxy-text.css styles the links by their address.
  * @param {Element} content the rich-text cell
  */
-function colorLinks(content) {
+function styleLinks(content) {
   if (isEditor()) return;
   content.querySelectorAll('a[href]').forEach((link) => {
-    const color = colorOfLink(link.getAttribute('href'), window.location.href);
-    if (!color) return;
-    const classes = ['proxy-text-color', `proxy-text-color-${color}`];
-    const words = document.createElement('span');
-    words.classList.add(...classes);
-    words.append(...link.childNodes);
-    // decorateButtons() turned a lone bold / italic link into a button and
-    // dropped its <strong> / <em>: undo that, keeping the formatting
-    let replacement = words;
-    if (link.classList.contains('button')) {
-      const wrapper = link.closest('p.button-wrapper');
-      wrapper?.classList.remove('button-wrapper');
-      if (wrapper && !wrapper.classList.length) wrapper.removeAttribute('class');
-      const bold = link.classList.contains('primary') || link.classList.contains('accent');
-      const italic = link.classList.contains('secondary') || link.classList.contains('accent');
-      if (italic) replacement = wrapIn('em', replacement);
-      if (bold) replacement = wrapIn('strong', replacement);
+    const found = styleOfLink(link.getAttribute('href'), window.location.href);
+    if (!found) return;
+    const { codes, href } = found;
+    const closest = link.closest(PARAGRAPHS);
+    const paragraph = closest && content.contains(closest) ? closest : null;
+    const whole = paragraph && paragraph.textContent.trim() === link.textContent.trim();
+    if (codes.align && paragraph) paragraph.classList.add(`proxy-text-align-${codes.align}`);
+    const classes = codes.color ? ['proxy-text-color', `proxy-text-color-${codes.color}`] : [];
+    if (codes.style && whole) paragraph.classList.add(`proxy-text-style-${codes.style}`);
+    if (codes.style && !whole) classes.push(`proxy-text-style-${codes.style}`);
+
+    if (href) {
+      link.setAttribute('href', href);
+      link.classList.add(...classes);
+      return;
     }
-    link.replaceWith(replacement);
+    let text;
+    if (classes.length) {
+      text = document.createElement('span');
+      text.classList.add(...classes);
+    } else {
+      text = document.createDocumentFragment();
+    }
+    text.append(...link.childNodes);
+    link.replaceWith(link.classList.contains('button') ? unbutton(link, text) : text);
   });
 }
 
@@ -192,7 +208,7 @@ export default function decorate(block) {
   // eslint-disable-next-line no-console
   warnings.forEach((warning) => console.warn(`Proxy Text: ${warning}`));
 
-  removeInlineEditing(content, textRow);
+  if (textRow) moveInstrumentation(textRow, content);
   block.replaceChildren(content);
 
   const legacyAnimation = block.classList.contains('text-animation');
@@ -205,7 +221,17 @@ export default function decorate(block) {
   block.classList.remove(...TEXT_ALIGNMENTS.map((alignment) => `text-align-${alignment}`));
   if (config.textAlignment) block.classList.add(`text-align-${config.textAlignment}`);
 
-  colorLinks(content);
+  styleLinks(content);
+
+  if (isEditor()) {
+    // the rich-text toolbar comes from the proxy-text filter; AEM sets it on the
+    // block, so the editable cell gets it too if it has none
+    if (content.dataset.aueType === 'richtext' && !content.dataset.aueFilter) {
+      content.dataset.aueFilter = FILTER;
+    }
+    // the on-page toolbar for selected text: editor only, so pages never load it
+    import('./proxy-text-editor.js').then(({ default: installToolbar }) => installToolbar());
+  }
 
   if (config.textAnimation || legacyAnimation) animateWords(block, content);
 }

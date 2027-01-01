@@ -558,7 +558,7 @@
         "valueType": "string",
         "name": "text",
         "label": "Text",
-        "description": "The text. To colour some words, select them, choose Link and enter #black, #grey-600, #white or #grey-200 (the words show in that colour, not as a link). Use the Style tab for whole-block type style, colour and alignment."
+        "description": "The text. To style part of it, double-click the text on the page, select the words and use the toolbar that appears next to them: Colour, Text style and Paragraph alignment (Alt+Shift+1-4 colours, Alt+F10 moves to the toolbar). It works on links too. The Style tab sets the whole text."
       },
       {
         "component": "tab",
@@ -596,7 +596,7 @@
         "valueType": "string",
         "name": "textStyle",
         "label": "Text Style",
-        "description": "The font type of the paragraphs and lists; headings keep their own (choose Paragraph or H1-H6 in the toolbar). Applies to the whole text: published pages keep no per-paragraph fonts.",
+        "description": "The font type of the paragraphs and lists; headings keep their own (choose Paragraph or H1-H6 in the toolbar). Applies to the whole text; for selected words use Text style in the on-page toolbar.",
         "value": "",
         "options": [
           {
@@ -638,7 +638,7 @@
         "valueType": "string",
         "name": "textColor",
         "label": "Text Colour",
-        "description": "The colour of the whole text; links keep their link colour. To colour some words, link them to #black, #grey-600, #white or #grey-200 in the Text field. White and Grey 200 are for dark backgrounds.",
+        "description": "The colour of the whole text; links keep their link colour. For selected words or links use Colour in the on-page toolbar. White and Grey 200 are for dark backgrounds.",
         "value": "",
         "options": [
           {
@@ -668,7 +668,7 @@
         "valueType": "string",
         "name": "textAlignment",
         "label": "Alignment",
-        "description": "The alignment of the whole text: published pages keep no per-paragraph alignment.",
+        "description": "The alignment of the whole text; for one paragraph use Paragraph alignment in the on-page toolbar.",
         "value": "",
         "options": [
           {

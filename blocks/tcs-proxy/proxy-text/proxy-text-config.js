@@ -1,6 +1,6 @@
 /*
- * Proxy Text settings, colour links and word-animation helpers. Pure (no DOM),
- * so Node can import them for unit tests.
+ * Proxy Text settings, style links, the on-page toolbar's entries and
+ * word-animation helpers. Pure (no DOM), so Node can import them for unit tests.
  */
 
 // Delay between two words, and the latest a word may start, so long texts don't wait
@@ -9,15 +9,24 @@ export const MAX_WORD_DELAY_MS = 1200;
 
 export const TEXT_WIDTHS = ['', 'space-right-block-25'];
 
-// the spreadsheet's text colours: Text Colour (whole block) and colour links
-// (words linked to #black, #grey-600, #white or #grey-200)
+// the spreadsheet's text colours: Text Colour (whole block) and style links
+// (selected text, see styleOfLink)
 export const TEXT_COLORS = ['black', 'grey-600', 'white', 'grey-200'];
 
 // the spreadsheet's font types beyond paragraph and headings (Text Style), and
-// its alignments (Left is the default): whole-block settings, as published
-// rich text keeps no per-paragraph fonts or alignment
+// its alignments (Left is the default). The Style tab sets them for the whole
+// text; style links set them for selected text and its paragraph
 export const TEXT_STYLES = ['display-1', 'display-2', 'display-3', 'body-1', 'body-2', 'body-3', 'label-1'];
 export const TEXT_ALIGNMENTS = ['center', 'right'];
+
+// a style link's alignment: Left too, as it overrides the Style tab's
+export const LINK_ALIGNMENTS = ['left', 'center', 'right'];
+
+// the query parameter that styles a real link (the link keeps its address)
+export const STYLE_PARAM = 'tcs-style';
+
+// the kinds of style a link carries, in the order they are written
+const KINDS = Object.freeze({ style: TEXT_STYLES, color: TEXT_COLORS, align: LINK_ALIGNMENTS });
 
 export const DEFAULTS = Object.freeze({
   textAnimation: false,
@@ -90,29 +99,197 @@ export function normalizeConfig(values = {}) {
 }
 
 /**
- * The colour a link stands for: a link to #black, #grey-600, #white or
- * #grey-200 on this page colours its words instead of linking. Rich text
- * keeps no colour styles when published, but it keeps links.
+ * The styles a list of codes stands for, e.g. "display-3+grey-600" (codes
+ * separated by +, comma or space; case-insensitive). Every code must be a
+ * colour, text style or alignment, and at most one of each.
+ * @param {string} text the codes
+ * @returns {{ style?: string, color?: string, align?: string }|undefined}
+ */
+export function parseCodes(text) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(String(text ?? ''));
+  } catch {
+    return undefined;
+  }
+  const codes = decoded.toLowerCase().split(/[+,\s]+/).filter(Boolean);
+  if (!codes.length) return undefined;
+  const result = {};
+  const valid = codes.every((code) => {
+    const kind = Object.keys(KINDS).find((name) => KINDS[name].includes(code));
+    if (!kind || result[kind]) return false;
+    result[kind] = code;
+    return true;
+  });
+  return valid ? result : undefined;
+}
+
+/**
+ * The codes of a style, in a fixed order (text style, colour, alignment).
+ * @param {{ style?: string, color?: string, align?: string }} codes
+ * @returns {string} e.g. "display-3+grey-600", or "" for no style
+ */
+export function formatCodes(codes = {}) {
+  return Object.keys(KINDS).map((kind) => codes[kind]).filter(Boolean).join('+');
+}
+
+/**
+ * A style with some kinds changed: a value sets the kind, "" removes it.
+ * @param {Object} codes the current style
+ * @param {Object} changes e.g. { color: 'grey-600' } or { align: '' }
+ * @returns {Object} the new style
+ */
+export function mergeCodes(codes = {}, changes = {}) {
+  const result = { ...codes };
+  Object.entries(changes).forEach(([kind, value]) => {
+    if (!KINDS[kind]) return;
+    if (value) result[kind] = value;
+    else delete result[kind];
+  });
+  return result;
+}
+
+const HREF_PARTS = /^([^?#]*)(\?[^#]*)?(#.*)?$/;
+const isStyleParam = (part) => part.split('=')[0].toLowerCase() === STYLE_PARAM;
+
+/**
+ * The style a link carries. Published rich text keeps links but no classes or
+ * inline styles, so selected text is styled through its link:
+ * - a style-only link, to codes instead of an address (#grey-600,
+ *   #display-3+grey-600, #center, or this page's URL with them): the text is
+ *   styled and is not a link (href "");
+ * - a real link with a tcs-style parameter (https://www.tcs.com/page?tcs-style=grey-600):
+ *   the link is styled and keeps its address without the parameter (href).
+ * #anchor-* and other links carry no style.
+ * @param {string} href the link's href attribute
+ * @param {string} pageUrl the page URL
+ * @returns {{ codes: Object, href: string }|undefined}
+ */
+export function styleOfLink(href, pageUrl) {
+  const value = String(href ?? '').trim();
+  const [, base = '', query = '', hash = ''] = HREF_PARTS.exec(value) || [];
+  const params = query ? query.slice(1).split('&').filter(Boolean) : [];
+  const own = params.filter(isStyleParam);
+  if (own.length) {
+    const codes = parseCodes(own[own.length - 1].split('=').slice(1).join('='));
+    if (!codes) return undefined;
+    const rest = params.filter((part) => !isStyleParam(part));
+    return { codes, href: `${base}${rest.length ? `?${rest.join('&')}` : ''}${hash}` };
+  }
+  if (!hash) return undefined;
+  if (!value.startsWith('#')) {
+    try {
+      const url = new URL(value, pageUrl);
+      const page = new URL(pageUrl);
+      if (url.origin !== page.origin || url.pathname !== page.pathname) return undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  const codes = parseCodes(hash.slice(1));
+  return codes ? { codes, href: '' } : undefined;
+}
+
+/**
+ * The href that gives a link a style. A style-only link (address "") becomes
+ * #codes, or "" when no style is left (the caller removes the link); a real
+ * link gets the tcs-style parameter, or loses it when no style is left.
+ * @param {string} address the link's address without style ("" for style-only)
+ * @param {Object} codes the style
+ * @returns {string}
+ */
+export function hrefWithCodes(address, codes) {
+  const text = formatCodes(codes);
+  const value = String(address ?? '').trim();
+  if (!value) return text ? `#${text}` : '';
+  const [, base = '', query = '', hash = ''] = HREF_PARTS.exec(value) || [];
+  const params = (query ? query.slice(1).split('&').filter(Boolean) : []).filter((part) => !isStyleParam(part));
+  if (text) params.push(`${STYLE_PARAM}=${text}`);
+  return `${base}${params.length ? `?${params.join('&')}` : ''}${hash}`;
+}
+
+/**
+ * The colour a link stands for (see styleOfLink).
  * @param {string} href the link's href attribute
  * @param {string} pageUrl the page URL
  * @returns {string|undefined} a TEXT_COLORS entry
  */
 export function colorOfLink(href, pageUrl) {
-  const value = String(href ?? '').trim();
-  if (!value.includes('#')) return undefined;
-  let url;
-  let page;
-  try {
-    url = new URL(value, pageUrl);
-    page = new URL(pageUrl);
-  } catch {
-    return undefined;
-  }
-  if (!value.startsWith('#') && (url.origin !== page.origin || url.pathname !== page.pathname)) {
-    return undefined;
-  }
-  const name = decodeURIComponent(url.hash.slice(1)).toLowerCase();
-  return TEXT_COLORS.includes(name) ? name : undefined;
+  return styleOfLink(href, pageUrl)?.codes.color;
+}
+
+// the on-page toolbar (Universal Editor only): one group per kind, each entry
+// with its value ("" removes that kind); colours have Alt+Shift+digit keys
+export const TOOLBAR = Object.freeze([
+  {
+    kind: 'color',
+    label: 'Colour',
+    entries: [
+      { value: 'black', label: 'Black', key: '1' },
+      { value: 'grey-600', label: 'Grey 600', key: '2' },
+      { value: 'white', label: 'White', key: '3' },
+      { value: 'grey-200', label: 'Grey 200', key: '4' },
+      { value: '', label: 'Remove colour', key: '0' },
+    ],
+  },
+  {
+    kind: 'style',
+    label: 'Text style',
+    entries: [
+      { value: 'display-1', label: 'Display 1', short: 'D1' },
+      { value: 'display-2', label: 'Display 2', short: 'D2' },
+      { value: 'display-3', label: 'Display 3', short: 'D3' },
+      { value: 'body-1', label: 'Body 1', short: 'B1' },
+      { value: 'body-2', label: 'Body 2', short: 'B2' },
+      { value: 'body-3', label: 'Body 3', short: 'B3' },
+      { value: 'label-1', label: 'Label 1', short: 'L1' },
+      { value: '', label: 'Remove text style', short: 'Tx' },
+    ],
+  },
+  {
+    kind: 'align',
+    label: 'Paragraph alignment',
+    entries: [
+      { value: 'left', label: 'Align left', short: 'Left' },
+      { value: 'center', label: 'Align center', short: 'Center' },
+      { value: 'right', label: 'Align right', short: 'Right' },
+      { value: '', label: 'Remove alignment (use the Style tab)', short: 'Reset' },
+    ],
+  },
+]);
+
+/**
+ * The colour entry a key press stands for: Alt+Shift plus a digit (read from
+ * the physical key, as Alt+Shift changes the typed character on some layouts).
+ * @param {{ altKey: boolean, shiftKey: boolean, ctrlKey: boolean,
+ *   metaKey: boolean, code: string }} event a keydown event
+ * @returns {{ kind: string, value: string, label: string }|undefined}
+ */
+export function toolbarEntryOfKey(event) {
+  if (!event?.altKey || !event.shiftKey || event.ctrlKey || event.metaKey) return undefined;
+  const digit = /^(?:Digit|Numpad)(\d)$/.exec(event.code || '')?.[1];
+  const colors = TOOLBAR.find((group) => group.kind === 'color');
+  const entry = colors.entries.find((item) => item.key === digit);
+  return entry && { kind: colors.kind, value: entry.value, label: entry.label };
+}
+
+/**
+ * Where the toolbar goes: centred above the selected text, below it when
+ * there's no room above, and always inside the viewport.
+ * @param {{ top: number, bottom: number, left: number, width: number }} rect
+ *   the selection's box
+ * @param {{ width: number, height: number }} size the toolbar's size
+ * @param {{ width: number, height: number }} viewport the window size
+ * @param {number} [gap] the space between the text and the toolbar
+ * @returns {{ top: number, left: number }}
+ */
+export function toolbarPosition(rect, size, viewport, gap = 8) {
+  const above = rect.top - size.height - gap;
+  const below = Math.min(rect.bottom + gap, viewport.height - size.height - gap);
+  const top = above >= gap ? above : below;
+  const centred = rect.left + rect.width / 2 - size.width / 2;
+  const left = Math.min(Math.max(centred, gap), Math.max(viewport.width - size.width - gap, gap));
+  return { top: Math.round(Math.max(top, gap)), left: Math.round(left) };
 }
 
 /**

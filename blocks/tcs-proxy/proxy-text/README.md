@@ -2,7 +2,8 @@
 
 **Proxy Text** is a standalone TCS block in the TCS Proxy group
 (`core/franklin/components/block/v1/block`, block `proxy-text`, key-value) with one
-rich-text field, edited in the Universal Editor properties panel, and the Style options of the Proxy
+rich-text field, edited on the page (with an on-page toolbar for the style of selected
+text) or in the Universal Editor properties panel, and the Style options of the Proxy
 text spreadsheet. It replaces Adobe's Text in the add menu and does not reference Adobe's
 file (`models/_text.json`).
 
@@ -16,9 +17,10 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | File | Purpose |
 |---|---|
 | `proxy-text.model.json` | The `proxy-text` definition (block resource type and template), the `proxy-text` model and the `proxy-text` filter (rich-text toolbar), all TCS-owned. Its only reference is the shared Additional properties tab. |
-| `proxy-text.js` | Reads the key-value settings, marks the rich-text cell, sets the toolbar filter on it in the editor if missing, turns colour links into coloured words and runs Enable Text Animation. |
-| `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment, colour links and the word animation. |
-| `proxy-text-config.js` | Pure settings normalisation, colour-link parsing, word splitting and animation delays (unit tested). |
+| `proxy-text.js` | Reads the key-value settings, keeps the rich-text cell editable on the page (moves its instrumentation, sets the toolbar filter on it in the editor if missing), turns style links into styled text on the page, loads the on-page toolbar in the editor and runs Enable Text Animation. |
+| `proxy-text-editor.js` | The on-page toolbar for selected text (Universal Editor only): Colour, Text style and Paragraph alignment, saved as style links. |
+| `proxy-text.css` | Maximum width, Text Style, Text Colour, Alignment (whole text and style links), the on-page toolbar and the word animation. |
+| `proxy-text-config.js` | Pure settings normalisation, style-link parsing and writing, the toolbar's entries, keys and position, word splitting and animation delays (unit tested). |
 
 ## Fields (model `proxy-text`)
 
@@ -32,45 +34,73 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | Style | Alignment | `textAlignment` | blank (Left), `center`, `right`: block class `text-align-*` |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-The RTE also provides text colour and paragraph alignment controls. These apply to
-selected text or paragraphs, respectively; the Style tab's Text Colour and Alignment
-remain whole-block settings. Selected words can also use colour links (below), which
-provide the project's named colour choices. White and Grey 200 are intended for dark
-backgrounds; authors must maintain sufficient contrast.
+The Style tab's Text Style, Text Colour and Alignment set the whole text. Selected
+text gets its own with the on-page toolbar (below), which wins over the Style tab.
+White and Grey 200 are intended for dark backgrounds; authors must maintain
+sufficient contrast.
 
-## Editing in Universal Editor: one item, text in the panel
+## Editing in Universal Editor: on the page and in the panel
 
-Universal Editor lists every on-page editable field as its own item in the content tree
-(a "Text" item under Proxy Text), and a click on the words selects that item instead of
-the block. So `proxy-text.js` removes the on-page editing instrumentation
-(`data-aue-*`, `data-richtext-*`) from the rich-text cell in the editor; the block keeps
-its own. Proxy Text is one item in the content tree, a click anywhere on it selects the
-block, and the text is edited in the properties panel (Content tab, field Text), with
-the Style tab next to it. The text can't be typed directly on the page.
+The rich-text cell keeps its on-page editing instrumentation (`moveInstrumentation`),
+so the text can be edited on the page (double-click it) and in the properties panel
+(Content tab, field Text). Universal Editor therefore lists it as its own "Text" item
+under Proxy Text, and a click on the words selects that item; the block's Style tab is
+on the Proxy Text item. (From `c87d656` the instrumentation was removed to make Proxy
+Text one item; the on-page toolbar needs on-page editing, so it is back.)
 
-## Colour for selected words (colour links)
+## Style for selected text: on-page toolbar and style links
 
-Select the words in the Text field, choose Link and enter `#black`, `#grey-600`,
-`#white` or `#grey-200` (or this page's URL with that fragment). Published rich text
-keeps no colour styles or classes, but it keeps links. On the page `proxy-text.js`
-replaces those links with `span.proxy-text-color-*` (not links for keyboard or
-screen-reader users); in the editor they stay links, coloured by their address in
-`proxy-text.css`, with no class added. Other links and `#anchor-*` links are untouched.
-Spans saved by the earlier toolbar Text Colour menu keep their colour.
+Published rich text keeps no classes or inline styles: colours, classes and alignment
+set in rich text are removed when the page is published (checked with the
+Edge Delivery conversion). It keeps links. So selected text is styled through links,
+written by an on-page toolbar so authors never type a code.
+
+**Using it.** Double-click the text on the page and select words: a toolbar appears
+next to them with Colour (Black, Grey 600, White, Grey 200, Remove colour), Text style
+(Display 1-3, Body 1-3, Label 1, Remove text style) and Paragraph alignment (Left,
+Center, Right, Reset to the Style tab). The selection's current values show pressed.
+Keyboard: Alt+Shift+1-4 colour the selection (Alt+Shift+0 removes the colour), Alt+F10
+moves to the toolbar (arrow keys, Home, End, Enter), Escape returns to the text with
+the selection kept.
+
+**What is saved** (`styleOfLink` / `hrefWithCodes` in `proxy-text-config.js`):
+
+| Selection | Saved as | On the page |
+|---|---|---|
+| Text without a link | a style-only link to codes: `#display-3+grey-600` | `span.proxy-text-style-* proxy-text-color-*`, not a link; the paragraph's own style when the link is the whole paragraph |
+| A real link | its address with `tcs-style`: `https://www.tcs.com/services?tcs-style=grey-600` | the link, with its address (parameter removed), title and target, and the classes |
+| Paragraph alignment | the code on a link of the paragraph, or the whole paragraph linked to `#center` | `proxy-text-align-*` on the paragraph |
+
+Codes: colours `black`, `grey-600`, `white`, `grey-200`; text styles `display-1..3`,
+`body-1..3`, `label-1`; alignment `left`, `center`, `right`; one per kind, joined with
+`+` (written in that order). So text can be a link and styled at the same time. Colour
+links written before (`#grey-600`, or this page's URL with it) and spans saved by the
+earlier toolbar colour menu keep their colour. `#anchor-*` and other links are untouched.
+
+**How.** The toolbar (`proxy-text-editor.js`, loaded only in the editor) edits with the
+browser's editing commands (`createLink`, and its opposite to remove a style), as typing
+does, so the editor saves the change; a real link's address is set directly (relinking
+would drop its title) and an `input` event is sent. Style-only links left with only
+spaces lose their link, as publishing drops a link's whitespace-only text. In the editor
+`proxy-text.js` changes nothing in the content (it is what Universal Editor saves):
+`proxy-text.css` styles the links by their address. On the page `proxy-text.js` turns
+them into the classes.
+
+**To verify in Universal Editor** (not possible from the development environment):
+that the toolbar appears while editing on the page, that its changes are saved (reload
+after editing), and how it sits next to Universal Editor's own toolbar.
 
 ## Rich-text toolbar (filter `proxy-text`)
 
-Format: bold, italic, underline, strikethrough, inline code, text colour. Alignment:
-left, center, right. Blocks: paragraph, H1-H6. Lists: bullet, ordered. Indent, outdent.
-Insert: link, unlink, image, special characters. Superscript, subscript. Editor:
+Format: bold, italic, underline, strikethrough, inline code. Blocks: paragraph, H1-H6.
+Lists: bullet, ordered. Indent, outdent. Insert: link, unlink, image, special characters.
+Superscript, subscript. Editor:
 remove formatting, clean up unsupported tags, paste as text.
 Governance lists `proxy-text` as a container with no children: its filter only sets the toolbar.
 
-RTE text colour and alignment use inline formatting within the rich-text value. Verify
-their saved and published appearance in Universal Editor and page preview; use the
-named colour links and Style tab settings when whole-block styles are needed. The RTE
-colour picker is not limited to the named TCS colour options, so authors must also
-check text contrast.
+No text colour or alignment: they write inline styles, which publishing removes (they
+showed in the editor only). The on-page toolbar (above) styles selected text and the
+Style tab the whole text.
 
 ## Existing default-content texts
 

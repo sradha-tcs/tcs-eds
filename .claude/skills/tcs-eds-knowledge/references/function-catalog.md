@@ -191,22 +191,57 @@ listed separately; their parent's entry names them where it matters.
 | [isTrue](#blocks-tcs-proxy-proxy-section-section-config-js-istrue) | `blocks/tcs-proxy/proxy-section/section-config.js:68` | no | no | any (pure helper); used during eager section decoration | TCS |
 | [readValue](#blocks-tcs-proxy-proxy-section-section-config-js-readvalue) | `blocks/tcs-proxy/proxy-section/section-config.js:78` | yes | no | any (pure helper); used during eager section decoration | TCS |
 | [resolveSectionConfig](#blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig) | `blocks/tcs-proxy/proxy-section/section-config.js:91` | yes | no | any (pure helper); used during eager section decoration | TCS |
-| [loose](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:30` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeConfig](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:37` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [colorOfLink](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:100` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [settingOfValue](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:127` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:143` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:152` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:161` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeKey](#blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey) | `blocks/tcs-proxy/proxy-text/proxy-text.js:18` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [readBlock](#blocks-tcs-proxy-proxy-text-proxy-text-js-readblock) | `blocks/tcs-proxy/proxy-text/proxy-text.js:28` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [isInstrumentation](#blocks-tcs-proxy-proxy-text-proxy-text-js-isinstrumentation) | `blocks/tcs-proxy/proxy-text/proxy-text.js:66` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [removeInlineEditing](#blocks-tcs-proxy-proxy-text-proxy-text-js-removeinlineediting) | `blocks/tcs-proxy/proxy-text/proxy-text.js:77` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [wrapIn](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin) | `blocks/tcs-proxy/proxy-text/proxy-text.js:90` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [colorLinks](#blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks) | `blocks/tcs-proxy/proxy-text/proxy-text.js:103` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:134` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:167` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:183` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loose](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:39` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeConfig](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:46` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseCodes](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-parsecodes) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:108` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formatCodes](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-formatcodes) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:132` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [mergeCodes](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-mergecodes) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:142` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isStyleParam](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isstyleparam) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:153` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [styleOfLink](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-styleoflink) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:168` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [hrefWithCodes](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-hrefwithcodes) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:201` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [colorOfLink](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:217` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [toolbarEntryOfKey](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-toolbarentryofkey) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:268` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [toolbarPosition](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-toolbarposition) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:286` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [settingOfValue](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:304` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [splitWords](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:320` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isSpace](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:329` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [wordDelay](#blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay) | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:338` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [elementOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-elementof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:41` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [contentOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-contentof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:44` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [editableOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-editableof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:49` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [linkStyle](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-linkstyle) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:56` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [select](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-select) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:61` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [exec](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-exec) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:68` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [setHref](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-sethref) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:78` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [restyleStyleLink](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-restylestylelink) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:85` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [unlinkBlankStyleLinks](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-unlinkblankstylelinks) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:101` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [offsetOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-offsetof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:112` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [boundaryAt](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-boundaryat) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:120` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [runsOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-runsof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:136` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [paragraphsOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-paragraphsof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:167` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [linksOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-linksof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:178` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [applyToText](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-applytotext) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:184` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [applyToParagraphs](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-applytoparagraphs) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:208` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [currentOf](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-currentof) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:233` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [say](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-say) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:248` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [hide](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-hide) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:254` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [place](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-place) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:258` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [showCurrent](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-showcurrent) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:275` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [apply](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-apply) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:285` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [onSelectionChange](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-onselectionchange) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:312` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [returnToText](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-returntotext) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:334` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [onKeyDown](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-onkeydown) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:341` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [onToolbarKeyDown](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-ontoolbarkeydown) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:364` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [build](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-build) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:388` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [installToolbar](#blocks-tcs-proxy-proxy-text-proxy-text-editor-js-installtoolbar) | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:432` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeKey](#blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey) | `blocks/tcs-proxy/proxy-text/proxy-text.js:24` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [readBlock](#blocks-tcs-proxy-proxy-text-proxy-text-js-readblock) | `blocks/tcs-proxy/proxy-text/proxy-text.js:34` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapIn](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin) | `blocks/tcs-proxy/proxy-text/proxy-text.js:78` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [unbutton](#blocks-tcs-proxy-proxy-text-proxy-text-js-unbutton) | `blocks/tcs-proxy/proxy-text/proxy-text.js:91` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [styleLinks](#blocks-tcs-proxy-proxy-text-proxy-text-js-stylelinks) | `blocks/tcs-proxy/proxy-text/proxy-text.js:113` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:150` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [animateWords](#blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords) | `blocks/tcs-proxy/proxy-text/proxy-text.js:183` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-proxy-proxy-text-proxy-text-js-decorate) | `blocks/tcs-proxy/proxy-text/proxy-text.js:199` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [decorate](#blocks-tcs-structure-footer-footer-js-decorate) | `blocks/tcs-structure/footer/footer.js:8` | yes | yes | lazy: `loadFooter()` → `loadBlock()`, after all sections; in a section: with its section | Adobe boilerplate, footer path changed by TCS |
 | [closeOnEscape](#blocks-tcs-structure-header-header-js-closeonescape) | `blocks/tcs-structure/header/header.js:13` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [closeOnFocusLost](#blocks-tcs-structure-header-header-js-closeonfocuslost) | `blocks/tcs-structure/header/header.js:33` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
@@ -1142,7 +1177,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 8 | Return value | nothing |
 | 9 | Side effects | moves `data-aue-*` and `data-richtext-*` attributes to the new element |
 | 10 | Dependencies | `moveAttributes` |
-| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/panel-block/panel-block.js`, `blocks/tcs-content/quote/quote.js`, `blocks/tcs-content/video/video.js` |
+| 11 | Consumers | `blocks/tcs-content/history-timeline/history-timeline.js`, `blocks/tcs-content/modal/modal.js`, `blocks/tcs-content/panel-block/panel-block.js`, `blocks/tcs-content/quote/quote.js`, `blocks/tcs-content/video/video.js`, `blocks/tcs-proxy/proxy-text/proxy-text.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
@@ -4699,14 +4734,14 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: c87d656 2026-12-31.
+NOT VERIFIED Last commit: c87d656 2026-12-31 (+ uncommitted changes).
 
 ### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loose`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:30` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:39` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -4722,16 +4757,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:44`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:53`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeConfig`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:37` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:46` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Normalizes the authored Proxy Text settings. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4747,41 +4782,241 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:130`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:307`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
-### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
+### parseCodes (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-parsecodes"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `colorOfLink`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:100` |
+| 1 | Function name | `parseCodes`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:108` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The colour a link stands for: a link to #black, #grey-600, #white or #grey-200 on this page colours its words instead of linking. Rich text keeps no colour styles when published, but it keeps links. |
+| 4 | Purpose | The styles a list of codes stands for, e.g. "display-3+grey-600" (codes separated by +, comma or space; case-insensitive). Every code must be a colour, text style or alignment, and at most one of each. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `href`: {string} href the link's href attribute; `pageUrl`: {string} pageUrl the page URL |
-| 8 | Return value | {string\|undefined} a TEXT_COLORS entry |
+| 7 | Input parameters | `text`: {string} text the codes |
+| 8 | Return value | {{ style?: string, color?: string, align?: string }\|undefined} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text.js` |
+| 11 | Consumers | styleOfLink |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | has try/catch (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:106`: `const color = colorOfLink(link.getAttribute('href'), window.location.href);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:174`: `const codes = parseCodes(own[own.length - 1].split('=').slice(1).join('='));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### formatCodes (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-formatcodes"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `formatCodes`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:132` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The codes of a style, in a fixed order (text style, colour, alignment). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `codes = {}` |
+| 8 | Return value | {string} e.g. "display-3+grey-600", or "" for no style |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | hrefWithCodes |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:202`: `const text = formatCodes(codes);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### mergeCodes (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-mergecodes"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `mergeCodes`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:142` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A style with some kinds changed: a value sets the kind, "" removes it. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `codes = {}`: {Object} codes the current style; `changes = {}`: {Object} changes e.g. { color: 'grey-600' } or { align: '' } |
+| 8 | Return value | {Object} the new style |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:196`: `const href = hrefWithCodes('', mergeCodes(style?.codes, changes));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### isStyleParam (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isstyleparam"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isStyleParam`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:153` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `part` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | styleOfLink, hrefWithCodes |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:172`: `const own = params.filter(isStyleParam);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### styleOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-styleoflink"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `styleOfLink`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:168` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The style a link carries. Published rich text keeps links but no classes or inline styles, so selected text is styled through its link: - a style-only link, to codes instead of an address (#grey-600, #display-3+grey-600, #center, or this page's URL with them): the text is styled and is not a link (href ""); - a real link with a tcs-style parameter (https://www.tcs.com/page?tcs-style=grey-600): the link is styled and keeps its address without the parameter (href). #anchor-* and other links carry no style. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href`: {string} href the link's href attribute; `pageUrl`: {string} pageUrl the page URL |
+| 8 | Return value | {{ codes: Object, href: string }\|undefined} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `parseCodes`, `isStyleParam` |
+| 11 | Consumers | colorOfLink, `blocks/tcs-proxy/proxy-text/proxy-text-editor.js`, `blocks/tcs-proxy/proxy-text/proxy-text.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | has try/catch (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:218`: `return styleOfLink(href, pageUrl)?.codes.color;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### hrefWithCodes (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-hrefwithcodes"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hrefWithCodes`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:201` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The href that gives a link a style. A style-only link (address "") becomes #codes, or "" when no style is left (the caller removes the link); a real link gets the tcs-style parameter, or loses it when no style is left. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `address`: {string} address the link's address without style ("" for style-only); `codes`: {Object} codes the style |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `formatCodes`, `isStyleParam` |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:86`: `const href = hrefWithCodes('', codes);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `colorOfLink`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:217` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The colour a link stands for (see styleOfLink). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `href`: {string} href the link's href attribute; `pageUrl`: {string} pageUrl the page URL |
+| 8 | Return value | {string\|undefined} a TEXT_COLORS entry |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `styleOfLink` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### toolbarEntryOfKey (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-toolbarentryofkey"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `toolbarEntryOfKey`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:268` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The colour entry a key press stands for: Alt+Shift plus a digit (read from the physical key, as Alt+Shift changes the typed character on some layouts). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `event` |
+| 8 | Return value | {{ kind: string, value: string, label: string }\|undefined} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:355`: `const entry = toolbarEntryOfKey(event);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### toolbarPosition (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-toolbarposition"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `toolbarPosition`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:286` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Where the toolbar goes: centred above the selected text, below it when there's no room above, and always inside the viewport. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `rect`; `size`; `viewport`; `gap = 8`: {number} [gap] the space between the text and the toolbar |
+| 8 | Return value | {{ top: number, left: number }} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:265`: `const { top, left } = toolbarPosition(` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### settingOfValue (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `settingOfValue`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:127` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:304` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The setting a bare value stands for, for blocks rendered without key cells (one value per row, as Proxy Texts added before key-value was set): a true/false is Enable Text Animation, a width option is Maximum width, a colour is Text Colour, a font type is Text Style, center/right is Alignment. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4797,16 +5032,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:59`: `const name = settingOfValue(value);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:65`: `const name = settingOfValue(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `splitWords`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:143` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:320` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Splits a text into words and the whitespace between them, keeping both, so the text reads the same once the words are wrapped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4822,16 +5057,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:144`: `splitWords(node.textContent).forEach((token) => {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:160`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSpace`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:152` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:329` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for a run of whitespace (kept as text, not animated). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4847,16 +5082,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:145`: `if (isSpace(token)) {` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:161`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wordDelay`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:161` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:338` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | When a word starts to appear: one stagger step per word, capped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4872,20 +5107,724 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:151`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:167`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+## `blocks/tcs-proxy/proxy-text/proxy-text-editor.js`
+
+NOT VERIFIED Last commit: c87d656 2026-12-31 (+ uncommitted changes).
+
+### elementOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-elementof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `elementOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:41` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `node` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | contentOf, editableOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:45`: `return elementOf(range.commonAncestorContainer)?.closest(CONTENT) || null;` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### contentOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-contentof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `contentOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:44` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the Proxy Text rich text a range is in, if any |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `elementOf` |
+| 11 | Consumers | onSelectionChange, onKeyDown |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:320`: `const content = contentOf(range);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### editableOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-editableof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `editableOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:49` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the element the author is editing in place, if the range is in one |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range`; `content` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `elementOf` |
+| 11 | Consumers | apply, returnToText |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:288`: `const editable = editableOf(range, content);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### linkStyle (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-linkstyle"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `linkStyle`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:56` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the link's style: codes, its address without style ("" = style-only link) |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `link` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `styleOfLink (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | unlinkBlankStyleLinks, applyToText, applyToParagraphs, currentOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:103`: `.filter((link) => !link.textContent.trim() && !link.querySelector('img') && !linkStyle(link).href)` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### select (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-select"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `select`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:61` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | exec, apply, returnToText |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:69`: `select(range);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### exec (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-exec"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `exec`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:68` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | runs an editing command on a range, as the author's typing would |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range`; `command`; `value` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `select` |
+| 11 | Consumers | restyleStyleLink, unlinkBlankStyleLinks, applyToText, applyToParagraphs |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:93`: `exec(range, 'unlink');` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### setHref (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-sethref"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `setHref`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:78` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Changes a link's address. A real link keeps its other attributes (title, target), which relinking would drop, so its href is set and the editor is told about the change with an input event. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `link`; `href`; `editable` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | restyleStyleLink, applyToText, applyToParagraphs |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:88`: `setHref(link, href, editable);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### restyleStyleLink (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-restylestylelink"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `restyleStyleLink`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:85` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | a style-only link's new style: relinked, or unlinked when none is left |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `link`; `codes`; `editable` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `exec`, `setHref`, `hrefWithCodes (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | applyToParagraphs |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:215`: `else restyleStyleLink(link, rest, editable);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### unlinkBlankStyleLinks (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-unlinkblankstylelinks"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `unlinkBlankStyleLinks`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:101` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Publishing drops the text of a link that is only whitespace, so style-only links left with nothing but spaces (after a part of them was restyled) lose their style and keep their spaces. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `content` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `linkStyle`, `exec` |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:298`: `unlinkBlankStyleLinks(content);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### offsetOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-offsetof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `offsetOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:112` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | character offset of a boundary within the content (text is never changed) |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `content`; `node`; `offset` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:293`: `const start = offsetOf(content, range.startContainer, range.startOffset);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### boundaryAt (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-boundaryat"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `boundaryAt`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:120` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the boundary at a character offset within the content |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `content`; `target` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:302`: `restored.setStart(...boundaryAt(content, start));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### runsOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-runsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `runsOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:136` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The selected text, in runs that belong to the same link (or to no link), in the same paragraph, in document order: { range, link, paragraph }. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range`; `content` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | paragraphsOf, applyToText, currentOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:169`: `runsOf(range, content).forEach(({ paragraph }) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### paragraphsOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-paragraphsof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `paragraphsOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:167` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the paragraphs (p, headings, list items, quotes) the selection is in |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range`; `content` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `runsOf` |
+| 11 | Consumers | applyToParagraphs, currentOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:209`: `paragraphsOf(range, content).reverse().forEach((paragraph) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### linksOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-linksof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `linksOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:178` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the links whose closest paragraph is this one |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `paragraph` |
+| 8 | Return value | NOT VERIFIED |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | applyToParagraphs, currentOf |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:210`: `linksOf(paragraph).forEach((link) => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### applyToText (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-applytotext"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `applyToText`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:184` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | colour or text style for the selected text |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `kind`; `value`; `range`; `content`; `editable` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `linkStyle`, `exec`, `setHref`, `runsOf`, `hrefWithCodes (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `mergeCodes (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:297`: `else applyToText(kind, value, range, content, editable);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### applyToParagraphs (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-applytoparagraphs"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `applyToParagraphs`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:208` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | alignment for the paragraphs of the selection |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `value`; `range`; `content`; `editable` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `linkStyle`, `exec`, `setHref`, `restyleStyleLink`, `paragraphsOf`, `linksOf`, `hrefWithCodes (blocks/tcs-proxy/proxy-text/proxy-text-config.js)`, `mergeCodes (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:296`: `if (kind === 'align') applyToParagraphs(value, range, content, editable);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### currentOf (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-currentof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `currentOf`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:233` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | the value of each kind shared by all the selected text, for aria-pressed |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `range`; `content` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `linkStyle`, `runsOf`, `paragraphsOf`, `linksOf` |
+| 11 | Consumers | showCurrent |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:277`: `const current = currentOf(saved.range, saved.content);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### say (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-say"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `say`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:248` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `message` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | apply |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:290`: `say(LABELS.notEditing);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### hide (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-hide"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `hide`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:254` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | place, onSelectionChange, onKeyDown |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:262`: `hide();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### place (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-place"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `place`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:258` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `hide`, `toolbarPosition (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | apply, onSelectionChange, installToolbar |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:309`: `place();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### showCurrent (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-showcurrent"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `showCurrent`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:275` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | marks the buttons of the selection's current values |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `currentOf` |
+| 11 | Consumers | apply, onSelectionChange |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:308`: `showCurrent();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### apply (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-apply"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `apply`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:285` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | applies a toolbar entry to the saved selection |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `{ kind, value, label }` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `editableOf`, `select`, `unlinkBlankStyleLinks`, `offsetOf`, `boundaryAt`, `applyToText`, `applyToParagraphs`, `say`, `place`, `showCurrent` |
+| 11 | Consumers | onKeyDown, build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:360`: `apply(entry);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### onSelectionChange (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-onselectionchange"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `onSelectionChange`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:312` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `contentOf`, `hide`, `place`, `showCurrent` |
+| 11 | Consumers | installToolbar |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:435`: `document.addEventListener('selectionchange', onSelectionChange);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### returnToText (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-returntotext"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `returnToText`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:334` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | back to the text, with the saved selection |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `editableOf`, `select` |
+| 11 | Consumers | onToolbarKeyDown |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:378`: `returnToText();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### onKeyDown (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-onkeydown"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `onKeyDown`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:341` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `event` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `contentOf`, `hide`, `apply`, `toolbarEntryOfKey (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | installToolbar |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:436`: `document.addEventListener('keydown', onKeyDown, true);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### onToolbarKeyDown (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-ontoolbarkeydown"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `onToolbarKeyDown`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:364` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | arrow keys, Home and End move between the buttons; Escape returns to the text |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `event` |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `returnToText` |
+| 11 | Consumers | build |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:425`: `toolbar.addEventListener('keydown', onToolbarKeyDown);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### build (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-build"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `build`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:388` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | NOT VERIFIED |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `apply`, `onToolbarKeyDown` |
+| 11 | Consumers | installToolbar |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:434`: `build();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### installToolbar (proxy-text-editor.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-editor-js-installtoolbar"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `installToolbar (default export)`, exported |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text-editor.js:432` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Adds the on-page toolbar for selected text (once per page). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `place`, `onSelectionChange`, `onKeyDown`, `build` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: c87d656 2026-12-31.
+NOT VERIFIED Last commit: c87d656 2026-12-31 (+ uncommitted changes).
 
 ### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeKey`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:18` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:24` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -4901,16 +5840,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:37`: `const key = normalizeKey(keyCell.textContent);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:43`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readBlock`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:28` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:34` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Reads Proxy Text key-value rows and finds the rich-text content cell. Rows with a single cell (a block rendered without key-value: the rich text first, then one value per row) are read by their values. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4926,66 +5865,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:187`: `const { values, content, textRow } = readBlock(block);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:203`: `const { values, content, textRow } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
-
-### isInstrumentation (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-isinstrumentation"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `isInstrumentation`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:66` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `name` |
-| 8 | Return value | NOT VERIFIED |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | removeInlineEditing |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:79`: `[...element.attributes].map(({ name }) => name).filter(isInstrumentation)` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
-
-### removeInlineEditing (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-removeinlineediting"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `removeInlineEditing`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:77` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Universal Editor lists every on-page editable field as its own item in the content tree ("Text" under Proxy Text), and a click on the words selects it instead of the block. So the rich text is not instrumented for on-page editing: a click selects Proxy Text, and the text is edited in the properties panel (field "text"). The block keeps its own instrumentation. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `content`: {Element} content the rich-text cell; `textRow`: {Element\|null} textRow the row that held it |
-| 8 | Return value | nothing |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isInstrumentation` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:195`: `removeInlineEditing(content, textRow);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### wrapIn (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wrapIn`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:90` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:78` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A new element of the given tag holding the node. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4994,48 +5883,73 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 8 | Return value | {Element} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | colorLinks |
+| 11 | Consumers | unbutton |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:121`: `if (italic) replacement = wrapIn('em', replacement);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:98`: `if (italic) result = wrapIn('em', result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
-### colorLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks"></a>
+### unbutton (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-unbutton"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `colorLinks`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:103` |
+| 1 | Function name | `unbutton`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:91` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Colour links: words linked to #black, #grey-600, #white or #grey-200 show in that colour. On the page the link becomes a plain span (not a link for keyboard or screen-reader users). In the editor it stays a link, coloured by its href in proxy-text.css (no class is added), so authors see the colour. |
+| 4 | Purpose | Undoes decorateButtons() for a link that is not a button any more: the paragraph is no button wrapper, and bold / italic come back. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `content`: {Element} content the rich-text cell |
-| 8 | Return value | nothing |
+| 7 | Input parameters | `link`: {Element} link the link decorateButtons() made a button; `node`: {Node} node what replaces the link |
+| 8 | Return value | {Node} node, wrapped in <em> / <strong> as authored |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `wrapIn`, `isEditor (scripts/scripts.js)`, `colorOfLink (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
-| 11 | Consumers | decorate |
+| 10 | Dependencies | `wrapIn` |
+| 11 | Consumers | styleLinks |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:208`: `colorLinks(content);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:140`: `link.replaceWith(link.classList.contains('button') ? unbutton(link, text) : text);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
+
+### styleLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-stylelinks"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `styleLinks`, module-private |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:113` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Style links (styleOfLink) on the page. A style-only link (#display-3+grey-600) becomes its text: a span with the colour / text style, or the paragraph's own style when the link covers the whole paragraph (not a link for keyboard or screen-reader users). A real link with the tcs-style parameter keeps its address without the parameter and gets the classes. An alignment aligns the paragraph. In the editor the content is what Universal Editor saves, so it is not changed there: proxy-text.css styles the links by their address. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `content`: {Element} content the rich-text cell |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `unbutton`, `isEditor (scripts/scripts.js)`, `styleOfLink (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:224`: `styleLinks(content);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wrapWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:134` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:150` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Wraps every word of the text in a span with its animation delay. Text nodes are replaced in place, so links, lists and formatting stay as authored. |
 | 5 | Ownership | NOT VERIFIED |
@@ -5051,16 +5965,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:169`: `if (!wrapWords(content)) return;` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:185`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `animateWords`, module-private |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:167` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:183` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Enable Text Animation: the words appear one after another once the block is in view. Not in the editor (the text stays editable) or for reduced motion. |
 | 5 | Ownership | NOT VERIFIED |
@@ -5076,16 +5990,16 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:210`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
+| 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:236`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:183` |
+| 2 | Source file | `blocks/tcs-proxy/proxy-text/proxy-text.js:199` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates a Proxy Text block. |
 | 5 | Ownership | NOT VERIFIED |
@@ -5093,7 +6007,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 7 | Input parameters | `block`: {Element} block The Proxy Text block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `readBlock`, `removeInlineEditing`, `colorLinks`, `animateWords`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
+| 10 | Dependencies | `readBlock`, `styleLinks`, `animateWords`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeConfig (blocks/tcs-proxy/proxy-text/proxy-text-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -5103,7 +6017,7 @@ NOT VERIFIED Last commit: c87d656 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c87d656 2026-12-31 |
+| 20 | Last verified revision | c87d656 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/footer/footer.js`
 
