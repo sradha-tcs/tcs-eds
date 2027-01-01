@@ -22,12 +22,12 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 1fdd926 2027-01-01 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [table](#table) | TCS Content | `section`, `columns-container` | `table` | loadBlock() via BLOCK_PATHS `tcs-content/table` | d5d703a 2027-01-01 (+ uncommitted changes) |
+| [table](#table) | TCS Content | `section`, `columns-container` | `table` | loadBlock() via BLOCK_PATHS `tcs-content/table` | 1fdd926 2027-01-01 (+ uncommitted changes) |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
@@ -95,7 +95,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | 1fdd926 2027-01-01 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -244,14 +244,14 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-content/table/`; model file `blocks/tcs-content/table/_table.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | A data table per the block description sheet (S.No. 18, owner Priya): Columns (1-9, the block's filter) picks the row type authors add (table-row, table-col-2 ... table-col-9; rich text fields column1text ... column9text); rendered as a native <table>. Options: Border (striped, bordered), Header (no-header, row-header), Style (financial: grid, centred figures, section rows); the standard Additional properties. |
+| 6 | Business purpose | A data table per the block description sheet (S.No. 18, owner Priya): Columns (1-9, the block's filter) picks the row type authors add (table-row, table-col-2 ... table-col-9; rich text fields column1text ... column9text); rendered as a native <table>. Options: Border (striped, bordered), Header (no-header, row-header), Style (financial, design Table-2: dotted row lines, right-aligned figures, centred section rows; a table that opens with a section row has no header row); the standard Additional properties. |
 | 7 | Authoring properties | model `table` (tabs: Content, Additional properties): `classes`, multiselect, "Options", options `undefined` / `undefined` / `undefined`; `filter`, select, "Columns", options `table` / `table-2-columns` / `table-3-columns` / `table-4-columns` / `table-5-columns` / `table-6-columns` / `table-7-columns` / `table-8-columns` / `table-9-columns`, default `"table"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `filter` = `"table"` |
 | 9 | Variations | `classes`: multiselect (value becomes a class); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | filter `table`: `table-row` |
 | 12 | JavaScript dependencies | `blocks/tcs-content/table/table.js` imports `scripts/scripts.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/table/table.css`; global tokens: `--focus-ring-width`, `--color-focus-ring`, `--focus-ring-offset`, `--font-size-body-2`, `--line-height-body-2`, `--color-text-primary`, `--space-300`, `--space-400`, `--border-width-100`, `--color-border-subtle`, `--font-weight-bold`, `--border-width-200`, `--color-border-strong`, `--color-surface-canvas`, `--space-600` |
+| 13 | CSS dependencies | `blocks/tcs-content/table/table.css`; global tokens: `--focus-ring-width`, `--color-focus-ring`, `--focus-ring-offset`, `--font-size-body-2`, `--line-height-body-2`, `--color-text-primary`, `--space-300`, `--space-400`, `--border-width-100`, `--color-border-subtle`, `--font-weight-bold`, `--border-width-200`, `--color-border-strong`, `--color-surface-canvas`, `--font-size-body-3`, `--line-height-body-3`, `--font-size-heading-6`, `--font-weight-medium`, `--line-height-heading-6`, `--space-600` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(width >= 37.5rem)` |
@@ -260,7 +260,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Rows of 5-9 columns exceed the 4-cell xwalk/max-cells default: `.eslintrc.js` allows table-col-5 to table-col-9 exactly their column count (from the sheet). Changing Columns applies to rows added afterwards; existing rows keep their cells (the table is as wide as its widest row). No caption field (the sheet has none), so the region name is the generic "Table". Financial section rows hide the empty cells, which are then edited through the row's properties. The sheet's Motion option is not in the project's standard Additional properties. Figma (nodes 7813-16811, 7813-16980) could not be read (access denied). Panel Container and Gen Carousel (allowed in the sheet) are not on this branch. Universal Editor not checked. |
 | 21 | Example usage | Add > Table in a section or Columns Container; choose Columns; add rows (the first is the header row); pick Options. |
-| 22 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 1fdd926 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `separator`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one ResizeObserver for the scroll region |

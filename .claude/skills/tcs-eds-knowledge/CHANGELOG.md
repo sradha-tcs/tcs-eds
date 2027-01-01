@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Table Financial style per the design (verified on branch `feature/table` at `1fdd926`)
+
+- **Financial** now follows the design screenshot (Table-2, tablet): dotted lines between
+  rows and no column lines, smaller text (Body 3), right-aligned figures, section rows
+  centred (Heading 6, medium) on the canvas surface, compact rows from tablet. A Financial
+  table that opens with a section row ("Assets") has no header row, so authors need not
+  choose No Header. The sheet's "grid, centred figures" wording is kept as the option label.
+
 ## 2027-01-01: Table per the block description sheet (verified on branch `feature/table` at `d5d703a`)
 
 - **Model** (sheet S.No. 18): Content tab Options (Border: striped, bordered; Header:

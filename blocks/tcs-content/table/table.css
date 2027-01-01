@@ -4,7 +4,8 @@
  * wider screens give the cells more room. Colours are the TCS colour roles, so the
  * table follows Light and Dark sections.
  * Options: striped (every second body row tinted), bordered (a border on every cell),
- * no-header and row-header (th cells), financial (grid, centred figures, section rows).
+ * no-header and row-header (th cells), financial (dotted rows, right-aligned figures,
+ * centred section rows).
  */
 .table .table-scroll {
   overflow-x: auto;
@@ -62,20 +63,40 @@
   border: var(--border-width-100) solid var(--color-border-strong);
 }
 
-/* Financial: a full grid, figures centred (the first column stays the label column) */
+/*
+ * Financial (design: Table-2): dotted lines between rows, no column lines, smaller
+ * text, figures right-aligned (the first column is the label column), section rows
+ * ("Assets") centred on the canvas surface across the table
+ */
+.table.financial table {
+  border-block-start: var(--border-width-100) dotted var(--color-border-strong);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+}
+
 .table.financial th,
 .table.financial td {
-  border: var(--border-width-100) solid var(--color-border-strong);
+  border: 0;
+  border-block-end: var(--border-width-100) dotted var(--color-border-strong);
+  vertical-align: middle;
+}
+
+.table.financial thead th {
+  background-color: transparent;
 }
 
 .table.financial :is(td, thead th):not(:first-child) {
-  text-align: center;
+  text-align: end;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .table.financial .table-section-row th {
   background-color: var(--color-surface-canvas);
-  text-align: start;
+  font-size: var(--font-size-heading-6);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-6);
+  text-align: center;
 }
 
 @media (width >= 37.5rem) {
@@ -83,5 +104,11 @@
   .table td {
     min-width: 0;
     padding: var(--space-400) var(--space-600);
+  }
+
+  /* Financial rows stay compact, as in the design */
+  .table.financial th,
+  .table.financial td {
+    padding-block: var(--space-300);
   }
 }

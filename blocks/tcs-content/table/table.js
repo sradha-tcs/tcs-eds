@@ -11,9 +11,11 @@
  *   striped, bordered       every second body row tinted / a border on every cell
  *   no-header               the first row is data (default: th scope="col" header row)
  *   row-header              the first cell of each body row is a th scope="row"
- *   financial               full grid, figures centred; a body row with only Column 1
- *                           filled is a section row: th scope="rowgroup" across the
- *                           table that starts its own tbody
+ *   financial               dotted row lines, figures right-aligned; a body row with
+ *                           only Column 1 filled is a section row: a centred
+ *                           th scope="rowgroup" across the table that starts its own
+ *                           tbody. A table that opens with a section row has no header
+ *                           row (design: Table-2, Assets / Liabilities)
  * Narrow screens scroll the table sideways inside a labelled region that becomes
  * keyboard-focusable only while it scrolls (WCAG 1.4.10, 2.1.1).
  */
@@ -82,10 +84,12 @@ export default function decorate(block) {
   const rows = [...block.children];
   const cellRows = rows.map((row) => [...row.children]);
   const columns = Math.max(1, ...cellRows.map((cells) => cells.length));
-  const withHeader = !classList.contains('no-header') && rows.length > 1;
   // row-headers: the option value of the first version of this block
   const rowHeaders = classList.contains('row-header') || classList.contains('row-headers');
   const financial = classList.contains('financial');
+  // a Financial table that opens with a section row ("Assets") has no header row
+  const opensWithSection = financial && rows.length > 0 && isSectionRow(cellRows[0], columns);
+  const withHeader = !classList.contains('no-header') && rows.length > 1 && !opensWithSection;
 
   const table = document.createElement('table');
   const thead = document.createElement('thead');

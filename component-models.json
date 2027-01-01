@@ -5606,7 +5606,7 @@
         "valueType": "string",
         "name": "classes",
         "label": "Options",
-        "description": "The first row is the header row unless No Header is chosen. Financial: a full grid, centred figures, and a row with only Column 1 filled becomes a section row across the table.",
+        "description": "The first row is the header row unless No Header is chosen. Financial: dotted row lines and right-aligned figures; a row with only Column 1 filled (e.g. Assets) becomes a centred section row across the table, and a table that starts with one has no header row.",
         "options": [
           {
             "name": "Border",

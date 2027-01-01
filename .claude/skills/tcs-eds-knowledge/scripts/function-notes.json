@@ -994,7 +994,7 @@
     "blocks/tcs-content/table/table.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
       "sideEffects": "replaces the rows with div.table-scroll[role=region] > table (thead, tbody per Financial section); moves editor instrumentation to tr and cells",
-      "limitations": "Second call is a no-op (verified).",
+      "limitations": "Second call is a no-op (verified). A Financial table whose first row is a section row gets no header row.",
       "exampleText": "loaded by loadBlock(); authors insert a Table and add Table Rows"
     }
   }
