@@ -210,6 +210,13 @@ export default function decorate(panel, fd) {
   window.requestAnimationFrame(() => {
     refreshReady();
     releaseRequired(panel, form());
+    // the form is cleared after a successful submit: so are its entries
+    form()?.addEventListener('reset', () => {
+      setEntries(panel, []);
+      render();
+      refreshReady();
+      notify();
+    });
   });
   return panel;
 }

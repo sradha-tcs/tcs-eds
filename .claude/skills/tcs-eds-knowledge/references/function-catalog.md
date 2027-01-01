@@ -148,19 +148,22 @@ listed separately; their parent's entry names them where it matters.
 | [scoreProblem](#blocks-tcs-content-form-tcs-score-js-scoreproblem) | `blocks/tcs-content/form/tcs-score.js:39` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [formatScore](#blocks-tcs-content-form-tcs-score-js-formatscore) | `blocks/tcs-content/form/tcs-score.js:54` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [unitKey](#blocks-tcs-content-form-tcs-score-js-unitkey) | `blocks/tcs-content/form/tcs-score.js:61` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [formTitleOf](#blocks-tcs-content-form-tcs-submit-js-formtitleof) | `blocks/tcs-content/form/tcs-submit.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [submitUrlOf](#blocks-tcs-content-form-tcs-submit-js-submiturlof) | `blocks/tcs-content/form/tcs-submit.js:39` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [collectData](#blocks-tcs-content-form-tcs-submit-js-collectdata) | `blocks/tcs-content/form/tcs-submit.js:50` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [withoutHidden](#blocks-tcs-content-form-tcs-submit-js-withouthidden) | `blocks/tcs-content/form/tcs-submit.js:66` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [payloadOf](#blocks-tcs-content-form-tcs-submit-js-payloadof) | `blocks/tcs-content/form/tcs-submit.js:72` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [wrapperOf](#blocks-tcs-content-form-tcs-submit-js-wrapperof) | `blocks/tcs-content/form/tcs-submit.js:76` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [fieldsFromModel](#blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel) | `blocks/tcs-content/form/tcs-submit.js:78` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [fieldsFromDom](#blocks-tcs-content-form-tcs-submit-js-fieldsfromdom) | `blocks/tcs-content/form/tcs-submit.js:96` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [savedEntriesData](#blocks-tcs-content-form-tcs-submit-js-savedentriesdata) | `blocks/tcs-content/form/tcs-submit.js:116` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [validate](#blocks-tcs-content-form-tcs-submit-js-validate) | `blocks/tcs-content/form/tcs-submit.js:123` | no | yes | NOT VERIFIED | NOT VERIFIED |
-| [showResult](#blocks-tcs-content-form-tcs-submit-js-showresult) | `blocks/tcs-content/form/tcs-submit.js:159` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [send](#blocks-tcs-content-form-tcs-submit-js-send) | `blocks/tcs-content/form/tcs-submit.js:184` | no | yes | NOT VERIFIED | NOT VERIFIED |
-| [useSubmitUrl](#blocks-tcs-content-form-tcs-submit-js-usesubmiturl) | `blocks/tcs-content/form/tcs-submit.js:223` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formTitleOf](#blocks-tcs-content-form-tcs-submit-js-formtitleof) | `blocks/tcs-content/form/tcs-submit.js:32` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [submitUrlOf](#blocks-tcs-content-form-tcs-submit-js-submiturlof) | `blocks/tcs-content/form/tcs-submit.js:42` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [collectData](#blocks-tcs-content-form-tcs-submit-js-collectdata) | `blocks/tcs-content/form/tcs-submit.js:53` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [withoutHidden](#blocks-tcs-content-form-tcs-submit-js-withouthidden) | `blocks/tcs-content/form/tcs-submit.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [thankYouContent](#blocks-tcs-content-form-tcs-submit-js-thankyoucontent) | `blocks/tcs-content/form/tcs-submit.js:79` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [showFormMessage](#blocks-tcs-content-form-tcs-submit-js-showformmessage) | `blocks/tcs-content/form/tcs-submit.js:92` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [showSubmitOutcomes](#blocks-tcs-content-form-tcs-submit-js-showsubmitoutcomes) | `blocks/tcs-content/form/tcs-submit.js:115` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [payloadOf](#blocks-tcs-content-form-tcs-submit-js-payloadof) | `blocks/tcs-content/form/tcs-submit.js:126` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [wrapperOf](#blocks-tcs-content-form-tcs-submit-js-wrapperof) | `blocks/tcs-content/form/tcs-submit.js:130` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [fieldsFromModel](#blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel) | `blocks/tcs-content/form/tcs-submit.js:132` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [fieldsFromDom](#blocks-tcs-content-form-tcs-submit-js-fieldsfromdom) | `blocks/tcs-content/form/tcs-submit.js:150` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [savedEntriesData](#blocks-tcs-content-form-tcs-submit-js-savedentriesdata) | `blocks/tcs-content/form/tcs-submit.js:170` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [validate](#blocks-tcs-content-form-tcs-submit-js-validate) | `blocks/tcs-content/form/tcs-submit.js:177` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [showResult](#blocks-tcs-content-form-tcs-submit-js-showresult) | `blocks/tcs-content/form/tcs-submit.js:213` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [send](#blocks-tcs-content-form-tcs-submit-js-send) | `blocks/tcs-content/form/tcs-submit.js:228` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [useSubmitUrl](#blocks-tcs-content-form-tcs-submit-js-usesubmiturl) | `blocks/tcs-content/form/tcs-submit.js:267` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [backButtonEnabled](#blocks-tcs-content-form-tcs-theme-js-backbuttonenabled) | `blocks/tcs-content/form/tcs-theme.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [homeOf](#blocks-tcs-content-form-tcs-theme-js-homeof) | `blocks/tcs-content/form/tcs-theme.js:35` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [backHrefOf](#blocks-tcs-content-form-tcs-theme-js-backhrefof) | `blocks/tcs-content/form/tcs-theme.js:46` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -168,30 +171,31 @@ listed separately; their parent's entry names them where it matters.
 | [buildHeader](#blocks-tcs-content-form-tcs-theme-js-buildheader) | `blocks/tcs-content/form/tcs-theme.js:60` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [labelAsFirstOption](#blocks-tcs-content-form-tcs-theme-js-labelasfirstoption) | `blocks/tcs-content/form/tcs-theme.js:102` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [addCounters](#blocks-tcs-content-form-tcs-theme-js-addcounters) | `blocks/tcs-content/form/tcs-theme.js:124` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [requiredFields](#blocks-tcs-content-form-tcs-theme-js-requiredfields) | `blocks/tcs-content/form/tcs-theme.js:154` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [trackCompleteness](#blocks-tcs-content-form-tcs-theme-js-trackcompleteness) | `blocks/tcs-content/form/tcs-theme.js:168` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorateTcsForm](#blocks-tcs-content-form-tcs-theme-js-decoratetcsform) | `blocks/tcs-content/form/tcs-theme.js:184` | yes | yes | NOT VERIFIED | NOT VERIFIED |
-| [fill](#blocks-tcs-content-form-tcs-utils-js-fill) | `blocks/tcs-content/form/tcs-utils.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [t](#blocks-tcs-content-form-tcs-utils-js-t) | `blocks/tcs-content/form/tcs-utils.js:57` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [localeRootOf](#blocks-tcs-content-form-tcs-utils-js-localerootof) | `blocks/tcs-content/form/tcs-utils.js:70` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [loadPlaceholders](#blocks-tcs-content-form-tcs-utils-js-loadplaceholders) | `blocks/tcs-content/form/tcs-utils.js:81` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [setPlaceholders](#blocks-tcs-content-form-tcs-utils-js-setplaceholders) | `blocks/tcs-content/form/tcs-utils.js:97` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [isSafeUrl](#blocks-tcs-content-form-tcs-utils-js-issafeurl) | `blocks/tcs-content/form/tcs-utils.js:108` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [toPublishedPath](#blocks-tcs-content-form-tcs-utils-js-topublishedpath) | `blocks/tcs-content/form/tcs-utils.js:139` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [telHref](#blocks-tcs-content-form-tcs-utils-js-telhref) | `blocks/tcs-content/form/tcs-utils.js:154` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [itemsOf](#blocks-tcs-content-form-tcs-utils-js-itemsof) | `blocks/tcs-content/form/tcs-utils.js:166` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [indexFields](#blocks-tcs-content-form-tcs-utils-js-indexfields) | `blocks/tcs-content/form/tcs-utils.js:180` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [propOf](#blocks-tcs-content-form-tcs-utils-js-propof) | `blocks/tcs-content/form/tcs-utils.js:194` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [spanOfElement](#blocks-tcs-content-form-tcs-utils-js-spanofelement) | `blocks/tcs-content/form/tcs-utils.js:199` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [inEditor](#blocks-tcs-content-form-tcs-utils-js-ineditor) | `blocks/tcs-content/form/tcs-utils.js:211` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [announceNewTab](#blocks-tcs-content-form-tcs-utils-js-announcenewtab) | `blocks/tcs-content/form/tcs-utils.js:221` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [liveRegion](#blocks-tcs-content-form-tcs-utils-js-liveregion) | `blocks/tcs-content/form/tcs-utils.js:230` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [announce](#blocks-tcs-content-form-tcs-utils-js-announce) | `blocks/tcs-content/form/tcs-utils.js:243` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [addValidator](#blocks-tcs-content-form-tcs-utils-js-addvalidator) | `blocks/tcs-content/form/tcs-utils.js:258` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [runValidators](#blocks-tcs-content-form-tcs-utils-js-runvalidators) | `blocks/tcs-content/form/tcs-utils.js:268` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [formModelOf](#blocks-tcs-content-form-tcs-utils-js-formmodelof) | `blocks/tcs-content/form/tcs-utils.js:282` | yes | yes | NOT VERIFIED | NOT VERIFIED |
-| [cleanNode](#blocks-tcs-content-form-tcs-utils-js-cleannode) | `blocks/tcs-content/form/tcs-utils.js:294` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [safeFragment](#blocks-tcs-content-form-tcs-utils-js-safefragment) | `blocks/tcs-content/form/tcs-utils.js:320` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [requiredFields](#blocks-tcs-content-form-tcs-theme-js-requiredfields) | `blocks/tcs-content/form/tcs-theme.js:155` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [trackCompleteness](#blocks-tcs-content-form-tcs-theme-js-trackcompleteness) | `blocks/tcs-content/form/tcs-theme.js:169` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorateTcsForm](#blocks-tcs-content-form-tcs-theme-js-decoratetcsform) | `blocks/tcs-content/form/tcs-theme.js:185` | yes | yes | NOT VERIFIED | NOT VERIFIED |
+| [fill](#blocks-tcs-content-form-tcs-utils-js-fill) | `blocks/tcs-content/form/tcs-utils.js:49` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [t](#blocks-tcs-content-form-tcs-utils-js-t) | `blocks/tcs-content/form/tcs-utils.js:59` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [localeRootOf](#blocks-tcs-content-form-tcs-utils-js-localerootof) | `blocks/tcs-content/form/tcs-utils.js:72` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [loadPlaceholders](#blocks-tcs-content-form-tcs-utils-js-loadplaceholders) | `blocks/tcs-content/form/tcs-utils.js:83` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [setPlaceholders](#blocks-tcs-content-form-tcs-utils-js-setplaceholders) | `blocks/tcs-content/form/tcs-utils.js:99` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [isSafeUrl](#blocks-tcs-content-form-tcs-utils-js-issafeurl) | `blocks/tcs-content/form/tcs-utils.js:110` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [toPublishedPath](#blocks-tcs-content-form-tcs-utils-js-topublishedpath) | `blocks/tcs-content/form/tcs-utils.js:141` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [telHref](#blocks-tcs-content-form-tcs-utils-js-telhref) | `blocks/tcs-content/form/tcs-utils.js:156` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [itemsOf](#blocks-tcs-content-form-tcs-utils-js-itemsof) | `blocks/tcs-content/form/tcs-utils.js:168` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [indexFields](#blocks-tcs-content-form-tcs-utils-js-indexfields) | `blocks/tcs-content/form/tcs-utils.js:182` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [propOf](#blocks-tcs-content-form-tcs-utils-js-propof) | `blocks/tcs-content/form/tcs-utils.js:196` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [spanOfElement](#blocks-tcs-content-form-tcs-utils-js-spanofelement) | `blocks/tcs-content/form/tcs-utils.js:201` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [inEditor](#blocks-tcs-content-form-tcs-utils-js-ineditor) | `blocks/tcs-content/form/tcs-utils.js:213` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [announceNewTab](#blocks-tcs-content-form-tcs-utils-js-announcenewtab) | `blocks/tcs-content/form/tcs-utils.js:223` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [liveRegion](#blocks-tcs-content-form-tcs-utils-js-liveregion) | `blocks/tcs-content/form/tcs-utils.js:232` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [announce](#blocks-tcs-content-form-tcs-utils-js-announce) | `blocks/tcs-content/form/tcs-utils.js:245` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [addValidator](#blocks-tcs-content-form-tcs-utils-js-addvalidator) | `blocks/tcs-content/form/tcs-utils.js:260` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [runValidators](#blocks-tcs-content-form-tcs-utils-js-runvalidators) | `blocks/tcs-content/form/tcs-utils.js:270` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formModelOf](#blocks-tcs-content-form-tcs-utils-js-formmodelof) | `blocks/tcs-content/form/tcs-utils.js:284` | yes | yes | NOT VERIFIED | NOT VERIFIED |
+| [isAemThankYouPage](#blocks-tcs-content-form-tcs-utils-js-isaemthankyoupage) | `blocks/tcs-content/form/tcs-utils.js:295` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [cleanNode](#blocks-tcs-content-form-tcs-utils-js-cleannode) | `blocks/tcs-content/form/tcs-utils.js:301` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [safeFragment](#blocks-tcs-content-form-tcs-utils-js-safefragment) | `blocks/tcs-content/form/tcs-utils.js:327` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -232,7 +236,7 @@ listed separately; their parent's entry names them where it matters.
 | [toggleMenu](#blocks-tcs-structure-header-header-js-togglemenu) | `blocks/tcs-structure/header/header.js:82` | no | no | lazy: event handler of the header menu | Adobe boilerplate with TCS changes |
 | [decorate](#blocks-tcs-structure-header-header-js-decorate) | `blocks/tcs-structure/header/header.js:126` | yes | yes | lazy: `loadHeader()` → `loadBlock()`; in a section: with its section (eager in the first section) | Adobe boilerplate with TCS changes |
 
-Runtime files with no functions: `scripts/delayed.js`.
+Runtime files with no functions: `scripts/delayed.js`, `blocks/tcs-content/form/tcs-models.js`.
 
 ## Runtime (served to the browser)
 
@@ -2084,7 +2088,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/form/components/contact-card/contact-card.js`
 
-NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01.
 
 ### listOf (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-listof"></a>
 
@@ -2109,7 +2113,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:36`: `const emails = listOf(propOf(fd, 'emails')).filter((email) => EMAIL.test(email));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### linkItem (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-linkitem"></a>
 
@@ -2134,7 +2138,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:50`: `` emails.forEach((email) => links.append(linkItem(`mailto:${email}`, email))); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### decorate (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-decorate"></a>
 
@@ -2159,11 +2163,11 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ## `blocks/tcs-content/form/components/date-input/date-input.js`
 
-NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01.
 
 ### nearestStart (date-input.js) <a id="blocks-tcs-content-form-components-date-input-date-input-js-neareststart"></a>
 
@@ -2188,7 +2192,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:39`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### decorate (date-input.js) <a id="blocks-tcs-content-form-components-date-input-date-input-js-decorate"></a>
 
@@ -2213,11 +2217,11 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ## `blocks/tcs-content/form/components/saved-entries/saved-entries.js`
 
-NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01 (+ uncommitted changes).
 
 ### fieldsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-fieldsof"></a>
 
@@ -2242,7 +2246,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:73`: `const ids = fieldsOf(panel).filter((wrapper) => wrapper.dataset.entryRequired === 'true').map((wrapper) => wrapper.dataset.id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### controlsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-controlsof"></a>
 
@@ -2267,7 +2271,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:27`: `const controls = controlsOf(wrapper);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### readField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-readfield"></a>
 
@@ -2292,7 +2296,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:139`: `const fields = fieldsOf(panel).map(readField).filter(Boolean);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### clearField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-clearfield"></a>
 
@@ -2317,7 +2321,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:199`: `fields.forEach(clearField);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### releaseRequired (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-releaserequired"></a>
 
@@ -2342,7 +2346,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:212`: `releaseRequired(panel, form());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-decorate"></a>
 
@@ -2367,11 +2371,11 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/components/score/score.js`
 
-NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01.
 
 ### decorate (score.js) <a id="blocks-tcs-content-form-components-score-score-js-decorate"></a>
 
@@ -2396,7 +2400,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ## `blocks/tcs-content/form/tcs-buttons.js`
 
@@ -2479,7 +2483,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ## `blocks/tcs-content/form/tcs-calendar.js`
 
-NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01.
 
 ### monthGrid (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-monthgrid"></a>
 
@@ -2504,7 +2508,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:111`: `const grid = monthGrid(view.year, view.month);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### isAvailable (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-isavailable"></a>
 
@@ -2529,7 +2533,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:122`: `const available = isAvailable(iso, min, max);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### CHEVRON (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-chevron"></a>
 
@@ -2554,7 +2558,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:181`: `iconButton('form-calendar-nav', CHEVRON('left'), t('previousMonth'), { 'data-step': '-1' }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### create (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-create"></a>
 
@@ -2579,7 +2583,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:68`: `const button = create('button', {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### iconButton (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-iconbutton"></a>
 
@@ -2604,7 +2608,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:181`: `iconButton('form-calendar-nav', CHEVRON('left'), t('previousMonth'), { 'data-step': '-1' }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### closeCalendar (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-closecalendar"></a>
 
@@ -2629,7 +2633,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:199`: `if (openCalendar && openCalendar.popup !== popup) closeCalendar(false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### choose (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-choose"></a>
 
@@ -2654,7 +2658,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:225`: `choose(input, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### render (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-render"></a>
 
@@ -2679,7 +2683,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:158`: `render(state)?.focus();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### moveFocus (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-movefocus"></a>
 
@@ -2704,7 +2708,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:218`: `moveFocus(state, 0, Number(nav.dataset.step));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### build (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-build"></a>
 
@@ -2729,7 +2733,7 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:275`: `build(input);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### decorateCalendars (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-decoratecalendars"></a>
 
@@ -2752,13 +2756,13 @@ NOT VERIFIED Last commit: d857978 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:199`: `decorateCalendars(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:200`: `decorateCalendars(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d857978 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ## `blocks/tcs-content/form/tcs-conditions.js`
 
-NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01.
 
 ### normalise (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-normalise"></a>
 
@@ -2783,7 +2787,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:35`: `const expected = normalise(condition);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### conditionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-conditionof"></a>
 
@@ -2808,7 +2812,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:131`: `condition: conditionOf(index.get(wrapper.dataset.id)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### matches (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-matches"></a>
 
@@ -2833,7 +2837,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:53`: `controller.id !== item.id && counts(controller) && matches(item.condition, controller)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### resolveShown (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-resolveshown"></a>
 
@@ -2858,7 +2862,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:144`: `const shown = resolveShown(conditionals, controllers);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### sharedSpan (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharedspan"></a>
 
@@ -2883,7 +2887,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:110`: `? null : sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### selectionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-selectionof"></a>
 
@@ -2908,7 +2912,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:87`: `.map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### controllersOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-controllersof"></a>
 
@@ -2933,7 +2937,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:143`: `const controllers = controllersOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### setControlsDisabled (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled"></a>
 
@@ -2958,7 +2962,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:155`: `setControlsDisabled(wrapper, !visible);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### shareRow (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharerow"></a>
 
@@ -2983,7 +2987,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:158`: `shareRow(wrapper, controllers.find((controller) => matches(condition, controller)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### applyConditions (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-applyconditions"></a>
 
@@ -3008,7 +3012,7 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ### hiddenNames (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-hiddennames"></a>
 
@@ -3031,9 +3035,9 @@ NOT VERIFIED Last commit: 333a48a 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:194`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:238`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 |
 
 ## `blocks/tcs-content/form/tcs-dates.js`
 
@@ -3314,7 +3318,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:145`: `const problem = minimumProblem(entriesOf(panel).length, Number(panel.dataset.minEntries ?? 1));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:199`: `const problem = minimumProblem(entriesOf(panel).length, Number(panel.dataset.minEntries ?? 1));` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
@@ -3497,6 +3501,12 @@ NOT VERIFIED Last commit: 8aad73d 2027-01-01.
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 8aad73d 2027-01-01 |
 
+## `blocks/tcs-content/form/tcs-models.js`
+
+NOT VERIFIED Last commit: not committed.
+
+No functions.
+
 ## `blocks/tcs-content/form/tcs-score.js`
 
 NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
@@ -3628,14 +3638,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ## `blocks/tcs-content/form/tcs-submit.js`
 
-NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01 (+ uncommitted changes).
 
 ### formTitleOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-formtitleof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `formTitleOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:29` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:32` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The title sent with the data: Form Title / Heading, else the form's title. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3651,16 +3661,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:203`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:247`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### submitUrlOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-submiturlof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `submitUrlOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:39` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:42` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The Submit URL of a form, '' when none or when it isn't https or a site path. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3676,16 +3686,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:224`: `const url = submitUrlOf(formDef);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:268`: `const url = submitUrlOf(formDef);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### collectData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-collectdata"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `collectData`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:50` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:53` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The data of a form from its fields. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3701,16 +3711,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:194`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:238`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### withoutHidden (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-withouthidden"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `withoutHidden`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:66` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The data without the given names (fields Show only if hides). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3726,16 +3736,91 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:194`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:238`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
+
+### thankYouContent (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-thankyoucontent"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `thankYouContent`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:79` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The thank-you message as safe nodes (`safeFragment`), the default text when it's empty. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `html`: {string} html Authored or returned message |
+| 8 | Return value | {DocumentFragment\|string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `safeFragment (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | showSubmitOutcomes, showResult |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:120`: `showFormMessage(form, true, thankYouContent(form.dataset.thankYouMsg || event.detail?.message));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
+
+### showFormMessage (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-showformmessage"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `showFormMessage`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:92` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Shows the outcome of a submit right under the form's Submit button (the earlier message removed) and moves focus to it, so screen readers read it. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form; `ok`: {boolean} ok; `content`: {Node\|string} content Safe nodes or plain text |
+| 8 | Return value | {HTMLElement} The message |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | showSubmitOutcomes, showResult |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:120`: `showFormMessage(form, true, thankYouContent(form.dataset.thankYouMsg || event.detail?.message));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
+
+### showSubmitOutcomes (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-showsubmitoutcomes"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `showSubmitOutcomes`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:115` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Shows the outcome of the AEM submit action (submit.js, rules/functions.js): they send `form:thank-you` (`detail.message`) or `form:submit-error` to the form. The thank-you clears the form. Once per form. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `form`: {HTMLFormElement} form |
+| 8 | Return value | nothing |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `thankYouContent`, `showFormMessage`, `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | none found in the repository |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | NOT VERIFIED |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### payloadOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-payloadof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `payloadOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:72` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:126` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The request body. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3751,16 +3836,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:203`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:247`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### wrapperOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-wrapperof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `wrapperOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:76` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:130` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3776,16 +3861,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:82`: `const wrapper = wrapperOf(form, field.id);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:136`: `const wrapper = wrapperOf(form, field.id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### fieldsFromModel (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fieldsFromModel`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:78` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:132` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3801,16 +3886,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:192`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:236`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### fieldsFromDom (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfromdom"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fieldsFromDom`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:96` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:150` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3826,16 +3911,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:192`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:236`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### savedEntriesData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-savedentriesdata"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `savedEntriesData`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:116` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:170` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3851,16 +3936,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:195`: `...savedEntriesData(form),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:239`: `...savedEntriesData(form),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### validate (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-validate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `validate`, async, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:123` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:177` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Validates the form; shows the errors and focuses the first one. True when it can be sent. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3876,16 +3961,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:190`: `if (!(await validate(form, model))) return;` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:234`: `if (!(await validate(form, model))) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### showResult (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-showresult"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `showResult`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:159` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:213` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3893,7 +3978,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 7 | Input parameters | `form`; `block`; `ok`; `reason` |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)`, `safeFragment (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)` |
+| 10 | Dependencies | `thankYouContent`, `showFormMessage`, `isAemThankYouPage (blocks/tcs-content/form/tcs-utils.js)`, `isSafeUrl (blocks/tcs-content/form/tcs-utils.js)`, `t (blocks/tcs-content/form/tcs-utils.js)` |
 | 11 | Consumers | send |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3901,16 +3986,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:210`: `showResult(form, block, ok, reason);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:254`: `showResult(form, block, ok, reason);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### send (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-send"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `send`, async, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:184` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:228` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -3926,16 +4011,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:238`: `send(form, formDef, block, url).catch(() => announce(form, t('submitError')));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:282`: `send(form, formDef, block, url).catch(() => announce(form, t('submitError')));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### useSubmitUrl (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-usesubmiturl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `useSubmitUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:223` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-submit.js:267` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Sends a rendered form to its Submit URL (no-op without one, and in Universal Editor). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3953,11 +4038,11 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/tcs-theme.js`
 
-NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01 (+ uncommitted changes).
 
 ### backButtonEnabled (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backbuttonenabled"></a>
 
@@ -3982,7 +4067,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:64`: `const showBack = backButtonEnabled(props);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### homeOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-homeof"></a>
 
@@ -4007,7 +4092,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:48`: `return url && isSafeUrl(url, { links: true }) ? url : homeOf(pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### backHrefOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backhrefof"></a>
 
@@ -4032,7 +4117,7 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:71`: `back.href = backHrefOf(props, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### isComplete (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-iscomplete"></a>
 
@@ -4055,9 +4140,9 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:173`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:174`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### buildHeader (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-buildheader"></a>
 
@@ -4080,9 +4165,9 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:191`: `const header = buildHeader(block, formDef);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:192`: `const header = buildHeader(block, formDef);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### labelAsFirstOption (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-labelasfirstoption"></a>
 
@@ -4105,9 +4190,9 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:197`: `labelAsFirstOption(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:198`: `labelAsFirstOption(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### addCounters (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-addcounters"></a>
 
@@ -4130,16 +4215,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:198`: `addCounters(form, indexFields(formDef));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:199`: `addCounters(form, indexFields(formDef));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### requiredFields (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-requiredfields"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `requiredFields`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:154` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:155` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -4155,16 +4240,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:173`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:174`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### trackCompleteness (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-trackcompleteness"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `trackCompleteness`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:168` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:169` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -4180,16 +4265,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:202`: `trackCompleteness(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:203`: `trackCompleteness(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### decorateTcsForm (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-decoratetcsform"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateTcsForm`, async, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:184` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-theme.js:185` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Applies the TCS theme to a rendered form block (no-op for other themes). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4207,18 +4292,18 @@ NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/tcs-utils.js`
 
-NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: defb623 2027-01-01 (+ uncommitted changes).
 
 ### fill (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-fill"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fill`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:47` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:49` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills {name} slots of a text. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4234,16 +4319,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:58`: `return fill(placeholders[key] || FALLBACKS[key] || key, values);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:60`: `return fill(placeholders[key] || FALLBACKS[key] || key, values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### t (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-t"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `t`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:57` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:59` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The UI text of a key: the placeholders sheet's text, else the English fallback. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4259,16 +4344,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:225`: `` note.textContent = ` ${t('opensInNewTab')}`; `` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:227`: `` note.textContent = ` ${t('opensInNewTab')}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### localeRootOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-localerootof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `localeRootOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:70` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:72` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The locale root of a page path: `/en/`, `/language-masters/en/` (and the design block masters), else `/`. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4284,16 +4369,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:83`: `` placeholdersPromise = fetch(`${localeRootOf(window.location.pathname)}placeholders.json`) `` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:85`: `` placeholdersPromise = fetch(`${localeRootOf(window.location.pathname)}placeholders.json`) `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### loadPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-loadplaceholders"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `loadPlaceholders`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:81` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:83` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Reads the locale's placeholders sheet once (`<locale root>placeholders.json`, columns Key and Text). A missing sheet keeps the English fallbacks. Never throws. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4309,16 +4394,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:188`: `await loadPlaceholders();` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:189`: `await loadPlaceholders();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### setPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-setplaceholders"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setPlaceholders`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:97` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:99` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | For tests: replaces the loaded placeholders. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4336,14 +4421,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### isSafeUrl (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-issafeurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `isSafeUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:108` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:110` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True for an https URL or a site path (`/…`, not `//…`); with `links`, also http, mailto and tel. Everything else (javascript:, data:, relative paths) is refused. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4359,16 +4444,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:308`: `if (href && isSafeUrl(href, { links: true })) child.setAttribute('href', href);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:315`: `if (href && isSafeUrl(href, { links: true })) child.setAttribute('href', href);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### toPublishedPath (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-topublishedpath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toPublishedPath`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:139` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:141` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The published path of an AEM page path, as paths.json maps it: `/content/<site>/<country>/<locale>/rest.html` → `/<locale>/rest`; `/content/<site>/language-masters/en/rest` → `/language-masters/en/rest`. Other values (site paths, URLs) are returned unchanged. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4386,14 +4471,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:32`: `const href = toPublishedPath(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### telHref (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-telhref"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `telHref`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:154` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:156` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The tel: link of a phone number (digits, a leading +). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4411,14 +4496,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:37`: `const phones = listOf(propOf(fd, 'phones')).filter((phone) => telHref(phone));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### itemsOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-itemsof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `itemsOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:166` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:168` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The items of a form definition container, in both shapes: `items` (runtime state) and `:items` / `:itemsOrder` (the published form JSON). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4434,16 +4519,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:181`: `itemsOf(formDef).forEach((item) => {` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:183`: `itemsOf(formDef).forEach((item) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### indexFields (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-indexfields"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `indexFields`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:180` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:182` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Every field of a form definition by id (panels included). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4459,16 +4544,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:183`: `if (itemsOf(item).length) indexFields(item, index);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:185`: `if (itemsOf(item).length) indexFields(item, index);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### propOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-propof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `propOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:194` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:196` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A site property of a field: its `properties` (custom properties of AEM Forms) or the field. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4486,14 +4571,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:35`: `const name = String(propOf(fd, 'contactName') ?? '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### spanOfElement (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-spanofelement"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `spanOfElement`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:199` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:201` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The column span of a field wrapper (its col-N class), 12 when it has none. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4511,14 +4596,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:110`: `? null : sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### inEditor (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-ineditor"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `inEditor`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:211` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:213` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True in Universal Editor's edit rendering of a form. Not the forms block's `isEditor()` (util.js), which only reads the page's editor class: the form block's own `edit-mode` class is set before the form is attached to the page. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4536,14 +4621,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:131`: `if (inEditor(panel)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### announceNewTab (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announcenewtab"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `announceNewTab`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:221` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:223` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Adds the hidden "(opens in a new tab)" text to a link that opens a new tab, once. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4561,14 +4646,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:59`: `announceNewTab(anchor);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### liveRegion (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-liveregion"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `liveRegion`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:230` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:232` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A visually hidden live region of the form (polite), created once. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4584,16 +4669,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:244`: `const region = liveRegion(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:246`: `const region = liveRegion(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### announce (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announce"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `announce`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:243` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:245` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Announces a message in the form's live region. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4611,14 +4696,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:167`: `announce(form(), t('entryDeleted'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### addValidator (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-addvalidator"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `addValidator`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:258` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:260` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Registers the site check of a field (Date input, Score): it shows its own message and returns false when the field is invalid. Kept on the field's wrapper, so a field rendered again (Universal Editor) replaces its check and a removed field takes it along. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4636,14 +4721,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:72`: `addValidator(element, check);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### runValidators (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-runvalidators"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `runValidators`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:268` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:270` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs the site checks of the fields of a form, except fields in Saved Entries (Save Details checks them) and hidden fields. tcs-submit.js runs them before sending. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4659,16 +4744,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:132`: `let valid = runValidators(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:186`: `let valid = runValidators(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### formModelOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-formmodelof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `formModelOf`, async, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:282` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:284` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The rules engine's model of a rendered form; null for sheet forms (no rules engine), before the form has its id and until the engine has restored the form. |
 | 5 | Ownership | NOT VERIFIED |
@@ -4680,20 +4765,45 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 11 | Consumers | `blocks/tcs-content/form/components/saved-entries/saved-entries.js`, `blocks/tcs-content/form/tcs-conditions.js`, `blocks/tcs-content/form/tcs-submit.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | has try/catch, optional chaining (derived from the code) |
+| 14 | Error handling | optional chaining (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:76`: `const model = await formModelOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
+
+### isAemThankYouPage (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-isaemthankyoupage"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `isAemThankYouPage`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:295` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | True for AEM's own thank-you page (`…/form.guideThankYouPage.html`), which the site shows as a message under the Submit button instead of opening it. |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `url`: {string} url |
+| 8 | Return value | {boolean} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | none |
+| 11 | Consumers | `blocks/tcs-content/form/tcs-submit.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:220`: `if (redirectUrl && isSafeUrl(redirectUrl) && !isAemThankYouPage(redirectUrl)) {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### cleanNode (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-cleannode"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `cleanNode`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:294` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:301` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -4709,16 +4819,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:301`: `cleanNode(child);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:308`: `cleanNode(child);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ### safeFragment (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-safefragment"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `safeFragment`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:320` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-utils.js:327` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Authored rich text as safe nodes (SEC-01): only simple text tags are kept (headings, p, a, lists, b / i / em / strong / u / s, sup / sub, br, hr), other elements give their text, every attribute is removed except a safe link's href. Parsed in an inert document (nothing runs or loads). |
 | 5 | Ownership | NOT VERIFIED |
@@ -4734,9 +4844,9 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:172`: `const content = safeFragment(form.dataset.thankYouMsg || '');` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:80`: `const content = safeFragment(html || '');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | defb623 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

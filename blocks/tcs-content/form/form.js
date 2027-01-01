@@ -10,9 +10,11 @@ import DocBasedFormToAF from './transform.js';
 import { alignField } from './tcs-layout.js';
 import { applyConditions } from './tcs-conditions.js';
 import { styleButton } from './tcs-buttons.js';
-import { useSubmitUrl } from './tcs-submit.js';
+import { showSubmitOutcomes, useSubmitUrl } from './tcs-submit.js';
 import { decorateTcsForm } from './tcs-theme.js';
-import { announceNewTab, indexFields, loadPlaceholders } from './tcs-utils.js';
+import {
+  announceNewTab, formModelOf, indexFields, loadPlaceholders,
+} from './tcs-utils.js';
 import {
   checkValidation,
   createButton,
@@ -299,12 +301,12 @@ export async function createForm(formDef, data, source = 'aem') {
     }, DELAY_MS);
   }
 
+  // site change: the form is no longer rebuilt on reset (the new form had neither the site's
+  // decoration nor the rules engine, data-id or data-action); the browser clears the fields
+  // and an AEM form's model is reset too, which the rules engine reflects on the fields
   form.addEventListener('reset', async () => {
-    const currentSource = form.dataset.source || 'aem';
-    const response = await createForm(formDef, undefined, currentSource);
-    if (response?.form) {
-      document.querySelector(`[data-action="${form?.dataset?.action}"]`)?.replaceWith(response?.form);
-    }
+    const model = await formModelOf(form);
+    model?.reset?.();
   });
 
   form.addEventListener('submit', (e) => {
@@ -583,6 +585,7 @@ async function siteStep(name, step) {
 export async function decorateSite(block, form, formDef) {
   if (!form || !formDef) return;
   await siteStep('Submit URL', () => useSubmitUrl(form, formDef, block));
+  await siteStep('Submit outcome', () => showSubmitOutcomes(form));
   await siteStep('Field decoration', () => decorateSiteFields(form, formDef));
   await siteStep('Show only if', () => applyConditions(form, formDef));
   await siteStep('TCS theme', () => decorateTcsForm(block, formDef));

@@ -33,7 +33,7 @@ import { LOG_LEVEL } from '../constant.js';
 // Group, Rating, Modal, CAPTCHA or repeatable panels; their view updates were removed
 
 const formSubscriptions = {};
-const formModels = {};
+import { formModels } from '../tcs-models.js'; // site change: shared with the site code (tcs-utils.js)
 
 function disableElement(el, value) {
   el.toggleAttribute('disabled', value === true);

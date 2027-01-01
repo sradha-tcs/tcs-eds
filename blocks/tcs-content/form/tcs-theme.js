@@ -148,6 +148,7 @@ function addCounters(form, fields) {
     const describedBy = textarea.getAttribute('aria-describedby');
     textarea.setAttribute('aria-describedby', [describedBy, counter.id].filter(Boolean).join(' '));
     textarea.addEventListener('input', update);
+    textarea.form?.addEventListener('reset', () => window.requestAnimationFrame(update));
   });
 }
 
@@ -172,7 +173,7 @@ function trackCompleteness(form) {
       .every((panel) => entriesOf(panel).length >= Number(panel.dataset.minEntries ?? 1));
     form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));
   };
-  ['input', 'change', 'form:entries'].forEach((type) => form.addEventListener(type, () => window.requestAnimationFrame(update)));
+  ['input', 'change', 'form:entries', 'reset'].forEach((type) => form.addEventListener(type, () => window.requestAnimationFrame(update)));
   update();
 }
 

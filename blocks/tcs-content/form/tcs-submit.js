@@ -6,8 +6,11 @@
  * - data: the fields' values under their Names; fields hidden by the rules or by Show only if
  *   and unbound fields are left out; Saved Entries as a list under the panel's Name; a Score's
  *   unit as `{Name}Unit`.
- * - outcome: the thank-you message (or the form's Redirect URL) or an error message with the
- *   values kept, and a bubbling `form:result` event on the block, `detail: { ok, reason }`.
+ * - outcome: the thank-you message under the Submit button (the fields cleared), or the form's
+ *   Redirect URL, or an error message under the Submit button with the values kept; and a
+ *   bubbling `form:result` event on the block, `detail: { ok, reason }`. The AEM submit
+ *   action's success (submit.js) shows its message the same way, instead of AEM's thank-you
+ *   page.
  *   Field values never go to the console or to the event.
  */
 import { DEFAULT_THANK_YOU_MESSAGE } from './constant.js';
@@ -15,7 +18,7 @@ import { hiddenNames } from './tcs-conditions.js';
 import { entriesOf, minimumProblem } from './tcs-entries.js';
 import { unitKey } from './tcs-score.js';
 import {
-  announce, formModelOf, inEditor, isSafeUrl, runValidators, safeFragment, t,
+  announce, formModelOf, inEditor, isAemThankYouPage, isSafeUrl, runValidators, safeFragment, t,
 } from './tcs-utils.js';
 import { updateOrCreateInvalidMsg } from './util.js';
 
@@ -66,6 +69,57 @@ export function collectData(fields) {
 export function withoutHidden(data, names) {
   const hidden = new Set(names);
   return Object.fromEntries(Object.entries(data).filter(([name]) => !hidden.has(name)));
+}
+
+/**
+ * The thank-you message as safe nodes (`safeFragment`), the default text when it's empty.
+ * @param {string} html Authored or returned message
+ * @returns {DocumentFragment|string}
+ */
+export function thankYouContent(html) {
+  const content = safeFragment(html || '');
+  return content.textContent.trim() ? content : DEFAULT_THANK_YOU_MESSAGE;
+}
+
+/**
+ * Shows the outcome of a submit right under the form's Submit button (the earlier message
+ * removed) and moves focus to it, so screen readers read it.
+ * @param {HTMLFormElement} form
+ * @param {boolean} ok
+ * @param {Node|string} content Safe nodes or plain text
+ * @returns {HTMLElement} The message
+ */
+export function showFormMessage(form, ok, content) {
+  [...form.querySelectorAll('.form-message'), ...(form.parentElement?.querySelectorAll(':scope > .form-message') || [])]
+    .forEach((old) => old.remove());
+  const message = document.createElement('div');
+  message.className = `form-message ${ok ? 'success-message' : 'error-message'}`;
+  message.setAttribute('role', ok ? 'status' : 'alert');
+  message.tabIndex = -1;
+  if (typeof content === 'string') message.textContent = content;
+  else message.append(content);
+  const submit = form.querySelector('button[type="submit"]')?.closest('.field-wrapper');
+  if (submit) submit.after(message);
+  else form.append(message);
+  message.focus({ preventScroll: true });
+  message.scrollIntoView?.({ block: 'nearest' });
+  return message;
+}
+
+/**
+ * Shows the outcome of the AEM submit action (submit.js, rules/functions.js): they send
+ * `form:thank-you` (`detail.message`) or `form:submit-error` to the form. The thank-you clears
+ * the form. Once per form.
+ * @param {HTMLFormElement} form
+ */
+export function showSubmitOutcomes(form) {
+  if (!form || form.dataset.outcomes) return;
+  form.dataset.outcomes = 'true';
+  form.addEventListener('form:thank-you', (event) => {
+    form.reset();
+    showFormMessage(form, true, thankYouContent(form.dataset.thankYouMsg || event.detail?.message));
+  });
+  form.addEventListener('form:submit-error', () => showFormMessage(form, false, t('submitError')));
 }
 
 /** The request body. */
@@ -158,27 +212,17 @@ async function validate(form, model) {
 
 function showResult(form, block, ok, reason) {
   block?.dispatchEvent(new CustomEvent('form:result', { bubbles: true, detail: ok ? { ok } : { ok, reason } }));
-  form.parentElement.querySelectorAll(':scope > .form-message').forEach((message) => message.remove());
-  const message = document.createElement('div');
-  message.className = `form-message ${ok ? 'success-message' : 'error-message'}`;
-  message.setAttribute('role', ok ? 'status' : 'alert');
-  message.tabIndex = -1;
-  if (ok) {
-    const redirectUrl = form.dataset.redirectUrl || '';
-    if (redirectUrl && isSafeUrl(redirectUrl)) {
-      window.location.assign(redirectUrl);
-      return;
-    }
-    const content = safeFragment(form.dataset.thankYouMsg || '');
-    if (content.textContent.trim()) message.append(content);
-    else message.textContent = DEFAULT_THANK_YOU_MESSAGE;
-    form.hidden = true;
-    form.closest('.form')?.querySelector('.form-tcs-header')?.setAttribute('hidden', '');
-  } else {
-    message.textContent = t('submitError');
+  if (!ok) {
+    showFormMessage(form, false, t('submitError'));
+    return;
   }
-  form.insertAdjacentElement('beforebegin', message);
-  message.focus();
+  const redirectUrl = form.dataset.redirectUrl || '';
+  if (redirectUrl && isSafeUrl(redirectUrl) && !isAemThankYouPage(redirectUrl)) {
+    window.location.assign(redirectUrl);
+    return;
+  }
+  form.reset();
+  showFormMessage(form, true, thankYouContent(form.dataset.thankYouMsg));
 }
 
 async function send(form, formDef, block, url) {

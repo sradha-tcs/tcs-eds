@@ -2,6 +2,22 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Form band, thank-you message, focus and hover (verified on branch `feature/forms` at `defb623`, uncommitted)
+
+- **`form`, TCS theme:** the form wrapper has no max width in the TCS theme, so the band and
+  its glows span the page (Figma). Dropdown option hover `--color-secondary-hover-background`
+  (grey 100). Fields: no focus outline; the line turns `--color-focus-ring` and 2px (error
+  colour when invalid), forced colours keep an outline; the global `[aria-invalid]` outline
+  (`styles/accessibility.css` 09) is off inside the TCS form.
+- **`form`, submit outcome:** `submit.js` and `rules/functions.js` send `form:thank-you` /
+  `form:submit-error` to the form; `tcs-submit.js` `showSubmitOutcomes` (run by
+  `decorateSite`) clears the form and shows the message under the Submit button
+  (`showFormMessage`), also for the Submit URL. AEM's `…guideThankYouPage.html` redirect is
+  not followed (`isAemThankYouPage`, tcs-utils.js).
+- **`form`, reset:** `form.js` no longer rebuilds the form on reset; the form model is reset
+  (`model.reset()`). Models are shared through `tcs-models.js` (no import of the rules engine
+  from the site helpers, no import cycle). Tests: 170.
+
 ## 2027-01-01: Forms review fixes (verified on branch `feature/forms` at `8aad73d`, uncommitted)
 
 - **`form`, security:** `isSafeUrl` refuses control characters and backslashes and keeps site

@@ -1,37 +1,26 @@
-import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
+import { getSubmitBaseUrl } from './constant.js';
+import { isAemThankYouPage } from './tcs-utils.js'; // site addition
 
 export function submitSuccess(e, form) {
   const { payload } = e;
   const redirectUrl = form.dataset.redirectUrl || payload?.body?.redirectUrl;
   const thankYouMsg = form.dataset.thankYouMsg || payload?.body?.thankYouMessage;
-  if (redirectUrl) {
+  // site change: AEM's own thank-you page (form.guideThankYouPage.html) isn't opened, its
+  // message is shown under the Submit button; a Redirect URL to another page still opens it
+  if (redirectUrl && !isAemThankYouPage(redirectUrl)) {
     window.location.assign(encodeURI(redirectUrl));
   } else {
-    let thankYouMessage = form.parentNode.querySelector('.form-message.success-message');
-    if (!thankYouMessage) {
-      thankYouMessage = document.createElement('div');
-      thankYouMessage.className = 'form-message success-message';
-    }
-    thankYouMessage.innerHTML = thankYouMsg || DEFAULT_THANK_YOU_MESSAGE;
-    form.parentNode.insertBefore(thankYouMessage, form);
-    if (thankYouMessage.scrollIntoView) {
-      thankYouMessage.scrollIntoView({ behavior: 'smooth' });
-    }
-    form.reset();
+    // site change: shown (sanitised) under the Submit button by tcs-submit.js
+    form.dispatchEvent(new CustomEvent('form:thank-you', { detail: { message: thankYouMsg } }));
   }
   form.setAttribute('data-submitting', 'false');
   form.querySelector('button[type="submit"]').disabled = false;
 }
 
 export function submitFailure(e, form) {
-  let errorMessage = form.querySelector('.form-message.error-message');
-  if (!errorMessage) {
-    errorMessage = document.createElement('div');
-    errorMessage.className = 'form-message error-message';
-  }
-  errorMessage.innerHTML = 'Some error occured while submitting the form'; // TODO: translation
-  form.prepend(errorMessage);
-  errorMessage.scrollIntoView({ behavior: 'smooth' });
+  // site change: the site's translated message under the Submit button (tcs-submit.js), was
+  // an English message at the top
+  form.dispatchEvent(new CustomEvent('form:submit-error'));
   form.setAttribute('data-submitting', 'false');
   form.querySelector('button[type="submit"]').disabled = false;
 }

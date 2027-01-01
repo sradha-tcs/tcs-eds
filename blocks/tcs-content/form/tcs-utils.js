@@ -8,6 +8,8 @@
  */
 
 /** English fallbacks of every UI text the site additions show (placeholders sheet keys). */
+import { formModels } from './tcs-models.js';
+
 export const FALLBACKS = {
   back: 'Back',
   charactersLeft: '{count} characters left',
@@ -281,12 +283,17 @@ export function runValidators(form) {
  */
 export async function formModelOf(form) {
   if (!form?.dataset?.id || form.dataset.rules === 'false') return null;
-  try {
-    const { getFormModel } = await import('./rules/index.js');
-    return getFormModel(form.dataset.id) || null;
-  } catch (e) {
-    return null;
-  }
+  return formModels[form.dataset.id] || null;
+}
+
+/**
+ * True for AEM's own thank-you page (`…/form.guideThankYouPage.html`), which the site shows
+ * as a message under the Submit button instead of opening it.
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isAemThankYouPage(url) {
+  return /\.guideThankYouPage\.html(?:[?#]|$)/i.test(String(url ?? '').trim());
 }
 
 const SAFE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'b', 'p', 'i', 'em', 'strong', 'ul', 'li', 'ol', 'br', 'hr', 'u', 'sup', 'sub', 's']);

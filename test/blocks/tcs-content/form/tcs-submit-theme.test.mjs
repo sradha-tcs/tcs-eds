@@ -8,9 +8,23 @@ import assert from 'node:assert/strict';
 import {
   collectData, formTitleOf, payloadOf, submitUrlOf, withoutHidden,
 } from '../../../../blocks/tcs-content/form/tcs-submit.js';
+import { isAemThankYouPage } from '../../../../blocks/tcs-content/form/tcs-utils.js';
 import {
   backButtonEnabled, backHrefOf, homeOf, isComplete,
 } from '../../../../blocks/tcs-content/form/tcs-theme.js';
+
+describe('isAemThankYouPage', () => {
+  it('finds AEM\'s own thank-you page, shown as a message instead', () => {
+    assert.equal(isAemThankYouPage('/content/site/us/en/form/jcr:content/root/section/form.guideThankYouPage.html'), true);
+    assert.equal(isAemThankYouPage('https://example.com/x/form.guideThankYouPage.html?wcmmode=disabled'), true);
+  });
+  it('keeps a Redirect URL to another page', () => {
+    assert.equal(isAemThankYouPage('/en/thank-you'), false);
+    assert.equal(isAemThankYouPage('/en/guideThankYouPage-info.html'), false);
+    assert.equal(isAemThankYouPage(''), false);
+    assert.equal(isAemThankYouPage(undefined), false);
+  });
+});
 
 describe('formTitleOf', () => {
   it('prefers the Form Heading, then the form title', () => {

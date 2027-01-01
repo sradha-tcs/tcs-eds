@@ -51,8 +51,10 @@ author, which this work didn't touch.
 3. **Add the fields** with Add inside the form, in the order visitors fill them in. Set each
    field's **Name** (the data key, e.g. `firstName`, the same in every language), its **Title**
    (the caption), **Required** and its validation.
-4. **Preview, then test:** an empty submit shows the errors; a complete form is sent and shows
-   the thank-you message.
+4. **Preview, then test:** an empty submit shows the errors; a complete form is sent, the
+   fields are cleared and the thank-you message appears under the Submit button. This is the
+   same with the AEM submit action: AEM's own thank-you page (`…guideThankYouPage.html`) isn't
+   opened. A Redirect URL to another page still opens that page.
 
 ### Common field settings
 
@@ -210,7 +212,13 @@ Contact Cards by region, Back button).
   They aren't required to send the form.
 - The calendar button and dialog are named after their field ("Choose a date, Available
   from").
-- The outcome message gets the focus: role `status` on success, `alert` on failure.
+- The outcome message appears under the Submit button and gets the focus (so screen readers
+  read it): role `status` on success, `alert` on failure.
+- Focus on a field: no box around it (Figma draws a field as its label and line). The line
+  turns brand blue and 2px (red on an invalid field); in Windows high contrast an outline is
+  drawn (2.4.7). An invalid field has no outline box either: its state is the red line and
+  the error text under it (the global 2px outline of `styles/accessibility.css` is turned
+  off inside the TCS form; 1.4.1 is met by the text).
 - The calendar is a dialog: arrows, Page Up / Page Down (month), Shift + Page Up / Page Down
   (year, for dates of birth), Home / End, Escape (focus returns to
   its button). Unavailable days are announced.
@@ -447,6 +455,7 @@ title and description (page metadata) and an introduction as default content abo
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | The TCS form band and its glows span the page width (also in a Fixed Width section); the thank-you message shown under the Submit button instead of AEM's thank-you page (AEM submit action, rule handler and Submit URL), the form cleared; errors under the Submit button too; dropdown list hover grey (was light blue); no box around a focused or invalid field (the line turns blue and 2px on focus); Reset no longer rebuilds the form (the rebuilt form lost the site decoration and the rules engine): the form model is reset instead, Saved Entries and counters cleared | User request (images: gradient, thank-you page, dropdown hover, field boxes) | 1 January 2027 |
 | Branch `feature/forms` | Review fixes. Security: `isSafeUrl` refuses control characters and backslashes (`/\t/host` left the site); calendar, Back and counter text set as text; thank-you message sanitised (`safeFragment`). Robustness: the Submit URL set up first and every site step guarded; placeholders read before the fields render; Saved Entries keeps its list and Save button after an editor update inside it; the editor's body listeners added once; site checks kept per field (fields in panels now checked on submit; none left over after editor updates); no model polling for sheet forms; the form's own title no longer counts as the page's h1 after a re-render. Cleanup: shared `formModelOf` and `localeRootOf`, `spanOf` removed, `unitKey` used by Saved Entries, JSDoc; tests for the new cases | User request ("go through the adaptive forms ... accessibility, lighthouse score, utils, decorator") | 1 January 2027 |
 | Branch `feature/forms` | Contact Card alignment Right: the card moves to the right edge with its lines left aligned under the name (was right aligned text) | User request (the card's right alignment, image 2) | 1 January 2027 |
 | Branch `feature/forms` | Contact Card: every email and phone on its own line; the name in brand blue (the theme's Text styles no longer override it); no grey fill; new Card alignment (Left, Right) | User request ("update the contact card") | 1 January 2027 |

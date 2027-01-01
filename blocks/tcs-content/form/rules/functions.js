@@ -122,17 +122,14 @@ function defaultSubmitSuccessHandler(globals) {
   const submitSuccessResponse = event?.payload?.body;
   const { form } = globals;
   if (submitSuccessResponse) {
-    if (submitSuccessResponse.redirectUrl) {
-      window.location.href = encodeURI(submitSuccessResponse.redirectUrl);
-    } else if (submitSuccessResponse.thankYouMessage) {
-      const formContainerElement = document.getElementById(`${form.$id}`);
-      const thankYouMessage = document.createElement('div');
-      thankYouMessage.setAttribute('class', 'tyMessage');
-      thankYouMessage.setAttribute('tabindex', '-1');
-      thankYouMessage.setAttribute('role', 'alertdialog');
-      thankYouMessage.innerHTML = submitSuccessResponse.thankYouMessage;
-      formContainerElement.replaceWith(thankYouMessage);
-      thankYouMessage.focus();
+    const { redirectUrl, thankYouMessage } = submitSuccessResponse;
+    // site change: AEM's own thank-you page isn't opened; the message is shown under the
+    // Submit button, sanitised (tcs-submit.js), and the form stays on the page
+    if (redirectUrl && !/\.guideThankYouPage\.html(?:[?#]|$)/i.test(redirectUrl)) {
+      window.location.href = encodeURI(redirectUrl);
+    } else {
+      const htmlForm = document.querySelector(`form[data-id="${CSS.escape(String(form.$id))}"]`);
+      htmlForm?.dispatchEvent(new CustomEvent('form:thank-you', { detail: { message: thankYouMessage } }));
     }
   }
 }
