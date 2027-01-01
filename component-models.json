@@ -3524,6 +3524,28 @@
         "valueType": "string"
       },
       {
+        "component": "select",
+        "name": "dateType",
+        "label": "Date type",
+        "valueType": "string",
+        "value": "general",
+        "description": "Site: General date: any date (e.g. date of birth, completion date). Start date: today or later. End date: after the nearest Start date above it in the same panel (else today or later). Min / max dates under Validation still apply.",
+        "options": [
+          {
+            "name": "General date",
+            "value": "general"
+          },
+          {
+            "name": "Start date",
+            "value": "start"
+          },
+          {
+            "name": "End date",
+            "value": "end"
+          }
+        ]
+      },
+      {
         "component": "date-time",
         "name": "default",
         "label": "Default Value",
@@ -5677,232 +5699,6 @@
             "value": "12"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "date-range",
-    "fields": [
-      {
-        "component": "tab",
-        "label": "Basic",
-        "name": "basic"
-      },
-      {
-        "component": "text",
-        "name": "name",
-        "label": "Name",
-        "valueType": "string",
-        "required": true,
-        "valueFormat": "regexp",
-        "validation": {
-          "regExp": "^[^$].*",
-          "customErrorMsg": "Name cannot start with $"
-        }
-      },
-      {
-        "component": "text",
-        "name": "jcr:title",
-        "label": "Title",
-        "valueType": "string"
-      },
-      {
-        "component": "boolean",
-        "name": "hideTitle",
-        "label": "Hide title",
-        "valueType": "boolean"
-      },
-      {
-        "component": "datasource-bindref",
-        "name": "dataRef",
-        "label": "Bind reference",
-        "valueType": "string"
-      },
-      {
-        "component": "boolean",
-        "name": "unboundFormElement",
-        "label": "Mark as Unbound Form Element",
-        "valueType": "boolean"
-      },
-      {
-        "component": "boolean",
-        "name": "visible",
-        "label": "Show Component",
-        "valueType": "boolean",
-        "value": true
-      },
-      {
-        "component": "boolean",
-        "name": "enabled",
-        "label": "Enable Component",
-        "valueType": "boolean",
-        "value": true
-      },
-      {
-        "component": "boolean",
-        "name": "readOnly",
-        "label": "Read-only",
-        "valueType": "boolean"
-      },
-      {
-        "component": "select",
-        "name": "colspan",
-        "label": "Column Span",
-        "valueType": "string",
-        "value": "12",
-        "options": [
-          {
-            "name": "1 column",
-            "value": "1"
-          },
-          {
-            "name": "2 column",
-            "value": "2"
-          },
-          {
-            "name": "3 column",
-            "value": "3"
-          },
-          {
-            "name": "4 column",
-            "value": "4"
-          },
-          {
-            "name": "5 column",
-            "value": "5"
-          },
-          {
-            "name": "6 column",
-            "value": "6"
-          },
-          {
-            "name": "7 column",
-            "value": "7"
-          },
-          {
-            "name": "8 column",
-            "value": "8"
-          },
-          {
-            "name": "9 column",
-            "value": "9"
-          },
-          {
-            "name": "10 column",
-            "value": "10"
-          },
-          {
-            "name": "11 column",
-            "value": "11"
-          },
-          {
-            "name": "12 column",
-            "value": "12"
-          }
-        ]
-      },
-      {
-        "component": "text",
-        "name": "dependsOn",
-        "label": "Show only if dropdown value equals",
-        "valueType": "string",
-        "description": "Site: show this field only while a dropdown of the form has this value (its option text or value, upper / lower case ignored), e.g. Other. Hidden: not required, not checked, not sent. Always shown in the editor."
-      },
-      {
-        "component": "text",
-        "name": "placeholder",
-        "label": "Placeholder text",
-        "valueType": "string"
-      },
-      {
-        "component": "select",
-        "name": "dateRange",
-        "label": "Date range",
-        "valueType": "string",
-        "value": "start",
-        "description": "Start date: today or later. End date: after the nearest Start date above it in the same panel (else today or later).",
-        "options": [
-          {
-            "name": "Start date",
-            "value": "start"
-          },
-          {
-            "name": "End date",
-            "value": "end"
-          }
-        ]
-      },
-      {
-        "component": "tab",
-        "label": "Validation",
-        "name": "validation"
-      },
-      {
-        "component": "boolean",
-        "name": "required",
-        "label": "Required",
-        "valueType": "boolean"
-      },
-      {
-        "component": "text",
-        "name": "mandatoryMessage",
-        "label": "Error message",
-        "valueType": "string",
-        "description": "Error message shown when required field is left empty."
-      },
-      {
-        "component": "text",
-        "name": "validateExpMessage",
-        "label": "Script validation message",
-        "valueType": "string",
-        "description": "Displayed when validation script fails."
-      },
-      {
-        "component": "date-time",
-        "name": "minimumDate",
-        "label": "Minimum date",
-        "valueType": "date",
-        "description": "Minimum date allowed in the field",
-        "valueFormat": "YYYY-MM-DD[T]HH:mm:ss.000-00:00"
-      },
-      {
-        "component": "text",
-        "name": "minimumMessage",
-        "valueType": "string",
-        "label": "Minimum error message",
-        "description": "Error message shown when the date entered is before the minimum date."
-      },
-      {
-        "component": "date-time",
-        "name": "maximumDate",
-        "label": "Maximum date",
-        "valueType": "date",
-        "description": "Maximum date allowed in the field",
-        "valueFormat": "YYYY-MM-DD[T]HH:mm:ss.000-00:00"
-      },
-      {
-        "component": "text",
-        "name": "maximumMessage",
-        "valueType": "string",
-        "label": "Maximum error message",
-        "description": "Error message shown when the date entered is after the maximum date."
-      },
-      {
-        "component": "tab",
-        "label": "Help Content",
-        "name": "help"
-      },
-      {
-        "component": "richtext",
-        "name": "description",
-        "label": "Help text",
-        "valueType": "string"
-      },
-      {
-        "component": "richtext",
-        "name": "tooltip",
-        "label": "Short description",
-        "valueType": "string"
       }
     ]
   },

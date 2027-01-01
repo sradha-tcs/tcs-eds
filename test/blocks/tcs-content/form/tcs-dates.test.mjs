@@ -5,7 +5,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  dateProblem, dateRangeKind, dateValueOf, minDateFor, nextDay, parseISODate, toISODate,
+  dateKind, dateProblem, dateValueOf, minDateFor, nextDay, parseISODate, toISODate,
 } from '../../../../blocks/tcs-content/form/tcs-dates.js';
 import { isAvailable, monthGrid } from '../../../../blocks/tcs-content/form/tcs-calendar.js';
 
@@ -64,11 +64,19 @@ describe('field helpers', () => {
     assert.equal(dateValueOf({ value: '2027-03-02', hasAttribute: () => false }), '2027-03-02');
     assert.equal(dateValueOf(null), '');
   });
-  it('knows Date Range fields and their kind', () => {
-    assert.equal(dateRangeKind({ ':type': 'date-range', properties: { dateRange: 'end' } }), 'end');
-    assert.equal(dateRangeKind({ ':type': 'date-range' }), 'start');
-    assert.equal(dateRangeKind({ properties: { 'fd:viewType': 'date-range', dateRange: 'start' } }), 'start');
-    assert.equal(dateRangeKind({ fieldType: 'date-input' }), '');
+  it('knows the Date type of a Date Input', () => {
+    assert.equal(dateKind({ fieldType: 'date-input' }), 'general');
+    assert.equal(dateKind({ fieldType: 'date-input', properties: { dateType: 'general' } }), 'general');
+    assert.equal(dateKind({ fieldType: 'date-input', properties: { dateType: 'start' } }), 'start');
+    assert.equal(dateKind({ fieldType: 'date-input', dateType: 'end' }), 'end');
+    assert.equal(dateKind({ fieldType: 'date-input', properties: { dateType: 'other' } }), 'general');
+    assert.equal(dateKind({ fieldType: 'text-input' }), '');
+  });
+  it('reads fields authored with the former Date Range component', () => {
+    assert.equal(dateKind({ fieldType: 'date-input', ':type': 'date-range', properties: { dateRange: 'end' } }), 'end');
+    assert.equal(dateKind({ fieldType: 'date-input', ':type': 'date-range' }), 'start');
+    assert.equal(dateKind({ properties: { 'fd:viewType': 'date-range', dateRange: 'start' } }), 'start');
+    assert.equal(dateKind({ ':type': 'date-range', properties: { dateType: 'end', dateRange: 'start' } }), 'end');
   });
 });
 

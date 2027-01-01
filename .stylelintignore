@@ -6,7 +6,7 @@ blocks/tcs-content/form/themes/*
 !blocks/tcs-content/form/themes/tcs
 !blocks/tcs-content/form/components
 blocks/tcs-content/form/components/*
-!blocks/tcs-content/form/components/date-range
+!blocks/tcs-content/form/components/date-input
 !blocks/tcs-content/form/components/score
 !blocks/tcs-content/form/components/saved-entries
 !blocks/tcs-content/form/components/contact-card

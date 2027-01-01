@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Date Input and Date Range merged (verified on branch `feature/forms` at `a969574`, uncommitted)
+
+- **`form`:** Date Input has a site Date type (`dateType`: General date, the default, any
+  date; Start date, today or later; End date, after the nearest Start date). The Date Range
+  (Start / End) component left the Custom Form Components group and filter `form` (14
+  components); its decorator is now `components/date-input`, loaded for every Date Input, and
+  still reads fields authored as Date Range. Fixed: a start or end date typed by keyboard was
+  cleared while the year was typed (`min` set on every change). Calendar: Shift + Page Up /
+  Page Down by year. Governance, catalog note and README updated.
+
 ## 2027-01-01: 14 forms components removed (verified on branch `feature/forms` at `76243a0`, uncommitted)
 
 - **`form`:** Checkbox Group, File Attachment, Form Fragment, Form Image, Panel, Radio Group,

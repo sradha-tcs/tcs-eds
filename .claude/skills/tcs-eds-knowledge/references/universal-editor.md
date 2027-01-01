@@ -44,7 +44,7 @@ Verified examples from the author content (read-only, 2026-12-27):
 | `component-*.json` | generated | **never** by hand; `npm run build:json` |
 | `blocks/tcs-proxy/shared/component-governance.json` | insert allowlist | with approval (`component-governance.md`) |
 | `xwalk.json` | `multi-field.enabled: true` | rarely |
-| `blocks/tcs-content/form/models/**`, `components/*/_*.json` | AEM Forms field models (vendored; only the 11 the site uses) and the four site components | vendored: only `// site change` edits; site components: yes |
+| `blocks/tcs-content/form/models/**`, `components/*/_*.json` | AEM Forms field models (vendored; only the 11 the site uses; Date Input with the site's Date type) and the three site components | vendored: only `// site change` edits; site components: yes |
 | `scripts/form-editor-support.js` / `.css` | Universal Editor support for forms (vendored + site changes: off-page render and swap, `instrumentFormsIn`, `healForms`, `renderAgain`); loaded by `scripts/editor-support.js`, which leaves form updates (`data-aue-model="form"`) to it | only marked site changes (`blocks/tcs-content/form/README.md`) |
 
 ## 3. Field types used and supported

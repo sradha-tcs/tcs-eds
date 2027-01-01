@@ -66,7 +66,7 @@ const isBuildTime = (file) => /\/tools\/|\/shared\/|^\.github\/|^\.husky\//.test
  * updated from the boilerplate, not catalogued, the same files as .eslintignore. The site files
  * of the form block (tcs-*.js and the four site components) are catalogued.
  */
-const SITE_FORM_FILE = /^blocks\/tcs-content\/form\/(tcs-[^/]+\.js|components\/(date-range|score|saved-entries|contact-card)\/[^/]+\.js)$/;
+const SITE_FORM_FILE = /^blocks\/tcs-content\/form\/(tcs-[^/]+\.js|components\/(date-input|score|saved-entries|contact-card)\/[^/]+\.js)$/;
 const isVendored = (file) => file.startsWith('blocks/tcs-content/form/') && !SITE_FORM_FILE.test(file);
 const runtimeFiles = [
   'scripts/aem.js', 'scripts/scripts.js', 'scripts/delayed.js',

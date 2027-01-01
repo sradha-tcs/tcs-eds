@@ -32,8 +32,7 @@ module.exports = {
       form: 9,
       checkbox: 20,
       'contact-card': 6,
-      'date-input': 22,
-      'date-range': 21,
+      'date-input': 23, // + Date type (site)
       'drop-down': 22,
       email: 24, // + Autocomplete (site)
       'form-button': 11,

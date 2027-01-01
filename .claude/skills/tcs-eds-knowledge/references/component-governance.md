@@ -13,7 +13,7 @@ the form rows re-checked 2026-12-31 on branch `feature/forms` (uncommitted, from
 | TCS Containers | `blocks/tcs-containers` | fragment | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
 | TCS Content | `blocks/tcs-content` | form (Adaptive Form) | glob `../blocks/tcs-content/*/_*.json#/definitions` (one level: the form's field components under `form/components` must not land in this group) |
 | TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
-| Custom Form Components | `blocks/tcs-content/form/components` | the site's date-range, score, saved-entries, contact-card; insertable only inside a form | one explicit reference per component `_<name>.json#/definitions` |
+| Custom Form Components | `blocks/tcs-content/form/components` | the site's score, saved-entries, contact-card; insertable only inside a form (Date Range merged into Date Input's Date type, 2027-01-01) | one explicit reference per component `_<name>.json#/definitions` |
 
 The AEM Forms field components themselves (Text Input, Email, Panel, …) are registered by the
 form's `_form.json` and are insertable only inside a form (filter `form`). Models and filters
@@ -31,7 +31,7 @@ invisible, unloaded or not insertable.
 | `main` (page root, `data-aue-filter="main"`) | `proxy-section` | `models/_component-filters.json` |
 | `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `form` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
 | `columns-container` | as listed in the component catalog, `form` appended last | `filters` in `blocks/tcs-containers/columns-container/_columns-container.json` |
-| `form` (an Adaptive Form) | the 15 form components (Adobe's checkbox, date-input, drop-down, email, form-button, form-reset-button, form-submit-button, number-input, plain-text, telephone-input, text-input + date-range, score, saved-entries, contact-card) | `filters` in `blocks/tcs-content/form/_form.json` |
+| `form` (an Adaptive Form) | the 14 form components (Adobe's checkbox, date-input, drop-down, email, form-button, form-reset-button, form-submit-button, number-input, plain-text, telephone-input, text-input + score, saved-entries, contact-card) | `filters` in `blocks/tcs-content/form/_form.json` |
 
 `sectionContainers: ["main"]` means sections can be added only to `main`.
 `pageLevelModels: ["page-metadata"]` means the page model is never an insertable component.
@@ -44,7 +44,7 @@ invisible, unloaded or not insertable.
 | Only TCS components insertable | `ootbReplacements` ids (`text`, `title`, `image`, `button`, `section`) are never registered and never in a filter; each is offered only as its `proxy-*` in TCS Proxy |
 | Nothing outside the four groups | groups equal the governance file; each group registers only its folder; every `_*.json` with definitions under `blocks/` sits in a group folder |
 | Parent-child restrictions | every filter is in `containers`, with exactly the listed components; sections only in `sectionContainers`; `main` offers only sections; no container inside itself |
-| No duplicates | no two definitions insert the same (resource type, block name, model, forms view type `fd:viewType`); no two titles differ only by a "TCS"/"Proxy" prefix. The view type was added on `feature/forms` (agreed with the user, 2026-12-31): AEM Forms components share a resource type and differ by `fd:viewType` (e.g. Date Input / Date Range) |
+| No duplicates | no two definitions insert the same (resource type, block name, model, forms view type `fd:viewType`); no two titles differ only by a "TCS"/"Proxy" prefix. The view type was added on `feature/forms` (agreed with the user, 2026-12-31): AEM Forms components share a resource type and differ by `fd:viewType` (e.g. Number Input / Score) |
 | Page is not a block | `page-metadata` exists and no definition uses it |
 | No unsupported inheritance | only `"..."` references (merge-json-cli), approved overrides (`id`, `title`, `plugins`), manifest-approved deviations |
 | Existing content compatible | model ids `button`, `image`, `title`, `page-metadata`, `section` are kept; the filter id stays `section` |

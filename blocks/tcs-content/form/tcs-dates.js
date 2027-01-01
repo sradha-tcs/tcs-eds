@@ -1,7 +1,8 @@
 /**
- * Form block, Date Range rules (site): a Start date is today or later; an End date is after the
- * nearest Start date above it in the same panel (else today or later). Pure functions, unit
- * tested in test/blocks/tcs-content/form/tcs-dates.test.mjs; the Date Range component applies them.
+ * Form block, Date Input rules by Date type (site): a General date is any date (only the
+ * authored min / max apply); a Start date is today or later; an End date is after the nearest
+ * Start date above it in the same panel (else today or later). Pure functions, unit tested in
+ * test/blocks/tcs-content/form/tcs-dates.test.mjs; components/date-input applies them.
  */
 
 /**
@@ -35,7 +36,7 @@ export function nextDay(value) {
 }
 
 /**
- * The first allowed day of a Date Range field.
+ * The first allowed day of a Start or End date.
  * @param {'start'|'end'} kind
  * @param {string} start The nearest Start date above an End date ('' when none)
  * @param {string} today Today, YYYY-MM-DD
@@ -47,7 +48,7 @@ export function minDateFor(kind, start, today) {
 }
 
 /**
- * The problem of a Date Range value, as a placeholder key, or null.
+ * The problem of a Start or End date value, as a placeholder key, or null.
  * @param {'start'|'end'} kind
  * @param {string} value The field's value
  * @param {string} start The nearest Start date (End dates)
@@ -74,11 +75,17 @@ export function dateValueOf(input) {
 }
 
 /**
- * The kind of a Date Range field definition ('start' or 'end'), or '' for other fields.
+ * The Date type of a Date Input field definition: 'general' (any date), 'start' or 'end'; ''
+ * for other fields. Reads the site property `dateType`; fields authored with the former Date
+ * Range component (`fd:viewType` date-range, property `dateRange`) are start or end dates.
  * @param {object} fd Field definition
- * @returns {''|'start'|'end'}
+ * @returns {''|'general'|'start'|'end'}
  */
-export function dateRangeKind(fd) {
-  if (fd?.[':type'] !== 'date-range' && fd?.properties?.['fd:viewType'] !== 'date-range') return '';
-  return (fd?.properties?.dateRange ?? fd?.dateRange) === 'end' ? 'end' : 'start';
+export function dateKind(fd) {
+  const legacy = fd?.[':type'] === 'date-range' || fd?.properties?.['fd:viewType'] === 'date-range';
+  if (fd?.fieldType !== 'date-input' && !legacy) return '';
+  const type = fd?.properties?.dateType ?? fd?.dateType;
+  if (type === 'start' || type === 'end') return type;
+  if (legacy) return (fd?.properties?.dateRange ?? fd?.dateRange) === 'end' ? 'end' : 'start';
+  return 'general';
 }

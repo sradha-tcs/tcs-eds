@@ -29,6 +29,28 @@
                     "...": "../form-common/_basic-input-placeholder-fields.json#/fields"
                 },
                 {
+                    "component": "select",
+                    "name": "dateType",
+                    "label": "Date type",
+                    "valueType": "string",
+                    "value": "general",
+                    "description": "Site: General date: any date (e.g. date of birth, completion date). Start date: today or later. End date: after the nearest Start date above it in the same panel (else today or later). Min / max dates under Validation still apply.",
+                    "options": [
+                        {
+                            "name": "General date",
+                            "value": "general"
+                        },
+                        {
+                            "name": "Start date",
+                            "value": "start"
+                        },
+                        {
+                            "name": "End date",
+                            "value": "end"
+                        }
+                    ]
+                },
+                {
                     "component": "date-time",
                     "name": "default",
                     "label": "Default Value",

@@ -4,8 +4,8 @@ Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor. A
 holds the AEM Forms field components the site uses (text, multiline text, email, telephone,
 number, date, dropdown, checkbox, text, buttons) with rules and validation, in the site's
 form design (theme **TCS**, the default). Site additions add a title, description and Back
-button, a Submit URL, Show only if conditions, and four site components: Date Range, Score,
-Saved Entries and Contact Card.
+button, a Submit URL, Show only if conditions, a Date type on Date Input (general, start or
+end date), and three site components: Score, Saved Entries and Contact Card.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -14,7 +14,7 @@ Saved Entries and Contact Card.
 | Block type | AEM Forms container. The form definition (fields, rules, properties) is JSON in the block (`<pre><code>`) or behind a link, rendered by `form.js`. Not a block table |
 | Group | TCS Content (`blocks/tcs-content/form`), loaded through `BLOCK_PATHS` (`form: 'tcs-content/form'`) |
 | Status | Branch `feature/forms`; decision AD-02 **Proposed** (`.claude/skills/tcs-eds-knowledge/references/repository-boundaries.md`) |
-| Parent / children | Parents: Section, Columns Container (filters `section`, `columns-container`). Children: the 15 components of filter `form` (11 AEM Forms field components and the 4 site components) |
+| Parent / children | Parents: Section, Columns Container (filters `section`, `columns-container`). Children: the 14 components of filter `form` (11 AEM Forms field components and the 3 site components) |
 | Source | Vendored from `adobe-rnd/aem-boilerplate-forms` commit `172a99f`, with the site changes listed under For Developers |
 | Owner / version / date | Not recorded / Not recorded / 31 December 2026 |
 
@@ -98,6 +98,19 @@ Site additions to the field components:
 | Button | Open in a new tab | `buttonNewTab` | on / off |
 | Button | Button style | `buttonStyle` | Default, Primary, Secondary, Tertiary, Outline |
 | Dropdown | Alignment | `dropdownAlignment` | Left (default), Center, Right |
+| Date Input | Date type | `dateType` | General date (default), Start date, End date |
+
+**Date type** (Date Input, Basic tab):
+
+| Date type | The visitor can choose | Message otherwise |
+| --------- | ---------------------- | ----------------- |
+| General date | Any date: past, today or future (date of birth, completion date) | None (only the Validation tab's min / max dates) |
+| Start date | Today or later | `dateNotPast`: "Choose today or a later date." |
+| End date | A date after the nearest Start date above it in the same panel; with no Start date above, today or later | `dateAfterStart`: "Choose a date after {start}." |
+
+The calendar starts on the first allowed day. A changed Start date checks its End dates
+again. Fields authored with the former Date Range (Start / End) component keep their start or
+end rule.
 
 Titles: Adobe's Button and Text are titled **Form Button** and **Form Text**, so they don't
 share a title with the site's own components.
@@ -132,7 +145,6 @@ but the block still renders panels, because Saved Entries is one.
 
 | Component | Based on | Properties | Behaviour |
 | --------- | -------- | ---------- | --------- |
-| **Date Range** (`date-range`) | Date Input | Date range: Start / End | A Start date is today or later. An End date is after the nearest Start date above it in the same panel, else today or later. The calendar starts on the first allowed day. Earlier dates show `dateNotPast` / `dateAfterStart` |
 | **Score** (`score`) | Number Input | Units (`scoreUnits`, default `CGPA, Percentage`) | Number and unit side by side. CGPA 0–10, Percentage 0–100 (`fieldCgpa` / `fieldPercentage`). The unit is sent as `{Name}Unit` |
 | **Saved Entries** (`saved-entries`) | Panel | Save button label (`saveLabel`), Minimum entries (`minEntries`, default 1) | Save Details checks the panel's fields, saves them as a card (with a delete button) and empties them. Entries are sent as a list under the panel's Name. Fewer than the minimum blocks the send (`repeaterMinimum`) |
 | **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones | Shown while a dropdown has the value. Emails and phones become `mailto:` / `tel:` links. In Universal Editor it shows as "Contact Card: {Contact name}" with its own dialog |
@@ -173,7 +185,7 @@ stylesheet. Not the site design.
 
 Form properties: Form Title / Heading, Submit URL, Theme TCS. The other drafts are
 `drafts/form-aem-partnerships.html` (Sector Other → "Please specify your sector") and
-`drafts/form-aem-internship.html` (Date Range, Score, Saved Entries with a minimum,
+`drafts/form-aem-internship.html` (a general, a start and an end date, Score, Saved Entries with a minimum,
 Contact Cards by region, Back button).
 
 ## Content and Asset Guidelines
@@ -199,7 +211,8 @@ Contact Cards by region, Back button).
 - The calendar button and dialog are named after their field ("Choose a date, Available
   from").
 - The outcome message gets the focus: role `status` on success, `alert` on failure.
-- The calendar is a dialog: arrows, Page Up / Page Down, Home / End, Escape (focus returns to
+- The calendar is a dialog: arrows, Page Up / Page Down (month), Shift + Page Up / Page Down
+  (year, for dates of birth), Home / End, Escape (focus returns to
   its button). Unavailable days are announced.
 - Links that open a new tab are announced. Saved Entries announce saves and deletions.
 - Colours: the field line and chevron `#626262` (about 5.9:1 on white); the error text
@@ -254,7 +267,9 @@ scrolling at any width.
   `// site change:` or `// site addition:`:
   - Paths: `blocks/form` → `blocks/tcs-content/form` (form.js, mappings.js, rules,
     scripts/form-editor-support.js).
-  - `mappings.js`: `customComponents` is the four site components; no OOTB decorators.
+  - `mappings.js`: `customComponents` is the three site components; every Date Input loads
+    the site decorator `components/date-input` (Date type); no OOTB decorators.
+  - `models/form-components/_date-input.json`: the Date type select (`dateType`).
   - Removed components: the decorators `components/{accordion,file,modal,password,rating,
     range,repeat,tnc,toggleable-link,wizard}`, `integrations/recaptcha.js`, the models
     `_checkbox-group`, `_file-input`, `_fragment`, `_image`, `_panel`, `_radio-group`,
@@ -285,7 +300,7 @@ scrolling at any width.
   - `tcs-theme.js`, `tcs-calendar.js`: the header, labels in fields, counters, Send state; the
     calendar.
   - `tcs-dates.js`, `tcs-score.js`, `tcs-entries.js`: the component rules.
-  - `themes/tcs/tcs.css`, `components/{date-range,score,saved-entries,contact-card}/`,
+  - `themes/tcs/tcs.css`, `components/{date-input,score,saved-entries,contact-card}/`,
     `icons/trash.svg`.
 - **Universal Editor (`scripts/form-editor-support.js`, site changes):**
   - `SITE_TEXT_COMPONENTS` (the Contact Card dialog).
@@ -303,7 +318,7 @@ scrolling at any width.
   `../blocks/*/*/_*.json`, `form` in the `section` and `columns-container` filters,
   `component-governance.json` (group, container `form`). `model-validator.js` compares
   `fd:viewType` in its duplicate check.
-- **Lint config:** the cell limits of the 15 forms components in `.eslintrc.js`;
+- **Lint config:** the cell limits of the 14 forms components in `.eslintrc.js`;
   `xwalk/no-orphan-collapsible-fields` is off. Adobe's forms models need `hideTitle` and
   similar names, and the rule has no per-model option.
 - **AEM author:** needs the AEM Forms add-on (`fd/franklin/components/form/v1/form`,
@@ -313,7 +328,7 @@ scrolling at any width.
 blocks/tcs-content/form/
 ├── README.md, _form.json
 ├── form.js, form.css, mappings.js, submit.js, transform.js, util.js, constant.js, functions.js  (vendored)
-├── components/  (vendored + date-range, score, saved-entries, contact-card)
+├── components/  (site: date-input, score, saved-entries, contact-card)
 ├── models/, rules/, rules-doc/  (vendored)
 ├── themes/  (vendored + tcs/)
 └── tcs-buttons.js, tcs-calendar.js, tcs-conditions.js, tcs-dates.js, tcs-entries.js,
@@ -362,7 +377,7 @@ Decision AD-02 (Proposed) in `.claude/skills/tcs-eds-knowledge/references/reposi
 | FORM-QA-04 | TCS theme | 375 / 768 / 1440px (and 599, 600, 1199, 1200) | Underlined 88px fields, rows 24 / 24 / 12px, pills, 846px content | Pass; compared by eye with the Figma frame |
 | FORM-QA-05 | Universal Editor | Add, edit, move fields | Fields stay annotated in the content tree with their models | Simulated only (edit, update, failed update, preview; after the removal: annotations checked, 1 Jan 2027); NOT RUN on the AEM author |
 | FORM-QA-06 | Show only if | Choose / unchoose the value | The field shows / hides; hidden values not sent | Pass |
-| FORM-QA-07 | Date Range, Score | Past start, end before start, CGPA 11 | The messages; the calendar limits | Pass |
+| FORM-QA-07 | Date Input (Date type), Score | General date 1999, past start, end on the start day, CGPA 11; typed by keyboard | General date accepted; the messages; the calendar limits | Pass (1 Jan 2027) |
 | FORM-QA-08 | Saved Entries minimum | Submit with no entry, then save one | "Save at least 1 entries." and nothing sent; then the entry sent as a list | Pass |
 
 ## Troubleshooting
@@ -422,6 +437,7 @@ title and description (page metadata) and an introduction as default content abo
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | Date Input and Date Range (Start / End) merged: Date Input has a Date type (General date, Start date, End date); the Date Range component removed from the Add menu (its fields keep working); a start or end date typed by keyboard no longer cleared while the year is typed; calendar Shift + Page Up / Page Down by year | User request ("merge those two fields into single") | 1 January 2027 |
 | Branch `feature/forms` | 14 components removed from the block (Checkbox Group, File Attachment, Form Fragment, Form Image, Panel, Radio Group, CAPTCHA, Accordion, Modal, Password, Rating, Terms and Conditions, Wizard, Range) with their models, decorators, styles, runtime code and editor support; filter `form` now 15 components; draft meta descriptions; Lighthouse recorded | User request ("remove some fields or child blocks completely") | 1 January 2027 |
 | Branch `feature/forms` | Accessibility review fixes: errors linked to their fields with `aria-invalid` (`util.js`); the Autocomplete setting on Text Input, Email and Telephone, read as `autocomplete` (`form.js`); Saved Entries fields announced as required; calendar buttons named after their field; autocomplete in the partnerships and internship drafts | User request ("check the accessibility of the forms") | 1 January 2027 |
 | Branch `feature/forms` | AEM Forms block added under `blocks/tcs-content/form` from `adobe-rnd/aem-boilerplate-forms` `172a99f`, with the TCS theme (Figma 9068-14622), the form properties (title, description, Back button, Submit URL), Show only if, Button Link / style, Dropdown Alignment, the site components Date Range, Score, Saved Entries and Contact Card, and Universal Editor support; offered in Sections and Columns Containers. Decision AD-02 (Proposed) | User request (prompt "build the Adaptive Forms block from scratch") | 31 December 2026 |

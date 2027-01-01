@@ -2,7 +2,7 @@
 import { loadCSS } from '../../../scripts/aem.js';
 
 // site change: the site's Custom Form Components
-let customComponents = ['date-range', 'score', 'saved-entries', 'contact-card'];
+let customComponents = ['score', 'saved-entries', 'contact-card'];
 // site change: Adobe's OOTB component decorators (accordion, file, modal, password,
 // rating, repeat, tnc, toggleable-link, wizard) and range are not used by the site
 // and were removed.
@@ -62,10 +62,15 @@ async function loadComponent(componentName, element, fd, container, formId) {
  *
  * */
 export default async function componentDecorator(element, fd, container, formId) {
-  const { ':type': type = '' } = fd;
+  const { ':type': type = '', fieldType } = fd;
 
   if (getCustomComponents().includes(type)) {
     await loadComponent(type, element, fd, container, formId);
+  }
+
+  // site addition: every Date Input gets the site decorator (its Date type: general, start, end)
+  if (fieldType === 'date-input') {
+    await loadComponent('date-input', element, fd, container, formId);
   }
 
   return null;

@@ -2,8 +2,9 @@
  * Form block, the site calendar of date fields (theme TCS): a toggle button next to the date
  * input opens a month grid (round days, the chosen day a blue circle, today ringed; days outside
  * the field's min / max not available). Keyboard: arrows move by day / week, Page Up / Page Down
- * by month, Home / End to the week's start / end, Enter or Space chooses, Escape closes and
- * returns to the toggle. Typing the date in the input keeps working (it stays a date input).
+ * by month, Shift + Page Up / Page Down by year (dates of birth), Home / End to the week's start
+ * / end, Enter or Space chooses, Escape closes and returns to the toggle. Typing the date in the
+ * input keeps working (it stays a date input).
  */
 import {
   dateValueOf, parseISODate, toISODate,
@@ -197,7 +198,8 @@ function build(input) {
       closeCalendar();
     } else if (event.target.closest('.form-calendar-day') && keys[event.key]) {
       event.preventDefault();
-      moveFocus(state, ...keys[event.key]);
+      const [days, months = 0] = keys[event.key];
+      moveFocus(state, days, event.shiftKey && months ? months * 12 : months);
     } else if (event.target.closest('.form-calendar-day') && (event.key === 'Home' || event.key === 'End')) {
       event.preventDefault();
       const weekday = (parseISODate(state.focus).getDay() + 6) % 7;

@@ -1,0 +1,5 @@
+/* Date Input, site decorator: styled as a date field by the theme (themes/tcs/tcs.css, the
+   calendar of tcs-calendar.js). Loaded with the decorator by the component loader. */
+.form .date-wrapper[data-date-type] input[type='date'] {
+  min-inline-size: 0;
+}

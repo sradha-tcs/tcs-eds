@@ -1,11 +1,13 @@
 /**
- * Date Range (Start / End), a site component (Date Input with `fd:viewType: date-range`,
- * property `dateRange` start / end): a Start date is today or later; an End date after the
- * nearest Start date above it in the same panel, else today or later (tcs-dates.js). The date
- * picker starts at the first allowed day; a changed Start date checks its End dates again.
+ * Date Input, site decorator (every Date Input field; mappings.js): applies the field's Date
+ * type (property `dateType`, tcs-dates.js). A General date is any date (only the authored
+ * min / max apply). A Start date is today or later; an End date after the nearest Start date
+ * above it in the same panel, else today or later. The date picker starts at the first allowed
+ * day; a changed Start date checks its End dates again. Fields authored with the former Date
+ * Range component are Start or End dates.
  */
 import {
-  dateProblem, dateRangeKind, dateValueOf, minDateFor, parseISODate, toISODate,
+  dateKind, dateProblem, dateValueOf, minDateFor, parseISODate, toISODate,
 } from '../../tcs-dates.js';
 import { addValidator, t } from '../../tcs-utils.js';
 import { updateOrCreateInvalidMsg } from '../../util.js';
@@ -13,7 +15,7 @@ import { updateOrCreateInvalidMsg } from '../../util.js';
 function nearestStart(element) {
   let sibling = element.previousElementSibling;
   while (sibling) {
-    if (sibling.dataset?.dateRange === 'start') return sibling.querySelector('input');
+    if (sibling.dataset?.dateType === 'start') return sibling.querySelector('input');
     sibling = sibling.previousElementSibling;
   }
   return null;
@@ -27,15 +29,19 @@ function nearestStart(element) {
 export default function decorate(element, fd, container) {
   const input = element.querySelector('input');
   if (!input) return element;
-  const kind = dateRangeKind({ ...fd, ':type': 'date-range' }) || 'start';
-  element.dataset.dateRange = kind;
+  const kind = dateKind(fd) || 'general';
+  element.dataset.dateType = kind;
+  if (kind === 'general') return element;
   const authoredMin = input.min || '';
 
   const check = () => {
     const today = toISODate(new Date());
     const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';
     const min = minDateFor(kind, start, today);
-    input.min = authoredMin > min ? authoredMin : min;
+    const nextMin = authoredMin > min ? authoredMin : min;
+    // set only when it changes: Chrome rebuilds a date input's fields when min is set, which
+    // clears a date being typed (the year emits change events digit by digit)
+    if (input.min !== nextMin) input.min = nextMin;
     if (input.disabled) return true;
     const problem = dateProblem(kind, dateValueOf(input), start, today);
     if (problem) {

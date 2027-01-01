@@ -429,25 +429,6 @@
       "id": "custom-form-components",
       "components": [
         {
-          "title": "Date Range (Start / End)",
-          "id": "date-range",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/fd/components/form/datepicker/v1/datepicker",
-                "template": {
-                  "jcr:title": "Start date",
-                  "fieldType": "date-input",
-                  "fd:viewType": "date-range",
-                  "dateRange": "start",
-                  "enabled": true,
-                  "visible": true
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Score (with unit)",
           "id": "score",
           "plugins": {

@@ -38,6 +38,8 @@
   &quot;:itemsOrder&quot;: [
     &quot;fullName&quot;,
     &quot;email&quot;,
+    &quot;dateOfBirth&quot;,
+    &quot;phone&quot;,
     &quot;availableFrom&quot;,
     &quot;availableTo&quot;,
     &quot;education&quot;,
@@ -76,6 +78,34 @@
       &quot;required&quot;: true,
       &quot;autocomplete&quot;: &quot;email&quot;
     },
+    &quot;dateOfBirth&quot;: {
+      &quot;id&quot;: &quot;dateOfBirth-id&quot;,
+      &quot;fieldType&quot;: &quot;date-input&quot;,
+      &quot;name&quot;: &quot;dateOfBirth&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Date of birth&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;,
+        &quot;dateType&quot;: &quot;general&quot;
+      },
+      &quot;required&quot;: true,
+      &quot;autocomplete&quot;: &quot;bday&quot;
+    },
+    &quot;phone&quot;: {
+      &quot;id&quot;: &quot;phone-id&quot;,
+      &quot;fieldType&quot;: &quot;telephone-input&quot;,
+      &quot;name&quot;: &quot;phone&quot;,
+      &quot;label&quot;: {
+        &quot;value&quot;: &quot;Phone&quot;
+      },
+      &quot;visible&quot;: true,
+      &quot;properties&quot;: {
+        &quot;colspan&quot;: &quot;6&quot;
+      },
+      &quot;autocomplete&quot;: &quot;tel&quot;
+    },
     &quot;availableFrom&quot;: {
       &quot;id&quot;: &quot;availableFrom-id&quot;,
       &quot;fieldType&quot;: &quot;date-input&quot;,
@@ -86,9 +116,8 @@
       &quot;visible&quot;: true,
       &quot;properties&quot;: {
         &quot;colspan&quot;: &quot;6&quot;,
-        &quot;dateRange&quot;: &quot;start&quot;
+        &quot;dateType&quot;: &quot;start&quot;
       },
-      &quot;:type&quot;: &quot;date-range&quot;,
       &quot;required&quot;: true
     },
     &quot;availableTo&quot;: {
@@ -101,9 +130,8 @@
       &quot;visible&quot;: true,
       &quot;properties&quot;: {
         &quot;colspan&quot;: &quot;6&quot;,
-        &quot;dateRange&quot;: &quot;end&quot;
+        &quot;dateType&quot;: &quot;end&quot;
       },
-      &quot;:type&quot;: &quot;date-range&quot;,
       &quot;required&quot;: true
     },
     &quot;education&quot;: {
