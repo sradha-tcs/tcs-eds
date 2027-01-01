@@ -508,7 +508,8 @@ main > .section.full-width .conversation-canvas {
   color: var(--conversation-canvas-bar-icon);
 }
 
-/* Figma: the microphone icon is 20px (the default icon size), the arrow 16px */
+/* Figma: the microphone (icon set "Mic", Size=16) and the arrow are 16px */
+.conversation-canvas .conversation-canvas-voice .conversation-canvas-icon,
 .conversation-canvas .conversation-canvas-submit .conversation-canvas-icon {
   inline-size: 1rem;
   block-size: 1rem;

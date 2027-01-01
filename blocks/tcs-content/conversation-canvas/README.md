@@ -156,7 +156,8 @@ browsers that can recognise speech (Web Speech API).
 
 599 × 72px, white, a 2px grey border, a soft blue 4px ring and an 11px background blur.
 32px before the text, 24px after the buttons, 12px between the text and the buttons. The
-microphone and submit buttons are 36px circles with a 20px and a 16px icon; the submit
+microphone and submit buttons are 36px circles with 16px icons (the microphone is Figma's
+"Mic" icon, Size=16, node 7864:20182); the submit
 button is grey (Figma "Inactive") while the field is empty.
 
 ### Rotating prompts
