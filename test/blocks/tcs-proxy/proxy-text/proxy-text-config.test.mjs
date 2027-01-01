@@ -58,13 +58,17 @@ describe('Proxy Text model', () => {
     assert.equal(field('textColor').value, '');
   });
 
-  it('has no colour menu in the rich-text toolbar (colour links colour words)', () => {
+  it('offers text colour and paragraph alignment in the rich-text toolbar', () => {
     const { rte, components } = model.filters.find((entry) => entry.id === 'proxy-text');
     assert.deepEqual(components, []);
-    assert.deepEqual(rte.toolbar.format, ['bold', 'italic', 'underline', 'strike', 'code_inline']);
+    assert.deepEqual(rte.toolbar.format, [
+      'bold', 'italic', 'underline', 'strike', 'code_inline', 'text_color',
+    ]);
+    assert.deepEqual(rte.toolbar.alignment, ['left', 'center', 'right']);
     assert.deepEqual(rte.toolbar.blocks, ['paragraph', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
     assert.ok(rte.toolbar.insert.includes('image'));
     assert.ok(rte.toolbar.insert.includes('link'), 'colour links need the link action');
+    assert.ok(rte.toolbar.sections.includes('alignment'));
     assert.equal(rte.toolbar.advanced, undefined);
     assert.ok(!rte.toolbar.sections.includes('advanced'));
     assert.equal(rte.actions, undefined);

@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Proxy Text RTE controls (branch `feature/5-blocks`, uncommitted)
+
+- Added Universal Editor RTE text-colour and left/center/right paragraph-alignment controls
+  to the Proxy Text filter. Existing Style tab fields remain block-wide and unchanged;
+  maximum width and word animation remain in the Style tab.
+- Updated the Proxy Text authoring documentation, test expectations and catalog notes.
+- RTE output persistence and published appearance still require Universal Editor and
+  preview verification.
+
 ## 2026-12-31: Panel Block (verified on branch `feature/panel-block` from `tcs-eds` `658db23`, uncommitted)
 
 - **New block `panel-block`** (`blocks/tcs-content/panel-block/`, TCS Content, static): Panel

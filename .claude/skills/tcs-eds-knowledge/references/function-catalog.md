@@ -826,7 +826,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 3c3629e 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c11ba44 2027-01-01.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -851,7 +851,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -876,7 +876,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:132`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -901,7 +901,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:179`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -926,7 +926,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:197`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -951,7 +951,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:136`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -976,7 +976,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:196`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -1001,7 +1001,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -1026,7 +1026,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1051,7 +1051,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:425`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1076,7 +1076,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:422`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1101,7 +1101,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1126,7 +1126,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1151,7 +1151,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1176,7 +1176,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:390`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1201,7 +1201,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:365`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1226,7 +1226,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1251,7 +1251,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1276,7 +1276,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:448`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1301,7 +1301,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:421`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1326,7 +1326,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:449`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1351,7 +1351,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:450`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1376,7 +1376,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:453`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c11ba44 2027-01-01 |
 
 ## `scripts/delayed.js`
 
@@ -2018,7 +2018,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/history-timeline/history-timeline.js`
 
-History Timeline: reads key-value settings and four-cell milestone rows, and moves their content into an ordered list. Last commit: not committed.
+History Timeline: reads key-value settings and four-cell milestone rows, and moves their content into an ordered list. Last commit: 73917fb 2026-12-31.
 
 ### readContent (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-readcontent"></a>
 
@@ -2043,7 +2043,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:146`: `const { settings, milestones } = readContent(block);` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### decorateMilestone (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone"></a>
 
@@ -2068,7 +2068,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:191`: `milestones.forEach((row) => list.append(decorateMilestone(row)));` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### createButton (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-createbutton"></a>
 
@@ -2093,7 +2093,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:205`: `createButton('history-timeline-previous', LABELS.previous, id),` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### setupControls (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-setupcontrols"></a>
 
@@ -2118,7 +2118,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/history-timeline/history-timeline.js:210`: `setupControls(viewport, controls);` |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ### decorate (history-timeline.js) <a id="blocks-tcs-content-history-timeline-history-timeline-js-decorate"></a>
 
@@ -2143,7 +2143,7 @@ History Timeline: reads key-value settings and four-cell milestone rows, and mov
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | Universal Editor output and editing remain to be verified |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 73917fb 2026-12-31 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
@@ -2759,7 +2759,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: 1d32fdd 2027-01-0
 
 ## `blocks/tcs-content/quote/quote-config.js`
 
-Pure settings of the Quote block: the authored option rows (image positions, BG Color, Motion Speed, Animation Trigger) normalized against allowlists, the block classes, and the file-name alt test. No DOM. Unit-tested. Last commit: not committed.
+Pure settings of the Quote block: the authored option rows (image positions, BG Color, Motion Speed, Animation Trigger) normalized against allowlists, the block classes, and the file-name alt test. No DOM. Unit-tested. Last commit: f9b82ca 2027-01-01.
 
 ### flag (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-flag"></a>
 
@@ -2784,7 +2784,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote-config.js:97`: `const on = flag(text, null);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### normalizeKey (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-normalizekey"></a>
 
@@ -2809,7 +2809,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote-config.js:80`: `return SETTINGS[normalizeKey(name)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### settingOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-settingof"></a>
 
@@ -2834,7 +2834,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote-config.js:92`: `const setting = settingOf(name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### normalizeConfig (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-normalizeconfig"></a>
 
@@ -2859,7 +2859,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:175`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | Unknown values fall back to the default with a warning; no authored text becomes a class. Display Quotes (toggle) is read with `flag()`: missing or empty is on; the text "false" is off. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### classesOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-classesof"></a>
 
@@ -2884,7 +2884,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:190`: `block.classList.add(...classesOf(config, { hasImage: !!media }));` |
 | 19 | Known limitations | BG Color (`bg-*` and its `theme-*`) colours the whole block, as the Figma frame does. Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### cardClassesOf (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-cardclassesof"></a>
 
@@ -2909,7 +2909,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:185`: `card.classList.add(...cardClassesOf(config, { hasText: content.hasText }));` |
 | 19 | Known limitations | BG Color is not here: it is on the block (`classesOf`) and the card takes the same colour in CSS. Without `quote-has-marks` the card reserves no mark columns. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### trimLeadingQuoteMarks (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-trimleadingquotemarks"></a>
 
@@ -2934,7 +2934,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:88`: `first.textContent = trimLeadingQuoteMarks(first.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### trimTrailingQuoteMarks (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-trimtrailingquotemarks"></a>
 
@@ -2959,7 +2959,7 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:90`: `last.textContent = trimTrailingQuoteMarks(last.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### isFileNameAlt (quote-config.js) <a id="blocks-tcs-content-quote-quote-config-js-isfilenamealt"></a>
 
@@ -2984,11 +2984,11 @@ Pure settings of the Quote block: the authored option rows (image positions, BG 
 | 17 | Existing tests | `test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:69`: `img.alt = isFileNameAlt(alt, img.getAttribute('src')) ? '' : alt;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ## `blocks/tcs-content/quote/quote.js`
 
-Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: not committed.
+Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes. Last commit: f9b82ca 2027-01-01.
 
 ### readRows (quote.js) <a id="blocks-tcs-content-quote-quote-js-readrows"></a>
 
@@ -3013,7 +3013,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:174`: `const { raw, cells } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### textOf (quote.js) <a id="blocks-tcs-content-quote-quote-js-textof"></a>
 
@@ -3038,7 +3038,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:68`: `const alt = altCell ? textOf(altCell) : (img.getAttribute('alt') || '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### buildMedia (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildmedia"></a>
 
@@ -3063,7 +3063,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:179`: `const media = buildMedia(cells.image, cells.imagealt);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### trimTypedQuoteMarks (quote.js) <a id="blocks-tcs-content-quote-quote-js-trimtypedquotemarks"></a>
 
@@ -3088,7 +3088,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:118`: `if (hasQuote && config.displayQuotes && !isEditor()) trimTypedQuoteMarks(blockquote);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### buildQuote (quote.js) <a id="blocks-tcs-content-quote-quote-js-buildquote"></a>
 
@@ -3113,7 +3113,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:180`: `const content = buildQuote(cells, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### playOnLoad (quote.js) <a id="blocks-tcs-content-quote-quote-js-playonload"></a>
 
@@ -3138,7 +3138,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/quote/quote.js:192`: `if (config.animationTrigger === 'motion-on-load') playOnLoad(block);` |
 | 19 | Known limitations | Only with Animation Trigger "On Page Load". Inside a fragment the section may still be hidden when it fires; the quote then appears without the transition. |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ### decorate (quote.js) <a id="blocks-tcs-content-quote-quote-js-decorate"></a>
 
@@ -3163,7 +3163,7 @@ Quote block: a key-value block decorated into an optional image plus `figure > b
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Quote and fill the Content tab |
 | 19 | Known limitations | Second call is a no-op. Layout from the Figma "Text-Image-Overlap" variables; tablet 37.5rem, desktop 75rem (design system). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f9b82ca 2027-01-01 |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 
@@ -3575,7 +3575,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/video/video-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ### settingOf (video-config.js) <a id="blocks-tcs-content-video-video-config-js-settingof"></a>
 
@@ -3600,7 +3600,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video-config.js:85`: `const setting = settingOf(name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### parseBoolean (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseboolean"></a>
 
@@ -3625,7 +3625,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video-config.js:90`: `config[name] = parseBoolean(config[name], DEFAULTS[name]);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### normalizeConfig (video-config.js) <a id="blocks-tcs-content-video-video-config-js-normalizeconfig"></a>
 
@@ -3650,7 +3650,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:371`: `const { config, warnings } = normalizeConfig(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### parseUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-parseurl"></a>
 
@@ -3675,7 +3675,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video-config.js:168`: `const url = parseUrl(href, base);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### youtubeId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-youtubeid"></a>
 
@@ -3700,7 +3700,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video-config.js:173`: `const id = youtubeId(url);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### vimeoId (video-config.js) <a id="blocks-tcs-content-video-video-config-js-vimeoid"></a>
 
@@ -3725,7 +3725,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video-config.js:178`: `const vimeo = vimeoId(url);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### resolveVideo (video-config.js) <a id="blocks-tcs-content-video-video-config-js-resolvevideo"></a>
 
@@ -3750,7 +3750,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:375`: `const source = resolveVideo(config.videoUrl, document.baseURI);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### playerUrl (video-config.js) <a id="blocks-tcs-content-video-video-config-js-playerurl"></a>
 
@@ -3775,11 +3775,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:104`: `iframe.src = playerUrl(source, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ## `blocks/tcs-content/video/video.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 0da44b3 2026-12-31.
 
 ### readRows (video.js) <a id="blocks-tcs-content-video-video-js-readrows"></a>
 
@@ -3804,7 +3804,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:370`: `const { raw, picture, caption } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### createPlayer (video.js) <a id="blocks-tcs-content-video-video-js-createplayer"></a>
 
@@ -3829,7 +3829,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:233`: `const player = createPlayer(source, config, { autoplay: true, background: false });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### play (video.js) <a id="blocks-tcs-content-video-video-js-play"></a>
 
@@ -3854,7 +3854,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:152`: `if (current.paused) play(current); else current.pause();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### createToggle (video.js) <a id="blocks-tcs-content-video-video-js-createtoggle"></a>
 
@@ -3879,7 +3879,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:238`: `const toggle = config.controls ? null : createToggle(frame, mount, player);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### watchVisibility (video.js) <a id="blocks-tcs-content-video-video-js-watchvisibility"></a>
 
@@ -3904,7 +3904,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:309`: `watchVisibility(block, player, config.pauseOffscreen);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### whenInView (video.js) <a id="blocks-tcs-content-video-video-js-wheninview"></a>
 
@@ -3929,7 +3929,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:299`: `whenInView(block, () => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### openInModal (video.js) <a id="blocks-tcs-content-video-video-js-openinmodal"></a>
 
@@ -3954,7 +3954,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:266`: `openInModal(source, config, button);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderClickToPlay (video.js) <a id="blocks-tcs-content-video-video-js-renderclicktoplay"></a>
 
@@ -3979,7 +3979,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:416`: `renderClickToPlay(frame, source, config, picture);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderAutoplay (video.js) <a id="blocks-tcs-content-video-video-js-renderautoplay"></a>
 
@@ -4004,7 +4004,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:414`: `renderAutoplay(block, frame, source, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderMeta (video.js) <a id="blocks-tcs-content-video-video-js-rendermeta"></a>
 
@@ -4029,7 +4029,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:407`: `const meta = renderMeta(caption, config, name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### renderFallback (video.js) <a id="blocks-tcs-content-video-video-js-renderfallback"></a>
 
@@ -4054,7 +4054,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/video/video.js:379`: `renderFallback(block, config);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ### decorate (video.js) <a id="blocks-tcs-content-video-video-js-decorate"></a>
 
@@ -4079,11 +4079,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 0da44b3 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: f915954 2026-12-31.
 
 ### settingOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-settingof"></a>
 
@@ -4108,7 +4108,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:41`: `const name = keyCell && valueCell ? settingOf(keyCell.textContent) : undefined;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### loose (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-loose"></a>
 
@@ -4133,7 +4133,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button-config.js:79`: `const match = allowed.find((option) => loose(option) === loose(raw));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### normalizeConfig (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizeconfig"></a>
 
@@ -4158,7 +4158,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:90`: `const { config, warnings } = normalizeConfig(values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### linkClasses (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-linkclasses"></a>
 
@@ -4183,7 +4183,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:115`: `link.className = linkClasses(config).join(' ');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### isUnderlined (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-isunderlined"></a>
 
@@ -4208,7 +4208,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:149`: `if (isUnderlined(config)) block.classList.add('proxy-button-underline');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### iconOf (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-iconof"></a>
 
@@ -4233,7 +4233,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:122`: `` icon.className = `proxy-button-icon proxy-button-icon-${iconOf(config)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### opensInModal (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-opensinmodal"></a>
 
@@ -4258,7 +4258,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### normalizeHref (proxy-button-config.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-config-js-normalizehref"></a>
 
@@ -4283,11 +4283,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:94`: `const href = normalizeHref(values.link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-button/proxy-button.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: f915954 2026-12-31.
 
 ### readRows (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-readrows"></a>
 
@@ -4312,7 +4312,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:89`: `const { values, anchor } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### isSafe (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-issafe"></a>
 
@@ -4337,7 +4337,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:99`: `if (!href || !isSafe(href)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### hiddenText (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-hiddentext"></a>
 
@@ -4362,7 +4362,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:127`: `link.replaceChildren(hiddenText(name), icon);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### openInModal (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-openinmodal"></a>
 
@@ -4387,7 +4387,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-button/proxy-button.js:142`: `if (opensInModal(link.href, window.location.origin)) openInModal(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ### decorate (proxy-button.js) <a id="blocks-tcs-proxy-proxy-button-proxy-button-js-decorate"></a>
 
@@ -4412,11 +4412,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | f915954 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
-TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
+TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 4e177b3 2027-01-01.
 
 ### warn (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-warn"></a>
 
@@ -4441,7 +4441,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:61`: `warn(id` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### decorateAnchor (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor"></a>
 
@@ -4466,7 +4466,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:174`: `decorateAnchor(section);` |
 | 19 | Known limitations | For a section that isn't in the document yet (fragment), uniqueness is checked inside the fragment only, so a fragment can repeat a page anchor (G-22, validation R3-4). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### imageSources (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources"></a>
 
@@ -4491,7 +4491,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:112`: `const sources = imageSources(image.src);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### cssUrl (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-cssurl"></a>
 
@@ -4516,7 +4516,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:138`: `layer.style.setProperty('--section-background-image', cssUrl(sources.narrow));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### decorateBackgroundImage (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decoratebackgroundimage"></a>
 
@@ -4541,7 +4541,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:173`: `if (config.image) decorateBackgroundImage(section, config.image, eager);` |
 | 19 | Known limitations | Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### enhanceSection (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-enhancesection"></a>
 
@@ -4566,7 +4566,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:187`: `enhanceSection(section, section === firstSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### decorateProxySections (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateproxysections"></a>
 
@@ -4591,11 +4591,11 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateProxySections(main)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ## `blocks/tcs-proxy/proxy-section/section-config.js`
 
-TCS: approved section values and pure helpers. No DOM access, so Node imports it too (`section-model-check.mjs`). The reference pattern for testable utilities (`JS-13`). Last commit: b101c0f 2026-12-27 (+ uncommitted changes).
+TCS: approved section values and pure helpers. No DOM access, so Node imports it too (`section-model-check.mjs`). The reference pattern for testable utilities (`JS-13`). Last commit: 4e177b3 2027-01-01.
 
 ### toAnchorId (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-toanchorid"></a>
 
@@ -4620,7 +4620,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `toAnchorId('#our-offices') // 'our-offices'; toAnchorId('Our Offices') // 'our-offices'` |
 | 19 | Known limitations | A valid name (`ANCHOR_PATTERN`) is kept as typed without its leading `#` (digits and repeated hyphens stay). Other input is normalised; may return `''`. |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### isTrue (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-istrue"></a>
 
@@ -4645,7 +4645,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:119`: `roundedEdge: isTrue(data.roundededge ?? SECTION_DEFAULTS.roundedEdge),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### readValue (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-readvalue"></a>
 
@@ -4670,7 +4670,7 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/section-config.js:101`: `const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');` |
 | 19 | Known limitations | An empty current value counts as not set, so the old value is used. |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ### resolveSectionConfig (section-config.js) <a id="blocks-tcs-proxy-proxy-section-section-config-js-resolvesectionconfig"></a>
 
@@ -4695,11 +4695,11 @@ TCS: approved section values and pure helpers. No DOM access, so Node imports it
 | 17 | Existing tests | `test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS |
 | 18 | Usage example | `resolveSectionConfig(section.dataset)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b101c0f 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 4e177b3 2027-01-01 |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: c87d656 2026-12-31.
 
 ### loose (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-loose"></a>
 
@@ -4724,7 +4724,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:44`: `: ['true', 'yes', 'on', 'textanimation'].includes(loose(animation));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### normalizeConfig (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-normalizeconfig"></a>
 
@@ -4749,7 +4749,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text-config.js:130`: `if (compact && normalizeConfig({ maxTextContentWidth: value }).warnings.length === 0) return 'maxTextContentWidth';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### colorOfLink (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-coloroflink"></a>
 
@@ -4774,7 +4774,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:106`: `const color = colorOfLink(link.getAttribute('href'), window.location.href);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### settingOfValue (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-settingofvalue"></a>
 
@@ -4799,7 +4799,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:59`: `const name = settingOfValue(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### splitWords (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-splitwords"></a>
 
@@ -4824,7 +4824,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:144`: `splitWords(node.textContent).forEach((token) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### isSpace (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-isspace"></a>
 
@@ -4849,7 +4849,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:145`: `if (isSpace(token)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### wordDelay (proxy-text-config.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-config-js-worddelay"></a>
 
@@ -4874,11 +4874,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:151`: `` word.style.setProperty('--proxy-text-word-delay', `${wordDelay(index)}ms`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ## `blocks/tcs-proxy/proxy-text/proxy-text.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: c87d656 2026-12-31.
 
 ### normalizeKey (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-normalizekey"></a>
 
@@ -4903,7 +4903,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:37`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### readBlock (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-readblock"></a>
 
@@ -4928,7 +4928,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:187`: `const { values, content, textRow } = readBlock(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### isInstrumentation (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-isinstrumentation"></a>
 
@@ -4953,7 +4953,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:79`: `[...element.attributes].map(({ name }) => name).filter(isInstrumentation)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### removeInlineEditing (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-removeinlineediting"></a>
 
@@ -4978,7 +4978,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:195`: `removeInlineEditing(content, textRow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### wrapIn (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapin"></a>
 
@@ -5003,7 +5003,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:121`: `if (italic) replacement = wrapIn('em', replacement);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### colorLinks (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-colorlinks"></a>
 
@@ -5028,7 +5028,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:208`: `colorLinks(content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### wrapWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-wrapwords"></a>
 
@@ -5053,7 +5053,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:169`: `if (!wrapWords(content)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### animateWords (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-animatewords"></a>
 
@@ -5078,7 +5078,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-text/proxy-text.js:210`: `if (config.textAnimation || legacyAnimation) animateWords(block, content);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ### decorate (proxy-text.js) <a id="blocks-tcs-proxy-proxy-text-proxy-text-js-decorate"></a>
 
@@ -5103,7 +5103,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | c87d656 2026-12-31 |
 
 ## `blocks/tcs-structure/footer/footer.js`
 

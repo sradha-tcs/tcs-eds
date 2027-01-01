@@ -176,7 +176,13 @@
             "italic",
             "underline",
             "strike",
-            "code_inline"
+            "code_inline",
+            "text_color"
+          ],
+          "alignment": [
+            "left",
+            "center",
+            "right"
           ],
           "blocks": [
             "paragraph",
@@ -212,6 +218,7 @@
           ],
           "sections": [
             "format",
+            "alignment",
             "blocks",
             "list",
             "indentation",
