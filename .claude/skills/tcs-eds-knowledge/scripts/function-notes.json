@@ -1089,6 +1089,11 @@
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (pure)"
     },
+    "blocks/tcs-content/conversation-canvas/canvas-journey.js#isCompact": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (pure)",
+      "returns": "boolean"
+    },
     "blocks/tcs-content/conversation-canvas/canvas-tone.js#parseColor": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (pure)"
@@ -1168,16 +1173,29 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#glide": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
-      "sideEffects": "a 380 ms Web Animations transform on the row (skipped with reduced motion)"
+      "sideEffects": "a 380 ms Web Animations transform (position and size) on the row (skipped with reduced motion)"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#restsAtWindow": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (reads layout)",
       "returns": "boolean"
     },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#fieldOf": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "HTMLInputElement or null"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#handOverFocus": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "moves the focus to the new bar's field (no scroll), cursor at the end; only when the previous bar had the focus"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#shareQuestion": {
+      "stage": "on `input` in any Canvas field",
+      "sideEffects": "sets the value of every other Canvas field"
+    },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#update": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
-      "sideEffects": "classes, `inert` and `data-canvas-at-window` on the blocks; `data-background` on the floating row; `data-canvas-journey-state` and `--conversation-canvas-lift` on `<html>`"
+      "sideEffects": "classes (`-floating`, `-approaching`, `-yielding`, `-compact`), `inert` and `data-canvas-at-window` on the blocks; `data-background` on the floating row; `data-canvas-journey-state` and `--conversation-canvas-lift` on `<html>`; moves the focus when another bar takes over"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#scheduleUpdate": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
@@ -1187,9 +1205,13 @@
       "stage": "first `registerCanvas()`",
       "sideEffects": "scroll, resize, ResizeObserver and `header:menu` listeners, added once"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-controller.js#trackFocus": {
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#shareQuestionFrom": {
       "stage": "each `registerCanvas()`",
-      "sideEffects": "focusin and focusout listeners on the row"
+      "sideEffects": "an `input` listener on the row's question field"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#takeTypedQuestion": {
+      "stage": "each `registerCanvas()`",
+      "sideEffects": "copies the question already typed elsewhere into the new Canvas's field"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#registerCanvas": {
       "stage": "end of `decorate()` (not in Universal Editor, nor when hidden)",
@@ -1307,6 +1329,11 @@
       "sideEffects": "none (reads layout)",
       "returns": "number (px)"
     },
+    "blocks/tcs-content/conversation-canvas/canvas-controller.js#barRect": {
+      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
+      "sideEffects": "none (reads layout)",
+      "returns": "DOMRect or null"
+    },
     "scripts/utils.js#normalizeKey": {
       "stage": "Conversation Canvas and Footer `decorate()`",
       "sideEffects": "none (pure)",
@@ -1338,7 +1365,7 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#placeCanvases": {
       "stage": "each `registerCanvas()`, and `update()` until every Canvas is in the page",
-      "sideEffects": "sorts the Canvases in page order and sets `data-canvas-role` on each block"
+      "sideEffects": "sorts the Canvases in page order, sets `data-canvas-role` on each block and drops Canvases taken out of the page"
     },
     "blocks/tcs-structure/footer/footer.js#isFieldRow": {
       "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",

@@ -67,6 +67,8 @@ function setUpVoice(button, input, announce) {
     recognition.interimResults = false;
     recognition.addEventListener('result', (event) => {
       input.value = event.results[0][0].transcript;
+      // tells the other search bars (canvas-controller.js), as typing would
+      input.dispatchEvent(new Event('input', { bubbles: true }));
       input.focus();
     });
     recognition.addEventListener('error', () => announce(LABELS.voiceFailed));

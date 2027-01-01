@@ -9,7 +9,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AT_LINE, ROLES, STATES, assignRoles, resolveJourney,
+  AT_LINE, ROLES, STATES, assignRoles, isCompact, resolveJourney,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-journey.js';
 
 const VIEWPORT = 900;
@@ -102,10 +102,18 @@ describe('journey', () => {
     assert.equal(at(1000, PAGE, { suppressed: true }).state, STATES.HIDDEN);
   });
 
-  it('keeps a focused bar docked while the visitor types', () => {
-    const scrolled = at(2400 - 700, PAGE, { focused: 1 }); // slot below the dock line
-    assert.equal(scrolled.docked, 1);
-    assert.equal(scrolled.state, STATES.SECTION_DOCKED);
+  it('floats on as the section Canvas as soon as the page scrolls past it', () => {
+    const result = at(2400 - 804 + AT_LINE + 1); // the slot is 3px above the dock line
+    assert.equal(result.state, STATES.FLOATING_AFTER_SECTION);
+    assert.equal(result.owner, 1);
+    assert.equal(result.docked, -1);
+  });
+
+  it('a "Stays in place" bar stays docked until its slot leaves the window', () => {
+    const page = [canvas(ROLES.HEADER, 430), canvas(ROLES.SECTION, 2400, { floats: false })];
+    const result = at(2400 - 400, page); // the slot is 400px into the window
+    assert.equal(result.state, STATES.SECTION_DOCKED);
+    assert.equal(result.docked, 1);
   });
 
   it('nothing floats when only "Stays in place" Canvases were passed', () => {
@@ -146,5 +154,23 @@ describe('footer lift', () => {
   it('no lift without a footer (Hide Footer) or with a footer Canvas', () => {
     assert.equal(at(3000, [canvas(ROLES.HEADER, 430)], { footerTop: null }).lift, 0);
     assert.equal(at(3000, PAGE, { footerTop: 3700 }).lift, 0);
+  });
+});
+
+describe('search bar size', () => {
+  it('is full size at the page header and on the footer', () => {
+    assert.equal(isCompact({ role: ROLES.HEADER, floating: false, atWindow: false }), false);
+    assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: true }), false);
+    assert.equal(isCompact({ role: ROLES.FOOTER, floating: false, atWindow: false }), false);
+  });
+
+  it('is compact while floating and on section Canvases', () => {
+    assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: false }), true);
+    assert.equal(isCompact({ role: ROLES.SECTION, floating: false, atWindow: false }), true);
+    assert.equal(isCompact({ role: ROLES.SECTION, floating: true, atWindow: false }), true);
+  });
+
+  it('the Primary dock keeps its size', () => {
+    assert.equal(isCompact({ role: ROLES.DOCK, floating: true, atWindow: false }), false);
   });
 });

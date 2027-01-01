@@ -425,6 +425,8 @@ export function setConversationCanvasFilters(block, tags = []) {
       control.type = 'button';
       control.addEventListener('click', () => {
         input.value = label;
+        // tells the other search bars (canvas-controller.js), as typing would
+        input.dispatchEvent(new Event('input', { bubbles: true }));
         input.focus();
       });
     }

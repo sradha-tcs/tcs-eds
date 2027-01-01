@@ -1,8 +1,10 @@
 # Conversation Canvas
 
 An "ask us" block: a title, a search bar for questions and quick actions. While the visitor
-scrolls, the search bar floats at the bottom of the window and docks on the next Canvas
-(the floating journey).
+scrolls, the search bar floats at the bottom of the window, takes over each Canvas it passes
+and docks on the footer Canvas (the floating journey). All the search bars on a page work
+as one: the same question, the focus moving along, full size at the page header and on the
+footer, a bit smaller everywhere else.
 
 - **Design:** Figma "TCS Design System V2", frame "Footer / Responsive" (node `8052:22849`),
   desktop 1440px.
@@ -208,26 +210,39 @@ update, once every Canvas is in the page.
 **Floats and docks:**
 - The row floats once its slot has scrolled past the dock line
   (`window height − 24px − row height`).
-- Each Canvas it passes takes over, so the floating bar shows that Canvas's settings.
+- Each Canvas it passes takes over, so the floating bar shows that Canvas's settings. The
+  bar touches down on the Canvas's slot at the dock line and floats on at once, as that
+  Canvas: it never scrolls up with the page.
 - It docks on the footer Canvas.
+- The focus doesn't hold a bar in place: a bar the visitor clicked or is typing in floats
+  along like any other.
 
-**Stays in place** (`nofloat`): the row is a docking target but
-never floats itself.
+**Stays in place** (`nofloat`): the row is a docking target but never floats itself. It
+stays docked in the page until its slot leaves the top of the window.
 
 **Primary:** the dock floats from the top of the page. It steps aside
 (`.conversation-canvas-yielding`) while another row is docked on screen.
 
 **Header Canvas:**
 - It floats once the page scrolls it more than 2px (`AT_LINE`) past the dock line, or past its
-  place in a short hero.
+  place in a short hero (the same rule as every bar that floats).
 - While its slot is still below the dock line, the row rests at the bottom of the window
   (`data-canvas-at-window`).
 
 **On the way:**
 - Only one search bar is in use at a time. The Canvas a floating bar is landing on hides its
   row (`.conversation-canvas-approaching`, `inert`).
-- A focused docked row stays docked while the visitor types.
-- Moves glide for 380ms; reduced motion turns the glide off.
+- **One question:** a question typed in one field shows in every field (also from the voice
+  button or a Suggestion), and a Canvas loaded later gets it too.
+- **Focus follows:** when another bar takes over while the visitor is typing, the focus moves
+  to that bar, with the cursor at the end, so typing goes on without a click.
+- **Size** (`.conversation-canvas-compact`, `isCompact` in `canvas-journey.js`):
+  - full size at the page header (docked, or resting at the window bottom) and on the footer;
+  - 85% while floating and on section Canvases (`--conversation-canvas-compact-size`);
+  - back to full size while the visitor uses the bar (focus in it, or its menu open);
+  - the Primary dock keeps its size.
+- Moves glide for 380ms, from the place and the size the bar had; a size change alone takes
+  400ms. Reduced motion turns both off.
 - Over a dark part of the page the floating bar turns dark: `data-background="light|dark"`
   (`canvas-tone.js`). A part is dark when its luminance is below 0.179 and its opacity is at
   least 0.5, or when a picture covers at least half of it.
@@ -280,7 +295,10 @@ never floats itself.
   menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
 - **Contrast:** the see-through bar stays 80% opaque, and the page behind an open menu is
   lightened (or darkened on dark), so text keeps its contrast.
-- **Targets:** at least 36 × 36px.
+- **Targets:** at least 36 × 36px; 30 × 30px on a compact bar (2.5.8 asks for 24px).
+- **Focus moving:** the focus moves only while the visitor is typing and scrolls to another
+  bar, and lands on the same question in that bar, so the visitor keeps their place (3.2.1,
+  3.2.2). Without it, the typing would go into a field that had scrolled out of sight.
 - **Motion:** the glow runs only while hovered or focused; reduced motion is respected.
 
 ## AI crawlability
@@ -314,4 +332,7 @@ second Canvas lower on the page and one in the footer. Check at 1440px:
 - the menu (open, Escape, outside click, a click on the blurred page, tabbing out);
 - the page behind the open menu is blurred, the header included;
 - hover glow on the bar and the pills;
-- the journey states while scrolling.
+- the journey states while scrolling;
+- type in the header bar, scroll down: the bar floats with the question, the section and
+  footer bars hold the same question and take the focus;
+- the size: full at the header and footer, smaller while floating, full again on a click.

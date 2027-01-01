@@ -4,6 +4,9 @@
  *   initial → floating → section-docked → floating-after-section → … → footer-docked
  *   (hidden: nothing may show, e.g. while the header menu is open)
  *
+ * The search bar has its full size at the page header and on the footer, and is shown a bit
+ * smaller everywhere else (isCompact).
+ *
  * The state is worked out from the scroll position alone, never from the previous state,
  * so a fast scroll or a jump (anchor link, End key) can't leave a wrong state behind.
  * No DOM access here: canvas-controller.js measures the page and applies the result.
@@ -87,7 +90,6 @@ function dockTargets(canvases, scrollY) {
  * @param {number} [input.offset] Gap between a floating bar and the window bottom (px)
  * @param {number|null} [input.footerTop] Page top of the footer; null when no footer shows
  * @param {boolean} [input.suppressed] True while something covers the page (header menu)
- * @param {number} [input.focused] Index of the Canvas whose search bar has the focus, or -1
  * @param {Array<{ role: string, floats: boolean, top: number|null, bottom: number|null,
  *   rowHeight: number }>} input.canvases In page order
  * @returns {{ state: string, owner: number, docked: number, approaching: number,
@@ -95,7 +97,7 @@ function dockTargets(canvases, scrollY) {
  */
 export function resolveJourney({
   scrollY, viewportHeight, documentHeight, offset = 0, footerTop = null,
-  suppressed = false, focused = -1, canvases,
+  suppressed = false, canvases,
 }) {
   const result = {
     state: STATES.INITIAL, owner: -1, docked: -1, approaching: -1, lift: 0,
@@ -105,20 +107,21 @@ export function resolveJourney({
   const dockLine = (canvas) => viewportHeight - offset - canvas.rowHeight;
 
   // "arrived": the slot has come up to the dock line (or the page can't scroll further
-  // and the footer Canvas is on screen, or its field has the focus and it is on screen)
+  // and the footer Canvas is on screen). The focus doesn't count: a bar the visitor is
+  // typing in floats along with the page like any other.
   const onScreen = (canvas) => canvas.top < viewportHeight && canvas.bottom > 0;
   const arrived = (canvas) => canvas.top <= dockLine(canvas)
-    || (atPageBottom && canvas.role === ROLES.FOOTER && canvas.top < viewportHeight)
-    || (canvas.index === focused && onScreen(canvas));
+    || (atPageBottom && canvas.role === ROLES.FOOTER && canvas.top < viewportHeight);
 
-  // "in place": the slot is still where a docked bar is shown. A header bar leaves its
-  // place as soon as the page scrolls it AT_LINE px past the dock line, or past its
-  // position in a short hero; any other bar until its slot leaves the top of the window.
+  // "in place": the slot is still where a docked bar is shown. A bar that may float leaves
+  // its place (and floats on) as soon as the page scrolls it AT_LINE px past the dock line,
+  // or past its starting position when it starts above the dock line (a short hero).
+  // A "Stays in place" bar keeps its place until its slot leaves the top of the window.
   const inPlace = (canvas) => {
-    if (canvas.role !== ROLES.HEADER) return canvas.bottom > 0;
-    const shortHero = canvas.place < dockLine(canvas) - AT_LINE;
-    const restLine = shortHero ? canvas.place : dockLine(canvas);
-    return canvas.top >= restLine - AT_LINE || canvas.index === focused;
+    if (!canvas.floats) return canvas.bottom > 0;
+    const startsAboveLine = canvas.place < dockLine(canvas) - AT_LINE;
+    const restLine = startsAboveLine ? canvas.place : dockLine(canvas);
+    return canvas.top >= restLine - AT_LINE;
   };
 
   // 1. A slot that has arrived and is still in place shows its own bar: nothing floats.
@@ -159,4 +162,21 @@ export function resolveJourney({
     result.lift = Math.max(0, viewportHeight - (footerTop - scrollY));
   }
   return result;
+}
+
+/**
+ * True when a Canvas's search bar is shown a bit smaller ("compact"). The bar keeps its full
+ * size at the page header (docked, or resting at the window bottom) and on the footer Canvas;
+ * it is compact while it floats and on section Canvases. The Primary dock keeps its size.
+ * The CSS gives a compact bar its full size again while the visitor uses it (focus, menu).
+ * @param {Object} canvas
+ * @param {string} canvas.role A ROLES value
+ * @param {boolean} canvas.floating True while its row floats at the bottom of the window
+ * @param {boolean} canvas.atWindow True while a header bar rests at the window bottom
+ * @returns {boolean}
+ */
+export function isCompact({ role, floating, atWindow }) {
+  if (role === ROLES.DOCK) return false;
+  if (role === ROLES.SECTION) return true;
+  return floating && !atWindow;
 }

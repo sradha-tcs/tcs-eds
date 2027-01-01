@@ -9,13 +9,17 @@
  *   own row is hidden and inert, so only one search bar is ever in use);
  * - .conversation-canvas-yielding on a Primary (sticky) dock while another row is docked;
  * - data-canvas-at-window on a header Canvas whose row rests at the bottom of the window;
+ * - .conversation-canvas-compact on a Canvas whose search bar is shown a bit smaller;
  * - data-background="light|dark" on the floating row, from the page behind it;
  * - --conversation-canvas-lift on <html>: how far a floating row is lifted above the footer.
+ *
+ * It also makes all the search bars feel like one: a question typed in one field shows in
+ * every field, and when another bar takes over, the focus moves with the visitor.
  *
  * Not used in Universal Editor (canvas rows stay in place there).
  */
 import {
-  ROLES, STATES, assignRoles, resolveJourney,
+  ROLES, STATES, assignRoles, isCompact, resolveJourney,
 } from './canvas-journey.js';
 import { TONES, toneAt, toneOf } from './canvas-tone.js';
 
@@ -28,8 +32,8 @@ const GLIDE_MS = 380;
 const canvases = [];
 let frameRequested = false;
 let suppressed = false;
-let focused = -1;
 let allPlaced = true; // false while a registered Canvas is not in the page yet
+let listening = false; // true once the page-wide listeners are added
 let lastActive = { row: null, floating: false };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,18 +71,28 @@ function placement({ block, primary }) {
 
 /**
  * Puts the Canvases in page order and gives each its role (written on the block as
- * data-canvas-role). A Canvas in a fragment (the header, the footer) registers before the
- * fragment is added to the page, so update() calls this again until every Canvas is in it.
+ * data-canvas-role).
+ * - A Canvas in a fragment (the header, the footer) registers before the fragment is added
+ *   to the page: it waits, without a role, and update() calls this again until it is in.
+ * - A Canvas that was in the page and has been taken out (e.g. a block rendered again) is
+ *   dropped, so it can't take the place of a Canvas that is still there.
  */
 function placeCanvases() {
+  const inPage = canvases.filter((canvas) => canvas.block.isConnected);
+  const waiting = canvases.filter((canvas) => !canvas.block.isConnected && !canvas.wasPlaced);
+
   const pageOrder = [...document.querySelectorAll('.conversation-canvas')];
-  canvases.sort((a, b) => pageOrder.indexOf(a.block) - pageOrder.indexOf(b.block));
-  const roles = assignRoles(canvases.map(placement));
-  canvases.forEach((canvas, index) => {
+  inPage.sort((a, b) => pageOrder.indexOf(a.block) - pageOrder.indexOf(b.block));
+  const roles = assignRoles(inPage.map(placement));
+  inPage.forEach((canvas, index) => {
     canvas.role = roles[index];
     canvas.block.dataset.canvasRole = roles[index];
+    canvas.wasPlaced = true;
   });
-  allPlaced = canvases.every((canvas) => canvas.block.isConnected);
+  waiting.forEach((canvas) => { canvas.role = null; });
+
+  canvases.splice(0, canvases.length, ...inPage, ...waiting);
+  allPlaced = waiting.length === 0;
 }
 
 /**
@@ -94,7 +108,7 @@ function measureCanvases() {
       bottom: null,
       rowHeight: barHeight(canvas),
     };
-    if (!canvas.slot || !isShown(canvas.block)) return measured;
+    if (!canvas.role || !canvas.slot || !isShown(canvas.block)) return measured;
     const rect = canvas.slot.getBoundingClientRect();
     return { ...measured, top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY };
   });
@@ -145,19 +159,65 @@ function setFloating(canvas, floating) {
 }
 
 /**
- * Lets the row in use glide from where the visitor last saw a search bar to its new place
- * (a "FLIP" animation: measure, move, then animate the difference away).
- * @param {{ top: number }|null} before Where the previous row was, in the window
+ * Where a row's search bar is in the window, as the visitor sees it (with its size).
+ * @param {HTMLElement|null} row
+ * @returns {DOMRect|null}
+ */
+function barRect(row) {
+  const bar = row?.querySelector('.conversation-canvas-bar') || row;
+  return bar ? bar.getBoundingClientRect() : null;
+}
+
+/**
+ * Lets the row in use glide from where the visitor last saw a search bar to its new place,
+ * growing or shrinking from the size it had (a "FLIP" animation: measure, move, then
+ * animate the difference away).
+ * @param {DOMRect|null} before Where the previous search bar was, in the window
  * @param {HTMLElement|null} row The row now in use
  */
 function glide(before, row) {
-  if (!before || !row || reducedMotion.matches) return;
-  const distance = before.top - row.getBoundingClientRect().top;
-  if (Math.abs(distance) < 1 || Math.abs(distance) > window.innerHeight) return;
+  const after = barRect(row);
+  if (!before || !after?.width || reducedMotion.matches) return;
+  const distance = (before.top + before.height / 2) - (after.top + after.height / 2);
+  const size = before.width / after.width;
+  if (Math.abs(distance) > window.innerHeight) return; // too far to follow: it just appears
+  if (Math.abs(distance) < 1 && Math.abs(size - 1) < 0.01) return; // nothing to see
   row.animate(
-    [{ transform: `translateY(${distance}px)` }, { transform: 'none' }],
+    [{ transform: `translateY(${distance}px) scale(${size})` }, { transform: 'none' }],
     { duration: GLIDE_MS, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
   );
+}
+
+/** The question field of a search bar row. */
+function fieldOf(row) {
+  return row.querySelector('.conversation-canvas-input');
+}
+
+/**
+ * When another bar takes over while the visitor is typing, the focus moves to the new bar
+ * (same question, cursor at the end), so the visitor can go on typing without a click.
+ * @param {HTMLElement|null} previous The row that was in use
+ * @param {HTMLElement|null} next The row now in use
+ */
+function handOverFocus(previous, next) {
+  if (!previous || !next || previous === next || next.inert) return;
+  if (!previous.contains(document.activeElement)) return;
+  const field = fieldOf(next);
+  if (!field) return;
+  field.focus({ preventScroll: true });
+  field.setSelectionRange(field.value.length, field.value.length);
+}
+
+/**
+ * Shows the question typed in one field in every other field, so each search bar the visitor
+ * meets on the way already holds it.
+ * @param {HTMLInputElement} source The field the visitor typed in
+ */
+function shareQuestion(source) {
+  canvases.forEach(({ row }) => {
+    const field = fieldOf(row);
+    if (field && field !== source) field.value = source.value;
+  });
 }
 
 /**
@@ -183,11 +243,10 @@ function update() {
     offset: FLOAT_OFFSET,
     footerTop: footerTop(),
     suppressed,
-    focused,
     canvases: measured,
   });
 
-  const before = lastActive.row?.getBoundingClientRect() || null;
+  const before = barRect(lastActive.row);
   let active = { row: null, floating: false };
 
   canvases.forEach((canvas, index) => {
@@ -196,6 +255,8 @@ function update() {
     const floating = (index === result.owner && canvas.role !== ROLES.DOCK) || atWindow;
     setFloating(canvas, floating);
     canvas.block.toggleAttribute('data-canvas-at-window', atWindow);
+    const compact = !!canvas.role && isCompact({ role: canvas.role, floating, atWindow });
+    canvas.block.classList.toggle('conversation-canvas-compact', compact);
 
     const approaching = index === result.approaching;
     canvas.block.classList.toggle('conversation-canvas-approaching', approaching);
@@ -218,6 +279,7 @@ function update() {
   }
   if (active.row !== lastActive.row || active.floating !== lastActive.floating) {
     glide(before, active.row);
+    handOverFocus(lastActive.row, active.row);
   }
   lastActive = active;
 }
@@ -231,7 +293,8 @@ function scheduleUpdate() {
 
 /** Page-wide listeners, added once for all Canvases. */
 function listenOnce() {
-  if (canvases.length > 1) return;
+  if (listening) return;
+  listening = true;
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
   // content loading later (images, fragments) moves the slots without a scroll
@@ -244,20 +307,23 @@ function listenOnce() {
 }
 
 /**
- * Keeps track of which row has the focus, so a docked row the visitor is typing in stays
- * docked.
+ * Shares the question of a row's field with the other search bars, as the visitor types.
+ * The voice button and a Suggestion put in the field send the same "input" event.
  * @param {HTMLElement} row
  */
-function trackFocus(row) {
-  row.addEventListener('focusin', () => {
-    focused = canvases.findIndex((canvas) => canvas.row === row);
-    scheduleUpdate();
-  });
-  row.addEventListener('focusout', (event) => {
-    if (row.contains(event.relatedTarget)) return;
-    focused = -1;
-    scheduleUpdate();
-  });
+function shareQuestionFrom(row) {
+  const field = fieldOf(row);
+  field?.addEventListener('input', () => shareQuestion(field));
+}
+
+/**
+ * Gives a Canvas added later the question already typed in another search bar.
+ * @param {HTMLElement} row The new Canvas's row
+ */
+function takeTypedQuestion(row) {
+  const field = fieldOf(row);
+  const typed = canvases.map((canvas) => fieldOf(canvas.row)?.value).find(Boolean);
+  if (field && typed) field.value = typed;
 }
 
 /**
@@ -270,10 +336,11 @@ function trackFocus(row) {
  * @param {boolean} canvas.floats False for "Stays in place"
  */
 export default function registerCanvas(canvas) {
-  canvases.push({ ...canvas, role: ROLES.SECTION });
+  takeTypedQuestion(canvas.row);
+  canvases.push({ ...canvas, role: null, wasPlaced: false });
   // the header, main and footer Canvases register at different times
   placeCanvases();
-  trackFocus(canvas.row);
+  shareQuestionFrom(canvas.row);
   listenOnce();
   scheduleUpdate();
 }
