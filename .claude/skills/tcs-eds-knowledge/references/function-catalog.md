@@ -89,10 +89,10 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [readArrowStyle](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readarrowstyle) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:15` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
-| [readNavigationStyle](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readnavigationstyle) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:24` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
-| [controlsLayout](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlslayout) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:37` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
-| [controlsExtras](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlsextras) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:50` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
+| [readArrowStyle](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readarrowstyle) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:16` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
+| [readNavigationStyle](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readnavigationstyle) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:27` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
+| [controlsLayout](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlslayout) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:40` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
+| [controlsExtras](#blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlsextras) | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:53` | yes | no | lazy: gen-carousel.js `decorate()` | NOT VERIFIED |
 | [readIntro](#blocks-tcs-containers-gen-carousel-gen-carousel-intro-js-readintro) | `blocks/tcs-containers/gen-carousel/gen-carousel-intro.js:8` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [scrollDrivenAllowed](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-scrolldrivenallowed) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:4` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [slideScrollTop](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-slidescrolltop) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:10` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -2046,16 +2046,16 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js`
 
-NOT VERIFIED Last commit: 7cfb863 2026-12-31.
+NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 
 ### readArrowStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readarrowstyle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readArrowStyle`, exported |
-| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:15` |
+| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:16` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The previous / next icon set (ARROW_STYLES key), arrow-inline by default. |
+| 4 | Purpose | The previous / next icon set (ARROW_STYLES key): an authored arrow-* class, else arrow-block (straight arrows, icons/arrow-left\|right.svg) for 01 / 05 Counter with Arrows (design) and arrow-inline (chevrons) otherwise. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | lazy: gen-carousel.js `decorate()` |
 | 7 | Input parameters | `classList`: {DOMTokenList} classList The block's classes |
@@ -2071,14 +2071,14 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:161`: `const arrowStyle = readArrowStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 |
+| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
 
 ### readNavigationStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readnavigationstyle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readNavigationStyle`, exported |
-| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:24` |
+| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:27` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The authored Arrow navigation style: default (no arrows), arrows or arrows-counter. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2096,14 +2096,14 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:162`: `const navigationStyle = readNavigationStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 |
+| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
 
 ### controlsLayout (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlslayout"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `controlsLayout`, exported |
-| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:37` |
+| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:40` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Which controls show: Default = dots, Arrows = arrows inline with the dots, Counter = 01 / 05 counter and arrows without dots; Auto Scroll shows no arrows (dots and pause button). Never loops. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2121,14 +2121,14 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 | 17 | Existing tests | `test/blocks/tcs-containers/gen-carousel/gen-carousel-controls.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:164`: `...controlsLayout({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 |
+| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
 
 ### controlsExtras (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlsextras"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `controlsExtras`, exported |
-| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:50` |
+| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js:53` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Extra layout settings for future variants; none yet. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2146,7 +2146,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:165`: `...controlsExtras({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 |
+| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-intro.js`
 

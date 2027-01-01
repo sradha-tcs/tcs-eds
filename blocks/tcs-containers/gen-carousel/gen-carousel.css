@@ -76,6 +76,14 @@
   mask-image: url('../../../icons/chevron-right.svg');
 }
 
+.gen-carousel .button.icon-button[data-icon='arrow-left']::after {
+  mask-image: url('../../../icons/arrow-left.svg');
+}
+
+.gen-carousel .button.icon-button[data-icon='arrow-right']::after {
+  mask-image: url('../../../icons/arrow-right.svg');
+}
+
 .gen-carousel .button.icon-button[data-icon='pause']::after {
   mask-image: url('../../../icons/pause.svg');
 }
@@ -342,31 +350,33 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 /*
- * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter)
+ * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter), per the design:
+ * the counter bottom left and two 32px outlined arrow buttons (straight arrows) bottom
+ * right, on the slide, aligned with the page content (section gutter, --padding-lr).
  */
 .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
   flex-wrap: nowrap;
   justify-content: space-between;
   gap: var(--space-400);
-  padding: var(--space-300) var(--space-400);
+  padding: var(--space-400) var(--padding-lr);
   background-color: var(--color-bg-brand-hover);
   color: var(--gen-carousel-counter-color, var(--color-text-on-neutral));
 }
 
 .gen-carousel.arrows-counter {
-  --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-300));
+  --gen-carousel-counter-button: var(--space-800); /* 32px (design); WCAG 2.5.8 needs 24px */
+  --gen-carousel-counter-bar: calc(var(--gen-carousel-counter-button) + 2 * var(--space-400));
   --gen-carousel-counter-color: var(--color-text-on-neutral);
   --gen-carousel-image-max-height: max(16rem, calc(100svh - var(--nav-height, 0rem))); /* bar on the slide */
 }
 
 /*
- * Image slide: the bar sits on a photo of any colour, so dark text alone can vanish
- * (dark photos). The bar gets the image overlay surface (Figma: Surface/Hero image
- * overlay, 80% white; 80% dark in theme-dark; background below), on which the text
- * colour keeps its contrast on any photo (WCAG 1.4.3, 1.4.11).
+ * Image slide: white controls as in the design. A photo can be of any colour, so a dark
+ * shade rises from the bottom of the slide behind them (80% black where the counter and
+ * arrows sit, fading out above): 11:1 or more even on a white photo (WCAG 1.4.3, 1.4.11).
  */
 .gen-carousel.arrows-counter:has(.gen-carousel-slide-active > .default-content-wrapper img) {
-  --gen-carousel-counter-color: var(--color-text-primary);
+  --gen-carousel-counter-color: var(--color-white);
 }
 
 .gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser:not(.bg-dark, .bg-dark-green, .bg-navy, .bg-navy-color, .background, .card, .theme-dark)) {
@@ -391,9 +401,23 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
   background-color: transparent;
 }
 
-/* Image slide: the overlay band behind the counter and arrows (see above) */
-.gen-carousel.arrows-counter:has(.gen-carousel-slide-active > .default-content-wrapper img) .gen-carousel-controls.gen-carousel-controls-counter {
-  background-color: var(--color-surface-image-overlay);
+/* Image slide: the shade behind the controls (see above), under the bar's content */
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active > .default-content-wrapper img) .gen-carousel-controls.gen-carousel-controls-counter::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: calc(3 * var(--gen-carousel-counter-bar));
+  background-image:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-black) 80%, transparent) calc(var(--gen-carousel-counter-bar) - var(--space-400)),
+      color-mix(in srgb, var(--color-black) 35%, transparent) calc(2 * var(--gen-carousel-counter-bar)),
+      transparent
+    );
+  pointer-events: none;
 }
 
 .gen-carousel.arrows-counter .gen-carousel-slide > * > .block {
@@ -405,10 +429,11 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 
 .gen-carousel .gen-carousel-counter {
   margin: 0;
-  font-size: var(--body-font-size-s);
+  font-size: var(--font-size-scale-1); /* 12px (design) */
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
-  letter-spacing: calc(0.0125 * var(--body-font-size-s));
+  letter-spacing: 0.01em;
 }
 
 .gen-carousel .gen-carousel-counter-arrows {
@@ -418,9 +443,10 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--gen-carousel-counter-button);
+  height: var(--gen-carousel-counter-button);
   padding: 0;
+  border-width: 1px;
   border-color: var(--gen-carousel-counter-color);
   background-color: transparent;
   color: var(--gen-carousel-counter-color);
@@ -428,8 +454,8 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
-  width: var(--space-600);
-  height: var(--space-600);
+  width: var(--space-400);
+  height: var(--space-400);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where(:hover, :focus-visible) {
@@ -554,14 +580,6 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 @media (width > 640px) {
   .gen-carousel .gen-carousel-arrows {
     padding: 0 var(--space-600);
-  }
-
-  .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
-    padding: var(--space-400) var(--space-800);
-  }
-
-  .gen-carousel.arrows-counter {
-    --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-400));
   }
 
   .gen-carousel .gen-carousel-arrows-outside {

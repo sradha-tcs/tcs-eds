@@ -8,12 +8,15 @@ export const ARROW_STYLES = {
 export const NAVIGATION_STYLES = ['default', 'arrows', 'arrows-counter'];
 
 /**
- * The icon set of the previous / next buttons.
+ * The icon set of the previous / next buttons: an authored arrow-* class, else straight
+ * arrows for 01 / 05 Counter with Arrows (design) and chevrons for the other styles.
  * @param {DOMTokenList} classList The block's classes
  * @returns {string} An ARROW_STYLES key
  */
 export function readArrowStyle(classList) {
-  return Object.keys(ARROW_STYLES).find((key) => classList.contains(key)) || 'arrow-inline';
+  const authored = Object.keys(ARROW_STYLES).find((key) => classList.contains(key));
+  if (authored) return authored;
+  return classList.contains('arrows-counter') ? 'arrow-block' : 'arrow-inline';
 }
 
 /**

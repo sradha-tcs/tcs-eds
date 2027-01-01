@@ -28,6 +28,13 @@ describe('readNavigationStyle', () => {
 describe('readArrowStyle', () => {
   it('defaults to the inline chevrons', () => {
     assert.equal(readArrowStyle(classList('gen-carousel')), 'arrow-inline');
+    assert.equal(readArrowStyle(classList('gen-carousel', 'arrows')), 'arrow-inline');
+  });
+  it('Counter with Arrows defaults to straight arrows (design)', () => {
+    assert.equal(readArrowStyle(classList('gen-carousel', 'arrows-counter')), 'arrow-block');
+  });
+  it('an authored arrow style wins', () => {
+    assert.equal(readArrowStyle(classList('gen-carousel', 'arrows-counter', 'arrow-inline')), 'arrow-inline');
   });
 });
 

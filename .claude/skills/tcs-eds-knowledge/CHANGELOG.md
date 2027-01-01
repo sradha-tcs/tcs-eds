@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel Counter with Arrows per the design (verified on branch `feature/gen-carousel` at `cf3c28c`)
+
+- 01 / 05 Counter with Arrows follows the design screenshot: the counter (12px, medium)
+  bottom left and two 32px outlined buttons with straight arrows (new `icons/arrow-left.svg`,
+  `icons/arrow-right.svg`; `readArrowStyle()` picks `arrow-block` for this style) bottom
+  right, 8px apart, aligned with the page content (`--padding-lr`). On an Image slide the
+  controls are white over a dark shade rising from the slide bottom (80% black behind the
+  controls), replacing the light band. Verified at 1896x903 (matches the design's
+  positions) and 375x740; unit tests 95/95.
+
 ## 2027-01-01: Gen Carousel image slides fit the screen height (verified on branch `feature/gen-carousel` at `dd1c9f2`)
 
 - An Image slide is never taller than the screen (`--gen-carousel-image-max-height`:

@@ -1005,7 +1005,7 @@
     "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#readArrowStyle": {
       "stage": "lazy: gen-carousel.js `decorate()`",
       "sideEffects": "none (pure)",
-      "purpose": "The previous / next icon set (ARROW_STYLES key), arrow-inline by default.",
+      "purpose": "The previous / next icon set (ARROW_STYLES key): an authored arrow-* class, else arrow-block (straight arrows, icons/arrow-left|right.svg) for 01 / 05 Counter with Arrows (design) and arrow-inline (chevrons) otherwise.",
       "returns": "string"
     },
     "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#readNavigationStyle": {
