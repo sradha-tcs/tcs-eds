@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel Complete to Scroll returns to the first slide (verified on branch `feature/gen-carousel` at `9db59d4`)
+
+- Fix: scrolling the page back up in Complete to Scroll stopped on slide 2. `stepIndex()`
+  returned `indices[mid] || current`, so index 0 (the first slide) counted as "none" and the
+  current slide stayed. Now `?? current`. New unit tests
+  (`test/blocks/tcs-containers/gen-carousel/gen-carousel-scroll.test.mjs`). Verified in the
+  preview at 1905x975 with 8 slides: slow and fast scroll, mouse wheel and the previous arrow
+  visit every slide in both directions; Allow to Scroll unchanged.
+
 ## 2027-01-01: Gen Carousel "Counter between Arrows" enlarged (verified on branch `feature/gen-carousel` at `da09b62`)
 
 - On request, Counter between Arrows is larger than the design: counter 18px

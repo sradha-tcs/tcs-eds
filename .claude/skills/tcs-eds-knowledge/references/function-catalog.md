@@ -97,7 +97,7 @@ listed separately; their parent's entry names them where it matters.
 | [scrollDrivenAllowed](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-scrolldrivenallowed) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:4` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [slideScrollTop](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-slidescrolltop) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:10` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [slidesFit](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-slidesfit) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:16` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [stepIndex](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-stepindex) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:25` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [stepIndex](#blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-stepindex) | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:32` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [isGenCarouselData](#blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-isgencarouseldata) | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:56` | yes | no | `decorateMain()` and editor section updates, via `buildGenCarouselSections()` | TCS (branch `feature/gen-carousel`) |
 | [genCarouselConfig](#blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-gencarouselconfig) | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:72` | yes | no | `decorateMain()` and editor section updates, via `buildGenCarouselSections()` | TCS (branch `feature/gen-carousel`) |
 | [componentResource](#blocks-tcs-containers-gen-carousel-gen-carousel-sections-js-componentresource) | `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js:116` | no | no | NOT VERIFIED | TCS (branch `feature/gen-carousel`) |
@@ -2179,7 +2179,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
+NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 
 ### scrollDrivenAllowed (gen-carousel-scroll.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-scrolldrivenallowed"></a>
 
@@ -2204,7 +2204,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:450`: `const on = scrollDrivenAllowed({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ### slideScrollTop (gen-carousel-scroll.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-slidescrolltop"></a>
 
@@ -2229,7 +2229,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:437`: `top: slideScrollTop({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ### slidesFit (gen-carousel-scroll.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-slidesfit"></a>
 
@@ -2254,20 +2254,20 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:469`: `if (!scrollDriven || slidesFit(slides)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ### stepIndex (gen-carousel-scroll.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-scroll-js-stepindex"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `stepIndex`, exported |
-| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:25` |
+| 2 | Source file | `blocks/tcs-containers/gen-carousel/gen-carousel-scroll.js:32` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | NOT VERIFIED |
+| 4 | Purpose | The slide to show in Complete to Scroll: the middle one of the steps crossing the middle of the screen, else the current slide. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `inView`; `current` |
-| 8 | Return value | NOT VERIFIED |
+| 7 | Input parameters | `inView`: {Set<number>} inView Indices of the steps crossing the middle of the screen; `current`: {number} current The slide shown now |
+| 8 | Return value | {number} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
 | 11 | Consumers | `blocks/tcs-containers/gen-carousel/gen-carousel.js` |
@@ -2279,7 +2279,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:427`: `const index = stepIndex(inView, current);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 |
+| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-sections.js`
 
