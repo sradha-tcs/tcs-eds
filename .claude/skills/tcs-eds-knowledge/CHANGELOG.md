@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Quote image edge no longer shows beside the card (verified on branch `feature/quote` at `0c82507`, not committed)
+
+- **`quote`**: on tablet the card's side edges line up with the image's; at display
+  scaling where that edge falls between device pixels (125%, 150%), the image's edge
+  showed as a thin grey line along the overlapped part (reported in Universal Editor; reproduced
+  locally at 125% / 150%, luminance 218 / 228 instead of 255). The card now paints 1px of its
+  own colour around it (`box-shadow: 0 0 0 1px var(--quote-bg)`; dropped in forced colours).
+  No layout change. CSS only (`quote.css`).
+
 ## 2027-01-01: Quote closing mark follows the quote text (verified on branch `feature/quote` at `aa8c124`, not committed)
 
 - **`quote`** tablet check against Figma (specimen 8525:43449 at 1024): image, card, quote

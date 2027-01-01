@@ -91,6 +91,13 @@ main > .section:not(.full-width) > .quote-wrapper {
   min-width: 0;
   padding: var(--quote-card-y) var(--quote-card-x);
   background-color: var(--quote-bg);
+
+  /*
+   * 1px of the card's own colour around it: where the card's edge lines up
+   * with the image's (tablet) and falls between device pixels (e.g. 125%
+   * display scaling), the image's edge would otherwise show as a thin line
+   */
+  box-shadow: 0 0 0 1px var(--quote-bg);
   color: var(--color-text-primary);
 }
 
