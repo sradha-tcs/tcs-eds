@@ -1016,7 +1016,7 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#buildThumbnail": {
       "stage": "Audio Clip `decorate()`",
-      "sideEffects": "moves the image instrumentation to the optimised `<img>`",
+      "sideEffects": "moves the image instrumentation to the optimised `<img>`; sets its width and height (160, the square rendition) so the space is reserved (Lighthouse unsized-images)",
       "limitations": "Same-origin images are re-created with `createOptimizedPicture` (lazy, 160px); other hosts keep the authored picture."
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#buildSeek": {

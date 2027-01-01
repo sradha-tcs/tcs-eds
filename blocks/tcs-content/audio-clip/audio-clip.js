@@ -41,7 +41,8 @@ const WAVEFORM = [
   45, 22, 24, 51, 30, 68, 49, 41, 56, 65, 62, 30, 41, 47, 59, 30, 36, 45, 24, 41,
 ];
 
-const THUMBNAIL_BREAKPOINTS = [{ width: '160' }];
+const THUMBNAIL_WIDTH = 160;
+const THUMBNAIL_BREAKPOINTS = [{ width: String(THUMBNAIL_WIDTH) }];
 // load the file's metadata (total time) when the block is this close to the viewport
 const METADATA_ROOT_MARGIN = '200px 0px';
 
@@ -95,7 +96,8 @@ function readContent(block) {
 /**
  * The small thumbnail, as an optimised lazy picture. createOptimizedPicture
  * builds same-origin renditions only: an image from another host keeps the
- * authored picture (made lazy).
+ * authored picture (made lazy). The <img> gets width and height (the square
+ * rendition size) so the browser reserves its space; CSS sets the shown size.
  */
 function buildThumbnail(picture) {
   const img = picture.querySelector('img');
@@ -109,6 +111,9 @@ function buildThumbnail(picture) {
     img.loading = 'lazy';
     wrapper.append(picture);
   }
+  const shown = wrapper.querySelector('img');
+  shown.width = THUMBNAIL_WIDTH;
+  shown.height = THUMBNAIL_WIDTH;
   return wrapper;
 }
 

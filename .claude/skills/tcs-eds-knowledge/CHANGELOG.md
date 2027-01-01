@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip Lighthouse check (verified on branch `feature/naveen` from `tcs-eds` `4ced605` + uncommitted changes)
+
+- **Thumbnail `<img>` gets `width`/`height`** (160, the square rendition; CSS sets the shown
+  size), fixing Lighthouse "unsized-images".
+- **Local Lighthouse 13** (a full test page with two Audio Clips, local dev server):
+  mobile and desktop Performance 97-100, Accessibility 100, Best Practices 100, SEO 100
+  without `is-crawlable`. That audit fails on every preview (`robots.txt` `Disallow: /`
+  on localhost and `*.aem.page`), as do unminified CSS/JS and cache audits of the dev
+  server; the forced reflow is `scripts.js` `loadEager` (`window.innerWidth`), not the block.
+
 ## 2027-01-01: Audio Clip Speed border matched to Figma (verified on branch `feature/naveen` from `tcs-eds` `df5171e` + uncommitted changes)
 
 - **Speed box dashes** are drawn with four repeating gradients, because a CSS `dashed`
