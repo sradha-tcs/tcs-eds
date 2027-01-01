@@ -11,8 +11,10 @@
 /*
  * BG Color: the container's background. Dark, Dark Green and Navy also get
  * .theme-dark, which switches the text, link and action roles (global.css).
- * Primitives: the design system has no role for these fills. A coloured
- * container is a band, as Proxy Section bands are (dark and image: proxy-section.css).
+ * Grey and Dark use the Surface/Canvas role, as the Proxy Section Style does
+ * (Dark = Blue/950 under .theme-dark). Dark Green and Navy are primitives: the
+ * design system has no role for them. A coloured container is a band, as
+ * Proxy Section bands are (dark and image: proxy-section.css).
  */
 main > .section.columns-container-section.bg-grey {
   margin-block: 0;
@@ -21,7 +23,7 @@ main > .section.columns-container-section.bg-grey {
 }
 
 main > .section.columns-container-section.bg-dark {
-  background-color: var(--color-grey-900);
+  background-color: var(--color-surface-canvas);
 }
 
 main > .section.columns-container-section.bg-dark-green {

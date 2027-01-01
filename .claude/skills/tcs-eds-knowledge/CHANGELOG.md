@@ -19,8 +19,9 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   section-metadata rows or as classes of the section-metadata element; both are read.
   Dark Green uses an inline placeholder colour until a TCS token exists.
 - **Merged with `develop`:** as in Proxy Section, the background image is tinted only when a
-  BG Color is chosen (`backgroundImageOf()` `overlay`). Columns Container Dark is Grey 900,
-  Proxy Section Dark is Blue 950 (not aligned yet).
+  BG Color is chosen (`backgroundImageOf()` `overlay`). Dark uses Surface/Canvas under
+  `.theme-dark` (Blue 950, as Proxy Section Dark; was Grey 900), so Dark and Navy look the
+  same until the design defines Navy.
 
 ## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
 
