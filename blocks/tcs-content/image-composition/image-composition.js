@@ -452,9 +452,27 @@ function applyTreatments(collage, config) {
 
 /*
  * Zig-zag animation: each photo floats up and down on its own duration and start
- * (image-composition.css, section 08); nothing to set up here. The pause / play
- * button (section 12) stops it.
+ * (image-composition.css, section 08). The pause / play button (section 12) stops it.
  */
+
+/**
+ * Pauses the zig-zag while the block is off screen: is-offscreen on the block, which
+ * image-composition.css uses to pause the float, so it does no work nobody sees. It
+ * goes on where it stopped when the block comes back. Separate from is-paused, so
+ * the visitor's pause is kept either way.
+ * @param {Element} block
+ */
+function pauseWhenOffscreen(block) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!block.isConnected) {
+      // the block was replaced (e.g. re-decorated): let the observer go
+      observer.disconnect();
+      return;
+    }
+    block.classList.toggle('is-offscreen', !entry.isIntersecting);
+  });
+  observer.observe(block);
+}
 
 /* ============================================================ 11. parallax */
 
@@ -583,8 +601,8 @@ export default function decorate(block) {
 
   block.classList.add(...blockClassesOf(config, { hasBackgroundImage, hasPhotos: photoCount > 0 }));
   const catchUp = setUpParallax(block, config, { editor, photoCount });
-  const toggle = photoCount && hasZigzag(config.imageAnimation)
-    ? buildAnimationToggle(block, catchUp)
-    : null;
+  const zigzag = photoCount > 0 && hasZigzag(config.imageAnimation);
+  const toggle = zigzag ? buildAnimationToggle(block, catchUp) : null;
+  if (zigzag) pauseWhenOffscreen(block);
   block.replaceChildren(...[backdrop, content, toggle, collage, unplaced].filter(Boolean));
 }

@@ -420,7 +420,8 @@
  * Zig-zag animation (Zig-zag animation, Zig-zag animation + parallax movement): each
  * photo floats up and down by --space-100 + --space-200 x its depth, on its own
  * duration and start (section 06), so neighbours move out of step. It moves the inner
- * wrapper, so it adds to the parallax on the outer one. The pause / play button stops it.
+ * wrapper, so it adds to the parallax on the outer one. The pause / play button stops it,
+ * and it is paused while the block is off screen (is-offscreen, set by the script).
  */
 
 /*
@@ -461,6 +462,11 @@
 
   /* Paused (the pause / play button): both stop where they are; the script stops the fallback. */
   html:not(.adobe-ue-edit) .image-composition.is-paused:is(.images-float, .images-zigzag-parallax) :is(.image-composition-float, .image-composition-parallax) {
+    animation-play-state: paused;
+  }
+
+  /* Off screen: only the zig-zag pauses; the scroll-driven parallax follows the scroll anyway. */
+  html:not(.adobe-ue-edit) .image-composition.is-offscreen:is(.images-float, .images-zigzag-parallax) .image-composition-float {
     animation-play-state: paused;
   }
 }
