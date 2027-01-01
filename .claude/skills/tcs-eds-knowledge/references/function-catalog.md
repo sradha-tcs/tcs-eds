@@ -106,11 +106,11 @@ listed separately; their parent's entry names them where it matters.
 | [renderDecorations](#blocks-tcs-content-separator-separator-js-renderdecorations) | `blocks/tcs-content/separator/separator.js:43` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [initializeAnimation](#blocks-tcs-content-separator-separator-js-initializeanimation) | `blocks/tcs-content/separator/separator.js:53` | no | no | Separator `decorate()`; the class change when it scrolls into view | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-content-separator-separator-js-decorate) | `blocks/tcs-content/separator/separator.js:71` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [hasContent](#blocks-tcs-content-table-table-js-hascontent) | `blocks/tcs-content/table/table.js:26` | no | no | Table `decorate()` | TCS (branch `feature/table`) |
-| [columnCount](#blocks-tcs-content-table-table-js-columncount) | `blocks/tcs-content/table/table.js:35` | no | no | Table `decorate()` | TCS (branch `feature/table`) |
-| [buildCell](#blocks-tcs-content-table-table-js-buildcell) | `blocks/tcs-content/table/table.js:49` | no | no | Table `decorate()` | TCS (branch `feature/table`) |
-| [watchOverflow](#blocks-tcs-content-table-table-js-watchoverflow) | `blocks/tcs-content/table/table.js:64` | no | no | Table `decorate()`; every resize of the scroll region | TCS (branch `feature/table`) |
-| [decorate](#blocks-tcs-content-table-table-js-decorate) | `blocks/tcs-content/table/table.js:77` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (branch `feature/table`) |
+| [hasContent](#blocks-tcs-content-table-table-js-hascontent) | `blocks/tcs-content/table/table.js:29` | no | no | Table `decorate()` | TCS (branch `feature/table`) |
+| [isSectionRow](#blocks-tcs-content-table-table-js-issectionrow) | `blocks/tcs-content/table/table.js:39` | no | no | Table `decorate()` (Financial) | TCS (branch `feature/table`) |
+| [buildCell](#blocks-tcs-content-table-table-js-buildcell) | `blocks/tcs-content/table/table.js:50` | no | no | Table `decorate()` | TCS (branch `feature/table`) |
+| [watchOverflow](#blocks-tcs-content-table-table-js-watchoverflow) | `blocks/tcs-content/table/table.js:65` | no | no | Table `decorate()`; every resize of the scroll region | TCS (branch `feature/table`) |
+| [decorate](#blocks-tcs-content-table-table-js-decorate) | `blocks/tcs-content/table/table.js:78` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (branch `feature/table`) |
 | [warn](#blocks-tcs-proxy-proxy-section-proxy-section-js-warn) | `blocks/tcs-proxy/proxy-section/proxy-section.js:34` | no | no | eager (section decoration) | TCS |
 | [decorateAnchor](#blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor) | `blocks/tcs-proxy/proxy-section/proxy-section.js:45` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
 | [imageSources](#blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources) | `blocks/tcs-proxy/proxy-section/proxy-section.js:77` | no | no | eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates) | TCS |
@@ -741,7 +741,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: d5d703a 2027-01-01.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -766,7 +766,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -791,7 +791,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -816,7 +816,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -841,7 +841,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -866,7 +866,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -891,7 +891,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -916,7 +916,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -941,7 +941,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -966,7 +966,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -991,7 +991,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1016,7 +1016,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1041,7 +1041,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1066,7 +1066,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1091,7 +1091,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1116,7 +1116,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1141,7 +1141,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1166,7 +1166,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1191,7 +1191,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1216,7 +1216,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1241,7 +1241,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1266,7 +1266,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1291,7 +1291,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | d5d703a 2027-01-01 |
 
 ## `scripts/delayed.js`
 
@@ -2445,45 +2445,45 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/table/table.js`
 
-Table block: builds a native <table> (caption, thead, tbody) from the authored Caption and Table Rows, inside a labelled scroll region. Last commit: not committed.
+Table block: builds a native <table> (thead, one or more tbody) from the authored Table Rows (1-9 columns), inside a labelled scroll region; Financial section rows. Last commit: d5d703a 2027-01-01 (+ uncommitted changes).
 
 ### hasContent (table.js) <a id="blocks-tcs-content-table-table-js-hascontent"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `hasContent`, module-private |
-| 2 | Source file | `blocks/tcs-content/table/table.js:26` |
+| 2 | Source file | `blocks/tcs-content/table/table.js:29` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Whether an authored cell has text or media. |
 | 5 | Ownership | TCS (branch `feature/table`) |
 | 6 | Lifecycle stage | Table `decorate()` |
-| 7 | Input parameters | `cell`: {Element} cell An authored cell |
+| 7 | Input parameters | `cell`: {Element\|undefined} cell An authored cell |
 | 8 | Return value | boolean |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | columnCount, decorate |
+| 11 | Consumers | isSectionRow |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | caption, th scope col/row, scroll region focusable only while it overflows |
 | 16 | Performance | small and synchronous; one ResizeObserver per table |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/table/table.js:37`: `const last = cells.slice(0, MAX_COLUMNS).findLastIndex(hasContent) + 1;` |
+| 18 | Usage example | `blocks/tcs-content/table/table.js:40`: `return columns > 1 && hasContent(cells[0]) && !cells.slice(1).some(hasContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
 
-### columnCount (table.js) <a id="blocks-tcs-content-table-table-js-columncount"></a>
+### isSectionRow (table.js) <a id="blocks-tcs-content-table-table-js-issectionrow"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `columnCount`, module-private |
-| 2 | Source file | `blocks/tcs-content/table/table.js:35` |
+| 1 | Function name | `isSectionRow`, module-private |
+| 2 | Source file | `blocks/tcs-content/table/table.js:39` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The number of columns: the right-most column (max 4) with content in any row, at least 1. |
+| 4 | Purpose | Whether a body row is a Financial section row: Column 1 filled, every other cell empty, more than one column. |
 | 5 | Ownership | TCS (branch `feature/table`) |
-| 6 | Lifecycle stage | Table `decorate()` |
-| 7 | Input parameters | `rows`: {Element[][]} rows The authored cells, row by row |
-| 8 | Return value | number |
+| 6 | Lifecycle stage | Table `decorate()` (Financial) |
+| 7 | Input parameters | `cells`: {Element[]} cells The row's authored cells; `columns`: {number} columns The table's column count |
+| 8 | Return value | boolean |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | `hasContent` |
 | 11 | Consumers | decorate |
@@ -2493,21 +2493,21 @@ Table block: builds a native <table> (caption, thead, tbody) from the authored C
 | 15 | Accessibility | caption, th scope col/row, scroll region focusable only while it overflows |
 | 16 | Performance | small and synchronous; one ResizeObserver per table |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/table/table.js:101`: `const columns = columnCount(cellRows);` |
+| 18 | Usage example | `blocks/tcs-content/table/table.js:106`: `if (financial && isSectionRow(cells, columns)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
 
 ### buildCell (table.js) <a id="blocks-tcs-content-table-table-js-buildcell"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildCell`, module-private |
-| 2 | Source file | `blocks/tcs-content/table/table.js:49` |
+| 2 | Source file | `blocks/tcs-content/table/table.js:50` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Builds one table cell from an authored cell, keeping its editor instrumentation. |
 | 5 | Ownership | TCS (branch `feature/table`) |
 | 6 | Lifecycle stage | Table `decorate()` |
-| 7 | Input parameters | `source`: {Element\|undefined} source The authored cell (missing when the row is short); `tag`: {'td'\|'th'} tag The cell element; `scope`: {'col'\|'row'} [scope] Header scope for th |
+| 7 | Input parameters | `source`: {Element\|undefined} source The authored cell (missing when the row is short); `tag`: {'td'\|'th'} tag The cell element; `scope`: {'col'\|'row'\|'rowgroup'} [scope] Header scope for th |
 | 8 | Return value | HTMLTableCellElement |
 | 9 | Side effects | moves the authored cell's content and editor instrumentation into the new th/td |
 | 10 | Dependencies | `moveInstrumentation (scripts/scripts.js)` |
@@ -2518,18 +2518,18 @@ Table block: builds a native <table> (caption, thead, tbody) from the authored C
 | 15 | Accessibility | caption, th scope col/row, scroll region focusable only while it overflows |
 | 16 | Performance | small and synchronous; one ResizeObserver per table |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/table/table.js:113`: `if (isHeader) tr.append(buildCell(source, 'th', 'col'));` |
+| 18 | Usage example | `blocks/tcs-content/table/table.js:101`: `for (let c = 0; c < columns; c += 1) tr.append(buildCell(cells[c], 'th', 'col'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
 
 ### watchOverflow (table.js) <a id="blocks-tcs-content-table-table-js-watchoverflow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `watchOverflow`, module-private |
-| 2 | Source file | `blocks/tcs-content/table/table.js:64` |
+| 2 | Source file | `blocks/tcs-content/table/table.js:65` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Makes the scroll region focusable (and named) only while the table overflows it, so keyboard users can scroll it without an extra tab stop on wide screens. |
+| 4 | Purpose | Makes the scroll region focusable only while the table overflows it, so keyboard users can scroll it without an extra tab stop on wide screens. |
 | 5 | Ownership | TCS (branch `feature/table`) |
 | 6 | Lifecycle stage | Table `decorate()`; every resize of the scroll region |
 | 7 | Input parameters | `region`: {HTMLElement} region The scroll container |
@@ -2545,32 +2545,32 @@ Table block: builds a native <table> (caption, thead, tbody) from the authored C
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/table/table.js:136`: `watchOverflow(region);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (table.js) <a id="blocks-tcs-content-table-table-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/table/table.js:77` |
+| 2 | Source file | `blocks/tcs-content/table/table.js:78` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Loads and decorates the block. |
 | 5 | Ownership | TCS (branch `feature/table`) |
 | 6 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()` |
 | 7 | Input parameters | `block`: {Element} block The block element |
 | 8 | Return value | nothing |
-| 9 | Side effects | replaces the rows with div.table-scroll[role=region] > table; moves editor instrumentation to caption, tr and cells |
-| 10 | Dependencies | `hasContent`, `columnCount`, `buildCell`, `watchOverflow`, `moveInstrumentation (scripts/scripts.js)` |
+| 9 | Side effects | replaces the rows with div.table-scroll[role=region] > table (thead, tbody per Financial section); moves editor instrumentation to tr and cells |
+| 10 | Dependencies | `isSectionRow`, `buildCell`, `watchOverflow`, `moveInstrumentation (scripts/scripts.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
+| 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | caption, th scope col/row, scroll region focusable only while it overflows |
 | 16 | Performance | small and synchronous; one ResizeObserver per table |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Table and add Table Rows |
 | 19 | Known limitations | Second call is a no-op (verified). |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d5d703a 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 

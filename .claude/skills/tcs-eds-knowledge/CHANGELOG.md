@@ -2,6 +2,20 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Table per the block description sheet (verified on branch `feature/table` at `d5d703a`)
+
+- **Model** (sheet S.No. 18): Content tab Options (Border: striped, bordered; Header:
+  no-header, row-header; Style: financial) and Columns (field `filter`: `table`,
+  `table-2-columns` ... `table-9-columns`), the standard Additional properties; row items
+  `table-row`, `table-col-2` ... `table-col-9` with rich text `column1text` ...
+  `column9text` (replacing Column 1-4 of the first version); Caption removed (not in the
+  sheet). Governance: one container per Columns filter; Table also allowed in the Columns
+  Container. `.eslintrc.js` `xwalk/max-cells`: `table-col-5` to `table-col-9` allowed
+  exactly 5-9 (the sheet's columns).
+- **table.js:** columns = the widest row; `row-header` (and `row-headers`); Financial
+  section rows (`th scope=rowgroup`, colspan, own tbody). **table.css:** Financial grid,
+  centred figures, section rows.
+
 ## 2027-01-01: Table block (verified on branch `feature/table` from `tcs-eds` `develop` `219eb7b`)
 
 - **New component** `table` (TCS Content, container block) with item `table-row` (Column 1-4,

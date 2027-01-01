@@ -69,14 +69,71 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "table"
       ]
     },
     "table": {
-      "description": "Table block (blocks/tcs-content/table): its Table Rows. Filter defined in _table.json.",
+      "description": "Table block (blocks/tcs-content/table) with Columns = 1: its 1-column rows. Filter defined in _table.json.",
       "definition": "table",
       "components": [
         "table-row"
+      ]
+    },
+    "table-2-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 2: its 2-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-2"
+      ]
+    },
+    "table-3-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 3: its 3-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-3"
+      ]
+    },
+    "table-4-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 4: its 4-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-4"
+      ]
+    },
+    "table-5-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 5: its 5-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-5"
+      ]
+    },
+    "table-6-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 6: its 6-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-6"
+      ]
+    },
+    "table-7-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 7: its 7-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-7"
+      ]
+    },
+    "table-8-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 8: its 8-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-8"
+      ]
+    },
+    "table-9-columns": {
+      "description": "Table block (blocks/tcs-content/table) with Columns = 9: its 9-column rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-col-9"
       ]
     }
   },

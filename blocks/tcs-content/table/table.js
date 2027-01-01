@@ -1,26 +1,29 @@
 /*
- * Table: turns the authored rows into a native <table> (_table.json).
+ * Table: turns the authored rows into a native <table> (_table.json, block description
+ * sheet S.No. 18).
  *
- * Authored structure (one div row per authored item, one cell per field):
- *   [Caption]                                 block field, one cell (optional)
- *   [Column 1][Column 2][Column 3][Column 4]  one row per Table Row (rich text)
+ * Authored structure: one div row per Table Row item, one cell per column. The Columns
+ * setting (the block's filter) picks the row type authors add: Table Row (1 column) or
+ * Table Row (2-9 columns), fields column1text ... column9text. The table is as wide as
+ * its widest row; shorter rows are padded with empty cells.
  *
- * The table has as many columns as the right-most column that has content in any
- * row, so authors leave Column 3 and 4 empty for a 2-column table. The first row is
- * the header row (th scope="col") unless "No header row" is chosen; "First column as
- * row headers" makes the first cell of each body row a th scope="row".
+ * Options (block classes):
+ *   striped, bordered       every second body row tinted / a border on every cell
+ *   no-header               the first row is data (default: th scope="col" header row)
+ *   row-header              the first cell of each body row is a th scope="row"
+ *   financial               full grid, figures centred; a body row with only Column 1
+ *                           filled is a section row: th scope="rowgroup" across the
+ *                           table that starts its own tbody
  * Narrow screens scroll the table sideways inside a labelled region that becomes
  * keyboard-focusable only while it scrolls (WCAG 1.4.10, 2.1.1).
  */
 import { moveInstrumentation } from '../../../scripts/scripts.js';
 
-const MAX_COLUMNS = 4;
-const FALLBACK_LABEL = 'Table';
-let tableCount = 0;
+const LABEL = 'Table';
 
 /**
  * Whether a cell has anything to show.
- * @param {Element} cell An authored cell
+ * @param {Element|undefined} cell An authored cell
  * @returns {boolean}
  */
 function hasContent(cell) {
@@ -28,22 +31,20 @@ function hasContent(cell) {
 }
 
 /**
- * Number of columns: the right-most column with content in any row (at least 1).
- * @param {Element[][]} rows The authored cells, row by row
- * @returns {number}
+ * Whether a Financial body row is a section row: Column 1 filled, every other cell empty.
+ * @param {Element[]} cells The row's authored cells
+ * @param {number} columns The table's column count
+ * @returns {boolean}
  */
-function columnCount(rows) {
-  return rows.reduce((count, cells) => {
-    const last = cells.slice(0, MAX_COLUMNS).findLastIndex(hasContent) + 1;
-    return Math.max(count, last);
-  }, 1);
+function isSectionRow(cells, columns) {
+  return columns > 1 && hasContent(cells[0]) && !cells.slice(1).some(hasContent);
 }
 
 /**
  * Builds one table cell from an authored cell, keeping its editor instrumentation.
  * @param {Element|undefined} source The authored cell (missing when the row is short)
  * @param {'td'|'th'} tag The cell element
- * @param {'col'|'row'} [scope] Header scope for th
+ * @param {'col'|'row'|'rowgroup'} [scope] Header scope for th
  * @returns {HTMLTableCellElement}
  */
 function buildCell(source, tag, scope) {
@@ -57,8 +58,8 @@ function buildCell(source, tag, scope) {
 }
 
 /**
- * Makes the scroll region focusable (and named) only while the table overflows it,
- * so keyboard users can scroll it without an extra tab stop on wide screens.
+ * Makes the scroll region focusable only while the table overflows it, so keyboard
+ * users can scroll it without an extra tab stop on wide screens.
  * @param {HTMLElement} region The scroll container
  */
 function watchOverflow(region) {
@@ -77,59 +78,58 @@ function watchOverflow(region) {
 export default function decorate(block) {
   if (block.querySelector(':scope > .table-scroll')) return;
 
+  const { classList } = block;
   const rows = [...block.children];
-  // the Caption field is a row with one cell; Table Rows have one cell per column
-  const captionRow = rows[0]?.children.length === 1 ? rows.shift() : null;
-  const captionCell = captionRow?.firstElementChild;
+  const cellRows = rows.map((row) => [...row.children]);
+  const columns = Math.max(1, ...cellRows.map((cells) => cells.length));
+  const withHeader = !classList.contains('no-header') && rows.length > 1;
+  // row-headers: the option value of the first version of this block
+  const rowHeaders = classList.contains('row-header') || classList.contains('row-headers');
+  const financial = classList.contains('financial');
 
   const table = document.createElement('table');
-  if (captionCell && hasContent(captionCell)) {
-    const caption = document.createElement('caption');
-    moveInstrumentation(captionCell, caption);
-    const [only] = captionCell.children;
-    // a text field may arrive wrapped in a paragraph: keep its instrumentation, not the <p>
-    if (captionCell.children.length === 1 && only.tagName === 'P') {
-      moveInstrumentation(only, caption);
-      caption.append(...only.childNodes);
-    } else {
-      caption.append(...captionCell.childNodes);
-    }
-    table.append(caption);
-  }
-
-  const cellRows = rows.map((row) => [...row.children]);
-  const columns = columnCount(cellRows);
-  const withHeader = !block.classList.contains('no-header') && rows.length > 1;
-  const rowHeaders = block.classList.contains('row-headers');
-
   const thead = document.createElement('thead');
-  const tbody = document.createElement('tbody');
+  let tbody = document.createElement('tbody');
+  const bodies = [tbody];
+
   rows.forEach((row, r) => {
+    const cells = cellRows[r];
     const tr = document.createElement('tr');
     moveInstrumentation(row, tr);
-    const isHeader = withHeader && r === 0;
-    for (let c = 0; c < columns; c += 1) {
-      const source = cellRows[r][c];
-      if (isHeader) tr.append(buildCell(source, 'th', 'col'));
-      else if (rowHeaders && c === 0) tr.append(buildCell(source, 'th', 'row'));
-      else tr.append(buildCell(source, 'td'));
+
+    if (withHeader && r === 0) {
+      for (let c = 0; c < columns; c += 1) tr.append(buildCell(cells[c], 'th', 'col'));
+      thead.append(tr);
+      return;
     }
-    (isHeader ? thead : tbody).append(tr);
+
+    if (financial && isSectionRow(cells, columns)) {
+      const heading = buildCell(cells[0], 'th', 'rowgroup');
+      heading.colSpan = columns;
+      tr.classList.add('table-section-row');
+      tr.append(heading);
+      if (tbody.rows.length) {
+        tbody = document.createElement('tbody');
+        bodies.push(tbody);
+      }
+      tbody.append(tr);
+      return;
+    }
+
+    for (let c = 0; c < columns; c += 1) {
+      const header = rowHeaders && c === 0;
+      tr.append(buildCell(cells[c], header ? 'th' : 'td', header ? 'row' : undefined));
+    }
+    tbody.append(tr);
   });
+
   if (thead.rows.length) table.append(thead);
-  table.append(tbody);
+  table.append(...bodies.filter((body) => body.rows.length || bodies.length === 1));
 
   const region = document.createElement('div');
   region.className = 'table-scroll';
   region.setAttribute('role', 'region');
-  const captionText = table.caption?.textContent.trim();
-  if (captionText) {
-    tableCount += 1;
-    table.caption.id = `table-caption-${tableCount}`;
-    region.setAttribute('aria-labelledby', table.caption.id);
-  } else {
-    region.setAttribute('aria-label', FALLBACK_LABEL);
-  }
+  region.setAttribute('aria-label', LABEL);
   region.append(table);
 
   block.replaceChildren(region);

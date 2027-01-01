@@ -11,7 +11,7 @@ sections 1 and 2 re-checked 2027-01-01 on branch `feature/table` (from `develop`
 |---|---|---|---|
 | TCS Proxy | `blocks/tcs-proxy` | proxy-text, proxy-title, proxy-image, proxy-button, proxy-section (+ proxy-page, page model, not insertable) | one explicit reference per proxy `*.model.json#/definitions` |
 | TCS Containers | `blocks/tcs-containers` | fragment, columns-container (section type), column-break, embed | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
-| TCS Content | `blocks/tcs-content` | modal, separator, table (+ its item table-row) | glob `../blocks/tcs-content/**/_*.json#/definitions` |
+| TCS Content | `blocks/tcs-content` | modal, separator, table (+ its row items table-row, table-col-2 ... table-col-9) | glob `../blocks/tcs-content/**/_*.json#/definitions` |
 | TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
 
 The folder name decides the add-menu group only through those registration globs. Loading
@@ -25,8 +25,9 @@ invisible, unloaded or not insertable.
 |---|---|---|
 | `main` (page root, `data-aue-filter="main"`) | `proxy-section`, `columns-container` | `models/_component-filters.json` |
 | `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `table` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
-| `columns-container` | `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` | `filters` in `blocks/tcs-containers/columns-container/_columns-container.json` |
-| `table` | `table-row` | `filters` in `blocks/tcs-content/table/_table.json` |
+| `columns-container` | `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `table` | `filters` in `blocks/tcs-containers/columns-container/_columns-container.json` |
+| `table` (Columns = 1) | `table-row` | `filters` in `blocks/tcs-content/table/_table.json` |
+| `table-2-columns` ... `table-9-columns` (Columns = 2-9) | `table-col-2` ... `table-col-9` (one each) | `filters` in `blocks/tcs-content/table/_table.json` |
 
 `sectionContainers: ["main"]` means sections can be added only to `main`.
 `pageLevelModels: ["page-metadata"]` means the page model is never an insertable component.

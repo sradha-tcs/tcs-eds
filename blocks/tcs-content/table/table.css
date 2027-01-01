@@ -4,7 +4,7 @@
  * wider screens give the cells more room. Colours are the TCS colour roles, so the
  * table follows Light and Dark sections.
  * Options: striped (every second body row tinted), bordered (a border on every cell),
- * no-header and row-headers (th cells, styled like the header row).
+ * no-header and row-header (th cells), financial (grid, centred figures, section rows).
  */
 .table .table-scroll {
   overflow-x: auto;
@@ -22,15 +22,6 @@
   font-size: var(--font-size-body-2);
   line-height: var(--line-height-body-2);
   color: var(--color-text-primary);
-}
-
-.table caption {
-  margin-block-end: var(--space-400);
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-heading-6);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-heading-6);
-  text-align: start;
 }
 
 .table th,
@@ -69,6 +60,22 @@
 .table.bordered th,
 .table.bordered td {
   border: var(--border-width-100) solid var(--color-border-strong);
+}
+
+/* Financial: a full grid, figures centred (the first column stays the label column) */
+.table.financial th,
+.table.financial td {
+  border: var(--border-width-100) solid var(--color-border-strong);
+}
+
+.table.financial :is(td, thead th):not(:first-child) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.table.financial .table-section-row th {
+  background-color: var(--color-surface-canvas);
+  text-align: start;
 }
 
 @media (width >= 37.5rem) {
