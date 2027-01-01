@@ -1,14 +1,8 @@
 /*
  * Proxy Text (Figma Text Section 7813:13981). The text keeps the site's
  * typography (styles/global.css); the Style tab adds Maximum width, Text
- * Style, Text Colour, Alignment and the word animation for the whole text;
- * style links (written by the on-page toolbar) set the colour, text style and
- * alignment of selected text. Figma's Text Section is Display 3.
- *
- * Style links: on the page proxy-text.js turns them into the classes
- * proxy-text-style-*, proxy-text-color-* and proxy-text-align-*. In the editor
- * the content is what Universal Editor saves, so nothing is added to it: the
- * links are styled by their address (codes after "#", "tcs-style=" or "+").
+ * Style, Text Colour, Alignment and the word animation; colour links colour
+ * single words. Figma's Text Section is Display 3.
  */
 
 /* Maximum width: Right Space from 600px; full width on smaller screens */
@@ -18,19 +12,8 @@
   }
 }
 
-/*
- * Style-only links read as text in the editor (anchors stay links); :where
- * keeps this below the colours further down
- */
-.proxy-text .proxy-text-content a:where([href^="#"]:not([href^="#anchor-" i]), [href$="#black" i], [href$="#grey-600" i], [href$="#white" i], [href$="#grey-200" i]) {
-  color: inherit;
-  text-decoration-line: none;
-}
-
 /* Text Style: paragraphs and lists; headings keep their own styles */
-.proxy-text.text-display-1 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-display-1,
-.proxy-text .proxy-text-content a:is([href^="#display-1" i], [href*="tcs-style=display-1" i], [href*="+display-1" i]) {
+.proxy-text.text-display-1 :is(p, li) {
   font-family: var(--font-family-heading);
   font-size: var(--font-size-display-1);
   font-weight: var(--font-weight-display-1);
@@ -38,9 +21,7 @@
   letter-spacing: var(--letter-spacing-display-1);
 }
 
-.proxy-text.text-display-2 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-display-2,
-.proxy-text .proxy-text-content a:is([href^="#display-2" i], [href*="tcs-style=display-2" i], [href*="+display-2" i]) {
+.proxy-text.text-display-2 :is(p, li) {
   font-family: var(--font-family-heading);
   font-size: var(--font-size-display-2);
   font-weight: var(--font-weight-display-2);
@@ -48,9 +29,7 @@
   letter-spacing: var(--letter-spacing-display-2);
 }
 
-.proxy-text.text-display-3 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-display-3,
-.proxy-text .proxy-text-content a:is([href^="#display-3" i], [href*="tcs-style=display-3" i], [href*="+display-3" i]) {
+.proxy-text.text-display-3 :is(p, li) {
   font-family: var(--font-family-heading);
   font-size: var(--font-size-display-3);
   font-weight: var(--font-weight-display-3);
@@ -58,9 +37,7 @@
   letter-spacing: var(--letter-spacing-display-3);
 }
 
-.proxy-text.text-body-1 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-body-1,
-.proxy-text .proxy-text-content a:is([href^="#body-1" i], [href*="tcs-style=body-1" i], [href*="+body-1" i]) {
+.proxy-text.text-body-1 :is(p, li) {
   font-family: var(--font-family-body);
   font-size: var(--font-size-body-1);
   font-weight: var(--font-weight-body-1);
@@ -68,9 +45,7 @@
   letter-spacing: var(--letter-spacing-body-1);
 }
 
-.proxy-text.text-body-2 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-body-2,
-.proxy-text .proxy-text-content a:is([href^="#body-2" i], [href*="tcs-style=body-2" i], [href*="+body-2" i]) {
+.proxy-text.text-body-2 :is(p, li) {
   font-family: var(--font-family-body);
   font-size: var(--font-size-body-2);
   font-weight: var(--font-weight-body-2);
@@ -78,9 +53,7 @@
   letter-spacing: var(--letter-spacing-body-2);
 }
 
-.proxy-text.text-body-3 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-body-3,
-.proxy-text .proxy-text-content a:is([href^="#body-3" i], [href*="tcs-style=body-3" i], [href*="+body-3" i]) {
+.proxy-text.text-body-3 :is(p, li) {
   font-family: var(--font-family-body);
   font-size: var(--font-size-body-3);
   font-weight: var(--font-weight-body-3);
@@ -88,9 +61,7 @@
   letter-spacing: var(--letter-spacing-body-3);
 }
 
-.proxy-text.text-label-1 :is(p, li),
-.proxy-text .proxy-text-content .proxy-text-style-label-1,
-.proxy-text .proxy-text-content a:is([href^="#label-1" i], [href*="tcs-style=label-1" i], [href*="+label-1" i]) {
+.proxy-text.text-label-1 :is(p, li) {
   font-family: var(--font-family-body);
   font-size: var(--font-size-label-1);
   font-weight: var(--font-weight-label-1);
@@ -104,22 +75,6 @@
 }
 
 .proxy-text.text-align-right {
-  text-align: end;
-}
-
-/* Style-link alignment: the paragraph the link is in, over the Style tab */
-.proxy-text .proxy-text-content .proxy-text-align-left,
-.proxy-text .proxy-text-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote):has(a:is([href^="#left" i], [href*="tcs-style=left" i], [href*="+left" i])) {
-  text-align: start;
-}
-
-.proxy-text .proxy-text-content .proxy-text-align-center,
-.proxy-text .proxy-text-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote):has(a:is([href^="#center" i], [href*="tcs-style=center" i], [href*="+center" i])) {
-  text-align: center;
-}
-
-.proxy-text .proxy-text-content .proxy-text-align-right,
-.proxy-text .proxy-text-content :is(p, h1, h2, h3, h4, h5, h6, li, blockquote):has(a:is([href^="#right" i], [href*="tcs-style=right" i], [href*="+right" i])) {
   text-align: end;
 }
 
@@ -145,149 +100,38 @@
 }
 
 /*
- * Style-link colours. Spans saved by the earlier toolbar colour menu keep the
- * same classes; colour links written as this page's URL (…#grey-600) too.
+ * Coloured words. On the page, colour links become span.proxy-text-color-*
+ * (proxy-text.js); spans saved by the earlier toolbar colour menu keep the
+ * same classes. In the editor, colour links stay links, coloured by their
+ * href (no class is added, so none is saved), without the link underline.
  */
+.proxy-text a.proxy-text-color:any-link,
+.proxy-text a:is([href$="#black" i], [href$="#grey-600" i], [href$="#white" i], [href$="#grey-200" i]) {
+  text-decoration-line: none;
+}
 
-.proxy-text .proxy-text-content .proxy-text-color-black,
-.proxy-text .proxy-text-content a:is([href^="#black" i], [href*="tcs-style=black" i], [href*="+black" i]),
-.proxy-text .proxy-text-content a[href$="#black" i] {
+.proxy-text .proxy-text-color-black,
+.proxy-text a.proxy-text-color-black:any-link,
+.proxy-text a[href$="#black" i] {
   color: var(--color-black);
 }
 
-.proxy-text .proxy-text-content .proxy-text-color-grey-600,
-.proxy-text .proxy-text-content a:is([href^="#grey-600" i], [href*="tcs-style=grey-600" i], [href*="+grey-600" i]),
-.proxy-text .proxy-text-content a[href$="#grey-600" i] {
+.proxy-text .proxy-text-color-grey-600,
+.proxy-text a.proxy-text-color-grey-600:any-link,
+.proxy-text a[href$="#grey-600" i] {
   color: var(--color-grey-600);
 }
 
-.proxy-text .proxy-text-content .proxy-text-color-white,
-.proxy-text .proxy-text-content a:is([href^="#white" i], [href*="tcs-style=white" i], [href*="+white" i]),
-.proxy-text .proxy-text-content a[href$="#white" i] {
+.proxy-text .proxy-text-color-white,
+.proxy-text a.proxy-text-color-white:any-link,
+.proxy-text a[href$="#white" i] {
   color: var(--color-white);
 }
 
-.proxy-text .proxy-text-content .proxy-text-color-grey-200,
-.proxy-text .proxy-text-content a:is([href^="#grey-200" i], [href*="tcs-style=grey-200" i], [href*="+grey-200" i]),
-.proxy-text .proxy-text-content a[href$="#grey-200" i] {
+.proxy-text .proxy-text-color-grey-200,
+.proxy-text a.proxy-text-color-grey-200:any-link,
+.proxy-text a[href$="#grey-200" i] {
   color: var(--color-grey-200);
-}
-
-/*
- * On-page toolbar for selected text (proxy-text-editor.js, editor only). It
- * is appended to <body>, outside the block, so its selectors start with the
- * block's prefix instead of .proxy-text.
- */
-.proxy-text-toolbar {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: var(--z-index-toast);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-200);
-  align-items: center;
-  max-inline-size: min(30rem, calc(100vw - var(--space-300)));
-  padding: var(--space-200);
-  border: var(--border-width-100) solid var(--color-grey-200);
-  border-radius: var(--radius-m);
-  background-color: var(--color-white);
-  box-shadow: var(--shadow-m);
-}
-
-.proxy-text-toolbar[hidden] {
-  display: none;
-}
-
-.proxy-text-toolbar-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-100);
-  align-items: center;
-}
-
-.proxy-text-toolbar-group + .proxy-text-toolbar-group {
-  padding-inline-start: var(--space-200);
-  border-inline-start: var(--border-width-100) solid var(--color-grey-200);
-}
-
-.proxy-text-toolbar-swatch,
-.proxy-text-toolbar-button {
-  margin: 0;
-  cursor: pointer;
-}
-
-.proxy-text-toolbar-swatch {
-  inline-size: var(--space-600);
-  block-size: var(--space-600);
-  padding: 0;
-  border: var(--border-width-100) solid var(--color-grey-400);
-  border-radius: var(--radius-full);
-  forced-color-adjust: none;
-}
-
-.proxy-text-toolbar-button {
-  min-inline-size: var(--space-600);
-  min-block-size: var(--space-600);
-  padding-inline: var(--space-100);
-  border: var(--border-width-100) solid var(--color-grey-400);
-  border-radius: var(--radius-s);
-  background-color: var(--color-white);
-  color: var(--color-black);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-label-1);
-}
-
-.proxy-text-toolbar :is(.proxy-text-toolbar-swatch, .proxy-text-toolbar-button)[aria-pressed="true"] {
-  border-width: var(--border-width-200);
-  border-color: var(--color-black);
-}
-
-.proxy-text-toolbar-button[aria-pressed="true"] {
-  background-color: var(--color-grey-100);
-}
-
-.proxy-text-toolbar :is(.proxy-text-toolbar-swatch, .proxy-text-toolbar-button):focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--border-width-200);
-}
-
-.proxy-text-toolbar-swatch-black {
-  background-color: var(--color-black);
-}
-
-.proxy-text-toolbar-swatch-grey-600 {
-  background-color: var(--color-grey-600);
-}
-
-.proxy-text-toolbar-swatch-white {
-  background-color: var(--color-white);
-}
-
-.proxy-text-toolbar-swatch-grey-200 {
-  background-color: var(--color-grey-200);
-}
-
-/* Remove colour: a white swatch with a diagonal line */
-.proxy-text-toolbar-swatch-remove {
-  background: linear-gradient(
-    to top right,
-    var(--color-white) calc(50% - 0.0625rem),
-    var(--color-black) calc(50% - 0.0625rem) calc(50% + 0.0625rem),
-    var(--color-white) calc(50% + 0.0625rem)
-  );
-}
-
-.proxy-text-toolbar-status {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--color-grey-700);
-  font-size: var(--font-size-body-3);
-}
-
-.proxy-text-toolbar-status:empty {
-  display: none;
 }
 
 /* Enable Text Animation: words fade in one after another (proxy-text.js) */

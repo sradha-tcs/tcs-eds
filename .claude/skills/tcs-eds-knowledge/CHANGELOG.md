@@ -2,13 +2,6 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
-## 2027-01-01: Proxy Text on-page toolbar for selected text (working tree on `feature/5-blocks`, after `3fb4f72`)
-
-- Publishing removes classes and inline styles from rich text (checked with the Edge Delivery conversion), so the rich-text toolbar's text colour and alignment (added in the entry below) showed in the editor only: they are removed from the `proxy-text` filter again. Links survive, so selected text is styled through links written by a new on-page toolbar (`proxy-text-editor.js`, editor only): Colour, Text style and Paragraph alignment, with aria-pressed current values, Alt+Shift+1-4/0 colours, Alt+F10 / Escape.
-- Saved as style links (`styleOfLink`, `hrefWithCodes`, `parseCodes`, `formatCodes`, `mergeCodes` in `proxy-text-config.js`): text without a link gets `#display-3+grey-600`; a real link keeps its address and gets `?tcs-style=…`, so text can be a link and styled; alignment goes on a link of the paragraph (or the whole paragraph linked to `#center`). Earlier colour links keep working.
-- On the page `proxy-text.js` (`styleLinks`) turns them into `proxy-text-style-*`, `proxy-text-color-*`, `proxy-text-align-*` (over the Style tab); in the editor it leaves the content alone and `proxy-text.css` styles the links by their address.
-- On-page editing is back (`moveInstrumentation`, filter on the cell; reverses `c87d656`): Universal Editor shows a Text item under Proxy Text again. Not verified in Universal Editor (no author access): saving the toolbar's changes and its position next to the editor's toolbar.
-
 ## 2027-01-01: Proxy Text RTE controls (branch `feature/5-blocks`, uncommitted)
 
 - Added Universal Editor RTE text-colour and left/center/right paragraph-alignment controls
