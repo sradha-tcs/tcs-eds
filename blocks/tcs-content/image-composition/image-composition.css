@@ -28,8 +28,8 @@
  * --image-composition-unit: one Figma px of the frame. Both use cqi, so they resolve
  *   against the block (the size container) where the children use them.
  * --image-composition-photo-clearance: clear space above and below the text. The
- *   nearest photo edge in the centre column is 310 Figma px from the bottom (slot 9)
- *   and 260 from the top (slot 5); the larger is used on both sides, so the text
+ *   nearest photo edge in the centre column is 310 Figma px from the bottom (photo 5)
+ *   and 260 from the top (photo 1); the larger is used on both sides, so the text
  *   stays centred as in Figma.
  * --image-composition-texture-opacity: 6% per the requirements sheet (the Figma
  *   texture fill is 3%).
@@ -187,8 +187,8 @@
 }
 
 /*
- * Title: the global h1 to h5 styles of its Title type (heading tokens, Semibold 600).
- * Title weight overrides only the weight.
+ * Title: the global h1 to h5 styles of its Title type (heading tokens, Semibold 600,
+ * the Default weight). Regular overrides only the weight.
  */
 .image-composition .image-composition-title {
   text-wrap: balance;
@@ -198,13 +198,9 @@
   font-weight: var(--font-weight-regular);
 }
 
-.image-composition .image-composition-title.title-semibold {
-  font-weight: var(--font-weight-semibold);
-}
-
 /*
- * Description: Body 2 (16px) in Text/Secondary; Medium (title-16) is the same size,
- * Body Large (title-18) is Body 1 (18px). Over a background image it takes
+ * Description: Body 2 (16px) in Text/Secondary, the Default (Medium) size; Body
+ * Large (title-18) is Body 1 (18px). Over a background image it takes
  * Text/Primary, which keeps 4.5:1 on the overlay over any image (WCAG 1.4.3).
  */
 .image-composition .image-composition-description {
@@ -318,88 +314,22 @@
 
 .image-composition .image-composition-item[data-slot='1'],
 .image-composition .image-composition-item[data-slot='2'],
-.image-composition .image-composition-item[data-slot='5'],
-.image-composition .image-composition-item[data-slot='7'] {
+.image-composition .image-composition-item[data-slot='3'],
+.image-composition .image-composition-item[data-slot='9'] {
   inset-block-start: var(--image-composition-item-top, calc(var(--image-composition-unit) * var(--image-composition-slot-top)));
 }
 
-.image-composition .image-composition-item[data-slot='3'],
 .image-composition .image-composition-item[data-slot='4'],
+.image-composition .image-composition-item[data-slot='5'],
 .image-composition .image-composition-item[data-slot='6'],
-.image-composition .image-composition-item[data-slot='8'],
-.image-composition .image-composition-item[data-slot='9'] {
+.image-composition .image-composition-item[data-slot='7'],
+.image-composition .image-composition-item[data-slot='8'] {
   inset-block: var(--image-composition-item-top, auto)
     var(--image-composition-item-end, calc(var(--image-composition-unit) * var(--image-composition-slot-bottom)));
 }
 
-/* Figma: Photo 01, 438 x 527 at 751, -320 */
+/* Photo 1, top left. Figma: Photo 05, 354 x 406 at 317, -146, 40% */
 .image-composition .image-composition-item[data-slot='1'] {
-  --image-composition-slot-x: 751;
-  --image-composition-depth: 0.75;
-  --image-composition-float-duration: 9s;
-  --image-composition-float-delay: 0s;
-  --image-composition-slot-width: 438;
-  --image-composition-slot-ratio: 438 / 527;
-  --image-composition-slot-top: -320;
-  --image-composition-zigzag-left: 35%;
-  --image-composition-zigzag-top: -1%;
-  --image-composition-zigzag-width: 24%;
-  --image-composition-zigzag-height: 17%;
-  --image-composition-zigzag-layer: 8;
-}
-
-/* Figma: Photo 02, 438 x 527 at 1334, -57, 70% */
-.image-composition .image-composition-item[data-slot='2'] {
-  --image-composition-slot-x: 1334;
-  --image-composition-depth: 0.2;
-  --image-composition-float-duration: 10.7s;
-  --image-composition-float-delay: -2.3s;
-  --image-composition-slot-width: 438;
-  --image-composition-slot-ratio: 438 / 527;
-  --image-composition-slot-top: -57;
-  --image-composition-slot-opacity: 0.7;
-  --image-composition-zigzag-left: 66%;
-  --image-composition-zigzag-top: 3%;
-  --image-composition-zigzag-width: 32%;
-  --image-composition-zigzag-height: 14%;
-  --image-composition-zigzag-layer: 2;
-}
-
-/* Figma: Photo 03, 454 x 235 at -232, 624, 60% */
-.image-composition .image-composition-item[data-slot='3'] {
-  --image-composition-slot-x: -232;
-  --image-composition-depth: 0.9;
-  --image-composition-float-duration: 12.4s;
-  --image-composition-float-delay: -4.6s;
-  --image-composition-slot-width: 454;
-  --image-composition-slot-ratio: 454 / 235;
-  --image-composition-slot-bottom: 165;
-  --image-composition-slot-opacity: 0.6;
-  --image-composition-zigzag-left: -4%;
-  --image-composition-zigzag-top: 80%;
-  --image-composition-zigzag-width: 34%;
-  --image-composition-zigzag-height: 18%;
-  --image-composition-zigzag-layer: 9;
-}
-
-/* Figma: Photo 04, 397 x 553 at 272, 748 */
-.image-composition .image-composition-item[data-slot='4'] {
-  --image-composition-slot-x: 272;
-  --image-composition-depth: 0.5;
-  --image-composition-float-duration: 9.1s;
-  --image-composition-float-delay: -6.9s;
-  --image-composition-slot-width: 397;
-  --image-composition-slot-ratio: 397 / 553;
-  --image-composition-slot-bottom: -277;
-  --image-composition-zigzag-left: 28%;
-  --image-composition-zigzag-top: 84%;
-  --image-composition-zigzag-width: 32%;
-  --image-composition-zigzag-height: 15%;
-  --image-composition-zigzag-layer: 5;
-}
-
-/* Figma: Photo 05, 354 x 406 at 317, -146, 40% */
-.image-composition .image-composition-item[data-slot='5'] {
   --image-composition-slot-x: 317;
   --image-composition-depth: 0.1;
   --image-composition-float-duration: 10.8s;
@@ -415,8 +345,41 @@
   --image-composition-zigzag-layer: 1;
 }
 
-/* Figma: Photo 06, 504 x 347 at 1268, 512, 50% */
-.image-composition .image-composition-item[data-slot='6'] {
+/* Photo 2, top centre. Figma: Photo 01, 438 x 527 at 751, -320 */
+.image-composition .image-composition-item[data-slot='2'] {
+  --image-composition-slot-x: 751;
+  --image-composition-depth: 0.75;
+  --image-composition-float-duration: 9s;
+  --image-composition-float-delay: 0s;
+  --image-composition-slot-width: 438;
+  --image-composition-slot-ratio: 438 / 527;
+  --image-composition-slot-top: -320;
+  --image-composition-zigzag-left: 35%;
+  --image-composition-zigzag-top: -1%;
+  --image-composition-zigzag-width: 24%;
+  --image-composition-zigzag-height: 17%;
+  --image-composition-zigzag-layer: 8;
+}
+
+/* Photo 3, top right. Figma: Photo 02, 438 x 527 at 1334, -57, 70% */
+.image-composition .image-composition-item[data-slot='3'] {
+  --image-composition-slot-x: 1334;
+  --image-composition-depth: 0.2;
+  --image-composition-float-duration: 10.7s;
+  --image-composition-float-delay: -2.3s;
+  --image-composition-slot-width: 438;
+  --image-composition-slot-ratio: 438 / 527;
+  --image-composition-slot-top: -57;
+  --image-composition-slot-opacity: 0.7;
+  --image-composition-zigzag-left: 66%;
+  --image-composition-zigzag-top: 3%;
+  --image-composition-zigzag-width: 32%;
+  --image-composition-zigzag-height: 14%;
+  --image-composition-zigzag-layer: 2;
+}
+
+/* Photo 4, right. Figma: Photo 06, 504 x 347 at 1268, 512, 50% */
+.image-composition .image-composition-item[data-slot='4'] {
   --image-composition-slot-x: 1268;
   --image-composition-depth: 0.35;
   --image-composition-float-duration: 12.5s;
@@ -432,24 +395,24 @@
   --image-composition-zigzag-layer: 4;
 }
 
-/* Figma: Photo 07, 428 x 367 at -171, 145 */
-.image-composition .image-composition-item[data-slot='7'] {
-  --image-composition-slot-x: -171;
-  --image-composition-depth: 0.6;
-  --image-composition-float-duration: 9.2s;
-  --image-composition-float-delay: -6.8s;
-  --image-composition-slot-width: 428;
-  --image-composition-slot-ratio: 428 / 367;
-  --image-composition-slot-top: 145;
-  --image-composition-zigzag-left: -14%;
-  --image-composition-zigzag-top: 36%;
+/* Photo 5, lower right. Figma: Photo 09, 197.8 x 116.8 at 1008.2, 713.9 */
+.image-composition .image-composition-item[data-slot='5'] {
+  --image-composition-slot-x: 1008.2;
+  --image-composition-depth: 0.85;
+  --image-composition-float-duration: 12.6s;
+  --image-composition-float-delay: 0s;
+  --image-composition-slot-width: 197.8;
+  --image-composition-slot-ratio: 197.8 / 116.8;
+  --image-composition-slot-bottom: 193.3;
+  --image-composition-zigzag-left: 92%;
+  --image-composition-zigzag-top: 60%;
   --image-composition-zigzag-width: 20%;
-  --image-composition-zigzag-height: 17%;
-  --image-composition-zigzag-layer: 6;
+  --image-composition-zigzag-height: 14%;
+  --image-composition-zigzag-layer: 9;
 }
 
-/* Figma: Photo 08, 241 x 262 at 719, 820 */
-.image-composition .image-composition-item[data-slot='8'] {
+/* Photo 6, bottom centre. Figma: Photo 08, 241 x 262 at 719, 820 */
+.image-composition .image-composition-item[data-slot='6'] {
   --image-composition-slot-x: 719;
   --image-composition-depth: 0.15;
   --image-composition-float-duration: 10.9s;
@@ -464,20 +427,53 @@
   --image-composition-zigzag-layer: 2;
 }
 
-/* Figma: Photo 09, 197.8 x 116.8 at 1008.2, 713.9 */
-.image-composition .image-composition-item[data-slot='9'] {
-  --image-composition-slot-x: 1008.2;
-  --image-composition-depth: 0.85;
-  --image-composition-float-duration: 12.6s;
-  --image-composition-float-delay: 0s;
-  --image-composition-slot-width: 197.8;
-  --image-composition-slot-ratio: 197.8 / 116.8;
-  --image-composition-slot-bottom: 193.3;
-  --image-composition-zigzag-left: 92%;
-  --image-composition-zigzag-top: 60%;
-  --image-composition-zigzag-width: 20%;
-  --image-composition-zigzag-height: 14%;
+/* Photo 7, bottom left. Figma: Photo 04, 397 x 553 at 272, 748 */
+.image-composition .image-composition-item[data-slot='7'] {
+  --image-composition-slot-x: 272;
+  --image-composition-depth: 0.5;
+  --image-composition-float-duration: 9.1s;
+  --image-composition-float-delay: -6.9s;
+  --image-composition-slot-width: 397;
+  --image-composition-slot-ratio: 397 / 553;
+  --image-composition-slot-bottom: -277;
+  --image-composition-zigzag-left: 28%;
+  --image-composition-zigzag-top: 84%;
+  --image-composition-zigzag-width: 32%;
+  --image-composition-zigzag-height: 15%;
+  --image-composition-zigzag-layer: 5;
+}
+
+/* Photo 8, lower left. Figma: Photo 03, 454 x 235 at -232, 624, 60% */
+.image-composition .image-composition-item[data-slot='8'] {
+  --image-composition-slot-x: -232;
+  --image-composition-depth: 0.9;
+  --image-composition-float-duration: 12.4s;
+  --image-composition-float-delay: -4.6s;
+  --image-composition-slot-width: 454;
+  --image-composition-slot-ratio: 454 / 235;
+  --image-composition-slot-bottom: 165;
+  --image-composition-slot-opacity: 0.6;
+  --image-composition-zigzag-left: -4%;
+  --image-composition-zigzag-top: 80%;
+  --image-composition-zigzag-width: 34%;
+  --image-composition-zigzag-height: 18%;
   --image-composition-zigzag-layer: 9;
+}
+
+/* Photo 9, left. Figma: Photo 07, 428 x 367 at -171, 145 */
+.image-composition .image-composition-item[data-slot='9'] {
+  --image-composition-slot-x: -171;
+  --image-composition-depth: 0.6;
+  --image-composition-float-duration: 9.2s;
+  --image-composition-float-delay: -6.8s;
+  --image-composition-slot-width: 428;
+  --image-composition-slot-ratio: 428 / 367;
+  --image-composition-slot-top: 145;
+  --image-composition-zigzag-left: -14%;
+  --image-composition-zigzag-top: 36%;
+  --image-composition-zigzag-width: 20%;
+  --image-composition-zigzag-height: 17%;
+  --image-composition-zigzag-layer: 6;
 }
 
 /* The photo fills its slot; the backing shows while it loads [Figma: Radius/XL]. */
@@ -617,66 +613,66 @@
 
 @media (width >= 37.5rem) {
   .image-composition .image-composition-item[data-slot='1'] {
-    --image-composition-zigzag-left: 34%;
-    --image-composition-zigzag-top: -2%;
-    --image-composition-zigzag-width: 17%;
-    --image-composition-zigzag-height: 30%;
-  }
-
-  .image-composition .image-composition-item[data-slot='2'] {
-    --image-composition-zigzag-left: 70%;
-    --image-composition-zigzag-top: 4%;
-    --image-composition-zigzag-width: 24%;
-    --image-composition-zigzag-height: 25%;
-  }
-
-  .image-composition .image-composition-item[data-slot='3'] {
-    --image-composition-zigzag-left: 1%;
-    --image-composition-zigzag-top: 70%;
-    --image-composition-zigzag-width: 22%;
-    --image-composition-zigzag-height: 28%;
-  }
-
-  .image-composition .image-composition-item[data-slot='4'] {
-    --image-composition-zigzag-left: 25%;
-    --image-composition-zigzag-top: 74%;
-    --image-composition-zigzag-width: 24%;
-    --image-composition-zigzag-height: 24%;
-  }
-
-  .image-composition .image-composition-item[data-slot='5'] {
     --image-composition-zigzag-left: 2%;
     --image-composition-zigzag-top: 3%;
     --image-composition-zigzag-width: 22%;
     --image-composition-zigzag-height: 24%;
   }
 
-  .image-composition .image-composition-item[data-slot='6'] {
+  .image-composition .image-composition-item[data-slot='2'] {
+    --image-composition-zigzag-left: 34%;
+    --image-composition-zigzag-top: -2%;
+    --image-composition-zigzag-width: 17%;
+    --image-composition-zigzag-height: 30%;
+  }
+
+  .image-composition .image-composition-item[data-slot='3'] {
+    --image-composition-zigzag-left: 70%;
+    --image-composition-zigzag-top: 4%;
+    --image-composition-zigzag-width: 24%;
+    --image-composition-zigzag-height: 25%;
+  }
+
+  .image-composition .image-composition-item[data-slot='4'] {
     --image-composition-zigzag-left: 86%;
     --image-composition-zigzag-top: 40%;
     --image-composition-zigzag-width: 17%;
     --image-composition-zigzag-height: 26%;
   }
 
-  .image-composition .image-composition-item[data-slot='7'] {
-    --image-composition-zigzag-left: -2%;
-    --image-composition-zigzag-top: 38%;
-    --image-composition-zigzag-width: 15%;
-    --image-composition-zigzag-height: 26%;
+  .image-composition .image-composition-item[data-slot='5'] {
+    --image-composition-zigzag-left: 77%;
+    --image-composition-zigzag-top: 68%;
+    --image-composition-zigzag-width: 18%;
+    --image-composition-zigzag-height: 17.625rem; /* 282px */
   }
 
-  .image-composition .image-composition-item[data-slot='8'] {
+  .image-composition .image-composition-item[data-slot='6'] {
     --image-composition-zigzag-left: 52%;
     --image-composition-zigzag-top: 76%;
     --image-composition-zigzag-width: 22%;
     --image-composition-zigzag-height: 24%;
   }
 
+  .image-composition .image-composition-item[data-slot='7'] {
+    --image-composition-zigzag-left: 25%;
+    --image-composition-zigzag-top: 74%;
+    --image-composition-zigzag-width: 24%;
+    --image-composition-zigzag-height: 24%;
+  }
+
+  .image-composition .image-composition-item[data-slot='8'] {
+    --image-composition-zigzag-left: 1%;
+    --image-composition-zigzag-top: 70%;
+    --image-composition-zigzag-width: 22%;
+    --image-composition-zigzag-height: 28%;
+  }
+
   .image-composition .image-composition-item[data-slot='9'] {
-    --image-composition-zigzag-left: 77%;
-    --image-composition-zigzag-top: 68%;
-    --image-composition-zigzag-width: 18%;
-    --image-composition-zigzag-height: 17.625rem; /* 282px */
+    --image-composition-zigzag-left: -2%;
+    --image-composition-zigzag-top: 38%;
+    --image-composition-zigzag-width: 15%;
+    --image-composition-zigzag-height: 26%;
   }
 }
 

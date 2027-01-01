@@ -17,8 +17,13 @@ export const DEFAULT_HEADING = 'h2';
 export const CTA_TARGETS = ['', 'new-window'];
 export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondary-no-arrow'];
 
-export const TITLE_WEIGHTS = ['', 'title-regular', 'title-semibold'];
-export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
+/**
+ * Title weight and Description size. Semibold (title-semibold) and Medium (title-16)
+ * were the same as Default, so they are now the Default option; saved values fall
+ * back to '' and look the same.
+ */
+export const TITLE_WEIGHTS = ['', 'title-regular'];
+export const DESCRIPTION_SIZES = ['', 'title-18'];
 /**
  * Background color: '' is Black (the model default), bg-dark is Dark, bg-light is Light,
  * bg-navy-color is Navy. Black and Dark are both rgb(12 12 13), as the sheet asks.

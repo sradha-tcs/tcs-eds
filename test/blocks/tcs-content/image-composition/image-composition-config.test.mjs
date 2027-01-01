@@ -207,7 +207,7 @@ describe('normalizeConfig / blockClassesOf', () => {
       title: 'Built to last',
       titlehidden: 'true',
       showdescription: 'false',
-      titleweight: 'title-semibold',
+      titleweight: 'title-regular',
       descriptionsize: 'title-18',
       backgroundcolor: 'bg-navy-color',
       imageanimation: 'images-zigzag-parallax',
@@ -217,7 +217,7 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.titleType, 'h1');
     // hide title and show description were removed: saved values are ignored
     ['eyebrow', 'titleHidden', 'showDescription'].forEach((key) => assert.equal(key in config, false, key));
-    assert.equal(config.titleWeight, 'title-semibold');
+    assert.equal(config.titleWeight, 'title-regular');
     assert.equal(config.descriptionSize, 'title-18');
     assert.deepEqual(
       blockClassesOf(config, { hasBackgroundImage: true }),
@@ -250,6 +250,9 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.imageAnimation, '');
     // an earlier value no longer offered: the default, Black
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
+    // Semibold and Medium were the same as Default, so they became the Default option
+    assert.equal(normalizeConfig({ titleweight: 'title-semibold' }).titleWeight, '');
+    assert.equal(normalizeConfig({ descriptionsize: 'title-16' }).descriptionSize, '');
   });
 });
 

@@ -3033,21 +3033,17 @@
         "component": "select",
         "name": "titleWeight",
         "label": "Title weight",
-        "description": "Default: the weight of the chosen heading level (Semibold).",
+        "description": "Default (Semibold): the weight of every heading level. Regular: a lighter title.",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Default",
+            "name": "Default (Semibold)",
             "value": ""
           },
           {
             "name": "Regular",
             "value": "title-regular"
-          },
-          {
-            "name": "Semibold",
-            "value": "title-semibold"
           }
         ]
       },
@@ -3055,17 +3051,13 @@
         "component": "select",
         "name": "descriptionSize",
         "label": "Description size",
-        "description": "Default and Medium: 16px (Body 2). Body Large: 18px (Body 1).",
+        "description": "Default (Medium): 16px (Body 2). Body Large: 18px (Body 1).",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Default",
+            "name": "Default (Medium)",
             "value": ""
-          },
-          {
-            "name": "Medium",
-            "value": "title-16"
           },
           {
             "name": "Body Large",
