@@ -25,6 +25,9 @@ import {
  *
  * Panel IDs: made from the Title, unique on the page. A link to #id selects the tab
  * or opens the accordion item.
+ * Universal Editor: a Panel Item's instrumentation is on the element that holds its
+ * Description (the tab panel, or the details), so the content tree and edits match the
+ * item; selecting an item shows it, and an edit keeps the item shown.
  * Runs once per element (loadBlock status guard).
  */
 
@@ -34,20 +37,26 @@ const UNTIL_FOUND = typeof HTMLElement !== 'undefined' && 'onbeforematch' in HTM
 const UNTITLED = 'Untitled Panel Item';
 let groupCount = 0;
 let hashListening = false;
+let selectListening = false;
 
 /**
- * A text label, keeping the title cell's editor instrumentation (text and its paragraph).
+ * A text label from the title cell.
  * @param {Element} cell The authored title cell
  * @param {string} className
+ * @param {boolean} [instrumented] Keep the cell's editor instrumentation (text and its
+ *   paragraph). Only where the label is inside the item's element: a tab button is not
+ *   (the panel is), so its Title is edited in the properties panel.
  * @returns {HTMLSpanElement}
  */
-function labelFrom(cell, className) {
+function labelFrom(cell, className, instrumented = true) {
   const span = document.createElement('span');
   span.className = className;
   span.textContent = cell.textContent.trim() || UNTITLED;
-  moveInstrumentation(cell, span);
-  const paragraph = cell.querySelector(':scope > p');
-  if (paragraph) moveInstrumentation(paragraph, span);
+  if (instrumented) {
+    moveInstrumentation(cell, span);
+    const paragraph = cell.querySelector(':scope > p');
+    if (paragraph) moveInstrumentation(paragraph, span);
+  }
   return span;
 }
 
@@ -201,15 +210,17 @@ function buildTabs(block, items, { label, orientation }, selected) {
     tab.setAttribute('aria-controls', item.id);
     tab.setAttribute('aria-selected', String(i === selected));
     tab.tabIndex = i === selected ? 0 : -1;
-    tab.append(labelFrom(item.titleCell, 'panel-block-tab-label'));
-    moveInstrumentation(item.row, tab);
+    tab.append(labelFrom(item.titleCell, 'panel-block-tab-label', false));
     tablist.append(tab);
 
+    // the panel is the item in the editor: it holds the Description, so edits of it
+    // are saved to this Panel Item and the content tree shows it under the item
     const panel = document.createElement('div');
     panel.className = 'panel-block-panel';
     panel.id = item.id;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
+    moveInstrumentation(item.row, panel);
     const description = descriptionFrom(item.descriptionCell);
     if (description) panel.append(description);
     setPanelVisible(panel, i === selected);
@@ -259,6 +270,25 @@ function buildAccordion(block, items, opened) {
 }
 
 /**
+ * Shows a Panel Item: selects its tab or opens its accordion item.
+ * @param {Element} target A tab panel or an accordion item of a Panel Block
+ * @returns {Element|null} The element to scroll to, or null when target is neither
+ */
+function showItem(target) {
+  const block = target.closest('.panel-block');
+  if (!block) return null;
+  if (target.matches('.panel-block-item')) {
+    target.open = true;
+    return target;
+  }
+  if (target.matches('[role="tabpanel"]')) {
+    selectTab(block, [...target.parentElement.children].indexOf(target));
+    return block;
+  }
+  return null;
+}
+
+/**
  * Selects the tab or opens the accordion item the URL hash names, if it is in a Panel Block.
  */
 function showFromHash() {
@@ -269,14 +299,50 @@ function showFromHash() {
     return;
   }
   const target = id && document.getElementById(id);
-  const block = target?.closest('.panel-block');
-  if (!block) return;
-  if (target.matches('.panel-block-item')) {
-    target.open = true;
-    target.scrollIntoView();
-  } else if (target.matches('[role="tabpanel"]')) {
-    selectTab(block, [...target.parentElement.children].indexOf(target));
-    block.scrollIntoView();
+  if (target) showItem(target)?.scrollIntoView();
+}
+
+/**
+ * Universal Editor: selecting a Panel Item (canvas or content tree) shows its tab or
+ * opens it, so a hidden item can be seen and edited.
+ * @param {CustomEvent} event aue:ui-select
+ */
+function showSelected(event) {
+  const resource = event.detail?.resource;
+  if (!resource) return;
+  const element = document.querySelector(`[data-aue-resource="${CSS.escape(resource)}"]`);
+  const item = element?.closest('.panel-block-panel, .panel-block-item');
+  if (item) showItem(item);
+}
+
+/**
+ * Universal Editor decorates an edited block while its old copy is still on the page:
+ * the editor resource of the Panel Item shown there, so the new copy shows the same one.
+ * @param {Element} block
+ * @returns {string} The resource, or '' outside the editor or when none is shown
+ */
+function shownBefore(block) {
+  const { aueResource } = block.dataset;
+  if (!aueResource) return '';
+  const old = [...document.querySelectorAll('.panel-block')]
+    .find((other) => other !== block && other.dataset.aueResource === aueResource);
+  const shown = old?.querySelector(':scope > .panel-block-panels > .panel-block-panel:not([hidden]), :scope > .panel-block-item[open]');
+  return shown?.dataset.aueResource ?? '';
+}
+
+/**
+ * The page-wide listeners, added once for all Panel Blocks: #id links, and in
+ * Universal Editor the selection of a Panel Item.
+ */
+function listenOnce() {
+  if (!hashListening) {
+    hashListening = true;
+    window.addEventListener('hashchange', showFromHash);
+  }
+  if (!selectListening && isEditor()) {
+    selectListening = true;
+    // capture: also reached when the editor dispatches the event on main
+    document.addEventListener('aue:ui-select', showSelected, true);
   }
 }
 
@@ -305,13 +371,12 @@ export default function decorate(block) {
     return;
   }
 
-  const index = initialIndex(items, window.location.hash.slice(1));
+  // after an edit in Universal Editor, keep showing the item the author was on
+  const kept = shownBefore(block);
+  const keptIndex = kept ? items.findIndex((item) => item.row.dataset.aueResource === kept) : -1;
+  const index = keptIndex >= 0 ? keptIndex : initialIndex(items, window.location.hash.slice(1));
   block.replaceChildren(...(config.variant === 'accordion'
     ? buildAccordion(block, items, index)
     : buildTabs(block, items, config, index)));
-
-  if (!hashListening) {
-    hashListening = true;
-    window.addEventListener('hashchange', showFromHash);
-  }
+  listenOnce();
 }

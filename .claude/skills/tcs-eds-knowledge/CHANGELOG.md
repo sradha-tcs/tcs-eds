@@ -50,6 +50,14 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   text shown inside this item: …". IDs come from the Titles only; `normalizePanelId` was
   removed. Deep-link rules are to be decided later. An item without a Description opens
   without an empty gap (`.panel-block-body:empty`).
+- **Fix: tab Descriptions were filed under the Panel Block in the Universal Editor content
+  tree.** The item's instrumentation was on the tab button, but the Description is in the
+  tab panel, so the editor attached it to the nearest resource, the block (inline edits
+  would also have been saved to the block). Now, as in Adobe's
+  `aem-block-collection-xwalk` Tabs, the tab panel carries the item's instrumentation and
+  the tab button has none (Title edited in the properties panel). Selecting an item
+  (`aue:ui-select`) shows its tab or opens it, and an editor update keeps the item shown.
+  Published markup unchanged.
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

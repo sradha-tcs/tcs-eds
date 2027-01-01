@@ -985,7 +985,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#labelFrom": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "moves the title cell's and its paragraph's instrumentation to the new label"
+      "sideEffects": "with `instrumented` (default): moves the title cell's and its paragraph's instrumentation to the new label; tabs pass false"
     },
     "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
       "stage": "lazy: inside `decorate()`",
@@ -1002,7 +1002,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildTabs": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "moves each row's instrumentation to its tab button (`moveInstrumentation`); listeners via `bindTabEvents()`"
+      "sideEffects": "moves each row's instrumentation to its tab panel (which holds the Description), not the tab button, so the Universal Editor content tree and inline edits match the item; listeners via `bindTabEvents()`"
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildAccordion": {
       "stage": "lazy: inside `decorate()`",
@@ -1018,7 +1018,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the variant class (`tabs` / `accordion`) and, for tabs, the orientation class; replaces the rows; adds one window `hashchange` listener per page",
+      "sideEffects": "adds the variant class (`tabs` / `accordion`) and, for tabs, the orientation class; replaces the rows; page-wide listeners once via `listenOnce()`; in the editor keeps the item shown before an update (`shownBefore`)",
       "limitations": "Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint.",
       "exampleText": "loaded by loadBlock(); authors insert a Panel Block and add Panel Items"
     },
@@ -1029,6 +1029,22 @@
     "blocks/tcs-content/panel-block/panel-block.js#descriptionFrom": {
       "stage": "lazy: inside `buildTabs()` / `buildAccordion()`",
       "sideEffects": "moves the Description cell's (and its paragraph's) instrumentation to the new `p.panel-block-description`; an empty Description gives no paragraph, except in Universal Editor"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#showItem": {
+      "stage": "on `hashchange` and Universal Editor selection",
+      "sideEffects": "selects the tab (`selectTab`) or opens the accordion item; returns the element to scroll to"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#showSelected": {
+      "stage": "Universal Editor only: `aue:ui-select` (capture listener on `document`)",
+      "sideEffects": "shows the selected Panel Item (its tab, or opens it), so a hidden item can be seen and edited"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#shownBefore": {
+      "stage": "Universal Editor only: inside `decorate()` during an editor update",
+      "sideEffects": "none; reads the old copy of the same block (same `data-aue-resource`) for the item shown there, so the new copy keeps showing it (verified 2027-01-01)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#listenOnce": {
+      "stage": "lazy: end of `decorate()`",
+      "sideEffects": "once per page: window `hashchange` → `showFromHash`; in Universal Editor also `aue:ui-select` → `showSelected`"
     }
   }
 }
