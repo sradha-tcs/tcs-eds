@@ -2,6 +2,20 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Quote closing mark follows the quote text (verified on branch `feature/quote` at `aa8c124`, not committed)
+
+- **`quote`** tablet check against Figma (specimen 8525:43449 at 1024): image, card, quote
+  text (x 88, 848 wide, 4 lines), attribution, mark columns and glyphs already matched
+  within 1px (the rest is the font: Inter is not self-hosted, so text renders in
+  `inter-fallback`). The closing quotation mark was a card grid item placed
+  attributionClearance above the card bottom, so it matched Figma only with a two-line
+  attribution (mid-text without one, beside the attribution with a long one) and it made
+  short quote cards taller. It is now `.quote-text::after`, absolutely placed in the
+  trailing column from the quote's bottom (clearance - 40 - two Heading 4 lines), so it
+  sits on the quote's last line at every width; the Figma case renders exactly as before.
+  No line is drawn by the Quote CSS; in Universal Editor edit mode a Columns Container
+  column shows a dashed outline (editor only, left as is). CSS only (`quote.css`).
+
 ## 2027-01-01: Quote BG Color on the whole block (verified on branch `feature/quote` at `9ca740f`, not committed)
 
 - **`quote`**: BG Color (`bg-white`, `bg-grey`, `bg-dark`) and its global theme class

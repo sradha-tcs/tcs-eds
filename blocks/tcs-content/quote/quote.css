@@ -105,9 +105,17 @@ main > .section:not(.full-width) > .quote-wrapper {
  * of the Display 1 size: 96 / 64 / 44px); the glyph is 31.125 of 96 wide and sits
  * 21.2 of 96 inside the box, at the top (opening) or bottom (closing), as in
  * Figma. Empty content: decorative, not read aloud.
+ *
+ * The opening mark is the card's first grid column, level with the quote's
+ * first line. The closing mark belongs to the quote text (.quote-text::after),
+ * in the trailing column level with its last line, whatever the attribution
+ * below: Figma places its box attributionClearance above the card content with
+ * a two-line attribution (Heading 4) 40 under the quote, so measured from the
+ * quote's bottom it ends clearance - 40 - 2 lines (mobile 2.8, tablet 17.6,
+ * desktop 17.2 below it).
  */
 .quote .quote-card.quote-has-marks::before,
-.quote .quote-card.quote-has-marks::after {
+.quote .quote-card.quote-has-marks .quote-text::after {
   --quote-mark-inset: 0.2208em; /* 21.2 / 96 */
 
   content: '';
@@ -127,11 +135,14 @@ main > .section:not(.full-width) > .quote-wrapper {
   mask-position: 50% var(--quote-mark-inset);
 }
 
-.quote .quote-card.quote-has-marks::after {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: end;
-  margin-block-end: var(--quote-attribution-clearance);
+.quote .quote-card.quote-has-marks .quote-text::after {
+  position: absolute;
+  inset-block-end: calc(
+    var(--quote-attribution-clearance) - var(--space-1000)
+    - 2 * var(--line-height-heading-4) * var(--quote-attribution-size)
+  );
+  inset-inline-start: calc(100% + var(--space-300)); /* the card's column gap */
+  inline-size: var(--quote-trailing);
   mask-image: url('../../../icons/quote-close.svg');
   mask-position: 50% calc(100% - var(--quote-mark-inset));
 }
@@ -151,6 +162,7 @@ main > .section:not(.full-width) > .quote-wrapper {
 }
 
 .quote .quote-text {
+  position: relative; /* holds the closing quotation mark */
   margin: 0;
   padding: 0;
   border: 0;
@@ -324,7 +336,7 @@ main > .section:not(.full-width) > .quote-wrapper {
 /* Windows high contrast: the quotation marks in the system text colour */
 @media (forced-colors: active) {
   .quote .quote-card.quote-has-marks::before,
-  .quote .quote-card.quote-has-marks::after {
+  .quote .quote-card.quote-has-marks .quote-text::after {
     background-color: CanvasText;
     forced-color-adjust: none;
   }
