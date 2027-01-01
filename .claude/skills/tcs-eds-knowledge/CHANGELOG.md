@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip forward fix and title (verified on branch `feature/naveen` from `tcs-eds` `56e1298` + uncommitted changes)
+
+- **Forward jumped back:** on a server without range requests the browser can't seek and
+  restarts the file from 0 (reproduced locally; the branch preview does answer 206). On the
+  first seek a 2-byte range request now checks the server; a 200 answer is the whole file,
+  which then plays from memory (blob URL). Seeking never restarts the file.
+- **Track name** is visible again, above the card (user choice), Heading 5 style on a `<p>`
+  in the section's text colour; the card styles moved to `.audio-clip-player`, which gets
+  `theme-light` (the block itself stays transparent).
+
 ## 2027-01-01: Audio Clip styles matched to Figma (verified on branch `feature/naveen` from `tcs-eds` `70f93a3` + uncommitted changes)
 
 - **Dark Mode is the Figma card:** `--color-black` card, `--color-text-on-media` text and

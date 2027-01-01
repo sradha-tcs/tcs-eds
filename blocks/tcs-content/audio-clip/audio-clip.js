@@ -16,15 +16,16 @@ import {
  *   3. audioThumbnail + audioThumbnailAlt: an optional picture
  * Block classes: audio-dark-mode (default, the Figma card) | audio-light-mode;
  * skip-10|15|20|30 (default 20); hide-download; hide-share; audio-1 (Select
- * Audio: a file stored with the code, replaces audioFilePath). The block also
- * gets theme-light, so the Figma action colours (Action/Primary) hold inside a
- * dark section too; the card colours are set in audio-clip.css.
+ * Audio: a file stored with the code, replaces audioFilePath).
+ * Layout: the track name above the card (in the section's text colour), then
+ * the player card. The card gets theme-light, so the Figma action colours
+ * (Action/Primary) hold inside a dark section too; its own colours are set in
+ * audio-clip.css.
  *
- * Crawlable: the track name stays in the DOM as text (visually hidden: the
- * Figma card shows no title, the page title is authored outside the block), the
- * thumbnail an <img> with its alt, and the <audio> keeps a real link to the
- * file as fallback content (also shown in the error message). Share is a static
- * icon: no behaviour until the design is defined (decorative, not a control).
+ * Crawlable: the track name is visible text, the thumbnail an <img> with its
+ * alt, and the <audio> keeps a real link to the file as fallback content (also
+ * shown in the error message). Share is a static icon: no behaviour until the
+ * design is defined (decorative, not a control).
  *
  * Runs once per element: a second call leaves the player unchanged.
  * TODO: localise the English labels when the site gets placeholders.
@@ -133,16 +134,21 @@ function skipButton(direction, seconds) {
  * @param {object} player
  */
 function bindPlayer(block, {
-  audio, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError,
+  audio, src, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError,
 }) {
   const setPlaying = (playing) => {
     play.dataset.state = playing ? 'playing' : 'paused';
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   };
 
+  // a position chosen before the first Play (the file isn't loaded yet)
+  let pendingStart = 0;
+  // whether the file can be seeked (checked once, on the first seek)
+  let seekCheck = null;
+
   const render = () => {
     const total = audio.duration;
-    const current = audio.currentTime;
+    const current = audio.readyState ? audio.currentTime : pendingStart;
     elapsed.textContent = formatTime(current);
     if (Number.isFinite(total)) {
       seek.slider.max = String(Math.floor(total));
@@ -157,9 +163,54 @@ function bindPlayer(block, {
     seek.bars.forEach((bar, index) => bar.classList.toggle('is-played', index < played));
   };
 
-  const seekTo = (seconds) => {
-    const total = Number.isFinite(audio.duration) ? audio.duration : seconds;
-    audio.currentTime = Math.min(Math.max(seconds, 0), total);
+  /** Plays the file from memory (a blob URL, always seekable), from the same place. */
+  const playFromMemory = async (blob) => {
+    const resume = !audio.paused;
+    const from = audio.currentTime;
+    await new Promise((resolve) => {
+      audio.addEventListener('loadedmetadata', resolve, { once: true });
+      audio.src = URL.createObjectURL(blob);
+    });
+    audio.currentTime = from;
+    if (resume) audio.play().catch(() => {});
+  };
+
+  /*
+   * Seeking needs a server that answers range requests (206). One that doesn't
+   * (for example the AEM author behind Universal Editor) makes the browser
+   * restart the file from the beginning, so Forward would jump back. Checked
+   * once with a 2-byte range request: a 200 answer is the whole file, which
+   * then plays from memory. A host that can't be asked (cross-origin without
+   * CORS) keeps the browser's own seeking.
+   * @returns {Promise<boolean>} false when the file can't be seeked
+   */
+  const checkSeeking = () => {
+    seekCheck = seekCheck || (async () => {
+      try {
+        const resp = await fetch(src, { headers: { Range: 'bytes=0-1' } });
+        if (resp.status === 206) return true;
+        if (!resp.ok) return false;
+        await playFromMemory(await resp.blob());
+        return true;
+      } catch (e) {
+        return true;
+      }
+    })();
+    return seekCheck;
+  };
+
+  const seekTo = async (seconds) => {
+    const total = Number.isFinite(audio.duration) ? audio.duration : Infinity;
+    const target = Math.min(Math.max(seconds, 0), total);
+    if (!audio.readyState) {
+      // before the first Play: remembered, applied when the file loads
+      pendingStart = target;
+      render();
+      return;
+    }
+    // never restart from the beginning: stay in place if the file can't be seeked
+    if (!(await checkSeeking())) return;
+    audio.currentTime = target;
     render();
   };
 
@@ -178,14 +229,22 @@ function bindPlayer(block, {
     mute.setAttribute('aria-pressed', String(audio.muted));
   });
   speed.addEventListener('click', () => {
-    audio.playbackRate = nextSpeed(audio.playbackRate);
-    speed.textContent = `Speed ${speedLabel(audio.playbackRate)}`;
+    const rate = nextSpeed(audio.playbackRate);
+    // the default rate too, so the speed survives a reload of the file (loadWholeFile)
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
+    speed.textContent = `Speed ${speedLabel(rate)}`;
   });
 
-  // before the first Play the duration is unknown: the skip buttons still set
-  // the start position (the media element keeps it), the slider waits for it
+  // before the first Play the duration is unknown: the skip buttons remember a
+  // start position (pendingStart), the slider waits for the file
   audio.addEventListener('loadedmetadata', () => {
     seek.slider.disabled = false;
+    if (pendingStart) {
+      const start = pendingStart;
+      pendingStart = 0;
+      seekTo(start);
+    }
     render();
   });
   audio.addEventListener('timeupdate', render);
@@ -224,8 +283,8 @@ export default function decorate(block) {
     ? `${window.hlx.codeBasePath}/blocks/${getBlockPath('audio-clip')}/audio/${codeFile}`
     : authoredSrc;
 
-  // the Style class (Dark Mode when missing) and the light roles for the actions
-  block.classList.add(styleOf(block.classList), 'theme-light');
+  // the Style class (Dark Mode when missing)
+  block.classList.add(styleOf(block.classList));
 
   if (!src) {
     block.replaceChildren();
@@ -236,14 +295,15 @@ export default function decorate(block) {
   }
 
   const skip = skipSecondsOf(block.classList);
-  const player = el('div', 'audio-clip-player');
+  // the card; the light roles keep the Figma action colours in any section
+  const player = el('div', 'audio-clip-player theme-light');
   const label = name || 'Audio';
 
-  // the track name: text for screen readers and crawlers, not shown on the card
+  // the track name, above the card
+  let title = null;
   if (name) {
-    const title = el('p', 'audio-clip-name visually-hidden', name);
+    title = el('p', 'audio-clip-name', name);
     if (nameSource) moveInstrumentation(nameSource, title);
-    player.append(title);
   }
 
   // the small thumbnail, above the Play button (not in Figma: shown only when authored)
@@ -305,7 +365,7 @@ export default function decorate(block) {
   message.setAttribute('role', 'status');
 
   player.append(bar, controls, audio, message);
-  block.replaceChildren(player);
+  block.replaceChildren(...(title ? [title] : []), player);
 
   /** Fills the message once; returns its download link. */
   const showError = () => {
@@ -318,6 +378,6 @@ export default function decorate(block) {
   };
 
   bindPlayer(block, {
-    audio, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError,
+    audio, src, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError,
   });
 }

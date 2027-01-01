@@ -1035,11 +1035,11 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#bindPlayer": {
       "stage": "Audio Clip `decorate()`; then user events and `<audio>` events",
-      "sideEffects": "controls the audio; Rewind/Forward before the first Play set the start position; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link)"
+      "sideEffects": "controls the audio; Rewind/Forward before the first Play set the start position; on the first seek a 2-byte range request checks the server: without range support (200) the file plays from memory (blob URL) so seeking never restarts it; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link)"
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the Style class (Dark Mode when missing) and `theme-light` (Figma action colours in any section); replaces the rows with `.audio-clip-player`; no audio: empties the block (editor hint in Universal Editor)",
+      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the track name (`p.audio-clip-name`, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     },

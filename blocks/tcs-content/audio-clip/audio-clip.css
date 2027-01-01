@@ -3,39 +3,50 @@
  * Dark Mode (default) is the Figma card: black, white text and icons (Text/On
  * media), Action/Primary Play button with an Action/On-primary icon, a dashed
  * white Speed box and white 1px waveform lines. Light Mode (no Figma frame) uses
- * the light roles. The block JS adds theme-light, so the action roles stay the
- * Figma (light) values inside a dark section too.
+ * the light roles. The block JS adds theme-light to the card, so the action
+ * roles stay the Figma (light) values inside a dark section too.
+ * Layout: the track name above the card (section text colour), then the card
+ * (.audio-clip-player).
  * Mobile: time + utilities, waveform, then Play left and the other controls right.
  * Tablet and desktop (same Figma layout): Play, skip, waveform and volume in one row.
  * Figma sizes between two tokens are sums of tokens (88px Play = 80 + 8).
  * Icons are CSS masks in currentcolor, so they follow the text colour and states.
  */
-.audio-clip {
-  position: relative;
-  border-radius: var(--radius-m);
-  padding: var(--space-400);
-  background-color: var(--color-black);
-  color: var(--color-text-on-media);
-}
-
-.audio-clip.audio-light-mode {
-  background-color: var(--color-surface-canvas);
-  color: var(--color-text-primary);
-}
 
 /* a block without audio renders nothing outside the editor (decorate empties it) */
 .audio-clip:empty {
   display: none;
 }
 
-/* the focus ring stays visible on the black card */
-.audio-clip.audio-dark-mode :focus-visible {
-  outline-color: var(--color-text-on-media);
+/* track name above the card (not in the Figma card): Heading 5 style, a <p> */
+.audio-clip .audio-clip-name {
+  margin: 0 0 var(--space-400);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-5);
+  font-weight: var(--font-weight-heading-5);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
 }
 
+/* the card */
 .audio-clip .audio-clip-player {
+  position: relative;
   display: grid;
   gap: var(--space-400);
+  border-radius: var(--radius-m);
+  padding: var(--space-400);
+  background-color: var(--color-black);
+  color: var(--color-text-on-media);
+}
+
+.audio-clip.audio-light-mode .audio-clip-player {
+  background-color: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+}
+
+/* the focus ring stays visible on the black card */
+.audio-clip.audio-dark-mode .audio-clip-player :focus-visible {
+  outline-color: var(--color-text-on-media);
 }
 
 /* optional thumbnail (not in Figma), small, above the Play button */
@@ -321,14 +332,15 @@
 }
 
 @media (width >= 37.5rem) {
-  .audio-clip {
+  /* Figma: the time row, then the 148px controls row (Play centred) */
+  .audio-clip .audio-clip-player {
+    gap: 0;
     border-radius: var(--radius-l);
     padding: var(--space-1000) var(--space-800) var(--space-1600);
   }
 
-  /* Figma: the time row, then the 148px controls row (Play centred) */
-  .audio-clip .audio-clip-player {
-    gap: 0;
+  .audio-clip .audio-clip-name {
+    margin-block-end: var(--space-600);
   }
 
   .audio-clip .audio-clip-thumbnail {
@@ -385,7 +397,7 @@
 }
 
 @media (forced-colors: active) {
-  .audio-clip {
+  .audio-clip .audio-clip-player {
     border: var(--border-width-100) solid CanvasText;
   }
 
