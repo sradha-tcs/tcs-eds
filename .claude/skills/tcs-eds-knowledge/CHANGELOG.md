@@ -58,6 +58,11 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   the tab button has none (Title edited in the properties panel). Selecting an item
   (`aue:ui-select`) shows its tab or opens it, and an editor update keeps the item shown.
   Published markup unchanged.
+- **`VARIANTS` / `ORIENTATIONS` are internal** to `panel-block-config.js` (nothing imported
+  them). Full re-check on 2027-01-01: lint 0, strict complexity 0, 102/102 tests, axe 0 at
+  1440/375/320 px, contrast ≥ 7.81:1 text / ≥ 5.42:1 lines, reflow, 200% text, text
+  spacing, targets ≥ 77×31 px, focus 0 hidden, slowest interaction 16 ms, Lighthouse
+  100/100/100/100 mobile and desktop (production-like relay, two runs).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

@@ -2052,7 +2052,7 @@ Modal block and the shared dialog API (`createModal`, `openModal`): shows a frag
 
 ## `blocks/tcs-content/panel-block/panel-block-config.js`
 
-Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settings, panel IDs, initial item, tab keyboard moves. Last commit: a9c4228 2027-01-01.
+Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settings, panel IDs, initial item, tab keyboard moves. Last commit: a9c4228 2027-01-01 (+ uncommitted changes).
 
 ### resolveConfig (panel-block-config.js) <a id="blocks-tcs-content-panel-block-panel-block-config-js-resolveconfig"></a>
 
@@ -2077,7 +2077,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:88`: `const config = resolveConfig(rows` |
 | 19 | Known limitations | With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; the earlier value `accordian` is read as `accordion` (Map lookup, so names like `constructor` are not matched). |
-| 20 | Last verified revision | a9c4228 2027-01-01 |
+| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
 
 ### isActive (panel-block-config.js) <a id="blocks-tcs-content-panel-block-panel-block-config-js-isactive"></a>
 
@@ -2102,7 +2102,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:115`: `row, titleCell, descriptionCell, id, active: isActive(activeCell?.textContent),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 |
+| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
 
 ### uniqueId (panel-block-config.js) <a id="blocks-tcs-content-panel-block-panel-block-config-js-uniqueid"></a>
 
@@ -2127,7 +2127,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:111`: `const id = uniqueId(toClassName(titleCell.textContent) || 'panel', isTaken);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 |
+| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
 
 ### initialIndex (panel-block-config.js) <a id="blocks-tcs-content-panel-block-panel-block-config-js-initialindex"></a>
 
@@ -2152,7 +2152,7 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:377`: `const index = keptIndex >= 0 ? keptIndex : initialIndex(items, window.location.hash.slice(1));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 |
+| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
 
 ### nextTabIndex (panel-block-config.js) <a id="blocks-tcs-content-panel-block-panel-block-config-js-nexttabindex"></a>
 
@@ -2177,11 +2177,11 @@ Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settin
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | nextTabIndex("ArrowRight", 3, 4, "horizontal") → 0 |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 |
+| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/panel-block/panel-block.js`
 
-Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-01 (+ uncommitted changes).
+Panel Block: Panel Items as tabs or an accordion. Last commit: 90d0786 2027-01-01.
 
 ### labelFrom (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-labelfrom"></a>
 
@@ -2206,7 +2206,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:213`: `tab.append(labelFrom(item.titleCell, 'panel-block-tab-label', false));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### descriptionFrom (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-descriptionfrom"></a>
 
@@ -2231,7 +2231,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:224`: `const description = descriptionFrom(item.descriptionCell);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### readBlock (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-readblock"></a>
 
@@ -2256,7 +2256,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:365`: `const { config, items } = readBlock(block);` |
 | 19 | Known limitations | IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label "Untitled Panel Item", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31). |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### setPanelVisible (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-setpanelvisible"></a>
 
@@ -2281,7 +2281,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:156`: `panels.forEach((panel, i) => setPanelVisible(panel, i === index));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### selectTab (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-selecttab"></a>
 
@@ -2306,7 +2306,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:171`: `if (tab) selectTab(block, tabs().indexOf(tab));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### bindTabEvents (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-bindtabevents"></a>
 
@@ -2331,7 +2331,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:230`: `bindTabEvents(block, tablist, panels, orientation);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### buildTabs (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-buildtabs"></a>
 
@@ -2356,7 +2356,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:380`: `: buildTabs(block, items, config, index)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### buildAccordion (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-buildaccordion"></a>
 
@@ -2381,7 +2381,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:379`: `? buildAccordion(block, items, index)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### showItem (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showitem"></a>
 
@@ -2406,7 +2406,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:302`: `if (target) showItem(target)?.scrollIntoView();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### showFromHash (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showfromhash"></a>
 
@@ -2431,7 +2431,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:340`: `window.addEventListener('hashchange', showFromHash);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### showSelected (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-showselected"></a>
 
@@ -2456,7 +2456,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:345`: `document.addEventListener('aue:ui-select', showSelected, true);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### shownBefore (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-shownbefore"></a>
 
@@ -2481,7 +2481,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:375`: `const kept = shownBefore(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### listenOnce (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-listenonce"></a>
 
@@ -2506,7 +2506,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:381`: `listenOnce();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### emptyHint (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-emptyhint"></a>
 
@@ -2531,7 +2531,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/panel-block/panel-block.js:370`: `block.replaceChildren(emptyHint());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ### decorate (panel-block.js) <a id="blocks-tcs-content-panel-block-panel-block-js-decorate"></a>
 
@@ -2556,7 +2556,7 @@ Panel Block: Panel Items as tabs or an accordion. Last commit: a9c4228 2027-01-0
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert a Panel Block and add Panel Items |
 | 19 | Known limitations | Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint. |
-| 20 | Last verified revision | a9c4228 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 90d0786 2027-01-01 |
 
 ## `blocks/tcs-content/separator/separator-config.js`
 

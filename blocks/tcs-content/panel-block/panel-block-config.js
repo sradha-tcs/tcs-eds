@@ -7,8 +7,8 @@
  * follow the authoring model (_panel-block.json).
  */
 
-export const VARIANTS = ['tabs', 'accordion'];
-export const ORIENTATIONS = ['horizontal', 'vertical'];
+const VARIANTS = ['tabs', 'accordion'];
+const ORIENTATIONS = ['horizontal', 'vertical'];
 export const DEFAULT_VARIANT = 'tabs';
 export const DEFAULT_ORIENTATION = 'horizontal';
 
