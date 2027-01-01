@@ -3351,7 +3351,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompts.js`
 
-NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: 248c601 2027-01-01.
 
 ### slideToNext (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-slidetonext"></a>
 
@@ -3376,7 +3376,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:59`: `rotations.forEach(slideToNext);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 248c601 2027-01-01 |
 
 ### moveOn (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-moveon"></a>
 
@@ -3401,7 +3401,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:65`: `timer = setInterval(moveOn, PROMPT_MS);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 248c601 2027-01-01 |
 
 ### startClock (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-startclock"></a>
 
@@ -3426,7 +3426,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:76`: `startClock();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 248c601 2027-01-01 |
 
 ### restartClock (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-restartclock"></a>
 
@@ -3451,7 +3451,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:105`: `restartClock();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 248c601 2027-01-01 |
 
 ### addPrompts (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-addprompts"></a>
 
@@ -3476,7 +3476,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `addPrompts(field, input, ['Ask us a question', 'Ask us about our services'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 248c601 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 

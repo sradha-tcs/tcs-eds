@@ -156,8 +156,10 @@ browsers that can recognise speech (Web Speech API).
 
 ### Search bar (Figma "Prompt input")
 
-White, with a 2px grey border and an 11px background blur (no ring or shade around it). It is built
-like the Figma frames, one box in the other:
+White, with a 2px grey border, an 11px background blur and a soft grey shade below it
+(`--conversation-canvas-bar-shadow`, the block specification's `shadow-400`: 0 4px 4px -4px at
+5% and 0 16px 32px -4px at 10% black; the Primary dock's bar has none). It is built like the
+Figma frames, one box in the other:
 
 | Figma frame | Element | Size | Padding |
 |---|---|---|---|
@@ -313,12 +315,24 @@ stays docked in the page until its slot leaves the top of the window.
 
 ### Glow
 
-- **Look:** soft blue and yellow halos round the bar or pill, both at 30% (`#0076DF` and
-  `#F5A623`, tokens `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`).
-  They are blurred `box-shadow`s that circle the shape. A shadow only shows outside the
-  rounded shape, so the bar and the see-through pills are not tinted inside.
-- **Variants:** 8. Each one changes the settings in section 1 of the CSS (colours, angle
-  between the halos, distance, blur, spread, speed). Four lobes uses all four halos.
+- **Look:** "comets" of blue and yellow, both at 30% (`#0076DF` and `#F5A623`, tokens
+  `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`), that travel round the
+  bar or pill. They are a conic gradient on a `::before` layer a little bigger than the shape,
+  blurred and turned by the registered `--conversation-canvas-glow-angle`. The layer's middle,
+  exactly the bar or pill, is masked out, so the see-through bar and pills are never tinted.
+- **Variants:** 8, with the block specification's values:
+
+  | Glow | One turn | Blur | Spread | Strength | Comets |
+  |---|---|---|---|---|---|
+  | Twin comets (default) | 4.5s | 14px | 10px | 100% | two, on opposite sides |
+  | Long and soft | 6s | 24px | 16px | 100% | one very long |
+  | Short and Sharp | 4s | 6px | 4px | 100% | one short |
+  | Four lobes | 5s, in 4 eased quarter turns | 14px | 10px | 100% | four: blue, yellow, blue, yellow |
+  | Fat head comet | 6s | 16px | 12px | 100% | a fat head, a long thin tail |
+  | Wide halo | 5s | 36px | 24px | 60% | one, very soft |
+  | Slow breathing | 8s, fading 45% to 100% every 4s | 20px | 14px | 100% | one long |
+  | Blue only | 4.5s | 14px | 10px | 100% | one blue |
+
 - **When:** on hover on desktop (from 1200px, with a mouse), and on focus or tap below 1200px.
   "Focused state with glow animation" glows only on focus, on every screen size.
 - **Pills:** they glow on hover unless Pill hover is Grey.

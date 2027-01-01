@@ -41,17 +41,32 @@
   --conversation-canvas-backdrop-color: color-mix(in srgb, var(--color-surface-panel) 40%, transparent);
   --conversation-canvas-backdrop-blur: calc(5 * var(--blur-100)); /* 20px */
 
-  /* Glow "Twin comets" (default): a soft blue and a soft yellow halo that circle the bar
-     or pill on opposite sides (section 4) */
-  --conversation-canvas-glow-first: color-mix(in srgb, var(--canvas-glow-blue) 30%, transparent);
-  --conversation-canvas-glow-second: var(--canvas-glow-yellow); /* already 30% */
-  --conversation-canvas-glow-third: transparent; /* used by Four lobes only */
-  --conversation-canvas-glow-fourth: transparent;
-  --conversation-canvas-glow-gap: 180deg; /* angle from the first halo to the second */
-  --conversation-canvas-glow-distance: var(--space-800); /* how far each halo is off centre */
-  --conversation-canvas-glow-blur: var(--space-1000); /* how soft the halos are */
-  --conversation-canvas-glow-spread: var(--space-100); /* how far they reach past the edge */
-  --conversation-canvas-glow-speed: 4s; /* one full circle */
+  /* The soft grey shade under the search bar (block specification "shadow-400") */
+  --conversation-canvas-bar-shadow:
+    0 var(--depth-100) var(--depth-100) calc(-1 * var(--depth-100)) color-mix(in srgb, var(--color-black) 5%, transparent),
+    0 var(--depth-400) var(--depth-800) calc(-1 * var(--depth-100)) color-mix(in srgb, var(--color-black) 10%, transparent);
+
+  /* Glow "Twin comets" (the default; the other variants: section 4): two comets, each a
+     yellow tail and a blue head, that travel round the bar or pill on opposite sides */
+  --conversation-canvas-glow-blue: color-mix(in srgb, var(--canvas-glow-blue) 30%, transparent);
+  --conversation-canvas-glow-yellow: var(--canvas-glow-yellow); /* already 30% */
+  --conversation-canvas-glow-duration: 4.5s; /* one trip round */
+  --conversation-canvas-glow-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --conversation-canvas-glow-blur: 0.875rem; /* 14px: how soft the comets are */
+  --conversation-canvas-glow-spread: 0.625rem; /* 10px: how far they reach past the edge */
+  --conversation-canvas-glow-opacity: 1;
+
+  /* Where the comets are on the circle round the bar (a conic gradient, from the top) */
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 60deg,
+    var(--conversation-canvas-glow-blue) 115deg,
+    transparent 125deg,
+    transparent 180deg,
+    var(--conversation-canvas-glow-yellow) 240deg,
+    var(--conversation-canvas-glow-blue) 295deg,
+    transparent 305deg;
+  --conversation-canvas-glow-animation: conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
 }
 
 /* 2. Panel (Default, Secondary) -------------------------------------------- */
@@ -173,11 +188,12 @@ main > .section.full-width .conversation-canvas {
 /* 4. Glow ------------------------------------------------------------------- */
 
 /*
- * The glow is made of soft coloured shadows round the bar or pill. A shadow only shows
- * outside the rounded shape, so the see-through bar and pills are not tinted inside.
- * Two values are animated, so they are registered:
- * - the angle turns, so the halos circle the bar;
- * - the strength fades the glow in and out (0% = hidden).
+ * The glow is painted on a layer (::before) a little bigger than the bar or pill:
+ * - its background is a conic gradient (the comets), blurred, turned by the angle;
+ * - its middle, exactly the bar or pill, is masked out, so the colour never shows through
+ *   the see-through bar or pills;
+ * - it is hidden (opacity 0) until a trigger shows it (sections 5 and 10).
+ * The angle is animated, so it is registered.
  */
 @property --conversation-canvas-glow-angle {
   syntax: '<angle>';
@@ -185,80 +201,159 @@ main > .section.full-width .conversation-canvas {
   initial-value: 0deg;
 }
 
-@property --conversation-canvas-glow-strength {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
+/* The layer's own stacking context, so the glow layer stays right behind the bar or pill */
+.conversation-canvas .conversation-canvas-search,
+.conversation-canvas .conversation-canvas-pill {
+  isolation: isolate;
 }
 
 /*
- * Up to four halos on an ellipse round the centre (half as tall as wide, for wide bars):
- * the first at the angle, the second a "gap" further on, the third and fourth opposite
- * them. The third and fourth are transparent unless a variant gives them a colour.
+ * The layer, from the outside in:
+ * - a transparent border ("room"), twice the blur, where the blur fades out;
+ * - the padding: the spread, where the comets are painted;
+ * - the content box: exactly the bar or pill (the "edge" is the width of its CSS border),
+ *   masked out.
  */
-.conversation-canvas .conversation-canvas-search,
-.conversation-canvas .conversation-canvas-pill {
-  --conversation-canvas-glow:
-    calc(cos(var(--conversation-canvas-glow-angle)) * var(--conversation-canvas-glow-distance))
-    calc(sin(var(--conversation-canvas-glow-angle)) * var(--conversation-canvas-glow-distance) / 2)
-    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
-    color-mix(in srgb, var(--conversation-canvas-glow-first) var(--conversation-canvas-glow-strength), transparent),
-    calc(cos(var(--conversation-canvas-glow-angle) + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance))
-    calc(sin(var(--conversation-canvas-glow-angle) + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance) / 2)
-    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
-    color-mix(in srgb, var(--conversation-canvas-glow-second) var(--conversation-canvas-glow-strength), transparent),
-    calc(cos(var(--conversation-canvas-glow-angle) + 180deg) * var(--conversation-canvas-glow-distance))
-    calc(sin(var(--conversation-canvas-glow-angle) + 180deg) * var(--conversation-canvas-glow-distance) / 2)
-    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
-    color-mix(in srgb, var(--conversation-canvas-glow-third) var(--conversation-canvas-glow-strength), transparent),
-    calc(cos(var(--conversation-canvas-glow-angle) + 180deg + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance))
-    calc(sin(var(--conversation-canvas-glow-angle) + 180deg + var(--conversation-canvas-glow-gap)) * var(--conversation-canvas-glow-distance) / 2)
-    var(--conversation-canvas-glow-blur) var(--conversation-canvas-glow-spread)
-    color-mix(in srgb, var(--conversation-canvas-glow-fourth) var(--conversation-canvas-glow-strength), transparent);
+.conversation-canvas .conversation-canvas-search::before,
+.conversation-canvas .conversation-canvas-pill::before {
+  --conversation-canvas-glow-room: calc(2 * var(--conversation-canvas-glow-blur));
 
-  transition: --conversation-canvas-glow-strength var(--motion-duration-base) var(--motion-easing-standard);
+  position: absolute;
+  inset: calc(-1 * (var(--conversation-canvas-glow-edge, 0rem) + var(--conversation-canvas-glow-spread) + var(--conversation-canvas-glow-room)));
+  z-index: -1;
+  padding: var(--conversation-canvas-glow-spread);
+  border: var(--conversation-canvas-glow-room) solid transparent;
+  border-radius: var(--radius-full);
+  background: conic-gradient(from var(--conversation-canvas-glow-angle), var(--conversation-canvas-glow-comets)) padding-box;
+  filter: blur(var(--conversation-canvas-glow-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+  content: '';
+  mask-image: linear-gradient(var(--color-black) 0 0), linear-gradient(var(--color-black) 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
 }
 
-/* Glow variants: each one changes the settings of section 1 */
+/* Glow variants (block specification): each one changes the values of section 1 */
+
+/* Long and soft: 6s, a very long comet, a wide halo, a gentle ease */
 .conversation-canvas.glow-long-and-soft {
-  --conversation-canvas-glow-distance: var(--space-1000);
-  --conversation-canvas-glow-blur: var(--space-1600);
-  --conversation-canvas-glow-speed: 6s;
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --conversation-canvas-glow-blur: 1.5rem;
+  --conversation-canvas-glow-spread: 1rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 110deg,
+    var(--conversation-canvas-glow-blue) 200deg,
+    transparent 215deg;
 }
 
+/* Short and Sharp: 4s, a short comet, a tight blur, a strong ease */
 .conversation-canvas.glow-short-and-sharp {
-  --conversation-canvas-glow-first: var(--canvas-glow-blue);
-  --conversation-canvas-glow-distance: var(--space-100);
-  --conversation-canvas-glow-blur: var(--space-200);
-  --conversation-canvas-glow-spread: 0;
-  --conversation-canvas-glow-speed: 3s;
+  --conversation-canvas-glow-duration: 4s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.83, 0, 0.17, 1);
+  --conversation-canvas-glow-blur: 0.375rem;
+  --conversation-canvas-glow-spread: 0.25rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 30deg,
+    var(--conversation-canvas-glow-blue) 60deg,
+    transparent 64deg;
 }
 
-/* Four lobes: blue, yellow, blue and yellow halos, a quarter turn apart */
+/* Four lobes: 5s, four glows (blue, yellow, blue, yellow) that move on a quarter turn at a time */
 .conversation-canvas.glow-four-lobes {
-  --conversation-canvas-glow-gap: 90deg;
-  --conversation-canvas-glow-third: var(--conversation-canvas-glow-first);
-  --conversation-canvas-glow-fourth: var(--conversation-canvas-glow-second);
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --conversation-canvas-glow-animation: conversation-canvas-glow-quarters var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+  --conversation-canvas-glow-comets:
+    var(--conversation-canvas-glow-blue) 0deg,
+    transparent 40deg,
+    transparent 50deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    transparent 130deg,
+    transparent 140deg,
+    var(--conversation-canvas-glow-blue) 180deg,
+    transparent 220deg,
+    transparent 230deg,
+    var(--conversation-canvas-glow-yellow) 270deg,
+    transparent 310deg,
+    transparent 320deg,
+    var(--conversation-canvas-glow-blue) 360deg;
 }
 
-/* Fat-head comet: both halos close together, so they read as one big comet */
+/* Fat head comet: 6s, a fat head and a long thin tail (the tail starts at a third of the yellow) */
 .conversation-canvas.glow-fat-head-comet {
-  --conversation-canvas-glow-gap: 40deg;
-  --conversation-canvas-glow-spread: var(--space-200);
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-blur: 1rem;
+  --conversation-canvas-glow-spread: 0.75rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    color-mix(in srgb, var(--conversation-canvas-glow-yellow) calc(100% / 3), transparent) 140deg,
+    var(--conversation-canvas-glow-yellow) 215deg,
+    var(--conversation-canvas-glow-blue) 235deg,
+    var(--conversation-canvas-glow-blue) 255deg,
+    transparent 268deg;
 }
 
+/* Wide halo: 5s, very soft and wide, at 60% */
 .conversation-canvas.glow-wide-halo {
-  --conversation-canvas-glow-blur: var(--space-1600);
-  --conversation-canvas-glow-spread: var(--space-400);
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-blur: 2.25rem;
+  --conversation-canvas-glow-spread: 1.5rem;
+  --conversation-canvas-glow-opacity: 0.6;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    var(--conversation-canvas-glow-blue) 170deg,
+    transparent 200deg,
+    transparent 360deg;
 }
 
+/* Slow breathing: 8s, the longest and gentlest; the glow also fades in and out as it turns */
 .conversation-canvas.glow-slow-breathing {
-  --conversation-canvas-glow-speed: 10s;
+  --conversation-canvas-glow-duration: 8s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --conversation-canvas-glow-animation:
+    conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite,
+    conversation-canvas-glow-breathe calc(var(--conversation-canvas-glow-duration) / 2) ease-in-out infinite;
+  --conversation-canvas-glow-blur: 1.25rem;
+  --conversation-canvas-glow-spread: 0.875rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 160deg,
+    var(--conversation-canvas-glow-blue) 290deg,
+    transparent 310deg;
 }
 
+/* Blue only: 4.5s, one blue comet */
 .conversation-canvas.glow-blue-only {
-  --conversation-canvas-glow-second: var(--conversation-canvas-glow-first);
-  --conversation-canvas-glow-fourth: var(--conversation-canvas-glow-third);
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-blue) 120deg,
+    transparent 128deg;
+}
+
+/* One full turn */
+@keyframes conversation-canvas-glow-turn {
+  to { --conversation-canvas-glow-angle: 360deg; }
+}
+
+/* Four lobes: four quarter turns, each one eased */
+@keyframes conversation-canvas-glow-quarters {
+  25% { --conversation-canvas-glow-angle: 90deg; }
+  50% { --conversation-canvas-glow-angle: 180deg; }
+  75% { --conversation-canvas-glow-angle: 270deg; }
+  100% { --conversation-canvas-glow-angle: 360deg; }
+}
+
+/* Slow breathing: from 45% to full strength and back */
+@keyframes conversation-canvas-glow-breathe {
+  0%,
+  100% { opacity: calc(0.45 * var(--conversation-canvas-glow-opacity)); }
+  50% { opacity: var(--conversation-canvas-glow-opacity); }
 }
 
 /* 5. Search bar row (Figma "Prompt bar") ----------------------------------- */
@@ -381,9 +476,14 @@ main > .section.full-width .conversation-canvas {
   background-color: var(--conversation-canvas-bar-background);
   box-shadow:
     inset 0 0 0 var(--border-width-200) var(--conversation-canvas-bar-border), /* the border */
-    var(--conversation-canvas-glow);
+    var(--conversation-canvas-bar-shadow);
   color: var(--conversation-canvas-bar-text);
   backdrop-filter: blur(var(--conversation-canvas-bar-blur));
+}
+
+/* The dock's bar has no grey shade: the dock's own fade is behind it (block specification) */
+.conversation-canvas .conversation-canvas-dock .conversation-canvas-search {
+  --conversation-canvas-bar-shadow: 0 0 transparent;
 }
 
 /* Figma "Input area CTA": the field and the buttons in one row */
@@ -397,32 +497,18 @@ main > .section.full-width .conversation-canvas {
 
 /* Glow triggers (the glow itself: section 4) */
 
-/* Shown on focus or tap on tablet and mobile, and always for "Focused state with glow" */
-.conversation-canvas .conversation-canvas-search:focus-within {
-  --conversation-canvas-glow-strength: 100%;
-
-  animation: conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite;
-}
-
-.conversation-canvas.glow-slow-breathing .conversation-canvas-search:focus-within {
-  animation:
-    conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite,
-    conversation-canvas-breathe 4s ease-in-out infinite;
-}
-
-@keyframes conversation-canvas-turn {
-  to { --conversation-canvas-glow-angle: 360deg; }
-}
-
-@keyframes conversation-canvas-breathe {
-  50% { --conversation-canvas-glow-strength: 40%; }
+/* The bar glows while it has the focus (desktop with a mouse: on hover instead, section 10;
+   "Focused state with glow animation": on focus on every screen) */
+.conversation-canvas .conversation-canvas-search:focus-within::before {
+  opacity: var(--conversation-canvas-glow-opacity);
+  animation: var(--conversation-canvas-glow-animation);
 }
 
 /* Reduced motion: the glow shows, but stands still */
 @media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-search,
-  .conversation-canvas .conversation-canvas-pill {
-    animation: none !important; /* beats every glow trigger and variant above and below */
+  .conversation-canvas .conversation-canvas-search::before,
+  .conversation-canvas .conversation-canvas-pill::before {
+    animation: none !important; /* beats every glow trigger and variant */
   }
 }
 
@@ -655,6 +741,8 @@ main > .section.full-width .conversation-canvas {
 }
 
 .conversation-canvas .conversation-canvas-pill {
+  --conversation-canvas-glow-edge: var(--border-width-100); /* the glow goes round the 1px border */
+
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -671,7 +759,6 @@ main > .section.full-width .conversation-canvas {
   line-height: var(--line-height-label-1);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--conversation-canvas-glow);
   backdrop-filter: blur(var(--conversation-canvas-glass-blur));
 }
 
@@ -691,7 +778,7 @@ main > .section.full-width .conversation-canvas {
 /* The current page (and the section that holds it): a dark, thicker outline */
 .conversation-canvas .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
   border-color: var(--color-text-primary);
-  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-text-primary), var(--conversation-canvas-glow);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-text-primary);
 }
 
 .conversation-canvas .conversation-canvas-link {
@@ -817,6 +904,10 @@ main > .section.full-width .conversation-canvas {
   backdrop-filter: none;
 }
 
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill::before {
+  display: none;
+}
+
 /* BG Style "Dark": light text and outlines on the dark see-through pills */
 .conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill {
   border-color: var(--color-grey-400);
@@ -825,7 +916,7 @@ main > .section.full-width .conversation-canvas {
 
 .conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
   border-color: var(--color-white);
-  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-white), var(--conversation-canvas-glow);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-white);
 }
 
 .conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill:is(:hover, [aria-current]) {
@@ -846,24 +937,15 @@ main > .section.full-width .conversation-canvas {
 
 /* Desktop with a mouse: the glow turns while the pointer is on the bar or a pill */
 @media (width >= 75rem) and (hover: hover) {
-  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:hover,
-  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover {
-    --conversation-canvas-glow-strength: 100%;
-
-    animation: conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite;
-  }
-
-  .conversation-canvas.glow-slow-breathing:not(.search-focus-glow) .conversation-canvas-search:hover,
-  .conversation-canvas.glow-slow-breathing:not(.pill-hover-grey) .conversation-canvas-pill:hover {
-    animation:
-      conversation-canvas-turn var(--conversation-canvas-glow-speed) linear infinite,
-      conversation-canvas-breathe 4s ease-in-out infinite;
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:hover::before,
+  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover::before {
+    opacity: var(--conversation-canvas-glow-opacity);
+    animation: var(--conversation-canvas-glow-animation);
   }
 
   /* On desktop the default bar glows on hover only; "Focused state" glows on focus */
-  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:not(:hover):focus-within {
-    --conversation-canvas-glow-strength: 0%;
-
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:not(:hover):focus-within::before {
+    opacity: 0;
     animation: none;
   }
 }
