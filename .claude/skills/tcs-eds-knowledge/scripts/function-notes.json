@@ -1074,6 +1074,15 @@
       "stage": "menu building (`buildMenuTree`)",
       "sideEffects": "none (pure)"
     },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#asPageName": {
+      "stage": "menu ordering (`menuPlace`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#menuPlace": {
+      "stage": "menu building (`buildMenuTree`, main row only)",
+      "sideEffects": "none (pure)",
+      "example": "menuPlace({ path: '/us/en/home/events', title: 'Events' }) // 4"
+    },
     "blocks/tcs-content/conversation-canvas/canvas-config.js#buildMenuTree": {
       "stage": "first menu open (`fillMenu`)",
       "sideEffects": "none (pure)"

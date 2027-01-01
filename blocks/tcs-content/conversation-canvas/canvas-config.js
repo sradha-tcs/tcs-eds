@@ -158,8 +158,47 @@ export function menuTitle({ path, title }) {
 }
 
 /**
+ * The order of the main menu pills (a TCS requirement). Each entry is one place in the menu
+ * and lists the names a page can have there: the last part of its path, or its title written
+ * the same way ("News & Events" → "news-and-events"). Pages that aren't listed come after
+ * these, in the order of the page index. Sub-pages keep the order of the page index.
+ */
+export const MENU_ORDER = Object.freeze([
+  ['what-we-do'],
+  ['who-we-are'],
+  ['insights'],
+  ['careers'],
+  ['news-and-events', 'news-events', 'events'],
+  ['investors'],
+]);
+
+/**
+ * A text written as a page name: lower case, "&" as "and", other signs as dashes
+ * ("Who We Are" → "who-we-are", "News & Events" → "news-and-events").
+ * @param {string} text
+ * @returns {string}
+ */
+function asPageName(text) {
+  return String(text || '').toLowerCase().replace(/&/g, ' and ').trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/**
+ * The place of a page in MENU_ORDER, or MENU_ORDER.length when it isn't listed.
+ * @param {{ path: string, title: string }} page
+ * @returns {number}
+ */
+export function menuPlace({ path, title }) {
+  const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];
+  const place = MENU_ORDER.findIndex((entry) => names.some((name) => entry.includes(name)));
+  return place === -1 ? MENU_ORDER.length : place;
+}
+
+/**
  * The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth`
- * levels. Pages the index marks as `noindex` and the header/footer fragment pages are left out.
+ * levels. The main menu pages are in the MENU_ORDER order. Pages the index marks as
+ * `noindex` and the header/footer fragment pages are left out.
  * @param {Array<{ path: string, title?: string, robots?: string }>} rows Query index rows
  * @param {string} root Published path of the root page
  * @param {number} depth Levels to list (1 to 3)
@@ -177,7 +216,8 @@ export function buildMenuTree(rows, root, depth) {
     title: menuTitle(byPath.get(path)),
     children: level < depth ? branch(path, level + 1) : [],
   }));
-  return branch(root, 1);
+  // a stable sort: pages with the same place keep the order of the page index
+  return branch(root, 1).sort((a, b) => menuPlace(a) - menuPlace(b));
 }
 
 /**

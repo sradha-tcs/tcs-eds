@@ -99,8 +99,10 @@ listed separately; their parent's entry names them where it matters.
 | [childrenOf](#blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof) | `blocks/tcs-content/conversation-canvas/canvas-config.js:121` | no | no | menu building (`buildMenuTree`, `defaultMenuRoot`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [defaultMenuRoot](#blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot) | `blocks/tcs-content/conversation-canvas/canvas-config.js:136` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:153` | yes | no | menu building (`buildMenuTree`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-config.js:168` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [actionStyle](#blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:190` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [asPageName](#blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename) | `blocks/tcs-content/conversation-canvas/canvas-config.js:181` | no | no | menu ordering (`menuPlace`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [menuPlace](#blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace) | `blocks/tcs-content/conversation-canvas/canvas-config.js:192` | yes | no | menu building (`buildMenuTree`, main row only) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-config.js:207` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [actionStyle](#blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:230` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [isShown](#blocks-tcs-content-conversation-canvas-canvas-controller-js-isshown) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:42` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [barHeight](#blocks-tcs-content-conversation-canvas-canvas-controller-js-barheight) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:53` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [placement](#blocks-tcs-content-conversation-canvas-canvas-controller-js-placement) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:62` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2186,7 +2188,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/conversation-canvas/canvas-config.js`
 
-Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 8a40c0c 2027-01-01.
+Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 
 ### promptList (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-promptlist"></a>
 
@@ -2211,7 +2213,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:161`: `prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### parseMenuDepth (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth"></a>
 
@@ -2236,7 +2238,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:186`: `depth: parseMenuDepth(textOf(fields.menudepth)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### toSitePath (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath"></a>
 
@@ -2261,7 +2263,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:220`: `const currentPath = toSitePath(window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### pageLink (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink"></a>
 
@@ -2286,7 +2288,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:91`: `link.href = pageLink(page.path, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### childrenOf (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof"></a>
 
@@ -2311,7 +2313,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:139`: `let children = childrenOf(paths, root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### defaultMenuRoot (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot"></a>
 
@@ -2336,7 +2338,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:222`: `const menuRoot = toSitePath(root) || defaultMenuRoot(paths, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### menuTitle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle"></a>
 
@@ -2359,24 +2361,74 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:177`: `title: menuTitle(byPath.get(path)),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:216`: `title: menuTitle(byPath.get(path)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+
+### asPageName (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `asPageName`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:181` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A text written as a page name: lower case, "&" as "and", other signs as dashes ("Who We Are" → "who-we-are", "News & Events" → "news-and-events"). |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | menu ordering (`menuPlace`) |
+| 7 | Input parameters | `text`: {string} text |
+| 8 | Return value | {string} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | menuPlace |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:193`: `const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+
+### menuPlace (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `menuPlace`, exported |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:192` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The place of a page in MENU_ORDER, or MENU_ORDER.length when it isn't listed. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | menu building (`buildMenuTree`, main row only) |
+| 7 | Input parameters | `{ path, title }` |
+| 8 | Return value | {number} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `asPageName` |
+| 11 | Consumers | buildMenuTree |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `menuPlace({ path: '/us/en/home/events', title: 'Events' }) // 4` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildMenuTree (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildMenuTree`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:168` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:207` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth` levels. Pages the index marks as `noindex` and the header/footer fragment pages are left out. |
+| 4 | Purpose | The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth` levels. The main menu pages are in the MENU_ORDER order. Pages the index marks as `noindex` and the header/footer fragment pages are left out. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | first menu open (`fillMenu`) |
 | 7 | Input parameters | `rows`; `root`: {string} root Published path of the root page; `depth`: {number} depth Levels to list (1 to 3) |
 | 8 | Return value | {Array<{ path: string, title: string, children: Array }>} |
 | 9 | Side effects | none (pure) |
-| 10 | Dependencies | `childrenOf`, `menuTitle` |
+| 10 | Dependencies | `childrenOf`, `menuTitle`, `menuPlace` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-menu.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2386,14 +2438,14 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:223`: `const pages = buildMenuTree(rows, menuRoot, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### actionStyle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `actionStyle`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:190` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:230` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | How one quick action looks, from the values of its cells (Views, Type, Icon) and the link's formatting. Defaults: Button, Primary; bold = Primary, italic = Secondary. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2411,7 +2463,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:276`: `const { view, type, icon } = actionStyle(values, formatting);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
@@ -3481,7 +3533,7 @@ NOT VERIFIED Last commit: 248c601 2027-01-01.
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 3ccf8d6 2027-01-01 (+ uncommitted changes).
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 33a7c75 2027-01-01.
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -3506,7 +3558,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:36`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 33a7c75 2027-01-01 |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -3531,7 +3583,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:156`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 33a7c75 2027-01-01 |
 
 ### watchHowFocusMoves (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-watchhowfocusmoves"></a>
 
@@ -3556,7 +3608,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:197`: `watchHowFocusMoves();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 33a7c75 2027-01-01 |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -3581,7 +3633,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:157`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 33a7c75 2027-01-01 |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -3606,7 +3658,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 3ccf8d6 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 33a7c75 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 

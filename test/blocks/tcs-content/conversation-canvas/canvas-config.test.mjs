@@ -6,8 +6,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_PROMPTS, LABELS, actionStyle, buildMenuTree, defaultMenuRoot, menuTitle, pageLink,
-  parseMenuDepth, promptList, toSitePath,
+  DEFAULT_PROMPTS, LABELS, MENU_ORDER, actionStyle, buildMenuTree, defaultMenuRoot, menuPlace,
+  menuTitle, pageLink, parseMenuDepth, promptList, toSitePath,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-config.js';
 
 /** The page paths of the site's query index (no titles), as on 2026-12-31. */
@@ -64,7 +64,7 @@ describe('default menu root', () => {
 describe('menu tree', () => {
   it('lists the sub-pages of the root down to the depth', () => {
     const tree = buildMenuTree(INDEX, '/us/en/home', 1);
-    assert.deepEqual(tree.map((page) => page.title), ['Investors', 'Careers', 'What we do']);
+    assert.deepEqual(tree.map((page) => page.title), ['What we do', 'Careers', 'Investors']);
     assert.ok(tree.every((page) => page.children.length === 0));
   });
 
@@ -83,6 +83,42 @@ describe('menu tree', () => {
     const rows = [...INDEX, { path: '/us/en/home/hidden', robots: 'noindex' }];
     assert.ok(!buildMenuTree(rows, '/us/en/home', 1).some((page) => page.path.endsWith('hidden')));
     assert.ok(!buildMenuTree(rows, '/', 1).some((page) => page.path.startsWith('/references')));
+  });
+
+  it('puts the main menu pages in the TCS order, whatever the index order', () => {
+    const home = '/us/en/home';
+    // the order of the site's page index on 2027-01-01
+    const rows = ['', '/investors', '/careers', '/what-we-do', '/events', '/insights', '/who-we-are']
+      .map((path) => ({ path: `${home}${path}` }));
+    assert.deepEqual(
+      buildMenuTree(rows, home, 1).map((page) => page.title),
+      ['What we do', 'Who we are', 'Insights', 'Careers', 'Events', 'Investors'],
+    );
+  });
+
+  it('finds a page by its path or by its title', () => {
+    assert.equal(menuPlace({ path: '/us/en/home/events', title: 'Events' }), 4);
+    assert.equal(menuPlace({ path: '/us/en/home/newsroom', title: 'News & Events' }), 4);
+    assert.equal(menuPlace({ path: '/us/en/home/about', title: 'Who We Are' }), 1);
+  });
+
+  it('puts pages that are not in the list last, in the index order', () => {
+    const home = '/us/en/home';
+    const rows = ['', '/blog', '/careers', '/contact', '/what-we-do']
+      .map((path) => ({ path: `${home}${path}` }));
+    assert.deepEqual(
+      buildMenuTree(rows, home, 1).map((page) => page.title),
+      ['What we do', 'Careers', 'Blog', 'Contact'],
+    );
+    assert.equal(menuPlace({ path: `${home}/blog`, title: 'Blog' }), MENU_ORDER.length);
+  });
+
+  it('keeps sub-pages in the index order', () => {
+    const home = '/us/en/home';
+    const rows = ['', '/what-we-do', '/what-we-do/services', '/what-we-do/insights']
+      .map((path) => ({ path: `${home}${path}` }));
+    const [whatWeDo] = buildMenuTree(rows, home, 2);
+    assert.deepEqual(whatWeDo.children.map((page) => page.title), ['Services', 'Insights']);
   });
 
   it('uses the index title when there is one', () => {

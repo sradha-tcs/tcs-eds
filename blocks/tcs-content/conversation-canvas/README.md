@@ -218,6 +218,13 @@ button is grey (Figma "Inactive") while the field is empty.
   dark part of the page, BG Style Dark) are see-through.
 - **Pages:** they come from `/query-index.json`, loaded the first time the menu opens (Primary
   loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
+- **Order** (a TCS requirement, `MENU_ORDER` in `canvas-config.js`): the main row is always
+  What we do, Who we are, Insights, Careers, News & Events, Investors, whatever the order of
+  the index. A page is found by the last part of its path or by its title written the same
+  way (`events`, `news-events` or "News & Events" all take the 5th place). Pages that aren't
+  listed follow, in the index order; sub-pages keep the index order.
+- **Names:** the page's title in the index, else the last part of its path written out
+  (`who-we-are` → "Who we are"). The index has no titles today, so `/events` shows "Events".
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
   page and steps down while a level has only one page (`/us` → `/us/en` → `/us/en/home`).
 - **Sections** (Menu depth 2 or 3): a page with sub-pages is a button with a chevron. It
