@@ -51,7 +51,7 @@
         "owner": "TCS",
         "stage": "eager: `decorateMain()` → `decorateProxySections()` (also for fragments and editor section updates)",
         "blocks": "every section (page, fragment, nav, footer)",
-        "variations": "section properties: Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name"
+        "variations": "section properties: Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name"
       }
     },
     "blocks/tcs-proxy/proxy-section/section-config.js": {
@@ -62,7 +62,7 @@
         "sideEffects": "none (pure)",
         "accessibility": "none (no visible output)",
         "performance": "pure and synchronous",
-        "tests": "indirect: `npm run check:section-model` imports this file and checks its values against the model and CSS; no unit tests (`TEST-05`)",
+        "tests": "`test/blocks/tcs-proxy/proxy-section/section-config.test.mjs` (`node --test test/`); also `npm run check:section-model`, which checks its values against the model and CSS",
         "blocks": "proxy-section"
       }
     },
@@ -228,7 +228,7 @@
       "stage": "eager: first call in `loadEager()`",
       "sideEffects": "adds the `template` and `theme` metadata values as classes on `<body>`",
       "returns": "nothing",
-      "limitations": "Page-level theme classes are separate from the section Style Mode (`theme-light` / `theme-dark` on sections)."
+      "limitations": "Page-level theme classes are separate from the section Style (`theme-light` for Grey, `dark` for Dark on sections)."
     },
     "scripts/aem.js#wrapTextNodes": {
       "stage": "eager or lazy: `decorateBlock()`",
@@ -528,14 +528,14 @@
       "performance": "none"
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateBackgroundImage": {
-      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image` and maybe `no-background-overlay`",
+      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image`, plus `has-background-overlay` when the section has a Style colour (Grey, Dark)",
       "returns": "nothing",
       "accessibility": "decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`)",
       "performance": "the first section loads its image eagerly (possible LCP), others lazily",
       "limitations": "Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML."
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#enhanceSection": {
-      "sideEffects": "adds `fixed-width` / `full-width`, `theme-*` and `bg-*` (only when Style Mode or a colour was saved), `rounded-edge`; background image; anchor",
+      "sideEffects": "adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `bg-grey theme-light light` / `bg-dark dark` (Style Grey / Dark; Default adds none), `rounded-edge`; background image; anchor",
       "returns": "nothing",
       "accessibility": "theme classes switch the colour roles, so contrast comes from the tokens",
       "performance": "small"
@@ -548,19 +548,20 @@
       "example": "decorateProxySections(main)"
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#toAnchorId": {
-      "example": "toAnchorId('Our Services!') // 'our-services'",
-      "limitations": "Leading digits and hyphens are dropped; may return `''`."
+      "example": "toAnchorId('#our-offices') // 'our-offices'; toAnchorId('Our Offices') // 'our-offices'",
+      "limitations": "A valid name (`ANCHOR_PATTERN`) is kept as typed without its leading `#` (digits and repeated hyphens stay). Other input is normalised; may return `''`."
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#isTrue": {
       "purpose": "True for the string or boolean `true` (case and whitespace ignored).",
       "returns": "boolean"
     },
-    "blocks/tcs-proxy/proxy-section/section-config.js#isFalse": {
-      "purpose": "True for the string or boolean `false` (case and whitespace ignored).",
-      "returns": "boolean"
+    "blocks/tcs-proxy/proxy-section/section-config.js#readValue": {
+      "purpose": "A property under its current name, else under the name existing content saved it with (`sectionwidth`, else `contentwidth`).",
+      "returns": "the value, or `undefined` when neither is set",
+      "limitations": "An empty current value counts as not set, so the old value is used."
     },
     "blocks/tcs-proxy/proxy-section/section-config.js#resolveSectionConfig": {
-      "returns": "`{ contentWidth, styleMode, backgroundColor, roundedEdge, image, warnings }`",
+      "returns": "`{ sectionWidth, textWidth, sectionStyle, roundedEdge, image, warnings }`",
       "errors": "never throws: invalid values fall back to the approved default and are listed in `warnings`",
       "example": "resolveSectionConfig(section.dataset)"
     },

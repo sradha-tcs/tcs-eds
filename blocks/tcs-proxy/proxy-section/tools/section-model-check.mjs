@@ -30,6 +30,7 @@ const paths = {
   ootb: resolve(root, 'models/_section.json'),
   proxyModel: resolve(proxyDir, 'proxy-section.model.json'),
   proxyCss: resolve(proxyDir, 'proxy-section.css'),
+  globalCss: resolve(root, 'styles/global.css'),
   config: resolve(proxyDir, 'section-config.js'),
   baseline: resolve(proxyDir, 'upstream-baseline.json'),
   registryModels: resolve(root, 'models/_component-models.json'),
@@ -87,8 +88,11 @@ async function validate() {
       paths.filters, paths.definitions, paths.governance, paths.manifest,
     ].map(readJson),
   );
-  const [registryModels, registryFilters, registryDefinitions, css] = await Promise.all(
-    [paths.registryModels, paths.registryFilters, paths.registryDefinitions, paths.proxyCss].map((p) => readFile(p, 'utf-8')),
+  const [registryModels, registryFilters, registryDefinitions, css, globalCss] = await Promise.all(
+    [
+      paths.registryModels, paths.registryFilters, paths.registryDefinitions,
+      paths.proxyCss, paths.globalCss,
+    ].map((p) => readFile(p, 'utf-8')),
   );
   const config = await import(pathToFileURL(paths.config).href);
 
@@ -148,24 +152,28 @@ async function validate() {
   // 4. model <-> section-config.js
   const field = (name) => tcsFields.find((f) => f.name === name) || {};
   const optionValues = (name) => (field(name).options || []).map((o) => o.value);
-  check(same(optionValues('contentWidth'), config.CONTENT_WIDTHS), 'Content Width options match section-config.js');
-  check(field('contentWidth').value === config.SECTION_DEFAULTS.contentWidth, 'Content Width default matches');
-  check(same(optionValues('styleMode'), Object.keys(config.STYLE_MODES)), 'Style Mode options match');
-  check(field('styleMode').value === config.SECTION_DEFAULTS.styleMode, 'Style Mode default matches');
-  Object.entries(config.BACKGROUND_COLORS).forEach(([mode, palette]) => {
-    const f = field(palette.field);
-    check(same(optionValues(palette.field), Object.keys(palette.options)), `Background Color (${mode}) options match`);
-    check(f.value === palette.default, `Background Color (${mode}) default matches`);
-    check((f.options || []).every((o) => palette.options[o.value]?.label === o.name), `Background Color (${mode}) labels match`);
-    check(same(conditionVars(f.condition), ['styleMode']), `Background Color (${mode}) is shown by Style Mode`);
-    Object.keys(palette.options).forEach((value) => {
-      check(new RegExp(`\\.bg-${value}\\b`).test(css), `proxy-section.css styles .bg-${value}`);
+  check(same(optionValues('sectionWidth'), config.SECTION_WIDTHS), 'Width Type options match section-config.js');
+  check(field('sectionWidth').value === config.SECTION_DEFAULTS.sectionWidth, 'Width Type default matches');
+  check(same(optionValues('textWidth'), config.TEXT_WIDTHS), 'Text width options match section-config.js');
+  check(field('textWidth').value === config.SECTION_DEFAULTS.textWidth, 'Text width default matches');
+  const textWidthClasses = config.TEXT_WIDTHS
+    .filter((value) => value !== config.SECTION_DEFAULTS.textWidth);
+  textWidthClasses.forEach((value) => {
+    check(new RegExp(`\\.${value}\\b`).test(css), `proxy-section.css styles .${value}`);
+  });
+  check(/\.has-background-overlay\b/.test(css), 'proxy-section.css styles .has-background-overlay (image overlay)');
+  check(same(optionValues('sectionStyle'), Object.keys(config.SECTION_STYLES)), 'Style options match section-config.js');
+  check(field('sectionStyle').value === config.SECTION_DEFAULTS.sectionStyle, 'Style default matches');
+  check((field('sectionStyle').options || []).every((o) => config.SECTION_STYLES[o.value]?.label === o.name), 'Style labels match');
+  check(tcsNames[0] === 'sectionStyle', 'Style is the first TCS field (right after Section Name, as in the requirements)', tcsNames[0]);
+  check(config.SECTION_STYLES[''].classes.length === 0, 'Style Default (blank) applies no colour (no classes)');
+  Object.values(config.SECTION_STYLES).forEach((style) => {
+    style.classes.forEach((cls) => {
+      check(new RegExp(`\\.${cls}\\b`).test(globalCss), `Style ${style.label}: global.css styles .${cls}`);
     });
   });
-  check(same(optionValues('backgroundPosition'), Object.keys(config.BACKGROUND_POSITIONS)), 'Image Focal Point options match');
   check(field('roundedEdge').value === config.SECTION_DEFAULTS.roundedEdge, 'Rounded Edge default matches');
-  check(field('backgroundOverlay').value === config.SECTION_DEFAULTS.backgroundOverlay, 'Image Overlay default matches');
-  check(field('id').validation?.regExp === config.ANCHOR_PATTERN, 'Anchor Name validation matches section-config.js');
+  check(field('id').validation?.regExp === config.ANCHOR_PATTERN, 'Anchor name validation matches section-config.js');
 
   // 5. registration
   check(

@@ -2,6 +2,59 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
+
+- The theme overlay tints a background image only with Style Grey or Dark
+  (`resolveSectionConfig()` `image.overlay`, class `.has-background-overlay`). With Style
+  Default the image shows as is; the Background Image description asks authors to check
+  the text contrast.
+
+## 2027-01-01: Proxy Section Style position and Default (verified on branch `feature/section` from `tcs-eds` `07f1f6f`)
+
+- **Style** is the first TCS field, right after Section Name (Proxy Section and Columns
+  Container), as in the requirements. The model check enforces the position.
+- **Default (blank) applies no colour:** `legacyStyle()` removed, so values saved with the
+  former Style Mode / Background Color no longer colour a section. The model check and
+  unit tests confirm Default sets no class.
+
+## 2026-12-31: Proxy Section Image Overlay and Focal Point removed (verified on branch `feature/section` from `tcs-eds` `a6238c9`)
+
+- `backgroundOverlay` and `backgroundPosition` removed from the dialog, `section-config.js`
+  (`BACKGROUND_POSITIONS`), `proxy-section.js`, the model check and `tcsExtensions`.
+- Every background image keeps the theme overlay (always on) and is cropped around its
+  centre. The `.no-background-overlay` class and `--section-background-position` are gone.
+- Saved values stay in the content and are ignored, without warnings. Proxy Section uses
+  8 dialog cells, Columns Container 14 (limit 17).
+
+## 2026-12-31: Proxy Section Style field (verified on branch `feature/section` from `tcs-eds` `82bbda8`)
+
+- **Style** (`sectionStyle`) replaces Style Mode, Background Color (Light) and Background
+  Color (Dark): Default (blank, no class), Grey (`bg-grey theme-light light`), Dark
+  (`bg-dark dark`). Colours, roles and band spacing come from the global `.light` /
+  `.dark` / `.theme-light` rules; the `.bg-*` rules in `proxy-section.css` are gone.
+- **Existing content:** `legacyStyle()` maps the saved Style Mode / Background Color
+  (Dark Mode → Dark, Light grey → Grey, White / None → Default) until a Style is saved.
+- **Not added (on request):** Navy (`bg-navy-color`) and Dark Green (`bg-dark-green`); no
+  approved colour token exists. A saved unknown value falls back to Default with a warning.
+- Columns Container is back within `xwalk/max-cells` (16 of 17); `npm run lint` passes.
+
+## 2026-12-31: Proxy Section requirements, first part (verified on branch `feature/section` from `tcs-eds` `219eb7b`)
+
+- **Width Type:** `contentWidth` renamed to `sectionWidth`, default Full Width (was Fixed
+  Width). `resolveSectionConfig()` still reads `contentWidth` through the new
+  `readValue()`, so existing sections render as before. Fixed Width behaviour unchanged.
+- **Text width** (new, `textWidth`): With Right Space keeps default content in the left
+  half of the row from 75rem (`proxy-section.css`); blocks keep their width.
+- **Anchor name:** rule `^#?[a-z0-9][a-z0-9-]*$`; `toAnchorId()` keeps a valid name as
+  typed without its `#`. The property stays `id` (the id is in the initial HTML).
+- **Image alt text:** label and description only; the property stays
+  `backgroundImageDescription` (an `Alt` suffix would collapse into `backgroundImage`).
+- **Not done (decision pending):** the single Style field (colours not defined), Fixed
+  Width fix, renames of `name` / `id`. Columns Container now fails `xwalk/max-cells`
+  (18 of 17) because it reuses every Proxy Section field; left as it is on request.
+- First unit tests for `section-config.js`. `section-development.md`, `universal-editor.md`,
+  `accessibility.md`, onboarding, catalog and function notes updated.
+
 ## 2027-01-01: History Timeline Milestone is a block item (working tree on `feature/5-blocks`, after `3088749`)
 
 - `_history-timeline.json`: the Milestone definition (`history-timeline-item`) uses `core/franklin/components/block/v1/block/item`, as Adobe's container blocks (boilerplate `_cards.json`) do, so each Milestone renders as a row of the timeline. It was `core/franklin/components/block/v1/block`. Milestones saved before keep their stored resource type; add them again if one doesn't render as a card.

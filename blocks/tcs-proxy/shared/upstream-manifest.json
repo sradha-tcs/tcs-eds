@@ -162,20 +162,17 @@
           "basedOn": "section",
           "reason": "TCS dialog for Proxy Section (2026-12-27). Adobe's \"section\" model stays exactly as Adobe ships it, for sections that use it.",
           "adobeFieldExclusions": {
-            "style": "Removed from the Proxy Section dialog on request (2026-12-27). Background Color replaces the Highlight style. Saved values stay in the content and still render as a class."
+            "style": "Removed from the Proxy Section dialog on request (2026-12-27). The TCS Style field (sectionStyle: Default, Grey, Dark) replaces the Highlight style. Saved values stay in the content and still render as a class."
           }
         }
       },
       "tcsExtensions": [
-        "contentWidth",
-        "styleMode",
-        "backgroundColorLight",
-        "backgroundColorDark",
+        "sectionWidth",
+        "textWidth",
+        "sectionStyle",
         "roundedEdge",
         "backgroundImage",
         "backgroundImageDescription",
-        "backgroundOverlay",
-        "backgroundPosition",
         "id"
       ],
       "runtimeFiles": [

@@ -62,8 +62,8 @@
 8. **Adobe files are untouched.** TCS changes go through the proxies
    (`blocks/tcs-proxy/`).
 9. **Allowlisted insertion.** Governed by `component-governance.json`.
-10. **Sections carry the layout and theme.** Content Width, Style Mode, Background Color,
-    Rounded Edge, Background Image, Anchor Name.
+10. **Sections carry the layout and theme.** Width Type, Text width, Style,
+    Rounded Edge, Background Image, Anchor name.
 11. **WCAG 2.2 AA** for all UI and all generated HTML (`accessibility.md`).
 12. **Approval.** Nothing is committed, pushed, merged, deployed, previewed or published
     without explicit approval.
@@ -207,13 +207,13 @@ section, and compare its dialog with `component-models.json` (`section` or
 1. Read `decorators.md` section 1 and find each step in `scripts/scripts.js`.
 2. Make a local draft page (`drafts/`, served with `--html-folder drafts`) with three
    sections: default content with a bold link; a section with `section-metadata`
-   (`stylemode` `dark`, `id` `Our Services!`) holding a Fragment block; a section with an
-   invalid `contentwidth`.
+   (`sectionstyle` `bg-dark`, `id` `Our Services!`) holding a Fragment block; a section with an
+   invalid `sectionwidth`.
 3. Load it and, in the network panel, put the requests in order: `scripts.js`,
    `proxy-section.js`, the fragment CSS and JS, the fragment and nav fetches, `delayed.js`.
 4. Check the results: the bold link is `a.button.primary` in `p.button-wrapper`; the dark
-   section has `theme-dark bg-dark-canvas` and `id="our-services"`; the invalid width fell
-   back to `fixed-width` with a console warning.
+   section has `bg-dark dark` and `id="our-services"`; the invalid width fell
+   back to `full-width` with a console warning.
 5. Run snippet 2 of `testing.md` section 9: the second run changes nothing.
 
 **Done when** you can say which function runs first, which runs per section and per

@@ -60,7 +60,7 @@
       "decorators": "none: the server-rendered `<picture>` is used as is; `waitForFirstImage` sets `loading=eager` on the first section's first image"
     },
     "proxy-section": {
-      "purpose": "Page section: groups content and sets its layout and theme (Content Width, Style Mode, Background Color, Rounded Edge, Background Image, Anchor Name).",
+      "purpose": "Page section: groups content and sets its layout and theme (Width Type, Text width, Style, Rounded Edge, Background Image, Anchor name).",
       "accessibility": "Decorative background images are aria-hidden CSS backgrounds; filling the alt text renders a `<picture>` with that alt. Anchor ids are normalised and unique. Light Mode None keeps light text colours, so use it on light page backgrounds only.",
       "limitations": "Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11).",
       "related": [
@@ -138,7 +138,7 @@
     "columns-container": {
       "classification": "static (class 1, `repository-boundaries.md`)",
       "edgeFunctions": "none",
-      "purpose": "A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style mode, background, id) plus Layout (columns per row, gap, alignment, side by side from tablet (37.5rem, the default for new containers) or desktop (75rem)).",
+      "purpose": "A section type that lays its components out in up to 4 columns; each Column Break starts a column. Uses every Proxy Section property (width, style, background image, id) plus Layout (columns per row, gap, alignment, side by side from tablet (37.5rem, the default for new containers) or desktop (75rem)).",
       "accessibility": "Columns are in reading order (stacked on mobile); markers and hints are hidden on the page.",
       "limitations": "Column and container spacing options of the source were dropped (section spacing applies). The source \"large\" breakpoint maps to desktop (75rem). Containers saved with \"Side by side from: Desktop\" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor.",
       "related": [
