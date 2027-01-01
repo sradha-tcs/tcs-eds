@@ -1,0 +1,256 @@
+{
+  "definitions": [
+    {
+      "title": "Video",
+      "id": "video",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Video",
+              "model": "video",
+              "key-value": true,
+              "privacyMode": true,
+              "playback": "click",
+              "muted": false,
+              "loop": false,
+              "controls": true,
+              "openInModal": false,
+              "pauseOffscreen": true,
+              "aspectRatio": "16:9",
+              "alignment": "center",
+              "roundedCorners": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "video",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "videoTab",
+          "label": "Video"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoURL",
+          "label": "Video",
+          "description": "A video file from AEM Assets (MP4, WebM), or a YouTube or Vimeo link. Other addresses are shown as a link, not played.",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "videoName",
+          "label": "Title",
+          "description": "Names the video for screen readers (e.g. \"TCS AI lab tour\"), the Play button and the transcript link; not shown on the page."
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "videoCaption",
+          "label": "Caption",
+          "description": "Shown below the video."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoTranscript",
+          "label": "Transcript",
+          "description": "A page or document with the transcript; shown as a link below the video."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "videoPosterImage",
+          "label": "Poster Image",
+          "description": "Shown before the video plays, with a play button (Click playback).",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "videoPosterImageAlt",
+          "label": "Poster Image Alt Text",
+          "description": "Describes the poster image. Leave empty when the title already says what the video shows."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "videoCaptionFile",
+          "label": "Captions File (WebVTT)",
+          "description": "Subtitles for video files (.vtt); YouTube and Vimeo use the captions added there."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "captionsLanguage",
+          "label": "Captions Language",
+          "description": "Language code, e.g. en, de, ja (default: the page language).",
+          "validation": {
+            "regExp": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+            "customErrorMsg": "Use a language code such as en, de or en-GB."
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "captionsName",
+          "label": "Captions Name",
+          "description": "Shown in the player's captions menu, e.g. English."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "privacyMode",
+          "label": "Privacy-enhanced Mode",
+          "description": "YouTube: no cookies until the video plays (youtube-nocookie.com); Vimeo: do not track.",
+          "value": true
+        },
+        {
+          "component": "tab",
+          "name": "playbackTab",
+          "label": "Playback"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "playback",
+          "label": "Playback",
+          "description": "In the editor, and for visitors who prefer reduced motion, autoplay and background videos show the play button instead.",
+          "value": "click",
+          "options": [
+            {
+              "name": "Play button (on the poster image)",
+              "value": "click"
+            },
+            {
+              "name": "Autoplay when in view (muted)",
+              "value": "autoplay"
+            },
+            {
+              "name": "Background video (autoplay, muted, loop, no controls)",
+              "value": "background"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "muted",
+          "label": "Muted",
+          "description": "Start without sound (always on for autoplay and background videos).",
+          "value": false
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "loop",
+          "label": "Loop",
+          "value": false
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "controls",
+          "label": "Show Player Controls",
+          "description": "Background videos never show controls. Without controls, a Pause / Play button is shown on the video.",
+          "value": true
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "openInModal",
+          "label": "Play Video in Modal",
+          "description": "The play button opens the video in a dialog over the page.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "playback"
+              },
+              "click"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "pauseOffscreen",
+          "label": "Pause When Out of View",
+          "description": "Autoplay and background video files pause when scrolled away and resume when back.",
+          "value": true
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "aspectRatio",
+          "label": "Aspect Ratio",
+          "value": "16:9",
+          "options": [
+            {
+              "name": "16:9 (widescreen)",
+              "value": "16:9"
+            },
+            {
+              "name": "4:3",
+              "value": "4:3"
+            },
+            {
+              "name": "1:1 (square)",
+              "value": "1:1"
+            },
+            {
+              "name": "21:9 (cinema)",
+              "value": "21:9"
+            },
+            {
+              "name": "9:16 (vertical)",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "alignment",
+          "label": "Alignment",
+          "description": "For sizes other than full width. For an edge-to-edge video, set the section's Content Width to Full Width.",
+          "value": "center",
+          "options": [
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "roundedCorners",
+          "label": "Rounded Corners",
+          "description": "Off by default: the design uses square corners.",
+          "value": false
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

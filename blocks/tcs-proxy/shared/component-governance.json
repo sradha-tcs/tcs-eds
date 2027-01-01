@@ -44,7 +44,6 @@
       "components": [
         "proxy-text",
         "proxy-image",
-        "proxy-button",
         "proxy-title",
         "fragment",
         "embed",
@@ -52,6 +51,10 @@
         "separator",
         "header",
         "footer",
+        "video",
+        "history-timeline",
+        "proxy-button",
+        "quote",
         "panel-block"
       ]
     },
@@ -63,14 +66,29 @@
         "proxy-text",
         "proxy-title",
         "proxy-image",
-        "proxy-button",
         "fragment",
         "embed",
         "modal",
         "separator",
         "header",
         "footer",
+        "video",
+        "history-timeline",
+        "proxy-button",
+        "quote",
         "panel-block"
+      ]
+    },
+    "proxy-text": {
+      "description": "Proxy Text block: no children; its filter only sets the rich-text toolbar (rte). Filter defined in proxy-text.model.json.",
+      "definition": "proxy-text",
+      "components": []
+    },
+    "history-timeline": {
+      "description": "History Timeline milestones.",
+      "definition": "history-timeline",
+      "components": [
+        "history-timeline-item"
       ]
     },
     "panel-block": {

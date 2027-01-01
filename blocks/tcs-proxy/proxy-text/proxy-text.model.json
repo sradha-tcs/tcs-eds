@@ -1,14 +1,226 @@
 {
   "definitions": [
     {
-      "...": "../../../models/_text.json#/definitions/text",
+      "title": "Proxy Text",
       "id": "proxy-text",
-      "title": "Proxy Text"
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Proxy Text",
+              "model": "proxy-text",
+              "filter": "proxy-text",
+              "key-value": true
+            }
+          }
+        }
+      }
     }
   ],
   "models": [
     {
-      "...": "../../../models/_text.json#/models"
+      "id": "proxy-text",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "contentTab",
+          "label": "Content"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Text",
+          "description": "The text. To colour some words, select them, choose Link and enter #black, #grey-600, #white or #grey-200 (the words show in that colour, not as a link). Use the Style tab for whole-block type style, colour and alignment."
+        },
+        {
+          "component": "tab",
+          "name": "styleTab",
+          "label": "Style"
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "textAnimation",
+          "label": "Enable Text Animation",
+          "description": "Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion).",
+          "value": false
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "maxTextContentWidth",
+          "label": "Maximum width",
+          "description": "Limits the line length from 600px; full width on smaller screens. Right Space: reserves 30% of the block width on the right.",
+          "value": "",
+          "options": [
+            {
+              "name": "Full width",
+              "value": ""
+            },
+            {
+              "name": "Right Space (30%)",
+              "value": "space-right-block-25"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textStyle",
+          "label": "Text Style",
+          "description": "The font type of the paragraphs and lists; headings keep their own (choose Paragraph or H1-H6 in the toolbar). Applies to the whole text: published pages keep no per-paragraph fonts.",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Display 1",
+              "value": "display-1"
+            },
+            {
+              "name": "Display 2",
+              "value": "display-2"
+            },
+            {
+              "name": "Display 3",
+              "value": "display-3"
+            },
+            {
+              "name": "Body 1",
+              "value": "body-1"
+            },
+            {
+              "name": "Body 2",
+              "value": "body-2"
+            },
+            {
+              "name": "Body 3",
+              "value": "body-3"
+            },
+            {
+              "name": "Label 1",
+              "value": "label-1"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textColor",
+          "label": "Text Colour",
+          "description": "The colour of the whole text; links keep their link colour. To colour some words, link them to #black, #grey-600, #white or #grey-200 in the Text field. White and Grey 200 are for dark backgrounds.",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Black (#0C0C0C)",
+              "value": "black"
+            },
+            {
+              "name": "Grey 600 (#626262)",
+              "value": "grey-600"
+            },
+            {
+              "name": "White (#FFFFFF)",
+              "value": "white"
+            },
+            {
+              "name": "Grey 200 (#CDCDCD)",
+              "value": "grey-200"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "textAlignment",
+          "label": "Alignment",
+          "description": "The alignment of the whole text: published pages keep no per-paragraph alignment.",
+          "value": "",
+          "options": [
+            {
+              "name": "Left",
+              "value": ""
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "proxy-text",
+      "components": [],
+      "rte": {
+        "toolbar": {
+          "format": [
+            "bold",
+            "italic",
+            "underline",
+            "strike",
+            "code_inline"
+          ],
+          "blocks": [
+            "paragraph",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "list": [
+            "bullet_list",
+            "ordered_list"
+          ],
+          "indentation": [
+            "indent",
+            "outdent"
+          ],
+          "insert": [
+            "link",
+            "unlink",
+            "image",
+            "special_characters"
+          ],
+          "sr_script": [
+            "superscript",
+            "subscript"
+          ],
+          "editor": [
+            "removeformat",
+            "clean_unsupported_tags",
+            "paste_text"
+          ],
+          "sections": [
+            "format",
+            "blocks",
+            "list",
+            "indentation",
+            "insert",
+            "sr_script",
+            "editor"
+          ]
+        }
+      }
     }
   ]
 }

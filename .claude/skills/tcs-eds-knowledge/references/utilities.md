@@ -56,7 +56,7 @@ is needed to use them.
 | B. Content | Authoring property parsing with fallbacks | `resolveSectionConfig(dataset)` (sections; the pattern to copy for a block config) | `blocks/tcs-proxy/proxy-section/section-config.js` |
 | C. Presentation | Responsive image | `createOptimizedPicture(src, alt, eager, breakpoints)` | `scripts/aem.js` |
 | C. Presentation | Theme mapping | CSS: `.theme-light` / `.theme-dark` tokens. No JS helper: blocks use role tokens (`css-design-system.md`) | `styles/global.css` |
-| C. Presentation | Section classes | `STYLE_MODES`, `BACKGROUND_COLORS`, `CONTENT_WIDTHS` constants | `section-config.js` |
+| C. Presentation | Section classes | `SECTION_WIDTHS`, `TEXT_WIDTHS`, `SECTION_STYLES` constants | `section-config.js` |
 | C. Presentation | Breakpoints in JS | `window.matchMedia('(min-width: 37.5rem)')` (rem, matching the CSS); no shared helper (the header defines its own `isDesktop`) | |
 | D. Block | Load / re-load a block | `loadBlock(block)` (grouped folders), `getBlockPath(name)` | `scripts/scripts.js` |
 | D. Block | Mark a block | `decorateBlock(block)` | `scripts/aem.js` |

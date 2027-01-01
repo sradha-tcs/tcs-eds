@@ -10,6 +10,12 @@
  *   Hide Block        checkbox (No)  .hide-block     hidden on the page, faded in the editor
  *   Animation Type    dropdown       .animate-*      scripts.js runs it when the block scrolls
  *                                                    into view; motion tokens from global.css
+ *   Motion Speed      dropdown       .motion-fast / .motion-slow (Medium: none)
+ *                                    0.3s / 0.9s instead of 0.6s
+ *   Animation Trigger dropdown       .motion-on-load (On Scroll: none) plays it once the
+ *                                    block is ready, wherever it is on the page
+ *                     Motion Speed and Animation Trigger are offered only in Proxy Button's
+ *                     dialog (blocks/tcs-proxy/proxy-button), not in the shared tab.
  *   Padding Left / Right / Top / Bottom
  *   Margin Left / Right / Top / Bottom
  *                     dropdowns      .padding-{side}-{N}, .margin-{side}-{N}
@@ -47,6 +53,15 @@
   --animation-fade-distance: var(--space-800);
   --animation-slide-distance: 100%;
   --animation-scale: 0.9;
+}
+
+/* Motion Speed (keep in sync with MOTION_SPEEDS_MS in scripts/scripts.js) */
+.block.animate-ready.motion-fast {
+  --animation-duration: 300ms;
+}
+
+.block.animate-ready.motion-slow {
+  --animation-duration: 900ms;
 }
 
 /* no sideways scrolling while items move in from the side */
