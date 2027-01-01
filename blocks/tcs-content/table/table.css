@@ -1,0 +1,80 @@
+/*
+ * Table: a native <table> (table.js) in a scroll region. Mobile first: narrow
+ * screens scroll the table sideways (data tables are exempt from WCAG 1.4.10 reflow),
+ * wider screens give the cells more room. Colours are the TCS colour roles, so the
+ * table follows Light and Dark sections.
+ * Options: striped (every second body row tinted), bordered (a border on every cell),
+ * no-header and row-headers (th cells, styled like the header row).
+ */
+.table .table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.table .table-scroll:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  color: var(--color-text-primary);
+}
+
+.table caption {
+  margin-block-end: var(--space-400);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-6);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading-6);
+  text-align: start;
+}
+
+.table th,
+.table td {
+  min-width: 8rem;
+  padding: var(--space-300) var(--space-400);
+  border-block-end: var(--border-width-100) solid var(--color-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: var(--font-weight-bold);
+}
+
+.table thead th {
+  border-block-end: var(--border-width-200) solid var(--color-border-strong);
+  background-color: var(--color-surface-canvas);
+}
+
+/* rich text inside cells: no extra outer spacing */
+.table :is(th, td) > :first-child {
+  margin-block-start: 0;
+}
+
+.table :is(th, td) > :last-child {
+  margin-block-end: 0;
+}
+
+/* Striped rows */
+.table.striped tbody tr:nth-child(even) {
+  background-color: var(--color-surface-canvas);
+}
+
+/* Bordered cells */
+.table.bordered th,
+.table.bordered td {
+  border: var(--border-width-100) solid var(--color-border-strong);
+}
+
+@media (width >= 37.5rem) {
+  .table th,
+  .table td {
+    min-width: 0;
+    padding: var(--space-400) var(--space-600);
+  }
+}

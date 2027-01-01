@@ -2,6 +2,17 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Table block (verified on branch `feature/table` from `tcs-eds` `develop` `219eb7b`)
+
+- **New component** `table` (TCS Content, container block) with item `table-row` (Column 1-4,
+  rich text) and an optional Caption: rendered as a native `<table>` (caption, `th scope`),
+  in a scroll region that is focusable only while it overflows. Options (`classes`):
+  `striped`, `bordered`, `no-header`, `row-headers`; the standard Additional properties.
+  Columns = the right-most column with content (max 4, `xwalk/max-cells`). Insertable in
+  `section` (appended to the section filter and governance); governance `containers.table`
+  allows `table-row`. `BLOCK_PATHS` entry. Catalog and function notes added;
+  `component-governance.md` sections 1-2 brought up to date.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

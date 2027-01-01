@@ -146,6 +146,14 @@
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
+    },
+    "blocks/tcs-content/table/table.js": {
+      "summary": "Table block: builds a native <table> (caption, thead, tbody) from the authored Caption and Table Rows, inside a labelled scroll region.",
+      "defaults": {
+        "owner": "TCS (branch `feature/table`)",
+        "accessibility": "caption, th scope col/row, scroll region focusable only while it overflows",
+        "performance": "small and synchronous; one ResizeObserver per table"
+      }
     }
   },
   "functions": {
@@ -960,6 +968,34 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-content/table/table.js#hasContent": {
+      "stage": "Table `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "Whether an authored cell has text or media.",
+      "returns": "boolean"
+    },
+    "blocks/tcs-content/table/table.js#columnCount": {
+      "stage": "Table `decorate()`",
+      "sideEffects": "none (pure)",
+      "purpose": "The number of columns: the right-most column (max 4) with content in any row, at least 1.",
+      "returns": "number"
+    },
+    "blocks/tcs-content/table/table.js#buildCell": {
+      "stage": "Table `decorate()`",
+      "sideEffects": "moves the authored cell's content and editor instrumentation into the new th/td",
+      "returns": "HTMLTableCellElement"
+    },
+    "blocks/tcs-content/table/table.js#watchOverflow": {
+      "stage": "Table `decorate()`; every resize of the scroll region",
+      "sideEffects": "sets or removes tabindex=0 on the region; one ResizeObserver",
+      "accessibility": "keyboard users can scroll an overflowing table; no extra tab stop otherwise"
+    },
+    "blocks/tcs-content/table/table.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "replaces the rows with div.table-scroll[role=region] > table; moves editor instrumentation to caption, tr and cells",
+      "limitations": "Second call is a no-op (verified).",
+      "exampleText": "loaded by loadBlock(); authors insert a Table and add Table Rows"
     }
   }
 }

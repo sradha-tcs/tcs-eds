@@ -18,7 +18,8 @@
       "modal",
       "separator",
       "header",
-      "footer"
+      "footer",
+      "table"
     ]
   },
   {
@@ -35,6 +36,12 @@
       "separator",
       "header",
       "footer"
+    ]
+  },
+  {
+    "id": "table",
+    "components": [
+      "table-row"
     ]
   }
 ]

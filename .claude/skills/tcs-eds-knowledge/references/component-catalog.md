@@ -27,10 +27,11 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
+| [table](#table) | TCS Content | `section` | `table` | loadBlock() via BLOCK_PATHS `tcs-content/table` | not committed |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -234,6 +235,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 27 | Utility dependencies | `readBlockConfig (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `classesOf (blocks/tcs-content/separator/separator-config.js)`, `decorationsOf (blocks/tcs-content/separator/separator-config.js)`, `hasRule (blocks/tcs-content/separator/separator-config.js)`, `normalizeConfig (blocks/tcs-content/separator/separator-config.js)`, `validateConfig (blocks/tcs-content/separator/separator-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
+## table
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Table (`table`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/table/`; model file `blocks/tcs-content/table/_table.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A data table: an optional caption and Table Rows of up to 4 rich text columns, rendered as a native <table>. Options: striped rows, bordered cells, no header row, first column as row headers; the standard Additional properties. |
+| 7 | Authoring properties | model `table` (tabs: General, Additional properties): `caption`, text, "Caption"; `classes`, multiselect, "Options", options `striped` / `bordered` / `no-header` / `row-headers`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | none |
+| 9 | Variations | `classes`: `striped` / `bordered` / `no-header` / `row-headers`; shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section` |
+| 11 | Allowed children | filter `table`: `table-row` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/table/table.js` imports `scripts/scripts.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/table/table.css`; global tokens: `--focus-ring-width`, `--color-focus-ring`, `--focus-ring-offset`, `--font-size-body-2`, `--line-height-body-2`, `--color-text-primary`, `--space-400`, `--font-family-heading`, `--font-size-heading-6`, `--font-weight-bold`, `--line-height-heading-6`, `--space-300`, `--border-width-100`, `--color-border-subtle`, `--border-width-200`, `--color-border-strong`, `--color-surface-canvas`, `--space-600` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)` |
+| 17 | Accessibility requirements | Native table semantics: caption, th scope=col for the header row, th scope=row for row headers; a labelled scroll region (the caption, else "Table") that is keyboard-focusable only while it overflows (WCAG 1.3.1, 1.4.10, 2.1.1). (JS sets: `role`, `aria-labelledby`, `aria-label`) |
+| 18 | Crawlability | In the initial HTML as the authored block (every row and cell); the <table> is built client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | At most 4 columns (xwalk/max-cells 4 per model; no per-model allowance for blocks). The column count is the right-most column with content in any row, so empty trailing columns are not shown (in the editor they are edited through the row's properties). No merged cells. Universal Editor not checked (no author access). |
+| 21 | Example usage | Add > Table in a section; add Table Rows (the first is the header row); pick Options. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `separator`, `columns-container` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one ResizeObserver for the scroll region |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), `moveInstrumentation`, its own `decorate` |
+| 27 | Utility dependencies | `moveInstrumentation (scripts/scripts.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
+
 ## proxy-button
 
 | # | Item | Value |
@@ -347,7 +381,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `contentWidth` = `"fixed-width"`, `styleMode` = `"light"`, `backgroundColorLight` = `"light-panel"`, `backgroundColorDark` = `"dark-canvas"`, `roundedEdge` = `false`, `backgroundOverlay` = `true`, `backgroundPosition` = `"center"`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `table` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--color-surface-panel`, `--color-surface-canvas`, `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-position`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -358,7 +392,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 |
+| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

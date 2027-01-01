@@ -51,7 +51,8 @@
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "table"
       ]
     },
     "columns-container": {
@@ -69,6 +70,13 @@
         "separator",
         "header",
         "footer"
+      ]
+    },
+    "table": {
+      "description": "Table block (blocks/tcs-content/table): its Table Rows. Filter defined in _table.json.",
+      "definition": "table",
+      "components": [
+        "table-row"
       ]
     }
   },
