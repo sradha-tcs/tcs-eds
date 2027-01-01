@@ -347,7 +347,7 @@ async function renderFooter(block, source) {
   const socialEntries = [...multifieldEntries(fields.socialmedialinks), ...socials];
 
   const strip = document.createElement('div');
-  strip.className = 'footer-strip content-layout';
+  strip.className = 'footer-strip';
   const brand = buildBrand(fields, socialEntries, isFlyout);
   const legal = buildLegal(fields, linkEntries);
   strip.append(...[brand, legal].filter(Boolean));
@@ -364,7 +364,7 @@ async function renderFooter(block, source) {
  */
 function renderPageContent(block, fragment) {
   const content = document.createElement('div');
-  content.className = 'footer-strip content-layout';
+  content.className = 'footer-strip';
   content.append(...fragment.children);
   block.replaceChildren(content);
 }

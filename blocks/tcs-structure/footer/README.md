@@ -109,7 +109,7 @@ are not shown.
 ```html
 <div class="footer [flyout] block">
   <div class="footer-canvas">…the sections of the Conversation Canvas page…</div>
-  <div class="footer-strip content-layout">
+  <div class="footer-strip">
     <div class="footer-brand">
       <div class="footer-logos">                       <!-- Flyout only -->
         <a class="footer-logo footer-logo-tcs" href="/us/en/home"><picture><img alt="Tata Consultancy Services"></picture></a>
@@ -138,9 +138,18 @@ when `.footer-brand` is above it.
 |---|---|---|
 | Logos and icons | Logos, then the icons on their own row | Logos at the left, icons at the right |
 | Copyright and links | Copyright, then the links on their own rows, at the left | Copyright at the left, links at the right (wrapping when needed) |
-| Bottom space | 24px | 40px |
 
-- Page gutters come from `.content-layout` (global.css): 16px, 24px, 80px.
+- **Padding:** the footer's padding holds the whole footer, the Conversation Canvas included
+  (the Canvas's own padding is 0 in the footer):
+
+  | | Mobile | Tablet | Desktop (1200px and up) |
+  |---|---|---|---|
+  | Top | 56px | 80px | 120px |
+  | Left and right | 16px | 24px | 80px |
+  | Bottom | 40px | 40px | 40px |
+
+  Tokens: `--footer-top-inset`, `--padding-lr` and `--space-1000`.
+- The strip is at most 1280px wide (Figma "ContentSlot") and centred.
 - Figma "Flexible vertical space": from the Canvas quick actions to the logos 280px on
   mobile, 200px on tablet and 360px on desktop. It is a fixed space, never tied to the
   window height: Universal Editor's frame grows with the page, so a window-tall footer made

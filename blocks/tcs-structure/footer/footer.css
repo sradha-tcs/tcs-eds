@@ -13,6 +13,9 @@
 
 /*
  * Figma "Footer": one white frame behind the Conversation Canvas and the utility strip.
+ * Its padding holds the whole footer, the Canvas included: 120px at the top, 80px at the
+ * sides and 40px at the bottom on desktop (top 56px and sides 16px on mobile, 80px and
+ * 24px on tablet, from the tokens).
  * The glows (section "bg") stay inside it (overflow: clip) and behind its content
  * (isolation: isolate with z-index: -1).
  */
@@ -20,6 +23,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  padding: var(--footer-top-inset) var(--padding-lr) var(--space-1000);
   background-color: var(--color-surface-panel);
   color: var(--color-text-primary);
 }
@@ -59,8 +63,10 @@
 
 /* 2. Conversation Canvas ---------------------------------------------------- */
 
-/* The footer paints the glows behind its whole height, so the Canvas panel is see-through */
+/* The footer paints the glows behind its whole height, so the Canvas panel is see-through,
+   and the footer's padding is the Canvas's padding (section 1) */
 .footer .footer-canvas .conversation-canvas:not(.primary) {
+  padding: 0;
   background-color: transparent;
 }
 
@@ -70,12 +76,14 @@
 
 /* 3. Utility strip: logos and social media icons ---------------------------- */
 
-/* Figma "Footer utility strip": the page gutters come from .content-layout (global.css) */
+/* Figma "Footer utility strip": inside the footer's padding, at most 1280px wide (Figma
+   "ContentSlot") and centred */
 .footer .footer-strip {
   display: flex;
   flex-direction: column;
   gap: var(--space-500); /* 20px, Figma: above and below the divider */
-  padding-block: var(--space-1000) var(--space-600);
+  max-inline-size: 80rem; /* 1280px */
+  margin-inline: auto;
   font-size: var(--font-size-body-3);
   line-height: var(--line-height-body-3);
   letter-spacing: var(--letter-spacing-body-3);
@@ -87,13 +95,12 @@
 
 /*
  * Figma "Flexible vertical space": from the Canvas quick actions to the logos 285px mobile,
- * 191px tablet, 363px desktop. With the Canvas's and the strip's 40px padding: 280px,
- * 200px and 360px.
+ * 191px tablet, 363px desktop; here 280px, 200px and 360px (spacing tokens).
  * A fixed space, never tied to the window height: Universal Editor's frame grows with the
  * page, so a window-tall footer would make the page grow without end there.
  */
 .footer .footer-canvas + .footer-strip {
-  margin-block-start: var(--space-5000); /* 200px */
+  margin-block-start: calc(var(--space-6000) + var(--space-1000)); /* 280px */
 }
 
 /* Figma "Brand and utilities": logos, then the icons (on their own row on mobile) */
@@ -178,10 +185,6 @@
 
 /* Tablet and desktop: the icons and the links line up at the right */
 @media (width >= 37.5rem) {
-  .footer .footer-strip {
-    padding-block-end: var(--space-1000);
-  }
-
   .footer .footer-social {
     margin-inline-start: auto;
   }
@@ -191,13 +194,13 @@
   }
 
   .footer .footer-canvas + .footer-strip {
-    margin-block-start: var(--space-3000); /* 120px */
+    margin-block-start: var(--space-5000); /* 200px */
   }
 }
 
 /* Desktop */
 @media (width >= 75rem) {
   .footer .footer-canvas + .footer-strip {
-    margin-block-start: calc(var(--space-6000) + var(--space-1000)); /* 280px */
+    margin-block-start: calc(var(--space-6000) + var(--space-3000)); /* 360px */
   }
 }

@@ -2382,7 +2382,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
-Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: b6c54e9 2026-12-31 (+ uncommitted changes).
+Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: c92d178 2027-01-01.
 
 ### isShown (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-isshown"></a>
 
@@ -2407,7 +2407,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:111`: `if (!canvas.role || !canvas.slot || !isShown(canvas.block)) return measured;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### barHeight (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-barheight"></a>
 
@@ -2432,7 +2432,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:109`: `rowHeight: barHeight(canvas),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### placement (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-placement"></a>
 
@@ -2457,7 +2457,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:86`: `const roles = assignRoles(inPage.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### placeCanvases (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-placecanvases"></a>
 
@@ -2482,7 +2482,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:237`: `if (!allPlaced) placeCanvases();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### measureCanvases (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measurecanvases"></a>
 
@@ -2507,7 +2507,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:238`: `const measured = measureCanvases();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### footerTop (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-footertop"></a>
 
@@ -2532,7 +2532,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:244`: `footerTop: footerTop(),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### pageToneAt (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-pagetoneat"></a>
 
@@ -2557,7 +2557,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:278`: `active.row.dataset.background = pageToneAt(rect.top + rect.height / 2);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### setFloating (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-setfloating"></a>
 
@@ -2582,7 +2582,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:256`: `setFloating(canvas, floating);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### barRect (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-barrect"></a>
 
@@ -2607,7 +2607,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:179`: `const after = barRect(row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### glide (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-glide"></a>
 
@@ -2632,7 +2632,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:281`: `glide(before, active.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### fieldOf (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-fieldof"></a>
 
@@ -2657,7 +2657,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:205`: `const field = fieldOf(next);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### handOverFocus (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-handoverfocus"></a>
 
@@ -2682,7 +2682,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:282`: `handOverFocus(lastActive.row, active.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### shareQuestion (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestion"></a>
 
@@ -2707,7 +2707,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:316`: `field?.addEventListener('input', () => shareQuestion(field));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### restsAtWindow (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-restsatwindow"></a>
 
@@ -2732,7 +2732,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:253`: `const atWindow = restsAtWindow(canvas, measured[index].top, result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### update (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-update"></a>
 
@@ -2757,7 +2757,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:291`: `window.requestAnimationFrame(update);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### scheduleUpdate (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-scheduleupdate"></a>
 
@@ -2782,7 +2782,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:298`: `window.addEventListener('scroll', scheduleUpdate, { passive: true });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### listenOnce (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-listenonce"></a>
 
@@ -2807,7 +2807,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:344`: `listenOnce();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### shareQuestionFrom (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestionfrom"></a>
 
@@ -2832,7 +2832,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:343`: `shareQuestionFrom(canvas.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### takeTypedQuestion (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-taketypedquestion"></a>
 
@@ -2857,7 +2857,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:339`: `takeTypedQuestion(canvas.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### registerCanvas (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas"></a>
 
@@ -2882,11 +2882,11 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `registerCanvas({ block, row, slot, primary: false, floats: true })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-journey.js`
 
-Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: 8f431e0 2026-12-31 (+ uncommitted changes).
+Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: c92d178 2027-01-01.
 
 ### assignRoles (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles"></a>
 
@@ -2911,7 +2911,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:86`: `const roles = assignRoles(inPage.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### dockTargets (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-docktargets"></a>
 
@@ -2936,7 +2936,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-journey.js:105`: `const targets = dockTargets(canvases, scrollY);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### resolveJourney (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney"></a>
 
@@ -2961,7 +2961,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:239`: `const result = resolveJourney({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### isCompact (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-iscompact"></a>
 
@@ -2986,7 +2986,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:258`: `const compact = !!canvas.role && isCompact({ role: canvas.role, floating, atWindow });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-menu.js`
 
@@ -3319,7 +3319,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 8f431e0 2026-12-31 (+ uncommitted changes).
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: c92d178 2027-01-01.
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -3344,7 +3344,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:35`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -3369,7 +3369,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:137`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -3394,7 +3394,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:138`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -3419,7 +3419,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8f431e0 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 
@@ -3527,7 +3527,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: b6c54e9 2026-12-31 (+ uncommitted changes).
+Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: c92d178 2027-01-01.
 
 ### nextId (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-nextid"></a>
 
@@ -3552,7 +3552,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:355`: `const id = nextId();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### readRows (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readrows"></a>
 
@@ -3577,7 +3577,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:448`: `const { fields, items } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildBackground (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildbackground"></a>
 
@@ -3602,7 +3602,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:362`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -3627,7 +3627,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:362`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildSearch (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch"></a>
 
@@ -3652,7 +3652,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:242`: `` bar.append(toggle, buildSearch(fields, `${id}-question`)); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildMenu (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu"></a>
 
@@ -3677,7 +3677,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:239`: `const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow"></a>
 
@@ -3702,7 +3702,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:356`: `const row = buildRow(fields, { id });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
@@ -3727,7 +3727,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:319`: `const action = buildAction(item, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildEditorHint (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint"></a>
 
@@ -3752,7 +3752,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:321`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
@@ -3777,7 +3777,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:370`: `parts.push(buildActions(block, items));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### joinsJourney (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney"></a>
 
@@ -3802,7 +3802,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:373`: `if (joinsJourney(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### decoratePanel (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel"></a>
 
@@ -3827,7 +3827,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:450`: `else decoratePanel(block, fields, items);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### decoratePrimary (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary"></a>
 
@@ -3852,7 +3852,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:449`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
@@ -3877,7 +3877,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `setConversationCanvasFilters(block, ['Careers', { label: 'Investors', href: '/us/en/home/investors' }])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
@@ -3902,7 +3902,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `` called by `loadBlock()`; not called directly `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | b6c54e9 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | c92d178 2027-01-01 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
@@ -4780,7 +4780,7 @@ Pure settings and rules of the Footer: field names, labels, the `{year}` replace
 
 ## `blocks/tcs-structure/footer/footer.js`
 
-Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links (from the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). A footer page without a Footer block is shown as it is. Last commit: d8a687b 2026-12-31.
+Footer block: reads the Footer block of the footer page (or its own fields in a page section) and builds the Conversation Canvas, the Flyout logos, the social media icons, the copyright and the footer links (from the Secondary Footer Links and Social Media Links multifields, then the Footer Link and Footer Social Media items). A footer page without a Footer block is shown as it is. Last commit: d8a687b 2026-12-31 (+ uncommitted changes).
 
 ### isFieldRow (footer.js) <a id="blocks-tcs-structure-footer-footer-js-isfieldrow"></a>
 
@@ -4805,7 +4805,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:52`: `if (isFieldRow(row)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### readRows (footer.js) <a id="blocks-tcs-structure-footer-footer-js-readrows"></a>
 
@@ -4830,7 +4830,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:343`: `const { fields, links, socials } = readRows(source);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### hasContent (footer.js) <a id="blocks-tcs-structure-footer-footer-js-hascontent"></a>
 
@@ -4855,7 +4855,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:385`: `if (hasContent(readRows(block))) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### multifieldEntries (footer.js) <a id="blocks-tcs-structure-footer-footer-js-multifieldentries"></a>
 
@@ -4880,7 +4880,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:346`: `const linkEntries = [...multifieldEntries(fields.secondaryfooterlinks), ...links];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### createLink (footer.js) <a id="blocks-tcs-structure-footer-footer-js-createlink"></a>
 
@@ -4905,7 +4905,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:170`: `const logo = href && isSafeUrl(href) ? createLink(href, false) : document.createElement('span');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### addNewWindowHint (footer.js) <a id="blocks-tcs-structure-footer-footer-js-addnewwindowhint"></a>
 
@@ -4930,7 +4930,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:227`: `addNewWindowHint(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildCanvas (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildcanvas"></a>
 
@@ -4955,7 +4955,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:355`: `const canvas = await buildCanvas(fields.conversationcanvaspath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildLogo (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlogo"></a>
 
@@ -4980,7 +4980,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:184`: `const tcs = buildLogo({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildLogos (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlogos"></a>
 
@@ -5005,7 +5005,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:253`: `const logos = isFlyout ? buildLogos(fields) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### opensNewWindow (footer.js) <a id="blocks-tcs-structure-footer-footer-js-opensnewwindow"></a>
 
@@ -5030,7 +5030,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:225`: `const link = createLink(href, opensNewWindow(entry));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildSocialItem (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildsocialitem"></a>
 
@@ -5055,7 +5055,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:244`: `list.append(...entries.map(buildSocialItem).filter(Boolean));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildSocialList (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildsociallist"></a>
 
@@ -5080,7 +5080,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:254`: `const social = buildSocialList(socialEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildBrand (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildbrand"></a>
 
@@ -5105,7 +5105,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:351`: `const brand = buildBrand(fields, socialEntries, isFlyout);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildCopyright (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildcopyright"></a>
 
@@ -5130,7 +5130,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:325`: `const copyright = buildCopyright(fields.copyright);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildLinkItem (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlinkitem"></a>
 
@@ -5155,7 +5155,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:311`: `list.append(...entries.map(buildLinkItem).filter(Boolean));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildLinks (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlinks"></a>
 
@@ -5180,7 +5180,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:326`: `const links = buildLinks(linkEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### buildLegal (footer.js) <a id="blocks-tcs-structure-footer-footer-js-buildlegal"></a>
 
@@ -5205,7 +5205,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:352`: `const legal = buildLegal(fields, linkEntries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### renderFooter (footer.js) <a id="blocks-tcs-structure-footer-footer-js-renderfooter"></a>
 
@@ -5230,7 +5230,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:386`: `await renderFooter(block, block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### renderPageContent (footer.js) <a id="blocks-tcs-structure-footer-footer-js-renderpagecontent"></a>
 
@@ -5255,7 +5255,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | `blocks/tcs-structure/footer/footer.js:399`: `else renderPageContent(block, fragment);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (footer.js) <a id="blocks-tcs-structure-footer-footer-js-decorate"></a>
 
@@ -5280,7 +5280,7 @@ Footer block: reads the Footer block of the footer page (or its own fields in a 
 | 17 | Existing tests | `footer-config.js` is unit-tested; the DOM is checked on the local preview |
 | 18 | Usage example | loaded by loadFooter() |
 | 19 | Known limitations | A Footer inside a fragment (footer page, Fragment block, modal) renders nothing. |
-| 20 | Last verified revision | d8a687b 2026-12-31 |
+| 20 | Last verified revision | d8a687b 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-structure/header/header.js`
 
