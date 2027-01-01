@@ -138,7 +138,8 @@ function readBlock(block) {
  * Shows or hides a tab panel. A panel with hidden="until-found" keeps its own box
  * (only its content is hidden), so a hidden panel also loses its tabindex (no Tab-key
  * stop) and gets aria-hidden (screen readers don't find empty panels); Find in page
- * still reaches it.
+ * still reaches it. A shown panel is a Tab-key stop only when it has content (WAI-ARIA
+ * tabs): an empty one (no Description) would be an invisible stop.
  * @param {Element} panel
  * @param {boolean} visible
  */
@@ -146,7 +147,8 @@ function setPanelVisible(panel, visible) {
   if (visible) {
     panel.removeAttribute('hidden');
     panel.removeAttribute('aria-hidden');
-    panel.tabIndex = 0;
+    if (panel.textContent.trim()) panel.tabIndex = 0;
+    else panel.removeAttribute('tabindex');
     return;
   }
   panel.setAttribute('hidden', UNTIL_FOUND ? 'until-found' : '');

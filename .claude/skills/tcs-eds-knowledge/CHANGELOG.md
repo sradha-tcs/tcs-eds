@@ -109,6 +109,14 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   100/100 unit tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at
   1440/375/320 px, editor selection still shows the tab / opens the item, Lighthouse
   100/100/100/100 mobile and desktop (two runs).
+- **Fix: an empty tab panel was an invisible Tab-key stop** (found by a stricter focus
+  check: ring ≥ 2px, height > 0, not covered). A tab without a Description gave a
+  zero-height panel with `tabindex=0` (WCAG 2.4.7 / 2.4.11 risk). `setPanelVisible()`
+  now makes a shown panel focusable only when it has text (WAI-ARIA tabs guidance).
+  Checked: 50 / 47 focus stops at 1440 / 375 / 320 px, all visible (one 0.4px sub-pixel
+  edge at 320 px, ring drawn inside the tab), axe 0, 15/15 and 100/100 unit tests, lint
+  0, Lighthouse 100/100/100/100 mobile and desktop (two runs; an earlier mobile 99 was
+  the local live-reload script and warm-up, not the block).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

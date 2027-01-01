@@ -993,7 +993,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
       "stage": "lazy: decorate and tab selection",
-      "sideEffects": "hidden panel: `hidden` (`until-found` where supported), `aria-hidden=\"true\"`, no tabindex; shown panel: none of these, tabindex 0"
+      "sideEffects": "hidden panel: `hidden` (`until-found` where supported), `aria-hidden=\"true\"`, no tabindex; shown panel: none of these; tabindex 0 only when it has content (an empty panel, no Description, is not a Tab-key stop)"
     },
     "blocks/tcs-content/panel-block/panel-block.js#selectTab": {
       "stage": "on click, arrow/Home/End keys, `beforematch` (Find in page) and Universal Editor selection",
