@@ -55,7 +55,8 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "corporate-actions"
       ]
     },
     "columns-container": {
@@ -76,7 +77,15 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "corporate-actions"
+      ]
+    },
+    "corporate-actions": {
+      "description": "Corporate Actions documents.",
+      "definition": "corporate-actions",
+      "components": [
+        "corporate-actions-item"
       ]
     },
     "proxy-text": {

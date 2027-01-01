@@ -34,6 +34,7 @@ const BLOCK_PATHS = {
   'proxy-button': 'tcs-proxy/proxy-button',
   'proxy-text': 'tcs-proxy/proxy-text',
   'panel-block': 'tcs-content/panel-block',
+  'corporate-actions': 'tcs-content/corporate-actions',
 };
 
 /**

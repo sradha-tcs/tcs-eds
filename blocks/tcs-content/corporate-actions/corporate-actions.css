@@ -1,0 +1,218 @@
+.corporate-actions {
+  display: grid;
+  gap: var(--space-600);
+  color: var(--color-text-primary);
+}
+
+.corporate-actions .corporate-actions-heading {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+.corporate-actions .corporate-actions-h2 {
+  font-size: var(--font-size-heading-2);
+  line-height: var(--line-height-heading-2);
+  letter-spacing: var(--letter-spacing-heading-2);
+}
+
+.corporate-actions .corporate-actions-h3 {
+  font-size: var(--font-size-heading-3);
+  line-height: var(--line-height-heading-3);
+  letter-spacing: var(--letter-spacing-heading-3);
+}
+
+.corporate-actions .corporate-actions-h4 {
+  font-size: var(--font-size-heading-4);
+  line-height: var(--line-height-heading-4);
+  letter-spacing: var(--letter-spacing-heading-4);
+}
+
+.corporate-actions .corporate-actions-h5 {
+  font-size: var(--font-size-heading-5);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
+}
+
+.corporate-actions .corporate-actions-h6 {
+  font-size: var(--font-size-heading-6);
+  line-height: var(--line-height-heading-6);
+  letter-spacing: var(--letter-spacing-heading-6);
+}
+
+.corporate-actions .corporate-actions-display1 {
+  font-size: var(--font-size-display-1);
+  line-height: var(--line-height-display-1);
+  letter-spacing: var(--letter-spacing-display-1);
+}
+
+.corporate-actions .corporate-actions-display2 {
+  font-size: var(--font-size-display-2);
+  line-height: var(--line-height-display-2);
+  letter-spacing: var(--letter-spacing-display-2);
+}
+
+.corporate-actions .corporate-actions-display3 {
+  font-size: var(--font-size-display-3);
+  line-height: var(--line-height-display-3);
+  letter-spacing: var(--letter-spacing-display-3);
+}
+
+.corporate-actions .corporate-actions-body1,
+.corporate-actions .corporate-actions-body2,
+.corporate-actions .corporate-actions-body3 {
+  font-family: var(--font-family-primary);
+}
+
+.corporate-actions .corporate-actions-body1 {
+  font-size: var(--font-size-body-1);
+  line-height: var(--line-height-body-1);
+  letter-spacing: var(--letter-spacing-body-1);
+}
+
+.corporate-actions .corporate-actions-body2 {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  letter-spacing: var(--letter-spacing-body-2);
+}
+
+.corporate-actions .corporate-actions-body3 {
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
+.corporate-actions .corporate-actions-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-400);
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  padding-block-end: var(--space-400);
+}
+
+.corporate-actions .corporate-actions-filter {
+  display: grid;
+  gap: var(--space-200);
+  min-width: 0;
+}
+
+.corporate-actions .corporate-actions-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.corporate-actions .corporate-actions-filter-icon,
+.corporate-actions .corporate-actions-reload-icon,
+.corporate-actions .corporate-actions-download-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--icon-size-m);
+  block-size: var(--icon-size-m);
+}
+
+.corporate-actions .corporate-actions-filter-icon picture,
+.corporate-actions .corporate-actions-filter-icon img,
+.corporate-actions .corporate-actions-reload-icon picture,
+.corporate-actions .corporate-actions-reload-icon img,
+.corporate-actions .corporate-actions-download-icon picture,
+.corporate-actions .corporate-actions-download-icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.corporate-actions .corporate-actions-filter-label,
+.corporate-actions .corporate-actions-year-label {
+  display: block;
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+}
+
+.corporate-actions .corporate-actions-select {
+  min-block-size: 2.75rem;
+  min-inline-size: 9rem;
+  border: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: 0;
+  padding-inline: var(--space-300);
+  background-color: var(--color-background-page);
+  color: var(--color-text-primary);
+}
+
+.corporate-actions .corporate-actions-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  min-block-size: 2.75rem;
+  border: 0;
+  padding: var(--space-200) var(--space-300);
+  background: transparent;
+  color: var(--color-action-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.corporate-actions .corporate-actions-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.corporate-actions .corporate-actions-item {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-400);
+  border-block-end: var(--border-width-100) solid var(--color-border-subtle);
+  padding-block: var(--space-400);
+}
+
+.corporate-actions .corporate-actions-item[hidden] {
+  display: none;
+}
+
+.corporate-actions .corporate-actions-item-year {
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body-2);
+}
+
+.corporate-actions .corporate-actions-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  min-block-size: 2.75rem;
+  color: var(--color-link-primary);
+  text-decoration: none;
+}
+
+.corporate-actions .corporate-actions-download:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.corporate-actions .corporate-actions-clear:focus-visible,
+.corporate-actions .corporate-actions-select:focus-visible,
+.corporate-actions .corporate-actions-download:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+
+.corporate-actions .corporate-actions-status,
+.corporate-actions .corporate-actions-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 37.5rem) {
+  .corporate-actions .corporate-actions-item {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}

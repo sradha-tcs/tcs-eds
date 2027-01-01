@@ -2,6 +2,16 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Corporate Actions block (branch `feature/5-blocks`, uncommitted)
+
+- Added the static `corporate-actions` content block in `blocks/tcs-content/corporate-actions/`
+  with the workbook heading, year/filter labels, DAM/download/filter/reload icon fields,
+  additional properties and animation fields.
+- Added the `corporate-actions-item` repeating item model (`Year`, `Document Title`, `PDF`)
+  and a native year filter, clear action and accessible PDF download list.
+- Registered the block in `BLOCK_PATHS`, the section and Columns Container filters, and
+  component governance. The implementation is crawlable and makes no DAM/API request.
+
 ## 2027-01-01: Proxy Text RTE controls (branch `feature/5-blocks`, uncommitted)
 
 - Added Universal Editor RTE text-colour and left/center/right paragraph-alignment controls

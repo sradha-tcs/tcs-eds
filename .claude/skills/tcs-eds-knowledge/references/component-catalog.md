@@ -22,9 +22,10 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | c11ba44 2027-01-01 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | c11ba44 2027-01-01 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
+| [corporate-actions](#corporate-actions) | TCS Content | `section`, `columns-container` | `corporate-actions` | loadBlock() via BLOCK_PATHS `tcs-content/corporate-actions` | not committed |
 | [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | 92b8fa5 2027-01-01 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 8df2c03 2027-01-01 |
@@ -34,8 +35,8 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 708a7d4 2026-12-31 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | c11ba44 2027-01-01 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | 708a7d4 2026-12-31 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | c11ba44 2027-01-01 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | bdfc7ef 2027-01-01 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -87,7 +88,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block`, `corporate-actions` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -98,7 +99,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | c11ba44 2027-01-01 |
+| 22 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -171,6 +172,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options: anchor, animation), its own `decorate`; inside the fragment every page and section decorator |
 | 27 | Utility dependencies | `decorateMain (scripts/scripts.js)`, `loadSections (scripts/scripts.js)` |
 | 28 | Shared function usage | `loadFragment` by `blocks/tcs-content/modal/modal.js`, `loadFragment` by `blocks/tcs-structure/footer/footer.js`, `loadFragment` by `blocks/tcs-structure/header/header.js` |
+
+## corporate-actions
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Corporate Actions (`corporate-actions`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/corporate-actions/`; model file `blocks/tcs-content/corporate-actions/_corporate-actions.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A year-filtered list of authored corporate-action PDF documents. The block has a heading, year and filters labels, optional authored icons, and one Corporate Action item per document (year, title and PDF link). |
+| 7 | Authoring properties | model `corporate-actions` (tabs: Content, Additional properties): `title`, text, "Title"; `titleType`, select, "Title type", options `h2` / `h3` / `h4` / `h5` / `h6` / `display1` / `display2` / `display3` / `body1` / `body2` / `body3`, default `"h2"`; `yearLabel`, text, "Year Label", default `"Year"`; `pdfDamPath`, reference, "Parent PDF DAM Path"; `downloadIcon`, reference, "Download Icon"; `filtersLabel`, text, "Filters Label", default `"Filters"`; `filtersIcon`, reference, "Filters Icon"; `clearFiltersLabel`, text, "Clear Filters Label", default `"Clear Filters"`; `reloadIcon`, reference, "Reload Icon"; `motionSpeed`, select, "Motion Speed", options `(empty)` / `motion-fast` / `motion-slow`, default `""`; `animationTrigger`, select, "Animation Trigger", options `(empty)` / `motion-on-load`, default `""`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `titleType` = `"h2"`, `yearLabel` = `"Year"`, `filtersLabel` = `"Filters"`, `clearFiltersLabel` = `"Clear Filters"`, `motionSpeed` = `""`, `animationTrigger` = `""` |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | filter `corporate-actions`: `corporate-actions-item` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/corporate-actions/corporate-actions.js` imports `scripts/scripts.js`, `blocks/tcs-content/corporate-actions/corporate-actions-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/corporate-actions/corporate-actions.css`; global tokens: `--space-600`, `--color-text-primary`, `--font-family-heading`, `--font-weight-medium`, `--font-size-heading-2`, `--line-height-heading-2`, `--letter-spacing-heading-2`, `--font-size-heading-3`, `--line-height-heading-3`, `--letter-spacing-heading-3`, `--font-size-heading-4`, `--line-height-heading-4`, `--letter-spacing-heading-4`, `--font-size-heading-5`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--font-size-heading-6`, `--line-height-heading-6`, `--letter-spacing-heading-6`, `--font-size-display-1`, `--line-height-display-1`, `--letter-spacing-display-1`, `--font-size-display-2`, `--line-height-display-2`, `--letter-spacing-display-2`, `--font-size-display-3`, `--line-height-display-3`, `--letter-spacing-display-3`, `--font-family-primary`, `--font-size-body-1`, `--line-height-body-1`, `--letter-spacing-body-1`, `--font-size-body-2`, `--line-height-body-2`, `--letter-spacing-body-2`, `--font-size-body-3`, `--line-height-body-3`, `--letter-spacing-body-3`, `--space-400`, `--border-width-100`, `--color-border-strong`, `--space-200`, `--icon-size-m`, `--space-300`, `--color-background-page`, `--color-action-primary`, `--color-border-subtle`, `--focus-ring-width`, `--color-focus-ring`, `--focus-ring-offset`, `--color-text-secondary`; block-local custom properties: `--color-link-primary` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)` |
+| 17 | Accessibility requirements | Uses a visible label and native select, a real clear button, real PDF links, a polite status message when no year has results, and visible focus rings. Authored heading levels retain document structure. (JS sets: `aria-hidden`, `role`, `aria-live`) |
+| 18 | Crawlability | The heading and PDF item rows are in the authored HTML. JavaScript adds the year filter and download links. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | The `pdfDamPath` setting is authoring metadata for the parent DAM location; this static implementation does not browse DAM or fetch a directory in the browser. Publish the PDF links as Corporate Action items for a working list. |
+| 21 | Example usage | Add Corporate Actions in a Section or Columns Container, set the title and labels, then add Corporate Action items with Year, Document Title and PDF. |
+| 22 | Last verified revision | not committed |
+| 23 | Related components | `proxy-section`, `columns-container` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()` |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock`, its own `decorate` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `normalizeKey (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeTitleType (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `safeHttpUrl (blocks/tcs-content/corporate-actions/corporate-actions-config.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## history-timeline
 
@@ -483,7 +517,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block`, `corporate-actions` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -494,7 +528,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | c11ba44 2027-01-01 |
+| 22 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `sectionWidth`, `textWidth`, `sectionStyle`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
@@ -527,7 +561,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The text is not editable on the page: it is edited in the properties panel, so a click selects the block. RTE text colour and paragraph alignment are inline/per-paragraph controls; verify their saved and published output in Universal Editor and page preview. Selected words can also be coloured by linking them to #black, #grey-600, #white or #grey-200. White and Grey 200 require dark backgrounds and sufficient contrast. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type the text in the properties panel, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | 708a7d4 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | bdfc7ef 2027-01-01 |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |

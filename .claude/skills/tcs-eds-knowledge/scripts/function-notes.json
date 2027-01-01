@@ -2,6 +2,18 @@
   "description": "Hand-verified facts for the decorator and utility catalog (references/function-catalog.md) that can't be derived from the code. generate-function-catalog.mjs merges them with the derived facts; anything missing prints as NOT VERIFIED. Keys: '<file>#<function>'. 'files.<file>.defaults' apply to every function of that file. Ownership was checked by diffing against adobe-rnd/aem-boilerplate-xwalk at 941e2bc on 2026-12-27. Lifecycle stages were checked with a traced page load on the local preview the same day (VALIDATION-REPORT.md, round 3). Update an entry only after checking it in the repository.",
   "verifiedOn": "2026-12-27",
   "files": {
+    "blocks/tcs-content/corporate-actions/corporate-actions.js": {
+      "summary": "TCS Corporate Actions block: decorates the authored heading/settings and Corporate Action item rows into a native year select and PDF link list.",
+      "defaults": {
+        "owner": "TCS",
+        "stage": "lazy: `loadBlock()` → `decorate()`",
+        "blocks": "corporate-actions",
+        "variations": "titleType and shared block options",
+        "accessibility": "native select and links, live status, visible focus",
+        "performance": "small; DOM-only filtering with no fetch",
+        "tests": "`test/blocks/tcs-content/corporate-actions/corporate-actions-config.test.mjs`"
+      }
+    },
     "scripts/aem.js": {
       "summary": "Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`). Runs `init()` when imported (first module in `head.html`).",
       "defaults": {
