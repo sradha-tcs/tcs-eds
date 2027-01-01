@@ -1,6 +1,6 @@
 /*
  * Image Composition (tcs-content/image-composition)
- * A full-width band (Light, Dark or Navy background): centred title, description
+ * A full-width band (Light, Black or Navy background): centred title, description
  * and up to two calls to action, with up to nine Collage Image Items placed around
  * them.
  *

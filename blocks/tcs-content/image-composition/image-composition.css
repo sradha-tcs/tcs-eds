@@ -118,9 +118,9 @@
 /* ============================================== 03 background and texture */
 
 /*
- * Background color: Dark, the default (section 02), is rgb(12 12 13) per the
+ * Background color: Black, the default (section 02), is rgb(12 12 13) per the
  * requirements sheet. Light paints Surface/Panel (white with theme-light). Navy
- * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Dark and Navy keep the
+ * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Black and Navy keep the
  * theme-dark text and button roles.
  */
 .image-composition.bg-light {
@@ -146,7 +146,7 @@
 /*
  * Over a background image, the Background color itself is the overlay (as in the
  * approved Image Collage): 70% at the top to 85% at the bottom, with a faint light
- * centre. Light, Dark and Navy each cover the image in their own colour, so the
+ * centre. Light, Black and Navy each cover the image in their own colour, so the
  * theme's text stays readable over any image, a white or a black one (WCAG 1.4.3).
  * The texture (6%) is a separate layer above it.
  */
@@ -275,7 +275,7 @@
 }
 
 /*
- * On Dark and Navy, secondary buttons (and the pause / play button) sit on Grey 900
+ * On Black and Navy, secondary buttons (and the pause / play button) sit on Grey 900
  * as in the approved Image Collage, not on the theme's blue canvas; the border, text
  * and hover stay the global ones.
  */
