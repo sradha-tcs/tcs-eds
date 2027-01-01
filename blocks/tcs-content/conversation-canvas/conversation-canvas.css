@@ -381,7 +381,6 @@ main > .section.full-width .conversation-canvas {
   background-color: var(--conversation-canvas-bar-background);
   box-shadow:
     inset 0 0 0 var(--border-width-200) var(--conversation-canvas-bar-border), /* the border */
-    0 0 0 var(--depth-100) var(--prompt-bar-ring-color), /* the soft blue 4px ring */
     var(--conversation-canvas-glow);
   color: var(--conversation-canvas-bar-text);
   backdrop-filter: blur(var(--conversation-canvas-bar-blur));

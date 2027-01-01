@@ -140,9 +140,9 @@ listed separately; their parent's entry names them where it matters.
 | [createMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:253` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [slideToNext](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-slidetonext) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:41` | no | yes | every 3 s while the prompts rotate | NOT VERIFIED |
 | [moveOn](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-moveon) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:56` | no | no | every 3 s while the prompts rotate | NOT VERIFIED |
-| [stop](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-stop) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:63` | no | no | first focus in any search bar | NOT VERIFIED |
-| [startClock](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-startclock) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:69` | no | no | first search bar with two prompts or more | NOT VERIFIED |
-| [addPrompts](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-addprompts) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:80` | yes | no | `decorate()` (search form) | NOT VERIFIED |
+| [startClock](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-startclock) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:63` | no | no | first search bar with two prompts or more | NOT VERIFIED |
+| [restartClock](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-restartclock) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:72` | no | no | the focus leaves a search bar | NOT VERIFIED |
+| [addPrompts](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-addprompts) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:85` | yes | no | `decorate()` (search form) | NOT VERIFIED |
 | [createIcon](#blocks-tcs-content-conversation-canvas-canvas-search-js-createicon) | `blocks/tcs-content/conversation-canvas/canvas-search.js:21` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buttonIcon](#blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon) | `blocks/tcs-content/conversation-canvas/canvas-search.js:35` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [setUpVoice](#blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice) | `blocks/tcs-content/conversation-canvas/canvas-search.js:50` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3351,7 +3351,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompts.js`
 
-NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
+NOT VERIFIED Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 
 ### slideToNext (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-slidetonext"></a>
 
@@ -3376,7 +3376,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:59`: `rotations.forEach(slideToNext);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### moveOn (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-moveon"></a>
 
@@ -3390,7 +3390,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 6 | Lifecycle stage | every 3 s while the prompts rotate |
 | 7 | Input parameters | none |
 | 8 | Return value | nothing |
-| 9 | Side effects | moves the shared prompt counter on; skipped on hover, in a background tab and with reduced motion |
+| 9 | Side effects | moves the shared prompt counter on; skipped on hover, while a search bar has focus, in a background tab and with reduced motion |
 | 10 | Dependencies | `slideToNext` |
 | 11 | Consumers | startClock |
 | 12 | Related blocks | none |
@@ -3399,41 +3399,16 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:71`: `timer = setInterval(moveOn, PROMPT_MS);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:65`: `timer = setInterval(moveOn, PROMPT_MS);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
-
-### stop (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-stop"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `stop`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:63` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Stops the rotation for good: the visitor has started to use a search bar. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | first focus in any search bar |
-| 7 | Input parameters | none |
-| 8 | Return value | nothing |
-| 9 | Side effects | stops the shared clock for good |
-| 10 | Dependencies | none |
-| 11 | Consumers | addPrompts |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:95`: `bar.addEventListener('focusin', stop);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### startClock (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-startclock"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `startClock`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:69` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:63` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Starts the shared clock, once for all search bars. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3442,6 +3417,31 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 8 | Return value | nothing |
 | 9 | Side effects | one `setInterval` for all search bars |
 | 10 | Dependencies | `moveOn` |
+| 11 | Consumers | restartClock, addPrompts |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:76`: `startClock();` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+
+### restartClock (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-restartclock"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `restartClock`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:72` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Restarts the shared clock, so the next prompt comes a full 3 seconds after the visitor leaves a search bar (not at once). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | the focus leaves a search bar |
+| 7 | Input parameters | none |
+| 8 | Return value | nothing |
+| 9 | Side effects | restarts the shared 3 s clock, so the next prompt comes a full 3 s later |
+| 10 | Dependencies | `startClock` |
 | 11 | Consumers | addPrompts |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3449,16 +3449,16 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:101`: `startClock();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:105`: `restartClock();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### addPrompts (canvas-prompts.js) <a id="blocks-tcs-content-conversation-canvas-canvas-prompts-js-addprompts"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `addPrompts (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:80` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:85` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Adds the sliding prompts to a search field. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3466,7 +3466,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 7 | Input parameters | `field`: {HTMLElement} field The box around the input (position: relative in the CSS); `input`: {HTMLInputElement} input The question field; `prompts`: {string[]} prompts At least one prompt; the first is also the field's placeholder |
 | 8 | Return value | nothing |
 | 9 | Side effects | adds the aria-hidden prompt to the field, sets the input placeholder, focusin and pointer listeners on the form |
-| 10 | Dependencies | `stop`, `startClock` |
+| 10 | Dependencies | `startClock`, `restartClock` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-search.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3476,11 +3476,11 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `addPrompts(field, input, ['Ask us a question', 'Ask us about our services'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 3ccf8d6 2027-01-01.
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -3505,7 +3505,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:36`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -3530,7 +3530,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:138`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -3555,7 +3555,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:139`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -3580,7 +3580,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 3ccf8d6 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 

@@ -156,7 +156,7 @@ browsers that can recognise speech (Web Speech API).
 
 ### Search bar (Figma "Prompt input")
 
-White, with a 2px grey border, a soft blue 4px ring and an 11px background blur. It is built
+White, with a 2px grey border and an 11px background blur (no ring or shade around it). It is built
 like the Figma frames, one box in the other:
 
 | Figma frame | Element | Size | Padding |
@@ -187,9 +187,9 @@ button is grey (Figma "Inactive") while the field is empty.
   Empty texts and repeats are left out (`promptList`).
 - **One clock:** all the search bars on the page show the same prompt, so the floating bar and
   the Canvas it lands on never disagree.
-- **Pause and stop:** the prompts pause while the pointer is on a search bar, and stop for good
-  once the visitor clicks or tabs into any search bar. They don't move while the browser tab
-  is in the background.
+- **Pause:** the prompts pause while the pointer is on a search bar, and while the visitor uses
+  one (clicks or tabs into it). When they click or tab out of it, the prompts start again: the
+  next one comes 3 seconds later. They don't move while the browser tab is in the background.
 - **Hidden** as soon as the field holds a question.
 - **Reduced motion:** no rotation; the first prompt stays.
 
@@ -353,8 +353,8 @@ stays docked in the page until its slot leaves the top of the window.
   bar, and lands on the same question in that bar, so the visitor keeps their place (3.2.1,
   3.2.2). Without it, the typing would go into a field that had scrolled out of sight.
 - **Motion:** the glow runs only while hovered or focused; reduced motion is respected.
-- **Rotating prompts (2.2.2 Pause, Stop, Hide):** they pause on hover and stop for good when
-  the visitor uses a search bar; with reduced motion they don't move. The moving text is
+- **Rotating prompts (2.2.2 Pause, Stop, Hide):** they pause on hover and while the visitor
+  uses a search bar, and start again when they leave it; with reduced motion they don't move. The moving text is
   `aria-hidden`: screen readers hear the field's label and placeholder (the first prompt),
   which never change.
 
@@ -371,7 +371,6 @@ stays docked in the page until its slot leaves the top of the window.
 ## Design tokens added
 
 These are in `styles/global.css`:
-- `--prompt-bar-ring-color`: the Figma Prompt input ring;
 - `--canvas-glow-blue`, `--canvas-glow-yellow`, `--canvas-pill-hover-grey`: from the block
   specification;
 - desktop values for `--letter-spacing-display-1` (-1.92px) and `--footer-prompt-max-width`

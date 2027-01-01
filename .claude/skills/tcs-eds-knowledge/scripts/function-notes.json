@@ -1491,11 +1491,11 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-prompts.js#moveOn": {
       "stage": "every 3 s while the prompts rotate",
-      "sideEffects": "moves the shared prompt counter on; skipped on hover, in a background tab and with reduced motion"
+      "sideEffects": "moves the shared prompt counter on; skipped on hover, while a search bar has focus, in a background tab and with reduced motion"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#stop": {
-      "stage": "first focus in any search bar",
-      "sideEffects": "stops the shared clock for good"
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#restartClock": {
+      "stage": "the focus leaves a search bar",
+      "sideEffects": "restarts the shared 3 s clock, so the next prompt comes a full 3 s later"
     },
     "blocks/tcs-content/conversation-canvas/canvas-prompts.js#startClock": {
       "stage": "first search bar with two prompts or more",

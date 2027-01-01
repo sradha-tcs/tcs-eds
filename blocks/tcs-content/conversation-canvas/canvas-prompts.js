@@ -10,8 +10,8 @@
  * prompt), so it is named the same way all the time.
  *
  * WCAG 2.2.2 (Pause, Stop, Hide): the rotation pauses while the pointer is on a search bar,
- * and stops for good once the visitor clicks or tabs into any search bar. With reduced motion
- * it doesn't run at all: the first prompt stays.
+ * and while the visitor uses one (clicks or tabs into it). It starts again once they leave it.
+ * With reduced motion it doesn't run at all: the first prompt stays.
  */
 
 /** How long each prompt is shown. */
@@ -28,8 +28,8 @@ const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const rotations = [];
 let turn = 0; // how many times the prompts have moved on
 let timer = null;
-let pointerOnBar = false;
-let stopped = false;
+let pointerOnBar = false; // the pointer is on a search bar
+let focusInBar = false; // the visitor is using a search bar (focus is in it)
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -54,21 +54,26 @@ async function slideToNext({ text, prompts }) {
 
 /** Moves every search bar on to its next prompt, unless the rotation is paused. */
 function moveOn() {
-  if (pointerOnBar || document.hidden || reducedMotion.matches) return;
+  if (pointerOnBar || focusInBar || document.hidden || reducedMotion.matches) return;
   turn += 1;
   rotations.forEach(slideToNext);
 }
 
-/** Stops the rotation for good: the visitor has started to use a search bar. */
-function stop() {
-  stopped = true;
-  clearInterval(timer);
-}
-
 /** Starts the shared clock, once for all search bars. */
 function startClock() {
-  if (timer || stopped) return;
+  if (timer) return;
   timer = setInterval(moveOn, PROMPT_MS);
+}
+
+/**
+ * Restarts the shared clock, so the next prompt comes a full 3 seconds after the visitor
+ * leaves a search bar (not at once).
+ */
+function restartClock() {
+  if (!timer) return;
+  clearInterval(timer);
+  timer = null;
+  startClock();
 }
 
 /**
@@ -92,11 +97,17 @@ export default function addPrompts(field, input, prompts) {
 
   // the bar: the form around the field (the field, voice and submit buttons)
   const bar = field.closest('form') || field;
-  bar.addEventListener('focusin', stop);
+  bar.addEventListener('focusin', () => { focusInBar = true; });
+  bar.addEventListener('focusout', (event) => {
+    // the focus moves on inside the same bar (e.g. from the field to the mic): keep the pause
+    if (bar.contains(event.relatedTarget)) return;
+    focusInBar = false;
+    restartClock();
+  });
   bar.addEventListener('pointerenter', () => { pointerOnBar = true; });
   bar.addEventListener('pointerleave', () => { pointerOnBar = false; });
 
-  if (prompts.length < 2 || stopped) return;
+  if (prompts.length < 2) return;
   rotations.push({ text, prompts });
   startClock();
 }
