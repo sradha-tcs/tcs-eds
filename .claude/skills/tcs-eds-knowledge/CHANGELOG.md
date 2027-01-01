@@ -117,6 +117,15 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   edge at 320 px, ring drawn inside the tab), axe 0, 15/15 and 100/100 unit tests, lint
   0, Lighthouse 100/100/100/100 mobile and desktop (two runs; an earlier mobile 99 was
   the local live-reload script and warm-up, not the block).
+- **Fix: accordion icons vanished in forced colours** (Windows high contrast; found by a
+  new forced-colors check). The masked `::after` icon is drawn with `background-color`,
+  which forced colours reset to the page colour, hiding the only visual open/closed state.
+  `@media (forced-colors: active)` now sets it to the system colour `CanvasText` (kept in
+  that mode; `currentcolor` with `forced-color-adjust: none` was tried and rejected: it
+  resolves to the unforced near-black, invisible on the dark theme). Normal colours
+  unchanged. Checked: icon black on white / white on black in both high-contrast themes,
+  active tab line kept, axe 0 and all focus stops visible at 1440/768/375/320 px, lint
+  0, 15/15 and 100/100 unit tests, Lighthouse 100/100/100/100 mobile and desktop (two runs).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

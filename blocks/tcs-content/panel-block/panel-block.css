@@ -138,6 +138,14 @@
   mask-image: url('../../../icons/minus-circle.svg');
 }
 
+/* high-contrast mode forces backgrounds to the page colour, which hid the masked icon
+   (the only visual open/closed state): the system text colour is kept in that mode */
+@media (forced-colors: active) {
+  .panel-block .panel-block-summary::after {
+    background-color: CanvasText;
+  }
+}
+
 /* 12px above the description (the title's own padding), 24px below it to the line */
 .panel-block .panel-block-body {
   padding-block-end: var(--space-600);
