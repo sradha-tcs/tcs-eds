@@ -978,19 +978,18 @@
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
     },
     "blocks/tcs-content/panel-block/panel-block-config.js#resolveConfig": {
-      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; the earlier value `accordian` is read as `accordion` (Map lookup, so names like `constructor` are not matched)."
+      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; only the listed values match (array lookup, so names like `constructor` are not matched). The old development value `accordian` is no longer read (removed 2027-01-01)."
     },
     "blocks/tcs-content/panel-block/panel-block-config.js#nextTabIndex": {
       "exampleText": "nextTabIndex(\"ArrowRight\", 3, 4, \"horizontal\") → 0"
     },
     "blocks/tcs-content/panel-block/panel-block.js#labelFrom": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "with `instrumented` (default): moves the title cell's and its paragraph's instrumentation to the new label; tabs pass false"
+      "sideEffects": "moves the title cell's and its paragraph's instrumentation to the new label (accordion summary, editor-only tab-panel Title); the tab button holds plain text from `titleText()`"
     },
     "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "console warning for an item without Title (published pages, item skipped)",
-      "limitations": "IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
+      "limitations": "An item without a Title is skipped on published pages (no console message). IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
     },
     "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
       "stage": "lazy: decorate and tab selection",
@@ -1048,7 +1047,11 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#editorTitleFrom": {
       "stage": "Universal Editor only: inside `buildTabs()`",
-      "sideEffects": "moves the title cell's instrumentation to a `span.panel-block-editor-title.visually-hidden[aria-hidden=true]` inside the tab panel, so the content tree lists Title under the Panel Item; returns null on published pages (verified 2027-01-01)"
+      "sideEffects": "moves the title cell's instrumentation to a `span.visually-hidden[aria-hidden=true]` inside the tab panel, so the content tree lists Title under the Panel Item; returns null on published pages (verified 2027-01-01)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#titleText": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "none; the Title text, or \"Untitled Panel Item\" when empty (only reached in Universal Editor)"
     }
   }
 }

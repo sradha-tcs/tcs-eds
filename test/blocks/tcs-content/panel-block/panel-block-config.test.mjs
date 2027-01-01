@@ -16,11 +16,6 @@ describe('resolveConfig', () => {
     });
   });
 
-  it('reads the earlier stored value "accordian" as accordion', () => {
-    assert.equal(resolveConfig(['', 'accordian', 'horizontal']).variant, 'accordion');
-    assert.equal(resolveConfig(['Accordian']).variant, 'accordion');
-  });
-
   it('ignores names of built-in object properties', () => {
     const config = resolveConfig(['Label', 'constructor', 'toString']);
     assert.equal(config.variant, 'tabs');

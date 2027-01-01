@@ -86,6 +86,17 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   dark; axe 0; Lighthouse 100 on all four, mobile and desktop. Tab descriptions unchanged.
   Not applied (kept from the design-system Accordion): the page's 40px item gap, 24px
   semibold title and 16px description.
+- **Branch review: leftovers removed** (user request, panel-block code only, no visible
+  change): the `accordian` → `accordion` fallback (`ALIASES`, its test and notes; a block
+  saved with the development value needs Accordian picked again); the console warning for
+  an item without a Title (published pages skip it silently; Title is required); the
+  unused `span.panel-block-tab-label` in each tab (the button holds the text, new
+  `titleText()`) and the `instrumented` parameter of `labelFrom()`; the unused
+  `panel-block-editor-title` class; the `typeof HTMLElement` guard, the `?.` on
+  `matches` and the unused `catch` binding. Checked: 16/16 panel-block and 101/101 unit
+  tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at 1440/375/320
+  px, editor mode (Untitled Panel Item, Title and Description under each item), Lighthouse
+  100/100/100/100 mobile and desktop (two runs).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

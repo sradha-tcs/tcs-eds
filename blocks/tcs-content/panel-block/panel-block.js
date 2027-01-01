@@ -19,8 +19,7 @@ import {
  *                 > p.panel-block-description
  *   Accordion   details.panel-block-item[name] > summary.panel-block-summary
  *               + div.panel-block-body > p.panel-block-description
- * Block classes: the Panel Type (tabs | accordion; the older value "accordian" is read
- * as accordion) and, for tabs, the Orientation
+ * Block classes: the Panel Type (tabs | accordion) and, for tabs, the Orientation
  * (horizontal | vertical).
  *
  * Panel IDs: made from the Title, unique on the page. A link to #id selects the tab
@@ -32,7 +31,7 @@ import {
  */
 
 /** Hidden panels stay searchable with Find in page where the browser supports it. */
-const UNTIL_FOUND = typeof HTMLElement !== 'undefined' && 'onbeforematch' in HTMLElement.prototype;
+const UNTIL_FOUND = 'onbeforematch' in HTMLElement.prototype;
 /** Label of a Panel Item without a Title, shown only in Universal Editor so it can be selected. */
 const UNTITLED = 'Untitled Panel Item';
 let groupCount = 0;
@@ -40,23 +39,29 @@ let hashListening = false;
 let selectListening = false;
 
 /**
- * A text label from the title cell.
+ * The text of the title cell; "Untitled Panel Item" when it is empty (editor only).
  * @param {Element} cell The authored title cell
- * @param {string} className
- * @param {boolean} [instrumented] Keep the cell's editor instrumentation (text and its
- *   paragraph). Only where the label is inside the item's element: a tab button is not
- *   (the panel is), so its Title is edited in the properties panel.
+ * @returns {string}
+ */
+function titleText(cell) {
+  return cell.textContent.trim() || UNTITLED;
+}
+
+/**
+ * A text label from the title cell, keeping the cell's editor instrumentation (text and
+ * its paragraph). Used only inside the item's element (the accordion summary, the tab
+ * panel); a tab button is outside it, so it holds the plain text.
+ * @param {Element} cell The authored title cell
+ * @param {string} className The label's class
  * @returns {HTMLSpanElement}
  */
-function labelFrom(cell, className, instrumented = true) {
+function labelFrom(cell, className) {
   const span = document.createElement('span');
   span.className = className;
-  span.textContent = cell.textContent.trim() || UNTITLED;
-  if (instrumented) {
-    moveInstrumentation(cell, span);
-    const paragraph = cell.querySelector(':scope > p');
-    if (paragraph) moveInstrumentation(paragraph, span);
-  }
+  span.textContent = titleText(cell);
+  moveInstrumentation(cell, span);
+  const paragraph = cell.querySelector(':scope > p');
+  if (paragraph) moveInstrumentation(paragraph, span);
   return span;
 }
 
@@ -70,7 +75,7 @@ function labelFrom(cell, className, instrumented = true) {
  */
 function editorTitleFrom(cell) {
   if (!isEditor()) return null;
-  const span = labelFrom(cell, 'panel-block-editor-title visually-hidden');
+  const span = labelFrom(cell, 'visually-hidden');
   span.setAttribute('aria-hidden', 'true');
   return span;
 }
@@ -114,15 +119,12 @@ function readBlock(block) {
   };
   const isTaken = (id) => used.has(id) || used.has(`${id}-tab`) || onPage(id) || onPage(`${id}-tab`);
 
-  // in the editor an item without a Title (e.g. just added) stays, so the author can select it
+  // an item without a Title is skipped on published pages; in the editor it stays (e.g.
+  // just added), so the author can select it
   const keepUntitled = isEditor();
   const items = rows.filter((row) => row.children.length > 1).flatMap((row) => {
     const [titleCell, descriptionCell, activeCell] = row.children;
-    if (!titleCell.textContent.trim() && !keepUntitled) {
-      // eslint-disable-next-line no-console
-      console.warn('[panel-block] a Panel Item without a Title is not shown.');
-      return [];
-    }
+    if (!titleCell.textContent.trim() && !keepUntitled) return [];
     const id = uniqueId(toClassName(titleCell.textContent) || 'panel', isTaken);
     used.add(id);
     used.add(`${id}-tab`);
@@ -225,7 +227,7 @@ function buildTabs(block, items, { label, orientation }, selected) {
     tab.setAttribute('aria-controls', item.id);
     tab.setAttribute('aria-selected', String(i === selected));
     tab.tabIndex = i === selected ? 0 : -1;
-    tab.append(labelFrom(item.titleCell, 'panel-block-tab-label', false));
+    tab.textContent = titleText(item.titleCell);
     tablist.append(tab);
 
     // the panel is the item in the editor: it holds the Description, so edits of it
@@ -277,7 +279,7 @@ function buildAccordion(block, items, opened) {
 
   // one open at a time, also where <details name> isn't supported ("toggle" doesn't bubble)
   block.addEventListener('toggle', (event) => {
-    if (!event.target.open || !event.target.matches?.('.panel-block-item')) return;
+    if (!event.target.open || !event.target.matches('.panel-block-item')) return;
     details.forEach((disclosure) => {
       if (disclosure !== event.target && disclosure.open) disclosure.open = false;
     });
@@ -311,8 +313,8 @@ function showFromHash() {
   let id = '';
   try {
     id = decodeURIComponent(window.location.hash.slice(1));
-  } catch (error) {
-    return;
+  } catch {
+    return; // a malformed hash names no item
   }
   const target = id && document.getElementById(id);
   if (target) showItem(target)?.scrollIntoView();

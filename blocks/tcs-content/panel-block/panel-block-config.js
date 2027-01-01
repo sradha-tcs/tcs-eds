@@ -12,9 +12,6 @@ const ORIENTATIONS = ['horizontal', 'vertical'];
 export const DEFAULT_VARIANT = 'tabs';
 export const DEFAULT_ORIENTATION = 'horizontal';
 
-/** Earlier stored values still read correctly: "accordian" (the first model value). */
-const ALIASES = new Map([['accordian', 'accordion']]);
-
 /**
  * The block settings from the text of its single-cell rows, in authoring order:
  * Label, Panel Type, Orientation. With all three rows present they are read by
@@ -25,7 +22,7 @@ const ALIASES = new Map([['accordian', 'accordion']]);
  */
 export function resolveConfig(values = []) {
   const clean = values.map((value) => (value ?? '').trim());
-  const lower = (value) => ALIASES.get(value.toLowerCase()) ?? value.toLowerCase();
+  const lower = (value) => value.toLowerCase();
   let label = '';
   let variant = '';
   let orientation = '';
