@@ -1,5 +1,6 @@
 /* Contact Card, a site component: a regional contact with mailto: / tel: links, one per line,
-   on the form's background (no fill), aligned left (default) or right (Card alignment). */
+   on the form's background (no fill). Card alignment Right moves the card to the right edge;
+   its lines stay left aligned under the name. */
 .form .contact-card {
   display: flex;
   flex-direction: column;
@@ -10,8 +11,9 @@
 }
 
 .form .form-card-right .contact-card {
-  align-items: flex-end;
-  text-align: end;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
 }
 
 .form .contact-card-name {
@@ -35,4 +37,5 @@
 .form .contact-card-links a {
   color: var(--color-text-primary);
   text-decoration: underline;
+  overflow-wrap: anywhere;
 }

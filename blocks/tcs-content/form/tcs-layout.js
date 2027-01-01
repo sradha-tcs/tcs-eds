@@ -5,7 +5,7 @@
  *   Center and Right put the dropdown on a row of its own.
  * - Contact Card alignment (`cardAlignment`: Left, Right), from 600px: Left (default) starts the
  *   card on a row of its own at the left edge; Right ends it at the row's right edge (beside
- *   the dropdown before it when both fit), its text aligned right.
+ *   the dropdown before it when both fit); its lines stay left aligned.
  */
 import { propOf, spanOfElement } from './tcs-utils.js';
 

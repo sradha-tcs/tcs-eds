@@ -64,7 +64,7 @@
           "label": "Card alignment",
           "valueType": "string",
           "value": "left",
-          "description": "Left: the card starts at the left of the row. Right: the card sits at the right of the row (from 600px), its text aligned right.",
+          "description": "Left: the card starts at the left of the row. Right: the card sits at the right of the row (from 600px), its lines left aligned.",
           "options": [
             {
               "name": "Left",
