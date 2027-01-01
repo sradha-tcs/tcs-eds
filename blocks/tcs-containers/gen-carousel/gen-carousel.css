@@ -171,6 +171,25 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 /*
+ * Image slides fill the slide edge to edge. The global rule never enlarges an image
+ * beyond its own size (main img { width: auto } in global.css), which left white space
+ * beside a photo narrower than the slide. Every image in a slide's default content is
+ * an Image slide of its own (componentGroups() in gen-carousel-sections.js).
+ */
+.gen-carousel .gen-carousel-slide > .default-content-wrapper p:has(> picture, > img) {
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-slide > .default-content-wrapper :is(picture, img) {
+  display: block;
+  width: 100%;
+}
+
+.gen-carousel .gen-carousel-slide > .default-content-wrapper img {
+  height: auto;
+}
+
+/*
  * Header above the slides (Title, Heading type, Description, CTA): kept for legacy authored
  * content; stacked below 900px
  */

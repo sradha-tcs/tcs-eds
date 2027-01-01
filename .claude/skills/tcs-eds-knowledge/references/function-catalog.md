@@ -1414,7 +1414,7 @@ Groups rich-text paragraphs for the editor. Identical to the Adobe baseline. Edi
 
 ## `blocks/decorators/button-decorator.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: a9e83e2 2026-12-31.
 
 ### createButton (button-decorator.js) <a id="blocks-decorators-button-decorator-js-createbutton"></a>
 
@@ -1439,7 +1439,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:103`: `cta.append(createButton({ href, text: label, ...CTA_STYLES[style] }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | a9e83e2 2026-12-31 |
 
 ### decorateButton (button-decorator.js) <a id="blocks-decorators-button-decorator-js-decoratebutton"></a>
 
@@ -1464,11 +1464,11 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:255`: `decorateButton(toggle, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | a9e83e2 2026-12-31 |
 
 ## `blocks/decorators/icon-button-decorator.js`
 
-NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: a9e83e2 2026-12-31.
 
 ### createIconButton (icon-button-decorator.js) <a id="blocks-decorators-icon-button-decorator-js-createiconbutton"></a>
 
@@ -1493,7 +1493,7 @@ NOT VERIFIED Last commit: bc1b5e8 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:264`: `const toggle = createIconButton({ className: 'gen-carousel-toggle', label: t('pauseSlides', 'Pause slides'), icon: 'pause' });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | bc1b5e8 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | a9e83e2 2026-12-31 |
 
 ## `blocks/tcs-containers/column-break/column-break.js`
 

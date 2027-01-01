@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel image slides fill the slide (verified on branch `feature/gen-carousel` at `a9e83e2`)
+
+- An Image slide now fills the slide width. The global `main img { width: auto }` never
+  enlarges an image, so a photo narrower than the slide (e.g. 900px in a 1543px Full Width
+  carousel) left white space beside it. Verified at 375px and 1543px, Full and Fixed Width.
+
 ## 2026-12-31: Gen Carousel arrows and dots visible (verified on branch `feature/gen-carousel` at `3eb5a1b`)
 
 - **Fix:** with Arrows chosen the arrows were blank 16x6px buttons and the dots transparent.
