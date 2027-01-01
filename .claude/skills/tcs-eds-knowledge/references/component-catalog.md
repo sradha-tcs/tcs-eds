@@ -35,7 +35,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
 | [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | c11ba44 2027-01-01 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | bdfc7ef 2027-01-01 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | c83ac38 2027-01-01 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -527,7 +527,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The text is editable on the page again, so Universal Editor shows a separate Text item under Proxy Text and a click on the words selects it. Publishing removes classes and inline styles, so the rich-text toolbar has no text colour or alignment; the on-page toolbar saves styles as link codes (#display-3+grey-600, or ?tcs-style= on a real link). The on-page toolbar is not yet verified in Universal Editor (saving its changes, position next to the editor's toolbar). White and Grey 200 require dark backgrounds and sufficient contrast. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, double-click the text on the page and type; select words and pick Grey 600 and Display 3 in the toolbar next to them. Set Enable Text Animation or Maximum width in the Style tab. |
-| 22 | Last verified revision | bdfc7ef 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | c83ac38 2027-01-01 |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |
