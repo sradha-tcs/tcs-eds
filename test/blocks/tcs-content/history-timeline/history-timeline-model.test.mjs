@@ -13,6 +13,9 @@ describe('history timeline authoring', () => {
     const timeline = content.components.find((component) => component.id === 'history-timeline');
     const item = content.components.find((component) => component.id === 'history-timeline-item');
     assert.ok(item);
+    // the timeline is a block; a Milestone is an item of it (a row), as Adobe's container blocks
+    assert.equal(timeline.plugins.xwalk.page.resourceType, 'core/franklin/components/block/v1/block');
+    assert.equal(item.plugins.xwalk.page.resourceType, 'core/franklin/components/block/v1/block/item');
     assert.equal(timeline.plugins.xwalk.page.template.filter, 'history-timeline');
     assert.equal(timeline.plugins.xwalk.page.template['key-value'], true);
     assert.deepEqual(filters.find((filter) => filter.id === 'history-timeline').components, [

@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: History Timeline Milestone is a block item (working tree on `feature/5-blocks`, after `3088749`)
+
+- `_history-timeline.json`: the Milestone definition (`history-timeline-item`) uses `core/franklin/components/block/v1/block/item`, as Adobe's container blocks (boilerplate `_cards.json`) do, so each Milestone renders as a row of the timeline. It was `core/franklin/components/block/v1/block`. Milestones saved before keep their stored resource type; add them again if one doesn't render as a card.
+- `history-timeline-model.test.mjs` checks both resource types.
+
 ## 2026-12-31: No hard-coded values in the Video, History Timeline, Proxy Button and Proxy Text CSS (working tree on `feature/5-blocks`, after `f915954`)
 
 - `styles/global.css` component tokens: `--history-timeline-card-1..8-width/height` (Tablet and up: Figma Article-1..8; Mobile: [extension]), `--history-timeline-closing-width` (Figma Continuation/width), `--history-timeline-closing-font-size` / `-line-height` (Figma Tokens/Font Size/22, Line Height/32), `--history-timeline-header-max-width` (375 / 768px, then `--layout-fixed-max-width`), `--video-max-width-square` / `-vertical` ([extension]).
