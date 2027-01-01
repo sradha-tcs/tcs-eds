@@ -2046,7 +2046,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-controls.js`
 
-NOT VERIFIED Last commit: 4f7b785 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: da09b62 2027-01-01.
 
 ### readArrowStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readarrowstyle"></a>
 
@@ -2071,7 +2071,7 @@ NOT VERIFIED Last commit: 4f7b785 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:161`: `const arrowStyle = readArrowStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 4f7b785 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### readNavigationStyle (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-readnavigationstyle"></a>
 
@@ -2096,7 +2096,7 @@ NOT VERIFIED Last commit: 4f7b785 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:162`: `const navigationStyle = readNavigationStyle(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 4f7b785 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### controlsLayout (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlslayout"></a>
 
@@ -2121,7 +2121,7 @@ NOT VERIFIED Last commit: 4f7b785 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | `test/blocks/tcs-containers/gen-carousel/gen-carousel-controls.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:164`: `...controlsLayout({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 4f7b785 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### controlsExtras (gen-carousel-controls.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-controls-js-controlsextras"></a>
 
@@ -2146,7 +2146,7 @@ NOT VERIFIED Last commit: 4f7b785 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:165`: `...controlsExtras({ nav, navigationStyle }),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 4f7b785 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel-intro.js`
 
@@ -2437,7 +2437,7 @@ Page-level step of the Gen Carousel section type: wraps the section content in o
 
 ## `blocks/tcs-containers/gen-carousel/gen-carousel.js`
 
-NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: da09b62 2027-01-01.
 
 ### readNavigation (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-readnavigation"></a>
 
@@ -2462,7 +2462,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:118`: `const nav = readNavigation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### isStickyScroll (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-isstickyscroll"></a>
 
@@ -2487,7 +2487,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:406`: `if (isStickyScroll(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### descriptionNodes (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-descriptionnodes"></a>
 
@@ -2512,7 +2512,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:91`: `const description = intro.description ? descriptionNodes(intro.description) : [];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### buildIntro (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-buildintro"></a>
 
@@ -2537,7 +2537,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:123`: `const intro = buildIntro(block, t, id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### readInterval (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-readinterval"></a>
 
@@ -2562,7 +2562,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/gen-carousel/gen-carousel.js:119`: `const interval = readInterval(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ### decorate (gen-carousel.js) <a id="blocks-tcs-containers-gen-carousel-gen-carousel-js-decorate"></a>
 
@@ -2587,7 +2587,7 @@ NOT VERIFIED Last commit: 7cfb863 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 7cfb863 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | da09b62 2027-01-01 |
 
 ## `blocks/tcs-content/modal/modal.js`
 

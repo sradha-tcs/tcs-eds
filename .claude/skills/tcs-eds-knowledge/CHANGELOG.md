@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel "Counter between Arrows" enlarged (verified on branch `feature/gen-carousel` at `da09b62`)
+
+- On request, Counter between Arrows is larger than the design: counter 18px
+  (`--font-size-scale-4`, was 14px), arrows 24px (was 16px) in 40px buttons (was 24px).
+  Still centred; verified at 1280x800 and 375x740.
+
 ## 2027-01-01: Gen Carousel "Counter between Arrows" navigation style (verified on branch `feature/gen-carousel` at `99461ef`)
 
 - New Arrow navigation style option `arrows-counter-inline` ("← 01 / 05 → Counter between

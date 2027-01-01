@@ -475,7 +475,7 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 /*
  * Arrow navigation style ← 01 / 05 → Counter between Arrows (arrows-counter-inline), per
  * the design: the counter between two plain arrows (no circle), centred below the slides.
- * The buttons keep a 24px hit area (WCAG 2.5.8) around the 16px arrows.
+ * Enlarged from the design on request: 18px counter, 24px arrows in 40px buttons.
  */
 .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter-inline {
   flex-wrap: nowrap;
@@ -483,21 +483,21 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 .gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .gen-carousel-counter {
-  font-size: var(--font-size-scale-2); /* 14px */
+  font-size: var(--font-size-scale-4); /* 18px */
   color: var(--color-text-primary);
 }
 
 .gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button {
-  width: var(--space-600);
-  height: var(--space-600);
+  width: var(--space-1000);
+  height: var(--space-1000);
   border-color: transparent;
   background-color: transparent;
   color: var(--color-text-primary);
 }
 
 .gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button::after {
-  width: var(--space-400);
-  height: var(--space-400);
+  width: var(--space-600);
+  height: var(--space-600);
 }
 
 .gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button:where(:hover, :focus-visible) {
