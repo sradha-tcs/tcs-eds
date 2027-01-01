@@ -5,8 +5,38 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  SPEEDS, formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel, spokenTime, styleOf,
+  SPEEDS, extensionOf, formatTime, isAudioFile, nextSpeed, playedBars, skipSecondsOf, speedLabel,
+  spokenTime, styleOf,
 } from '../../../../blocks/tcs-content/audio-clip/audio-clip-config.js';
+
+describe('extensionOf', () => {
+  it('reads the extension in lower case', () => {
+    assert.equal(extensionOf('/content/dam/tcs/podcast.MP3'), 'mp3');
+    assert.equal(extensionOf('https://publish.example.com/content/dam/a.b/clip.wav'), 'wav');
+  });
+  it('ignores the query and hash', () => {
+    assert.equal(extensionOf('/content/dam/clip.m4a?width=1#t=10'), 'm4a');
+  });
+  it('returns nothing without an extension', () => {
+    assert.equal(extensionOf('/content/tcs/en/page'), '');
+    assert.equal(extensionOf('/content/dam.folder/file'), '');
+    assert.equal(extensionOf('/content/dam/.hidden'), '');
+    assert.equal(extensionOf(''), '');
+    assert.equal(extensionOf(undefined), '');
+  });
+});
+
+describe('isAudioFile', () => {
+  it('allows .mp3, .m4a, .ogg and .wav in any case', () => {
+    ['a.mp3', 'a.M4A', 'a.ogg', 'a.Wav'].forEach((file) => assert.equal(isAudioFile(`/content/dam/${file}`), true));
+  });
+  it('refuses images, videos, documents and pages', () => {
+    ['a.jpg', 'a.png', 'a.mp4', 'a.mov', 'a.pdf', 'a.mp3.jpg', 'page'].forEach((file) => {
+      assert.equal(isAudioFile(`/content/dam/${file}`), false);
+    });
+    assert.equal(isAudioFile(''), false);
+  });
+});
 
 describe('skipSecondsOf', () => {
   it('reads every dialog option', () => {

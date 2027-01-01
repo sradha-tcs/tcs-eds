@@ -1,7 +1,8 @@
 import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel, spokenTime, styleOf,
+  extensionOf, formatTime, isAudioFile, nextSpeed, playedBars, skipSecondsOf, speedLabel,
+  spokenTime, styleOf,
 } from './audio-clip-config.js';
 
 /*
@@ -332,6 +333,21 @@ export default function decorate(block) {
     block.replaceChildren();
     if (isEditor()) {
       block.append(el('p', 'audio-clip-empty', 'Audio Clip: choose an audio file.'));
+    }
+    return;
+  }
+
+  // only .mp3, .m4a, .ogg and .wav: another file (image, video, page) renders no player;
+  // in Universal Editor a red message names the file (the picker can't limit file types)
+  if (!isAudioFile(src)) {
+    block.replaceChildren();
+    if (isEditor()) {
+      let file = new URL(src, window.location.href).pathname.split('/').pop();
+      try { file = decodeURIComponent(file); } catch (e) { /* keep the encoded name */ }
+      const reason = extensionOf(src) ? `.${extensionOf(src)} isn't allowed` : 'it isn\'t an audio file';
+      const invalid = el('p', 'audio-clip-invalid', `Audio Clip: "${file}" can't be used (${reason}). Choose an .mp3, .m4a, .ogg or .wav file in Audio file.`);
+      invalid.setAttribute('role', 'alert');
+      block.append(invalid);
     }
     return;
   }

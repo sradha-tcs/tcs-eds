@@ -392,6 +392,26 @@
 }
 
 /*
+ * Editor message for a file that isn't .mp3, .m4a, .ogg or .wav (Universal Editor
+ * only). Red on white with a red border, so it reads in light and dark sections
+ * (the canvas role turns dark blue in a dark section). The red is a block value: global styles have no red (Status/Error is
+ * grey) and Figma has no error state; 6.5:1 on white (WCAG 1.4.3).
+ */
+.audio-clip .audio-clip-invalid {
+  --audio-clip-invalid-color: #b3261e;
+
+  margin: 0;
+  border: var(--border-width-100) solid var(--audio-clip-invalid-color);
+  border-radius: var(--radius-s);
+  padding: var(--space-200) var(--space-300);
+  background-color: var(--color-white);
+  color: var(--audio-clip-invalid-color);
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body-3);
+}
+
+/*
  * Tablet and desktop (Figma 9405:51243 / 8842:10769): padding 40 / 32 / 64,
  * radius 16; the time row (32px icons, 16px apart), then the 148px controls
  * row: Play 88px (30px icon), 24px, skip pair (32px, 40px apart), 24px,

@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip accepts only .mp3, .m4a, .ogg and .wav (verified on branch `feature/naveen` from `tcs-eds` `268dd28` + uncommitted changes)
+
+- **Why not field validation:** Universal Editor's `aem-content` picker supports only
+  `validation.rootPath`; `regExp` and `customErrorMsg` exist for `text` fields only, and no
+  field type can filter file types (Adobe field-types reference). User chose to keep the
+  picker and flag a wrong file on the block.
+- **Block:** `isAudioFile()` / `extensionOf()` (pure, unit-tested) check the extension,
+  case-insensitive, without query or hash. Another file renders nothing on the page; in
+  Universal Editor the block shows a red message (`p.audio-clip-invalid`, `role=alert`)
+  naming the file and the allowed formats. The red (`#b3261e`, 6.5:1 on white) is a
+  block value: global Status/Error is grey and Figma has no error state.
+- **Dialog:** the Audio file help text lists the formats and the error.
+
 ## 2027-01-01: Audio Clip Lighthouse check (verified on branch `feature/naveen` from `tcs-eds` `4ced605` + uncommitted changes)
 
 - **Thumbnail `<img>` gets `width`/`height`** (160, the square rendition; CSS sets the shown

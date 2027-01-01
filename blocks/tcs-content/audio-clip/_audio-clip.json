@@ -29,7 +29,7 @@
           "component": "aem-content",
           "name": "audio_filePath",
           "label": "Audio file",
-          "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published.",
+          "description": "The audio file from AEM Assets: .mp3, .m4a, .ogg or .wav only. Any other file (an image, a video) shows a red message on the block and no player. It plays and downloads once the file is published.",
           "valueType": "string",
           "validation": {
             "rootPath": "/content/dam"

@@ -148,7 +148,7 @@
       }
     },
     "blocks/tcs-content/audio-clip/audio-clip-config.js": {
-      "summary": "Pure configuration and formatting of the Audio Clip: skip seconds, style, playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested.",
+      "summary": "Pure configuration and formatting of the Audio Clip: skip seconds, style, allowed audio formats (extension check), playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested.",
       "defaults": {
         "owner": "TCS (new block, Figma TCS Design System V2)",
         "accessibility": "none (no visible output)",
@@ -1033,7 +1033,7 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the title and description (`div.audio-clip-heading`: `h2.audio-clip-title` and `div.audio-clip-description` holding the authored rich text, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
+      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the title and description (`div.audio-clip-heading`: `h2.audio-clip-title` and `div.audio-clip-description` holding the authored rich text, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor); a file that isn't .mp3/.m4a/.ogg/.wav: empties the block, and in Universal Editor shows a red `p.audio-clip-invalid` (`role=alert`) naming the file",
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     },
@@ -1050,6 +1050,17 @@
       "stage": "Audio Clip `readContent()`",
       "sideEffects": "none",
       "returns": "Element or null (the row's cell, the element with `data-aue-prop` in Universal Editor; null when the row is missing, empty or holds the picture)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#extensionOf": {
+      "stage": "Audio Clip `decorate()` (file type check)",
+      "sideEffects": "none (pure)",
+      "returns": "string (the lower-case extension without query or hash, \"\" when the file name has none)"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#isAudioFile": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "boolean (true for .mp3, .m4a, .ogg, .wav in any case)",
+      "limitations": "Checks the file extension only (Universal Editor's aem-content picker can't filter file types or validate)."
     }
   }
 }

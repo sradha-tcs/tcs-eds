@@ -15,6 +15,30 @@ export const DEFAULT_SKIP_SECONDS = 20;
 export const STYLES = ['audio-dark-mode', 'audio-light-mode'];
 export const DEFAULT_STYLE = 'audio-dark-mode';
 
+/** Audio file formats the block plays (file extensions of the Audio file) */
+export const AUDIO_EXTENSIONS = ['mp3', 'm4a', 'ogg', 'wav'];
+
+/**
+ * The file extension of a URL or path, lower case, without query or hash.
+ * @param {string} src "/content/dam/podcast.MP3?x=1", "https://host/a.wav"
+ * @returns {string} "mp3", "wav", or '' when the file name has none
+ */
+export function extensionOf(src) {
+  const path = String(src || '').split(/[?#]/)[0];
+  const name = path.slice(path.lastIndexOf('/') + 1);
+  const dot = name.lastIndexOf('.');
+  return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
+}
+
+/**
+ * Whether the Audio file is one of the allowed formats (.mp3, .m4a, .ogg, .wav).
+ * @param {string} src The authored file URL or path
+ * @returns {boolean}
+ */
+export function isAudioFile(src) {
+  return AUDIO_EXTENSIONS.includes(extensionOf(src));
+}
+
 /** Playback speeds, in the order the Speed button cycles through them */
 export const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
