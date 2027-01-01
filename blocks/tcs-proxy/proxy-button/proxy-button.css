@@ -1,0 +1,144 @@
+/*
+ * Proxy Button (Figma Buttons page 11:87). The Button view reuses the site's
+ * button styles (styles/global.css, Figma Button 1:621): primary, secondary and
+ * tertiary in every state and theme, plus Figma's trailing 24px arrow. Added
+ * here: the Icon view (Figma Icon Button 1:742: a 40px circle with a 16px icon,
+ * its own secondary and tertiary colours), the Link view (Figma Link Button
+ * 1:791: label + 16px chevron, blue on hover), alignment and the underline option.
+ */
+.proxy-button {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.proxy-button.proxy-button-align-center {
+  justify-content: center;
+}
+
+.proxy-button.proxy-button-align-right {
+  justify-content: flex-end;
+}
+
+.proxy-button .button-wrapper {
+  max-inline-size: 100%;
+}
+
+/* Button: 24px before the label, 16px after the arrow (Figma) */
+.proxy-button a.button:any-link {
+  padding-inline-end: var(--space-400);
+}
+
+.proxy-button a.button.tertiary:any-link {
+  padding-inline-end: var(--button-padding-inline-tertiary);
+}
+
+/* Icon only (Figma Icon Button): a 40px circle, 16px icon */
+.proxy-button a.button.proxy-button-icon-only:any-link {
+  box-sizing: border-box;
+  inline-size: var(--icon-size-l);
+  block-size: var(--icon-size-l);
+  padding: 0;
+}
+
+/* secondary: panel colour with a blue ring and a blue icon; canvas on hover */
+.proxy-button a.button.proxy-button-icon-only.secondary:any-link {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-surface-panel);
+  color: var(--color-action-primary);
+}
+
+.proxy-button a.button.proxy-button-icon-only.secondary:any-link:hover {
+  background-color: var(--color-surface-canvas);
+  color: var(--color-action-primary);
+}
+
+/* tertiary: the icon alone; a subtle circle and a secondary-text icon on hover */
+.proxy-button a.button.proxy-button-icon-only.tertiary:any-link {
+  padding: 0;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.proxy-button a.button.proxy-button-icon-only.tertiary:any-link:hover {
+  background-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+.proxy-button .proxy-button-icon {
+  flex: none;
+  inline-size: var(--space-600);
+  block-size: var(--space-600);
+  background-color: currentcolor;
+  mask: var(--proxy-button-icon) center / contain no-repeat;
+}
+
+.proxy-button .proxy-button-icon-arrow-right {
+  --proxy-button-icon: url('../../../icons/arrow-right.svg');
+}
+
+.proxy-button .proxy-button-icon-chevron-right {
+  --proxy-button-icon: url('../../../icons/chevron-right.svg');
+}
+
+.proxy-button .proxy-button-icon-chevron-down {
+  --proxy-button-icon: url('../../../icons/chevron-down.svg');
+}
+
+.proxy-button .proxy-button-icon-search {
+  --proxy-button-icon: url('../../../icons/search.svg');
+}
+
+/* Link: label and a 16px chevron, 4px apart (Figma Link Button) */
+.proxy-button a.proxy-button-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  max-inline-size: 100%;
+  color: var(--color-link);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  text-decoration-line: none;
+}
+
+.proxy-button a.proxy-button-link .proxy-button-icon {
+  inline-size: var(--space-400);
+  block-size: var(--space-400);
+}
+
+.proxy-button a.button.proxy-button-icon-only .proxy-button-icon {
+  inline-size: var(--space-400);
+  block-size: var(--space-400);
+}
+
+/* Figma: label and chevron turn blue on hover; focus is the site's 3px ring, 4px corners */
+.proxy-button a.proxy-button-link:any-link:hover {
+  color: var(--color-link-hover);
+}
+
+.proxy-button.proxy-button-underline .proxy-button-label {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-100);
+
+  /* the underline offset comes from the global link style (styles/global.css) */
+}
+
+.proxy-button .proxy-button-empty {
+  margin: 0;
+  padding: var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  color: var(--color-text-section-supporting);
+}
+
+@media (forced-colors: active) {
+  .proxy-button .proxy-button-icon {
+    background-color: LinkText;
+  }
+
+  .proxy-button a.button .proxy-button-icon {
+    background-color: ButtonText;
+  }
+}

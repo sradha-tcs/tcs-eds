@@ -61,7 +61,7 @@ utilities" at `b1e9c29`); items marked (observed) happened during this project.
 | Content wider than 1440px | Element outside the section wrappers, or `max-width` overridden | Computed `max-width` on `main > .section > div` | Remove the override; Fixed Width is the default |
 | Horizontal scrollbar on mobile | Fixed widths, negative margins, `100vw`, wide media | At 320px, list elements past the viewport in the console: `[...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1)` | Use `%`/`rem`, `.media-constrained`, `min-width: 0` in grids |
 | Wrong colours in a dark section | Hard-coded colour or a primitive token in block CSS | Computed colour vs `--color-text-primary` | Use role tokens |
-| Highlight section turned white | `bg-light-panel` painting over `.highlight` | Classes on the section | Keep `:not(.highlight)` in `proxy-section.css` |
+| Highlight section turned white | a class with a background painting over `.highlight` | Classes on the section | Style Default must add no class (`SECTION_STYLES['']`) |
 | Anchor target hidden under the header | Heading `scroll-margin-top` (2.5rem) is smaller than the 4rem header (R-13) | Navigate to `#id` | Sections use `--sticky-header-offset`; the fix for headings is a separate change |
 | Text flashes in Arial | Inter isn't self-hosted (R-04) | Network: no Inter font request | Not fixed; needs a design decision |
 | Image blurry | Rendition smaller than display size × DPR | `currentSrc` and natural width | Larger breakpoints in `createOptimizedPicture`, or a larger asset |

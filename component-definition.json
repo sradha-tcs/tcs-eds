@@ -10,8 +10,13 @@
           "plugins": {
             "xwalk": {
               "page": {
-                "resourceType": "core/franklin/components/text/v1/text",
-                "template": {}
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Proxy Text",
+                  "model": "proxy-text",
+                  "filter": "proxy-text",
+                  "key-value": true
+                }
               }
             }
           }
@@ -48,9 +53,17 @@
           "plugins": {
             "xwalk": {
               "page": {
-                "resourceType": "core/franklin/components/button/v1/button",
+                "resourceType": "core/franklin/components/block/v1/block",
                 "template": {
-                  "model": "button"
+                  "name": "Proxy Button",
+                  "model": "proxy-button",
+                  "key-value": true,
+                  "linkTarget": "default",
+                  "linkView": "button",
+                  "linkStyle": "primary",
+                  "linkIcon": "arrow-right",
+                  "linkAlignment": "left",
+                  "textDecoration": "none"
                 }
               }
             }
@@ -150,6 +163,40 @@
       "id": "tcs-content",
       "components": [
         {
+          "title": "History Timeline",
+          "id": "history-timeline",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "History Timeline",
+                  "model": "history-timeline",
+                  "filter": "history-timeline",
+                  "key-value": true,
+                  "hideClosing": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Milestone",
+          "id": "history-timeline-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Milestone",
+                  "model": "history-timeline-item",
+                  "titleType": "h3"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Modal",
           "id": "modal",
           "plugins": {
@@ -207,6 +254,32 @@
                   "respectMaxWidth": true,
                   "animateOnView": "none",
                   "printVisibility": "show"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Video",
+          "id": "video",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Video",
+                  "model": "video",
+                  "key-value": true,
+                  "privacyMode": true,
+                  "playback": "click",
+                  "muted": false,
+                  "loop": false,
+                  "controls": true,
+                  "openInModal": false,
+                  "pauseOffscreen": true,
+                  "aspectRatio": "16:9",
+                  "alignment": "center",
+                  "roundedCorners": false
                 }
               }
             }

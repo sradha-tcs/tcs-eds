@@ -1,0 +1,284 @@
+/*
+ * accessibility.css: shared accessibility foundation (WCAG 2.2 AA)
+ *
+ * Adds only what the design system does not already provide, and never changes
+ * an approved design: most rules apply in a state (focus, invalid, reduced
+ * motion, forced colours, more contrast) or through an opt-in class.
+ *
+ * Already provided elsewhere, so not repeated here:
+ *   global.css section 16   :focus-visible ring, motion tokens to 0ms, .visually-hidden
+ *   global.css section 14   link underline in main (1.4.1), button hover/active/focus/disabled
+ *   global.css section 13   scroll offset below the fixed header (--sticky-header-offset)
+ *   default.css             text-size-adjust, overflow-wrap, media max-width, reduced motion
+ *   block CSS               forced-colors rules in modal, embed and separator
+ *
+ * Loading: imported by lazy-styles.css, so it loads after LCP and is not
+ * render-blocking (PERF-03: no new @import in styles.css). Nothing here changes
+ * layout on load, so the late arrival causes no layout shift.
+ *
+ * Cascade: every rule is in the layer "accessibility". Layers rank by first
+ * appearance: default < global (both named in styles.css) < accessibility.
+ * Unlayered CSS (styles.css, block-options.css, proxy-section.css, block CSS)
+ * always wins over this layer, so it never overrides a block or a block option.
+ * No !important (inside a layer it would invert and beat unlayered CSS).
+ *
+ * Colours: only the semantic roles from global.css (--color-*), used directly in
+ * rules. They are redeclared per theme (.theme-light, .theme-dark), so they
+ * resolve to the theme of the element. Never alias a role into an --a11y-* token
+ * on :root: var() resolves where it is declared and would freeze the light value.
+ */
+
+@layer accessibility {
+  /* =======================================================================
+     01. Accessibility tokens
+     Not TCS Design System V2 tokens: values come from WCAG or are built
+     from existing tokens. Prefixed --a11y- so they can't be mistaken for
+     Figma variables.
+     ======================================================================= */
+  :root {
+    /* WCAG 2.5.8 Target Size (Minimum): 24 x 24 CSS px */
+    --a11y-target-size: 1.5rem;
+
+    /* WCAG 2.4.11: gap kept above a focused element scrolled into view */
+    --a11y-focus-scroll-offset: var(--space-200);
+  }
+
+  /*
+   * With the fixed header (same condition as global.css section 13), the gap
+   * starts below it. Only added here: --sticky-header-offset is a unitless 0
+   * without a header, and calc(0 + 0.5rem) would be invalid.
+   */
+  :root:has(body > header .nav-wrapper) {
+    --a11y-focus-scroll-offset: calc(var(--sticky-header-offset) + var(--space-200));
+  }
+
+  /* =======================================================================
+     02. Keyboard focus visibility (2.4.7)
+     Provided by global.css section 16: every element gets a 3px ring in
+     --color-focus-ring on :focus-visible; no project CSS removes outlines.
+     ======================================================================= */
+
+  /* =======================================================================
+     03. Focus indicator styling (2.4.11, 2.4.13 AAA)
+     Opt-in helpers for places where the standard ring can't be seen.
+     ======================================================================= */
+
+  /* Inside a container that clips overflow: draw the ring inside the element */
+  .focus-ring-inset :focus-visible,
+  :focus-visible.focus-ring-inset {
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+
+  /*
+   * Over images or mixed backgrounds: a halo in the surface colour behind the
+   * ring keeps it >= 3:1 whatever is underneath (light 7.54:1, dark 9.54:1).
+   * Box shadows are dropped in forced colours, where the ring alone is enough.
+   */
+  .focus-ring-halo :focus-visible,
+  :focus-visible.focus-ring-halo {
+    box-shadow: 0 0 0 calc(2 * var(--focus-ring-width)) var(--color-surface-panel);
+  }
+
+  /* =======================================================================
+     04. Skip navigation (2.4.1)
+     Styles a.skip-link, which the page must provide as its first focusable
+     element (not in the markup yet; see the report). Off-screen until focused.
+     ======================================================================= */
+  .skip-link {
+    position: fixed;
+    inset-block-start: var(--space-200);
+    inset-inline-start: var(--space-200);
+    z-index: var(--z-index-toast);
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border-radius: var(--button-radius);
+    background-color: var(--color-surface-panel);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-label-1);
+    font-weight: var(--font-weight-label-1);
+    line-height: var(--line-height-label-1);
+    text-decoration-line: underline;
+    translate: 0 calc(-100% - var(--space-400));
+  }
+
+  .skip-link:focus {
+    translate: none;
+  }
+
+  /* =======================================================================
+     05. Screen-reader-only utilities
+     Provided by global.css section 16: .visually-hidden (stays readable,
+     becomes visible again when it or its content has focus).
+     ======================================================================= */
+
+  /* =======================================================================
+     06. Accessible link states (1.4.1, 1.4.3)
+     Provided by global.css section 14: links in main are underlined, hover
+     underlines all links, focus uses the standard ring. Section 13 below
+     underlines every text link when more contrast is requested.
+     ======================================================================= */
+
+  /* =======================================================================
+     07. Accessible button states (1.4.3, 1.4.11)
+     Provided by global.css section 14 (a.button / button.button: hover,
+     active, focus ring in --color-text-primary, disabled). Plain <button>
+     elements are styled by their block.
+     ======================================================================= */
+
+  /* =======================================================================
+     08. Form focus states (2.4.7)
+     The project has no form blocks yet. Native controls get the standard
+     ring from global.css; control styling belongs to a future form block.
+     ======================================================================= */
+
+  /* =======================================================================
+     09. Form validation states (1.4.1, 1.4.11, 3.3.1)
+     Invalid fields get a 2px outline as well as colour, so the state isn't
+     shown by colour alone. Set by the form's script (aria-invalid). The
+     message itself must be visible text linked with aria-describedby.
+     The focus ring takes over while the field has focus.
+     ======================================================================= */
+  :where(input, select, textarea)[aria-invalid='true']:not(:focus-visible) {
+    outline: var(--border-width-200) solid var(--color-status-error);
+    outline-offset: 0;
+  }
+
+  /* =======================================================================
+     10. Disabled and readonly states
+     Disabled controls are exempt from contrast minimums (1.4.3, 1.4.11).
+     global.css styles disabled buttons; forced colours: section 12.
+     ======================================================================= */
+
+  /* =======================================================================
+     11. Reduced motion (2.3.3 AAA, supports 2.2.2)
+     Provided: default.css shortens every animation and transition,
+     global.css sets the motion tokens to 0ms, block-options.css shows
+     animated blocks at once. Nothing to add here: block CSS is unlayered and
+     would win over this layer, so each block keeps its own
+     prefers-reduced-motion rule (embed and separator have one).
+     ======================================================================= */
+
+  /* =======================================================================
+     12. Forced colours (Windows high contrast)
+     Author colours are replaced by system colours. Disabled buttons would
+     look like enabled ones, so they use GrayText.
+     ======================================================================= */
+  @media (forced-colors: active) {
+    a.button[aria-disabled='true'],
+    button.button:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+
+  /* =======================================================================
+     13. More contrast requested (prefers-contrast: more)
+     Thicker focus ring (5px, Border width/500) and every text link
+     underlined, including header and footer links (block CSS still wins).
+     ======================================================================= */
+  @media (prefers-contrast: more) {
+    :focus-visible {
+      outline-width: var(--border-width-500);
+    }
+
+    a:any-link:not(.button) {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* =======================================================================
+     14. Responsive text resizing (1.4.4)
+     No rule needed: type tokens are rem, text-size-adjust is 100%
+     (default.css), the viewport allows zoom (head.html) and breakpoints are
+     rem, so layouts follow the text size.
+     ======================================================================= */
+
+  /* =======================================================================
+     15. Text spacing (1.4.12)
+     No rule needed: CSS can't apply a user's spacing. Components must not
+     clip text: no fixed heights with overflow hidden around text.
+     ======================================================================= */
+
+  /* =======================================================================
+     16. Reflow (1.4.10)
+     default.css wraps long words (overflow-wrap) and keeps media within its
+     container; pre scrolls on its own (global.css). Sections 18 and 19 cover
+     wide tables and embedded frames.
+     ======================================================================= */
+
+  /* =======================================================================
+     17. Touch target utility (2.5.8)
+     Opt-in: gives an icon-only control at least 24 x 24px. Links inside a
+     sentence are exempt; existing controls keep their approved size.
+     ======================================================================= */
+  .touch-target {
+    min-inline-size: var(--a11y-target-size);
+    min-block-size: var(--a11y-target-size);
+  }
+
+  /* =======================================================================
+     18. Table overflow (1.4.10)
+     Opt-in wrapper: a wide table scrolls inside its container, not the page.
+     For keyboard users the wrapper needs tabindex="0", role="region" and an
+     aria-label (markup). Its focus ring comes from global.css.
+     ======================================================================= */
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  /* =======================================================================
+     19. Responsive media (1.4.10)
+     default.css limits img, picture, video, canvas and svg; frames and
+     plugins were missing. Zero specificity, so any block size wins.
+     ======================================================================= */
+  :where(iframe, embed, object) {
+    max-inline-size: 100%;
+  }
+
+  /* =======================================================================
+     20. Focus not obscured (2.4.11)
+     Below 900px the site header is fixed (header.css), so a control scrolled
+     into view by keyboard focus could end up under it. Focusable elements
+     keep a top scroll margin of the header height plus 8px (8px without a
+     header). From 900px the header scrolls with the page; the margin then
+     only adds a little space, like the anchor offset in global.css.
+     Headings and anchor sections keep their own scroll margin (global.css,
+     proxy-section.css); neither is in this list.
+     ======================================================================= */
+  :where(
+    a[href],
+    area[href],
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    iframe,
+    [tabindex]:not([tabindex='-1']),
+    [contenteditable='true']
+  ) {
+    scroll-margin-block-start: var(--a11y-focus-scroll-offset);
+  }
+
+  /* =======================================================================
+     21. Light and dark theme accessibility (1.4.3, 1.4.11)
+     Rules above use semantic roles, so they follow the theme. Native form
+     controls don't: default.css makes them inherit the text colour, so in a
+     dark section they'd show white text on a light native control. The
+     nearest theme wins, because a custom property inherits from the closest
+     ancestor (a light fragment inside a dark section stays light).
+     ======================================================================= */
+  .theme-dark,
+  main .section.dark {
+    --a11y-control-color-scheme: dark;
+  }
+
+  .theme-light {
+    --a11y-control-color-scheme: light;
+  }
+
+  :where(input, select, textarea) {
+    color-scheme: var(--a11y-control-color-scheme, normal);
+  }
+}

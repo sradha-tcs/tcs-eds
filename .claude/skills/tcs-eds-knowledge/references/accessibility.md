@@ -17,7 +17,7 @@
 | Header menu | `aria-expanded`, `aria-controls="nav"`, `aria-label` "Open/Close navigation", Escape closes, focus handling (`blocks/tcs-structure/header/header.js`) | 2.1.1, 4.1.2 |
 | Rounded edge never clips focus | radius only; the background layer clips itself (`proxy-section.css` comment and rules) | 2.4.7 |
 | Meaningful vs decorative background image | decorative = CSS background; meaningful = `<picture>` with the authored description as `alt` (`proxy-section.js`, `section-development.md`) | 1.1.1 |
-| Anchor ids validated | `id` field regex `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`; sections scroll with `--sticky-header-offset` | 2.4.3, 4.1.1 |
+| Anchor ids validated | `id` field regex `^#?[a-z0-9][a-z0-9-]*$`; sections scroll with `--sticky-header-offset` | 2.4.3, 4.1.1 |
 | Theme roles | `.theme-light` / `.theme-dark` role tokens for text and background pairs | 1.4.3, 1.4.11 |
 
 ## 2. Known gaps
