@@ -95,14 +95,15 @@ listed separately; their parent's entry names them where it matters.
 | [formatTime](#blocks-tcs-content-audio-clip-audio-clip-config-js-formattime) | `blocks/tcs-content/audio-clip/audio-clip-config.js:90` | yes | no | time display | TCS (new block, Figma TCS Design System V2) |
 | [spokenTime](#blocks-tcs-content-audio-clip-audio-clip-config-js-spokentime) | `blocks/tcs-content/audio-clip/audio-clip-config.js:103` | yes | no | seek slider `aria-valuetext` | TCS (new block, Figma TCS Design System V2) |
 | [playedBars](#blocks-tcs-content-audio-clip-audio-clip-config-js-playedbars) | `blocks/tcs-content/audio-clip/audio-clip-config.js:120` | yes | no | waveform progress | TCS (new block, Figma TCS Design System V2) |
-| [el](#blocks-tcs-content-audio-clip-audio-clip-js-el) | `blocks/tcs-content/audio-clip/audio-clip.js:44` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
-| [iconButton](#blocks-tcs-content-audio-clip-audio-clip-js-iconbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:52` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
-| [readContent](#blocks-tcs-content-audio-clip-audio-clip-js-readcontent) | `blocks/tcs-content/audio-clip/audio-clip.js:63` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
-| [buildThumbnail](#blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail) | `blocks/tcs-content/audio-clip/audio-clip.js:84` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
-| [buildSeek](#blocks-tcs-content-audio-clip-audio-clip-js-buildseek) | `blocks/tcs-content/audio-clip/audio-clip.js:100` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
-| [skipButton](#blocks-tcs-content-audio-clip-audio-clip-js-skipbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:122` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
-| [bindPlayer](#blocks-tcs-content-audio-clip-audio-clip-js-bindplayer) | `blocks/tcs-content/audio-clip/audio-clip.js:136` | no | no | Audio Clip `decorate()`; then user events and `<audio>` events | TCS (new block, Figma TCS Design System V2) |
-| [decorate](#blocks-tcs-content-audio-clip-audio-clip-js-decorate) | `blocks/tcs-content/audio-clip/audio-clip.js:276` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [el](#blocks-tcs-content-audio-clip-audio-clip-js-el) | `blocks/tcs-content/audio-clip/audio-clip.js:47` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
+| [iconButton](#blocks-tcs-content-audio-clip-audio-clip-js-iconbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:55` | no | no | NOT VERIFIED | TCS (new block, Figma TCS Design System V2) |
+| [readContent](#blocks-tcs-content-audio-clip-audio-clip-js-readcontent) | `blocks/tcs-content/audio-clip/audio-clip.js:66` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [buildThumbnail](#blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail) | `blocks/tcs-content/audio-clip/audio-clip.js:87` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [buildSeek](#blocks-tcs-content-audio-clip-audio-clip-js-buildseek) | `blocks/tcs-content/audio-clip/audio-clip.js:103` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [skipButton](#blocks-tcs-content-audio-clip-audio-clip-js-skipbutton) | `blocks/tcs-content/audio-clip/audio-clip.js:125` | no | no | Audio Clip `decorate()` | TCS (new block, Figma TCS Design System V2) |
+| [bindPlayer](#blocks-tcs-content-audio-clip-audio-clip-js-bindplayer) | `blocks/tcs-content/audio-clip/audio-clip.js:139` | no | no | Audio Clip `decorate()`; then user events and `<audio>` events | TCS (new block, Figma TCS Design System V2) |
+| [loadMetadataNearViewport](#blocks-tcs-content-audio-clip-audio-clip-js-loadmetadatanearviewport) | `blocks/tcs-content/audio-clip/audio-clip.js:282` | no | no | Audio Clip `decorate()`; then an IntersectionObserver callback | TCS (new block, Figma TCS Design System V2) |
+| [decorate](#blocks-tcs-content-audio-clip-audio-clip-js-decorate) | `blocks/tcs-content/audio-clip/audio-clip.js:304` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS (new block, Figma TCS Design System V2) |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -1968,7 +1969,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:297`: `const skip = skipSecondsOf(block.classList);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:325`: `const skip = skipSecondsOf(block.classList);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -1993,7 +1994,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:287`: `block.classList.add(styleOf(block.classList));` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:315`: `block.classList.add(styleOf(block.classList));` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2018,7 +2019,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:281`: `const codeFile = codeAudioFileOf(block.classList);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:309`: `const codeFile = codeAudioFileOf(block.classList);` |
 | 19 | Known limitations | A new code-base audio is a `CODE_AUDIO_FILES` entry, a dialog option and a file in `audio/` (mind the 10 MB Code Sync limit). |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2043,7 +2044,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:232`: `const rate = nextSpeed(audio.playbackRate);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:235`: `const rate = nextSpeed(audio.playbackRate);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2068,7 +2069,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:236`: `` speed.textContent = `Speed ${speedLabel(rate)}`; `` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:239`: `` speed.textContent = `Speed ${speedLabel(rate)}`; `` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2118,7 +2119,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:152`: `elapsed.textContent = formatTime(current);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:155`: `elapsed.textContent = formatTime(current);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2143,7 +2144,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:160`: `` Number.isFinite(total) ? `${spokenTime(current)} of ${spokenTime(total)}` : spokenTime(current), `` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:163`: `` Number.isFinite(total) ? `${spokenTime(current)} of ${spokenTime(total)}` : spokenTime(current), `` |
 | 19 | Known limitations | English only (TODO: placeholders). |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
@@ -2168,20 +2169,20 @@ Pure configuration and formatting of the Audio Clip: skip seconds, theme, Select
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:162`: `const played = playedBars(current, total, seek.bars.length);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:165`: `const played = playedBars(current, total, seek.bars.length);` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | 56e1298 2027-01-01 |
 
 ## `blocks/tcs-content/audio-clip/audio-clip.js`
 
-Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload="none">`. Last commit: 56e1298 2027-01-01 (+ uncommitted changes).
+Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload="none">`. Last commit: d34cf34 2027-01-01 (+ uncommitted changes).
 
 ### el (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-el"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `el`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:44` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:47` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | An element with a class and optional text. |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2197,18 +2198,18 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:53`: `` const button = el('button', `button tertiary audio-clip-icon-button ${className}`); `` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:56`: `` const button = el('button', `audio-clip-icon-button ${className}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### iconButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-iconbutton"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `iconButton`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:52` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:55` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | An icon-only button (global tertiary button), named by its label. |
+| 4 | Purpose | An icon-only button, named by its label (plain button: no global button styles). |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `className`; `label` |
@@ -2222,16 +2223,16 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:124`: `` const button = iconButton(`audio-clip-skip audio-clip-${direction}`, label); `` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:127`: `` const button = iconButton(`audio-clip-skip audio-clip-${direction}`, label); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### readContent (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-readcontent"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readContent`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:63` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:66` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The authored values, read from the rows (any may be missing). |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2247,16 +2248,16 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:280`: `} = readContent(block);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:308`: `} = readContent(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### buildThumbnail (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildThumbnail`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:84` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:87` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The small thumbnail, as an optimised lazy picture. createOptimizedPicture builds same-origin renditions only: an image from another host keeps the authored picture (made lazy). |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2272,16 +2273,16 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:310`: `const thumbnail = picture ? buildThumbnail(picture) : null;` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:338`: `const thumbnail = picture ? buildThumbnail(picture) : null;` |
 | 19 | Known limitations | Same-origin images are re-created with `createOptimizedPicture` (lazy, 160px); other hosts keep the authored picture. |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### buildSeek (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildseek"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildSeek`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:100` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:103` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The waveform with the seek slider over it. |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2297,16 +2298,16 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:354`: `const seek = buildSeek();` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:381`: `const seek = buildSeek();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### skipButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-skipbutton"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `skipButton`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:122` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:125` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A skip button: the arrow icon and the authored number, as in Figma. |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2322,16 +2323,16 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:351`: `const back = skipButton('back', skip);` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:378`: `const back = skipButton('back', skip);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### bindPlayer (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-bindplayer"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `bindPlayer`, module-private |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:136` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:139` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Wires the controls to the audio element. |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2347,16 +2348,41 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
 | 16 | Performance | small; no network until Play |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:380`: `bindPlayer(block, {` |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:407`: `bindPlayer(block, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
+
+### loadMetadataNearViewport (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-loadmetadatanearviewport"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `loadMetadataNearViewport`, module-private |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:282` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The total time needs the file's metadata (the first kilobytes). It loads when the block comes near the viewport, not with the page; the audio itself still loads only on Play. |
+| 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
+| 6 | Lifecycle stage | Audio Clip `decorate()`; then an IntersectionObserver callback |
+| 7 | Input parameters | `block`: {Element} block; `audio`: {HTMLAudioElement} audio |
+| 8 | Return value | nothing |
+| 9 | Side effects | when the block comes within 200px of the viewport, switches the `<audio>` to `preload="metadata"` and loads it, so the total time shows before Play (only the file header is fetched, not the whole file); runs once |
+| 10 | Dependencies | none |
+| 11 | Consumers | decorate |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | WCAG 2.2 AA controls (see the component catalog) |
+| 16 | Performance | small; no network until Play |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:410`: `loadMetadataNearViewport(block, audio);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:276` |
+| 2 | Source file | `blocks/tcs-content/audio-clip/audio-clip.js:304` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | TCS (new block, Figma TCS Design System V2) |
@@ -2364,7 +2390,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 7 | Input parameters | `block`: {Element} block The block element |
 | 8 | Return value | nothing |
 | 9 | Side effects | adds the Style class (Dark Mode when missing); replaces the rows with the track name (`p.audio-clip-name`, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor) |
-| 10 | Dependencies | `el`, `iconButton`, `readContent`, `buildThumbnail`, `buildSeek`, `skipButton`, `bindPlayer`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `codeAudioFileOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `formatTime (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `skipSecondsOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `speedLabel (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `styleOf (blocks/tcs-content/audio-clip/audio-clip-config.js)` |
+| 10 | Dependencies | `el`, `iconButton`, `readContent`, `buildThumbnail`, `buildSeek`, `skipButton`, `bindPlayer`, `loadMetadataNearViewport`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `codeAudioFileOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `formatTime (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `skipSecondsOf (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `speedLabel (blocks/tcs-content/audio-clip/audio-clip-config.js)`, `styleOf (blocks/tcs-content/audio-clip/audio-clip-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2374,7 +2400,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert an Audio Clip and choose its audio |
 | 19 | Known limitations | Second call is a no-op (guard on `.audio-clip-player`). |
-| 20 | Last verified revision | 56e1298 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d34cf34 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

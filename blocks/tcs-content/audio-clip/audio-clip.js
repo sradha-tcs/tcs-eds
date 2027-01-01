@@ -7,7 +7,8 @@ import {
 
 /*
  * Audio Clip: an audio player card (Figma "TCS Design System V2", Audio Clip 8842:10397).
- * Built on a native <audio preload="none">: nothing loads until the visitor
+ * Built on a native <audio preload="none">: only the file's metadata (for the
+ * total time) loads when the block nears the viewport, the audio itself when the visitor
  * presses Play, and nothing plays by itself.
  *
  * Content contract (Universal Editor model "audio-clip", one field per row):
@@ -39,6 +40,8 @@ const WAVEFORM = [
 ];
 
 const THUMBNAIL_BREAKPOINTS = [{ width: '160' }];
+// load the file's metadata (total time) when the block is this close to the viewport
+const METADATA_ROOT_MARGIN = '200px 0px';
 
 /** An element with a class and optional text. */
 function el(tag, className, text) {
@@ -48,9 +51,9 @@ function el(tag, className, text) {
   return node;
 }
 
-/** An icon-only button (global tertiary button), named by its label. */
+/** An icon-only button, named by its label (plain button: no global button styles). */
 function iconButton(className, label) {
-  const button = el('button', `button tertiary audio-clip-icon-button ${className}`);
+  const button = el('button', `audio-clip-icon-button ${className}`);
   button.type = 'button';
   button.setAttribute('aria-label', label);
   return button;
@@ -270,6 +273,31 @@ function bindPlayer(block, {
 }
 
 /**
+ * The total time needs the file's metadata (the first kilobytes). It loads
+ * when the block comes near the viewport, not with the page; the audio itself
+ * still loads only on Play.
+ * @param {Element} block
+ * @param {HTMLAudioElement} audio
+ */
+function loadMetadataNearViewport(block, audio) {
+  const load = () => {
+    if (audio.readyState || audio.preload !== 'none') return;
+    audio.preload = 'metadata';
+    audio.load();
+  };
+  if (!('IntersectionObserver' in window)) {
+    load();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    load();
+  }, { rootMargin: METADATA_ROOT_MARGIN });
+  observer.observe(block);
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -318,7 +346,7 @@ export default function decorate(block) {
   time.append(elapsed, duration);
   const utilities = el('div', 'audio-clip-utilities');
   if (!block.classList.contains('hide-download')) {
-    const download = el('a', 'button tertiary audio-clip-icon-button audio-clip-download');
+    const download = el('a', 'audio-clip-icon-button audio-clip-download');
     download.href = src;
     download.download = '';
     download.setAttribute('aria-label', `Download audio: ${label}`);
@@ -345,7 +373,6 @@ export default function decorate(block) {
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', `Audio player: ${label}`);
   const play = iconButton('audio-clip-play', 'Play');
-  play.classList.replace('tertiary', 'primary');
   play.dataset.state = 'paused';
   const skips = el('div', 'audio-clip-skips');
   const back = skipButton('back', skip);
@@ -355,7 +382,7 @@ export default function decorate(block) {
   const volume = el('div', 'audio-clip-volume');
   const mute = iconButton('audio-clip-mute', 'Mute');
   mute.setAttribute('aria-pressed', 'false');
-  const speed = el('button', 'button secondary audio-clip-speed', `Speed ${speedLabel(1)}`);
+  const speed = el('button', 'audio-clip-speed', `Speed ${speedLabel(1)}`);
   speed.type = 'button';
   volume.append(mute, speed);
   controls.append(play, skips, seek.wave, volume);
@@ -380,4 +407,5 @@ export default function decorate(block) {
   bindPlayer(block, {
     audio, src, play, back, forward, seek, mute, speed, elapsed, duration, skip, showError,
   });
+  loadMetadataNearViewport(block, audio);
 }

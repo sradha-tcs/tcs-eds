@@ -7,10 +7,13 @@
  * roles stay the Figma (light) values inside a dark section too.
  * Layout: the track name above the card (section text colour), then the card
  * (.audio-clip-player).
- * Mobile: time + utilities, waveform, then Play left and the other controls right.
- * Tablet and desktop (same Figma layout): Play, skip, waveform and volume in one row.
- * Figma sizes between two tokens are sums of tokens (88px Play = 80 + 8).
- * Icons are CSS masks in currentcolor, so they follow the text colour and states.
+ * Sizes are the Figma frames: mobile 8842:10957, tablet 9405:51243 and desktop
+ * 8842:10769 (tablet = desktop, except the Speed text). Figma sizes between two
+ * tokens are sums of tokens (88px Play = 80 + 8).
+ * No hover or pressed styles: the design defines none. The controls are plain
+ * buttons (not the global .button classes, which have hover colours); only the
+ * global focus ring is kept (WCAG 2.4.7).
+ * Icons are CSS masks in currentcolor, so they follow the text colour.
  */
 
 /* a block without audio renders nothing outside the editor (decorate empties it) */
@@ -28,7 +31,7 @@
   letter-spacing: var(--letter-spacing-heading-5);
 }
 
-/* the card */
+/* the card: 16px padding, 8px radius; time row, then 16px to the waveform */
 .audio-clip .audio-clip-player {
   position: relative;
   display: grid;
@@ -81,17 +84,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* download and share: 20px icons, 4px apart (Figma mobile) */
 .audio-clip .audio-clip-utilities {
+  --audio-clip-icon: var(--space-500);
+
   display: flex;
   align-items: center;
   gap: var(--space-100);
 }
 
-/* icon buttons (global buttons) and the static share icon */
+/*
+ * Icon controls: plain buttons (and the download link) the size of their icon,
+ * as in Figma. Small mobile icons keep at least 24px between their centres
+ * (WCAG 2.5.8 spacing).
+ */
 .audio-clip .audio-clip-icon-button,
 .audio-clip .audio-clip-share {
-  --audio-clip-icon: var(--space-400);
-  --audio-clip-target: var(--space-800);
+  --audio-clip-target: var(--audio-clip-icon);
 
   position: relative;
   display: inline-grid;
@@ -100,26 +109,22 @@
   flex: none;
   inline-size: var(--audio-clip-target);
   block-size: var(--audio-clip-target);
-  min-width: 0;
   border: 0;
   border-radius: var(--radius-full);
   padding: 0;
-}
-
-/* tertiary icon buttons take the card's text colour (white in Dark Mode) */
-.audio-clip .button.tertiary.audio-clip-icon-button {
+  background-color: transparent;
   color: inherit;
+  text-decoration: none;
+  appearance: none;
+  cursor: pointer;
 }
 
-.audio-clip.audio-dark-mode .button.tertiary.audio-clip-icon-button:hover {
-  background-color: var(--color-surface-media-metadata);
-  color: var(--color-text-on-media);
-}
-
-.audio-clip .audio-clip-utilities .audio-clip-icon-button,
 .audio-clip .audio-clip-share {
-  --audio-clip-icon: var(--space-500);
-  --audio-clip-target: var(--space-600);
+  cursor: default;
+}
+
+.audio-clip .audio-clip-icon-button:disabled {
+  cursor: default;
 }
 
 .audio-clip .audio-clip-icon-button::before,
@@ -142,11 +147,14 @@
   mask-image: url('../../../icons/share.svg');
 }
 
-/* Play: Action/Primary circle (global primary button), On-primary icon */
+/* Play: 48px Action/Primary circle, 16px On-primary icon (Figma mobile) */
 .audio-clip .audio-clip-play {
+  --audio-clip-icon: var(--space-400);
   --audio-clip-target: var(--space-1200);
 
   grid-area: play;
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
 }
 
 .audio-clip .audio-clip-play::before {
@@ -154,7 +162,7 @@
 }
 
 .audio-clip .audio-clip-play[data-state='playing']::before {
-  mask-image: url('../../../icons/pause.svg');
+  mask-image: url('../../../icons/pause-circle.svg');
 }
 
 .audio-clip .audio-clip-back::before {
@@ -165,18 +173,15 @@
   mask-image: url('../../../icons/forward.svg');
 }
 
+/* one speaker icon: the Figma library has no muted icon; the state is aria-pressed */
 .audio-clip .audio-clip-mute::before {
   mask-image: url('../../../icons/speaker.svg');
 }
 
-.audio-clip .audio-clip-mute[aria-pressed='true']::before {
-  mask-image: url('../../../icons/speaker-mute.svg');
-}
-
 /*
  * The skip number sits in the icon's lower corner, as in the Figma glyphs
- * (about a third of the icon: 4px on the 16px mobile icon, 8px on 32px).
- * Decorative: the button name says the seconds.
+ * (4px on the 14px mobile icon, 10px on 32px). Decorative: the button name
+ * says the seconds.
  */
 .audio-clip .audio-clip-skip-number {
   grid-area: 1 / 1;
@@ -191,7 +196,10 @@
   justify-self: end;
 }
 
-/* controls: waveform on top on mobile, one row from tablet */
+/*
+ * Controls on mobile: the waveform, 20px gap, then Play on the left and on the
+ * right the skip pair (14px icons, 12px apart), 24px, speaker (16px), 24px, Speed.
+ */
 .audio-clip .audio-clip-controls {
   display: grid;
   grid-template-areas:
@@ -199,33 +207,36 @@
     'play skips volume';
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-500) var(--space-200);
+  gap: var(--space-500) var(--space-600);
 }
 
 .audio-clip .audio-clip-skips,
 .audio-clip .audio-clip-volume {
   display: flex;
   align-items: center;
-  gap: var(--space-200);
 }
 
 .audio-clip .audio-clip-skips {
+  --audio-clip-icon: calc(var(--space-300) + var(--border-width-200));
+
   grid-area: skips;
   justify-self: end;
-  gap: 0;
+  gap: var(--space-300);
 }
 
 .audio-clip .audio-clip-volume {
+  --audio-clip-icon: var(--space-400);
+
   grid-area: volume;
+  gap: var(--space-600);
 }
 
-/* waveform (decorative, 52px on mobile) with the seek slider over it */
+/* waveform (decorative): 52px lines area, 4px / 12px inset, seek slider over it */
 .audio-clip .audio-clip-wave {
   position: relative;
   grid-area: wave;
-  block-size: calc(var(--space-1200) + var(--space-100));
   border-radius: var(--radius-s);
-  padding-inline: var(--space-300);
+  padding: var(--space-100) var(--space-300);
 }
 
 .audio-clip .audio-clip-wave:has(.audio-clip-seek:focus-visible) {
@@ -245,7 +256,7 @@
 .audio-clip .audio-clip-bars {
   display: flex;
   align-items: center;
-  block-size: 100%;
+  block-size: calc(var(--space-1200) + var(--space-100));
   overflow: hidden;
 }
 
@@ -286,9 +297,8 @@
   cursor: default;
 }
 
-/* Speed: the Figma dashed box, no fill, square corners */
-.audio-clip .button.secondary.audio-clip-speed {
-  min-width: 0;
+/* Speed: the Figma dashed box, no fill, square corners; 4px padding, Body 3 */
+.audio-clip .audio-clip-speed {
   border: var(--border-width-100) dashed currentcolor;
   border-radius: 0;
   padding: var(--space-100);
@@ -300,14 +310,8 @@
   letter-spacing: var(--letter-spacing-body-3);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-
-.audio-clip.audio-dark-mode .button.secondary.audio-clip-speed:hover {
-  background-color: var(--color-surface-media-metadata);
-}
-
-.audio-clip.audio-light-mode .button.secondary.audio-clip-speed:hover {
-  background-color: var(--color-secondary-hover-background);
+  appearance: none;
+  cursor: pointer;
 }
 
 /* error message (a live region: out of the layout while empty) */
@@ -331,8 +335,13 @@
   font-size: var(--font-size-body-3);
 }
 
+/*
+ * Tablet and desktop (Figma 9405:51243 / 8842:10769): padding 40 / 32 / 64,
+ * radius 16; the time row (32px icons, 16px apart), then the 148px controls
+ * row: Play 88px (30px icon), 24px, skip pair (32px, 40px apart), 24px,
+ * waveform (108px lines, 8px inset), 24px, speaker (32px), 24px, Speed.
+ */
 @media (width >= 37.5rem) {
-  /* Figma: the time row, then the 148px controls row (Play centred) */
   .audio-clip .audio-clip-player {
     gap: 0;
     border-radius: var(--radius-l);
@@ -349,24 +358,28 @@
   }
 
   .audio-clip .audio-clip-utilities {
+    --audio-clip-icon: var(--icon-size-m);
+
     gap: var(--space-400);
   }
 
-  .audio-clip .audio-clip-icon-button,
-  .audio-clip .audio-clip-share,
-  .audio-clip .audio-clip-utilities .audio-clip-icon-button {
-    --audio-clip-icon: var(--icon-size-m);
-    --audio-clip-target: var(--icon-size-m);
-  }
-
-  /* 88px (Figma) */
   .audio-clip .audio-clip-play {
-    --audio-clip-icon: var(--icon-size-l);
+    --audio-clip-icon: calc(var(--space-800) - var(--border-width-200));
     --audio-clip-target: calc(var(--space-2000) + var(--space-200));
   }
 
+  .audio-clip .audio-clip-skips {
+    --audio-clip-icon: var(--icon-size-m);
+
+    gap: var(--space-1000);
+  }
+
+  .audio-clip .audio-clip-volume {
+    --audio-clip-icon: var(--icon-size-m);
+  }
+
   .audio-clip .audio-clip-skip-number {
-    font-size: var(--font-size-scale-0);
+    font-size: calc(var(--font-size-scale-1) - var(--border-width-200));
   }
 
   .audio-clip .audio-clip-controls {
@@ -376,23 +389,28 @@
     padding-block: var(--space-500);
   }
 
-  .audio-clip .audio-clip-skips,
-  .audio-clip .audio-clip-volume {
-    gap: var(--space-600);
-  }
-
-  /* 108px waveform (Figma), 8px inset */
   .audio-clip .audio-clip-wave {
-    block-size: calc(var(--space-2400) + var(--space-300));
-    padding-inline: var(--space-200);
+    padding: 0 var(--space-200);
   }
 
-  /* Speed: Figma 22/32 text, 12/16 padding */
-  .audio-clip .button.secondary.audio-clip-speed {
+  .audio-clip .audio-clip-bars {
+    block-size: calc(var(--space-2400) + var(--space-300));
+  }
+
+  /* Speed: 12 / 16 padding, 20/30 text on tablet */
+  .audio-clip .audio-clip-speed {
     padding: var(--space-300) var(--space-400);
-    font-size: calc(var(--font-size-scale-5) + var(--font-size-scale-0) / 4);
-    line-height: var(--space-800);
+    font-size: var(--font-size-scale-5);
+    line-height: calc(var(--space-800) - var(--border-width-200));
     letter-spacing: 0;
+  }
+}
+
+@media (width >= 75rem) {
+  /* Speed: 22/32 text on desktop */
+  .audio-clip .audio-clip-speed {
+    font-size: calc(var(--font-size-scale-5) + var(--border-width-200));
+    line-height: var(--space-800);
   }
 }
 
@@ -403,6 +421,10 @@
 
   .audio-clip .audio-clip-icon-button::before {
     background-color: ButtonText;
+  }
+
+  .audio-clip .audio-clip-play {
+    border: var(--border-width-100) solid ButtonText;
   }
 
   .audio-clip .audio-clip-icon-button:disabled::before {

@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip total time, no hover, Figma sizes (verified on branch `feature/naveen` from `tcs-eds` `d34cf34` + uncommitted changes)
+
+- **Total time before Play:** the audio's metadata loads when the block comes near the
+  viewport (`preload` switches from `none` to `metadata`), so the time reads `0:00 / 19:38`.
+- **No hover or pressed styles** (the design defines none): the controls are plain
+  buttons and a plain link, not the global `.button` classes; only the focus ring is kept.
+- **No mute icon:** the Figma library has none, so `speaker-mute.svg` was removed; mute
+  still works and its state is `aria-pressed`. **Pause** now shows the Figma "Pause circle"
+  icon (`icons/pause-circle.svg`, node 7864:20175, user choice); the drawn `pause.svg` was removed.
+- **Sizes per Figma frame:** mobile 20px download/share 4px apart, 14px skips 12px apart,
+  16px speaker, 24px gaps, waveform 60px (4/12 inset); tablet and desktop 32px icons, skips
+  40px apart, Play icon 30px, Speed text 20/30 on tablet and 22/32 on desktop.
+
 ## 2027-01-01: Audio Clip forward fix and title (verified on branch `feature/naveen` from `tcs-eds` `56e1298` + uncommitted changes)
 
 - **Forward jumped back:** on a server without range requests the browser can't seek and

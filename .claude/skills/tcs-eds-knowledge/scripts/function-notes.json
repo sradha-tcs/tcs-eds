@@ -1043,6 +1043,10 @@
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     },
+    "blocks/tcs-content/audio-clip/audio-clip.js#loadMetadataNearViewport": {
+      "stage": "Audio Clip `decorate()`; then an IntersectionObserver callback",
+      "sideEffects": "when the block comes within 200px of the viewport, switches the `<audio>` to `preload=\"metadata\"` and loads it, so the total time shows before Play (only the file header is fetched, not the whole file); runs once"
+    },
     "blocks/tcs-content/audio-clip/audio-clip-config.js#styleOf": {
       "stage": "Audio Clip `decorate()`",
       "sideEffects": "none (pure)",
