@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel counter readable on image slides (verified on branch `feature/gen-carousel` at `61eaff9`)
+
+- Counter with Arrows: on an Image slide the bar gets the image overlay surface
+  (`--color-surface-image-overlay`), so the counter and arrows (text colour) stay readable
+  on any photo; before, near-black controls sat directly on dark photos.
+
 ## 2027-01-01: Gen Carousel image slides fill the slide (verified on branch `feature/gen-carousel` at `a9e83e2`)
 
 - An Image slide now fills the slide width. The global `main img { width: auto }` never

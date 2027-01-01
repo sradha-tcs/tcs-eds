@@ -344,6 +344,16 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
   --gen-carousel-counter-color: var(--color-text-on-neutral);
 }
 
+/*
+ * Image slide: the bar sits on a photo of any colour, so dark text alone can vanish
+ * (dark photos). The bar gets the image overlay surface (Figma: Surface/Hero image
+ * overlay, 80% white; 80% dark in theme-dark; background below), on which the text
+ * colour keeps its contrast on any photo (WCAG 1.4.3, 1.4.11).
+ */
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active > .default-content-wrapper img) {
+  --gen-carousel-counter-color: var(--color-text-primary);
+}
+
 .gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser:not(.bg-dark, .bg-dark-green, .bg-navy, .bg-navy-color, .background, .card, .theme-dark)) {
   --gen-carousel-counter-color: var(--color-text-default);
 }
@@ -364,6 +374,11 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
   z-index: 10;
   margin: 0;
   background-color: transparent;
+}
+
+/* Image slide: the overlay band behind the counter and arrows (see above) */
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active > .default-content-wrapper img) .gen-carousel-controls.gen-carousel-controls-counter {
+  background-color: var(--color-surface-image-overlay);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-slide > * > .block {
