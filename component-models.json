@@ -3033,7 +3033,7 @@
         "component": "select",
         "name": "titleWeight",
         "label": "Title weight",
-        "description": "Default: the weight of the chosen heading level.",
+        "description": "Default: the weight of the chosen heading level (Semibold).",
         "valueType": "string",
         "value": "",
         "options": [
@@ -3055,7 +3055,7 @@
         "component": "select",
         "name": "descriptionSize",
         "label": "Description size",
-        "description": "Default: 14px. Medium: 16px. Body Large: 18px.",
+        "description": "Default and Medium: 16px (Body 2). Body Large: 18px (Body 1).",
         "valueType": "string",
         "value": "",
         "options": [
@@ -3077,17 +3077,17 @@
         "component": "select",
         "name": "backgroundColor",
         "label": "Background color",
-        "description": "The colour behind the collage. Light: white, with dark text. Dark: near-black, with light text. Navy: a deeper navy, with light text.",
+        "description": "The colour behind the collage. Dark (default): near-black, with light text. Light: white, with dark text. Navy: a deeper navy, with light text.",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Light",
+            "name": "Dark",
             "value": ""
           },
           {
-            "name": "Dark",
-            "value": "bg-dark"
+            "name": "Light",
+            "value": "bg-light"
           },
           {
             "name": "Navy",
@@ -3099,7 +3099,7 @@
         "component": "reference",
         "name": "backgroundImage",
         "label": "Background image",
-        "description": "Optional. Fills the block behind the collage, under a dark overlay that keeps the text readable. It doesn't move.",
+        "description": "Optional. Fills the block behind the collage, under an overlay in the Background color that keeps the text readable. It doesn't move.",
         "multi": false
       },
       {

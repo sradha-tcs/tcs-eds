@@ -197,7 +197,8 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.imageColour, '');
     assert.equal(config.primaryCta.variant, 'primary');
     assert.equal(config.secondaryCta.variant, 'secondary');
-    assert.deepEqual(blockClassesOf(config), ['theme-light']);
+    // Dark is the default
+    assert.deepEqual(blockClassesOf(config), ['theme-dark']);
   });
 
   it('reads authored values', () => {
@@ -225,8 +226,8 @@ describe('normalizeConfig / blockClassesOf', () => {
   });
 
   it('gives Light the light theme and Dark and Navy the dark theme', () => {
-    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-light']);
-    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark' })), ['theme-dark', 'bg-dark']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-dark']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-light' })), ['theme-light', 'bg-light']);
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'BG-NAVY-COLOR' })),
       ['theme-dark', 'bg-navy-color'],
@@ -235,10 +236,10 @@ describe('normalizeConfig / blockClassesOf', () => {
 
   it('marks a block with placed photos, so it keeps the collage height', () => {
     const config = normalizeConfig({});
-    assert.deepEqual(blockClassesOf(config, { hasPhotos: true }), ['theme-light', 'has-photos']);
+    assert.deepEqual(blockClassesOf(config, { hasPhotos: true }), ['theme-dark', 'has-photos']);
     assert.deepEqual(
       blockClassesOf(config, { hasBackgroundImage: true, hasPhotos: true }),
-      ['theme-light', 'has-background-image', 'has-photos'],
+      ['theme-dark', 'has-background-image', 'has-photos'],
     );
   });
 
@@ -246,8 +247,9 @@ describe('normalizeConfig / blockClassesOf', () => {
     const config = normalizeConfig({ backgroundcolor: 'bg-green', imageanimation: 'spin' });
     assert.equal(config.backgroundColor, '');
     assert.equal(config.imageAnimation, '');
-    // the earlier Navy value is no longer offered: Light
+    // earlier values no longer offered: the default, Dark
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
+    assert.equal(normalizeConfig({ backgroundcolor: 'bg-dark' }).backgroundColor, '');
   });
 });
 

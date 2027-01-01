@@ -13,7 +13,7 @@
  * block, slots below it to the bottom, and the text column keeps clear of both. Longer
  * text makes the block taller and moves the two groups apart.
  *
- * Phases still to come: type and CTA styles (Phase 6). Motion is in section 08.
+ * Type and buttons are in sections 04 and 05, motion in section 08.
  *
  * Sections: 01 tokens, 02 base layout, 03 background and texture, 04 content and
  * type, 05 CTA layout, 06 photo slots, 07 colour treatments, 08 zig-zag and parallax,
@@ -48,7 +48,7 @@
   --image-composition-unit: calc(var(--image-composition-frame) / 1440);
   --image-composition-photo-clearance: calc(var(--image-composition-unit) * 310 + var(--space-800));
   --image-composition-texture-opacity: 6%;
-  --image-composition-background: var(--color-surface-panel);
+  --image-composition-background: var(--careers-dark-background);
 
   position: relative;
   isolation: isolate;
@@ -118,12 +118,13 @@
 /* ============================================== 03 background and texture */
 
 /*
- * Background color: Light paints Surface/Panel (section 02, white with theme-light).
- * Dark is rgb(12 12 13) per the requirements sheet, and Navy [Figma: TCS Designs &
- * Prototypes 163:30678] #011627; both keep the theme-dark text and button roles.
+ * Background color: Dark, the default (section 02), is rgb(12 12 13) per the
+ * requirements sheet. Light paints Surface/Panel (white with theme-light). Navy
+ * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Dark and Navy keep the
+ * theme-dark text and button roles.
  */
-.image-composition.bg-dark {
-  --image-composition-background: var(--careers-dark-background);
+.image-composition.bg-light {
+  --image-composition-background: var(--color-surface-panel);
 }
 
 .image-composition.bg-navy-color {
@@ -168,7 +169,7 @@
 
 /* ================================================== 04 content and type */
 
-/* Text column [Figma: Content 600 wide; Introduction gap 20]. Type: Phase 6. */
+/* Text column [Figma: Content 600 wide; Introduction gap 20]. */
 .image-composition .image-composition-text {
   display: flex;
   flex-direction: column;
@@ -181,9 +182,57 @@
   margin: 0;
 }
 
+/*
+ * Title: the global h1 to h5 styles of its Title type (heading tokens, Semibold 600).
+ * Title weight overrides only the weight.
+ */
+.image-composition .image-composition-title {
+  text-wrap: balance;
+}
+
+.image-composition .image-composition-title.title-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.image-composition .image-composition-title.title-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+/*
+ * Description: Body 2 (16px) in Text/Secondary; Medium (title-16) is the same size,
+ * Body Large (title-18) is Body 1 (18px). Over a background image it takes
+ * Text/Primary, which keeps 4.5:1 on the overlay over any image (WCAG 1.4.3).
+ */
+.image-composition .image-composition-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-2);
+  font-weight: var(--font-weight-body-2);
+  line-height: var(--line-height-body-2);
+  letter-spacing: var(--letter-spacing-body-2);
+}
+
+.image-composition .image-composition-description.title-18 {
+  font-size: var(--font-size-body-1);
+  font-weight: var(--font-weight-body-1);
+  line-height: var(--line-height-body-1);
+  letter-spacing: var(--letter-spacing-body-1);
+}
+
+.image-composition.has-background-image .image-composition-description {
+  color: var(--color-text-primary);
+}
+
+.image-composition .image-composition-description > * {
+  margin: 0;
+}
+
+.image-composition .image-composition-description > * + * {
+  margin-block-start: var(--space-400);
+}
+
 /* ======================================================== 05 CTA layout */
 
-/* CTA row [Figma: CTA row gap 16]. Button styles: Phase 6. */
+/* CTA row [Figma: CTA row gap 16]. */
 .image-composition .image-composition-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +242,48 @@
 
 .image-composition .image-composition-ctas .button-wrapper {
   margin: 0;
+}
+
+/*
+ * Buttons: the global primary and secondary buttons, with the arrow of the Figma CTAs
+ * [24px arrow, 24 / 16 inline padding], as the approved Image Collage drew it: a mask
+ * in the text colour. The no-arrow styles leave it out. In forced colours (Windows
+ * high contrast) it is painted in the system link colour, like the link text.
+ */
+.image-composition .image-composition-ctas a.button:not(.no-arrow) {
+  padding-inline-end: var(--space-400);
+}
+
+.image-composition .image-composition-ctas a.button:not(.no-arrow)::after {
+  content: '';
+  flex: none;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+
+  /* centred on the text line, so the arrow (24px) doesn't make the button taller than 48px */
+  margin-block: calc((1lh - var(--icon-size-s)) / 2);
+  background-color: currentcolor;
+  mask: url('../../../icons/arrow-right.svg') center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .image-composition .image-composition-ctas a.button:not(.no-arrow)::after {
+    forced-color-adjust: none;
+    background-color: linktext;
+  }
+}
+
+/*
+ * On Dark and Navy, secondary buttons (and the pause / play button) sit on Grey 900
+ * as in the approved Image Collage, not on the theme's blue canvas; the border, text
+ * and hover stay the global ones.
+ */
+.image-composition.theme-dark :is(a.button.secondary, button.button.secondary) {
+  background-color: var(--color-grey-900);
+}
+
+.image-composition.theme-dark :is(a.button.secondary, button.button.secondary):hover {
+  background-color: var(--color-secondary-hover-background);
 }
 
 /* ======================================================= 06 photo slots */
@@ -621,6 +712,14 @@
   block-size: var(--icon-size-s);
   background-color: currentcolor;
   mask: url('../../../icons/pause.svg') center / contain no-repeat;
+}
+
+/* Forced colours (Windows high contrast): the icon in the system button text colour. */
+@media (forced-colors: active) {
+  .image-composition .image-composition-toggle::before {
+    forced-color-adjust: none;
+    background-color: buttontext;
+  }
 }
 
 .image-composition.is-paused .image-composition-toggle::before {

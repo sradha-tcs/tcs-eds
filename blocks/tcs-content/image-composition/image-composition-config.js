@@ -19,8 +19,12 @@ export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondar
 
 export const TITLE_WEIGHTS = ['', 'title-regular', 'title-semibold'];
 export const DESCRIPTION_SIZES = ['', 'title-16', 'title-18'];
-/** Background color: '' is Light (the model default); the others are dark backgrounds. */
-export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-navy-color'];
+/**
+ * Background color: '' is Dark (the model default), bg-light is Light, bg-navy-color is
+ * Navy. Dark was saved as bg-dark before it became the default: not offered any more,
+ * so it falls back to '' and stays Dark.
+ */
+export const BACKGROUND_COLORS = ['', 'bg-light', 'bg-navy-color'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 /** The Image animation values whose images follow the scroll (the parallax). */
 export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];
@@ -250,7 +254,7 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
  * @returns {'theme-light'|'theme-dark'}
  */
 export function themeOf(backgroundColor) {
-  return backgroundColor ? 'theme-dark' : 'theme-light';
+  return backgroundColor === 'bg-light' ? 'theme-light' : 'theme-dark';
 }
 
 /**
