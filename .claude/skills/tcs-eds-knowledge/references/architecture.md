@@ -20,7 +20,7 @@ AEM as a Cloud Service author (/content/tcs-eds)        GitHub sradha-tcs/tcs-ed
 | Starter | `adobe-rnd/aem-boilerplate-xwalk` | `AGENTS.md`, `models/`, `scripts/editor-support*.js` |
 | Code repo / branch | `sradha-tcs/tcs-eds`, default `main` | `git remote -v` |
 | Multi-field | enabled | `xwalk.json` |
-| Indexing | `query-index.json` from all pages (`lastModified`, `robots`); `sitemap.xml` from it | `helix-query.yaml`, `helix-sitemap.yaml` |
+| Indexing | `query-index.json` from all pages (`title`, `lastModified`, `robots`); `sitemap.xml` from it | `helix-query.yaml`, `helix-sitemap.yaml` |
 
 ### 1.1 Two repositories and the delivery flow
 

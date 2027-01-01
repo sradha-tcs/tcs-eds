@@ -1,0 +1,1069 @@
+/*
+ * Conversation Canvas (see README.md)
+ * Figma: TCS Design System V2, "Footer / Responsive" (node 8052:22849), desktop 1440px.
+ *
+ *  1. Block values
+ *  2. Panel (Default, Secondary)
+ *  3. Intro
+ *  4. Glow
+ *  5. Search bar row
+ *  6. Site menu
+ *  7. Quick actions and suggestions
+ *  8. Floating journey
+ *  9. Primary (sticky) dock
+ * 10. Desktop
+ *
+ * Desktop first in this round: the menu button and the site menu show from 1200px.
+ */
+
+/* 1. Block values ---------------------------------------------------------- */
+.conversation-canvas {
+  --conversation-canvas-radius: 1.25rem; /* 20px, block specification */
+  --conversation-canvas-intro-gap: var(--footer-heading-gap); /* Figma: title to search bar */
+  --conversation-canvas-control-size: 2.25rem; /* 36px, Figma: Microphone / Submit button */
+  --conversation-canvas-compact-width: 0.9; /* a compact search bar: 90% of its full width */
+  --conversation-canvas-glow-left: var(--color-action-primary); /* Figma "bg": blue */
+  --conversation-canvas-glow-right: var(--color-yellow-500); /* Figma "bg": yellow */
+
+  /* Search bar colours (dark variants change them, section 8 and 9) */
+  --conversation-canvas-bar-border: var(--color-border-strong);
+  --conversation-canvas-bar-background: var(--color-surface-panel); /* white, Figma "Prompt input" */
+  --conversation-canvas-bar-text: var(--color-text-primary);
+  --conversation-canvas-bar-icon: var(--prompt-bar-microphone-icon-color);
+
+  /* "Glass": the pills are see-through and blur what is behind them; the search bar blurs
+     the page behind it too (it is only see-through in its dark variants) */
+  --conversation-canvas-glass-blur: calc(3 * var(--blur-100)); /* 12px */
+  --conversation-canvas-bar-blur: 0.6875rem; /* 11px, Figma "Prompt input" */
+  --conversation-canvas-pill-background: var(--footer-pill-background); /* 40% white */
+
+  /* The page behind an open site menu: lightened and strongly blurred (section 6) */
+  --conversation-canvas-backdrop-color: color-mix(in srgb, var(--color-surface-panel) 40%, transparent);
+  --conversation-canvas-backdrop-blur: calc(5 * var(--blur-100)); /* 20px */
+
+  /* The soft grey shade under the search bar (block specification "shadow-400") */
+  --conversation-canvas-bar-shadow:
+    0 var(--depth-100) var(--depth-100) calc(-1 * var(--depth-100)) color-mix(in srgb, var(--color-black) 5%, transparent),
+    0 var(--depth-400) var(--depth-800) calc(-1 * var(--depth-100)) color-mix(in srgb, var(--color-black) 10%, transparent);
+
+  /* Glow "Twin comets" (the default; the other variants: section 4): two comets, each a
+     yellow tail and a blue head, that travel round the bar or pill on opposite sides */
+  --conversation-canvas-glow-blue: color-mix(in srgb, var(--canvas-glow-blue) 30%, transparent);
+  --conversation-canvas-glow-yellow: var(--canvas-glow-yellow); /* already 30% */
+  --conversation-canvas-glow-duration: 4.5s; /* one trip round */
+  --conversation-canvas-glow-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --conversation-canvas-glow-blur: 0.875rem; /* 14px: how soft the comets are */
+  --conversation-canvas-glow-spread: 0.625rem; /* 10px: how far they reach past the edge */
+  --conversation-canvas-glow-opacity: 1;
+
+  /* Where the comets are on the circle round the bar (a conic gradient, from the top) */
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 60deg,
+    var(--conversation-canvas-glow-blue) 115deg,
+    transparent 125deg,
+    transparent 180deg,
+    var(--conversation-canvas-glow-yellow) 240deg,
+    var(--conversation-canvas-glow-blue) 295deg,
+    transparent 305deg;
+  --conversation-canvas-glow-animation: conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+}
+
+/* 2. Panel (Default, Secondary) -------------------------------------------- */
+.conversation-canvas:not(.primary) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--footer-top-inset) var(--space-600) var(--space-1000);
+  border-radius: var(--conversation-canvas-radius);
+  background-color: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+/* In a Full Width section the panel runs edge to edge, without rounded corners */
+main > .section.full-width .conversation-canvas {
+  border-radius: 0;
+}
+
+/*
+ * Glows (Figma "bg"): blurred blue (left) and yellow (right) shapes at 30% opacity whose
+ * centres lie below the bottom edge, so only their soft tops show.
+ */
+.conversation-canvas .conversation-canvas-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(32rem 32rem at 25% calc(100% + 14rem), color-mix(in srgb, var(--conversation-canvas-glow-left) 30%, transparent), transparent),
+    radial-gradient(30rem 24rem at 88% calc(100% + 10rem), color-mix(in srgb, var(--conversation-canvas-glow-right) 30%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* Secondary: the glows change sides */
+.conversation-canvas.secondary {
+  --conversation-canvas-intro-gap: var(--space-1000);
+  --conversation-canvas-glow-left: var(--color-yellow-500);
+  --conversation-canvas-glow-right: var(--color-action-primary);
+}
+
+/* An authored background image replaces the glows */
+.conversation-canvas .conversation-canvas-background.has-image {
+  background: none;
+}
+
+.conversation-canvas .conversation-canvas-background img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Content paints above the background */
+.conversation-canvas .conversation-canvas-intro,
+.conversation-canvas .conversation-canvas-slot,
+.conversation-canvas .conversation-canvas-filters,
+.conversation-canvas .conversation-canvas-actions {
+  position: relative;
+  inline-size: 100%;
+}
+
+/* 3. Intro ----------------------------------------------------------------- */
+.conversation-canvas .conversation-canvas-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-inline-size: var(--layout-content-max-width);
+  margin-block-end: var(--conversation-canvas-intro-gap);
+}
+
+.conversation-canvas .conversation-canvas-intro-icon,
+.conversation-canvas .conversation-canvas-intro-icon img {
+  inline-size: var(--icon-size-l);
+  block-size: var(--icon-size-l);
+  margin-block-end: var(--space-400);
+  object-fit: contain;
+}
+
+.conversation-canvas .conversation-canvas-eyebrow {
+  margin: 0 0 var(--space-400);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+}
+
+/* Figma "Heading": Display 1, centred, lines balanced ("Let's build the / future together") */
+.conversation-canvas .conversation-canvas-title {
+  margin: 0;
+  font-size: var(--font-size-display-1);
+  font-weight: var(--font-weight-display-1);
+  line-height: var(--line-height-display-1);
+  letter-spacing: var(--letter-spacing-display-1);
+  text-wrap: balance;
+
+  /* Figma shows the title on 2 balanced lines ("Let’s build the / future together") on
+     tablet and desktop. 12em is narrower than the whole title and wider than each half, in
+     any font, so it always breaks in 2; em follows the title size at every breakpoint. */
+  max-inline-size: 12em;
+}
+
+.conversation-canvas .conversation-canvas-title-bigger {
+  font-size: var(--font-size-scale-18);
+}
+
+.conversation-canvas .conversation-canvas-title-medium {
+  font-size: var(--font-size-display-2);
+}
+
+.conversation-canvas .conversation-canvas-text {
+  max-inline-size: var(--careers-content-max-width);
+  margin-block-start: var(--space-600);
+  color: var(--color-text-section-supporting);
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+}
+
+/* 4. Glow ------------------------------------------------------------------- */
+
+/*
+ * The glow is painted on a layer (::before) a little bigger than the bar or pill:
+ * - its background is a conic gradient (the comets), blurred, turned by the angle;
+ * - its middle, exactly the bar or pill, is masked out, so the colour never shows through
+ *   the see-through bar or pills;
+ * - it is hidden (opacity 0) until a trigger shows it (sections 5 and 10).
+ * The angle is animated, so it is registered.
+ */
+@property --conversation-canvas-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* The layer's own stacking context, so the glow layer stays right behind the bar or pill */
+.conversation-canvas .conversation-canvas-search,
+.conversation-canvas .conversation-canvas-pill {
+  isolation: isolate;
+}
+
+/*
+ * The layer, from the outside in:
+ * - a transparent border ("room"), twice the blur, where the blur fades out;
+ * - the padding: the spread, where the comets are painted;
+ * - the content box: exactly the bar or pill (the "edge" is the width of its CSS border),
+ *   masked out.
+ */
+.conversation-canvas .conversation-canvas-search::before,
+.conversation-canvas .conversation-canvas-pill::before {
+  --conversation-canvas-glow-room: calc(2 * var(--conversation-canvas-glow-blur));
+
+  position: absolute;
+  inset: calc(-1 * (var(--conversation-canvas-glow-edge, 0rem) + var(--conversation-canvas-glow-spread) + var(--conversation-canvas-glow-room)));
+  z-index: -1;
+  padding: var(--conversation-canvas-glow-spread);
+  border: var(--conversation-canvas-glow-room) solid transparent;
+  border-radius: var(--radius-full);
+  background: conic-gradient(from var(--conversation-canvas-glow-angle), var(--conversation-canvas-glow-comets)) padding-box;
+  filter: blur(var(--conversation-canvas-glow-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+  content: '';
+  mask-image: linear-gradient(var(--color-black) 0 0), linear-gradient(var(--color-black) 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+/* Glow variants (block specification): each one changes the values of section 1 */
+
+/* Long and soft: 6s, a very long comet, a wide halo, a gentle ease */
+.conversation-canvas.glow-long-and-soft {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --conversation-canvas-glow-blur: 1.5rem;
+  --conversation-canvas-glow-spread: 1rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 110deg,
+    var(--conversation-canvas-glow-blue) 200deg,
+    transparent 215deg;
+}
+
+/* Short and Sharp: 4s, a short comet, a tight blur, a strong ease */
+.conversation-canvas.glow-short-and-sharp {
+  --conversation-canvas-glow-duration: 4s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.83, 0, 0.17, 1);
+  --conversation-canvas-glow-blur: 0.375rem;
+  --conversation-canvas-glow-spread: 0.25rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 30deg,
+    var(--conversation-canvas-glow-blue) 60deg,
+    transparent 64deg;
+}
+
+/* Four lobes: 5s, four glows (blue, yellow, blue, yellow) that move on a quarter turn at a time */
+.conversation-canvas.glow-four-lobes {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --conversation-canvas-glow-animation: conversation-canvas-glow-quarters var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+  --conversation-canvas-glow-comets:
+    var(--conversation-canvas-glow-blue) 0deg,
+    transparent 40deg,
+    transparent 50deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    transparent 130deg,
+    transparent 140deg,
+    var(--conversation-canvas-glow-blue) 180deg,
+    transparent 220deg,
+    transparent 230deg,
+    var(--conversation-canvas-glow-yellow) 270deg,
+    transparent 310deg,
+    transparent 320deg,
+    var(--conversation-canvas-glow-blue) 360deg;
+}
+
+/* Fat head comet: 6s, a fat head and a long thin tail (the tail starts at a third of the yellow) */
+.conversation-canvas.glow-fat-head-comet {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-blur: 1rem;
+  --conversation-canvas-glow-spread: 0.75rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    color-mix(in srgb, var(--conversation-canvas-glow-yellow) calc(100% / 3), transparent) 140deg,
+    var(--conversation-canvas-glow-yellow) 215deg,
+    var(--conversation-canvas-glow-blue) 235deg,
+    var(--conversation-canvas-glow-blue) 255deg,
+    transparent 268deg;
+}
+
+/* Wide halo: 5s, very soft and wide, at 60% */
+.conversation-canvas.glow-wide-halo {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-blur: 2.25rem;
+  --conversation-canvas-glow-spread: 1.5rem;
+  --conversation-canvas-glow-opacity: 0.6;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    var(--conversation-canvas-glow-blue) 170deg,
+    transparent 200deg,
+    transparent 360deg;
+}
+
+/* Slow breathing: 8s, the longest and gentlest; the glow also fades in and out as it turns */
+.conversation-canvas.glow-slow-breathing {
+  --conversation-canvas-glow-duration: 8s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --conversation-canvas-glow-animation:
+    conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite,
+    conversation-canvas-glow-breathe calc(var(--conversation-canvas-glow-duration) / 2) ease-in-out infinite;
+  --conversation-canvas-glow-blur: 1.25rem;
+  --conversation-canvas-glow-spread: 0.875rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 160deg,
+    var(--conversation-canvas-glow-blue) 290deg,
+    transparent 310deg;
+}
+
+/* Blue only: 4.5s, one blue comet */
+.conversation-canvas.glow-blue-only {
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-blue) 120deg,
+    transparent 128deg;
+}
+
+/* One full turn */
+@keyframes conversation-canvas-glow-turn {
+  to { --conversation-canvas-glow-angle: 360deg; }
+}
+
+/* Four lobes: four quarter turns, each one eased */
+@keyframes conversation-canvas-glow-quarters {
+  25% { --conversation-canvas-glow-angle: 90deg; }
+  50% { --conversation-canvas-glow-angle: 180deg; }
+  75% { --conversation-canvas-glow-angle: 270deg; }
+  100% { --conversation-canvas-glow-angle: 360deg; }
+}
+
+/* Slow breathing: from 45% to full strength and back */
+@keyframes conversation-canvas-glow-breathe {
+  0%,
+  100% { opacity: calc(0.45 * var(--conversation-canvas-glow-opacity)); }
+  50% { opacity: var(--conversation-canvas-glow-opacity); }
+}
+
+/* 5. Search bar row (Figma "Prompt bar") ----------------------------------- */
+.conversation-canvas .conversation-canvas-slot {
+  display: flex;
+  justify-content: center;
+}
+
+/*
+ * The row: the bar and, while open, the site menu under it (section 6). Only its parts take
+ * clicks, so a full-width floating row doesn't block the page beside the bar.
+ */
+.conversation-canvas .conversation-canvas-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  text-align: start;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-row > * {
+  pointer-events: auto;
+}
+
+/* The bar: menu button and search form, 675px wide */
+.conversation-canvas .conversation-canvas-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.0625rem; /* 17px, Figma: Prompt bar gap (59px button + 17px + 599px field = 675px) */
+  inline-size: 100%;
+  max-inline-size: var(--footer-prompt-max-width);
+  transition: max-inline-size var(--motion-duration-slow) var(--motion-easing-standard); /* section 8 */
+}
+
+/* Icons (Figma icon set, 11:90) are drawn in the colour of their button */
+.conversation-canvas .conversation-canvas-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.25rem; /* 20px, Figma: icon in a pill */
+  block-size: 1.25rem;
+  background-color: currentcolor;
+  mask: var(--conversation-canvas-icon) center / contain no-repeat;
+}
+
+.conversation-canvas .icon-menu { --conversation-canvas-icon: url('../../../icons/menu.svg'); }
+.conversation-canvas .icon-close-thin { --conversation-canvas-icon: url('../../../icons/close-thin.svg'); }
+.conversation-canvas .icon-arrow-left { --conversation-canvas-icon: url('../../../icons/arrow-left.svg'); }
+.conversation-canvas .icon-arrow-right { --conversation-canvas-icon: url('../../../icons/arrow-right.svg'); }
+.conversation-canvas .icon-chevron-down { --conversation-canvas-icon: url('../../../icons/chevron-down.svg'); }
+.conversation-canvas .icon-chevron-right { --conversation-canvas-icon: url('../../../icons/chevron-right.svg'); }
+.conversation-canvas .icon-search { --conversation-canvas-icon: url('../../../icons/search-thin.svg'); }
+.conversation-canvas .icon-home { --conversation-canvas-icon: url('../../../icons/home.svg'); }
+
+.conversation-canvas .icon-mic { --conversation-canvas-icon: url('../../../icons/mic.svg'); }
+
+/* The round blue menu button (Figma "Circle Menu"). It shows from 1200px (section 10). */
+.conversation-canvas .conversation-canvas-menu-toggle {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.6875rem; /* 59px, Figma */
+  block-size: 3.6875rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-action-primary);
+  color: var(--prompt-bar-close-icon-color);
+  cursor: pointer;
+}
+
+/* The menu button keeps its blue on hover and click (no hover effect). The blue circle
+   needs a ring that isn't blue to show its focus. */
+.conversation-canvas .conversation-canvas-menu-toggle:focus-visible {
+  outline-color: var(--color-text-primary);
+  outline-offset: var(--border-width-200);
+}
+
+.conversation-canvas .conversation-canvas-menu-toggle .conversation-canvas-icon {
+  inline-size: 1rem; /* 16px, Figma */
+  block-size: 1rem;
+}
+
+/* Hamburger while closed, X while open */
+.conversation-canvas .conversation-canvas-menu-toggle[aria-expanded='true'] .icon-menu,
+.conversation-canvas .conversation-canvas-menu-toggle[aria-expanded='false'] .icon-close-thin {
+  display: none;
+}
+
+/*
+ * The search bar is built like the Figma frames, one box in the other:
+ *   form   "Prompt input"    599 x 72px, 12px padding on all sides
+ *   div    "Input area CTA"  575 x 48px, 4px 12px padding: the field, then the buttons
+ *   div    "Search"          467px wide, 8px before the text
+ * Figma draws the 2px grey border inside the frame, over the padding. An inset shadow does
+ * the same here (a CSS border would take 2px more room), so the padding stays 12px.
+ */
+.conversation-canvas .conversation-canvas-search {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 4.5rem; /* 72px */
+  padding: var(--space-300); /* 12px */
+  border-radius: var(--radius-full);
+  background-color: var(--conversation-canvas-bar-background);
+  box-shadow:
+    inset 0 0 0 var(--border-width-200) var(--conversation-canvas-bar-border), /* the border */
+    var(--conversation-canvas-bar-shadow);
+  color: var(--conversation-canvas-bar-text);
+  backdrop-filter: blur(var(--conversation-canvas-bar-blur));
+}
+
+/* The dock's bar has no grey shade: the dock's own fade is behind it (block specification) */
+.conversation-canvas .conversation-canvas-dock .conversation-canvas-search {
+  --conversation-canvas-bar-shadow: 0 0 transparent;
+}
+
+/* Figma "Input area CTA": the field and the buttons in one row */
+.conversation-canvas .conversation-canvas-input-area {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+  padding: var(--space-100) var(--space-300); /* 4px 12px */
+}
+
+/* Glow triggers (the glow itself: section 4) */
+
+/* The bar glows while it has the focus (desktop with a mouse: on hover instead, section 10;
+   "Focused state with glow animation": on focus on every screen) */
+.conversation-canvas .conversation-canvas-search:focus-within::before {
+  opacity: var(--conversation-canvas-glow-opacity);
+  animation: var(--conversation-canvas-glow-animation);
+}
+
+/* Reduced motion: the glow shows, but stands still */
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas .conversation-canvas-search::before,
+  .conversation-canvas .conversation-canvas-pill::before {
+    animation: none !important; /* beats every glow trigger and variant */
+  }
+}
+
+/* The box around the field: as big as the field. The sliding prompts lie over it
+   (canvas-prompts.js). */
+.conversation-canvas .conversation-canvas-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* The question and the prompts: Figma "Label 1", in the text colour */
+.conversation-canvas .conversation-canvas-input,
+.conversation-canvas .conversation-canvas-prompts {
+  color: var(--conversation-canvas-bar-text);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+}
+
+/* Figma "Search": the field itself, 467px wide (it fills the row) and 23px high, with 8px
+   before the text */
+.conversation-canvas .conversation-canvas-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 1.4375rem; /* 23px */
+  padding: 0 0 0 var(--space-200); /* 8px */
+  border: 0;
+  background: none;
+  appearance: none;
+}
+
+/* The browser's own hint is see-through: the sliding prompt shows in its place */
+.conversation-canvas .conversation-canvas-input::placeholder {
+  color: transparent;
+}
+
+/* The sliding prompt: it moves inside the field only (after the 8px), and the clicks go to
+   the field */
+.conversation-canvas .conversation-canvas-prompts {
+  position: absolute;
+  inset: 0 0 0 var(--space-200);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-prompt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* It goes as soon as the field holds a question */
+.conversation-canvas .conversation-canvas-field:has(.conversation-canvas-input:not(:placeholder-shown)) .conversation-canvas-prompts {
+  visibility: hidden;
+}
+
+/* The focus ring goes around the whole bar instead of inside it, and only for keyboard
+   users: not when the visitor clicked or tapped into the bar (canvas-search.js) */
+.conversation-canvas .conversation-canvas-input:focus-visible {
+  outline: none;
+}
+
+.conversation-canvas .conversation-canvas-search:not(.conversation-canvas-pointer-focus):has(.conversation-canvas-input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-200);
+}
+
+.conversation-canvas .conversation-canvas-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.conversation-canvas .conversation-canvas-voice,
+.conversation-canvas .conversation-canvas-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--conversation-canvas-control-size);
+  block-size: var(--conversation-canvas-control-size);
+  padding: 0;
+  border: var(--border-width-100) solid transparent;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-voice {
+  color: var(--conversation-canvas-bar-icon);
+}
+
+/* Figma: the microphone (icon set "Mic", Size=16) and the arrow are 16px */
+.conversation-canvas .conversation-canvas-voice .conversation-canvas-icon,
+.conversation-canvas .conversation-canvas-submit .conversation-canvas-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.conversation-canvas .conversation-canvas-voice[aria-pressed='true'] {
+  background-color: var(--color-border-subtle);
+  color: var(--color-action-primary);
+}
+
+/* Submit types; while the field is empty the button looks inactive (Figma "Inactive") */
+.conversation-canvas .conversation-canvas-submit.primary {
+  background-color: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.conversation-canvas .conversation-canvas-submit.secondary {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.conversation-canvas .conversation-canvas-submit.tertiary {
+  color: var(--color-text-primary);
+}
+
+.conversation-canvas .conversation-canvas-search:has(.conversation-canvas-input:placeholder-shown) .conversation-canvas-submit {
+  border-color: transparent;
+  background-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+.conversation-canvas .conversation-canvas-submit.primary:hover {
+  background-color: var(--color-action-hover);
+}
+
+.conversation-canvas .conversation-canvas-icon-image {
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  object-fit: contain;
+}
+
+/* Messages ("Please type a question first") show just below the bar */
+.conversation-canvas .conversation-canvas-status {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-200));
+  inset-inline-start: var(--space-800);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+}
+
+.conversation-canvas .conversation-canvas-status:empty {
+  display: none;
+}
+
+/* Search bar state "Focused state with glow animation": only the field */
+.conversation-canvas.search-focus-glow .conversation-canvas-controls {
+  display: none;
+}
+
+/* 6. Site menu (Figma "Navigation": one row of pills under the bar) ---------- */
+.conversation-canvas .conversation-canvas-nav {
+  display: none;
+}
+
+/* In the page, the open menu lies 40px under the bar, over what follows (which is blurred);
+   a floating bar and the Primary dock make room for it instead (sections 8 and 9) */
+.conversation-canvas .conversation-canvas-menu-open .conversation-canvas-nav {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1000));
+  inset-inline: 0;
+  z-index: var(--z-index-dropdown);
+  display: block;
+}
+
+/* While the menu is open, its row sits above the whole page, the header included
+   (floating rows: section 8, the Primary dock: section 9) */
+.conversation-canvas .conversation-canvas-menu-open {
+  z-index: var(--z-index-overlay);
+}
+
+/* The backdrop covers the whole window behind the row and blurs the page */
+.conversation-canvas .conversation-canvas-backdrop {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-menu-open .conversation-canvas-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind the bar and the menu, in front of the page */
+  display: block;
+  background-color: var(--conversation-canvas-backdrop-color);
+  backdrop-filter: blur(var(--conversation-canvas-backdrop-blur));
+}
+
+.conversation-canvas .conversation-canvas-nav-list,
+.conversation-canvas .conversation-canvas-actions,
+.conversation-canvas .conversation-canvas-filters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The pills are the quick-action pills (section 7), 12px apart */
+.conversation-canvas .conversation-canvas-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.conversation-canvas .conversation-canvas-nav-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+  text-align: center;
+}
+
+/* A page with sub-pages (below the main row): one pill holding the page link and the chevron
+   button (canvas-menu.js groupItem). The two fill the pill, so all of it can be clicked:
+   the text opens the page, the chevron its panel. The open state: section 7. */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group {
+  gap: 0;
+  padding: 0;
+}
+
+.conversation-canvas .conversation-canvas-nav-group-link,
+.conversation-canvas .conversation-canvas-nav-chevron {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  color: inherit;
+}
+
+.conversation-canvas .conversation-canvas-nav-group-link {
+  padding-inline: var(--space-800) var(--space-200); /* 32px before the text, 8px to the chevron */
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+  text-decoration: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-chevron {
+  padding: 0 var(--space-800) 0 0;
+  border: 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-nav-chevron .conversation-canvas-icon {
+  transition: rotate var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* The panel of a page with sub-pages: above the row of pills, centred on it, as wide as two
+   columns (51.1875rem) or one (25.5938rem); frosted glass like the pills (block
+   specification). While it is open, the search bar below it gives way (section 5). */
+.conversation-canvas .conversation-canvas-nav-panel {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1000));
+  inset-inline-start: 50%;
+  inline-size: min(25.5938rem, 100vw - 2 * var(--padding-lr));
+  padding: var(--space-500);
+  border: var(--border-width-200) solid var(--color-border-default);
+  border-radius: var(--conversation-canvas-radius);
+  background-color: color-mix(in srgb, var(--color-surface-panel) 85%, transparent);
+  backdrop-filter: blur(var(--conversation-canvas-backdrop-blur));
+  text-align: start;
+  translate: -50% 0;
+}
+
+.conversation-canvas .conversation-canvas-nav-panel:has(.conversation-canvas-nav-panel-columns) {
+  inline-size: min(51.1875rem, 100vw - 2 * var(--padding-lr));
+}
+
+.conversation-canvas .conversation-canvas-nav-panel ul {
+  display: grid;
+  gap: var(--space-400) var(--space-1000);
+  max-block-size: 60vh; /* a long list scrolls */
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+/* An invisible bridge over the gap down to the pills: the mouse stays "on" the pill's item
+   while it moves up to the panel, so the panel doesn't close (WCAG 1.4.13) */
+.conversation-canvas .conversation-canvas-nav-panel::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: var(--space-1000);
+  content: '';
+}
+
+/* Two columns, filled column by column (--conversation-canvas-panel-rows: canvas-menu.js) */
+.conversation-canvas .conversation-canvas-nav-panel .conversation-canvas-nav-panel-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--conversation-canvas-panel-rows), auto);
+  grid-auto-flow: column;
+}
+
+/* Each link: the title, then an arrow; a thin line below */
+.conversation-canvas .conversation-canvas-nav-panel li {
+  padding-block-end: var(--space-300);
+  border-block-end: var(--border-width-100) solid color-mix(in srgb, var(--color-black) 20%, transparent);
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  text-decoration: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link .conversation-canvas-icon {
+  inline-size: var(--icon-size-s); /* 24px */
+  block-size: var(--icon-size-s);
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link:is(:hover, [aria-current]) {
+  color: var(--color-action-primary);
+}
+
+/* While a panel is open it lies over the search bar, so the bar gives way to it */
+.conversation-canvas .conversation-canvas-row:has(.conversation-canvas-nav-panel:not([hidden])) .conversation-canvas-bar {
+  visibility: hidden;
+}
+
+/* 7. Quick actions and suggestions (Figma "Prompt pills") ------------------ */
+.conversation-canvas .conversation-canvas-actions,
+.conversation-canvas .conversation-canvas-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-300);
+  margin-block-start: var(--space-1000);
+}
+
+.conversation-canvas .conversation-canvas-filters[hidden] {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-pill {
+  --conversation-canvas-glow-edge: var(--border-width-100); /* the glow goes round the 1px border */
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200); /* text to chevron, Figma */
+  min-block-size: 2.9375rem; /* 47px, Figma "Prompt pill" (its 1px stroke is half inside) */
+  padding: var(--space-200) var(--space-800); /* the text is centred in the 47px */
+  border: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--conversation-canvas-pill-background);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
+}
+
+/* Pill hover "Grey" */
+.conversation-canvas.pill-hover-grey .conversation-canvas-pill:hover {
+  border-color: var(--canvas-pill-hover-grey);
+  background-color: var(--canvas-pill-hover-grey);
+  color: var(--color-black);
+}
+
+/* Home and Back: round pills with an icon only, as high as a text pill (47 x 47px) */
+.conversation-canvas .conversation-canvas-nav-round {
+  min-inline-size: 2.9375rem;
+  padding: 0;
+}
+
+/* The current page (and the section that holds it): a dark, thicker outline */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-pill[aria-current],
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group:has(> [aria-current]) {
+  border-color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-text-primary);
+}
+
+/* The pill whose panel is open (section 6): blue with white text, the chevron pointing up.
+   After the Grey hover and the current page, so it wins over both. */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group.conversation-canvas-nav-open {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  box-shadow: none;
+  color: var(--color-action-on-primary);
+}
+
+.conversation-canvas .conversation-canvas-nav-open .conversation-canvas-nav-chevron .conversation-canvas-icon {
+  rotate: 180deg;
+}
+
+.conversation-canvas .conversation-canvas-link {
+  color: var(--color-link);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  text-decoration: underline;
+}
+
+.conversation-canvas .conversation-canvas-link:hover {
+  color: var(--color-link-hover);
+}
+
+.conversation-canvas .conversation-canvas-icon-button {
+  padding: var(--button-padding-block);
+}
+
+.conversation-canvas .conversation-canvas-editor-hint {
+  padding: var(--space-300) var(--space-800);
+  border: var(--border-width-100) dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3);
+}
+
+/* 8. Floating journey (canvas-controller.js) ------------------------------- */
+
+/* The floating row sits 24px above the window bottom (FLOAT_OFFSET in canvas-controller.js),
+   lifted above the footer when there is no footer Canvas */
+.conversation-canvas.conversation-canvas-floating .conversation-canvas-row {
+  position: fixed;
+  inset-block-end: calc(var(--space-600) + var(--conversation-canvas-lift, 0px));
+  inset-inline: 0;
+  z-index: var(--z-index-sticky);
+  inline-size: calc(100% - 2 * var(--padding-lr));
+  margin-inline: auto;
+}
+
+/* An open menu lifts the floating row above the page blur too (section 6) */
+.conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open {
+  z-index: var(--z-index-overlay);
+}
+
+/* A floating bar and the Primary dock sit on the window bottom: the open menu takes its
+   place under the bar, so the bar moves up to make room */
+.conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open .conversation-canvas-nav,
+.conversation-canvas.primary .conversation-canvas-menu-open .conversation-canvas-nav {
+  position: relative; /* the panels are placed from it (section 6) */
+  margin-block-start: var(--space-1000);
+}
+
+/* Full width at the page header and on the footer; a little narrower while floating and on
+   section Canvases (isCompact in canvas-journey.js): only the field gets narrower, the
+   height and the round buttons stay as they are. While the visitor uses a compact bar
+   (focus in it, or its menu open) it gets its full width back. The change glides (section 5). */
+.conversation-canvas.conversation-canvas-compact .conversation-canvas-row:not(:focus-within, .conversation-canvas-menu-open) .conversation-canvas-bar {
+  max-inline-size: calc(var(--conversation-canvas-compact-width) * min(100%, var(--footer-prompt-max-width)));
+}
+
+/* The Canvas the floating row is landing on hides its own row until it docks */
+.conversation-canvas.conversation-canvas-approaching .conversation-canvas-row {
+  visibility: hidden;
+}
+
+/* Over a dark part of the page the floating bar turns dark */
+.conversation-canvas.conversation-canvas-floating [data-background='dark'] {
+  --conversation-canvas-bar-border: var(--color-grey-400);
+  --conversation-canvas-bar-background: color-mix(in srgb, var(--color-grey-900) 80%, transparent);
+  --conversation-canvas-bar-text: var(--color-white);
+  --conversation-canvas-bar-icon: var(--color-grey-200);
+}
+
+/* 9. Primary (sticky) dock ------------------------------------------------- */
+.conversation-canvas.primary {
+  --conversation-canvas-fade: var(--color-surface-panel);
+}
+
+/* BG Style "Dark": black fade, a darkened page behind the open menu, and a dark see-through
+   bar and pills with a grey outline and light text */
+.conversation-canvas.primary.conversation-canvas-bg-dark {
+  --conversation-canvas-fade: var(--color-black);
+  --conversation-canvas-backdrop-color: color-mix(in srgb, var(--color-black) 40%, transparent);
+  --conversation-canvas-bar-border: var(--color-grey-400);
+  --conversation-canvas-bar-background: color-mix(in srgb, var(--color-grey-900) 80%, transparent);
+  --conversation-canvas-bar-text: var(--color-white);
+  --conversation-canvas-bar-icon: var(--color-grey-200);
+  --conversation-canvas-pill-background: var(--conversation-canvas-bar-background);
+}
+
+.conversation-canvas .conversation-canvas-dock {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--z-index-sticky);
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1600) var(--padding-lr) var(--space-600);
+
+  /* solid behind the bar and the open menu, fading out over the top padding */
+  background: linear-gradient(to top, var(--conversation-canvas-fade) calc(100% - var(--space-1600)), transparent);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-standard),
+    visibility var(--motion-duration-base);
+}
+
+/* An open menu lifts the whole dock above the header and the page blur (section 6) */
+.conversation-canvas .conversation-canvas-dock:has(.conversation-canvas-menu-open) {
+  z-index: var(--z-index-overlay);
+}
+
+/* While a section or footer Canvas is docked on screen, the dock steps aside */
+.conversation-canvas.conversation-canvas-yielding .conversation-canvas-dock {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Navigation style "Text links": no borders, glass or glow; underlined on hover and current */
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill::before {
+  display: none;
+}
+
+/* BG Style "Dark": light text and outlines on the dark see-through pills */
+.conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill {
+  border-color: var(--color-grey-400);
+  color: var(--color-white);
+}
+
+.conversation-canvas.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
+  border-color: var(--color-white);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-white);
+}
+
+.conversation-canvas.text-links .conversation-canvas-nav .conversation-canvas-pill:is(:hover, [aria-current]) {
+  text-decoration: underline;
+}
+
+.conversation-canvas.conversation-canvas-bg-dark.text-links .conversation-canvas-nav .conversation-canvas-pill {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 10. Desktop --------------------------------------------------------------- */
+@media (width >= 75rem) {
+  .conversation-canvas .conversation-canvas-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Desktop with a mouse: the glow turns while the pointer is on the bar or a pill */
+@media (width >= 75rem) and (hover: hover) {
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:hover::before,
+  .conversation-canvas:not(.pill-hover-grey) .conversation-canvas-pill:hover::before {
+    opacity: var(--conversation-canvas-glow-opacity);
+    animation: var(--conversation-canvas-glow-animation);
+  }
+
+  /* On desktop the default bar glows on hover only; "Focused state" glows on focus */
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search:not(:hover):focus-within::before {
+    opacity: 0;
+    animation: none;
+  }
+}

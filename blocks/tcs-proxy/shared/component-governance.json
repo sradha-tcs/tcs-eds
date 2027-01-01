@@ -55,7 +55,8 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "conversation-canvas"
       ]
     },
     "columns-container": {
@@ -76,7 +77,23 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "conversation-canvas"
+      ]
+    },
+    "conversation-canvas": {
+      "description": "Conversation Canvas (blocks/tcs-content/conversation-canvas): its quick action buttons. Filter defined in _conversation-canvas.json.",
+      "definition": "conversation-canvas",
+      "components": [
+        "conversation-canvas-button"
+      ]
+    },
+    "footer": {
+      "description": "Footer (blocks/tcs-structure/footer): its Footer Links and Footer Social Media items. Filter defined in _footer.json.",
+      "definition": "footer",
+      "components": [
+        "footer-link",
+        "footer-social-media"
       ]
     },
     "proxy-text": {

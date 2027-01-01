@@ -22,7 +22,8 @@
       "history-timeline",
       "proxy-button",
       "quote",
-      "panel-block"
+      "panel-block",
+      "conversation-canvas"
     ]
   },
   {
@@ -98,7 +99,14 @@
       "history-timeline",
       "proxy-button",
       "quote",
-      "panel-block"
+      "panel-block",
+      "conversation-canvas"
+    ]
+  },
+  {
+    "id": "conversation-canvas",
+    "components": [
+      "conversation-canvas-button"
     ]
   },
   {
@@ -111,6 +119,13 @@
     "id": "panel-block",
     "components": [
       "panel-item"
+    ]
+  },
+  {
+    "id": "footer",
+    "components": [
+      "footer-link",
+      "footer-social-media"
     ]
   }
 ]

@@ -149,7 +149,8 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "conversation-canvas"
       ]
     }
   ]
