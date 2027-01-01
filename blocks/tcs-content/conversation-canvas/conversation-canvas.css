@@ -341,7 +341,7 @@ main > .section.full-width .conversation-canvas {
   display: none;
 }
 
-.conversation-canvas .conversation-canvas-menu-toggle:hover,
+/* The menu button keeps its blue on hover and click (no hover effect); Back darkens */
 .conversation-canvas .conversation-canvas-nav-back:hover {
   background-color: var(--color-action-hover);
 }
@@ -602,8 +602,10 @@ main > .section.full-width .conversation-canvas {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-200); /* text to chevron, Figma */
-  padding: var(--space-300) var(--space-800);
+  min-block-size: 2.9375rem; /* 47px, Figma "Prompt pill" (its 1px stroke is half inside) */
+  padding: var(--space-200) var(--space-800); /* the text is centred in the 47px */
   border: var(--border-width-100) solid var(--color-border-strong);
   border-radius: var(--radius-full);
   background-color: var(--conversation-canvas-pill-background);
@@ -624,9 +626,10 @@ main > .section.full-width .conversation-canvas {
   color: var(--color-black);
 }
 
-/* Home: a round pill with the house icon only, as high as a text pill */
+/* Home: a round pill with the house icon only, as high as a text pill (47 x 47px) */
 .conversation-canvas .conversation-canvas-nav-home {
-  padding: calc((1lh - 1.25rem) / 2 + var(--space-300)); /* 1lh: the pill's line height */
+  min-inline-size: 2.9375rem;
+  padding: 0;
 }
 
 /* The current page (and the section that holds it): a dark, thicker outline */

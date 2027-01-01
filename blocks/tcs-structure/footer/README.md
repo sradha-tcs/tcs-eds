@@ -151,7 +151,7 @@ when `.footer-brand` is above it.
   Tokens: `--footer-top-inset`, `--padding-lr` and `--space-1000`.
 - The strip is at most 1280px wide (Figma "ContentSlot") and centred.
 - Figma "Flexible vertical space": from the Canvas quick actions to the logos 280px on
-  mobile, 200px on tablet and 360px on desktop. It is a fixed space, never tied to the
+  mobile, 200px on tablet and 362.88px on desktop (40px + 282.88px + 40px, as in Figma). It is a fixed space, never tied to the
   window height: Universal Editor's frame grows with the page, so a window-tall footer made
   the page grow without end there.
 - The Canvas and the strip are one Figma frame ("Footer"): the footer paints the white

@@ -149,10 +149,12 @@ browsers that can recognise speech (Web Speech API).
 
 - **Desktop only:** the menu button shows from 1200px.
 - **Toggle:** it opens the menu: one row of pills 40px under the search bar (Figma TCS
-  Design System V2, "Navigation", node 11:90). The hamburger turns into an X.
+  Design System V2, "Navigation", node 11:90). The hamburger turns into an X. The button has
+  no hover effect: it stays blue on hover and click (the keyboard focus ring still shows).
   `aria-expanded` gives the state.
 - **Pills:** the same pills as the quick actions (40% white glass, glow on hover, Grey hover
-  option). The row starts with a round Home pill (the Menu root page), named "Home".
+  option), 47px high as in Figma ("Prompt pill"). The row starts with a round Home pill
+  (47 × 47px, the Menu root page), named "Home".
 - **Where it opens:** in the page, the row lies over what follows the bar. A floating bar and
   the Primary dock sit on the window bottom, so the bar moves up to make room. When the bar
   is low in the window, the page scrolls just enough to show the pills.

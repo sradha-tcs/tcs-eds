@@ -95,7 +95,7 @@
 
 /*
  * Figma "Flexible vertical space": from the Canvas quick actions to the logos 285px mobile,
- * 191px tablet, 363px desktop; here 280px, 200px and 360px (spacing tokens).
+ * 191px tablet, 362.88px desktop; here 280px, 200px and 362.88px.
  * A fixed space, never tied to the window height: Universal Editor's frame grows with the
  * page, so a window-tall footer would make the page grow without end there.
  */
@@ -201,6 +201,7 @@
 /* Desktop */
 @media (width >= 75rem) {
   .footer .footer-canvas + .footer-strip {
-    margin-block-start: calc(var(--space-6000) + var(--space-3000)); /* 360px */
+    /* 362.88px: the 40px gaps above and below Figma's 282.88px "Flexible vertical space" */
+    margin-block-start: calc(2 * var(--space-1000) + 17.68rem);
   }
 }
