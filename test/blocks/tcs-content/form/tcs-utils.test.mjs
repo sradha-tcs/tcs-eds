@@ -5,7 +5,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FALLBACKS, addValidator, fill, formModelOf, indexFields, isSafeUrl, itemsOf, localeRootOf,
+  FALLBACKS, addValidator, fill, formModelOf, inEditor, indexFields, isSafeUrl, itemsOf,
+  localeRootOf,
   propOf, runValidators, setPlaceholders, spanOfElement, t, telHref, toPublishedPath,
 } from '../../../../blocks/tcs-content/form/tcs-utils.js';
 import { EMAIL, listOf } from '../../../../blocks/tcs-content/form/components/contact-card/contact-card.js';
@@ -169,5 +170,40 @@ describe('field helpers', () => {
     assert.equal(spanOfElement({ classList: ['field-wrapper', 'col-4'] }), 4);
     assert.equal(spanOfElement({ classList: [] }), 12);
     assert.equal(spanOfElement(null), 12);
+  });
+});
+
+describe('inEditor', () => {
+  // the page (html classes) and the editor's mode as Universal Editor sets them
+  const setPage = (classes, mode) => {
+    global.window = mode === undefined ? {} : { currentMode: mode };
+    const classList = { contains: (name) => classes.includes(name) };
+    global.document = { documentElement: { classList } };
+  };
+  const block = (editMode) => ({
+    closest: () => ({ classList: { contains: () => editMode } }),
+    classList: { contains: () => false },
+  });
+  it('is true for a form rendered for editing (edit-mode)', () => {
+    setPage([], 'preview');
+    assert.equal(inEditor(block(true)), true);
+  });
+  it('is false in the editor\'s preview, even while the page keeps adobe-ue-edit', () => {
+    setPage(['adobe-ue-edit'], 'preview');
+    assert.equal(inEditor(block(false)), false);
+  });
+  it('follows the editor\'s edit mode and the page class when no mode is set', () => {
+    setPage([], 'edit');
+    assert.equal(inEditor(block(false)), true);
+    setPage(['adobe-ue-edit'], undefined);
+    assert.equal(inEditor(block(false)), true);
+    setPage([], undefined);
+    assert.equal(inEditor(block(false)), false);
+  });
+  it('is false on the published page', () => {
+    setPage([], undefined);
+    assert.equal(inEditor(null), false);
+    delete global.window;
+    delete global.document;
   });
 });

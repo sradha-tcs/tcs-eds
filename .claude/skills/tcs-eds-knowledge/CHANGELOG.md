@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Submit URL in Universal Editor preview (verified on branch `feature/forms` at `be68ca9`, uncommitted)
+
+- **`form`:** `tcs-utils.js` `inEditor` follows the editor's mode (`window.currentMode` from
+  `scripts/form-editor-support.js`) before the page's `adobe-ue-edit` class, which can remain
+  while the form is rendered for preview. `useSubmitUrl` attaches always and checks
+  `inEditor` on each click. Before, the preview fell back to the AEM submit action and Saved
+  Entries' Save Details stayed disabled. Tests: 174.
+
 ## 2027-01-01: Form band, thank-you message, focus and hover (verified on branch `feature/forms` at `defb623`, uncommitted)
 
 - **`form`, TCS theme:** the form wrapper has no max width in the TCS theme, so the band and

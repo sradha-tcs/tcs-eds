@@ -204,16 +204,18 @@ export function spanOfElement(element) {
 }
 
 /**
- * True in Universal Editor's edit rendering of a form. Not the forms block's `isEditor()`
- * (util.js), which only reads the page's editor class: the form block's own `edit-mode`
- * class is set before the form is attached to the page.
+ * True in Universal Editor's edit rendering of a form: the form block's own `edit-mode`
+ * class (set before the form is attached to the page), else the editor's mode
+ * (`window.currentMode`, scripts/form-editor-support.js), else the page's editor class. In
+ * the editor's preview the form works as published, even while the page still has the
+ * `adobe-ue-edit` class (it can change after the form is rendered for preview).
  * @param {Element} form The form, or an element inside it
  * @returns {boolean}
  */
 export function inEditor(form) {
-  return !!form?.closest('.block')?.classList.contains('edit-mode')
-    || form?.classList.contains('edit-mode')
-    || document.documentElement.classList.contains('adobe-ue-edit');
+  if (form?.closest('.block')?.classList.contains('edit-mode') || form?.classList.contains('edit-mode')) return true;
+  if (window.currentMode === 'preview') return false;
+  return window.currentMode === 'edit' || document.documentElement.classList.contains('adobe-ue-edit');
 }
 
 /**

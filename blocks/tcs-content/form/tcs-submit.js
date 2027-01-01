@@ -259,7 +259,9 @@ async function send(form, formDef, block, url) {
 }
 
 /**
- * Sends a rendered form to its Submit URL (no-op without one, and in Universal Editor).
+ * Sends a rendered form to its Submit URL (no-op without one). In Universal Editor's edit
+ * mode a click sends nothing: checked on each click, as the editor's mode can change after
+ * the form is rendered.
  * @param {HTMLFormElement} form The rendered form
  * @param {object} formDef Its definition
  * @param {HTMLElement} block The form block
@@ -271,11 +273,12 @@ export function useSubmitUrl(form, formDef, block) {
     // eslint-disable-next-line no-console
     console.warn('[form] Submit URL ignored: use an https URL or a site path');
   }
-  if (!url || !form || inEditor(form) || form.dataset.submitUrl) return; // once per form
+  if (!url || !form || form.dataset.submitUrl) return; // once per form
   form.dataset.submitUrl = url;
   const intercept = (event) => {
     const submitter = event.type === 'submit' ? event.submitter : event.target.closest?.('button[type="submit"]');
     if (event.type === 'click' && !submitter) return;
+    if (inEditor(form)) return;
     // the forms runtime would send to the AEM submit action: stop it here (capture phase)
     event.preventDefault();
     event.stopImmediatePropagation();
