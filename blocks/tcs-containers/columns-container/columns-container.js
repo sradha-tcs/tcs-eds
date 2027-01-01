@@ -12,7 +12,8 @@ import { readColumn } from '../column-break/column-break.js';
  *   per-row-1 … per-row-4   Columns per row (Automatic: as many as there are, at most 4)
  *   gap-none|small|medium|large|xlarge
  *   align-top|middle|bottom|stretch
- *   from-tablet|desktop     Side by side from 37.5rem (default) | 75rem ("large" = desktop)
+ *   from-tablet|desktop     Side by side from 37.5rem | 75rem (default for new containers;
+ *                           "large" = desktop)
  *
  * A column is a plain element, not a block: its Column Break stays in it as its
  * first child (the column's label in the editor, hidden on the page), so editor

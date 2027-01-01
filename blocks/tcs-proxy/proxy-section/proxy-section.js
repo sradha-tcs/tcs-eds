@@ -9,6 +9,8 @@
  * Integration points (the only calls into this file):
  *   scripts/scripts.js         decorateMain(), after decorateSections(main)
  *   scripts/editor-support.js  section update, after decorateSections(parent)
+ *   blocks/tcs-containers/columns-container/columns-sections.js
+ *                              decorateBackgroundImage() for Columns Container sections
  */
 import { createOptimizedPicture } from '../../../scripts/aem.js';
 import {
@@ -103,11 +105,13 @@ const cssUrl = (value) => `url("${value.replace(/["\\\n\r]/g, (c) => encodeURICo
  * hidden from assistive technology, set when the section nears the viewport.
  * Meaningful (alt text): a responsive <picture> with the alt text.
  * The section background colour stays underneath as the fallback.
+ * Also used by Columns Container sections (columns-sections.js), which have
+ * their own image fields but the same background layer.
  * @param {Element} section The section element
  * @param {Object} image The resolved image configuration
  * @param {boolean} eager First section: load now (possible LCP element)
  */
-function decorateBackgroundImage(section, image, eager) {
+export function decorateBackgroundImage(section, image, eager) {
   if (section.querySelector(':scope > .section-background')) return;
   const sources = imageSources(image.src);
   if (!sources) {
@@ -177,12 +181,14 @@ function enhanceSection(section, eager) {
 /**
  * Enhances every not yet enhanced section of a main element (page, fragment or
  * editor update). Idempotent: safe to call again on the same element.
+ * Columns Container sections (marked .columns-container-section before
+ * decorateSections, columns-sections.js) have their own properties and are skipped.
  * @param {Element} main The main element
  */
 export default function decorateProxySections(main) {
   const firstSection = document.querySelector('body > main > .section');
   main.querySelectorAll(':scope > .section').forEach((section) => {
-    if (enhanced.has(section)) return;
+    if (enhanced.has(section) || section.classList.contains('columns-container-section')) return;
     enhanced.add(section);
     enhanceSection(section, section === firstSection);
   });

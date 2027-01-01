@@ -1,10 +1,38 @@
 /*
  * Columns Container: the columns of a Columns Container section, stacked on
- * small screens and side by side from "Side by side from" (Tablet 37.5rem, the
- * default; Desktop 75rem). Each column holds default content and blocks as a section
- * does. Section width, theme and background come from the Proxy Section
- * properties (proxy-section.css, global.css); this file only lays out columns.
+ * small screens and side by side from "Side by side from" (Desktop 75rem, the
+ * default for new containers; Tablet 37.5rem, also used when no value is saved).
+ * Each column holds default content and blocks as a section does.
+ * Content tab: Width Type sets .full-width / .fixed-width on the section (layout:
+ * global.css); BG Color sets .bg-* (below); the Background Image layer is styled
+ * by proxy-section.css. Classes set by columns-sections.js.
  */
+
+/*
+ * BG Color: the container's background. Dark, Dark Green and Navy also get
+ * .theme-dark, which switches the text, link and action roles (global.css).
+ * Primitives: the design system has no role for these fills. A coloured
+ * container is a band, as Proxy Section bands are (dark and image: proxy-section.css).
+ */
+main > .section.columns-container-section.bg-grey {
+  margin-block: 0;
+  padding-block: var(--section-spacing);
+  background-color: var(--color-surface-canvas);
+}
+
+main > .section.columns-container-section.bg-dark {
+  background-color: var(--color-grey-900);
+}
+
+main > .section.columns-container-section.bg-dark-green {
+  /* [placeholder] no TCS token for Dark Green yet: replace with the token once it exists */
+  background-color: #0b3b2e;
+}
+
+main > .section.columns-container-section.bg-navy-color {
+  background-color: var(--color-blue-950);
+}
+
 .columns-container {
   --columns-container-gap: var(--space-800);
   --columns-container-count: 2;
@@ -80,6 +108,16 @@ html:not(.adobe-ue-edit) .columns-container .columns-container-column.hide-block
 
 html.adobe-ue-edit .columns-container .columns-container-column.hide-block {
   opacity: 0.45;
+}
+
+/*
+ * Hide block of the container: hidden on the page (block-options.css). The
+ * synthetic block has no data-aue-* attributes, so it is faded here in the editor
+ * instead, as other hidden blocks are; !important overrides the option's own.
+ */
+html.adobe-ue-edit .columns-container.hide-block {
+  display: grid !important;
+  opacity: 0.4;
 }
 
 html.adobe-ue-edit .columns-container .columns-container-column {

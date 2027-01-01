@@ -425,9 +425,9 @@
       "example": "decorateButtons(main)"
     },
     "scripts/scripts.js#decorateMain": {
-      "owner": "Adobe boilerplate with two TCS lines (`decorateProxySections`, `buildColumnsSections`)",
+      "owner": "Adobe boilerplate with three TCS lines (`prepareColumnsSections`, `decorateProxySections`, `buildColumnsSections`)",
       "stage": "eager: `loadEager()`; also every fragment (`loadFragment()`) and editor `main` updates",
-      "sideEffects": "in order: `decorateIcons`, `buildAutoBlocks`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `decorateButtons`",
+      "sideEffects": "in order: `decorateIcons`, `buildAutoBlocks`, `prepareColumnsSections`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `decorateButtons`",
       "returns": "nothing",
       "accessibility": "see the functions it calls",
       "performance": "synchronous, before the first paint of `main` (render-blocking for LCP): keep page-level work small",
@@ -460,7 +460,7 @@
     },
     "scripts/editor-support.js#applyChanges": {
       "purpose": "Applies one Universal Editor change: sanitises the returned HTML with DOMPurify and re-decorates only the changed `main`, block, section or default content.",
-      "sideEffects": "replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections`)",
+      "sideEffects": "replaces the changed element with a newly decorated copy (block: `decorateButtons`, `decorateIcons`, `decorateBlock`, `decorateRichtext`, `loadBlock`; section: those plus `prepareColumnsSections`, `decorateSections`, `decorateProxySections`, `buildColumnsSections`, `decorateBlocks`, `loadSections`)",
       "returns": "Promise<boolean>: `false` when it can't patch (the caller then reloads the page)",
       "errors": "returns `false` for unknown shapes; the listener reloads the page",
       "limitations": "Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`)."
@@ -532,7 +532,8 @@
       "returns": "nothing",
       "accessibility": "decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`)",
       "performance": "the first section loads its image eagerly (possible LCP), others lazily",
-      "limitations": "Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML."
+      "limitations": "Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML.",
+      "consumers": "`enhanceSection()`; Columns Container sections through `buildColumnsSections()` (exported for it)"
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#enhanceSection": {
       "sideEffects": "adds `full-width` / `fixed-width`, `text-width-right-space` (when chosen), `bg-grey theme-light light` / `bg-dark dark` (Style Grey / Dark; Default adds none), `rounded-edge`; background image; anchor",
@@ -541,7 +542,7 @@
       "performance": "small"
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateProxySections": {
-      "sideEffects": "`enhanceSection()` once per section element (`WeakSet`): calling it again does nothing (verified, round 3)",
+      "sideEffects": "`enhanceSection()` once per section element (`WeakSet`): calling it again does nothing (verified, round 3). Skips Columns Container sections (`.columns-container-section`, set by `prepareColumnsSections()`), which have their own properties",
       "returns": "nothing",
       "accessibility": "see `enhanceSection`",
       "performance": "synchronous, part of `decorateMain()` before LCP",
@@ -776,18 +777,60 @@
       "limitations": "Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page."
     },
     "blocks/tcs-containers/columns-container/columns-sections.js#isColumnsSection": {
-      "purpose": "Whether a decorated section is a Columns Container: its editor model is `columns-container`, or it carries one of the Layout data attributes (published pages).",
+      "purpose": "Whether a decorated section is a Columns Container: marked `columns-container-section` by `prepareColumnsSections()`, its editor model is `columns-container`, or it carries one of the Layout data attributes (published pages).",
       "stage": "eager: `buildColumnsSections()`",
-      "sideEffects": "none (reads `dataset`)"
+      "sideEffects": "none (reads `classList`, `dataset`)"
     },
-    "blocks/tcs-containers/columns-container/columns-sections.js#columnsClasses": {
-      "purpose": "The synthetic block classes: `per-row-*`, `gap-*`, `align-*`, `from-*` from the Layout tab, plus `animate-*` and `hide-block` from the section's Additional tab.",
+    "blocks/tcs-containers/columns-container/columns-sections.js#prepareColumnsSections": {
+      "purpose": "Before `decorateSections()`: marks Columns Container sections `columns-container-section` (so `decorateProxySections()` skips them) and keeps what `decorateSections()` drops with the section-metadata element: its extra classes (`data-columns-options`) and the image alt text when it is on the Background Image cell (`data-backgroundimagealt`).",
+      "stage": "eager: `decorateMain()` before `decorateSections()`; editor section updates (`applyChanges`) before `decorateSections(parent)`",
+      "sideEffects": "class and data attributes on undecorated Columns Container sections only",
+      "limitations": "Whether AEM renders the `classes_*` fields of a section model as section-metadata rows or as classes is NOT VERIFIED; both are read. Idempotent (only sections without `data-section-status`).",
+      "returns": "nothing"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#hasLayout": {
+      "purpose": "Whether section data carries one of the Layout values (`columnsperrow`, `columnsgap`, `columnsalign`, `columnsfrom`).",
+      "stage": "eager: `isColumnsSection()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#layoutClasses": {
+      "purpose": "The Layout values as block classes (`per-row-*`, `gap-*`, `align-*`, `from-*`), allowlisted; unknown values dropped.",
       "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)",
+      "tests": "`test/blocks/tcs-containers/columns-container/columns-config.test.mjs`"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#optionClasses": {
+      "purpose": "The shared Additional options (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`) from section-metadata rows (`data-classes-*`), kept section-metadata classes (`data-columns-options`) or the earlier `containerAnimation` / `containerHide` fields; defaults add nothing.",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)",
+      "tests": "`test/blocks/tcs-containers/columns-container/columns-config.test.mjs`"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#columnsClasses": {
+      "purpose": "The synthetic block classes: `layoutClasses()` plus `optionClasses()`. Re-exported by columns-sections.js.",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)",
+      "tests": "`test/blocks/tcs-containers/columns-container/columns-config.test.mjs`"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#sectionClasses": {
+      "purpose": "The Content tab section classes: Width Type (`full-width` default, `fixed-width`; an earlier saved `contentWidth` still counts) and BG Color (`bg-grey`, `bg-dark`, `bg-dark-green`, `bg-navy-color`, the dark ones with `theme-dark`).",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)",
+      "tests": "`test/blocks/tcs-containers/columns-container/columns-config.test.mjs`"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#backgroundImageOf": {
+      "purpose": "The Content tab Background Image in the form `decorateBackgroundImage()` takes: alt from `backgroundImageAlt` (else the earlier `backgroundImageDescription`), overlay on unless an earlier `backgroundOverlay` is false, position centre.",
+      "stage": "eager: `buildColumnsSections()`",
+      "sideEffects": "none (pure)",
+      "tests": "`test/blocks/tcs-containers/columns-container/columns-config.test.mjs`"
+    },
+    "blocks/tcs-containers/columns-container/columns-config.js#text": {
+      "purpose": "Trimmed, lower-case text of a data value (module-private helper).",
+      "stage": "eager: the columns-config.js functions",
       "sideEffects": "none (pure)"
     },
     "blocks/tcs-containers/columns-container/columns-sections.js#buildColumnsSections": {
       "stage": "eager: `decorateMain()` after `decorateProxySections()`; editor section updates (`applyChanges`)",
-      "sideEffects": "adds `columns-container-section` to the section; appends `div > div.columns-container` (decorated with `decorateBlock` while empty); moves the section content wrappers into it (not `.section-background`); `decorateBlock` on nested block children",
+      "sideEffects": "adds `columns-container-section` and the Content tab classes (`sectionClasses()`) to the section; appends `div > div.columns-container` (decorated with `decorateBlock` while empty); moves the section content wrappers into it (not `.section-background`); `decorateBlock` on nested block children; the Background Image layer via the Proxy Section's `decorateBackgroundImage()`",
       "limitations": "Idempotent: skips a section that already has `.columns-container-wrapper` (verified, migration round).",
       "returns": "nothing",
       "exampleText": "`scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);`"

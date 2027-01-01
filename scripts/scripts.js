@@ -11,8 +11,11 @@ import {
 } from './aem.js';
 // TCS proxy section: TCS section properties, applied after the OOTB decorateSections()
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
-// Columns Container sections: their content wrapped in a columns-container block
-import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
+// Columns Container sections: marked before decorateSections(), then their content
+// wrapped in a columns-container block
+import buildColumnsSections, {
+  prepareColumnsSections,
+} from '../blocks/tcs-containers/columns-container/columns-sections.js';
 
 /**
  * Blocks that live in a grouping folder under /blocks.
@@ -32,6 +35,7 @@ const BLOCK_PATHS = {
   'history-timeline': 'tcs-content/history-timeline',
   'proxy-button': 'tcs-proxy/proxy-button',
   'proxy-text': 'tcs-proxy/proxy-text',
+  testimonial: 'tcs-content/testimonial',
 };
 
 /**
@@ -361,6 +365,7 @@ export function decorateButtons(main) {
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
+  prepareColumnsSections(main);
   decorateSections(main);
   decorateProxySections(main);
   buildColumnsSections(main);

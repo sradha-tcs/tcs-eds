@@ -2,6 +2,26 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Columns Container without Proxy Section fields (verified on branch `feature/bala` from `tcs-eds` `17280da`, merged with `develop`)
+
+- **`columns-container` model:** the Proxy Section field import is gone. Own tabs:
+  Content (`containerBgColor`, `sectionWidth` default `full-width`, `backgroundImage`,
+  `backgroundImageAlt`), Layout (unchanged fields; `columnsFrom` default now `desktop` in
+  the model and the template) and Additional properties (the whole shared tab, one
+  `_additional-properties.json#/fields` import, as Modal and the other blocks do).
+  `containerAnimation` / `containerHide` removed from the dialog; saved values still apply.
+- **Runtime:** `prepareColumnsSections()` (new, before `decorateSections()` in
+  `decorateMain()` and editor section updates) marks the sections; `decorateProxySections()`
+  skips `.columns-container-section`; `buildColumnsSections()` applies the Content classes
+  and reuses the now exported `decorateBackgroundImage()`. Class mapping moved to the pure
+  `columns-config.js` (unit-tested).
+- **NOT VERIFIED:** whether AEM renders `classes_*` fields of a section model as
+  section-metadata rows or as classes of the section-metadata element; both are read.
+  Dark Green uses an inline placeholder colour until a TCS token exists.
+- **Merged with `develop`:** as in Proxy Section, the background image is tinted only when a
+  BG Color is chosen (`backgroundImageOf()` `overlay`). Columns Container Dark is Grey 900,
+  Proxy Section Dark is Blue 950 (not aligned yet).
+
 ## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
 
 - The theme overlay tints a background image only with Style Grey or Dark

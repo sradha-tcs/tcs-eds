@@ -1,0 +1,17 @@
+.testimonial {
+  display: grid;
+  gap: var(--spacing-small);
+}
+
+.testimonial .testimonial-field > :first-child {
+  display: none;
+}
+
+.testimonial .testimonial-quote {
+  color: var(--color-text-testimonial-quote);
+  font-size: var(--font-size-heading-3);
+}
+
+.testimonial .testimonial-author {
+  font-weight: var(--font-weight-bold);
+}

@@ -11,10 +11,11 @@
               "name": "Columns Container",
               "model": "columns-container",
               "filter": "columns-container",
+              "sectionWidth": "full-width",
               "columnsPerRow": "auto",
               "columnsGap": "medium",
               "columnsAlign": "top",
-              "columnsFrom": "tablet"
+              "columnsFrom": "desktop"
             }
           }
         }
@@ -27,11 +28,50 @@
       "fields": [
         {
           "component": "tab",
-          "label": "Section",
-          "name": "sectionTab"
+          "label": "Content",
+          "name": "contentTab"
         },
         {
-          "...": "../../tcs-proxy/proxy-section/proxy-section.model.json#/models/proxy-section/fields"
+          "component": "select",
+          "name": "containerBgColor",
+          "label": "BG Color",
+          "description": "The background colour of the container. Default: no colour of its own. Dark, Dark Green and Navy use light text.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            { "name": "Default", "value": "" },
+            { "name": "Grey", "value": "bg-grey" },
+            { "name": "Dark", "value": "bg-dark" },
+            { "name": "Dark Green", "value": "bg-dark-green" },
+            { "name": "Navy", "value": "bg-navy-color" }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "sectionWidth",
+          "label": "Width Type",
+          "description": "Full Width: the container spans the screen. Fixed Width: the columns stay within the page content width.",
+          "valueType": "string",
+          "value": "full-width",
+          "options": [
+            { "name": "Full Width", "value": "full-width" },
+            { "name": "Fixed Width", "value": "fixed-width" }
+          ]
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "backgroundImage",
+          "label": "Background Image",
+          "description": "Shown behind the columns, cropped to fill the container. The BG Color stays as a fallback.",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "name": "backgroundImageAlt",
+          "label": "Image alt text",
+          "description": "Describe the image for screen readers. Leave empty if the image is decorative.",
+          "valueType": "string"
         },
         {
           "component": "tab",
@@ -65,7 +105,7 @@
             { "name": "Small", "value": "small" },
             { "name": "Medium", "value": "medium" },
             { "name": "Large", "value": "large" },
-            { "name": "Extra large", "value": "xlarge" }
+            { "name": "Extra Large", "value": "xlarge" }
           ]
         },
         {
@@ -86,47 +126,16 @@
           "component": "select",
           "name": "columnsFrom",
           "label": "Side by side from",
-          "description": "The screen width from which the columns sit side by side; on smaller screens they stack in reading order. Tablet: 600px (default). Desktop: 1200px, so Columns per row shows only on screens or editor canvases at least 1200px wide.",
+          "description": "The screen width from which the columns sit side by side; on smaller screens they stack in reading order. Tablet: 600px. Desktop: 1200px (default), so Columns per row shows only on screens or editor canvases at least 1200px wide.",
           "valueType": "string",
-          "value": "tablet",
+          "value": "desktop",
           "options": [
             { "name": "Tablet", "value": "tablet" },
             { "name": "Desktop", "value": "desktop" }
           ]
         },
         {
-          "component": "tab",
-          "label": "Additional properties",
-          "name": "containerTab"
-        },
-        {
-          "component": "select",
-          "name": "containerAnimation",
-          "label": "Animation type",
-          "description": "How the columns appear, one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
-          "valueType": "string",
-          "value": "animate-none",
-          "options": [
-            { "name": "None", "value": "animate-none" },
-            { "name": "Fade in", "value": "animate-fade-in" },
-            { "name": "Fade up", "value": "animate-fade-up" },
-            { "name": "Fade down", "value": "animate-fade-down" },
-            { "name": "Fade left", "value": "animate-fade-left" },
-            { "name": "Fade right", "value": "animate-fade-right" },
-            { "name": "Slide up", "value": "animate-slide-up" },
-            { "name": "Slide down", "value": "animate-slide-down" },
-            { "name": "Slide left", "value": "animate-slide-left" },
-            { "name": "Slide right", "value": "animate-slide-right" },
-            { "name": "Scale in", "value": "animate-scale-in" }
-          ]
-        },
-        {
-          "component": "boolean",
-          "name": "containerHide",
-          "label": "Hide columns",
-          "description": "Hides the columns on the page until it is turned off (shown faded in the editor).",
-          "valueType": "boolean",
-          "value": false
+          "...": "../../../models/_additional-properties.json#/fields"
         }
       ]
     }
@@ -147,7 +156,8 @@
         "footer",
         "video",
         "history-timeline",
-        "proxy-button"
+        "proxy-button",
+        "testimonial"
       ]
     }
   ]
