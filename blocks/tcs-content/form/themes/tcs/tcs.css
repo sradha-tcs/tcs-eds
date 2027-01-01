@@ -501,8 +501,14 @@ main .form.theme-tcs .button-wrapper {
   display: flex;
 }
 
-main .form.theme-tcs .submit-wrapper {
+main .form.theme-tcs form .submit-wrapper[data-id] {
   margin-block-start: calc(3.1875rem - var(--form-tcs-row-gap)); /* 51px below the text */
+}
+
+/* 40px between the Contact Cards and the first button after them (e.g. Back to website);
+   hidden cards in between don't count (it's the first button after any card) */
+main .form.theme-tcs form .contact-card-wrapper ~ .button-wrapper:not(.contact-card-wrapper ~ .button-wrapper ~ .button-wrapper) {
+  margin-block-start: calc(var(--space-1000) - var(--form-tcs-row-gap)); /* 40px */
 }
 
 main .form.theme-tcs .button-wrapper :is(button, a).button,
@@ -820,7 +826,7 @@ main .form.theme-tcs .form-calendar button:focus-visible {
     grid-column: span var(--form-field-span, 12) / -1;
   }
 
-  main .form.theme-tcs .submit-wrapper {
+  main .form.theme-tcs form .submit-wrapper[data-id] {
     margin-block-start: calc(3.625rem - var(--form-tcs-row-gap)); /* 58px below the text */
   }
 }
@@ -857,7 +863,7 @@ main .form.theme-tcs .form-calendar button:focus-visible {
     margin-block-start: calc(var(--space-1000) - var(--form-tcs-row-gap)); /* 40px */
   }
 
-  main .form.theme-tcs .submit-wrapper {
+  main .form.theme-tcs form .submit-wrapper[data-id] {
     margin-block-start: calc(var(--space-1000) - var(--form-tcs-row-gap)); /* 40px below the text */
   }
 }

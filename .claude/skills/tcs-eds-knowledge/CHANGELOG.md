@@ -2,6 +2,13 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Spacing after Contact Cards and above Send (verified on branch `feature/forms` at `f2f8626`, uncommitted)
+
+- **`form`, TCS theme:** the first button after a Contact Card gets 40px above it
+  (`--space-1000` minus the row gap). The Send spacing rules use
+  `form .submit-wrapper[data-id]`, so they outrank the grid's `.field-wrapper[data-id]`
+  margin reset (they never applied before).
+
 ## 2027-01-01: Submit URL in Universal Editor preview (verified on branch `feature/forms` at `be68ca9`, uncommitted)
 
 - **`form`:** `tcs-utils.js` `inEditor` follows the editor's mode (`window.currentMode` from
