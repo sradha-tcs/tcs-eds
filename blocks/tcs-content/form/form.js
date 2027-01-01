@@ -544,15 +544,10 @@ export async function renderForm(formDef, element) {
 }
 
 /**
- * site addition: the site's behaviour of a rendered form (tcs-*.js): Button Link and style,
- * Dropdown alignment, Show only if, links opening a new tab announced, the TCS theme and the
- * Submit URL. Exported for scripts/form-editor-support.js (Universal Editor updates).
- * @param {HTMLElement} block The form block
+ * site addition: button styles and links, dropdown alignment and new-tab notes of the fields.
  * @param {HTMLFormElement} form The rendered form
  * @param {object} formDef Its definition
  */
-// site addition: button styles and links, dropdown alignment and new-tab notes of the fields
-// (also run by scripts/form-editor-support.js on fields rendered again after an editor update)
 export function decorateSiteFields(form, formDef) {
   if (!form || !formDef) return;
   const fields = indexFields(formDef);
@@ -565,16 +560,38 @@ export function decorateSiteFields(form, formDef) {
   form.querySelectorAll('a[target="_blank"]').forEach(announceNewTab);
 }
 
+// site addition: one step of the site's decoration; a failure is reported (without field
+// values) and the other steps still run
+async function siteStep(name, step) {
+  try {
+    await step();
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn(`[form] ${name} could not be applied`);
+  }
+}
+
+/**
+ * site addition: the site's behaviour of a rendered form (tcs-*.js): the Submit URL first (so
+ * a failure of a later step never leaves the form on the AEM submit action), then Button Link
+ * and style, Dropdown alignment, links opening a new tab announced, Show only if and the TCS
+ * theme. Also run by scripts/form-editor-support.js after a Universal Editor update.
+ * @param {HTMLElement} block The form block
+ * @param {HTMLFormElement} form The rendered form
+ * @param {object} formDef Its definition
+ */
 export async function decorateSite(block, form, formDef) {
   if (!form || !formDef) return;
-  await loadPlaceholders();
-  decorateSiteFields(form, formDef);
-  applyConditions(form, formDef);
-  await decorateTcsForm(block, formDef);
-  useSubmitUrl(form, formDef, block);
+  await siteStep('Submit URL', () => useSubmitUrl(form, formDef, block));
+  await siteStep('Field decoration', () => decorateSiteFields(form, formDef));
+  await siteStep('Show only if', () => applyConditions(form, formDef));
+  await siteStep('TCS theme', () => decorateTcsForm(block, formDef));
 }
 
 export default async function decorate(block) {
+  // site addition: the labels and messages of the site (placeholders) are read while the form
+  // definition loads, so components render with them
+  const placeholders = loadPlaceholders();
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
@@ -587,6 +604,7 @@ export default async function decorate(block) {
   let form;
   let afbForm;
   if (formDef) {
+    await placeholders; // site addition
     ({ form, afbForm } = await setupForm(formDef, {
       pathname,
       block,

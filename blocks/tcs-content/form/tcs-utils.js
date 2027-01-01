@@ -58,16 +58,29 @@ export function t(key, values) {
   return fill(placeholders[key] || FALLBACKS[key] || key, values);
 }
 
+const MASTER_ROOTS = ['language-masters', 'design-block-masters'];
+const LOCALE = /^[a-z]{2}(-[a-z]{2})?$/;
+
 /**
- * Reads the locale's placeholders sheet once (`/<locale>/placeholders.json`, columns Key and
- * Text). A missing sheet keeps the English fallbacks. Never throws.
+ * The locale root of a page path: `/en/`, `/language-masters/en/` (and the design block
+ * masters), else `/`.
+ * @param {string} [pathname]
+ * @returns {string}
+ */
+export function localeRootOf(pathname = '/') {
+  const [first, second] = String(pathname).split('/').filter(Boolean);
+  if (MASTER_ROOTS.includes(first) && second) return `/${first}/${second}/`;
+  return first && LOCALE.test(first) ? `/${first}/` : '/';
+}
+
+/**
+ * Reads the locale's placeholders sheet once (`<locale root>placeholders.json`, columns Key
+ * and Text). A missing sheet keeps the English fallbacks. Never throws.
  * @returns {Promise<object>}
  */
 export function loadPlaceholders() {
   if (!placeholdersPromise) {
-    const locale = window.location.pathname.split('/').filter(Boolean)[0];
-    const url = locale && /^[a-z]{2}(-[a-z]{2})?$/.test(locale) ? `/${locale}/placeholders.json` : '/placeholders.json';
-    placeholdersPromise = fetch(url)
+    placeholdersPromise = fetch(`${localeRootOf(window.location.pathname)}placeholders.json`)
       .then((response) => (response.ok ? response.json() : { data: [] }))
       .then((json) => {
         (json?.data || []).forEach(({ Key, Text }) => {
@@ -94,8 +107,18 @@ export function setPlaceholders(values = {}) {
  */
 export function isSafeUrl(url, { links = false } = {}) {
   const value = String(url ?? '').trim();
-  if (!value) return false;
-  if (value.startsWith('/')) return !value.startsWith('//') && !value.startsWith('/\\');
+  // control characters and backslashes are dropped or turned into `/` by the URL parser,
+  // so `/\t/evil.com` or `/\\evil.com` would leave the site (SEC-02)
+  // eslint-disable-next-line no-control-regex
+  if (!value || /[\u0000-\u001F\u007F\\]/.test(value)) return false;
+  if (value.startsWith('/')) {
+    try {
+      const base = 'https://site.invalid';
+      return new URL(value, base).origin === base;
+    } catch (e) {
+      return false;
+    }
+  }
   try {
     const { protocol } = new URL(value);
     if (protocol === 'https:') return true;
@@ -104,8 +127,6 @@ export function isSafeUrl(url, { links = false } = {}) {
     return false;
   }
 }
-
-const MASTER_ROOTS = ['language-masters', 'design-block-masters'];
 
 /**
  * The published path of an AEM page path, as paths.json maps it:
@@ -180,7 +201,13 @@ export function spanOfElement(element) {
   return match ? Number(match.slice(4)) : 12;
 }
 
-/** True in Universal Editor's edit rendering of a form. */
+/**
+ * True in Universal Editor's edit rendering of a form. Not the forms block's `isEditor()`
+ * (util.js), which only reads the page's editor class: the form block's own `edit-mode`
+ * class is set before the form is attached to the page.
+ * @param {Element} form The form, or an element inside it
+ * @returns {boolean}
+ */
 export function inEditor(form) {
   return !!form?.closest('.block')?.classList.contains('edit-mode')
     || form?.classList.contains('edit-mode')
@@ -222,18 +249,78 @@ export function announce(form, message) {
 const validators = new WeakMap();
 
 /**
- * Registers a site check of a form (Date Range, Score): it shows its own message and returns
- * false when the field is invalid. tcs-submit.js runs every check before sending.
- * @param {HTMLFormElement} form
+ * Registers the site check of a field (Date input, Score): it shows its own message and
+ * returns false when the field is invalid. Kept on the field's wrapper, so a field rendered
+ * again (Universal Editor) replaces its check and a removed field takes it along.
+ * @param {Element} wrapper The field wrapper
  * @param {() => boolean} check
  */
-export function addValidator(form, check) {
-  if (!form) return;
-  if (!validators.has(form)) validators.set(form, []);
-  validators.get(form).push(check);
+export function addValidator(wrapper, check) {
+  if (wrapper) validators.set(wrapper, check);
 }
 
-/** Runs every site check of a form; true when all pass. */
+/**
+ * Runs the site checks of the fields of a form, except fields in Saved Entries (Save Details
+ * checks them) and hidden fields. tcs-submit.js runs them before sending.
+ * @param {HTMLFormElement} form
+ * @returns {boolean} true when all pass
+ */
 export function runValidators(form) {
-  return (validators.get(form) || []).map((check) => check() !== false).every(Boolean);
+  return [...(form?.querySelectorAll('.field-wrapper') || [])]
+    .filter((wrapper) => validators.has(wrapper)
+      && !wrapper.closest('.saved-entries-panel, [data-condition-hidden], [data-visible="false"]'))
+    .map((wrapper) => validators.get(wrapper)() !== false)
+    .every(Boolean);
+}
+
+/**
+ * The rules engine's model of a rendered form; null for sheet forms (no rules engine), before
+ * the form has its id and until the engine has restored the form.
+ * @param {HTMLFormElement} form
+ * @returns {Promise<object|null>}
+ */
+export async function formModelOf(form) {
+  if (!form?.dataset?.id || form.dataset.rules === 'false') return null;
+  try {
+    const { getFormModel } = await import('./rules/index.js');
+    return getFormModel(form.dataset.id) || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+const SAFE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'b', 'p', 'i', 'em', 'strong', 'ul', 'li', 'ol', 'br', 'hr', 'u', 'sup', 'sub', 's']);
+
+function cleanNode(node) {
+  [...node.childNodes].forEach((child) => {
+    if (child.nodeType === 3) return; // text
+    if (child.nodeType !== 1 || ['script', 'style', 'template', 'noscript', 'iframe', 'object', 'embed', 'svg', 'math'].includes(child.localName)) {
+      child.remove();
+      return;
+    }
+    cleanNode(child);
+    if (!SAFE_TAGS.has(child.localName)) {
+      child.replaceWith(...child.childNodes);
+      return;
+    }
+    const href = child.localName === 'a' ? child.getAttribute('href') : null;
+    [...child.attributes].forEach(({ name }) => child.removeAttribute(name));
+    if (href && isSafeUrl(href, { links: true })) child.setAttribute('href', href);
+  });
+}
+
+/**
+ * Authored rich text as safe nodes (SEC-01): only simple text tags are kept (headings, p, a,
+ * lists, b / i / em / strong / u / s, sup / sub, br, hr), other elements give their text,
+ * every attribute is removed except a safe link's href. Parsed in an inert document (nothing
+ * runs or loads).
+ * @param {string} html
+ * @returns {DocumentFragment}
+ */
+export function safeFragment(html) {
+  const doc = new DOMParser().parseFromString(`<body>${String(html ?? '')}</body>`, 'text/html');
+  cleanNode(doc.body);
+  const fragment = document.createDocumentFragment();
+  fragment.append(...[...doc.body.childNodes].map((node) => document.importNode(node, true)));
+  return fragment;
 }

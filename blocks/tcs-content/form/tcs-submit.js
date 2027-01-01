@@ -15,9 +15,9 @@ import { hiddenNames } from './tcs-conditions.js';
 import { entriesOf, minimumProblem } from './tcs-entries.js';
 import { unitKey } from './tcs-score.js';
 import {
-  announce, inEditor, isSafeUrl, runValidators, t,
+  announce, formModelOf, inEditor, isSafeUrl, runValidators, safeFragment, t,
 } from './tcs-utils.js';
-import { stripTags, updateOrCreateInvalidMsg } from './util.js';
+import { updateOrCreateInvalidMsg } from './util.js';
 
 const STATIC_TYPES = new Set(['button', 'plain-text', 'panel', 'form']);
 
@@ -71,15 +71,6 @@ export function withoutHidden(data, names) {
 /** The request body. */
 export function payloadOf(formTitle, data) {
   return { formTitle, data };
-}
-
-async function modelOf(form) {
-  try {
-    const { getFormModel } = await import('./rules/index.js');
-    return getFormModel(form.dataset.id);
-  } catch (e) {
-    return undefined;
-  }
 }
 
 const wrapperOf = (form, id) => form.querySelector(`[data-id="${CSS.escape(id)}"]`);
@@ -178,7 +169,9 @@ function showResult(form, block, ok, reason) {
       window.location.assign(redirectUrl);
       return;
     }
-    message.innerHTML = stripTags(form.dataset.thankYouMsg || '') || DEFAULT_THANK_YOU_MESSAGE;
+    const content = safeFragment(form.dataset.thankYouMsg || '');
+    if (content.textContent.trim()) message.append(content);
+    else message.textContent = DEFAULT_THANK_YOU_MESSAGE;
     form.hidden = true;
     form.closest('.form')?.querySelector('.form-tcs-header')?.setAttribute('hidden', '');
   } else {
@@ -193,7 +186,7 @@ async function send(form, formDef, block, url) {
   form.dataset.submitting = 'true';
   const submit = form.querySelector('button[type="submit"]');
   try {
-    const model = await modelOf(form);
+    const model = await formModelOf(form);
     if (!(await validate(form, model))) return;
     if (submit) submit.disabled = true;
     const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);
@@ -229,7 +222,12 @@ async function send(form, formDef, block, url) {
  */
 export function useSubmitUrl(form, formDef, block) {
   const url = submitUrlOf(formDef);
-  if (!url || !form || inEditor(form)) return;
+  if (!url && String(formDef?.properties?.submitUrl ?? '').trim()) {
+    // the authored value isn't printed: only that it was left out
+    // eslint-disable-next-line no-console
+    console.warn('[form] Submit URL ignored: use an https URL or a site path');
+  }
+  if (!url || !form || inEditor(form) || form.dataset.submitUrl) return; // once per form
   form.dataset.submitUrl = url;
   const intercept = (event) => {
     const submitter = event.type === 'submit' ? event.submitter : event.target.closest?.('button[type="submit"]');

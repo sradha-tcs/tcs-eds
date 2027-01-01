@@ -8,7 +8,7 @@
 import { decorateCalendars } from './tcs-calendar.js';
 import { entriesOf } from './tcs-entries.js';
 import {
-  indexFields, isSafeUrl, loadPlaceholders, t, toPublishedPath,
+  indexFields, isSafeUrl, loadPlaceholders, localeRootOf, t, toPublishedPath,
 } from './tcs-utils.js';
 
 const ARROW_BACK = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M13 8H3m4.5-4.5L3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -33,9 +33,7 @@ export function backButtonEnabled(props = {}) {
  * @returns {string}
  */
 export function homeOf(pathname = '/') {
-  const [first, second] = String(pathname).split('/').filter(Boolean);
-  if (['language-masters', 'design-block-masters'].includes(first) && second) return `/${first}/${second}/`;
-  return first && /^[a-z]{2}(-[a-z]{2})?$/.test(first) ? `/${first}/` : '/';
+  return localeRootOf(pathname);
 }
 
 /**
@@ -71,7 +69,10 @@ function buildHeader(block, formDef) {
     const back = document.createElement('a');
     back.className = 'form-back';
     back.href = backHrefOf(props, window.location.pathname);
-    back.innerHTML = `${ARROW_BACK}<span>${t('back')}</span>`;
+    back.innerHTML = ARROW_BACK; // static SVG only
+    const label = document.createElement('span');
+    label.textContent = t('back');
+    back.append(label);
     back.addEventListener('click', (event) => {
       const { referrer } = document;
       const fromSite = referrer && new URL(referrer).origin === window.location.origin;
@@ -83,7 +84,8 @@ function buildHeader(block, formDef) {
     header.append(back);
   }
   if (title) {
-    const heading = document.createElement(document.querySelector('main h1') ? 'h2' : 'h1');
+    // the form's own title (re-rendered in Universal Editor) doesn't count as the page's h1
+    const heading = document.createElement(document.querySelector('main h1:not(.form-title)') ? 'h2' : 'h1');
     heading.className = 'form-title';
     heading.textContent = title;
     header.append(heading);
@@ -131,9 +133,15 @@ function addCounters(form, fields) {
     const counter = document.createElement('div');
     counter.className = 'field-counter';
     counter.id = `${textarea.id}-counter`;
+    const visible = document.createElement('span');
+    visible.setAttribute('aria-hidden', 'true');
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    counter.append(visible, spoken);
     const update = () => {
       const count = textarea.value.length;
-      counter.innerHTML = `<span aria-hidden="true">${count}/${max}</span><span class="visually-hidden">${t('charactersLeft', { count: max - count })}</span>`;
+      visible.textContent = `${count}/${max}`;
+      spoken.textContent = t('charactersLeft', { count: max - count });
     };
     update();
     textarea.insertAdjacentElement('afterend', counter);

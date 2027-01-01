@@ -5,9 +5,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  FALLBACKS, fill, indexFields, isSafeUrl, itemsOf, propOf, setPlaceholders, spanOfElement, t,
-  telHref, toPublishedPath,
+  FALLBACKS, addValidator, fill, formModelOf, indexFields, isSafeUrl, itemsOf, localeRootOf,
+  propOf, runValidators, setPlaceholders, spanOfElement, t, telHref, toPublishedPath,
 } from '../../../../blocks/tcs-content/form/tcs-utils.js';
+import { EMAIL, listOf } from '../../../../blocks/tcs-content/form/components/contact-card/contact-card.js';
 
 describe('placeholders', () => {
   it('fills {name} slots and keeps unknown ones', () => {
@@ -50,6 +51,81 @@ describe('isSafeUrl', () => {
     assert.equal(isSafeUrl('/\\evil.example'), false);
     assert.equal(isSafeUrl('contact'), false);
     assert.equal(isSafeUrl(''), false);
+  });
+  it('refuses control characters and backslashes the URL parser would drop (SEC-02)', () => {
+    ['/\t/evil.example', '/\n/evil.example', '/\r/evil.example', '/\u0000/evil.example',
+      '/\\\\evil.example', '/en\\contact', 'https://example.com/\u007F']
+      .forEach((url) => assert.equal(isSafeUrl(url, { links: true }), false, JSON.stringify(url)));
+  });
+  it('keeps site paths with a query or a hash', () => {
+    assert.equal(isSafeUrl('/en/contact?from=form#top'), true);
+  });
+});
+
+describe('localeRootOf', () => {
+  it('finds the locale root of a page path', () => {
+    assert.equal(localeRootOf('/en-us/forms/request'), '/en-us/');
+    assert.equal(localeRootOf('/language-masters/en/forms'), '/language-masters/en/');
+    assert.equal(localeRootOf('/design-block-masters/en/x'), '/design-block-masters/en/');
+    assert.equal(localeRootOf('/drafts/form'), '/');
+    assert.equal(localeRootOf('/language-masters'), '/');
+    assert.equal(localeRootOf(), '/');
+  });
+});
+
+// a field wrapper and a form as runValidators reads them
+const wrapperStub = (hidden = false) => ({ closest: () => (hidden ? {} : null) });
+const formStub = (wrappers) => ({ querySelectorAll: () => wrappers });
+
+describe('site validators', () => {
+  it('runs the check of every shown field and fails when one fails', () => {
+    const good = wrapperStub();
+    const bad = wrapperStub();
+    addValidator(good, () => true);
+    addValidator(bad, () => false);
+    assert.equal(runValidators(formStub([good])), true);
+    assert.equal(runValidators(formStub([good, bad])), false);
+  });
+  it('runs every check (each shows its message), not only up to the first failure', () => {
+    const calls = [];
+    const first = wrapperStub();
+    const second = wrapperStub();
+    addValidator(first, () => { calls.push(1); return false; });
+    addValidator(second, () => { calls.push(2); return false; });
+    runValidators(formStub([first, second]));
+    assert.deepEqual(calls, [1, 2]);
+  });
+  it('skips hidden and Saved Entries fields and fields without a check', () => {
+    const hidden = wrapperStub(true);
+    addValidator(hidden, () => false);
+    assert.equal(runValidators(formStub([hidden, wrapperStub()])), true);
+  });
+  it('keeps one check per field (a field rendered again replaces it)', () => {
+    const field = wrapperStub();
+    addValidator(field, () => false);
+    addValidator(field, () => true);
+    assert.equal(runValidators(formStub([field])), true);
+    assert.equal(runValidators(null), true);
+  });
+});
+
+describe('formModelOf', () => {
+  it('has no model for sheet forms or forms without an id', async () => {
+    assert.equal(await formModelOf({ dataset: { id: 'f1', rules: 'false' } }), null);
+    assert.equal(await formModelOf({ dataset: {} }), null);
+    assert.equal(await formModelOf(null), null);
+  });
+});
+
+describe('Contact Card lists', () => {
+  it('splits comma separated values, trimmed, without empty items', () => {
+    assert.deepEqual(listOf(' a@example.com , ,b@example.com,'), ['a@example.com', 'b@example.com']);
+    assert.deepEqual(listOf(undefined), []);
+  });
+  it('links email addresses only', () => {
+    assert.equal(EMAIL.test('jane.doe@example.com'), true);
+    ['jane', 'jane@example', 'jane doe@example.com', '<a>@example.com', 'a@b.c d']
+      .forEach((value) => assert.equal(EMAIL.test(value), false, value));
   });
 });
 

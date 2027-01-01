@@ -6,9 +6,14 @@
  */
 import { propOf, t, telHref } from '../../tcs-utils.js';
 
-const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+$/;
+/** An email address as the card links it (name@domain.tld, no spaces or brackets). */
+export const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+$/;
 
-/** The items of a comma separated list. */
+/**
+ * The items of a comma separated list, trimmed, empty items left out.
+ * @param {string} value
+ * @returns {string[]}
+ */
 export function listOf(value) {
   return String(value ?? '').split(',').map((item) => item.trim()).filter(Boolean);
 }

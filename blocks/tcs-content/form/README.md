@@ -279,8 +279,10 @@ scrolling at any width.
     `util.js`, `submit.js`, `transform.js` (their sheet types), `constant.js` (file
     messages), `form.css`, `themes/dark/dark.css` and the editor support (wizard /
     accordion navigation, fragment and repeat annotations, their styles).
-  - `form.js`: `decorateSite` / `decorateSiteFields` after rendering (button styles and
-    links, dropdown alignment, new-tab notes, conditions, the TCS header, the Submit URL).
+  - `form.js`: the placeholders read while the form definition loads; `decorateSite` /
+    `decorateSiteFields` after rendering and after editor updates (the Submit URL first, then
+    button styles and links, dropdown alignment, new-tab notes, conditions, the TCS header;
+    each step guarded, a failure logged as `[form] …` without field values).
   - `rules/index.js`: `getFormModel(formId)`.
   - `util.js`: `linkMessage`. `updateOrCreateInvalidMsg` links the error to the field
     (first in `aria-describedby`) and sets or clears `aria-invalid`; a fieldset (Saved
@@ -292,8 +294,10 @@ scrolling at any width.
     Telephone; the titles Form Button and Form Text.
 - **Site files (linted, unit tested):**
   - `_form.json`: the form model and filter.
-  - `tcs-utils.js`: placeholders with English fallbacks, `isSafeUrl`, `toPublishedPath`,
-    field index, live region.
+  - `tcs-utils.js`: placeholders with English fallbacks, `localeRootOf`, `isSafeUrl`,
+    `toPublishedPath`, field index, live region, the site checks of fields (`addValidator`,
+    kept on the field wrapper; `runValidators`), `formModelOf` (null for sheet forms) and
+    `safeFragment` (the thank-you message).
   - `tcs-submit.js`: Submit URL: validation, `{ formTitle, data }` POST, `form:result`.
   - `tcs-conditions.js`: Show only if.
   - `tcs-buttons.js`, `tcs-layout.js`: Button Link / style; Dropdown Alignment.
@@ -410,7 +414,13 @@ title and description (page metadata) and an introduction as default content abo
 ## Security and Privacy
 
 - The Submit URL must be a site path or an https endpoint; anything else is ignored.
-- Link fields accept https, http, mailto, tel and site paths only (`isSafeUrl`).
+- Link fields accept https, http, mailto, tel and site paths only (`isSafeUrl`). URLs with
+  control characters or backslashes are refused, and site paths must stay on the site.
+- Authored and placeholder text is inserted as text (`textContent`), never as HTML. The
+  thank-you message keeps simple text tags only (`safeFragment`): no attributes except a safe
+  link's `href`; scripts, styles, images and embeds removed.
+- An ignored Submit URL is reported in the console as `[form] Submit URL ignored`, without its
+  value.
 - The data goes from the visitor's browser to the Submit URL.
 - No field values in events, the console or a data layer.
 - No secrets, AEM hosts or environment ids in code.
@@ -437,6 +447,7 @@ title and description (page metadata) and an introduction as default content abo
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | Review fixes. Security: `isSafeUrl` refuses control characters and backslashes (`/\t/host` left the site); calendar, Back and counter text set as text; thank-you message sanitised (`safeFragment`). Robustness: the Submit URL set up first and every site step guarded; placeholders read before the fields render; Saved Entries keeps its list and Save button after an editor update inside it; the editor's body listeners added once; site checks kept per field (fields in panels now checked on submit; none left over after editor updates); no model polling for sheet forms; the form's own title no longer counts as the page's h1 after a re-render. Cleanup: shared `formModelOf` and `localeRootOf`, `spanOf` removed, `unitKey` used by Saved Entries, JSDoc; tests for the new cases | User request ("go through the adaptive forms ... accessibility, lighthouse score, utils, decorator") | 1 January 2027 |
 | Branch `feature/forms` | Contact Card alignment Right: the card moves to the right edge with its lines left aligned under the name (was right aligned text) | User request (the card's right alignment, image 2) | 1 January 2027 |
 | Branch `feature/forms` | Contact Card: every email and phone on its own line; the name in brand blue (the theme's Text styles no longer override it); no grey fill; new Card alignment (Left, Right) | User request ("update the contact card") | 1 January 2027 |
 | Branch `feature/forms` | Date Input and Date Range (Start / End) merged: Date Input has a Date type (General date, Start date, End date); the Date Range component removed from the Add menu (its fields keep working); a start or end date typed by keyboard no longer cleared while the year is typed; calendar Shift + Page Up / Page Down by year | User request ("merge those two fields into single") | 1 January 2027 |

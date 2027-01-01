@@ -43,10 +43,41 @@ export function isAvailable(iso, min, max) {
 const CALENDAR_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3.75" y="5.25" width="16.5" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.75 9.75h16.5M8.25 3v4.5M15.75 3v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const CHEVRON = (direction) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="${direction === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+// the open calendar (one at a time); a popup removed by a re-render no longer counts
 let openCalendar;
+let outsideClickListener = false;
+
+/**
+ * A new element with attributes and text (no HTML parsing of the values, SEC-01).
+ * @param {string} tag
+ * @param {object} [attributes] Attribute values; `false` / `null` / `undefined` are left out
+ * @param {string} [text]
+ * @returns {HTMLElement}
+ */
+function create(tag, attributes = {}, text = '') {
+  const element = document.createElement(tag);
+  Object.entries(attributes).forEach(([name, value]) => {
+    if (value !== false && value !== null && value !== undefined) element.setAttribute(name, value);
+  });
+  if (text) element.textContent = text;
+  return element;
+}
+
+/** A button with a static (developer-written) SVG icon and an accessible name. */
+function iconButton(className, svg, label, attributes = {}) {
+  const button = create('button', {
+    type: 'button', class: className, 'aria-label': label, ...attributes,
+  });
+  button.innerHTML = svg; // static SVG only
+  return button;
+}
 
 function closeCalendar(returnFocus = true) {
   if (!openCalendar) return;
+  if (!openCalendar.popup.isConnected) {
+    openCalendar = undefined;
+    return;
+  }
   const { popup, toggle } = openCalendar;
   popup.hidden = true;
   toggle.setAttribute('aria-expanded', 'false');
@@ -77,18 +108,39 @@ function render(state) {
   const locale = document.documentElement.lang || undefined;
   const monthLabel = new Date(view.year, view.month, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
   popup.querySelector('.form-calendar-month').textContent = monthLabel;
-  const weekdays = monthGrid(view.year, view.month)[0].map(({ iso }) => parseISODate(iso));
-  const head = weekdays.map((date) => `<th scope="col" abbr="${date.toLocaleDateString(locale, { weekday: 'long' })}">${date.toLocaleDateString(locale, { weekday: 'narrow' })}</th>`).join('');
-  const rows = monthGrid(view.year, view.month).map((week) => `<tr>${week.map(({ iso, day, inMonth }) => {
-    const available = isAvailable(iso, min, max);
-    const label = parseISODate(iso).toLocaleDateString(locale, {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  const grid = monthGrid(view.year, view.month);
+  const head = create('tr');
+  grid[0].forEach(({ iso }) => {
+    const date = parseISODate(iso);
+    head.append(create('th', {
+      scope: 'col', abbr: date.toLocaleDateString(locale, { weekday: 'long' }),
+    }, date.toLocaleDateString(locale, { weekday: 'narrow' })));
+  });
+  const rows = grid.map((week) => {
+    const row = create('tr');
+    week.forEach(({ iso, day, inMonth }) => {
+      const available = isAvailable(iso, min, max);
+      const label = parseISODate(iso).toLocaleDateString(locale, {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      });
+      const classes = ['form-calendar-day', inMonth ? '' : 'is-outside', iso === today ? 'is-today' : '', iso === value ? 'is-selected' : ''].filter(Boolean).join(' ');
+      const cell = create('td');
+      cell.append(create('button', {
+        type: 'button',
+        class: classes,
+        'data-date': iso,
+        tabindex: '-1',
+        'aria-label': available ? label : `${label}, ${t('dateUnavailable')}`,
+        'aria-pressed': iso === value && 'true',
+        'aria-current': iso === today && 'date',
+        'aria-disabled': !available && 'true',
+      }, String(day)));
+      row.append(cell);
     });
-    const classes = ['form-calendar-day', inMonth ? '' : 'is-outside', iso === today ? 'is-today' : '', iso === value ? 'is-selected' : ''].filter(Boolean).join(' ');
-    return `<td><button type="button" class="${classes}" data-date="${iso}" tabindex="-1" aria-label="${label}${available ? '' : `, ${t('dateUnavailable')}`}"${iso === value ? ' aria-pressed="true"' : ''}${iso === today ? ' aria-current="date"' : ''}${available ? '' : ' aria-disabled="true"'}>${day}</button></td>`;
-  }).join('')}</tr>`).join('');
-  popup.querySelector('thead').innerHTML = `<tr>${head}</tr>`;
-  popup.querySelector('tbody').innerHTML = rows;
+    return row;
+  });
+  popup.querySelector('thead').replaceChildren(head);
+  popup.querySelector('tbody').replaceChildren(...rows);
   const focusDate = state.focus;
   const target = popup.querySelector(`[data-date="${focusDate}"]`)
     || popup.querySelector('.is-selected') || popup.querySelector('.form-calendar-day:not(.is-outside)');
@@ -124,17 +176,20 @@ function build(input) {
   popup.setAttribute('role', 'dialog');
   popup.setAttribute('aria-label', name);
   toggle.setAttribute('aria-controls', popup.id);
-  popup.innerHTML = `
-    <div class="form-calendar-header">
-      <button type="button" class="form-calendar-nav" data-step="-1" aria-label="${t('previousMonth')}">${CHEVRON('left')}</button>
-      <p class="form-calendar-month" aria-live="polite"></p>
-      <button type="button" class="form-calendar-nav" data-step="1" aria-label="${t('nextMonth')}">${CHEVRON('right')}</button>
-    </div>
-    <table class="form-calendar-grid" role="grid"><thead></thead><tbody></tbody></table>
-    <div class="form-calendar-footer">
-      <button type="button" class="form-calendar-today">${t('today')}</button>
-      <button type="button" class="form-calendar-clear">${t('clearDate')}</button>
-    </div>`;
+  const header = create('div', { class: 'form-calendar-header' });
+  header.append(
+    iconButton('form-calendar-nav', CHEVRON('left'), t('previousMonth'), { 'data-step': '-1' }),
+    create('p', { class: 'form-calendar-month', 'aria-live': 'polite' }),
+    iconButton('form-calendar-nav', CHEVRON('right'), t('nextMonth'), { 'data-step': '1' }),
+  );
+  const table = create('table', { class: 'form-calendar-grid', role: 'grid' });
+  table.append(create('thead'), create('tbody'));
+  const footer = create('div', { class: 'form-calendar-footer' });
+  footer.append(
+    create('button', { type: 'button', class: 'form-calendar-today' }, t('today')),
+    create('button', { type: 'button', class: 'form-calendar-clear' }, t('clearDate')),
+  );
+  popup.replaceChildren(header, table, footer);
   input.insertAdjacentElement('afterend', toggle);
   toggle.insertAdjacentElement('afterend', popup);
   wrapper?.classList.add('has-calendar');
@@ -219,8 +274,9 @@ export function decorateCalendars(form) {
     input.dataset.calendar = 'true';
     build(input);
   });
-  if (!document.body.dataset.formCalendar) {
-    document.body.dataset.formCalendar = 'true';
+  if (!outsideClickListener) {
+    // one document listener for every calendar of the page (a module flag, not page markup)
+    outsideClickListener = true;
     document.addEventListener('click', (event) => {
       if (openCalendar && !openCalendar.popup.contains(event.target)
         && !openCalendar.toggle.contains(event.target)) closeCalendar(false);

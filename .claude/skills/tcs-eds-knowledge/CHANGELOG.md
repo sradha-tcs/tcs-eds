@@ -2,6 +2,23 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Forms review fixes (verified on branch `feature/forms` at `8aad73d`, uncommitted)
+
+- **`form`, security:** `isSafeUrl` refuses control characters and backslashes and keeps site
+  paths on the site's origin (SEC-02). No `innerHTML` with placeholder text in
+  `tcs-calendar.js` and `tcs-theme.js` (SEC-01). The thank-you message goes through
+  `safeFragment` (allowlisted tags, no attributes but a safe `a[href]`).
+- **`form`, decorators:** `decorate` reads the placeholders while the form definition loads.
+  `decorateSite` runs the Submit URL first and guards each step (`[form] … could not be
+  applied`, no field values); `scripts/form-editor-support.js` calls it after updates,
+  renders the whole form again for an update inside Saved Entries and adds its body
+  listeners once.
+- **`form`, utilities:** `addValidator(wrapper, check)` keeps one check per field wrapper;
+  `runValidators(form)` skips hidden and Saved Entries fields. New `formModelOf` (shared by
+  submit, conditions and Saved Entries; null for sheet forms, which are no longer polled) and
+  `localeRootOf` (placeholders and the Back button's home). `spanOf` removed (use
+  `spanOfElement`). Tests: 168.
+
 ## 2027-01-01: Contact Card updated (verified on branch `feature/forms` at `d857978`, uncommitted)
 
 - **`form`, Contact Card:** emails and phones one per line; the name in brand blue (the TCS

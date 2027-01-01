@@ -5,7 +5,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  conditionOf, matches, resolveShown, sharedSpan, spanOf,
+  conditionOf, matches, resolveShown, sharedSpan,
 } from '../../../../blocks/tcs-content/form/tcs-conditions.js';
 
 describe('conditionOf', () => {
@@ -64,10 +64,5 @@ describe('shared rows', () => {
   });
   it('doesn\'t share with a full-width field', () => {
     assert.equal(sharedSpan(6, 12), null);
-  });
-  it('reads the col-N span of a class list', () => {
-    assert.equal(spanOf('field-wrapper col-6'), 6);
-    assert.equal(spanOf('field-wrapper'), 12);
-    assert.equal(spanOf('col-60x'), 12);
   });
 });

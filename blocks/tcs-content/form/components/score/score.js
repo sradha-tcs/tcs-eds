@@ -13,9 +13,8 @@ import { updateOrCreateInvalidMsg } from '../../util.js';
 /**
  * @param {HTMLElement} element The field wrapper
  * @param {object} fd The field definition
- * @param {HTMLElement} container The parent container (form or panel)
  */
-export default function decorate(element, fd, container) {
+export default function decorate(element, fd) {
   const input = element.querySelector('input');
   if (!input || element.querySelector('select.score-unit')) return element;
   element.classList.add('score-wrapper');
@@ -65,7 +64,7 @@ export default function decorate(element, fd, container) {
   });
   input.addEventListener('change', checkSoon);
   input.addEventListener('input', () => { if (input.dataset.scoreProblem) check(); });
-  addValidator(container?.closest?.('form') || container, check);
+  addValidator(element, check);
   check();
   return element;
 }

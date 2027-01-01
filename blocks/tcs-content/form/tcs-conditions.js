@@ -10,7 +10,7 @@
  * shown.
  */
 import {
-  indexFields, inEditor, propOf, spanOfElement,
+  formModelOf, indexFields, inEditor, propOf, spanOfElement,
 } from './tcs-utils.js';
 
 const normalise = (value) => String(value ?? '').trim().toLowerCase();
@@ -72,12 +72,6 @@ export function sharedSpan(dropdownSpan, fieldSpan) {
   return Math.max(1, 12 - fieldSpan);
 }
 
-/** The span of a col-N class list (12 without one). */
-export function spanOf(classNames) {
-  const match = String(classNames ?? '').match(/(?:^|\s)col-(\d+)(?:\s|$)/);
-  return match ? Number(match[1]) : 12;
-}
-
 function selectionOf(wrapper) {
   const options = [...(wrapper.querySelector('select')?.selectedOptions || [])]
     .filter((option) => option.value !== '');
@@ -91,15 +85,6 @@ function controllersOf(form) {
   return [...form.querySelectorAll('.drop-down-wrapper[data-id]')]
     .filter((wrapper) => wrapper.dataset.visible !== 'false' || wrapper.hasAttribute('data-condition-hidden'))
     .map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));
-}
-
-async function modelOf(form) {
-  try {
-    const { getFormModel } = await import('./rules/index.js');
-    return getFormModel(form.dataset.id);
-  } catch (e) {
-    return undefined;
-  }
 }
 
 function setControlsDisabled(wrapper, hidden) {
@@ -154,28 +139,34 @@ export function applyConditions(form, formDef) {
 
   let attempts = 0;
   const evaluate = async () => {
-    const controllers = controllersOf(form);
-    const shown = resolveShown(conditionals, controllers);
-    const model = await modelOf(form);
-    conditionals.forEach(({ wrapper, id, condition }) => {
-      const visible = shown.has(id);
-      wrapper.toggleAttribute('data-condition-hidden', !visible);
-      if (visible) {
-        if (wrapper.dataset.visible === 'false') delete wrapper.dataset.visible;
-      } else {
-        wrapper.dataset.visible = 'false';
-        wrapper.classList.remove('field-invalid');
+    try {
+      const controllers = controllersOf(form);
+      const shown = resolveShown(conditionals, controllers);
+      const model = await formModelOf(form);
+      conditionals.forEach(({ wrapper, id, condition }) => {
+        const visible = shown.has(id);
+        wrapper.toggleAttribute('data-condition-hidden', !visible);
+        if (visible) {
+          if (wrapper.dataset.visible === 'false') delete wrapper.dataset.visible;
+        } else {
+          wrapper.dataset.visible = 'false';
+          wrapper.classList.remove('field-invalid');
+        }
+        setControlsDisabled(wrapper, !visible);
+        const element = model?.getElement(id);
+        if (element && element.visible !== visible) element.visible = visible;
+        shareRow(wrapper, controllers.find((controller) => matches(condition, controller)
+          || controller.wrapper === wrapper.previousElementSibling), visible);
+      });
+      // the rules engine restores the form after it is rendered: apply again once it's there
+      // (sheet forms have no rules engine)
+      if (!model && form.dataset.rules !== 'false' && attempts < 25) {
+        attempts += 1;
+        window.setTimeout(evaluate, 200);
       }
-      setControlsDisabled(wrapper, !visible);
-      const element = model?.getElement(id);
-      if (element && element.visible !== visible) element.visible = visible;
-      shareRow(wrapper, controllers.find((controller) => matches(condition, controller)
-        || controller.wrapper === wrapper.previousElementSibling), visible);
-    });
-    // the rules engine restores the form after it is rendered: apply again once it's there
-    if (!model && attempts < 25) {
-      attempts += 1;
-      window.setTimeout(evaluate, 200);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.warn('[form] Show only if could not be applied');
     }
   };
   form.addEventListener('change', (event) => {

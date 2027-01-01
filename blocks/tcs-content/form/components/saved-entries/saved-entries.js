@@ -9,9 +9,9 @@
 import {
   entriesOf, entryReady, isFilled, minimumOf, setEntries,
 } from '../../tcs-entries.js';
-import { formatScore } from '../../tcs-score.js';
+import { formatScore, unitKey } from '../../tcs-score.js';
 import {
-  announce, inEditor, propOf, t,
+  announce, formModelOf, inEditor, propOf, t,
 } from '../../tcs-utils.js';
 import { defaultErrorMessages } from '../../constant.js';
 import { updateOrCreateInvalidMsg } from '../../util.js';
@@ -73,8 +73,8 @@ async function releaseRequired(panel, form) {
   const ids = fieldsOf(panel).filter((wrapper) => wrapper.dataset.entryRequired === 'true').map((wrapper) => wrapper.dataset.id);
   for (let attempt = 0; attempt < 25; attempt += 1) {
     // eslint-disable-next-line no-await-in-loop
-    const { getFormModel } = await import('../../rules/index.js');
-    const model = getFormModel(form?.dataset?.id);
+    const model = await formModelOf(form);
+    if (form?.dataset?.rules === 'false') return; // sheet forms have no rules engine
     if (model) {
       ids.forEach((id) => {
         const element = model.getElement(id);
@@ -190,7 +190,7 @@ export default function decorate(panel, fd) {
     const values = {};
     fields.forEach((field) => {
       values[field.name] = field.value;
-      if (field.unit !== undefined) values[`${field.name}Unit`] = field.unit;
+      if (field.unit !== undefined) values[unitKey(field.name)] = field.unit;
     });
     const display = fields
       .filter((field) => isFilled(field.value))

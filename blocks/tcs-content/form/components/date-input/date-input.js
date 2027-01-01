@@ -69,7 +69,7 @@ export default function decorate(element, fd, container) {
       if (event.target !== input && event.target === nearestStart(element)) checkSoon();
     });
   }
-  addValidator(form, check);
+  addValidator(element, check);
   check();
   return element;
 }

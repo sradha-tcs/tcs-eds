@@ -25,7 +25,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | ef5a0fd 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [form](#form) | TCS Content | `section`, `columns-container` | none | loadBlock() via BLOCK_PATHS `tcs-content/form` | 333a48a 2027-01-01 (+ uncommitted changes) |
+| [form](#form) | TCS Content | `section`, `columns-container` | none | loadBlock() via BLOCK_PATHS `tcs-content/form` | 8aad73d 2027-01-01 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
@@ -196,7 +196,7 @@ Groups with no components yet: Custom Form Components (`blocks/tcs-content/form/
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Needs the AEM Forms add-on on the author. The forms runtime's own messages are English. Saved Entries are sent only with a Submit URL. Not offered (removed 2027-01-01): Checkbox Group, File Attachment, Form Fragment, Form Image, Panel, Radio Group, CAPTCHA, Accordion, Modal, Password, Rating, Terms and Conditions, Wizard, Range. Pages with a form load the forms code: 36 files, 537 KB uncompressed including the rules engine runtime for the request draft (local preview, 2027-01-01). Lighthouse 13.9.1 on the drafts (mobile and desktop): Performance 100, Accessibility 100, Best Practices 96 (placeholders.json 404), SEO 100 without is-crawlable (the preview's robots.txt blocks crawlers). Universal Editor support was checked by simulation in the local preview, not on the AEM author. |
 | 21 | Example usage | Add > Adaptive Form in a Section or Columns Container; set Form Title / Heading, Submit URL, Theme TCS; add the fields inside the form. Drafts: `drafts/form-aem-request.html`, `form-aem-partnerships.html`, `form-aem-internship.html`. |
-| 22 | Last verified revision | 333a48a 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 8aad73d 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()` (form.js, then `decorateSite`); the rules engine in a worker; theme CSS by `loadFormCustomStyles` |

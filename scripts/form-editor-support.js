@@ -20,11 +20,8 @@
 // site change: the forms block lives in blocks/tcs-content/form (TCS group folder)
 import decorate, {
   generateFormRendition, fetchForm, loadFormCustomStyles, resolveFormTheme,
-  decorateSiteFields, // site addition
+  decorateSite, // site addition: the site's decoration after updates (form.js)
 } from '../blocks/tcs-content/form/form.js';
-// site addition: the TCS header, labels in fields, counters and Show only if after updates
-import { decorateTcsForm } from '../blocks/tcs-content/form/tcs-theme.js';
-import { applyConditions } from '../blocks/tcs-content/form/tcs-conditions.js';
 import { loadCSS } from './aem.js';
 
 // site change: the site does not use Adobe's Wizard, Accordion, Modal, Form Fragment or
@@ -316,6 +313,9 @@ export async function applyChanges(event) {
           const parentDef = getFieldById(formDef, parent?.dataset.id, {});
           // site change: a parent that isn't found renders the whole form again (renderAgain)
           if (!parent || !parentDef) return renderAgain(block);
+          // site addition: Saved Entries keeps its list and Save button outside its fields, so
+          // an update inside it renders the whole form again
+          if (parent.closest('.saved-entries-panel')) return renderAgain(block);
           if (parent.hasAttribute('data-component-status')) {
             parent.removeAttribute('data-component-status');
           }
@@ -330,12 +330,9 @@ export async function applyChanges(event) {
             return renderAgain(block);
           }
           parent.replaceChildren(...offParent.childNodes);
-          // site addition: the TCS decoration of the new fields and the form
+          // site addition: the TCS decoration of the new fields and the form (each step guarded)
           formDefs.set(block, formDef);
-          const formEl = block.querySelector('form');
-          decorateSiteFields(formEl, formDef);
-          applyConditions(formEl, formDef);
-          await decorateTcsForm(block, formDef);
+          await decorateSite(block, block.querySelector('form'), formDef);
           healForms();
           return true;
         }
@@ -345,6 +342,9 @@ export async function applyChanges(event) {
   }
   return true;
 }
+
+// site addition: the body listeners are added once, though main may be attached again
+let bodyListeners = false;
 
 export function attachEventListners(main) {
   [
@@ -359,14 +359,6 @@ export function attachEventListners(main) {
     if (!applied) window.location.reload();
   }));
 
-  document.body.addEventListener('aue:ui-preview', () => {
-    window.currentMode = 'preview';
-    const forms = document.querySelectorAll('form');
-    forms.forEach(async (form) => {
-      await renderFormBlock(form, false);
-    });
-  });
-
   const ueEditModeHandler = () => {
     window.currentMode = 'edit';
     const forms = document.querySelectorAll('form');
@@ -376,6 +368,15 @@ export function attachEventListners(main) {
   if (document.documentElement.classList.contains('adobe-ue-edit')) {
     ueEditModeHandler();
   }
+  if (bodyListeners) return;
+  bodyListeners = true;
+  document.body.addEventListener('aue:ui-preview', () => {
+    window.currentMode = 'preview';
+    const forms = document.querySelectorAll('form');
+    forms.forEach(async (form) => {
+      await renderFormBlock(form, false);
+    });
+  });
   document.body.addEventListener('aue:ui-edit', ueEditModeHandler);
 }
 
