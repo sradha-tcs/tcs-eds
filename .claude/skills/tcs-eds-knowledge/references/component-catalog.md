@@ -22,19 +22,20 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 9a4f3ac 2027-01-01 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 3c3629e 2026-12-31 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | 92b8fa5 2027-01-01 |
+| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | not committed |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 9707d00 2027-01-01 |
+| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 8df2c03 2027-01-01 |
+| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | not committed |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 708a7d4 2026-12-31 |
-| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 708a7d4 2026-12-31 |
+| [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | not committed |
+| [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | b63124c 2026-12-27 (+ uncommitted changes) |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 9a4f3ac 2027-01-01 |
-| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | 708a7d4 2026-12-31 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 3c3629e 2026-12-31 (+ uncommitted changes) |
+| [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | b63124c 2026-12-27 (+ uncommitted changes) |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
 | [header](#header) | TCS Structure | `section`, `columns-container` | `header` | loadBlock() via BLOCK_PATHS `tcs-structure/header` | 87a72c7 2026-12-28 |
@@ -86,7 +87,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -97,7 +98,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 9a4f3ac 2027-01-01 |
+| 22 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -196,7 +197,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Universal Editor markup and editing need verification on a published preview. Shared animation options do not provide motion speed or trigger; the shared animation does not stagger individual milestones. |
 | 21 | Example usage | Add History Timeline in a section or Columns Container, then add Milestone items. |
-| 22 | Last verified revision | 92b8fa5 2027-01-01 |
+| 22 | Last verified revision | not committed |
 | 23 | Related components | `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager for a first-section block, otherwise lazy: `loadBlock()` calls the block decorator. |
@@ -237,6 +238,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 27 | Utility dependencies | `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `toClassName (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
 | 28 | Shared function usage | `createModal` by `blocks/tcs-content/video/video.js` |
 
+## panel-block
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Panel Block (`panel-block`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/panel-block/`; model file `blocks/tcs-content/panel-block/_panel-block.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | Panel Items shown as tabs (horizontal, or vertical: tab list left of the content on every screen size) or as an accordion with one item open at a time (title, then the Description when open, then the divider line). Each item has a Title (tab label or accordion heading), a Description (the text shown in the panel or the opened item) and an Active Panel toggle. Links reach the block through its Anchor ID (Additional properties); items have no links of their own (tab IDs come from the Titles and only connect each tab to its panel). |
+| 7 | Authoring properties | model `panel-block` (tabs: Content, Styles, Additional properties): `tabsAriaLabel`, text, "Label"; `panelVariant`, select, "Panel Type", options `tabs` / `accordion`, default `"tabs"`; `tabsOrientation`, select, "Orientation", options `horizontal` / `vertical`, default `"horizontal"`, conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `panelVariant` = `"tabs"`, `tabsOrientation` = `"horizontal"` |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | filter `panel-block`: `panel-item` |
+| 12 | JavaScript dependencies | `blocks/tcs-content/panel-block/panel-block.js` imports `scripts/aem.js`, `scripts/scripts.js`, `blocks/tcs-content/panel-block/panel-block-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/panel-block/panel-block.css`; global tokens: `--space-300`, `--space-100`, `--border-width-100`, `--color-border-strong`, `--color-text-section-supporting`, `--font-size-label-1`, `--font-weight-label-1`, `--line-height-label-1`, `--letter-spacing-label-1`, `--border-width-200`, `--color-text-primary`, `--focus-ring-width`, `--space-600`, `--space-400`, `--font-size-heading-5`, `--font-weight-medium`, `--line-height-heading-5`, `--letter-spacing-heading-5`, `--icon-size-s`, `--color-icon-muted`, `--color-text-secondary` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 75rem)`, `(forced-colors: active)` |
+| 17 | Accessibility requirements | WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop, and only when it has content, and in the accessibility tree: hidden panels get `aria-hidden`) or native exclusive `<details name>` (summary exposes expanded/collapsed) with a JS fallback. The active tab has darker text and a 2px line in `--color-text-primary`, so the state is not shown by colour alone (1.4.1). In forced colours (Windows high contrast) the accordion plus/minus icon uses `CanvasText`, so the open/closed state stays visible; the active tab line is kept. axe 0 violations; accessibility tree, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2027-01-01; not yet tested with a real screen reader (NVDA / JAWS / VoiceOver). (JS sets: `role`, `aria-hidden`, `aria-selected`, `aria-label`, `aria-orientation`, `aria-controls`, `aria-labelledby`) |
+| 18 | Crawlability | Titles and Descriptions are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | The Description is plain text (one text field); richer panel content is not supported yet. No item-level links (user decision 2027-01-01: the Anchor ID links to the block). Tabs in Universal Editor: the tab panel is the item; it holds the Description and a visually hidden, editor-only copy of the Title instrumentation, so the content tree shows Title and Description under each Panel Item (like the accordion). The visible tab label is not instrumented, so a tab's Title is edited in the properties panel, not on the canvas. An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The accordion value is `accordion` (dialog label "Accordian", Excel text) (the development value `accordian` is no longer read: re-pick Accordian on a block saved with it). |
+| 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title and Description, optionally Active Panel; choose Panel Type and Orientation on the Styles tab. |
+| 22 | Last verified revision | 8df2c03 2027-01-01 |
+| 23 | Related components | `columns-container`, `proxy-section` |
+| 24 | Upstream Adobe dependencies | `scripts/aem.js` |
+| 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; in Universal Editor one `aue:ui-select` listener per page |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), its own `decorate` |
+| 27 | Utility dependencies | `toClassName (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `initialIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `isActive (blocks/tcs-content/panel-block/panel-block-config.js)`, `nextTabIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `resolveConfig (blocks/tcs-content/panel-block/panel-block-config.js)`, `uniqueId (blocks/tcs-content/panel-block/panel-block-config.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
+
 ## quote
 
 | # | Item | Value |
@@ -262,7 +296,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
 | 21 | Example usage | Add > Quote in a section or a Columns Container; fill Quote, author and image in the Content tab; switch Display Quotes off to hide the quotation marks. |
-| 22 | Last verified revision | 9707d00 2027-01-01 |
+| 22 | Last verified revision | not committed |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; shared block animation, optionally on page load |
@@ -328,7 +362,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | NOT VERIFIED |
 | 21 | Example usage | NOT VERIFIED |
-| 22 | Last verified revision | 708a7d4 2026-12-31 |
+| 22 | Last verified revision | not committed |
 | 23 | Related components | NOT VERIFIED |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | NOT VERIFIED |
@@ -361,7 +395,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Modal links open only same-site pages. Text and Title are stored as `linkLabel` / `linkTooltip` (AEM drops collapsed `linkText` / `linkTitle` when the link is a bare address such as www.google.com); bare web addresses get https://. Buttons saved with `linkText` / `linkTitle` still render, but their dialog shows Text and Title empty. Button Type is stored as `linkTarget` (the sheet's `linkType` is Adobe's strong/em field) and Motion Speed / Animation Trigger as `classes_motionSpeed` / `classes_animationTrigger`. Buttons authored with Adobe's Button (model `button`) stay default content, styled by `decorateButtons()`. Universal Editor not yet verified. |
 | 21 | Example usage | Add Proxy Button in a Section or Columns Container, then set Link, Text, Button Type, View, Style, Icon, Alignment and Text Decoration. |
-| 22 | Last verified revision | 708a7d4 2026-12-31 |
+| 22 | Last verified revision | b63124c 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `modal` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()`; re-decorated by Universal Editor support |
@@ -449,7 +483,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote`, `panel-block` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -460,7 +494,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 9a4f3ac 2027-01-01 |
+| 22 | Last verified revision | 3c3629e 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `sectionWidth`, `textWidth`, `sectionStyle`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
@@ -493,7 +527,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Full width is the default. Right Space limits the content to 70% of the block width at 600px and larger. The text is not editable on the page: it is edited in the properties panel, so a click selects the block. Selected words are coloured by linking them to #black, #grey-600, #white or #grey-200. White and Grey 200 require dark backgrounds and sufficient contrast. The toolbar still needs verification in Universal Editor. Existing default-content texts keep Adobe's behaviour. |
 | 21 | Example usage | Select a section > Add > TCS Proxy > Proxy Text, type the text in the properties panel, then set Enable Text Animation or Maximum width to Right Space (30%). |
-| 22 | Last verified revision | 708a7d4 2026-12-31 |
+| 22 | Last verified revision | b63124c 2026-12-27 (+ uncommitted changes) |
 | 23 | Related components | `proxy-title`, `proxy-button` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | block: loaded with its section by `loadBlock()`; the animation starts when the block comes into view |

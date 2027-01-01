@@ -2,6 +2,131 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2026-12-31: Panel Block (verified on branch `feature/panel-block` from `tcs-eds` `658db23`, uncommitted)
+
+- **New block `panel-block`** (`blocks/tcs-content/panel-block/`, TCS Content, static): Panel
+  Items (`panel-item`: Title, Description = panel ID, Active Panel) shown as tabs
+  (horizontal / vertical) or an accordion (one open, `<details name>`). Allowed in the
+  section filter and `columns-container`, appended at the end of both lists and governance;
+  governance container `panel-block` → `panel-item`. Registered in `BLOCK_PATHS`.
+- **`panelVariant`** instead of the Excel name `panelType`: `xwalk/no-orphan-collapsible-fields`
+  treats a `…Type` suffix as a collapsed field of `panel`. The accordion value is `accordian`
+  (Excel spelling).
+- **Universal Editor updates:** `editor-support.js` decorates the new block while the old copy
+  is still on the page; panel ID de-duplication ignores elements of the same
+  `data-aue-resource`, so IDs stay the same after an edit (reproduced, fixed, retested).
+- Panel content (a Text field) is deferred: block items can't hold components.
+- **Fix (`3c3629e` follow-up): a just-added Panel Item was invisible in Universal Editor.** Its
+  Title is empty, the item was skipped and its row (with the instrumentation) removed, so it
+  was neither on the canvas nor in the content tree. In the editor (`isEditor()`) untitled
+  items now show as "Untitled Panel Item"; published pages still skip them.
+- **Panel Item dialog:** the "Tab" heading was removed (`bdb8c3e`); tab fields store nothing.
+- **Active tab indicator:** a 2px line in `--color-text-primary` (`--border-width-200`, padding
+  reduced by 1px so the height stays the same) besides the darker text. Before, the state was
+  shown by colour only (2.5:1 light, 1.59:1 dark between active and inactive), a WCAG 1.4.1
+  risk. Verified: 19.56:1 light, 16.45:1 dark, visible in forced colours, no layout shift.
+- **Vertical tabs on every screen size:** the tab list is left of the content on mobile and
+  tablet too (before: stacked above, full width, below 75rem). Column `fit-content(50%)`,
+  `fit-content(33%)` from 75rem, so the content keeps room at 320px with 200% text
+  (1.4.4 / 1.4.10). Orientation field note updated to match.
+
+## 2027-01-01: Panel Block quality pass (branch `feature/panel-block` from `f5508d3`)
+
+- **Accordion value `accordion`** (was `accordian`); the dialog label stays "Accordian" (Excel
+  text). `resolveConfig` still reads `accordian` as accordion (Map alias), so blocks saved
+  with the first value keep working. Class `.panel-block.accordion`.
+- **Hidden tab panels get `aria-hidden="true"`:** `hidden="until-found"` keeps the panel box,
+  which left empty tabpanels in the accessibility tree (checked with CDP
+  `Accessibility.getPartialAXTree`). Now only the selected panel is exposed; Find in page
+  (`beforematch`) still selects the tab.
+- **`bindTabEvents()`** split out of `buildTabs()` (all functions ≤ 45 lines).
+- **Lighthouse local-only losses explained and measured:** the local CLI serves drafts without
+  `<!DOCTYPE html>` and with Adobe's default (blocking) robots.txt. Through a relay that adds
+  the doctype, gzip and an allowing robots.txt (as production does), the test page scores
+  100/100/100/100 on mobile and desktop (two runs each).
+- **Description is panel content, not an ID** (user decision): the Panel Item's Description
+  is shown as `p.panel-block-description` inside the tab panel or the accordion body (Body 1
+  text from the page). Its ID validation and deep-link note were removed; new note: "The
+  text shown inside this item: …". IDs come from the Titles only; `normalizePanelId` was
+  removed. Deep-link rules are to be decided later. An item without a Description opens
+  without an empty gap (`.panel-block-body:empty`).
+- **Fix: tab Descriptions were filed under the Panel Block in the Universal Editor content
+  tree.** The item's instrumentation was on the tab button, but the Description is in the
+  tab panel, so the editor attached it to the nearest resource, the block (inline edits
+  would also have been saved to the block). Now, as in Adobe's
+  `aem-block-collection-xwalk` Tabs, the tab panel carries the item's instrumentation and
+  the tab button has none (Title edited in the properties panel). Selecting an item
+  (`aue:ui-select`) shows its tab or opens it, and an editor update keeps the item shown.
+  Published markup unchanged.
+- **`VARIANTS` / `ORIENTATIONS` are internal** to `panel-block-config.js` (nothing imported
+  them). Full re-check on 2027-01-01: lint 0, strict complexity 0, 102/102 tests, axe 0 at
+  1440/375/320 px, contrast ≥ 7.81:1 text / ≥ 5.42:1 lines, reflow, 200% text, text
+  spacing, targets ≥ 77×31 px, focus 0 hidden, slowest interaction 16 ms, Lighthouse
+  100/100/100/100 mobile and desktop (production-like relay, two runs).
+- **Tabs: Title and Description under each Panel Item in the content tree** (user request,
+  as for the accordion). The tab title is in the tab list and the Description in the
+  panel, so no one element holds both; the editor files each field under its nearest
+  `data-aue-resource`. In the editor only (`isEditor()`), the tab panel (the item) now
+  also holds the Title instrumentation on a visually hidden, `aria-hidden` span
+  (`editorTitleFrom`, global `.visually-hidden`). Canvas unchanged; published markup
+  unchanged (no copy). Lighthouse 100 in 7 of 8 runs (one mobile 99, FCP +0.2 s, machine
+  load; rerun 100).
+- **Accordion divider after the description** (user request, Figma "List Item - Accordian"
+  in `4453:80496`): the 1px `--color-border-strong` line moved from the summary to the
+  whole item (`.panel-block-item`), so an open item reads title, description, line.
+  Spacing from Figma: 12px title to line when closed and title to description
+  (`--space-300`, the summary padding), 24px description to line (`--space-600`, body
+  padding-end). An open item without a Description keeps 12px (empty body hidden).
+  Checked: axe 0 at 1440/375/320 px on load and after opening, no sideways scroll, lint,
+  102/102 tests, builds 209/209 and 86/86, Lighthouse 100/100/100/100 mobile and desktop
+  (two runs).
+- **Accordion description in the secondary grey** (user choice, Figma Content/Secondary
+  `#525252`): `.panel-block-body` uses the global role `--color-text-section-supporting`
+  (grey 700; grey 200 in dark sections), no block token. Contrast 7.81:1 light, 10.35:1
+  dark; axe 0; Lighthouse 100 on all four, mobile and desktop. Tab descriptions unchanged.
+  Not applied (kept from the design-system Accordion): the page's 40px item gap, 24px
+  semibold title and 16px description.
+- **Branch review: leftovers removed** (user request, panel-block code only, no visible
+  change): the `accordian` → `accordion` fallback (`ALIASES`, its test and notes; a block
+  saved with the development value needs Accordian picked again); the console warning for
+  an item without a Title (published pages skip it silently; Title is required); the
+  unused `span.panel-block-tab-label` in each tab (the button holds the text, new
+  `titleText()`) and the `instrumented` parameter of `labelFrom()`; the unused
+  `panel-block-editor-title` class; the `typeof HTMLElement` guard, the `?.` on
+  `matches` and the unused `catch` binding. Checked: 16/16 panel-block and 101/101 unit
+  tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at 1440/375/320
+  px, editor mode (Untitled Panel Item, Title and Description under each item), Lighthouse
+  100/100/100/100 mobile and desktop (two runs).
+- **No item-level links** (user decision: the shared Anchor ID links to the block; verified
+  that `anchor-*` on a Panel Block sets its id and the link scrolls it clear of the
+  header, via `block-options.css`). Removed `showFromHash()`, the `hashchange` listener,
+  `showItem()` (folded into `showSelected()`), the hash argument of `initialIndex()` and
+  its test, the accordion items' ids and the block's own `scroll-margin` rules. Tab
+  panels keep their Title-based ids for `aria-controls` / `aria-labelledby`. Note:
+  Chromium still reveals a `hidden=until-found` panel on a link to its id (native
+  fragment navigation fires `beforematch`, the same path as Find in page); kept, as
+  turning it off would drop Find in page for hidden tabs. Checked: 15/15 panel-block and
+  100/100 unit tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at
+  1440/375/320 px, editor selection still shows the tab / opens the item, Lighthouse
+  100/100/100/100 mobile and desktop (two runs).
+- **Fix: an empty tab panel was an invisible Tab-key stop** (found by a stricter focus
+  check: ring ≥ 2px, height > 0, not covered). A tab without a Description gave a
+  zero-height panel with `tabindex=0` (WCAG 2.4.7 / 2.4.11 risk). `setPanelVisible()`
+  now makes a shown panel focusable only when it has text (WAI-ARIA tabs guidance).
+  Checked: 50 / 47 focus stops at 1440 / 375 / 320 px, all visible (one 0.4px sub-pixel
+  edge at 320 px, ring drawn inside the tab), axe 0, 15/15 and 100/100 unit tests, lint
+  0, Lighthouse 100/100/100/100 mobile and desktop (two runs; an earlier mobile 99 was
+  the local live-reload script and warm-up, not the block).
+- **Fix: accordion icons vanished in forced colours** (Windows high contrast; found by a
+  new forced-colors check). The masked `::after` icon is drawn with `background-color`,
+  which forced colours reset to the page colour, hiding the only visual open/closed state.
+  `@media (forced-colors: active)` now sets it to the system colour `CanvasText` (kept in
+  that mode; `currentcolor` with `forced-color-adjust: none` was tried and rejected: it
+  resolves to the unforced near-black, invisible on the dark theme). Normal colours
+  unchanged. Checked: icon black on white / white on black in both high-contrast themes,
+  active tab line kept, axe 0 and all focus stops visible at 1440/768/375/320 px, lint
+  0, 15/15 and 100/100 unit tests, Lighthouse 100/100/100/100 mobile and desktop (two runs).
+
 ## 2027-01-01: Quote image edge no longer shows beside the card (verified on branch `feature/quote` at `0c82507`, not committed)
 
 - **`quote`**: on tablet the card's side edges line up with the image's; at display
@@ -139,7 +264,11 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   `readValue()`, so existing sections render as before. Fixed Width behaviour unchanged.
 - **Text width** (new, `textWidth`): With Right Space keeps default content in the left
   half of the row from 75rem (`proxy-section.css`); blocks keep their width.
-- **Anchor name:** rule `^#?[a-z0-9][a-z0-9-]*$`; `toAnchorId()` keeps a valid name as
+- **Anchor name:** rule `^#?[a-z0-9][a-z0-9-]*# Changelog
+
+Each entry: date, change, the repository revision the affected knowledge was verified against.
+
+; `toAnchorId()` keeps a valid name as
   typed without its `#`. The property stays `id` (the id is in the initial HTML).
 - **Image alt text:** label and description only; the property stays
   `backgroundImageDescription` (an `Alt` suffix would collapse into `backgroundImage`).

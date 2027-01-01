@@ -174,6 +174,22 @@
         "accessibility": "semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA)",
         "performance": "no network requests; moves the authored picture (no new rendition); no layout reads"
       }
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js": {
+      "summary": "Pure helpers of the Panel Block (no DOM, unit-tested with `node --test`): settings, panel IDs, initial item, tab keyboard moves.",
+      "defaults": {
+        "owner": "TCS (new block, 2026-12-31)",
+        "stage": "lazy: called by `panel-block.js` `decorate()` and its listeners",
+        "sideEffects": "none (pure)"
+      }
+    },
+    "blocks/tcs-content/panel-block/panel-block.js": {
+      "summary": "Panel Block: Panel Items as tabs or an accordion.",
+      "defaults": {
+        "owner": "TCS (new block, 2026-12-31)",
+        "accessibility": "WAI-ARIA tabs pattern or native exclusive `<details name>`",
+        "performance": "no network calls besides its own CSS/JS and two mask icons; content stays in the HTML"
+      }
     }
   },
   "functions": {
@@ -1071,6 +1087,74 @@
       "sideEffects": "replaces the key-value rows with the image and `div.quote-card > figure.quote-content`; layout, BG Color with its theme and motion classes on the block, `quote-has-marks` on the card; logs invalid option values",
       "limitations": "Second call is a no-op. Layout from the Figma \"Text-Image-Overlap\" variables; tablet 37.5rem, desktop 75rem (design system).",
       "exampleText": "loaded by loadBlock(); authors insert a Quote and fill the Content tab"
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js#resolveConfig": {
+      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; only the listed values match (array lookup, so names like `constructor` are not matched). The old development value `accordian` is no longer read (removed 2027-01-01)."
+    },
+    "blocks/tcs-content/panel-block/panel-block-config.js#nextTabIndex": {
+      "exampleText": "nextTabIndex(\"ArrowRight\", 3, 4, \"horizontal\") → 0"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#labelFrom": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves the title cell's and its paragraph's instrumentation to the new label (accordion summary, editor-only tab-panel Title); the tab button holds plain text from `titleText()`"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
+      "stage": "lazy: inside `decorate()`",
+      "limitations": "An item without a Title is skipped on published pages (no console message). IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
+      "stage": "lazy: decorate and tab selection",
+      "sideEffects": "hidden panel: `hidden` (`until-found` where supported), `aria-hidden=\"true\"`, no tabindex; shown panel: none of these; tabindex 0 only when it has content (an empty panel, no Description, is not a Tab-key stop)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#selectTab": {
+      "stage": "on click, arrow/Home/End keys, `beforematch` (Find in page) and Universal Editor selection",
+      "sideEffects": "updates `aria-selected`, tab tabindex and panel visibility; optionally focuses the tab"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#buildTabs": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves each row's instrumentation to its tab panel (which holds the Description and, in the editor, the hidden Title copy), not the tab button, so the Universal Editor content tree and edits match the item; listeners via `bindTabEvents()`"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#buildAccordion": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "moves each row's instrumentation to its `details`; a capture `toggle` listener on the block closes the other items"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#emptyHint": {
+      "stage": "lazy: inside `decorate()` when there are no items",
+      "sideEffects": "none; the hint is shown only in Universal Editor edit mode (CSS)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "adds the variant class (`tabs` / `accordion`) and, for tabs, the orientation class; replaces the rows; page-wide listeners once via `listenOnce()`; in the editor keeps the item shown before an update (`shownBefore`)",
+      "limitations": "Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint.",
+      "exampleText": "loaded by loadBlock(); authors insert a Panel Block and add Panel Items"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#bindTabEvents": {
+      "stage": "lazy: inside `buildTabs()`",
+      "sideEffects": "one delegated click and keydown listener on the tab list and a `beforematch` listener on the panels (Find in page selects the tab)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#descriptionFrom": {
+      "stage": "lazy: inside `buildTabs()` / `buildAccordion()`",
+      "sideEffects": "moves the Description cell's (and its paragraph's) instrumentation to the new `p.panel-block-description`; an empty Description gives no paragraph, except in Universal Editor"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#showSelected": {
+      "stage": "Universal Editor only: `aue:ui-select` (capture listener on `document`)",
+      "sideEffects": "shows the selected Panel Item: selects its tab (`selectTab`) or opens the accordion item, so a hidden item can be seen and edited"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#shownBefore": {
+      "stage": "Universal Editor only: inside `decorate()` during an editor update",
+      "sideEffects": "none; reads the old copy of the same block (same `data-aue-resource`) for the item shown there, so the new copy keeps showing it (verified 2027-01-01)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#listenOnce": {
+      "stage": "lazy: end of `decorate()`",
+      "sideEffects": "Universal Editor only, once per page: `aue:ui-select` (capture) → `showSelected`"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#editorTitleFrom": {
+      "stage": "Universal Editor only: inside `buildTabs()`",
+      "sideEffects": "moves the title cell's instrumentation to a `span.visually-hidden[aria-hidden=true]` inside the tab panel, so the content tree lists Title under the Panel Item; returns null on published pages (verified 2027-01-01)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#titleText": {
+      "stage": "lazy: inside `decorate()`",
+      "sideEffects": "none; the Title text, or \"Untitled Panel Item\" when empty (only reached in Universal Editor)"
     }
   }
 }

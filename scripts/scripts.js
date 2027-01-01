@@ -33,6 +33,7 @@ const BLOCK_PATHS = {
   'history-timeline': 'tcs-content/history-timeline',
   'proxy-button': 'tcs-proxy/proxy-button',
   'proxy-text': 'tcs-proxy/proxy-text',
+  'panel-block': 'tcs-content/panel-block',
 };
 
 /**

@@ -144,7 +144,8 @@
         "video",
         "history-timeline",
         "proxy-button",
-        "quote"
+        "quote",
+        "panel-block"
       ]
     }
   ]

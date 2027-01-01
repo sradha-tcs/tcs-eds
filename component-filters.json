@@ -21,7 +21,8 @@
       "video",
       "history-timeline",
       "proxy-button",
-      "quote"
+      "quote",
+      "panel-block"
     ]
   },
   {
@@ -96,13 +97,20 @@
       "video",
       "history-timeline",
       "proxy-button",
-      "quote"
+      "quote",
+      "panel-block"
     ]
   },
   {
     "id": "history-timeline",
     "components": [
       "history-timeline-item"
+    ]
+  },
+  {
+    "id": "panel-block",
+    "components": [
+      "panel-item"
     ]
   }
 ]
