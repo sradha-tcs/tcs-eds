@@ -71,6 +71,15 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   (`editorTitleFrom`, global `.visually-hidden`). Canvas unchanged; published markup
   unchanged (no copy). Lighthouse 100 in 7 of 8 runs (one mobile 99, FCP +0.2 s, machine
   load; rerun 100).
+- **Accordion divider after the description** (user request, Figma "List Item - Accordian"
+  in `4453:80496`): the 1px `--color-border-strong` line moved from the summary to the
+  whole item (`.panel-block-item`), so an open item reads title, description, line.
+  Spacing from Figma: 12px title to line when closed and title to description
+  (`--space-300`, the summary padding), 24px description to line (`--space-600`, body
+  padding-end). An open item without a Description keeps 12px (empty body hidden).
+  Checked: axe 0 at 1440/375/320 px on load and after opening, no sideways scroll, lint,
+  102/102 tests, builds 209/209 and 86/86, Lighthouse 100/100/100/100 mobile and desktop
+  (two runs).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

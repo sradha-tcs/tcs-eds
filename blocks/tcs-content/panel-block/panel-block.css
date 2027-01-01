@@ -99,7 +99,10 @@
   gap: var(--space-600);
 }
 
+/* the divider closes the whole item, so an open item shows its description between
+   the title and the line (Figma: "List Item - Accordian", 4453:80496) */
 .panel-block .panel-block-item {
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
   scroll-margin-block-start: var(--sticky-header-offset);
 }
 
@@ -109,7 +112,6 @@
   justify-content: space-between;
   gap: var(--space-400);
   padding-block: var(--space-300);
-  border-block-end: var(--border-width-100) solid var(--color-border-strong);
   color: var(--color-text-primary);
   font-size: var(--font-size-heading-5);
   font-weight: var(--font-weight-medium);
@@ -141,8 +143,9 @@
   mask-image: url('../../../icons/minus-circle.svg');
 }
 
+/* 12px above the description (the title's own padding), 24px below it to the line */
 .panel-block .panel-block-body {
-  padding-block-start: var(--space-400);
+  padding-block-end: var(--space-600);
 }
 
 /* an item without a Description opens without an empty gap */
