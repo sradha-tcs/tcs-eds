@@ -411,10 +411,9 @@ main > .section.full-width .conversation-canvas {
 
 .conversation-canvas .icon-mic { --conversation-canvas-icon: url('../../../icons/mic.svg'); }
 
-/* Round blue buttons (Figma "Circle Menu"): the menu button and Back (section 6) */
-.conversation-canvas .conversation-canvas-menu-toggle,
-.conversation-canvas .conversation-canvas-nav-back {
-  display: inline-flex;
+/* The round blue menu button (Figma "Circle Menu"). It shows from 1200px (section 10). */
+.conversation-canvas .conversation-canvas-menu-toggle {
+  display: none;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -428,25 +427,14 @@ main > .section.full-width .conversation-canvas {
   cursor: pointer;
 }
 
-/* The menu button shows from 1200px (section 10) */
-.conversation-canvas .conversation-canvas-menu-toggle {
-  display: none;
-}
-
-/* The menu button keeps its blue on hover and click (no hover effect); Back darkens */
-.conversation-canvas .conversation-canvas-nav-back:hover {
-  background-color: var(--color-action-hover);
-}
-
-/* The blue circle needs a ring that isn't blue to show its focus */
-.conversation-canvas .conversation-canvas-menu-toggle:focus-visible,
-.conversation-canvas .conversation-canvas-nav-back:focus-visible {
+/* The menu button keeps its blue on hover and click (no hover effect). The blue circle
+   needs a ring that isn't blue to show its focus. */
+.conversation-canvas .conversation-canvas-menu-toggle:focus-visible {
   outline-color: var(--color-text-primary);
   outline-offset: var(--border-width-200);
 }
 
-.conversation-canvas .conversation-canvas-menu-toggle .conversation-canvas-icon,
-.conversation-canvas .conversation-canvas-nav-back .conversation-canvas-icon {
+.conversation-canvas .conversation-canvas-menu-toggle .conversation-canvas-icon {
   inline-size: 1rem; /* 16px, Figma */
   block-size: 1rem;
 }
@@ -728,6 +716,120 @@ main > .section.full-width .conversation-canvas {
   text-align: center;
 }
 
+/* A page with sub-pages (below the main row): one pill holding the page link and the chevron
+   button (canvas-menu.js groupItem). The two fill the pill, so all of it can be clicked:
+   the text opens the page, the chevron its panel. The open state: section 7. */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group {
+  gap: 0;
+  padding: 0;
+}
+
+.conversation-canvas .conversation-canvas-nav-group-link,
+.conversation-canvas .conversation-canvas-nav-chevron {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  color: inherit;
+}
+
+.conversation-canvas .conversation-canvas-nav-group-link {
+  padding-inline: var(--space-800) var(--space-200); /* 32px before the text, 8px to the chevron */
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+  text-decoration: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-chevron {
+  padding: 0 var(--space-800) 0 0;
+  border: 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.conversation-canvas .conversation-canvas-nav-chevron .conversation-canvas-icon {
+  transition: rotate var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* The panel of a page with sub-pages: above the row of pills, centred on it, as wide as two
+   columns (51.1875rem) or one (25.5938rem); frosted glass like the pills (block
+   specification). While it is open, the search bar below it gives way (section 5). */
+.conversation-canvas .conversation-canvas-nav-panel {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1000));
+  inset-inline-start: 50%;
+  inline-size: min(25.5938rem, 100vw - 2 * var(--padding-lr));
+  padding: var(--space-500);
+  border: var(--border-width-200) solid var(--color-border-default);
+  border-radius: var(--conversation-canvas-radius);
+  background-color: color-mix(in srgb, var(--color-surface-panel) 85%, transparent);
+  backdrop-filter: blur(var(--conversation-canvas-backdrop-blur));
+  text-align: start;
+  translate: -50% 0;
+}
+
+.conversation-canvas .conversation-canvas-nav-panel:has(.conversation-canvas-nav-panel-columns) {
+  inline-size: min(51.1875rem, 100vw - 2 * var(--padding-lr));
+}
+
+.conversation-canvas .conversation-canvas-nav-panel ul {
+  display: grid;
+  gap: var(--space-400) var(--space-1000);
+  max-block-size: 60vh; /* a long list scrolls */
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+/* An invisible bridge over the gap down to the pills: the mouse stays "on" the pill's item
+   while it moves up to the panel, so the panel doesn't close (WCAG 1.4.13) */
+.conversation-canvas .conversation-canvas-nav-panel::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: var(--space-1000);
+  content: '';
+}
+
+/* Two columns, filled column by column (--conversation-canvas-panel-rows: canvas-menu.js) */
+.conversation-canvas .conversation-canvas-nav-panel .conversation-canvas-nav-panel-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--conversation-canvas-panel-rows), auto);
+  grid-auto-flow: column;
+}
+
+/* Each link: the title, then an arrow; a thin line below */
+.conversation-canvas .conversation-canvas-nav-panel li {
+  padding-block-end: var(--space-300);
+  border-block-end: var(--border-width-100) solid color-mix(in srgb, var(--color-black) 20%, transparent);
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-3);
+  line-height: var(--line-height-body-3);
+  text-decoration: none;
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link .conversation-canvas-icon {
+  inline-size: var(--icon-size-s); /* 24px */
+  block-size: var(--icon-size-s);
+}
+
+.conversation-canvas .conversation-canvas-nav-panel-link:is(:hover, [aria-current]) {
+  color: var(--color-action-primary);
+}
+
+/* While a panel is open it lies over the search bar, so the bar gives way to it */
+.conversation-canvas .conversation-canvas-row:has(.conversation-canvas-nav-panel:not([hidden])) .conversation-canvas-bar {
+  visibility: hidden;
+}
+
 /* 7. Quick actions and suggestions (Figma "Prompt pills") ------------------ */
 .conversation-canvas .conversation-canvas-actions,
 .conversation-canvas .conversation-canvas-filters {
@@ -771,16 +873,30 @@ main > .section.full-width .conversation-canvas {
   color: var(--color-black);
 }
 
-/* Home: a round pill with the house icon only, as high as a text pill (47 x 47px) */
-.conversation-canvas .conversation-canvas-nav-home {
+/* Home and Back: round pills with an icon only, as high as a text pill (47 x 47px) */
+.conversation-canvas .conversation-canvas-nav-round {
   min-inline-size: 2.9375rem;
   padding: 0;
 }
 
 /* The current page (and the section that holds it): a dark, thicker outline */
-.conversation-canvas .conversation-canvas-nav .conversation-canvas-pill[aria-current] {
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-pill[aria-current],
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group:has(> [aria-current]) {
   border-color: var(--color-text-primary);
   box-shadow: inset 0 0 0 var(--border-width-100) var(--color-text-primary);
+}
+
+/* The pill whose panel is open (section 6): blue with white text, the chevron pointing up.
+   After the Grey hover and the current page, so it wins over both. */
+.conversation-canvas .conversation-canvas-nav .conversation-canvas-nav-group.conversation-canvas-nav-open {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+  box-shadow: none;
+  color: var(--color-action-on-primary);
+}
+
+.conversation-canvas .conversation-canvas-nav-open .conversation-canvas-nav-chevron .conversation-canvas-icon {
+  rotate: 180deg;
 }
 
 .conversation-canvas .conversation-canvas-link {
@@ -828,7 +944,7 @@ main > .section.full-width .conversation-canvas {
    place under the bar, so the bar moves up to make room */
 .conversation-canvas.conversation-canvas-floating .conversation-canvas-menu-open .conversation-canvas-nav,
 .conversation-canvas.primary .conversation-canvas-menu-open .conversation-canvas-nav {
-  position: static;
+  position: relative; /* the panels are placed from it (section 6) */
   margin-block-start: var(--space-1000);
 }
 

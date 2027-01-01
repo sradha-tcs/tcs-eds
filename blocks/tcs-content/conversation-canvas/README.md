@@ -57,7 +57,7 @@ A key-value block: one row per field (`field name | value`), then one row per
 | Title Type | `titleSize` | select | Default (empty), Bigger Title `bigger`, Medium Title `medium`. Only the size changes. |
 | Text | `text` | rich text | |
 | Menu → Menu root path | `menuRootPath` | page | Empty: see "Site menu" |
-| Menu → Menu depth | `menuDepth` | number | 1 (default) to 3 |
+| Menu → Menu depth | `menuDepth` | number | 1 (default) or more: how many page levels the menu lists |
 | Navigation style | `classes_navstyle` | select | Pills (empty), Text links `text-links`. Primary only. |
 | Search bar → water mark | `searchPlaceholder` | text | The first prompt in the field. It also names the field for screen readers. |
 | Search bar → prompts | `searchPrompts` | text, several values | More prompts that slide in after the water mark. Empty: the 5 standard prompts (below). |
@@ -125,10 +125,24 @@ Default and Secondary:
       </div>
       <nav class="conversation-canvas-nav" aria-label="Site menu">  <!-- under the bar -->
         <ul class="conversation-canvas-nav-list">
-          <li><a class="conversation-canvas-pill conversation-canvas-nav-home" aria-label="Home">…</a></li>
+          <!-- main row: a round Home pill; a page's row: a round Back button -->
+          <li><a class="conversation-canvas-pill conversation-canvas-nav-round" aria-label="Home">…</a></li>
           <li><a class="conversation-canvas-pill conversation-canvas-nav-link">Careers</a></li>
-          <li><button class="conversation-canvas-pill conversation-canvas-nav-link" data-path>What we do
-              <span class="visually-hidden"> (sub-pages)</span>…</button></li>
+          <li>                                         <!-- a page with sub-pages (from level 2) -->
+            <div class="conversation-canvas-pill conversation-canvas-nav-group">
+              <a class="conversation-canvas-nav-group-link">Industries</a>
+              <button class="conversation-canvas-nav-chevron" aria-label="Industries: sub-pages"
+                      aria-expanded aria-controls>…</button>
+            </div>
+            <div class="conversation-canvas-nav-panel" id hidden>
+              <ul aria-label="Industries: sub-pages" [class="conversation-canvas-nav-panel-columns"]>
+                <li><a class="conversation-canvas-nav-panel-link">Banking …</a></li>
+              </ul>
+            </div>
+          </li>
+          <!-- last level: suggestion pills instead of pages -->
+          <li><button class="conversation-canvas-pill conversation-canvas-nav-suggestion"
+                      data-suggestion>"Case Studies"</button></li>
         </ul>
       </nav>
     </div>
@@ -218,20 +232,47 @@ button is grey (Figma "Inactive") while the field is empty.
   dark part of the page, BG Style Dark) are see-through.
 - **Pages:** they come from `/query-index.json`, loaded the first time the menu opens (Primary
   loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
-- **Order** (a TCS requirement, `MENU_ORDER` in `canvas-config.js`): the main row is always
-  What we do, Who we are, Insights, Careers, News & Events, Investors, whatever the order of
-  the index. A page is found by the last part of its path or by its title written the same
-  way (`events`, `news-events` or "News & Events" all take the 5th place). Pages that aren't
-  listed follow, in the index order; sub-pages keep the index order.
+- **Order** (a TCS requirement, `MENU_ORDER` in `canvas-config.js`), whatever the order of
+  the index:
+  - level 1: What we do, Who we are, Insights, Careers, News & Events, Investors;
+  - level 2: Industries, Services, Customers, Partnerships, Research & Innovation, Products;
+  - deeper levels, and pages not in these lists (after the listed ones): alphabetical.
+
+  A page is found by the last part of its path or by its title written the same way
+  (`events`, `news-events` or "News & Events" all take the 5th place on level 1).
 - **Names:** the page's title in the index, else the last part of its path written out
   (`who-we-are` → "Who we are"). The index has no titles today, so `/events` shows "Events".
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
   page and steps down while a level has only one page (`/us` → `/us/en` → `/us/en/home`).
-- **Sections** (Menu depth 2 or 3): a page with sub-pages is a button with a chevron. It
-  shows that page's own row instead (Figma state "Back"): a blue round Back button, a link to
-  the page itself, then its sub-pages. The focus moves to Back; Back (or Escape) returns to
-  the row before and puts the focus on the section's button. Closing the menu goes back to
-  the main row.
+- **Levels:** Menu depth sets how many page levels the menu lists (1, 2, 3 or more). Level 1
+  is the main row. The row shown depends on the page the visitor is on (`openingView` in
+  `canvas-config.js`):
+
+  | Current page | Row shown |
+  |---|---|
+  | Home, or a level 1 page without sub-pages | the main row (Home + level 1 pages) |
+  | A level 1 page with sub-pages (What we do) | Back + its sub-pages (Industries, Services, …) |
+  | A deeper page with sub-pages (Industries) | Back + the pages of its own level (Industries, Services, …) |
+  | A page without sub-pages below level 1 (Cloud) | Back + the suggestion pills |
+
+- **Chevrons:** the main row has none. From level 2, a page with sub-pages is a pill with a
+  chevron: the name opens the page, the chevron opens a panel of its sub-pages.
+- **Panel** (Figma menu panel): it opens above the pills when the pointer is on the pill or
+  the panel, or with a click (or Enter) on the chevron. The pill turns blue, the chevron
+  points up and the search bar is hidden behind the panel. Each sub-page is a link with an
+  arrow and a line under it, in alphabetical order; from 7 sub-pages they are in 2 columns,
+  read down the first column first. The panel closes 0.4s after the pointer leaves both, at
+  once when the focus leaves it, with Escape (the focus goes back to the chevron), or with a
+  second click on the chevron. An invisible strip joins the pill and the panel, so the
+  pointer can cross the gap (1.4.13 Content on Hover or Focus).
+- **Back:** a white round pill with a left arrow. It goes up one level at a time: from the
+  suggestions to the row they came from, from a page's row to the row above, then to the main
+  row. Its name says where it goes ("Back to What we do", "Back to the main menu").
+- **Suggestions** (the last level): 3 pills, "Key Capabilities", "Case Studies" and
+  "Pricing & Contact" (`MENU_SUGGESTIONS`, fixed texts from the block specification). A click
+  puts the text in the search field (all search bars show it), closes the menu and puts the
+  focus in the field, so the visitor can send it or change it.
+- **Closing the menu** goes back to the row of the current page.
 - **Current page:** `aria-current="page"`. A section holding the current page gets
   `aria-current="true"`. Both show a dark, thicker outline.
 - **Icons:** drawn from the Figma icon set (16px frames, 1.5px strokes): menu, close, arrow
@@ -356,9 +397,9 @@ stays docked in the page until its slot leaves the top of the window.
   - icon buttons have names;
   - the voice button uses `aria-pressed`;
   - the menu button uses `aria-expanded` and `aria-controls`;
-  - Home and Back are named ("Home", "Back to the main menu" or "Back to …"), and a section
-    button says "(sub-pages)" to screen readers;
-  - a section's row is a list named "… : sub-pages";
+  - Home and Back are named ("Home", "Back to the main menu" or "Back to …");
+  - a chevron is named "… : sub-pages" and uses `aria-expanded` and `aria-controls`; its panel
+    is a list with the same name;
   - icons are `aria-hidden`.
 - **Messages:** they are in a `role="status"` region, shown under the bar.
 - **Focus (2.4.7 Focus Visible):** the global focus ring stays, and blue buttons get a dark ring.
@@ -369,8 +410,9 @@ stays docked in the page until its slot leaves the top of the window.
   Tab or Shift+Tab into the field shows the ring again. A bar the focus is handed to while
   scrolling follows the same rule.
 - **Keyboard:** the order is the reading order: menu button, search field, voice, submit,
-  then the pills under the bar. Escape goes back from a section's row, then closes the menu
-  and puts the focus back on its button. Tabbing out of the bar closes the
+  then the pills under the bar. Enter or Space on a chevron opens its panel and Tab goes into
+  it. Escape closes an open panel first (the focus goes back to the chevron), then closes the
+  menu and puts the focus back on its button. Back moves the focus to the new row's first pill. Tabbing out of the bar closes the
   menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
 - **Contrast:** the bar is white (its dark variants 80% opaque), and the page behind an open
   menu is lightened (or darkened on dark), so text keeps its contrast.
@@ -412,6 +454,9 @@ On the local preview, add a Conversation Canvas to a page. For the floating jour
 second Canvas lower on the page and one in the footer. Check at 1440px:
 - the spacing against Figma: 120px top, 80px title to bar, 72px bar, 40px bar to pills;
 - the menu (open, Escape, outside click, a click on the blurred page, tabbing out);
+- the menu levels (Menu depth 3): Home, What we do, Industries and a page without sub-pages
+  each open the right row; hover a pill with a chevron to open its panel; Back steps up one
+  level; a suggestion fills the search field;
 - the page behind the open menu is blurred, the header included;
 - hover glow on the bar and the pills;
 - the prompts: they slide up every 3 seconds, pause under the pointer, stop after a click in

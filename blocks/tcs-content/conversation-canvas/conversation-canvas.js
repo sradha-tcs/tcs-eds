@@ -22,7 +22,7 @@ import {
   LABELS, MAX_ACTIONS, STYLES, actionStyle, pageLink, parseMenuDepth, promptList, toSitePath,
 } from './canvas-config.js';
 import buildSearchForm, { createIcon } from './canvas-search.js';
-import { createMenu, fillMenu, showMainMenu } from './canvas-menu.js';
+import { createMenu, fillMenu, resetMenu } from './canvas-menu.js';
 import registerCanvas from './canvas-controller.js';
 
 /** The field rows the block reads, by normalized field name (see normalizeKey). */
@@ -204,13 +204,22 @@ function buildMenu(row, fields, id, loadNow) {
     toggle.setAttribute('aria-expanded', String(open));
     row.classList.toggle('conversation-canvas-menu-open', open);
     if (!open) {
-      showMainMenu(nav);
+      resetMenu(nav);
       return;
     }
     // scroll just enough to show the pills when the bar is low in the window
     load().then(() => nav.scrollIntoView({ block: 'nearest' }));
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  // a suggestion pill (on a last-level page) puts its text in this row's search field
+  nav.addEventListener('conversation-canvas:suggestion', (event) => {
+    const input = row.querySelector('.conversation-canvas-input');
+    setOpen(false);
+    input.value = event.detail.text;
+    // tells the other search bars (canvas-controller.js), as typing would
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus();
+  });
   // on the document, so Escape works even when the focus is not in the row (e.g. Safari)
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;

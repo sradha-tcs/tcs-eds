@@ -3151,10 +3151,10 @@
             "name": "menuDepth",
             "label": "Menu depth",
             "value": 1,
-            "description": "How many levels of sub-pages the menu lists (1 to 3).",
+            "description": "How many page levels the menu lists, from 1 (the main pages only) upwards.",
             "validation": {
               "numberMin": 1,
-              "numberMax": 3
+              "numberMax": 10
             }
           }
         ]

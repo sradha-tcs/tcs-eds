@@ -10,8 +10,11 @@ export const STYLES = Object.freeze({ PRIMARY: 'primary', SECONDARY: 'secondary'
 /** The most quick actions shown below the search bar. */
 export const MAX_ACTIONS = 5;
 
-/** Menu depth: the field's default and the allowed range. */
-export const MENU_DEPTH = Object.freeze({ DEFAULT: 1, MIN: 1, MAX: 3 });
+/**
+ * Menu depth: the field's default and the allowed range. The menu works for any depth; the
+ * maximum only catches typing mistakes (e.g. 100).
+ */
+export const MENU_DEPTH = Object.freeze({ DEFAULT: 1, MIN: 1, MAX: 10 });
 
 /** Values of the Conversation Canvas Button fields. */
 export const BUTTON_VIEWS = ['button', 'icon', 'link'];
@@ -34,11 +37,16 @@ export const LABELS = Object.freeze({
   quickActions: 'Quick actions',
   editorHint: 'Add a link to this button',
   home: 'Home',
-  subPagesHint: ' (sub-pages)', // read after a section's name: "What we do (sub-pages)"
-  subPages: (title) => `${title}: sub-pages`,
+  subPages: (title) => `${title}: sub-pages`, // the chevron button and its panel
   backToMain: 'Back to the main menu',
   backTo: (title) => `Back to ${title}`,
 });
+
+/**
+ * The suggestions the menu shows on a last-level page (a page without sub-pages below the
+ * main row). A click puts the suggestion in the search field (Canvas specification).
+ */
+export const MENU_SUGGESTIONS = Object.freeze(['Key Capabilities', 'Case Studies', 'Pricing & Contact']);
 
 /**
  * The prompts that slide in the empty search field when the author hasn't set "Search bar
@@ -74,7 +82,8 @@ export function promptList(waterMark, authored) {
 const AUTHOR_SITE_FOLDER = /^\/content\/(?!dam\/)[^/]+(?=\/|$)/;
 
 /**
- * The Menu depth field as a whole number from 1 to 3 (1 when empty or not a number).
+ * The Menu depth field as a whole number from 1 to MENU_DEPTH.MAX (1 when empty or not a
+ * number).
  * @param {string|number} value
  * @returns {number}
  */
@@ -158,19 +167,30 @@ export function menuTitle({ path, title }) {
 }
 
 /**
- * The order of the main menu pills (a TCS requirement). Each entry is one place in the menu
- * and lists the names a page can have there: the last part of its path, or its title written
- * the same way ("News & Events" → "news-and-events"). Pages that aren't listed come after
- * these, in the order of the page index. Sub-pages keep the order of the page index.
+ * The order of the menu pills (a TCS requirement), for the main row (level 1) and the row
+ * below it (level 2). Each entry is one place in the row and lists the names a page can have
+ * there: the last part of its path, or its title written the same way ("News & Events" →
+ * "news-and-events"). Pages that aren't listed come after these, in alphabetical order, and
+ * so do the pages of deeper levels (e.g. the industries in a panel).
  */
-export const MENU_ORDER = Object.freeze([
-  ['what-we-do'],
-  ['who-we-are'],
-  ['insights'],
-  ['careers'],
-  ['news-and-events', 'news-events', 'events'],
-  ['investors'],
-]);
+export const MENU_ORDER = Object.freeze({
+  1: [
+    ['what-we-do'],
+    ['who-we-are'],
+    ['insights'],
+    ['careers'],
+    ['news-and-events', 'news-events', 'events'],
+    ['investors'],
+  ],
+  2: [
+    ['industries'],
+    ['services'],
+    ['customers'],
+    ['partnerships'],
+    ['research-and-innovation', 'research-innovation'],
+    ['products', 'products-and-platforms'],
+  ],
+});
 
 /**
  * A text written as a page name: lower case, "&" as "and", other signs as dashes
@@ -185,23 +205,41 @@ function asPageName(text) {
 }
 
 /**
- * The place of a page in MENU_ORDER, or MENU_ORDER.length when it isn't listed.
+ * The place of a page in the MENU_ORDER list of its level, or Infinity when it isn't listed.
  * @param {{ path: string, title: string }} page
+ * @param {number} level 1 for the main row, 2 for the row below it, …
  * @returns {number}
  */
-export function menuPlace({ path, title }) {
+export function menuPlace({ path, title }, level) {
+  const order = MENU_ORDER[level] || [];
   const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];
-  const place = MENU_ORDER.findIndex((entry) => names.some((name) => entry.includes(name)));
-  return place === -1 ? MENU_ORDER.length : place;
+  const place = order.findIndex((entry) => names.some((name) => entry.includes(name)));
+  return place === -1 ? Infinity : place;
+}
+
+/**
+ * The pages of one level in menu order: the listed ones first (MENU_ORDER), then the others
+ * alphabetically by title.
+ * @param {Array<{ path: string, title: string }>} pages
+ * @param {number} level
+ * @returns {Array} A new, sorted array
+ */
+function inMenuOrder(pages, level) {
+  return [...pages].sort((a, b) => {
+    const placeA = menuPlace(a, level);
+    const placeB = menuPlace(b, level);
+    if (placeA !== placeB) return placeA < placeB ? -1 : 1;
+    return a.title.localeCompare(b.title);
+  });
 }
 
 /**
  * The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth`
- * levels. The main menu pages are in the MENU_ORDER order. Pages the index marks as
- * `noindex` and the header/footer fragment pages are left out.
+ * levels, each level in menu order (inMenuOrder). Pages the index marks as `noindex` and the
+ * header/footer fragment pages are left out.
  * @param {Array<{ path: string, title?: string, robots?: string }>} rows Query index rows
  * @param {string} root Published path of the root page
- * @param {number} depth Levels to list (1 to 3)
+ * @param {number} depth Levels to list (1 to MENU_DEPTH.MAX)
  * @returns {Array<{ path: string, title: string, children: Array }>}
  */
 export function buildMenuTree(rows, root, depth) {
@@ -211,13 +249,78 @@ export function buildMenuTree(rows, root, depth) {
   const paths = pages.map((page) => page.path);
   const byPath = new Map(pages.map((page) => [page.path, page]));
 
-  const branch = (parent, level) => childrenOf(paths, parent).map((path) => ({
+  const branch = (parent, level) => inMenuOrder(childrenOf(paths, parent).map((path) => ({
     path,
     title: menuTitle(byPath.get(path)),
     children: level < depth ? branch(path, level + 1) : [],
-  }));
-  // a stable sort: pages with the same place keep the order of the page index
-  return branch(root, 1).sort((a, b) => menuPlace(a) - menuPlace(b));
+  })), level);
+  return branch(root, 1);
+}
+
+/*
+ * Which row of pills the menu shows. A view is { owner, suggestions }:
+ * - owner: the trail (see menuTrail) to the page whose sub-pages the row lists;
+ *   [] is the main row (the root's sub-pages);
+ * - suggestions: true on a last-level page: the row shows MENU_SUGGESTIONS instead.
+ */
+
+/**
+ * The trail to a page: the menu pages from the main row down to the page itself, or down to
+ * the deepest menu page that holds it (for a page below the Menu depth).
+ * @param {Array<{ path: string, children: Array }>} pages The menu tree
+ * @param {string} path A published page path
+ * @returns {Array} [] when the page isn't in the menu (e.g. the home page)
+ */
+export function menuTrail(pages, path) {
+  const trail = [];
+  let row = pages;
+  while (row.length) {
+    const page = row.find((candidate) => path === candidate.path
+      || path.startsWith(`${candidate.path}/`));
+    if (!page) break;
+    trail.push(page);
+    row = page.children;
+  }
+  return trail;
+}
+
+/**
+ * The row that shows a page with sub-pages, as its owner trail. A main-row page gets the row
+ * of its own sub-pages. A deeper page is shown among the pages of its own level (the row of
+ * its parent), where its chevron opens its sub-pages.
+ * @param {Array} trail The trail to the page
+ * @returns {Array}
+ */
+function rowFor(trail) {
+  return trail.length <= 1 ? trail : trail.slice(0, -1);
+}
+
+/**
+ * What the menu shows when it opens on a page:
+ * - the home page, or a page outside the menu: the main row;
+ * - a main-row page: the row of its sub-pages (the main row when it has none);
+ * - a deeper page with sub-pages: the row of its own level;
+ * - a deeper page without sub-pages (the last level): the suggestions.
+ * @param {Array} pages The menu tree
+ * @param {string} currentPath The published path of the current page
+ * @returns {{ owner: Array, suggestions: boolean }}
+ */
+export function openingView(pages, currentPath) {
+  const trail = menuTrail(pages, currentPath);
+  const page = trail.at(-1);
+  if (!page) return { owner: [], suggestions: false };
+  if (page.children.length) return { owner: rowFor(trail), suggestions: false };
+  if (trail.length === 1) return { owner: [], suggestions: false };
+  return { owner: trail, suggestions: true };
+}
+
+/**
+ * The view Back goes to: one level up, the row that shows the owner's parent.
+ * @param {{ owner: Array }} view Not the main row (it has no Back)
+ * @returns {{ owner: Array, suggestions: boolean }}
+ */
+export function previousView({ owner }) {
+  return { owner: rowFor(owner.slice(0, -1)), suggestions: false };
 }
 
 /**

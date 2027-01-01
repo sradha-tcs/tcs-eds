@@ -187,10 +187,10 @@
       }
     },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js": {
-      "summary": "The Canvas site menu: one row of pills under the bar, built from the query index; a section pill shows that page's own row with a Back button (Figma \"Navigation\", 11:90).",
+      "summary": "The Canvas site menu: one row of pills under the bar, built from the query index. The row depends on the current page (main row, a page's sub-pages, or suggestion pills at the last level); from level 2 a chevron opens a panel of sub-pages on hover or click; Back goes up one level (Figma \"Navigation\", 11:90).",
       "defaults": {
         "owner": "TCS (new block, built from Figma TCS Design System V2, node 8052:22849)",
-        "accessibility": "named `nav`, named Home and Back buttons, \"(sub-pages)\" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back",
+        "accessibility": "named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row",
         "performance": "the query index is fetched once, when the menu first opens (Primary: when decorated)",
         "tests": "none (DOM; the tree rules are tested in canvas-config; checked on the local preview)"
       }
@@ -1079,9 +1079,9 @@
       "sideEffects": "none (pure)"
     },
     "blocks/tcs-content/conversation-canvas/canvas-config.js#menuPlace": {
-      "stage": "menu building (`buildMenuTree`, main row only)",
+      "stage": "menu building (`inMenuOrder`, levels 1 and 2)",
       "sideEffects": "none (pure)",
-      "example": "menuPlace({ path: '/us/en/home/events', title: 'Events' }) // 4"
+      "example": "menuPlace({ path: '/us/en/home/events', title: 'Events' }, 1) // 4"
     },
     "blocks/tcs-content/conversation-canvas/canvas-config.js#buildMenuTree": {
       "stage": "first menu open (`fillMenu`)",
@@ -1160,7 +1160,7 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-menu.js#createMenu": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
-      "sideEffects": "one click listener (section pills, Back) and an Escape listener on the `nav`"
+      "sideEffects": "click listener (chevrons, Back, suggestions) and an Escape listener on the `nav`; a suggestion dispatches `conversation-canvas:suggestion`"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#isShown": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
@@ -1313,39 +1313,6 @@
     "blocks/tcs-content/conversation-canvas/canvas-menu.js#menuLink": {
       "stage": "first menu open",
       "sideEffects": "none (returns a new link)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#homeLink": {
-      "stage": "first menu open",
-      "sideEffects": "none (returns a new link)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#backButton": {
-      "stage": "going into a section",
-      "sideEffects": "none (returns a new button)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#pageItem": {
-      "stage": "first menu open",
-      "sideEffects": "none (returns a new link or button)"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showLevel": {
-      "stage": "first menu open; going into a section and back",
-      "sideEffects": "replaces the content of the `nav`",
-      "returns": "nothing"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#goInto": {
-      "stage": "click on a section pill",
-      "sideEffects": "adds the page to the trail; redraws the row; moves the focus to Back",
-      "returns": "nothing"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#goBack": {
-      "stage": "click on Back, or Escape in a section row",
-      "sideEffects": "removes the last page from the trail; redraws the row; moves the focus to the section pill",
-      "returns": "nothing"
-    },
-    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showMainMenu": {
-      "stage": "menu close",
-      "sideEffects": "clears the trail and redraws the main row (only when a section row is shown)",
-      "returns": "nothing",
-      "example": "showMainMenu(nav)"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#barHeight": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
@@ -1518,6 +1485,80 @@
       "stage": "`decorate()` (search form)",
       "sideEffects": "adds the aria-hidden prompt to the field, sets the input placeholder, focusin and pointer listeners on the form",
       "example": "addPrompts(field, input, ['Ask us a question', 'Ask us about our services'])"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#homePill": {
+      "stage": "showing the main row",
+      "sideEffects": "none (returns a new link)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#backPill": {
+      "stage": "showing a page's row or the suggestions",
+      "sideEffects": "none (returns a new button named after the row it goes back to)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#subPagesPanel": {
+      "stage": "showing a row with pages that have sub-pages",
+      "sideEffects": "none (returns a new hidden panel; 2 columns from 7 sub-pages)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#groupItem": {
+      "stage": "showing a row with pages that have sub-pages",
+      "sideEffects": "none (returns a list item with the page link, the chevron button and its panel)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#suggestionPill": {
+      "stage": "showing the suggestions (last level)",
+      "sideEffects": "none (returns a new button)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showPanel": {
+      "stage": "hover, click or Escape on a pill with a chevron",
+      "sideEffects": "shows or hides one panel; sets `aria-expanded` and the open class",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#setPanel": {
+      "stage": "hover, click or Escape on a pill with a chevron",
+      "sideEffects": "closes the open panel, opens the given one (or none) and stores it in the menu state",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#watchHover": {
+      "stage": "showing a row with pages that have sub-pages",
+      "sideEffects": "pointerenter, pointerleave and focusout listeners on the item; a 0.4s close timer",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#showView": {
+      "stage": "first menu open, Back, menu close",
+      "sideEffects": "closes any panel; replaces the content of the `nav` with the row of the view",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#goBack": {
+      "stage": "click on Back",
+      "sideEffects": "shows the row one level up; moves the focus to its first pill",
+      "returns": "nothing"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-menu.js#resetMenu": {
+      "stage": "menu close",
+      "sideEffects": "shows the row of the current page again (only when another row is shown)",
+      "returns": "nothing",
+      "example": "resetMenu(nav)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#inMenuOrder": {
+      "stage": "menu building (`buildMenuTree`)",
+      "sideEffects": "none (pure; returns a new array)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#menuTrail": {
+      "stage": "first menu open (`fillMenu`)",
+      "sideEffects": "none (pure)",
+      "returns": "object[] (the menu pages from level 1 down to the one holding the path)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#rowFor": {
+      "stage": "choosing the row (`openingView`, `previousView`)",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#openingView": {
+      "stage": "first menu open, menu close",
+      "sideEffects": "none (pure)",
+      "returns": "{ owner: object[], suggestions: boolean }"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#previousView": {
+      "stage": "click on Back",
+      "sideEffects": "none (pure)",
+      "returns": "{ owner: object[], suggestions: false }"
     }
   }
 }

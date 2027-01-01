@@ -92,17 +92,22 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [promptList](#blocks-tcs-content-conversation-canvas-canvas-config-js-promptlist) | `blocks/tcs-content/conversation-canvas/canvas-config.js:64` | yes | no | `decorate()` (search form) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [parseMenuDepth](#blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth) | `blocks/tcs-content/conversation-canvas/canvas-config.js:81` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [toSitePath](#blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath) | `blocks/tcs-content/conversation-canvas/canvas-config.js:93` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [pageLink](#blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink) | `blocks/tcs-content/conversation-canvas/canvas-config.js:108` | yes | no | menu building and the search page link | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [childrenOf](#blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof) | `blocks/tcs-content/conversation-canvas/canvas-config.js:121` | no | no | menu building (`buildMenuTree`, `defaultMenuRoot`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [defaultMenuRoot](#blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot) | `blocks/tcs-content/conversation-canvas/canvas-config.js:136` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:153` | yes | no | menu building (`buildMenuTree`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [asPageName](#blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename) | `blocks/tcs-content/conversation-canvas/canvas-config.js:181` | no | no | menu ordering (`menuPlace`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [menuPlace](#blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace) | `blocks/tcs-content/conversation-canvas/canvas-config.js:192` | yes | no | menu building (`buildMenuTree`, main row only) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-config.js:207` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [actionStyle](#blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:230` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [promptList](#blocks-tcs-content-conversation-canvas-canvas-config-js-promptlist) | `blocks/tcs-content/conversation-canvas/canvas-config.js:72` | yes | no | `decorate()` (search form) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [parseMenuDepth](#blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth) | `blocks/tcs-content/conversation-canvas/canvas-config.js:90` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [toSitePath](#blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath) | `blocks/tcs-content/conversation-canvas/canvas-config.js:102` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [pageLink](#blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink) | `blocks/tcs-content/conversation-canvas/canvas-config.js:117` | yes | no | menu building and the search page link | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [childrenOf](#blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof) | `blocks/tcs-content/conversation-canvas/canvas-config.js:130` | no | no | menu building (`buildMenuTree`, `defaultMenuRoot`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [defaultMenuRoot](#blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot) | `blocks/tcs-content/conversation-canvas/canvas-config.js:145` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [menuTitle](#blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:162` | yes | no | menu building (`buildMenuTree`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [asPageName](#blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename) | `blocks/tcs-content/conversation-canvas/canvas-config.js:201` | no | no | menu ordering (`menuPlace`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [menuPlace](#blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace) | `blocks/tcs-content/conversation-canvas/canvas-config.js:213` | yes | no | menu building (`inMenuOrder`, levels 1 and 2) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [inMenuOrder](#blocks-tcs-content-conversation-canvas-canvas-config-js-inmenuorder) | `blocks/tcs-content/conversation-canvas/canvas-config.js:227` | no | no | menu building (`buildMenuTree`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildMenuTree](#blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree) | `blocks/tcs-content/conversation-canvas/canvas-config.js:245` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [menuTrail](#blocks-tcs-content-conversation-canvas-canvas-config-js-menutrail) | `blocks/tcs-content/conversation-canvas/canvas-config.js:274` | yes | no | first menu open (`fillMenu`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [rowFor](#blocks-tcs-content-conversation-canvas-canvas-config-js-rowfor) | `blocks/tcs-content/conversation-canvas/canvas-config.js:294` | no | no | choosing the row (`openingView`, `previousView`) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [openingView](#blocks-tcs-content-conversation-canvas-canvas-config-js-openingview) | `blocks/tcs-content/conversation-canvas/canvas-config.js:308` | yes | no | first menu open, menu close | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [previousView](#blocks-tcs-content-conversation-canvas-canvas-config-js-previousview) | `blocks/tcs-content/conversation-canvas/canvas-config.js:322` | yes | no | click on Back | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [actionStyle](#blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle) | `blocks/tcs-content/conversation-canvas/canvas-config.js:333` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [isShown](#blocks-tcs-content-conversation-canvas-canvas-controller-js-isshown) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:42` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [barHeight](#blocks-tcs-content-conversation-canvas-canvas-controller-js-barheight) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:53` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [placement](#blocks-tcs-content-conversation-canvas-canvas-controller-js-placement) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:62` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -127,19 +132,23 @@ listed separately; their parent's entry names them where it matters.
 | [dockTargets](#blocks-tcs-content-conversation-canvas-canvas-journey-js-docktargets) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:64` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [resolveJourney](#blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:98` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [isCompact](#blocks-tcs-content-conversation-canvas-canvas-journey-js-iscompact) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:178` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [fetchQueryIndex](#blocks-tcs-content-conversation-canvas-canvas-menu-js-fetchqueryindex) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:44` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [containsPath](#blocks-tcs-content-conversation-canvas-canvas-menu-js-containspath) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:71` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [listItem](#blocks-tcs-content-conversation-canvas-canvas-menu-js-listitem) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:76` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [menuLink](#blocks-tcs-content-conversation-canvas-canvas-menu-js-menulink) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:88` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [homeLink](#blocks-tcs-content-conversation-canvas-canvas-menu-js-homelink) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:103` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [backButton](#blocks-tcs-content-conversation-canvas-canvas-menu-js-backbutton) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:116` | no | no | going into a section | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [pageItem](#blocks-tcs-content-conversation-canvas-canvas-menu-js-pageitem) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:133` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [showLevel](#blocks-tcs-content-conversation-canvas-canvas-menu-js-showlevel) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:154` | no | no | first menu open; going into a section and back | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [goInto](#blocks-tcs-content-conversation-canvas-canvas-menu-js-gointo) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:182` | no | no | click on a section pill | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [goBack](#blocks-tcs-content-conversation-canvas-canvas-menu-js-goback) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:193` | no | no | click on Back, or Escape in a section row | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [showMainMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-showmainmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:203` | yes | no | menu close | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [fillMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-fillmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:218` | yes | yes | first menu open (Primary: when decorated) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [createMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:253` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [fetchQueryIndex](#blocks-tcs-content-conversation-canvas-canvas-menu-js-fetchqueryindex) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:63` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [containsPath](#blocks-tcs-content-conversation-canvas-canvas-menu-js-containspath) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:90` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [listItem](#blocks-tcs-content-conversation-canvas-canvas-menu-js-listitem) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:95` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [menuLink](#blocks-tcs-content-conversation-canvas-canvas-menu-js-menulink) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:109` | no | no | first menu open | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [homePill](#blocks-tcs-content-conversation-canvas-canvas-menu-js-homepill) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:125` | no | no | showing the main row | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [backPill](#blocks-tcs-content-conversation-canvas-canvas-menu-js-backpill) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:140` | no | no | showing a page's row or the suggestions | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [subPagesPanel](#blocks-tcs-content-conversation-canvas-canvas-menu-js-subpagespanel) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:158` | no | no | showing a row with pages that have sub-pages | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [groupItem](#blocks-tcs-content-conversation-canvas-canvas-menu-js-groupitem) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:188` | no | no | showing a row with pages that have sub-pages | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [suggestionPill](#blocks-tcs-content-conversation-canvas-canvas-menu-js-suggestionpill) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:210` | no | no | showing the suggestions (last level) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [showPanel](#blocks-tcs-content-conversation-canvas-canvas-menu-js-showpanel) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:224` | no | no | hover, click or Escape on a pill with a chevron | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [setPanel](#blocks-tcs-content-conversation-canvas-canvas-menu-js-setpanel) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:236` | no | no | hover, click or Escape on a pill with a chevron | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [watchHover](#blocks-tcs-content-conversation-canvas-canvas-menu-js-watchhover) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:251` | no | no | showing a row with pages that have sub-pages | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [showView](#blocks-tcs-content-conversation-canvas-canvas-menu-js-showview) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:274` | no | no | first menu open, Back, menu close | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [goBack](#blocks-tcs-content-conversation-canvas-canvas-menu-js-goback) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:308` | no | no | click on Back | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [resetMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-resetmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:318` | yes | no | menu close | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [fillMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-fillmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:332` | yes | yes | first menu open (Primary: when decorated) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [createMenu](#blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu) | `blocks/tcs-content/conversation-canvas/canvas-menu.js:366` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [slideToNext](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-slidetonext) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:41` | no | yes | every 3 s while the prompts rotate | NOT VERIFIED |
 | [moveOn](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-moveon) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:56` | no | no | every 3 s while the prompts rotate | NOT VERIFIED |
 | [startClock](#blocks-tcs-content-conversation-canvas-canvas-prompts-js-startclock) | `blocks/tcs-content/conversation-canvas/canvas-prompts.js:63` | no | no | first search bar with two prompts or more | NOT VERIFIED |
@@ -161,15 +170,15 @@ listed separately; their parent's entry names them where it matters.
 | [textsOf](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-textsof) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:143` | no | no | `decorate()` (search form) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buildSearch](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:156` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [buildMenu](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:182` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:250` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildAction](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:267` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildEditorHint](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:313` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [buildActions](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:328` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [joinsJourney](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:355` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decoratePanel](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decoratePrimary](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:400` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:424` | yes | no | any time after `decorate()` (e.g. a personalisation script) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:461` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildRow](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:259` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildAction](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:276` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildEditorHint](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:322` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [buildActions](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:337` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [joinsJourney](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:364` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decoratePanel](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:377` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decoratePrimary](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:409` | no | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [setConversationCanvasFilters](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:433` | yes | no | any time after `decorate()` (e.g. a personalisation script) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [decorate](#blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate) | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:470` | yes | no | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [trackVisibleArea](#blocks-tcs-content-modal-modal-js-trackvisiblearea) | `blocks/tcs-content/modal/modal.js:38` | no | no | `showModal()` inside a frame (Universal Editor) only | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [createModal](#blocks-tcs-content-modal-modal-js-createmodal) | `blocks/tcs-content/modal/modal.js:73` | yes | yes | on demand: `openModal()` or another block | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
 | [openModal](#blocks-tcs-content-modal-modal-js-openmodal) | `blocks/tcs-content/modal/modal.js:149` | yes | yes | on click: the Modal block button or `autolinkModals()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS (Adobe Block Collection origin) |
@@ -2188,14 +2197,14 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/conversation-canvas/canvas-config.js`
 
-Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
+Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 03a951f 2027-01-01 (+ uncommitted changes).
 
 ### promptList (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-promptlist"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `promptList`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:64` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:72` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The prompts of a search bar, in the order they are shown: - the water mark first (it also names the field for screen readers); - then the authored "Search bar prompts", or the DEFAULT_PROMPTS when there are none; - empty texts and repeats are left out (extra spaces don't make a prompt different). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2213,16 +2222,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:161`: `prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### parseMenuDepth (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseMenuDepth`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:81` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:90` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The Menu depth field as a whole number from 1 to 3 (1 when empty or not a number). |
+| 4 | Purpose | The Menu depth field as a whole number from 1 to MENU_DEPTH.MAX (1 when empty or not a number). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) |
 | 7 | Input parameters | `value`: {string\|number} value |
@@ -2238,14 +2247,14 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:186`: `depth: parseMenuDepth(textOf(fields.menudepth)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### toSitePath (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `toSitePath`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:93` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:102` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The published path of a page. On AEM author (Universal Editor) page paths start with the site folder and end with `.html`: `/content/tcs-eds/us/en/home.html` becomes `/us/en/home`. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2261,16 +2270,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:220`: `const currentPath = toSitePath(window.location.pathname);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:334`: `const currentPath = toSitePath(window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### pageLink (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `pageLink`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:108` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:117` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A link to a published page that works where the visitor is. On AEM author (the current page is below `/content/<site>` and ends with `.html`) it is the author page; on the published site it is the path itself. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2286,16 +2295,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:91`: `link.href = pageLink(page.path, window.location.pathname);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:112`: `link.href = pageLink(page.path, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### childrenOf (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `childrenOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:121` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:130` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The direct sub-pages of a path, from a list of page paths. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2311,16 +2320,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:139`: `let children = childrenOf(paths, root);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:148`: `let children = childrenOf(paths, root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### defaultMenuRoot (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `defaultMenuRoot`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:136` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:145` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The page the menu lists when Menu root path is empty: start at the top folder of the current page and step down while a level has only one page (e.g. /us → /us/en → /us/en/home), so the menu starts at the first level with a choice. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2336,16 +2345,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:222`: `const menuRoot = toSitePath(root) || defaultMenuRoot(paths, currentPath);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:336`: `const menuRoot = toSitePath(root) || defaultMenuRoot(paths, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### menuTitle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `menuTitle`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:153` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:162` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A page's menu title: the index title, else its last path segment written out ("what-we-do" → "What we do"). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2361,16 +2370,16 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:216`: `title: menuTitle(byPath.get(path)),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:254`: `title: menuTitle(byPath.get(path)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### asPageName (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `asPageName`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:181` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:201` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A text written as a page name: lower case, "&" as "and", other signs as dashes ("Who We Are" → "who-we-are", "News & Events" → "news-and-events"). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2386,24 +2395,49 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:193`: `const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:215`: `const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### menuPlace (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `menuPlace`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:192` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:213` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The place of a page in MENU_ORDER, or MENU_ORDER.length when it isn't listed. |
+| 4 | Purpose | The place of a page in the MENU_ORDER list of its level, or Infinity when it isn't listed. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | menu building (`buildMenuTree`, main row only) |
-| 7 | Input parameters | `{ path, title }` |
+| 6 | Lifecycle stage | menu building (`inMenuOrder`, levels 1 and 2) |
+| 7 | Input parameters | `{ path, title }`; `level`: {number} level 1 for the main row, 2 for the row below it, … |
 | 8 | Return value | {number} |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | `asPageName` |
+| 11 | Consumers | inMenuOrder |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `menuPlace({ path: '/us/en/home/events', title: 'Events' }, 1) // 4` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+
+### inMenuOrder (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-inmenuorder"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `inMenuOrder`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:227` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The pages of one level in menu order: the listed ones first (MENU_ORDER), then the others alphabetically by title. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | menu building (`buildMenuTree`) |
+| 7 | Input parameters | `pages`; `level`: {number} level |
+| 8 | Return value | {Array} A new, sorted array |
+| 9 | Side effects | none (pure; returns a new array) |
+| 10 | Dependencies | `menuPlace` |
 | 11 | Consumers | buildMenuTree |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2411,24 +2445,24 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `menuPlace({ path: '/us/en/home/events', title: 'Events' }) // 4` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:252`: `const branch = (parent, level) => inMenuOrder(childrenOf(paths, parent).map((path) => ({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### buildMenuTree (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildMenuTree`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:207` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:245` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth` levels. The main menu pages are in the MENU_ORDER order. Pages the index marks as `noindex` and the header/footer fragment pages are left out. |
+| 4 | Purpose | The menu tree: the sub-pages of the root, each with its own sub-pages, down to `depth` levels, each level in menu order (inMenuOrder). Pages the index marks as `noindex` and the header/footer fragment pages are left out. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | first menu open (`fillMenu`) |
-| 7 | Input parameters | `rows`; `root`: {string} root Published path of the root page; `depth`: {number} depth Levels to list (1 to 3) |
+| 7 | Input parameters | `rows`; `root`: {string} root Published path of the root page; `depth`: {number} depth Levels to list (1 to MENU_DEPTH.MAX) |
 | 8 | Return value | {Array<{ path: string, title: string, children: Array }>} |
 | 9 | Side effects | none (pure) |
-| 10 | Dependencies | `childrenOf`, `menuTitle`, `menuPlace` |
+| 10 | Dependencies | `childrenOf`, `menuTitle`, `inMenuOrder` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-menu.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -2436,16 +2470,116 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:223`: `const pages = buildMenuTree(rows, menuRoot, depth);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:337`: `const pages = buildMenuTree(rows, menuRoot, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+
+### menuTrail (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutrail"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `menuTrail`, exported |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:274` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The trail to a page: the menu pages from the main row down to the page itself, or down to the deepest menu page that holds it (for a page below the Menu depth). |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | first menu open (`fillMenu`) |
+| 7 | Input parameters | `pages`; `path`: {string} path A published page path |
+| 8 | Return value | object[] (the menu pages from level 1 down to the one holding the path) |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | openingView |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:309`: `const trail = menuTrail(pages, currentPath);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+
+### rowFor (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-rowfor"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `rowFor`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:294` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The row that shows a page with sub-pages, as its owner trail. A main-row page gets the row of its own sub-pages. A deeper page is shown among the pages of its own level (the row of its parent), where its chevron opens its sub-pages. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | choosing the row (`openingView`, `previousView`) |
+| 7 | Input parameters | `trail`: {Array} trail The trail to the page |
+| 8 | Return value | {Array} |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | none |
+| 11 | Consumers | openingView, previousView |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:312`: `if (page.children.length) return { owner: rowFor(trail), suggestions: false };` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+
+### openingView (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-openingview"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `openingView`, exported |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:308` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | What the menu shows when it opens on a page: - the home page, or a page outside the menu: the main row; - a main-row page: the row of its sub-pages (the main row when it has none); - a deeper page with sub-pages: the row of its own level; - a deeper page without sub-pages (the last level): the suggestions. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | first menu open, menu close |
+| 7 | Input parameters | `pages`: {Array} pages The menu tree; `currentPath`: {string} currentPath The published path of the current page |
+| 8 | Return value | { owner: object[], suggestions: boolean } |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `menuTrail`, `rowFor` |
+| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-menu.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:346`: `const opening = openingView(pages, currentPath);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+
+### previousView (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-previousview"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `previousView`, exported |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:322` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The view Back goes to: one level up, the row that shows the owner's parent. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | click on Back |
+| 7 | Input parameters | `{ owner }` |
+| 8 | Return value | { owner: object[], suggestions: false } |
+| 9 | Side effects | none (pure) |
+| 10 | Dependencies | `rowFor` |
+| 11 | Consumers | `blocks/tcs-content/conversation-canvas/canvas-menu.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | none (no visible output); holds the accessible names |
+| 16 | Performance | small and synchronous |
+| 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:141`: `const target = previousView(view).owner.at(-1);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ### actionStyle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `actionStyle`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:230` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-config.js:333` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | How one quick action looks, from the values of its cells (Views, Type, Icon) and the link's formatting. Defaults: Button, Primary; bold = Primary, italic = Secondary. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2461,9 +2595,9 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 15 | Accessibility | none (no visible output); holds the accessible names |
 | 16 | Performance | small and synchronous |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:276`: `const { view, type, icon } = actionStyle(values, formatting);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:285`: `const { view, type, icon } = actionStyle(values, formatting);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
@@ -3075,14 +3209,14 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 
 ## `blocks/tcs-content/conversation-canvas/canvas-menu.js`
 
-The Canvas site menu: one row of pills under the bar, built from the query index; a section pill shows that page's own row with a Back button (Figma "Navigation", 11:90). Last commit: 0d977bc 2026-12-31.
+The Canvas site menu: one row of pills under the bar, built from the query index. The row depends on the current page (main row, a page's sub-pages, or suggestion pills at the last level); from level 2 a chevron opens a panel of sub-pages on hover or click; Back goes up one level (Figma "Navigation", 11:90). Last commit: 0d977bc 2026-12-31 (+ uncommitted changes).
 
 ### fetchQueryIndex (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fetchqueryindex"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fetchQueryIndex`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:44` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:63` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Every row of the query index, loaded once per page (the index is paged by `offset`). Resolves with [] when the index can't be loaded, e.g. on AEM author. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3095,19 +3229,19 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | has try/catch (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:219`: `const rows = await fetchQueryIndex();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:333`: `const rows = await fetchQueryIndex();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### containsPath (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-containspath"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `containsPath`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:71` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:90` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the page or one of its sub-pages is the current page. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3116,248 +3250,348 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 8 | Return value | boolean |
 | 9 | Side effects | none (pure) |
 | 10 | Dependencies | none |
-| 11 | Consumers | pageItem |
+| 11 | Consumers | menuLink |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:72`: `return page.path === path || page.children.some((child) => containsPath(child, path));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:91`: `return page.path === path || page.children.some((child) => containsPath(child, path));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### listItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-listitem"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `listItem`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:76` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:95` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Wraps a pill in a list item. |
+| 4 | Purpose | A list item holding the given elements. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | first menu open |
-| 7 | Input parameters | `content` |
+| 7 | Input parameters | `...content` |
 | 8 | Return value | HTMLLIElement |
 | 9 | Side effects | none (returns a new list item) |
 | 10 | Dependencies | none |
-| 11 | Consumers | showLevel |
+| 11 | Consumers | subPagesPanel, groupItem, showView |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:166`: `listItem(backButton(trail)),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:174`: `return listItem(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### menuLink (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-menulink"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `menuLink`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:88` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:109` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A menu link pill. The current page is marked with aria-current="page". |
+| 4 | Purpose | A link to a menu page. The current page gets aria-current="page"; a page that holds it gets aria-current="true". |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | first menu open |
-| 7 | Input parameters | `page`; `currentPath`: {string} currentPath |
+| 7 | Input parameters | `page`; `className`: {string} className; `currentPath`: {string} currentPath |
 | 8 | Return value | {HTMLAnchorElement} |
 | 9 | Side effects | none (returns a new link) |
-| 10 | Dependencies | `pageLink (blocks/tcs-content/conversation-canvas/canvas-config.js)` |
-| 11 | Consumers | homeLink, pageItem, showLevel |
+| 10 | Dependencies | `containsPath`, `pageLink (blocks/tcs-content/conversation-canvas/canvas-config.js)` |
+| 11 | Consumers | subPagesPanel, groupItem, showView |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:104`: `const link = menuLink({ ...home, title: '' }, currentPath);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:172`: `const link = menuLink(child, 'conversation-canvas-nav-panel-link', currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
-### homeLink (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-homelink"></a>
+### homePill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-homepill"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `homeLink`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:103` |
+| 1 | Function name | `homePill`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:125` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The round Home pill: an icon only, named "Home" for screen readers. |
+| 4 | Purpose | The round Home pill of the main row: an icon only, named "Home" for screen readers. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | first menu open |
+| 6 | Lifecycle stage | showing the main row |
 | 7 | Input parameters | `home`; `currentPath`: {string} currentPath |
 | 8 | Return value | {HTMLAnchorElement} |
 | 9 | Side effects | none (returns a new link) |
-| 10 | Dependencies | `menuLink`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
-| 11 | Consumers | showLevel |
+| 10 | Dependencies | `pageLink (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 11 | Consumers | showView |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:171`: `if (home) list.append(listItem(homeLink(home, currentPath)));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:289`: `if (home) list.append(listItem(homePill(home, currentPath)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
-### backButton (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-backbutton"></a>
+### backPill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-backpill"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `backButton`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:116` |
+| 1 | Function name | `backPill`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:140` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The blue round Back button (Figma "Circle Menu", state Back). Clicks: see createMenu(). |
+| 4 | Purpose | The round Back pill, named after the row it goes back to. Clicks: see createMenu(). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | going into a section |
-| 7 | Input parameters | `trail`: {Array} trail The pages the visitor went into |
+| 6 | Lifecycle stage | showing a page's row or the suggestions |
+| 7 | Input parameters | `view` |
+| 8 | Return value | {HTMLButtonElement} |
+| 9 | Side effects | none (returns a new button named after the row it goes back to) |
+| 10 | Dependencies | `previousView (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 11 | Consumers | showView |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
+| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
+| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:286`: `list.append(listItem(backPill(view)), ...suggestions);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+
+### subPagesPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-subpagespanel"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `subPagesPanel`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:158` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The panel of a page with sub-pages: links to them, each with an arrow, in two columns from PANEL_COLUMNS_FROM links on. Hidden until its pill is hovered or its chevron clicked. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | showing a row with pages that have sub-pages |
+| 7 | Input parameters | `page`; `id`: {string} id; `currentPath`: {string} currentPath |
+| 8 | Return value | {HTMLDivElement} |
+| 9 | Side effects | none (returns a new hidden panel; 2 columns from 7 sub-pages) |
+| 10 | Dependencies | `listItem`, `menuLink`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 11 | Consumers | groupItem |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
+| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
+| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:201`: `return listItem(pill, subPagesPanel(page, panelId, currentPath));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+
+### groupItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-groupitem"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `groupItem`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:188` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A page with sub-pages, below the main row: a pill with the page link and a chevron button, then the panel of its sub-pages. Hovering and clicks: see watchHover() and createMenu(). |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | showing a row with pages that have sub-pages |
+| 7 | Input parameters | `page`; `panelId`: {string} panelId; `currentPath`: {string} currentPath |
+| 8 | Return value | {HTMLLIElement} |
+| 9 | Side effects | none (returns a list item with the page link, the chevron button and its panel) |
+| 10 | Dependencies | `listItem`, `menuLink`, `subPagesPanel`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
+| 11 | Consumers | showView |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
+| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
+| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:295`: `` const item = groupItem(page, `${nav.id}-panel-${index + 1}`, currentPath); `` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+
+### suggestionPill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-suggestionpill"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `suggestionPill`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:210` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | A suggestion pill, shown in quotes. A click puts the text in the search field (the conversation-canvas:suggestion event, handled by conversation-canvas.js). |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | showing the suggestions (last level) |
+| 7 | Input parameters | `text`: {string} text |
 | 8 | Return value | {HTMLButtonElement} |
 | 9 | Side effects | none (returns a new button) |
-| 10 | Dependencies | `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
-| 11 | Consumers | showLevel |
+| 10 | Dependencies | none |
+| 11 | Consumers | showView |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:166`: `listItem(backButton(trail)),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:285`: `const suggestions = MENU_SUGGESTIONS.map((text) => listItem(suggestionPill(text)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
-### pageItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-pageitem"></a>
+### showPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showpanel"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `pageItem`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:133` |
+| 1 | Function name | `showPanel`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:224` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | One page pill: a link, or (with sub-pages) a button with a chevron that goes into the page. Clicks: see createMenu(). |
+| 4 | Purpose | Shows or hides the panel of one item and marks its pill and chevron. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | first menu open |
-| 7 | Input parameters | `page`; `currentPath`: {string} currentPath |
-| 8 | Return value | {HTMLAnchorElement\|HTMLButtonElement} |
-| 9 | Side effects | none (returns a new link or button) |
-| 10 | Dependencies | `containsPath`, `menuLink`, `createIcon (blocks/tcs-content/conversation-canvas/canvas-search.js)` |
-| 11 | Consumers | showLevel |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
-| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
-| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:168`: `...parent.children.map((page) => listItem(pageItem(page, currentPath))),` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
-
-### showLevel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showlevel"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `showLevel`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:154` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Draws the row on screen: the main menu, or the page the visitor went into. |
-| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | first menu open; going into a section and back |
-| 7 | Input parameters | `nav`: {HTMLElement} nav |
+| 6 | Lifecycle stage | hover, click or Escape on a pill with a chevron |
+| 7 | Input parameters | `item`: {HTMLLIElement} item; `shown`: {boolean} shown |
 | 8 | Return value | nothing |
-| 9 | Side effects | replaces the content of the `nav` |
-| 10 | Dependencies | `listItem`, `menuLink`, `homeLink`, `backButton`, `pageItem` |
-| 11 | Consumers | goInto, goBack, showMainMenu, fillMenu |
+| 9 | Side effects | shows or hides one panel; sets `aria-expanded` and the open class |
+| 10 | Dependencies | none |
+| 11 | Consumers | setPanel |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:185`: `showLevel(nav);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:239`: `if (menu.panel && menu.panel.item !== item) showPanel(menu.panel.item, false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
-### goInto (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-gointo"></a>
+### setPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-setpanel"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `goInto`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:182` |
+| 1 | Function name | `setPanel`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:236` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Goes into a page: its row replaces the one on screen, and the focus moves to Back. |
+| 4 | Purpose | Opens the panel of an item (closing any other one), or closes the open panel (item null). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | click on a section pill |
-| 7 | Input parameters | `nav`: {HTMLElement} nav; `path`: {string} path The path of the page |
+| 6 | Lifecycle stage | hover, click or Escape on a pill with a chevron |
+| 7 | Input parameters | `nav`: {HTMLElement} nav; `item`: {HTMLLIElement\|null} item; `pinned = false`: {boolean} [pinned] Opened by a click: it stays open when the pointer leaves |
 | 8 | Return value | nothing |
-| 9 | Side effects | adds the page to the trail; redraws the row; moves the focus to Back |
-| 10 | Dependencies | `showLevel` |
-| 11 | Consumers | createMenu |
+| 9 | Side effects | closes the open panel, opens the given one (or none) and stores it in the menu state |
+| 10 | Dependencies | `showPanel` |
+| 11 | Consumers | watchHover, showView, resetMenu, createMenu |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:260`: `if (section) goInto(nav, section.dataset.path);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:255`: `setPanel(nav, item, open?.item === item && open.pinned);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+
+### watchHover (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-watchhover"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `watchHover`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:251` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Opens an item's panel while the mouse is on its pill or panel, and closes it a moment after the mouse leaves (unless a click pinned it). Leaving with the keyboard closes it too. Touch and pen don't hover: they use the chevron. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | showing a row with pages that have sub-pages |
+| 7 | Input parameters | `nav`: {HTMLElement} nav; `item`: {HTMLLIElement} item |
+| 8 | Return value | nothing |
+| 9 | Side effects | pointerenter, pointerleave and focusout listeners on the item; a 0.4s close timer |
+| 10 | Dependencies | `setPanel` |
+| 11 | Consumers | showView |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | optional chaining (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
+| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
+| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:296`: `watchHover(nav, item);` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+
+### showView (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showview"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `showView`, module-private |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:274` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | Draws a view on screen: the main row, the pages of one level, or the suggestions. |
+| 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| 6 | Lifecycle stage | first menu open, Back, menu close |
+| 7 | Input parameters | `nav`: {HTMLElement} nav; `view` |
+| 8 | Return value | nothing |
+| 9 | Side effects | closes any panel; replaces the content of the `nav` with the row of the view |
+| 10 | Dependencies | `listItem`, `menuLink`, `homePill`, `backPill`, `groupItem`, `suggestionPill`, `setPanel`, `watchHover` |
+| 11 | Consumers | goBack, resetMenu, fillMenu |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
+| 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
+| 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:309`: `showView(nav, previousView(menus.get(nav).view));` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### goBack (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-goback"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `goBack`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:193` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:308` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Goes back one row, and puts the focus on the page the visitor came out of. |
+| 4 | Purpose | Goes back one level, and puts the focus on the first pill of the new row (Home or Back, or the first page when the main row has no Home pill), so keyboard users keep their place. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| 6 | Lifecycle stage | click on Back, or Escape in a section row |
+| 6 | Lifecycle stage | click on Back |
 | 7 | Input parameters | `nav`: {HTMLElement} nav |
 | 8 | Return value | nothing |
-| 9 | Side effects | removes the last page from the trail; redraws the row; moves the focus to the section pill |
-| 10 | Dependencies | `showLevel` |
+| 9 | Side effects | shows the row one level up; moves the focus to its first pill |
+| 10 | Dependencies | `showView`, `previousView (blocks/tcs-content/conversation-canvas/canvas-config.js)` |
 | 11 | Consumers | createMenu |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:261`: `else if (event.target.closest('.conversation-canvas-nav-back')) goBack(nav);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:382`: `goBack(nav);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
-### showMainMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showmainmenu"></a>
+### resetMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-resetmenu"></a>
 
 | # | Item | Value |
 |---|---|---|
-| 1 | Function name | `showMainMenu`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:203` |
+| 1 | Function name | `resetMenu`, exported |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:318` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Shows the main menu again (when the menu closes). Does nothing before the menu is filled. |
+| 4 | Purpose | Shows the row the menu opens with again (when the menu closes). Does nothing before the menu is filled. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | menu close |
 | 7 | Input parameters | `nav`: {HTMLElement} nav |
 | 8 | Return value | nothing |
-| 9 | Side effects | clears the trail and redraws the main row (only when a section row is shown) |
-| 10 | Dependencies | `showLevel` |
+| 9 | Side effects | shows the row of the current page again (only when another row is shown) |
+| 10 | Dependencies | `setPanel`, `showView` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
-| 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
-| 18 | Usage example | `showMainMenu(nav)` |
+| 18 | Usage example | `resetMenu(nav)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### fillMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fillmenu"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fillMenu`, async, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:218` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:332` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills a menu with the pages under the root. Shows a short message when there are none. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3365,42 +3599,42 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 7 | Input parameters | `nav`: {HTMLElement} nav The (empty) menu; `{ root, depth }` |
 | 8 | Return value | {Promise<void>} |
 | 9 | Side effects | fetches the query index; stores the menu state; fills the `nav` |
-| 10 | Dependencies | `fetchQueryIndex`, `showLevel`, `buildMenuTree (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `defaultMenuRoot (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `toSitePath (blocks/tcs-content/conversation-canvas/canvas-config.js)` |
+| 10 | Dependencies | `fetchQueryIndex`, `showView`, `buildMenuTree (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `defaultMenuRoot (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `openingView (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `toSitePath (blocks/tcs-content/conversation-canvas/canvas-config.js)` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:190`: `filled = filled || fillMenu(nav, options);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ### createMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `createMenu`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:253` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-menu.js:366` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | An empty site menu, filled by fillMenu(). One click listener serves every pill: a page with sub-pages goes into it, Back goes back. Escape inside a page's row also goes back one row (the menu itself stays open). |
+| 4 | Purpose | An empty site menu, filled by fillMenu(). One click listener serves every control: a chevron opens or closes its panel, Back goes back one level, a suggestion is sent to the search bar. Escape closes an open panel first (the menu itself stays open). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | Conversation Canvas `decorate()` (eager in the first section, otherwise lazy) |
 | 7 | Input parameters | `id`: {string} id A unique id for the menu |
 | 8 | Return value | {HTMLElement} |
-| 9 | Side effects | one click listener (section pills, Back) and an Escape listener on the `nav` |
-| 10 | Dependencies | `goInto`, `goBack` |
+| 9 | Side effects | click listener (chevrons, Back, suggestions) and an Escape listener on the `nav`; a suggestion dispatches `conversation-canvas:suggestion` |
+| 10 | Dependencies | `setPanel`, `goBack` |
 | 11 | Consumers | `blocks/tcs-content/conversation-canvas/conversation-canvas.js` |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | optional chaining (derived from the code) |
-| 15 | Accessibility | named `nav`, named Home and Back buttons, "(sub-pages)" on section buttons, `aria-current` on the current page, focus moved on going into a section and back, Escape goes back |
+| 15 | Accessibility | named `nav`, named Home and Back pills, chevrons with `aria-expanded`/`aria-controls` and a named panel list, `aria-current` on the current page, hover panel with a bridge and a 0.4s close delay (1.4.13), Escape closes the panel and returns the focus to the chevron, Back moves the focus to the new row |
 | 16 | Performance | the query index is fetched once, when the menu first opens (Primary: when decorated) |
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:183`: `` const nav = createMenu(`${id}-menu`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 |
+| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompts.js`
 
@@ -3766,7 +4000,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: 8a40c0c 2027-01-01.
+Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 
 ### nextId (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-nextid"></a>
 
@@ -3789,9 +4023,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:369`: `const id = nextId();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:378`: `const id = nextId();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### readRows (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readrows"></a>
 
@@ -3814,9 +4048,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:462`: `const { fields, items } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:471`: `const { fields, items } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildBackground (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildbackground"></a>
 
@@ -3839,9 +4073,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:376`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:385`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -3864,9 +4098,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:376`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:385`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### textsOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textsof"></a>
 
@@ -3891,7 +4125,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:161`: `prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildSearch (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch"></a>
 
@@ -3914,9 +4148,9 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:256`: `` bar.append(toggle, buildSearch(fields, `${id}-question`)); `` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:265`: `` bar.append(toggle, buildSearch(fields, `${id}-question`)); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildMenu (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu"></a>
 
@@ -3931,7 +4165,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 7 | Input parameters | `row`: {HTMLElement} row The row that holds the button and the menu; `fields`: {Object<string, HTMLElement>} fields; `id`: {string} id A unique id prefix; `loadNow`: {boolean} loadNow |
 | 8 | Return value | {{ backdrop: HTMLDivElement, toggle: HTMLButtonElement, nav: HTMLElement }} |
 | 9 | Side effects | toggle click, document Escape and outside-click listeners, focusout on the row, backdrop click; fills the menu on first open and scrolls it into view |
-| 10 | Dependencies | `hrefOf (scripts/utils.js)`, `textOf (scripts/utils.js)`, `parseMenuDepth (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `createMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `fillMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `showMainMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)` |
+| 10 | Dependencies | `hrefOf (scripts/utils.js)`, `textOf (scripts/utils.js)`, `parseMenuDepth (blocks/tcs-content/conversation-canvas/canvas-config.js)`, `createMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `fillMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)`, `resetMenu (blocks/tcs-content/conversation-canvas/canvas-menu.js)` |
 | 11 | Consumers | buildRow |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3939,16 +4173,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:253`: `const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:262`: `const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildRow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:250` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:259` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The search bar row (Figma "Navigation"): the menu backdrop, the bar (menu button and search form) and, below the bar, the site menu. The order is also the keyboard order. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3964,16 +4198,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:370`: `const row = buildRow(fields, { id });` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:379`: `const row = buildRow(fields, { id });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildAction`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:267` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:276` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | One quick action: a pill, a button, an icon button or a text link. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -3989,16 +4223,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:333`: `const action = buildAction(item, pills);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342`: `const action = buildAction(item, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildEditorHint (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildEditorHint`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:313` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:322` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | In Universal Editor, a button item without a link yet: a hint authors can select. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4014,16 +4248,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:335`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:344`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildActions`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:328` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:337` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The quick actions list (at most MAX_ACTIONS). Auto shows pills on a page and buttons in the header and footer. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4039,16 +4273,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:384`: `parts.push(buildActions(block, items));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:393`: `parts.push(buildActions(block, items));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### joinsJourney (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `joinsJourney`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:355` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:364` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the block takes part in the floating journey: not on AEM author, not hidden by Hide block, and not on a page with "Hide Conversation Canvas". |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4064,16 +4298,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:387`: `if (joinsJourney(block)) {` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:396`: `if (joinsJourney(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### decoratePanel (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decoratePanel`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:368` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:377` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Default and Secondary: background, intro, search bar row (in its slot), the Secondary suggestions list, and the quick actions. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4089,16 +4323,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:464`: `else decoratePanel(block, fields, items);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:473`: `else decoratePanel(block, fields, items);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### decoratePrimary (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decoratePrimary`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:400` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:409` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Primary (sticky): only the dock, fixed at the bottom of the window. Intro, background, suggestions and buttons are not shown. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4114,16 +4348,16 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 15 | Accessibility | one `h2` title, decorative images with empty alt, a native search form, a site menu toggle with `aria-expanded`, quick actions as a named list |
 | 16 | Performance | small and synchronous; no requests until the menu opens |
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:463`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:472`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setConversationCanvasFilters`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:424` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:433` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Fills the suggestions list of a Secondary Canvas, e.g. from a personalisation script. A tag with a link opens it; a tag without one puts its text in the search field. An empty list hides the suggestions again. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4141,14 +4375,14 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `setConversationCanvasFilters(block, ['Careers', { label: 'Investors', href: '/us/en/home/investors' }])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:461` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:470` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the Conversation Canvas block. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -4166,7 +4400,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `` called by `loadBlock()`; not called directly `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/modal/modal.js`
 

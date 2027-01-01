@@ -6,8 +6,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_PROMPTS, LABELS, MENU_ORDER, actionStyle, buildMenuTree, defaultMenuRoot, menuPlace,
-  menuTitle, pageLink, parseMenuDepth, promptList, toSitePath,
+  DEFAULT_PROMPTS, LABELS, MENU_DEPTH, actionStyle, buildMenuTree, defaultMenuRoot, menuPlace,
+  menuTitle, menuTrail, openingView, pageLink, parseMenuDepth, previousView, promptList,
+  toSitePath,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-config.js';
 
 /** The page paths of the site's query index (no titles), as on 2026-12-31. */
@@ -20,12 +21,13 @@ const INDEX = [
 const PATHS = INDEX.map((row) => row.path);
 
 describe('menu depth', () => {
-  it('is a whole number from 1 to 3, 1 by default', () => {
+  it('is a whole number of 1 or more, 1 by default', () => {
     assert.equal(parseMenuDepth(''), 1);
     assert.equal(parseMenuDepth('abc'), 1);
     assert.equal(parseMenuDepth('2'), 2);
     assert.equal(parseMenuDepth(0), 1);
-    assert.equal(parseMenuDepth('9'), 3);
+    assert.equal(parseMenuDepth('5'), 5);
+    assert.equal(parseMenuDepth('100'), MENU_DEPTH.MAX);
   });
 });
 
@@ -96,29 +98,42 @@ describe('menu tree', () => {
     );
   });
 
-  it('finds a page by its path or by its title', () => {
-    assert.equal(menuPlace({ path: '/us/en/home/events', title: 'Events' }), 4);
-    assert.equal(menuPlace({ path: '/us/en/home/newsroom', title: 'News & Events' }), 4);
-    assert.equal(menuPlace({ path: '/us/en/home/about', title: 'Who We Are' }), 1);
+  it('puts the second level in the TCS order too', () => {
+    const wwd = '/us/en/home/what-we-do';
+    const rows = ['/us/en/home', wwd, ...['research-innovation', 'services', 'products', 'customers',
+      'partnerships', 'industries'].map((name) => `${wwd}/${name}`)].map((path) => ({ path }));
+    const [whatWeDo] = buildMenuTree(rows, '/us/en/home', 2);
+    assert.deepEqual(
+      whatWeDo.children.map((page) => page.title),
+      ['Industries', 'Services', 'Customers', 'Partnerships', 'Research innovation', 'Products'],
+    );
   });
 
-  it('puts pages that are not in the list last, in the index order', () => {
+  it('finds a page by its path or by its title', () => {
+    assert.equal(menuPlace({ path: '/us/en/home/events', title: 'Events' }, 1), 4);
+    assert.equal(menuPlace({ path: '/us/en/home/newsroom', title: 'News & Events' }, 1), 4);
+    assert.equal(menuPlace({ path: '/us/en/home/about', title: 'Who We Are' }, 1), 1);
+    assert.equal(menuPlace({ path: '/x/research', title: 'Research & Innovation' }, 2), 4);
+  });
+
+  it('puts the other pages after the listed ones, in alphabetical order', () => {
     const home = '/us/en/home';
-    const rows = ['', '/blog', '/careers', '/contact', '/what-we-do']
+    const rows = ['', '/contact', '/careers', '/blog', '/what-we-do']
       .map((path) => ({ path: `${home}${path}` }));
     assert.deepEqual(
       buildMenuTree(rows, home, 1).map((page) => page.title),
       ['What we do', 'Careers', 'Blog', 'Contact'],
     );
-    assert.equal(menuPlace({ path: `${home}/blog`, title: 'Blog' }), MENU_ORDER.length);
+    assert.equal(menuPlace({ path: `${home}/blog`, title: 'Blog' }, 1), Infinity);
   });
 
-  it('keeps sub-pages in the index order', () => {
-    const home = '/us/en/home';
-    const rows = ['', '/what-we-do', '/what-we-do/services', '/what-we-do/insights']
-      .map((path) => ({ path: `${home}${path}` }));
-    const [whatWeDo] = buildMenuTree(rows, home, 2);
-    assert.deepEqual(whatWeDo.children.map((page) => page.title), ['Services', 'Insights']);
+  it('lists deeper levels alphabetically', () => {
+    const base = '/us/en/home/what-we-do/industries';
+    const rows = ['/us/en/home', '/us/en/home/what-we-do', base,
+      ...['retail', 'banking', 'insurance'].map((name) => `${base}/${name}`)]
+      .map((path) => ({ path }));
+    const industries = buildMenuTree(rows, '/us/en/home', 3)[0].children[0];
+    assert.deepEqual(industries.children.map((page) => page.title), ['Banking', 'Insurance', 'Retail']);
   });
 
   it('uses the index title when there is one', () => {
@@ -150,9 +165,8 @@ describe('menu labels', () => {
     assert.equal(LABELS.backTo('What we do'), 'Back to What we do');
   });
 
-  it('names a section row and tells screen readers a pill has sub-pages', () => {
-    assert.equal(LABELS.subPages('What we do'), 'What we do: sub-pages');
-    assert.equal(`What we do${LABELS.subPagesHint}`, 'What we do (sub-pages)');
+  it('names a row, a chevron button and its panel after their page', () => {
+    assert.equal(LABELS.subPages('Industries'), 'Industries: sub-pages');
   });
 
   it('names the Home pill', () => {
@@ -177,5 +191,62 @@ describe('search bar prompts', () => {
       promptList('Ask us a question', ['Ask about careers', ' ', 'Ask about careers']),
       ['Ask us a question', 'Ask about careers'],
     );
+  });
+});
+
+describe('which row the menu shows', () => {
+  const home = '/us/en/home';
+  const wwd = `${home}/what-we-do`;
+  // depth 3: What we do › Industries › Banking, What we do › Services › Cloud, Customers
+  const rows = [home, `${home}/careers`, wwd, `${wwd}/industries`, `${wwd}/industries/banking`,
+    `${wwd}/services`, `${wwd}/services/cloud`, `${wwd}/customers`].map((path) => ({ path }));
+  const pages = buildMenuTree(rows, home, 3);
+  const titles = (owner) => owner.map((page) => page.title);
+
+  it('follows the trail from the main row down to the page', () => {
+    assert.deepEqual(titles(menuTrail(pages, `${wwd}/services/cloud`)), ['What we do', 'Services', 'Cloud']);
+    // a page below the Menu depth: the trail ends at its deepest menu page
+    assert.deepEqual(titles(menuTrail(pages, `${wwd}/services/cloud/aws`)), ['What we do', 'Services', 'Cloud']);
+    assert.deepEqual(menuTrail(pages, home), []);
+  });
+
+  it('shows the main row on the home page and on a main-row page without sub-pages', () => {
+    assert.deepEqual(openingView(pages, home), { owner: [], suggestions: false });
+    assert.deepEqual(openingView(pages, `${home}/careers`), { owner: [], suggestions: false });
+  });
+
+  it('shows the sub-pages of a main-row page', () => {
+    const view = openingView(pages, wwd);
+    assert.deepEqual(titles(view.owner), ['What we do']);
+    assert.equal(view.suggestions, false);
+  });
+
+  it('shows the pages of its own level on a deeper page with sub-pages', () => {
+    const view = openingView(pages, `${wwd}/industries`);
+    assert.deepEqual(titles(view.owner), ['What we do']); // Industries, Services, Customers
+  });
+
+  it('shows the suggestions on a last-level page', () => {
+    const cloud = openingView(pages, `${wwd}/services/cloud`);
+    assert.deepEqual(titles(cloud.owner), ['What we do', 'Services', 'Cloud']);
+    assert.equal(cloud.suggestions, true);
+    assert.equal(openingView(pages, `${wwd}/customers`).suggestions, true);
+  });
+
+  it('goes back one level at a time', () => {
+    const cloud = openingView(pages, `${wwd}/services/cloud`);
+    const level2 = previousView(cloud);
+    assert.deepEqual(level2, { owner: [pages[0]], suggestions: false }); // Industries, Services, …
+    assert.deepEqual(previousView(level2), { owner: [], suggestions: false }); // the main row
+  });
+
+  it('works for a deeper Menu depth', () => {
+    const banking = `${wwd}/industries/banking`;
+    const deep = buildMenuTree([...rows, { path: `${banking}/retail` }], home, 4);
+    // Banking has sub-pages now: the row of its level (the industries), one level up: level 2
+    const view = openingView(deep, banking);
+    assert.deepEqual(titles(view.owner), ['What we do', 'Industries']);
+    assert.deepEqual(titles(previousView(view).owner), ['What we do']);
+    assert.equal(openingView(deep, `${banking}/retail`).suggestions, true);
   });
 });
