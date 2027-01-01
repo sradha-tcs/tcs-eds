@@ -25,7 +25,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 1db9ca1 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [audio-clip](#audio-clip) | TCS Content | `section`, `columns-container` | `audio-clip` | loadBlock() via BLOCK_PATHS `tcs-content/audio-clip` | 268dd28 2027-01-01 (+ uncommitted changes) |
+| [audio-clip](#audio-clip) | TCS Content | `section`, `columns-container` | `audio-clip` | loadBlock() via BLOCK_PATHS `tcs-content/audio-clip` | ef3fabf 2027-01-01 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
@@ -194,7 +194,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Share has no behaviour yet (decorative icon, `hide-share` removes it). Audio comes only from AEM Assets (Select Audio and the bundled file were removed). Only .mp3, .m4a, .ogg and .wav play: Universal Editor's aem-content picker can't filter file types or show field validation, so another file (image, video, page) renders nothing and shows a red message on the block in the editor (the red `#b3261e` is a block value: global styles have no red). The file and thumbnail fields share one cell (`audio_*`, element grouping) to stay within max-cells 4. The metadata (total time) loads when the block nears the viewport; Rewind/Forward before it set the start position. A server without range requests (the AEM author behind Universal Editor may be one) can't seek: detected with a 2-byte range request on the first seek, the file then plays from memory (the whole file is downloaded once). `download` is ignored by browsers for a file on another host (AEM publish): not verified. No plain pause or mute icon in the Figma library: Pause shows the Figma Pause circle (`pause-circle.svg`, user choice); mute keeps the speaker icon (state in `aria-pressed`). No hover or pressed styles (none in the design). Card black is `--color-black` (#0c0c0c; Figma #000 has no token); Speed text 22px is a sum of tokens because global Body 1 is 18px. |
 | 21 | Example usage | Add > Audio Clip; choose the Audio file, the track title, description and thumbnail; Display tab for style, skip seconds, hide download / share. |
-| 22 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | ef3fabf 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `embed`, `columns-container` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; the audio loads only on Play |

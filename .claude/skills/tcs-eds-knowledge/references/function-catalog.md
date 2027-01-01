@@ -1948,7 +1948,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/audio-clip/audio-clip-config.js`
 
-Pure configuration and formatting of the Audio Clip: skip seconds, style, allowed audio formats (extension check), playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested. Last commit: df5171e 2027-01-01 (+ uncommitted changes).
+Pure configuration and formatting of the Audio Clip: skip seconds, style, allowed audio formats (extension check), playback speeds, clock and spoken time, played waveform bars. No DOM. Unit-tested. Last commit: ef3fabf 2027-01-01.
 
 ### extensionOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-extensionof"></a>
 
@@ -1973,7 +1973,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip-config.js:39`: `return AUDIO_EXTENSIONS.includes(extensionOf(src));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### isAudioFile (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-isaudiofile"></a>
 
@@ -1998,7 +1998,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:342`: `if (!isAudioFile(src)) {` |
 | 19 | Known limitations | Checks the file extension only (Universal Editor's aem-content picker can't filter file types or validate). |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### skipSecondsOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-skipsecondsof"></a>
 
@@ -2023,7 +2023,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:355`: `const skip = skipSecondsOf(block.classList);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### styleOf (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-styleof"></a>
 
@@ -2048,7 +2048,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:330`: `block.classList.add(styleOf(block.classList));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### nextSpeed (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-nextspeed"></a>
 
@@ -2073,7 +2073,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:254`: `const rate = nextSpeed(audio.playbackRate);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### speedLabel (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-speedlabel"></a>
 
@@ -2098,7 +2098,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:258`: `` speed.textContent = `Speed ${speedLabel(rate)}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### toParts (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-toparts"></a>
 
@@ -2123,7 +2123,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip-config.js:97`: `const { hours, minutes, secs } = toParts(seconds);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### formatTime (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-formattime"></a>
 
@@ -2148,7 +2148,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:174`: `elapsed.textContent = formatTime(current);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### spokenTime (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-spokentime"></a>
 
@@ -2173,7 +2173,7 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:182`: `` Number.isFinite(total) ? `${spokenTime(current)} of ${spokenTime(total)}` : spokenTime(current), `` |
 | 19 | Known limitations | English only (TODO: placeholders). |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### playedBars (audio-clip-config.js) <a id="blocks-tcs-content-audio-clip-audio-clip-config-js-playedbars"></a>
 
@@ -2198,11 +2198,11 @@ Pure configuration and formatting of the Audio Clip: skip seconds, style, allowe
 | 17 | Existing tests | `test/blocks/tcs-content/audio-clip/audio-clip-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:184`: `const played = playedBars(current, total, seek.bars.length);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | df5171e 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ## `blocks/tcs-content/audio-clip/audio-clip.js`
 
-Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload="none">`. Last commit: 268dd28 2027-01-01 (+ uncommitted changes).
+Audio Clip block: decorates the authored rows into the player card and wires the controls to a native `<audio preload="none">`. Last commit: ef3fabf 2027-01-01.
 
 ### el (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-el"></a>
 
@@ -2227,7 +2227,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:60`: `` const button = el('button', `audio-clip-icon-button ${className}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### iconButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-iconbutton"></a>
 
@@ -2252,7 +2252,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:146`: `` const button = iconButton(`audio-clip-skip audio-clip-${direction}`, label); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### textCell (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-textcell"></a>
 
@@ -2277,7 +2277,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:86`: `const titleSource = textCell(rows[1]);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### readContent (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-readcontent"></a>
 
@@ -2302,7 +2302,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:327`: `} = readContent(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### buildThumbnail (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildthumbnail"></a>
 
@@ -2327,7 +2327,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:375`: `const thumbnail = picture ? buildThumbnail(picture) : null;` |
 | 19 | Known limitations | Same-origin images are re-created with `createOptimizedPicture` (lazy, 160px); other hosts keep the authored picture. |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### buildSeek (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-buildseek"></a>
 
@@ -2352,7 +2352,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:418`: `const seek = buildSeek();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### skipButton (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-skipbutton"></a>
 
@@ -2377,7 +2377,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:415`: `const back = skipButton('back', skip);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### bindPlayer (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-bindplayer"></a>
 
@@ -2402,7 +2402,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:444`: `bindPlayer(block, {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### loadMetadataNearViewport (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-loadmetadatanearviewport"></a>
 
@@ -2427,7 +2427,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/audio-clip/audio-clip.js:447`: `loadMetadataNearViewport(block, audio);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ### decorate (audio-clip.js) <a id="blocks-tcs-content-audio-clip-audio-clip-js-decorate"></a>
 
@@ -2452,7 +2452,7 @@ Audio Clip block: decorates the authored rows into the player card and wires the
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock(); authors insert an Audio Clip and choose its audio |
 | 19 | Known limitations | Second call is a no-op (guard on `.audio-clip-player`). |
-| 20 | Last verified revision | 268dd28 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ef3fabf 2027-01-01 |
 
 ## `blocks/tcs-content/modal/modal.js`
 
