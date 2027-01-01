@@ -3480,7 +3480,7 @@ NOT VERIFIED Last commit: 8a40c0c 2027-01-01.
 
 ## `blocks/tcs-content/conversation-canvas/canvas-search.js`
 
-The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 8a40c0c 2027-01-01.
+The Canvas search form: a native `form role="search"` with a labelled search field, an optional voice button and the submit button, plus a status message. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
 
 ### createIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-createicon"></a>
 
@@ -3505,7 +3505,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:36`: `if (!image) return createIcon(fallback);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buttonIcon (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buttonicon"></a>
 
@@ -3530,7 +3530,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:138`: `voice.append(buttonIcon(voiceImage, 'mic'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### setUpVoice (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-setupvoice"></a>
 
@@ -3555,7 +3555,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-search.js:139`: `if (setUpVoice(voice, input, announce)) controls.append(voice);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ### buildSearchForm (canvas-search.js) <a id="blocks-tcs-content-conversation-canvas-canvas-search-js-buildsearchform"></a>
 
@@ -3580,7 +3580,7 @@ The Canvas search form: a native `form role="search"` with a labelled search fie
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `buildSearchForm({ id: 'conversation-canvas-1', searchPage: '/us/en/search' })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 |
+| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-tone.js`
 

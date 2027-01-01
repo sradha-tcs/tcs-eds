@@ -21,7 +21,7 @@
   --conversation-canvas-radius: 1.25rem; /* 20px, block specification */
   --conversation-canvas-intro-gap: var(--footer-heading-gap); /* Figma: title to search bar */
   --conversation-canvas-control-size: 2.25rem; /* 36px, Figma: Microphone / Submit button */
-  --conversation-canvas-compact-width: 0.95; /* a compact search bar: 95% of its full width */
+  --conversation-canvas-compact-width: 0.9; /* a compact search bar: 90% of its full width */
   --conversation-canvas-glow-left: var(--color-action-primary); /* Figma "bg": blue */
   --conversation-canvas-glow-right: var(--color-yellow-500); /* Figma "bg": yellow */
 
@@ -363,30 +363,37 @@ main > .section.full-width .conversation-canvas {
 }
 
 /*
- * Search form (Figma "Prompt input", 599 x 72px): white, a 2px grey border and a soft blue
- * 4px ring. Inside it, Figma has 12px ("Prompt input") + 12px ("Input area CTA") + 8px
- * ("Search") before the text and 12px + 12px after the buttons; the 2px border is part of
- * those (Figma draws it inside), so the padding is 30px and 22px.
+ * The search bar is built like the Figma frames, one box in the other:
+ *   form   "Prompt input"    599 x 72px, 12px padding on all sides
+ *   div    "Input area CTA"  575 x 48px, 4px 12px padding: the field, then the buttons
+ *   div    "Search"          467px wide, 8px before the text
+ * Figma draws the 2px grey border inside the frame, over the padding. An inset shadow does
+ * the same here (a CSS border would take 2px more room), so the padding stays 12px.
  */
 .conversation-canvas .conversation-canvas-search {
   position: relative;
   display: flex;
   flex: 1;
-  align-items: center;
-  gap: var(--space-300); /* 12px, Figma: text to buttons */
   min-inline-size: 0;
   block-size: 4.5rem; /* 72px */
-  padding-inline:
-    calc(var(--space-800) - var(--border-width-200))
-    calc(var(--space-600) - var(--border-width-200));
-  border: var(--border-width-200) solid var(--conversation-canvas-bar-border);
+  padding: var(--space-300); /* 12px */
   border-radius: var(--radius-full);
   background-color: var(--conversation-canvas-bar-background);
   box-shadow:
-    0 0 0 var(--depth-100) var(--prompt-bar-ring-color),
+    inset 0 0 0 var(--border-width-200) var(--conversation-canvas-bar-border), /* the border */
+    0 0 0 var(--depth-100) var(--prompt-bar-ring-color), /* the soft blue 4px ring */
     var(--conversation-canvas-glow);
   color: var(--conversation-canvas-bar-text);
   backdrop-filter: blur(var(--conversation-canvas-bar-blur));
+}
+
+/* Figma "Input area CTA": the field and the buttons in one row */
+.conversation-canvas .conversation-canvas-input-area {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+  padding: var(--space-100) var(--space-300); /* 4px 12px */
 }
 
 /* Glow triggers (the glow itself: section 4) */
@@ -420,13 +427,16 @@ main > .section.full-width .conversation-canvas {
   }
 }
 
-/* The box around the field: the sliding prompts lie over the field (canvas-prompts.js) */
+/* Figma "Search": the box around the field, 8px before the text. The sliding prompts lie
+   over the field (canvas-prompts.js). */
 .conversation-canvas .conversation-canvas-field {
   position: relative;
   display: flex;
   flex: 1;
   align-items: center;
   min-inline-size: 0;
+  min-block-size: 1.4375rem; /* 23px, Figma */
+  padding-inline-start: var(--space-200); /* 8px */
 }
 
 /* The question and the prompts: Figma "Label 1", in the text colour */
@@ -452,10 +462,11 @@ main > .section.full-width .conversation-canvas {
   color: transparent;
 }
 
-/* The sliding prompt: it moves inside the field only, and the clicks go to the field */
+/* The sliding prompt: it moves inside the field only (after the 8px), and the clicks go to
+   the field */
 .conversation-canvas .conversation-canvas-prompts {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 var(--space-200);
   display: flex;
   align-items: center;
   overflow: hidden;

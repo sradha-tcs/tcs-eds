@@ -111,13 +111,15 @@ Default and Secondary:
         <button class="conversation-canvas-menu-toggle" aria-expanded aria-controls>…</button>
         <form class="conversation-canvas-search" role="search" [action]>
           <label class="visually-hidden" for>…</label>
-          <div class="conversation-canvas-field">
-            <input class="conversation-canvas-input" type="search" name="q" placeholder>
-            <span class="conversation-canvas-prompts" aria-hidden="true">
-              <span class="conversation-canvas-prompt">Ask us about our services</span>
-            </span>
+          <div class="conversation-canvas-input-area">
+            <div class="conversation-canvas-field">
+              <input class="conversation-canvas-input" type="search" name="q" placeholder>
+              <span class="conversation-canvas-prompts" aria-hidden="true">
+                <span class="conversation-canvas-prompt">Ask us about our services</span>
+              </span>
+            </div>
+            <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
           </div>
-          <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
           <p class="conversation-canvas-status" role="status"></p>
         </form>
       </div>
@@ -154,8 +156,18 @@ browsers that can recognise speech (Web Speech API).
 
 ### Search bar (Figma "Prompt input")
 
-599 × 72px, white, a 2px grey border, a soft blue 4px ring and an 11px background blur.
-32px before the text, 24px after the buttons, 12px between the text and the buttons. The
+White, with a 2px grey border, a soft blue 4px ring and an 11px background blur. It is built
+like the Figma frames, one box in the other:
+
+| Figma frame | Element | Size | Padding |
+|---|---|---|---|
+| Prompt input | `form.conversation-canvas-search` | 599 × 72px | 12px |
+| Input area CTA | `div.conversation-canvas-input-area` | 575 × 48px | 4px 12px |
+| Search | `div.conversation-canvas-field` | 467 × 23px | 8px before the text |
+| Controls | `div.conversation-canvas-controls` | 84 × 36px | 12px between the buttons |
+
+Figma draws the border inside the frame, over the padding; an inset shadow does the same, so
+the padding stays 12px (a CSS border would take 2px more). The
 microphone and submit buttons are 36px circles with 16px icons (the microphone is Figma's
 "Mic" icon, Size=16, node 7864:20182); the submit
 button is grey (Figma "Inactive") while the field is empty.
@@ -277,8 +289,8 @@ stays docked in the page until its slot leaves the top of the window.
   to that bar, with the cursor at the end, so typing goes on without a click.
 - **Size** (`.conversation-canvas-compact`, `isCompact` in `canvas-journey.js`):
   - full width at the page header (docked, or resting at the window bottom) and on the footer;
-  - 95% of the width while floating and on section Canvases
-    (`--conversation-canvas-compact-width`; 641px instead of 675px on desktop): only the
+  - 90% of the width while floating and on section Canvases
+    (`--conversation-canvas-compact-width`; about 608px instead of 675px on desktop): only the
     field gets narrower, the height (72px) and the round buttons don't change;
   - back to full width while the visitor uses the bar (focus in it, or its menu open);
   - the Primary dock keeps its width.

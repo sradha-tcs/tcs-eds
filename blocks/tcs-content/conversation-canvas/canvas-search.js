@@ -169,7 +169,12 @@ export default function buildSearchForm({
   field.className = 'conversation-canvas-field';
   field.append(input);
 
-  form.append(label, field, controls, status);
+  // Figma "Input area CTA": the field, then the buttons, in one row
+  const area = document.createElement('div');
+  area.className = 'conversation-canvas-input-area';
+  area.append(field, controls);
+
+  form.append(label, area, status);
   addPrompts(field, input, prompts);
   return form;
 }
