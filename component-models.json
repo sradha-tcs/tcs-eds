@@ -617,6 +617,28 @@
       },
       {
         "component": "select",
+        "name": "sectionStyle",
+        "label": "Style",
+        "description": "The background colour of the section. Default (blank) applies no colour; the section keeps its own spacing, inside the colour. On Dark, text, links and buttons turn light.",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Dark",
+            "value": "bg-dark"
+          }
+        ]
+      },
+      {
+        "component": "select",
         "name": "sectionWidth",
         "label": "Width Type",
         "description": "Full Width uses the whole screen width. Fixed Width centres the content at up to 1440px.",
@@ -648,28 +670,6 @@
           {
             "name": "With Right Space",
             "value": "text-width-right-space"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "name": "sectionStyle",
-        "label": "Style",
-        "description": "The background colour of the section; the section keeps its own spacing, inside the colour. On Dark, text, links and buttons turn light.",
-        "valueType": "string",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Grey",
-            "value": "bg-grey"
-          },
-          {
-            "name": "Dark",
-            "value": "bg-dark"
           }
         ]
       },
@@ -772,6 +772,28 @@
       },
       {
         "component": "select",
+        "name": "sectionStyle",
+        "label": "Style",
+        "description": "The background colour of the section. Default (blank) applies no colour; the section keeps its own spacing, inside the colour. On Dark, text, links and buttons turn light.",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Dark",
+            "value": "bg-dark"
+          }
+        ]
+      },
+      {
+        "component": "select",
         "name": "sectionWidth",
         "label": "Width Type",
         "description": "Full Width uses the whole screen width. Fixed Width centres the content at up to 1440px.",
@@ -803,28 +825,6 @@
           {
             "name": "With Right Space",
             "value": "text-width-right-space"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "name": "sectionStyle",
-        "label": "Style",
-        "description": "The background colour of the section; the section keeps its own spacing, inside the colour. On Dark, text, links and buttons turn light.",
-        "valueType": "string",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Grey",
-            "value": "bg-grey"
-          },
-          {
-            "name": "Dark",
-            "value": "bg-dark"
           }
         ]
       },

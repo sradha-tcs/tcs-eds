@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Proxy Section Style position and Default (verified on branch `feature/section` from `tcs-eds` `07f1f6f`)
+
+- **Style** is the first TCS field, right after Section Name (Proxy Section and Columns
+  Container), as in the requirements. The model check enforces the position.
+- **Default (blank) applies no colour:** `legacyStyle()` removed, so values saved with the
+  former Style Mode / Background Color no longer colour a section. The model check and
+  unit tests confirm Default sets no class.
+
 ## 2026-12-31: Proxy Section Image Overlay and Focal Point removed (verified on branch `feature/section` from `tcs-eds` `a6238c9`)
 
 - `backgroundOverlay` and `backgroundPosition` removed from the dialog, `section-config.js`

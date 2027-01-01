@@ -29,7 +29,8 @@ export const TEXT_WIDTHS = ['text-width-default', 'text-width-right-space'];
  *   .light        band (no gap, padded inside) on --color-background-alt
  *   .theme-light  light roles, so Grey stays light inside a dark context
  *   .dark         dark roles (light text, links, buttons) and a Blue 950 band
- * Default ("") adds nothing: the section inherits the page (or parent) colours.
+ * Default ("", blank) adds nothing, so no colour applies: the background stays
+ * transparent and the section shows the page (or parent) colours.
  */
 export const SECTION_STYLES = {
   '': { label: 'Default', classes: [], figma: 'No fill: the page (or parent) background shows' },
@@ -80,18 +81,6 @@ export function readValue(data, key, legacyKey) {
 }
 
 /**
- * The Style of a section saved before the Style field, from the former Style Mode
- * and Background Color fields, matching how they looked: Dark Mode (both dark
- * colours were Blue 950) is Dark, Light grey is Grey, White and None are Default.
- * @param {DOMStringMap|Object} data The section dataset (lowercase keys)
- * @returns {string} A SECTION_STYLES value
- */
-export function legacyStyle(data) {
-  if (String(data.stylemode || '').trim() === 'dark') return 'bg-dark';
-  return String(data.backgroundcolorlight || '').trim() === 'light-canvas' ? 'bg-grey' : '';
-}
-
-/**
  * Resolves the effective TCS configuration of a section from its data attributes
  * (set from the section properties by the delivery pipeline on published pages,
  * and by AEM in the editor). Invalid or incompatible values fall back to the
@@ -111,10 +100,9 @@ export function resolveSectionConfig(data = {}) {
 
   const sectionWidth = pick(readValue(data, 'sectionwidth', 'contentwidth'), SECTION_WIDTHS, SECTION_DEFAULTS.sectionWidth, 'Width Type');
   const textWidth = pick(data.textwidth, TEXT_WIDTHS, SECTION_DEFAULTS.textWidth, 'Text width');
-  // Once saved (even as Default), Style decides; before that the former fields do.
-  const sectionStyle = data.sectionstyle === undefined
-    ? legacyStyle(data)
-    : pick(data.sectionstyle, Object.keys(SECTION_STYLES), SECTION_DEFAULTS.sectionStyle, 'Style');
+  // Blank (Default) or never saved: no colour. Former Style Mode / Background Color
+  // values are ignored, so only the Style field can colour a section.
+  const sectionStyle = pick(data.sectionstyle, Object.keys(SECTION_STYLES), SECTION_DEFAULTS.sectionStyle, 'Style');
 
   const imageSrc = String(data.backgroundimage || '').trim();
   const image = imageSrc ? {

@@ -115,9 +115,9 @@ that lazy-loads a decorative background image.
 
 | Field | Label | Data attribute | Result |
 |---|---|---|---|
+| `sectionStyle` | Style (first TCS field, right after Section Name) | `data-sectionstyle` | Default (blank) applies no colour: no class, transparent background. Grey: `.bg-grey.theme-light.light` (Grey 050 band, light roles). Dark: `.bg-dark.dark` (Blue 950 band, light text, links and buttons). Colours, roles and band spacing all come from global.css. |
 | `sectionWidth` | Width Type | `data-sectionwidth`, else `data-contentwidth` (saved before the rename) | `.full-width` (default) / `.fixed-width`; layout in global.css |
 | `textWidth` | Text width | `data-textwidth` | `.text-width-right-space`: from 75rem the default content takes the left half of the row; blocks keep their width. Default `text-width-default` adds no class. |
-| `sectionStyle` | Style | `data-sectionstyle`, else `data-stylemode` / `data-backgroundcolorlight` (saved before Style) | Default (blank) adds no class. Grey: `.bg-grey.theme-light.light` (Grey 050 band, light roles). Dark: `.bg-dark.dark` (Blue 950 band, light text, links and buttons). Colours, roles and band spacing all come from global.css. |
 | `roundedEdge` | Rounded Edge | `data-roundededge` | `.rounded-edge`, `--section-border-radius` |
 | `backgroundImage` | Background Image | `data-backgroundimage` (URL) | `.has-background-image > .section-background` |
 | `backgroundImageDescription` | Image alt text | `data-backgroundimagedescription` | Empty: decorative CSS background, `aria-hidden`. Filled: `<picture>` with that alt text. |
@@ -129,10 +129,10 @@ Notes:
   as in the requirements: Default, Grey, Dark. Navy (`bg-navy-color`) and Dark
   Green (`bg-dark-green`) are not added yet (no approved colour token); a saved
   value that isn't approved falls back to Default with a console warning.
-- **Sections saved before Style** keep their look (`legacyStyle()`): Dark Mode is
-  Dark (both former dark colours were Blue 950), Light grey is Grey, White and
-  None are Default. Once Style is saved, even as Default, it decides. Their dialog
-  shows Default until an author saves a Style.
+- **Default means no colour (2027-01-01, as in the requirements):** blank or never
+  saved, the section gets no class. Values saved with the former Style Mode /
+  Background Color fields are ignored, so a section saved as Dark Mode or Light grey
+  shows no colour until an author picks Grey or Dark.
 - **Image Overlay and Image Focal Point removed (2026-12-31, on request):** every
   background image has the theme overlay (`--color-surface-image-overlay`) so text stays
   readable, and is cropped around its centre. Values saved earlier
@@ -219,7 +219,7 @@ the next build, and the validation confirms they're present.
 
 ## Regression scenarios
 
-- Style Default, Grey and Dark, with Fixed Width and Full Width; a section saved with the former Style Mode / Background Color.
+- Style Default, Grey and Dark, with Fixed Width and Full Width; a section saved with the former Style Mode / Background Color (no colour).
 - Rounded Edge on and off, with and without a background image.
 - Background image, decorative and meaningful, in each Style (the overlay is always on; the image is centred).
 - Width Type: a section saved with `contentWidth` (old), one saved with `sectionWidth`, and one with neither (Full Width).

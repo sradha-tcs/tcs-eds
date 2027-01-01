@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ANCHOR_PATTERN, SECTION_DEFAULTS, SECTION_STYLES, SECTION_WIDTHS, TEXT_WIDTHS,
-  legacyStyle, readValue, resolveSectionConfig, toAnchorId,
+  readValue, resolveSectionConfig, toAnchorId,
 } from '../../../../blocks/tcs-proxy/proxy-section/section-config.js';
 
 describe('defaults', () => {
@@ -74,17 +74,15 @@ describe('Style', () => {
     assert.equal(c.sectionStyle, '');
     assert.equal(c.warnings.length, 1);
   });
-  it('sections saved before the Style field keep their look', () => {
-    assert.equal(legacyStyle({ stylemode: 'dark', backgroundcolordark: 'dark-panel' }), 'bg-dark');
-    assert.equal(legacyStyle({ stylemode: 'dark', backgroundcolorlight: 'light-canvas' }), 'bg-dark');
-    assert.equal(legacyStyle({ stylemode: 'light', backgroundcolorlight: 'light-canvas' }), 'bg-grey');
-    assert.equal(legacyStyle({ stylemode: 'light', backgroundcolorlight: 'light-panel', backgroundcolordark: 'dark-canvas' }), '');
-    assert.equal(legacyStyle({ stylemode: 'light', backgroundcolorlight: 'none' }), '');
-    assert.equal(resolveSectionConfig({ stylemode: 'dark' }).sectionStyle, 'bg-dark');
+  it('blank or never saved is Default: no colour, no warning', () => {
+    assert.equal(resolveSectionConfig({ sectionstyle: '' }).sectionStyle, '');
+    assert.equal(resolveSectionConfig({ sectionstyle: '  ' }).sectionStyle, '');
+    assert.deepEqual(resolveSectionConfig({ sectionstyle: '' }).warnings, []);
   });
-  it('a saved Style wins over the former fields, Default included', () => {
-    assert.equal(resolveSectionConfig({ sectionstyle: 'bg-grey', stylemode: 'dark' }).sectionStyle, 'bg-grey');
-    assert.equal(resolveSectionConfig({ sectionstyle: '', stylemode: 'dark' }).sectionStyle, '');
+  it('former Style Mode / Background Color values apply no colour', () => {
+    const c = resolveSectionConfig({ stylemode: 'dark', backgroundcolorlight: 'light-canvas', backgroundcolordark: 'dark-panel' });
+    assert.equal(c.sectionStyle, '');
+    assert.deepEqual(c.warnings, []);
   });
 });
 

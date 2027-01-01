@@ -164,6 +164,8 @@ async function validate() {
   check(same(optionValues('sectionStyle'), Object.keys(config.SECTION_STYLES)), 'Style options match section-config.js');
   check(field('sectionStyle').value === config.SECTION_DEFAULTS.sectionStyle, 'Style default matches');
   check((field('sectionStyle').options || []).every((o) => config.SECTION_STYLES[o.value]?.label === o.name), 'Style labels match');
+  check(tcsNames[0] === 'sectionStyle', 'Style is the first TCS field (right after Section Name, as in the requirements)', tcsNames[0]);
+  check(config.SECTION_STYLES[''].classes.length === 0, 'Style Default (blank) applies no colour (no classes)');
   Object.values(config.SECTION_STYLES).forEach((style) => {
     style.classes.forEach((cls) => {
       check(new RegExp(`\\.${cls}\\b`).test(globalCss), `Style ${style.label}: global.css styles .${cls}`);

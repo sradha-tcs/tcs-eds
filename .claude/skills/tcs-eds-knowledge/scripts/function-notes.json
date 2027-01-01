@@ -544,11 +544,6 @@
       "purpose": "True for the string or boolean `true` (case and whitespace ignored).",
       "returns": "boolean"
     },
-    "blocks/tcs-proxy/proxy-section/section-config.js#legacyStyle": {
-      "purpose": "The Style of a section saved before the Style field, from the former Style Mode and Background Color values, matching how they looked.",
-      "returns": "`'bg-dark'` for Dark Mode, `'bg-grey'` for Light grey, `''` (Default) otherwise",
-      "limitations": "Used only while `sectionstyle` was never saved; a saved Style, even Default, wins."
-    },
     "blocks/tcs-proxy/proxy-section/section-config.js#readValue": {
       "purpose": "A property under its current name, else under the name existing content saved it with (`sectionwidth`, else `contentwidth`).",
       "returns": "the value, or `undefined` when neither is set",
