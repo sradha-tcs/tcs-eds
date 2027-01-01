@@ -1,8 +1,8 @@
 /*
  * Image Composition (tcs-content/image-composition)
- * A full-width band (Black, Dark, Light or Navy background): centred title, description
- * and up to two calls to action, with up to nine Collage Image Items placed around
- * them.
+ * A full-width band (Black, Dark, Dark Green, Navy, Grey or Light background): centred
+ * title, description and up to two calls to action, with nine Collage Image Items
+ * placed around them.
  *
  * Authoring contract (_image-composition.json): a key-value block. Rows whose first
  * cell names a block property are settings; every other row is a Collage Image Item
@@ -11,7 +11,7 @@
  * Sections: 1 imports, 2 constants, 3 parsing, 4 validation and normalization (in
  * image-composition-config.js), 5 DOM helpers, 6 background, 7 content and CTAs,
  * 8 collage images, 9 treatments, 10 zig-zag (CSS only), 11 parallax, 12 pause / play
- * button, 13 decorate.
+ * button, 13 animation trigger, 14 decorate.
  */
 
 /* ================================================================ 1. imports */
@@ -20,6 +20,7 @@ import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
   IMAGE_TREATMENTS,
+  MAX_IMAGES,
   assignSlots,
   blockClassesOf,
   ctaClassesOf,
@@ -69,6 +70,16 @@ const NEW_WINDOW_NOTE = ' (opens in a new tab)';
 /** Editor-only notes on items that cannot be shown (fixed English, as agreed). */
 const NOTE_MISSING_IMAGE = 'Collage image: add an image. Not shown on the page.';
 const NOTE_EXTRA_IMAGE = 'Collage image: only the first 9 images are shown. Not shown on the page.';
+
+/**
+ * Editor-only note when the collage has fewer than nine images (fixed English, as agreed).
+ * @param {number} count Images placed
+ * @returns {string}
+ */
+function noteFewImages(count) {
+  const missing = MAX_IMAGES - count;
+  return `Collage images: ${count} of ${MAX_IMAGES} added. Add ${missing} more; the design has ${MAX_IMAGES}.`;
+}
 
 /** The pause / play button's name in each state. */
 const LABEL_PAUSE = 'Pause animation';
@@ -206,8 +217,8 @@ function adoptInstrumentation(cell, target) {
  * A picture of an authored image, keeping its instrumentation and intrinsic size.
  * Same-origin images get optimized sources; others are used as they are, because
  * createOptimizedPicture keeps only the path.
- * Always lazy (PERF-02: this block is not first on the page by design); when it is in
- * the first section, aem.js waitForFirstImage makes its first image eager.
+ * Always lazy (PERF-02): the block is never the first block on a page, so none of its
+ * images is the page's LCP image.
  * @param {{src: string, img: Element|null, link: Element|null}} source From imageSourceOf
  * @param {string} alt Empty for a decorative image
  * @param {object[]} breakpoints
@@ -372,15 +383,6 @@ function buildContent(config, cells) {
 /* ===================================================== 8. collage images */
 
 /**
- * True when an item has an image to show (an <img> or a link to an image).
- * @param {{source: object|null}} item From readItem
- * @returns {boolean}
- */
-function hasImage(item) {
-  return Boolean(item.source);
-}
-
-/**
  * Turns an item row into a placed photo: item > parallax layer > float layer > picture.
  * The row element itself is kept, so its editor instrumentation stays.
  * @param {{row: Element, source: object, alt: string, treatment: string}} item From readItem
@@ -413,24 +415,31 @@ function markUnplaced(row, note) {
  * The photo layer, behind the content, and the items that cannot be shown. On the
  * page, those items are left out (with a console warning). In the editor they become
  * marked placeholders in their own list below the content, in authoring order, so
- * authors can see and select them (the photo layer is behind the content).
+ * authors can see and select them (the photo layer is behind the content); the list
+ * starts with a count when the collage has fewer than nine images.
  * @param {Element[]} rows Item rows in authoring order
  * @param {boolean} editor
  * @returns {{collage: HTMLElement, unplaced: HTMLElement|null, photoCount: number}}
  */
 function buildCollage(rows, editor) {
   const collage = element('div', 'image-composition-collage');
+  // an item has an image to show when readItem found one (an <img> or a link to an image)
+  const hasImage = (item) => Boolean(item.source);
   const { placed, missing, extra } = assignSlots(rows.map(readItem), hasImage);
 
   placed.forEach((item, index) => decoratePhoto(item, index + 1));
   collage.append(...placed.map((item) => item.row));
 
   let unplaced = null;
-  if (editor && (missing.length || extra.length)) {
+  const tooFew = placed.length < MAX_IMAGES;
+  if (editor && (missing.length || extra.length || tooFew)) {
     missing.forEach((item) => markUnplaced(item.row, NOTE_MISSING_IMAGE));
     extra.forEach((item) => markUnplaced(item.row, NOTE_EXTRA_IMAGE));
     const shown = new Set(placed.map((item) => item.row));
     unplaced = element('div', 'image-composition-unplaced');
+    if (tooFew) {
+      unplaced.append(element('p', ['image-composition-note', 'image-composition-count'], noteFewImages(placed.length)));
+    }
     unplaced.append(...rows.filter((row) => !shown.has(row)));
   } else if (missing.length || extra.length) {
     // eslint-disable-next-line no-console
@@ -584,7 +593,35 @@ function buildAnimationToggle(block, onPlay) {
   return button;
 }
 
-/* ============================================================ 13. decorate */
+/* =================================================== 13. animation trigger */
+
+/**
+ * Animation trigger On page load (motion-on-load, Additional properties): the site's
+ * block animation (setupBlockAnimation in scripts.js, after decorate) waits until the
+ * block scrolls into view; this plays it as soon as it is set up instead. Nothing to
+ * do without an Animation type, in the editor or with reduced motion, where the site
+ * doesn't set it up. Motion speed is CSS only (image-composition.css, section 13).
+ * @param {Element} block
+ * @param {boolean} editor
+ */
+function playAnimationOnLoad(block, editor) {
+  const { classList } = block;
+  const animated = [...classList].some((name) => name.startsWith('animate-') && name !== 'animate-none');
+  if (!classList.contains('motion-on-load') || !animated || editor) return;
+  if (classList.contains('hide-block')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new MutationObserver(() => {
+    if (!classList.contains('animate-ready')) return;
+    observer.disconnect();
+    // two frames, so the hidden start state is painted first and the transition runs
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => classList.add('animate-in'));
+    });
+  });
+  observer.observe(block, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ============================================================ 14. decorate */
 
 /**
  * Loads and decorates the Image Composition block.
@@ -610,5 +647,6 @@ export default function decorate(block) {
   const zigzag = photoCount > 0 && hasZigzag(config.imageAnimation);
   const toggle = zigzag ? buildAnimationToggle(block, catchUp) : null;
   if (zigzag) pauseWhenOffscreen(block);
+  playAnimationOnLoad(block, editor);
   block.replaceChildren(...[backdrop, content, toggle, collage, unplaced].filter(Boolean));
 }

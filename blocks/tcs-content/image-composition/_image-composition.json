@@ -277,7 +277,7 @@
           "component": "select",
           "name": "backgroundColor",
           "label": "Background color",
-          "description": "The colour behind the collage. Black (default) and Dark: #0C0C0D, with light text. Light: white, with dark text. Navy: a deeper navy, with light text.",
+          "description": "The colour behind the collage. Black (default) and Dark: #0C0C0D, with light text. Dark Green: #0F3D2E, with light text. Navy: a deeper navy, with light text. Grey: light grey #F5F5F5, with dark text. Light: white, with dark text.",
           "valueType": "string",
           "value": "",
           "options": [
@@ -292,13 +292,23 @@
             },
 
             {
-              "name": "Light",
-              "value": "bg-light"
+              "name": "Dark Green",
+              "value": "bg-dark-green"
             },
 
             {
               "name": "Navy",
               "value": "bg-navy-color"
+            },
+
+            {
+              "name": "Grey",
+              "value": "bg-grey"
+            },
+
+            {
+              "name": "Light",
+              "value": "bg-light"
             }
           ]
         },
@@ -383,7 +393,134 @@
         },
 
         {
-          "...": "../../../models/_additional-properties.json#/fields"
+          "...": "../../../models/_additional-properties.json#/fields/additional-properties"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_anchor"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_hide-block"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_animation"
+        },
+
+        {
+          "component": "select",
+          "name": "classes_motionSpeed",
+          "label": "Motion Speed",
+          "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Medium",
+              "value": ""
+            },
+
+            {
+              "name": "Fast",
+              "value": "motion-fast"
+            },
+
+            {
+              "name": "Slow",
+              "value": "motion-slow"
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "!!": [
+                  {
+                    "var": "classes_animation"
+                  }
+                ]
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  "animate-none"
+                ]
+              }
+            ]
+          }
+        },
+
+        {
+          "component": "select",
+          "name": "classes_animationTrigger",
+          "label": "Animation Trigger",
+          "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "On Scroll / Viewport Entry",
+              "value": ""
+            },
+
+            {
+              "name": "On Page Load",
+              "value": "motion-on-load"
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "!!": [
+                  {
+                    "var": "classes_animation"
+                  }
+                ]
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  "animate-none"
+                ]
+              }
+            ]
+          }
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingLeft"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingRight"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingTop"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_paddingBottom"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginLeft"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginRight"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginTop"
+        },
+
+        {
+          "...": "../../../models/_additional-properties.json#/fields/classes_marginBottom"
         }
       ]
     },
@@ -395,7 +532,7 @@
           "component": "reference",
           "name": "image",
           "label": "Image",
-          "description": "Up to nine images; the order decides each image's place in the collage.",
+          "description": "Add nine images (the design has nine); the order places them clockwise from the top left.",
           "required": true,
           "multi": false
         },

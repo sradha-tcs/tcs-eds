@@ -25,10 +25,13 @@ export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondar
 export const TITLE_WEIGHTS = ['', 'title-regular'];
 export const DESCRIPTION_SIZES = ['', 'title-18'];
 /**
- * Background color: '' is Black (the model default), bg-dark is Dark, bg-light is Light,
- * bg-navy-color is Navy. Black and Dark are both rgb(12 12 13), as the sheet asks.
+ * Background color: '' is Black (the model default), bg-dark is Dark, bg-dark-green is
+ * Dark Green, bg-navy-color is Navy, bg-grey is Grey, bg-light is Light. Black and Dark
+ * are both rgb(12 12 13), as the sheet asks.
  */
-export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-light', 'bg-navy-color'];
+export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-dark-green', 'bg-navy-color', 'bg-grey', 'bg-light'];
+/** The Background colors with dark text (theme-light); every other one has light text. */
+export const LIGHT_BACKGROUNDS = ['bg-grey', 'bg-light'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 /** The Image animation values whose images follow the scroll (the parallax). */
 export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];
@@ -251,14 +254,15 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
 }
 
 /**
- * The global theme of a Background color: Light takes the light colour roles
- * (theme-light), Dark and Navy the dark ones (theme-dark: light text, buttons and
- * focus ring). Set on the block itself, so it doesn't follow its section's Style Mode.
+ * The global theme of a Background color: Grey and Light take the light colour roles
+ * (theme-light), Black, Dark, Dark Green and Navy the dark ones (theme-dark: light
+ * text, buttons and focus ring). Set on the block itself, so it doesn't follow its
+ * section's Style Mode.
  * @param {string} backgroundColor From normalizeConfig
  * @returns {'theme-light'|'theme-dark'}
  */
 export function themeOf(backgroundColor) {
-  return backgroundColor === 'bg-light' ? 'theme-light' : 'theme-dark';
+  return LIGHT_BACKGROUNDS.includes(backgroundColor) ? 'theme-light' : 'theme-dark';
 }
 
 /**
