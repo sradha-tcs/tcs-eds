@@ -15,6 +15,3 @@ blocks/tcs-proxy/proxy-section/upstream-baseline.json
 # TCS proxy components: authoring-time model files and build tools, not site code
 blocks/tcs-proxy/*/*.model.json
 blocks/tcs-proxy/shared/*
-
-# AEM content packages: downloads for authors, not site files
-content-packages/*
