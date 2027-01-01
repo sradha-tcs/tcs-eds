@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel "Counter between Arrows" navigation style (verified on branch `feature/gen-carousel` at `99461ef`)
+
+- New Arrow navigation style option `arrows-counter-inline` ("← 01 / 05 → Counter between
+  Arrows", per the design screenshot): the counter (14px) between two plain straight arrows
+  (16px icon, 24px hit area, no circle), centred below the slides, no dots; hover turns the
+  arrow to the action colour; light on Dark / Dark Green / Navy. Manual Scroll only, like the
+  other arrow styles. Existing styles unchanged (re-measured). Unit tests 97/97.
+
 ## 2027-01-01: Gen Carousel counter controls enlarged (verified on branch `feature/gen-carousel` at `4f7b785`)
 
 - On request, Counter with Arrows is larger than the design: counter 16px

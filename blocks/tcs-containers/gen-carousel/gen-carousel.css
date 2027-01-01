@@ -473,6 +473,46 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 /*
+ * Arrow navigation style ← 01 / 05 → Counter between Arrows (arrows-counter-inline), per
+ * the design: the counter between two plain arrows (no circle), centred below the slides.
+ * The buttons keep a 24px hit area (WCAG 2.5.8) around the 16px arrows.
+ */
+.gen-carousel .gen-carousel-controls.gen-carousel-controls-counter-inline {
+  flex-wrap: nowrap;
+  gap: var(--space-200);
+}
+
+.gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .gen-carousel-counter {
+  font-size: var(--font-size-scale-2); /* 14px */
+  color: var(--color-text-primary);
+}
+
+.gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button {
+  width: var(--space-600);
+  height: var(--space-600);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button::after {
+  width: var(--space-400);
+  height: var(--space-400);
+}
+
+.gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button:where(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-action-primary);
+}
+
+.gen-carousel.arrows-counter-inline .gen-carousel-controls-counter-inline .button.icon-button:where([aria-disabled='true']) {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+/*
  * Legacy & Arrow navigation style variants (kept for backward compatibility)
  */
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {

@@ -137,7 +137,7 @@
           "valueType": "string",
           "name": "arrowNavigationStyle",
           "label": "Arrow navigation style",
-          "description": "Default: no arrows, only the dots below the slides. Arrows: previous / next arrows inline with the dots. 01 / 05 Counter with Arrows: a slide counter with arrows instead of the dots. Arrows show with Manual Scroll; the pause button stays with Auto Scroll.",
+          "description": "Default: no arrows, only the dots below the slides. Arrows: previous / next arrows inline with the dots. 01 / 05 Counter with Arrows: a slide counter with arrows instead of the dots, on the slide. ← 01 / 05 → Counter between Arrows: the counter between two small arrows, centred below the slides. Arrows show with Manual Scroll; the pause button stays with Auto Scroll.",
           "value": "default",
           "options": [
             {
@@ -151,6 +151,10 @@
             {
               "name": "01 / 05 Counter with Arrows",
               "value": "arrows-counter"
+            },
+            {
+              "name": "← 01 / 05 → Counter between Arrows",
+              "value": "arrows-counter-inline"
             }
           ]
         },

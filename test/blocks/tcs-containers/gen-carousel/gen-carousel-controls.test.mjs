@@ -2,7 +2,7 @@
  * Unit tests of the Gen Carousel controls layout
  * (blocks/tcs-containers/gen-carousel/gen-carousel-controls.js). Run: node --test test/
  * Arrow navigation style values follow the block description sheet:
- * default (no arrows), arrows, arrows-counter.
+ * default (no arrows), arrows, arrows-counter, arrows-counter-inline.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,6 +32,7 @@ describe('readArrowStyle', () => {
   });
   it('Counter with Arrows defaults to straight arrows (design)', () => {
     assert.equal(readArrowStyle(classList('gen-carousel', 'arrows-counter')), 'arrow-block');
+    assert.equal(readArrowStyle(classList('gen-carousel', 'arrows-counter-inline')), 'arrow-block');
   });
   it('an authored arrow style wins', () => {
     assert.equal(readArrowStyle(classList('gen-carousel', 'arrows-counter', 'arrow-inline')), 'arrow-inline');
@@ -56,6 +57,15 @@ describe('controlsLayout', () => {
     const layout = controlsLayout({ nav: MANUAL, navigationStyle: 'arrows-counter' });
     assert.equal(layout.arrows, 'counter');
     assert.equal(layout.dots, false);
+  });
+  it('← 01 / 05 → Counter between Arrows: counter between the arrows, no dots', () => {
+    const layout = controlsLayout({ nav: MANUAL, navigationStyle: 'arrows-counter-inline' });
+    assert.equal(layout.arrows, 'counter-inline');
+    assert.equal(layout.dots, false);
+  });
+  it('the existing styles are unchanged by the new one', () => {
+    assert.equal(readNavigationStyle(classList('gen-carousel', 'arrows-counter')), 'arrows-counter');
+    assert.equal(readNavigationStyle(classList('gen-carousel', 'arrows-counter-inline')), 'arrows-counter-inline');
   });
   it('Auto Scroll shows no arrows, only the dots', () => {
     NAVIGATION_STYLES.forEach((navigationStyle) => {

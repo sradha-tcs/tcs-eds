@@ -324,6 +324,13 @@ export default async function decorate(block) {
       arrows.append(...createArrows());
       bar.classList.add('gen-carousel-controls-counter');
       bar.append(counter, arrows);
+    } else if (layout.arrows === 'counter-inline') {
+      // ← 01 / 05 →: the counter between the arrows, centred below the slides
+      counter = document.createElement('p');
+      counter.className = 'gen-carousel-counter';
+      const [prev, next] = createArrows();
+      bar.classList.add('gen-carousel-controls-counter-inline');
+      bar.append(prev, counter, next);
     } else if (layout.arrows === 'inline') {
       const [prev, next] = createArrows();
       bar.append(prev, createDots(), next);

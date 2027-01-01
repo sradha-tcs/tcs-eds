@@ -1017,7 +1017,7 @@
     "blocks/tcs-containers/gen-carousel/gen-carousel-controls.js#controlsLayout": {
       "stage": "lazy: gen-carousel.js `decorate()`",
       "sideEffects": "none (pure)",
-      "purpose": "Which controls show: Default = dots, Arrows = arrows inline with the dots, Counter = 01 / 05 counter and arrows without dots; Auto Scroll shows no arrows (dots and pause button). Never loops.",
+      "purpose": "Which controls show: Default = dots, Arrows = arrows inline with the dots, Counter = 01 / 05 counter and arrows on the slide without dots, Counter between Arrows (arrows-counter-inline) = ← 01 / 05 → centred below the slides without dots; Auto Scroll shows no arrows (dots and pause button). Never loops.",
       "returns": "Object (`{ arrows, dots, loop, hideEnds }`)",
       "tests": "`test/blocks/tcs-containers/gen-carousel/gen-carousel-controls.test.mjs` (`node --test test/`)"
     },
