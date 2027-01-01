@@ -281,7 +281,7 @@ main > .section.full-width .conversation-canvas {
 .conversation-canvas .conversation-canvas-bar {
   display: flex;
   align-items: center;
-  gap: var(--space-400);
+  gap: 1.0625rem; /* 17px, Figma: Prompt bar gap (59px button + 17px + 599px field = 675px) */
   inline-size: 100%;
   max-inline-size: var(--footer-prompt-max-width);
 }

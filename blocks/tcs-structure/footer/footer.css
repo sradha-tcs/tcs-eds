@@ -12,16 +12,49 @@
 /* 1. Footer and background glows ------------------------------------------- */
 
 /*
- * Figma "bg": a blurred blue (left) and yellow (right) shape at 30% opacity whose centres
- * lie below the bottom edge, so only their soft tops show behind the bottom of the footer.
- * Same shapes as the Conversation Canvas glows (conversation-canvas.css, section 2).
+ * Figma "Footer": one white frame behind the Conversation Canvas and the utility strip.
+ * The glows (section "bg") stay inside it (overflow: clip) and behind its content
+ * (isolation: isolate with z-index: -1).
  */
 .footer {
-  background:
-    radial-gradient(32rem 32rem at 25% calc(100% + 14rem), color-mix(in srgb, var(--color-action-primary) 30%, transparent), transparent),
-    radial-gradient(30rem 24rem at 88% calc(100% + 10rem), color-mix(in srgb, var(--color-yellow-500) 30%, transparent), transparent),
-    var(--color-surface-panel);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--color-surface-panel);
   color: var(--color-text-primary);
+}
+
+/*
+ * Figma "bg": a blue (left) and a yellow (right) shape at 30% opacity, blurred by 222px,
+ * mostly below the bottom edge, so only their soft tops show.
+ */
+.footer::before,
+.footer::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(13.875rem); /* 222px, Figma: layer blur */
+  content: '';
+  pointer-events: none;
+}
+
+/* Figma "blue": 720 x 514px, left 0, bottom -477px */
+.footer::before {
+  inset-inline-start: 0;
+  inset-block-end: -29.8125rem;
+  inline-size: 45rem;
+  block-size: 32.125rem;
+  background-color: var(--color-action-primary);
+}
+
+/* Figma "yellow": 664 x 474px, right -160px, bottom -394px */
+.footer::after {
+  inset-inline-end: -10rem;
+  inset-block-end: -24.625rem;
+  inline-size: 41.5rem;
+  block-size: 29.625rem;
+  background-color: var(--color-yellow-500);
 }
 
 /* 2. Conversation Canvas ---------------------------------------------------- */

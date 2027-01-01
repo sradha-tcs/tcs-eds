@@ -145,9 +145,13 @@ when `.footer-brand` is above it.
   mobile, 200px on tablet and 360px on desktop. It is a fixed space, never tied to the
   window height: Universal Editor's frame grows with the page, so a window-tall footer made
   the page grow without end there.
-- The footer paints the blue and yellow glows behind its whole height, so the Canvas panel in
-  the footer is see-through and its own glows are hidden (an authored Canvas background
-  image still shows).
+- The Canvas and the strip are one Figma frame ("Footer"): the footer paints the white
+  background and the glows behind both, so the Canvas panel in the footer is see-through and
+  its own glows are hidden (an authored Canvas background image still shows).
+- Glows (Figma "bg"): `::before` is the blue shape (720 × 514px, left 0, bottom −477px) and
+  `::after` the yellow one (664 × 474px, right −160px, bottom −394px), both at 30% opacity
+  with a 222px blur. The footer clips them (`overflow: clip`), so the page never scrolls
+  sideways.
 - Text: Body 3 (14px / 1.6). Copyright: Text/Section supporting. Links: Text/Secondary,
   the global hover colour and underline.
 
