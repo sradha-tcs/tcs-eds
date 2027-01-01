@@ -110,16 +110,16 @@ listed separately; their parent's entry names them where it matters.
 | [setFloating](#blocks-tcs-content-conversation-canvas-canvas-controller-js-setfloating) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:154` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [barRect](#blocks-tcs-content-conversation-canvas-canvas-controller-js-barrect) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:166` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [glide](#blocks-tcs-content-conversation-canvas-canvas-controller-js-glide) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:178` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [fieldOf](#blocks-tcs-content-conversation-canvas-canvas-controller-js-fieldof) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:192` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [handOverFocus](#blocks-tcs-content-conversation-canvas-canvas-controller-js-handoverfocus) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:202` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [shareQuestion](#blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestion) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:216` | no | no | on `input` in any Canvas field | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [restsAtWindow](#blocks-tcs-content-conversation-canvas-canvas-controller-js-restsatwindow) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:227` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [update](#blocks-tcs-content-conversation-canvas-canvas-controller-js-update) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:235` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [scheduleUpdate](#blocks-tcs-content-conversation-canvas-canvas-controller-js-scheduleupdate) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:288` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [listenOnce](#blocks-tcs-content-conversation-canvas-canvas-controller-js-listenonce) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:295` | no | no | first `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [shareQuestionFrom](#blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestionfrom) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:314` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [takeTypedQuestion](#blocks-tcs-content-conversation-canvas-canvas-controller-js-taketypedquestion) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:323` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
-| [registerCanvas](#blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:338` | yes | no | end of `decorate()` (not in Universal Editor, nor when hidden) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [fieldOf](#blocks-tcs-content-conversation-canvas-canvas-controller-js-fieldof) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:196` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [handOverFocus](#blocks-tcs-content-conversation-canvas-canvas-controller-js-handoverfocus) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:206` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [shareQuestion](#blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestion) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:220` | no | no | on `input` in any Canvas field | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [restsAtWindow](#blocks-tcs-content-conversation-canvas-canvas-controller-js-restsatwindow) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:231` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [update](#blocks-tcs-content-conversation-canvas-canvas-controller-js-update) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:239` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [scheduleUpdate](#blocks-tcs-content-conversation-canvas-canvas-controller-js-scheduleupdate) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:292` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [listenOnce](#blocks-tcs-content-conversation-canvas-canvas-controller-js-listenonce) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:299` | no | no | first `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [shareQuestionFrom](#blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestionfrom) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:318` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [takeTypedQuestion](#blocks-tcs-content-conversation-canvas-canvas-controller-js-taketypedquestion) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:327` | no | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
+| [registerCanvas](#blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas) | `blocks/tcs-content/conversation-canvas/canvas-controller.js:342` | yes | no | end of `decorate()` (not in Universal Editor, nor when hidden) | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [assignRoles](#blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:45` | yes | no | each `registerCanvas()` | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [dockTargets](#blocks-tcs-content-conversation-canvas-canvas-journey-js-docktargets) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:64` | no | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | [resolveJourney](#blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney) | `blocks/tcs-content/conversation-canvas/canvas-journey.js:98` | yes | no | after `decorate()`: on scroll, resize and body resize, once per animation frame | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2382,7 +2382,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
-Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: c92d178 2027-01-01.
+Applies the floating journey on the page: measures every registered Canvas, asks canvas-journey.js what should happen and sets the classes, `inert`, data attributes and the lift. Not used in Universal Editor. Last commit: c92d178 2027-01-01 (+ uncommitted changes).
 
 ### isShown (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-isshown"></a>
 
@@ -2407,7 +2407,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:111`: `if (!canvas.role || !canvas.slot || !isShown(canvas.block)) return measured;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### barHeight (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-barheight"></a>
 
@@ -2432,7 +2432,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:109`: `rowHeight: barHeight(canvas),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### placement (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-placement"></a>
 
@@ -2457,7 +2457,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:86`: `const roles = assignRoles(inPage.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### placeCanvases (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-placecanvases"></a>
 
@@ -2480,9 +2480,9 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:237`: `if (!allPlaced) placeCanvases();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:241`: `if (!allPlaced) placeCanvases();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### measureCanvases (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-measurecanvases"></a>
 
@@ -2505,9 +2505,9 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:238`: `const measured = measureCanvases();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:242`: `const measured = measureCanvases();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### footerTop (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-footertop"></a>
 
@@ -2530,9 +2530,9 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:244`: `footerTop: footerTop(),` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:248`: `footerTop: footerTop(),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### pageToneAt (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-pagetoneat"></a>
 
@@ -2555,9 +2555,9 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:278`: `active.row.dataset.background = pageToneAt(rect.top + rect.height / 2);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:282`: `active.row.dataset.background = pageToneAt(rect.top + rect.height / 2);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### setFloating (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-setfloating"></a>
 
@@ -2580,9 +2580,9 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:256`: `setFloating(canvas, floating);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:260`: `setFloating(canvas, floating);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### barRect (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-barrect"></a>
 
@@ -2591,7 +2591,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 1 | Function name | `barRect`, module-private |
 | 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:166` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Where a row's search bar is in the window, as the visitor sees it (with its size). |
+| 4 | Purpose | Where a row's search bar is in the window, as the visitor sees it (with its width). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | after `decorate()`: on scroll, resize and body resize, once per animation frame |
 | 7 | Input parameters | `row`: {HTMLElement\|null} row |
@@ -2607,7 +2607,7 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:179`: `const after = barRect(row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### glide (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-glide"></a>
 
@@ -2616,12 +2616,12 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 1 | Function name | `glide`, module-private |
 | 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:178` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Lets the row in use glide from where the visitor last saw a search bar to its new place, growing or shrinking from the size it had (a "FLIP" animation: measure, move, then animate the difference away). |
+| 4 | Purpose | Lets the row in use glide from where the visitor last saw a search bar to its new place, and its bar widen or narrow from the width it had (a "FLIP" animation: measure, move, then animate the difference away). The height never changes. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | after `decorate()`: on scroll, resize and body resize, once per animation frame |
 | 7 | Input parameters | `before`: {DOMRect\|null} before Where the previous search bar was, in the window; `row`: {HTMLElement\|null} row The row now in use |
 | 8 | Return value | nothing |
-| 9 | Side effects | a 380 ms Web Animations transform (position and size) on the row (skipped with reduced motion) |
+| 9 | Side effects | a 380 ms Web Animations move on the row and width change on its bar (skipped with reduced motion) |
 | 10 | Dependencies | `barRect` |
 | 11 | Consumers | update |
 | 12 | Related blocks | none |
@@ -2630,16 +2630,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:281`: `glide(before, active.row);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:285`: `glide(before, active.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### fieldOf (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-fieldof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `fieldOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:192` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:196` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The question field of a search bar row. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2655,16 +2655,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:205`: `const field = fieldOf(next);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:209`: `const field = fieldOf(next);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### handOverFocus (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-handoverfocus"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `handOverFocus`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:202` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:206` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | When another bar takes over while the visitor is typing, the focus moves to the new bar (same question, cursor at the end), so the visitor can go on typing without a click. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2680,16 +2680,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:282`: `handOverFocus(lastActive.row, active.row);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:286`: `handOverFocus(lastActive.row, active.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### shareQuestion (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestion"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `shareQuestion`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:216` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:220` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Shows the question typed in one field in every other field, so each search bar the visitor meets on the way already holds it. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2705,16 +2705,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:316`: `field?.addEventListener('input', () => shareQuestion(field));` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:320`: `field?.addEventListener('input', () => shareQuestion(field));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### restsAtWindow (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-restsatwindow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `restsAtWindow`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:227` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:231` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when a header Canvas rests at the bottom of the window: nothing else floats or is docked, and its slot is still below the line where a floating row would sit. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2730,16 +2730,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:253`: `const atWindow = restsAtWindow(canvas, measured[index].top, result);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:257`: `const atWindow = restsAtWindow(canvas, measured[index].top, result);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### update (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-update"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `update`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:235` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:239` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Measures the page, resolves the journey and applies the result. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2755,16 +2755,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:291`: `window.requestAnimationFrame(update);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:295`: `window.requestAnimationFrame(update);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### scheduleUpdate (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-scheduleupdate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `scheduleUpdate`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:288` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:292` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Runs update() once in the next animation frame, however many events come in. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2780,16 +2780,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:298`: `window.addEventListener('scroll', scheduleUpdate, { passive: true });` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:302`: `window.addEventListener('scroll', scheduleUpdate, { passive: true });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### listenOnce (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-listenonce"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `listenOnce`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:295` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:299` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Page-wide listeners, added once for all Canvases. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2805,16 +2805,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:344`: `listenOnce();` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:348`: `listenOnce();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### shareQuestionFrom (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-sharequestionfrom"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `shareQuestionFrom`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:314` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:318` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Shares the question of a row's field with the other search bars, as the visitor types. The voice button and a Suggestion put in the field send the same "input" event. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2830,16 +2830,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:343`: `shareQuestionFrom(canvas.row);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:347`: `shareQuestionFrom(canvas.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### takeTypedQuestion (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-taketypedquestion"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `takeTypedQuestion`, module-private |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:323` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:327` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Gives a Canvas added later the question already typed in another search bar. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2855,16 +2855,16 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 15 | Accessibility | only one search bar is usable at a time (the hidden ones are `inert`); the glide is skipped with reduced motion |
 | 16 | Performance | one passive scroll listener, one resize listener and one ResizeObserver for all Canvases; work batched in `requestAnimationFrame` |
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:339`: `takeTypedQuestion(canvas.row);` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:343`: `takeTypedQuestion(canvas.row);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### registerCanvas (canvas-controller.js) <a id="blocks-tcs-content-conversation-canvas-canvas-controller-js-registercanvas"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `registerCanvas (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:338` |
+| 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-controller.js:342` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Adds a Canvas to the journey. |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
@@ -2882,11 +2882,11 @@ Applies the floating journey on the page: measures every registered Canvas, asks
 | 17 | Existing tests | none (DOM; the rules are tested in canvas-journey and canvas-tone) |
 | 18 | Usage example | `registerCanvas({ block, row, slot, primary: false, floats: true })` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-journey.js`
 
-Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: c92d178 2027-01-01.
+Pure rules of the floating journey: the role of each Canvas and, for one scroll position, the journey state, the floating owner, the docked and approaching Canvas and the footer lift. No DOM. Unit-tested. Last commit: c92d178 2027-01-01 (+ uncommitted changes).
 
 ### assignRoles (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-assignroles"></a>
 
@@ -2911,7 +2911,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:86`: `const roles = assignRoles(inPage.map(placement));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### dockTargets (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-docktargets"></a>
 
@@ -2936,7 +2936,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-journey.js:105`: `const targets = dockTargets(canvases, scrollY);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### resolveJourney (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-resolvejourney"></a>
 
@@ -2959,9 +2959,9 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous; runs once per animation frame |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:239`: `const result = resolveJourney({` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:243`: `const result = resolveJourney({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ### isCompact (canvas-journey.js) <a id="blocks-tcs-content-conversation-canvas-canvas-journey-js-iscompact"></a>
 
@@ -2970,7 +2970,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 1 | Function name | `isCompact`, exported |
 | 2 | Source file | `blocks/tcs-content/conversation-canvas/canvas-journey.js:178` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | True when a Canvas's search bar is shown a bit smaller ("compact"). The bar keeps its full size at the page header (docked, or resting at the window bottom) and on the footer Canvas; it is compact while it floats and on section Canvases. The Primary dock keeps its size. The CSS gives a compact bar its full size again while the visitor uses it (focus, menu). |
+| 4 | Purpose | True when a Canvas's search bar is a little narrower ("compact"). The bar keeps its full width at the page header (docked, or resting at the window bottom) and on the footer Canvas; it is compact while it floats and on section Canvases. The Primary dock keeps its width. The CSS gives a compact bar its full width again while the visitor uses it (focus, menu). |
 | 5 | Ownership | TCS (new block, built from Figma TCS Design System V2, node 8052:22849) |
 | 6 | Lifecycle stage | after `decorate()`: on scroll, resize and body resize, once per animation frame |
 | 7 | Input parameters | `{ role, floating, atWindow }` |
@@ -2984,9 +2984,9 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 | 15 | Accessibility | none (no visible output) |
 | 16 | Performance | small and synchronous; runs once per animation frame |
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-journey.test.mjs` (`node --test test/`) |
-| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:258`: `const compact = !!canvas.role && isCompact({ role: canvas.role, floating, atWindow });` |
+| 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-controller.js:262`: `const compact = !!canvas.role && isCompact({ role: canvas.role, floating, atWindow });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c92d178 2027-01-01 |
+| 20 | Last verified revision | c92d178 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-menu.js`
 

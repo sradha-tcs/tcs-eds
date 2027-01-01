@@ -157,20 +157,20 @@ describe('footer lift', () => {
   });
 });
 
-describe('search bar size', () => {
-  it('is full size at the page header and on the footer', () => {
+describe('search bar width', () => {
+  it('is full width at the page header and on the footer', () => {
     assert.equal(isCompact({ role: ROLES.HEADER, floating: false, atWindow: false }), false);
     assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: true }), false);
     assert.equal(isCompact({ role: ROLES.FOOTER, floating: false, atWindow: false }), false);
   });
 
-  it('is compact while floating and on section Canvases', () => {
+  it('is a little narrower while floating and on section Canvases', () => {
     assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: false }), true);
     assert.equal(isCompact({ role: ROLES.SECTION, floating: false, atWindow: false }), true);
     assert.equal(isCompact({ role: ROLES.SECTION, floating: true, atWindow: false }), true);
   });
 
-  it('the Primary dock keeps its size', () => {
+  it('the Primary dock keeps its width', () => {
     assert.equal(isCompact({ role: ROLES.DOCK, floating: true, atWindow: false }), false);
   });
 });

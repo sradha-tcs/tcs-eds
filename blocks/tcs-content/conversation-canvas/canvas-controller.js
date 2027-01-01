@@ -9,7 +9,7 @@
  *   own row is hidden and inert, so only one search bar is ever in use);
  * - .conversation-canvas-yielding on a Primary (sticky) dock while another row is docked;
  * - data-canvas-at-window on a header Canvas whose row rests at the bottom of the window;
- * - .conversation-canvas-compact on a Canvas whose search bar is shown a bit smaller;
+ * - .conversation-canvas-compact on a Canvas whose search bar is a little narrower;
  * - data-background="light|dark" on the floating row, from the page behind it;
  * - --conversation-canvas-lift on <html>: how far a floating row is lifted above the footer.
  *
@@ -159,7 +159,7 @@ function setFloating(canvas, floating) {
 }
 
 /**
- * Where a row's search bar is in the window, as the visitor sees it (with its size).
+ * Where a row's search bar is in the window, as the visitor sees it (with its width).
  * @param {HTMLElement|null} row
  * @returns {DOMRect|null}
  */
@@ -170,22 +170,26 @@ function barRect(row) {
 
 /**
  * Lets the row in use glide from where the visitor last saw a search bar to its new place,
- * growing or shrinking from the size it had (a "FLIP" animation: measure, move, then
- * animate the difference away).
+ * and its bar widen or narrow from the width it had (a "FLIP" animation: measure, move,
+ * then animate the difference away). The height never changes.
  * @param {DOMRect|null} before Where the previous search bar was, in the window
  * @param {HTMLElement|null} row The row now in use
  */
 function glide(before, row) {
   const after = barRect(row);
   if (!before || !after?.width || reducedMotion.matches) return;
+  const timing = { duration: GLIDE_MS, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
+
   const distance = (before.top + before.height / 2) - (after.top + after.height / 2);
-  const size = before.width / after.width;
   if (Math.abs(distance) > window.innerHeight) return; // too far to follow: it just appears
-  if (Math.abs(distance) < 1 && Math.abs(size - 1) < 0.01) return; // nothing to see
-  row.animate(
-    [{ transform: `translateY(${distance}px) scale(${size})` }, { transform: 'none' }],
-    { duration: GLIDE_MS, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
-  );
+  if (Math.abs(distance) >= 1) {
+    row.animate([{ transform: `translateY(${distance}px)` }, { transform: 'none' }], timing);
+  }
+
+  const bar = row.querySelector('.conversation-canvas-bar');
+  if (bar && Math.abs(before.width - after.width) >= 1) {
+    bar.animate({ maxInlineSize: [`${before.width}px`, `${after.width}px`] }, timing);
+  }
 }
 
 /** The question field of a search bar row. */

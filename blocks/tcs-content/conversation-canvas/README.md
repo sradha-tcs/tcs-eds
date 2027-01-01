@@ -3,8 +3,8 @@
 An "ask us" block: a title, a search bar for questions and quick actions. While the visitor
 scrolls, the search bar floats at the bottom of the window, takes over each Canvas it passes
 and docks on the footer Canvas (the floating journey). All the search bars on a page work
-as one: the same question, the focus moving along, full size at the page header and on the
-footer, a bit smaller everywhere else.
+as one: the same question, the focus moving along, full width at the page header and on the
+footer, a little narrower everywhere else.
 
 - **Design:** Figma "TCS Design System V2", frame "Footer / Responsive" (node `8052:22849`),
   desktop 1440px.
@@ -239,12 +239,14 @@ stays docked in the page until its slot leaves the top of the window.
 - **Focus follows:** when another bar takes over while the visitor is typing, the focus moves
   to that bar, with the cursor at the end, so typing goes on without a click.
 - **Size** (`.conversation-canvas-compact`, `isCompact` in `canvas-journey.js`):
-  - full size at the page header (docked, or resting at the window bottom) and on the footer;
-  - 85% while floating and on section Canvases (`--conversation-canvas-compact-size`);
-  - back to full size while the visitor uses the bar (focus in it, or its menu open);
-  - the Primary dock keeps its size.
-- Moves glide for 380ms, from the place and the size the bar had; a size change alone takes
-  400ms. Reduced motion turns both off.
+  - full width at the page header (docked, or resting at the window bottom) and on the footer;
+  - 95% of the width while floating and on section Canvases
+    (`--conversation-canvas-compact-width`; 641px instead of 675px on desktop): only the
+    field gets narrower, the height (72px) and the round buttons don't change;
+  - back to full width while the visitor uses the bar (focus in it, or its menu open);
+  - the Primary dock keeps its width.
+- Moves glide for 380ms, from the place and the width the bar had; a width change alone
+  takes 400ms. Reduced motion turns both off.
 - Over a dark part of the page the floating bar turns dark: `data-background="light|dark"`
   (`canvas-tone.js`). A part is dark when its luminance is below 0.179 and its opacity is at
   least 0.5, or when a picture covers at least half of it.
@@ -297,7 +299,7 @@ stays docked in the page until its slot leaves the top of the window.
   menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
 - **Contrast:** the see-through bar stays 80% opaque, and the page behind an open menu is
   lightened (or darkened on dark), so text keeps its contrast.
-- **Targets:** at least 36 × 36px; 30 × 30px on a compact bar (2.5.8 asks for 24px).
+- **Targets:** at least 36 × 36px, also on a compact bar.
 - **Focus moving:** the focus moves only while the visitor is typing and scrolls to another
   bar, and lands on the same question in that bar, so the visitor keeps their place (3.2.1,
   3.2.2). Without it, the typing would go into a field that had scrolled out of sight.
@@ -337,4 +339,5 @@ second Canvas lower on the page and one in the footer. Check at 1440px:
 - the journey states while scrolling;
 - type in the header bar, scroll down: the bar floats with the question, the section and
   footer bars hold the same question and take the focus;
-- the size: full at the header and footer, smaller while floating, full again on a click.
+- the width: full at the header and footer, a little narrower while floating, full again on
+  a click; the height always 72px.

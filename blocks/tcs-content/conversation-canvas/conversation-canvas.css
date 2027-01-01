@@ -21,7 +21,7 @@
   --conversation-canvas-radius: 1.25rem; /* 20px, block specification */
   --conversation-canvas-intro-gap: var(--footer-heading-gap); /* Figma: title to search bar */
   --conversation-canvas-control-size: 2.25rem; /* 36px, Figma: Microphone / Submit button */
-  --conversation-canvas-compact-size: 0.85; /* a compact search bar: 85% of its full size */
+  --conversation-canvas-compact-width: 0.95; /* a compact search bar: 95% of its full width */
   --conversation-canvas-glow-left: var(--color-action-primary); /* Figma "bg": blue */
   --conversation-canvas-glow-right: var(--color-yellow-500); /* Figma "bg": yellow */
 
@@ -290,7 +290,7 @@ main > .section.full-width .conversation-canvas {
   gap: 1.0625rem; /* 17px, Figma: Prompt bar gap (59px button + 17px + 599px field = 675px) */
   inline-size: 100%;
   max-inline-size: var(--footer-prompt-max-width);
-  transition: scale var(--motion-duration-slow) var(--motion-easing-standard); /* section 8 */
+  transition: max-inline-size var(--motion-duration-slow) var(--motion-easing-standard); /* section 8 */
 }
 
 /* Icons (Figma icon set, 11:90) are drawn in the colour of their button */
@@ -687,12 +687,12 @@ main > .section.full-width .conversation-canvas {
   margin-block-start: var(--space-1000);
 }
 
-/* Full size at the page header and on the footer; a bit smaller while floating and on
-   section Canvases (isCompact in canvas-journey.js). While the visitor uses a compact bar
-   (focus in it, or its menu open) it grows back to its full size. Smaller, the buttons
-   are still 30px or more (WCAG 2.5.8 asks for 24px). The size change glides (section 5). */
+/* Full width at the page header and on the footer; a little narrower while floating and on
+   section Canvases (isCompact in canvas-journey.js): only the field gets narrower, the
+   height and the round buttons stay as they are. While the visitor uses a compact bar
+   (focus in it, or its menu open) it gets its full width back. The change glides (section 5). */
 .conversation-canvas.conversation-canvas-compact .conversation-canvas-row:not(:focus-within, .conversation-canvas-menu-open) .conversation-canvas-bar {
-  scale: var(--conversation-canvas-compact-size);
+  max-inline-size: calc(var(--conversation-canvas-compact-width) * min(100%, var(--footer-prompt-max-width)));
 }
 
 /* The Canvas the floating row is landing on hides its own row until it docks */

@@ -1173,7 +1173,7 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#glide": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
-      "sideEffects": "a 380 ms Web Animations transform (position and size) on the row (skipped with reduced motion)"
+      "sideEffects": "a 380 ms Web Animations move on the row and width change on its bar (skipped with reduced motion)"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#restsAtWindow": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",

@@ -4,8 +4,8 @@
  *   initial → floating → section-docked → floating-after-section → … → footer-docked
  *   (hidden: nothing may show, e.g. while the header menu is open)
  *
- * The search bar has its full size at the page header and on the footer, and is shown a bit
- * smaller everywhere else (isCompact).
+ * The search bar has its full width at the page header and on the footer, and is a little
+ * narrower everywhere else (isCompact). Its height never changes.
  *
  * The state is worked out from the scroll position alone, never from the previous state,
  * so a fast scroll or a jump (anchor link, End key) can't leave a wrong state behind.
@@ -165,10 +165,10 @@ export function resolveJourney({
 }
 
 /**
- * True when a Canvas's search bar is shown a bit smaller ("compact"). The bar keeps its full
- * size at the page header (docked, or resting at the window bottom) and on the footer Canvas;
- * it is compact while it floats and on section Canvases. The Primary dock keeps its size.
- * The CSS gives a compact bar its full size again while the visitor uses it (focus, menu).
+ * True when a Canvas's search bar is a little narrower ("compact"). The bar keeps its full
+ * width at the page header (docked, or resting at the window bottom) and on the footer Canvas;
+ * it is compact while it floats and on section Canvases. The Primary dock keeps its width.
+ * The CSS gives a compact bar its full width again while the visitor uses it (focus, menu).
  * @param {Object} canvas
  * @param {string} canvas.role A ROLES value
  * @param {boolean} canvas.floating True while its row floats at the bottom of the window
