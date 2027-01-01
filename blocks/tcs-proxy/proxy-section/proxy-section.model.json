@@ -220,14 +220,16 @@
       "components": [
         "proxy-text",
         "proxy-image",
-        "proxy-button",
         "proxy-title",
         "fragment",
         "embed",
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "video",
+        "history-timeline",
+        "proxy-button"
       ]
     }
   ]
