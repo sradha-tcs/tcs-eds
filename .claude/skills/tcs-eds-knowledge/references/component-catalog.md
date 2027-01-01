@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | a412201 2027-01-01 (+ uncommitted changes) |
+| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 9707d00 2027-01-01 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -227,7 +227,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
 | 21 | Example usage | Add > Quote in a section or a Columns Container; fill Quote, author and image in the Content tab; switch Display Quotes off to hide the quotation marks. |
-| 22 | Last verified revision | a412201 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 9707d00 2027-01-01 |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; shared block animation, optionally on page load |
