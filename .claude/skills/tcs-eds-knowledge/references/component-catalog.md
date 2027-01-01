@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 49a22c0 2027-01-01 |
+| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | bbfd229 2027-01-01 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -227,7 +227,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | The Description is plain text (one text field); richer panel content is not supported yet. Deep-link rules are still to be decided (IDs come from the Titles for now). Tabs in Universal Editor: the tab panel is the item; it holds the Description and a visually hidden, editor-only copy of the Title instrumentation, so the content tree shows Title and Description under each Panel Item (like the accordion). The visible tab label is not instrumented, so a tab's Title is edited in the properties panel, not on the canvas. An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The accordion value is `accordion` (dialog label "Accordian", Excel text); the first stored value `accordian` is still read as accordion. |
 | 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title and Description, optionally Active Panel; choose Panel Type and Orientation on the Styles tab. |
-| 22 | Last verified revision | 49a22c0 2027-01-01 |
+| 22 | Last verified revision | bbfd229 2027-01-01 |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one `hashchange` listener per page |
