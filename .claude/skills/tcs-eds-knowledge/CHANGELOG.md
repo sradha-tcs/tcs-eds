@@ -2,6 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel counter controls enlarged (verified on branch `feature/gen-carousel` at `4f7b785`)
+
+- On request, Counter with Arrows is larger than the design: counter 16px
+  (`--font-size-scale-3`, was 12px), buttons 44px (`--icon-button-size`, was 32px), arrow
+  icons 20px (was 16px). Same placement. Verified at 1896x903 and 375x740.
+
 ## 2027-01-01: Gen Carousel Counter with Arrows per the design (verified on branch `feature/gen-carousel` at `cf3c28c`)
 
 - 01 / 05 Counter with Arrows follows the design screenshot: the counter (12px, medium)

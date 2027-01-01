@@ -351,7 +351,7 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 
 /*
  * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter), per the design:
- * the counter bottom left and two 32px outlined arrow buttons (straight arrows) bottom
+ * the counter bottom left and two outlined arrow buttons (straight arrows) bottom
  * right, on the slide, aligned with the page content (section gutter, --padding-lr).
  */
 .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
@@ -364,7 +364,7 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 .gen-carousel.arrows-counter {
-  --gen-carousel-counter-button: var(--space-800); /* 32px (design); WCAG 2.5.8 needs 24px */
+  --gen-carousel-counter-button: var(--icon-button-size); /* 44px, enlarged from the design's 32px on request */
   --gen-carousel-counter-bar: calc(var(--gen-carousel-counter-button) + 2 * var(--space-400));
   --gen-carousel-counter-color: var(--color-text-on-neutral);
   --gen-carousel-image-max-height: max(16rem, calc(100svh - var(--nav-height, 0rem))); /* bar on the slide */
@@ -429,7 +429,7 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 
 .gen-carousel .gen-carousel-counter {
   margin: 0;
-  font-size: var(--font-size-scale-1); /* 12px (design) */
+  font-size: var(--font-size-scale-3); /* 16px, enlarged from the design's 12px on request */
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
@@ -454,8 +454,8 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
-  width: var(--space-400);
-  height: var(--space-400);
+  width: var(--space-500);
+  height: var(--space-500);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where(:hover, :focus-visible) {
