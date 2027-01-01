@@ -32,7 +32,7 @@ import {
 } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  CompositionError, REF_KEY, clone, composeProxy, createReader,
+  CompositionError, FIELD_OVERRIDE_KEYS, REF_KEY, clone, composeProxy, createReader,
 } from './model-composer.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -229,7 +229,7 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
     return null;
   }
   const {
-    doc, refs, origins, overrides,
+    doc, refs, origins, overrides, fieldOverrides = [],
   } = composed;
   report.check(`${label} proxy model composes`, true, `${refs.length} reference(s)`);
 
@@ -291,6 +291,23 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
   effectiveIds.filter((id, index) => effectiveIds.indexOf(id) !== index)
     .forEach((id) => report.check(`${label} model "${id}" is defined once`, false));
 
+  // approved display overrides of Adobe fields (adobeFieldOverrides: model id -> field name -> { values, reason })
+  const approvedOverrides = entry.adobeFieldOverrides || {};
+  const approvedValues = (modelId, name) => approvedOverrides[modelId]?.[name]?.values;
+  const usedOverrides = fieldOverrides.map((item) => `${item.modelId}/${item.name}`);
+  const approvedList = Object.entries(approvedOverrides)
+    .flatMap(([modelId, fields]) => Object.keys(fields).map((name) => `${modelId}/${name}`));
+  if (usedOverrides.length || approvedList.length) {
+    const unapproved = fieldOverrides
+      .filter((item) => !same(item.values, approvedValues(item.modelId, item.name)))
+      .map((item) => `${item.modelId}/${item.name} ${JSON.stringify(item.values)}`);
+    report.check(`${label} Adobe field overrides are exactly the ones approved in the manifest (adobeFieldOverrides)`, !unapproved.length && same([...usedOverrides].sort(), [...approvedList].sort()), unapproved.length ? `not approved: ${unapproved.join('; ')}` : `used [${usedOverrides.join(', ')}], approved [${approvedList.join(', ')}]`);
+    const storage = Object.entries(approvedOverrides).flatMap(([modelId, fields]) => Object.entries(fields)
+      .filter(([, approved]) => Object.keys(approved.values || {}).some((prop) => !FIELD_OVERRIDE_KEYS.includes(prop)) || !approved.reason)
+      .map(([name]) => `${modelId}/${name}`));
+    report.check(`${label} approved Adobe field overrides change only display keys (${FIELD_OVERRIDE_KEYS.join(', ')}) and give a reason`, !storage.length, storage.join(', '));
+  }
+
   // one model built on an Adobe model: Adobe's fields (minus approved exclusions) unchanged, TCS fields after
   const checkBuiltOn = (adobeModel, effective, exclusions) => {
     const { id } = effective;
@@ -317,15 +334,22 @@ export function checkComponent(key, entry, { adobeDoc, read, report }) {
         altered.push(`${adobeField.name} (missing)`);
         return;
       }
-      if (!same(fields[index], adobeField)) {
-        const props = [...new Set([...Object.keys(adobeField), ...Object.keys(fields[index])])]
-          .filter((prop) => !same(adobeField[prop], fields[index][prop]));
+      // an approved override: Adobe's field with only the approved display values changed
+      const approved = approvedValues(id, adobeField.name);
+      if (approved) {
+        const noop = Object.keys(approved).filter((prop) => same(adobeField[prop], approved[prop]));
+        if (noop.length) report.warn(`${label} "${id}": approved override of "${adobeField.name}" no longer changes anything (Adobe now has the same ${noop.join(', ')}); remove it from adobeFieldOverrides`, '');
+      }
+      const expected = approved ? { ...adobeField, ...approved } : adobeField;
+      if (!same(fields[index], expected)) {
+        const props = [...new Set([...Object.keys(expected), ...Object.keys(fields[index])])]
+          .filter((prop) => !same(expected[prop], fields[index][prop]));
         altered.push(`${adobeField.name} (${props.join(', ')})`);
       }
       if (index < lastIndex) ordered = false;
       lastIndex = Math.max(lastIndex, index);
     });
-    report.check(`${label} "${id}": all ${adobeFields.length} Adobe "${adobeModel.id}" field(s)${Object.keys(exclusions).length ? ' not excluded' : ''} preserved unchanged (name, type, default, required, validation, options)`, !altered.length, altered.join('; '));
+    report.check(`${label} "${id}": all ${adobeFields.length} Adobe "${adobeModel.id}" field(s)${Object.keys(exclusions).length ? ' not excluded' : ''} preserved unchanged (name, type, default, required, validation, options)${approvedOverrides[id] ? ', except the approved display overrides' : ''}`, !altered.length, altered.join('; '));
     report.check(`${label} "${id}": Adobe field order preserved`, ordered);
     // tabs only group the dialog and store nothing, so a TCS tab may open it (e.g. Content)
     const dataFields = fields.filter((field) => field.component !== 'tab');

@@ -74,6 +74,61 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 
 - Registered History Timeline and its milestones in TCS Content, the section and columns filters, and component governance. Shared Additional properties remain unchanged.
 - The model uses `titleType` and `closingMessage` for EDS compatibility. Universal Editor markup and editing still need verification.
+## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
+
+- **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition
+  `featured === true` (commit `6e338c6`); Universal Editor hides them until Featured is on.
+  Hidden fields keep saved values, which still render as metadata.
+- **`proxy-page`:** Navigation Path, Footer Path, 404 Path, AEP DC SDK Script, Region,
+  Country and Language have the condition `page-type === "home"` (site settings, shown
+  only on the home page).
+- **Tried and reverted: Content Type filtered by Page Type** (`e2eaca1`, reverted in
+  `88184dd`). A `select` can't filter its own options; conditions only show or hide a
+  field, and field names must be unique. So the filter needed one dropdown per Page Type
+  (`content-type-article`, …), and the delivered HTML then had
+  `<meta name="content-type-article">` instead of `content-type`. The user wants one
+  `content-type` tag, so Content Type is one dropdown with all 22 options again. A
+  filtered list with one stored name needs a custom field (Universal Editor extension,
+  App Builder) or an edge function to rename the tag at delivery.
+
+## 2026-12-31: page properties mapped to standard tags (verified on branch `feature/page-property` from `tcs-eds` `e56daa0`)
+
+- **`proxy-page`:** the four robots fields became one `robots` multiselect (written by
+  Edge Delivery as `<meta name="robots">`); OG Image and Twitter Image became one share
+  image `image` (+ `image-alt`), which Edge Delivery uses for `og:image`,
+  `og:image:secure_url`, `og:image:alt` and `twitter:image`. OG Title / Description,
+  Twitter Card / Title / Description removed: only metadata named `og:title`,
+  `twitter:card`, … overrides those tags, and AEM page properties can't have `og:` /
+  `twitter:` names. Source: `adobe/helix-html-pipeline` `src/steps/extract-metadata.js`
+  (main, read 2026-12-31). 30 TCS fields. Delivered output still to be checked on a
+  previewed page.
+
+## 2026-12-30: page properties (verified on branch `feature/page-property` from `tcs-eds` `5254426`)
+
+- **Validator extension (agreed with the user, `CORE-10`): `adobeFieldOverrides`.** A proxy
+  may change how an Adobe field is shown (`component`, `label`, `description`,
+  `placeholder`), never how it is stored (`name`, `valueType`, `multi`): a field reference
+  plus those keys (`model-composer.js` `FIELD_OVERRIDE_KEYS`), approved per model and field
+  with a reason in the manifest. The validator fails on unapproved, unused or storage
+  overrides and warns when Adobe ships the same value. Negative cases checked by hand (no
+  unit-test harness for the validator). Documented in the shared README, `proxy-overlays.md`
+  (4.2a), `proxy-checklist.md` and the coding standards (`UE-01`, project baseline).
+- **`proxy-page`:** Description is a multi-line `textarea` (first `adobeFieldOverrides`
+  entry); 38 TCS page fields added (`tcsExtensions`) from the requested list, renamed to
+  lower case with hyphens as in tcs-corp (`nav`, `footer`, `error-page`, `page-type`,
+  `hide-header`, …): the requested `teaserTitle`, `ogTitle`, `twitterTitle`, `pageType`,
+  `contentType`, `featureType` broke `xwalk/no-orphan-collapsible-fields`. `text-area` →
+  `textarea` and `date` → `date-time` (`valueType: date`), the supported field types.
+  Region, Country, Language: one placeholder option each. Page README and catalog notes
+  updated; catalogs regenerated.
+- **`proxy-page` help texts:** the 16 field descriptions rewritten for authors (what the
+  field is for, "If empty, the page Title will be used as a fallback", "Site setting: set
+  it on the site's home page only"); developer notes removed. Names, types and defaults
+  unchanged.
+- **`proxy-page` tabs tried and reverted:** grouping the page properties in eight tabs
+  (with a validator rule letting TCS tabs come before Adobe's fields) was reverted on
+  request: Universal Editor shows that many tabs as a dropdown, one group at a time, and
+  authors should see every page field in one panel. Page properties stay without tabs.
 
 ## 2026-12-29: Design System V2 global styles rebuilt (verified on branch `feature/tcs-design-system-v2-styleguide` from `tcs-eds` `ae87e57`)
 
