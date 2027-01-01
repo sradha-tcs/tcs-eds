@@ -139,6 +139,17 @@
         "tests": "`test/blocks/tcs-content/separator/separator-config.test.mjs` (`node --test test/`)"
       }
     },
+    "blocks/tcs-content/history-timeline/history-timeline.js": {
+      "summary": "History Timeline: reads key-value settings and four-cell milestone rows, and moves their content into an ordered list.",
+      "defaults": {
+        "owner": "TCS",
+        "stage": "block load: eager in the first section, otherwise lazy",
+        "blocks": "history-timeline",
+        "accessibility": "preserves authored headings, image alt text and Universal Editor instrumentation",
+        "performance": "synchronous DOM moves; no network requests",
+        "limitations": "Universal Editor output and editing remain to be verified"
+      }
+    },
     "blocks/tcs-content/separator/separator.js": {
       "summary": "Separator block: one native `<hr>` (semantic or decorative) styled by classes; CSS does all layout and responsive behaviour.",
       "defaults": {

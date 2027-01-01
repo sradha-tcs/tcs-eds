@@ -12,6 +12,9 @@
     "...": "../blocks/tcs-proxy/proxy-text/proxy-text.model.json#/models"
   },
   {
+    "...": "./_button.json#/models"
+  },
+  {
     "...": "../blocks/tcs-proxy/proxy-button/proxy-button.model.json#/models"
   },
   {

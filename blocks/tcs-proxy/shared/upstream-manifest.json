@@ -1,5 +1,5 @@
 {
-  "description": "Adobe OOTB baseline of every TCS proxy component. Change it only through the upgrade procedure in blocks/tcs-proxy/shared/README.md.",
+  "description": "Adobe OOTB baseline of every TCS proxy component (components) and of every Adobe component replaced by a standalone TCS block (replacedByBlocks). Change it only through the upgrade procedure in blocks/tcs-proxy/shared/README.md.",
   "upstream": {
     "repository": "https://github.com/adobe-rnd/aem-boilerplate-xwalk",
     "ref": "941e2bcbf088bb3c282453eb352ef95ec47d39df",
@@ -14,32 +14,6 @@
   },
   "governance": "blocks/tcs-proxy/shared/component-governance.json",
   "components": {
-    "button": {
-      "role": "Default content component (AEM core/franklin/components/button/v1/button). Not an EDS block.",
-      "upstreamFile": "models/_button.json",
-      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
-      "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
-      "proxyModel": "blocks/tcs-proxy/proxy-button/proxy-button.model.json",
-      "registers": [
-        "models",
-        "definitions"
-      ],
-      "modelIds": [
-        "button"
-      ],
-      "definitionIds": [
-        "button"
-      ],
-      "definitionMap": {
-        "button": "proxy-button"
-      },
-      "definitionTitles": {
-        "proxy-button": "Proxy Button"
-      },
-      "tcsExtensions": [],
-      "runtimeFiles": [],
-      "rendering": "AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
-    },
     "image": {
       "role": "Default content component (AEM core/franklin/components/image/v1/image). Not an EDS block.",
       "upstreamFile": "models/_image.json",
@@ -65,30 +39,6 @@
       "tcsExtensions": [],
       "runtimeFiles": [],
       "rendering": "AEM renders a <picture> with imageAlt as alt; Edge Delivery serves the optimized renditions. No project decoration."
-    },
-    "text": {
-      "role": "Default content component (AEM core/franklin/components/text/v1/text), edited inline as rich text. Adobe ships no properties model.",
-      "upstreamFile": "models/_text.json",
-      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
-      "sha256": "e78f616e857ade777386c0ee1a90d8409459570cf91f8b88f790b81e1cb69d9a",
-      "proxyModel": "blocks/tcs-proxy/proxy-text/proxy-text.model.json",
-      "registers": [
-        "models",
-        "definitions"
-      ],
-      "modelIds": [],
-      "definitionIds": [
-        "text"
-      ],
-      "definitionMap": {
-        "text": "proxy-text"
-      },
-      "definitionTitles": {
-        "proxy-text": "Proxy Text"
-      },
-      "tcsExtensions": [],
-      "runtimeFiles": [],
-      "rendering": "AEM renders the stored rich-text HTML (p, lists, links, strong/em) with data-richtext-model=\"text\". No project decoration."
     },
     "title": {
       "role": "Default content component (AEM core/franklin/components/title/v1/title). Not an EDS block.",
@@ -231,6 +181,38 @@
         "section-config.js"
       ],
       "rendering": "Adobe decorateSections(), then decorateProxySections() from proxy-section.js."
+    }
+  },
+  "replacedByBlocks": {
+    "button": {
+      "role": "Adobe Button (core/franklin/components/button/v1/button): not offered to authors. Authors insert Proxy Button, a standalone TCS block in the TCS Proxy group that does not reference Adobe's file.",
+      "upstreamFile": "models/_button.json",
+      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
+      "sha256": "1e823e4225e0a74e1f1774f93437f2a5e396bab947aa20a324a1adf2f9a84f0d",
+      "definitionIds": [
+        "button"
+      ],
+      "replacedBy": "proxy-button",
+      "blockModel": "blocks/tcs-proxy/proxy-button/proxy-button.model.json",
+      "reason": "Adobe's button resource renders only link, text, title and strong/em; the Proxy button sheet's Button Type, View, Style, Icon, Alignment, Text Decoration, Motion Speed and Animation Trigger need a key-value block of its own (2026-12-31).",
+      "keptModels": [
+        "button"
+      ],
+      "rendering": "Proxy Button: AEM renders a key-value block div.proxy-button; proxy-button.js builds p.button-wrapper > a. Adobe's button model stays registered exactly as Adobe ships it, so existing default-content buttons keep their dialog: AEM renders <p><strong|em><a>; decorateButtons() in scripts/scripts.js adds the button classes; styles/global.css styles them."
+    },
+    "text": {
+      "role": "Adobe Text (core/franklin/components/text/v1/text): not offered to authors. Authors insert Proxy Text, a standalone TCS block in the TCS Proxy group that does not reference Adobe's file.",
+      "upstreamFile": "models/_text.json",
+      "upstreamLastChangedIn": "986b77f435945cffe4137cf9e7011603f68df029",
+      "sha256": "e78f616e857ade777386c0ee1a90d8409459570cf91f8b88f790b81e1cb69d9a",
+      "definitionIds": [
+        "text"
+      ],
+      "replacedBy": "proxy-text",
+      "blockModel": "blocks/tcs-proxy/proxy-text/proxy-text.model.json",
+      "reason": "Adobe's text resource renders only rich text; the spreadsheet's Text Animation, Maximum width, Text Style, Text Colour, Alignment and Additional properties need a block of its own (2026-12-31).",
+      "keptModels": [],
+      "rendering": "Proxy Text: AEM renders a key-value block div.proxy-text (options as block classes) with the rich text in one cell; proxy-text.js applies the settings and the word animation; filter proxy-text sets the rich-text toolbar. Existing default-content texts: AEM renders the stored rich text with data-richtext-model=\"text\"."
     }
   }
 }

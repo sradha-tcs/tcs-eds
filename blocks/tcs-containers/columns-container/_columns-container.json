@@ -139,13 +139,15 @@
         "proxy-text",
         "proxy-title",
         "proxy-image",
-        "proxy-button",
         "fragment",
         "embed",
         "modal",
         "separator",
         "header",
-        "footer"
+        "footer",
+        "video",
+        "history-timeline",
+        "proxy-button"
       ]
     }
   ]
