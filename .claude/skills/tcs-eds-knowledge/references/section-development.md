@@ -16,10 +16,11 @@ validator both import. Verified 2026-12-27 at `635bf3c`.
 | `upstream-baseline.json` | Adobe ref and `filterExclusions` (hero, cards, columns) |
 
 ```
-section-metadata rows ─► aem.js decorateSections ─► data-contentwidth, data-stylemode, data-backgroundcolorlight,
-                                                     data-backgroundcolordark, data-roundededge, data-backgroundimage,
-                                                     data-backgroundimagedescription, data-backgroundoverlay,
-                                                     data-backgroundposition, (id on published pages / data-id in editor)
+section-metadata rows ─► aem.js decorateSections ─► data-sectionwidth (or data-contentwidth, saved before 2026-12-31),
+                                                     data-textwidth, data-sectionstyle,
+                                                     data-roundededge, data-backgroundimage,
+                                                     data-backgroundimagedescription,
+                                                     (id on published pages / data-id in editor)
                        ─► resolveSectionConfig(dataset) ─► classes + image layer + anchor id (proxy-section.js)
 ```
 
@@ -27,15 +28,14 @@ section-metadata rows ─► aem.js decorateSections ─► data-contentwidth, d
 
 | Feature | Field (default) | Result | Rule |
 |---|---|---|---|
-| Full / Fixed Width | `contentWidth` (`fixed-width`) | `.fixed-width` / `.full-width` on every section (the default applies even when nothing was saved) | `global.css` section 7: `main > .section > div { width: 100%; max-width: var(--layout-fixed-max-width) /* 90rem = 1440px */; margin-inline: auto; padding-inline: var(--layout-gutter) }`; `.full-width > div { max-width: none; padding-inline: 0 }`, default content keeps the gutter |
-| Light / Dark Mode | `styleMode` (`light`) | `.theme-light` / `.theme-dark`, **only if** Style Mode or a Background Color was saved; otherwise no theme class, so the section inherits (a fragment inside a dark section stays dark) | role tokens redeclared per theme in `global.css` |
-| Background Color | `backgroundColorLight` (`light-panel`; `none`, `light-canvas`) shown in Light Mode; `backgroundColorDark` (`dark-canvas`; `dark-panel`) shown in Dark Mode | `.bg-<value>` | colours are roles: panel = `--color-surface-panel`, canvas = `--color-surface-canvas`, none = transparent. A value from the other mode or an unknown value falls back to that mode's default, with a console warning. |
+| Width Type: Full / Fixed Width | `sectionWidth` (`full-width`); sections saved earlier store `contentWidth`, still read (`readValue()`) | `.full-width` / `.fixed-width` on every section (the default applies even when nothing was saved; it was Fixed Width before 2026-12-31) | `global.css` section 7: `main > .section > div { width: 100%; max-width: var(--layout-fixed-max-width) /* 90rem = 1440px */; margin-inline: auto; padding-inline: var(--layout-gutter) }`; `.full-width > div { max-width: none; padding-inline: 0 }`, default content keeps the gutter |
+| Text width | `textWidth` (`text-width-default`; `text-width-right-space`) | `.text-width-right-space` (the default adds no class) | `proxy-section.css`: from 75rem, `.default-content-wrapper > *` takes `max-inline-size: 50%`; blocks keep their width; no effect in a Columns Container |
+| Style | `sectionStyle`, the first TCS field, right after Section Name (`""` Default; `bg-grey` Grey, `bg-dark` Dark). Replaced Style Mode and Background Color on 2026-12-31; their saved values are ignored (no colour) | Default (blank): no class, no colour, transparent background; the section inherits (a fragment inside a Dark section stays dark). Grey: `.bg-grey.theme-light.light`. Dark: `.bg-dark.dark`. An unknown value (e.g. `bg-navy-color`, `bg-dark-green`, not added yet) falls back to Default with a console warning | no block CSS: `global.css` `main > .section.light` / `.dark` paint `--color-background-alt` (Grey 050 / Blue 950) as a band (`margin: 0; padding-block: var(--padding-tb)`); `.theme-light` / `main .section.dark` set the colour roles |
 | Rounded Edge | `roundedEdge` (`false`) | `.rounded-edge` (`--section-border-radius` = `--radius-xl` 1.5rem [placeholder]); Fixed Width panels are capped at 1440px and centred | |
 | Background Image | `backgroundImage` (reference) | `.has-background-image` + `.section-background` layer (`z-index: -1`, cover); site media gets 750/2000px renditions; the first section loads eagerly (possible LCP) | |
 | Image Alt Text | `backgroundImageDescription` (shown when an image is set) | empty: decorative CSS background, layer `aria-hidden="true"`. Filled: `<picture>` with that alt text | |
-| Image Overlay | `backgroundOverlay` (`true`) | `::after` scrim `--color-surface-image-overlay`; off adds `.no-background-overlay` | |
-| Image Focal Point | `backgroundPosition` (`center`; top, bottom, left, right) | `--section-background-position` | |
-| Anchor Name | `id` (regExp `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`) | section `id`, normalised by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
+| Image overlay and position (no fields) | none: Image Overlay and Image Focal Point were removed on 2026-12-31; saved `backgroundoverlay` / `backgroundposition` values are ignored | image cropped around its centre; `::after` scrim `--color-surface-image-overlay` only with Style Grey or Dark (`.has-background-overlay`); Style Default: no overlay, check text contrast | `proxy-section.css` |
+| Anchor name | `id` (regExp `^#?[a-z0-9][a-z0-9-]*$`) | section `id`, kept as typed without the optional `#` by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
 
 Sections with a visible background (dark, light-canvas, image) become bands: margins 0,
 padding `--section-spacing`.
@@ -65,27 +65,29 @@ tokens only, never in block CSS. It is recorded as a gap in `VALIDATION-REPORT.m
 | `section` (Adobe) | inserted earlier (all 13 sections on Author on 2026-12-27) | Section Name + Style (Highlight) |
 
 Both render through the same runtime. Keep `.highlight` working: `global.css` tints it,
-and `bg-light-panel` deliberately doesn't paint over it (`:not(.highlight)`). Never assume
+and Style Default adds no class, so it never paints over it. Never assume
 a section has the TCS fields. Moving old sections to the new dialog means changing their
 `model` property on AEM. That is a content migration, and it needs explicit approval.
 
 ## 5. Change procedures
 
-- **Add a Background Color value:**
-  1. Add it to `section-config.js` `BACKGROUND_COLORS` and to the field `options` in the
-     model.
-  2. Add a `.bg-<value>` rule (role token) in `proxy-section.css`. The section validator
-     checks all three.
-  3. Use only approved style-guide colours (`--color-*` roles). Never add hex values.
+- **Add a Style value (e.g. Navy `bg-navy-color`, Dark Green `bg-dark-green`, pending):**
+  1. It needs an approved colour token first; none exists for navy or green yet.
+  2. Add it to `section-config.js` `SECTION_STYLES` (label and global classes) and to the
+     `sectionStyle` field `options` in the model. The section validator checks options,
+     default and labels, and that every class is styled in `global.css`.
+  3. Prefer existing global classes; a new colour needs a reusable global rule, never hex
+     values in block CSS.
 - **Add a section property:**
   1. Follow `proxy-overlays.md` 4.1: model field + `tcsExtensions` + `section-config.js`
      (default and options) + `resolveSectionConfig` + `enhanceSection` + CSS.
-  2. Remember the `xwalk/max-cells` allowance of 12 for `proxy-section` (11 cells used).
+  2. Remember the `xwalk/max-cells` allowance of 12 for `proxy-section` (8 cells used) and
+     17 for `columns-container`, which reuses every Proxy Section field (14 used).
 - **Change theme behaviour:**
   1. The tokens live in `global.css` (`.theme-light`, `.theme-dark`); the section maps to
      them.
-  2. Check both section models, both modes, nested fragments, images with overlay on and
-     off, and contrast (the dark-mode-over-image adjustment in `proxy-section.css`).
+  2. Check both section models, each Style, nested fragments, images (overlay with Grey and Dark, none with Default),
+     and contrast (the Dark-over-image adjustment in `proxy-section.css`).
 - **Validate:**
   1. Run `npm run build:json` (section checks) and `npm run lint`.
   2. On the preview, check the classes on `main > .section`, the computed

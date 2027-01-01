@@ -1,0 +1,179 @@
+/*
+ * Panel Block: tabs (horizontal or vertical) or an accordion.
+ * Figma: TCS Design System V2, "Tabs-2 Trigger" (8888:31873) and "Accordion" (7813:17199).
+ * Global role tokens only (styles/global.css), so the dark theme needs no extra rules.
+ * No hover style (agreed design). Focus uses the global :focus-visible ring.
+ */
+
+/* ------------------------------------------------------------------ tabs */
+
+.panel-block.tabs .panel-block-tablist {
+  display: flex;
+  gap: var(--space-300);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.panel-block .panel-block-tab {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: max-content;
+  margin: 0;
+  padding-block: var(--space-100);
+  padding-inline: 0;
+  border: 0;
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-section-supporting);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  letter-spacing: var(--letter-spacing-label-1);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* active: darker text plus a 2px line, so the state isn't shown by colour alone
+   (WCAG 1.4.1); the padding gives back the extra pixel, so the height stays the same */
+.panel-block .panel-block-tab[aria-selected='true'] {
+  padding-block-end: calc(var(--space-100) - var(--border-width-100));
+  border-block-end: var(--border-width-200) solid var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+/* the tab list scrolls, which would clip an outside ring: draw it inside the tab */
+.panel-block .panel-block-tab:focus-visible {
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.panel-block.tabs .panel-block-panels {
+  margin-block-start: var(--space-600);
+}
+
+/* vertical: the tab list sits on the left of the content on every screen size (agreed
+   design). It is as wide as its labels, up to half the block (a third from desktop), so
+   the content keeps room even with large text; longer labels wrap */
+.panel-block.tabs.vertical {
+  display: grid;
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  gap: var(--space-600);
+  align-items: start;
+}
+
+@media (width >= 75rem) {
+  .panel-block.tabs.vertical {
+    grid-template-columns: fit-content(33%) minmax(0, 1fr);
+  }
+}
+
+.panel-block.tabs.vertical .panel-block-tablist {
+  flex-direction: column;
+  overflow-x: visible;
+}
+
+.panel-block.tabs.vertical .panel-block-tab {
+  flex: none;
+  min-inline-size: 0;
+  padding-inline: var(--space-300);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.panel-block.tabs.vertical .panel-block-panels {
+  margin-block-start: 0;
+}
+
+/* ------------------------------------------------------------- accordion */
+
+.panel-block.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+}
+
+/* the divider closes the whole item, so an open item shows its description between
+   the title and the line (Figma: "List Item - Accordian", 4453:80496) */
+.panel-block .panel-block-item {
+  border-block-end: var(--border-width-100) solid var(--color-border-strong);
+}
+
+.panel-block .panel-block-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding-block: var(--space-300);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading-5);
+  letter-spacing: var(--letter-spacing-heading-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.panel-block .panel-block-summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel-block .panel-block-summary-label {
+  overflow-wrap: anywhere;
+}
+
+/* plus in a circle when closed, minus when open; coloured by the icon role token */
+.panel-block .panel-block-summary::after {
+  content: '';
+  flex: none;
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: var(--color-icon-muted);
+  mask: url('../../../icons/plus-circle.svg') center / contain no-repeat;
+}
+
+.panel-block .panel-block-item[open] > .panel-block-summary::after {
+  mask-image: url('../../../icons/minus-circle.svg');
+}
+
+/* high-contrast mode forces backgrounds to the page colour, which hid the masked icon
+   (the only visual open/closed state): the system text colour is kept in that mode */
+@media (forced-colors: active) {
+  .panel-block .panel-block-summary::after {
+    background-color: CanvasText;
+  }
+}
+
+/* 12px above the description (the title's own padding), 24px below it to the line */
+.panel-block .panel-block-body {
+  padding-block-end: var(--space-600);
+  color: var(--color-text-section-supporting); /* Figma: Content/Secondary, #525252 */
+}
+
+/* an item without a Description opens without an empty gap */
+.panel-block .panel-block-body:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------- description */
+
+/* Body 1 text from the page (global.css); the panel and body already give the spacing */
+.panel-block .panel-block-description {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------- editor */
+
+/* the hint of a Panel Block without Panel Items: only in Universal Editor edit mode */
+.panel-block .panel-block-hint {
+  display: none;
+}
+
+html.adobe-ue-edit .panel-block .panel-block-hint {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary);
+}

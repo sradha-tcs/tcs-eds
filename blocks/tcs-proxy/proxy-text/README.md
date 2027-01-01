@@ -32,9 +32,11 @@ The replacement is recorded with its reason in `replacedByBlocks` of
 | Style | Alignment | `textAlignment` | blank (Left), `center`, `right`: block class `text-align-*` |
 | Additional properties | shared | `models/_additional-properties.json` | block classes |
 
-Selected words are coloured with colour links (below). The Style
-tab's Text Colour remains a whole-block setting. White and Grey 200 are intended
-for dark backgrounds; authors must maintain sufficient contrast.
+The RTE also provides text colour and paragraph alignment controls. These apply to
+selected text or paragraphs, respectively; the Style tab's Text Colour and Alignment
+remain whole-block settings. Selected words can also use colour links (below), which
+provide the project's named colour choices. White and Grey 200 are intended for dark
+backgrounds; authors must maintain sufficient contrast.
 
 ## Editing in Universal Editor: one item, text in the panel
 
@@ -58,11 +60,17 @@ Spans saved by the earlier toolbar Text Colour menu keep their colour.
 
 ## Rich-text toolbar (filter `proxy-text`)
 
-Format: bold, italic, underline, strikethrough, inline code. Blocks: paragraph, H1-H6.
-Lists: bullet, ordered. Indent, outdent. Insert: link, unlink, image, special characters.
-Superscript, subscript. Editor:
+Format: bold, italic, underline, strikethrough, inline code, text colour. Alignment:
+left, center, right. Blocks: paragraph, H1-H6. Lists: bullet, ordered. Indent, outdent.
+Insert: link, unlink, image, special characters. Superscript, subscript. Editor:
 remove formatting, clean up unsupported tags, paste as text.
 Governance lists `proxy-text` as a container with no children: its filter only sets the toolbar.
+
+RTE text colour and alignment use inline formatting within the rich-text value. Verify
+their saved and published appearance in Universal Editor and page preview; use the
+named colour links and Style tab settings when whole-block styles are needed. The RTE
+colour picker is not limited to the named TCS colour options, so authors must also
+check text contrast.
 
 ## Existing default-content texts
 

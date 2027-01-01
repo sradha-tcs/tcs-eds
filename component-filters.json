@@ -20,7 +20,9 @@
       "footer",
       "video",
       "history-timeline",
-      "proxy-button"
+      "proxy-button",
+      "quote",
+      "panel-block"
     ]
   },
   {
@@ -33,7 +35,13 @@
           "italic",
           "underline",
           "strike",
-          "code_inline"
+          "code_inline",
+          "text_color"
+        ],
+        "alignment": [
+          "left",
+          "center",
+          "right"
         ],
         "blocks": [
           "paragraph",
@@ -69,6 +77,7 @@
         ],
         "sections": [
           "format",
+          "alignment",
           "blocks",
           "list",
           "indentation",
@@ -94,13 +103,21 @@
       "footer",
       "video",
       "history-timeline",
-      "proxy-button"
+      "proxy-button",
+      "quote",
+      "panel-block"
     ]
   },
   {
     "id": "history-timeline",
     "components": [
       "history-timeline-item"
+    ]
+  },
+  {
+    "id": "panel-block",
+    "components": [
+      "panel-item"
     ]
   }
 ]

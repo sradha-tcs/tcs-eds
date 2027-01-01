@@ -53,7 +53,9 @@
         "footer",
         "video",
         "history-timeline",
-        "proxy-button"
+        "proxy-button",
+        "quote",
+        "panel-block"
       ]
     },
     "columns-container": {
@@ -72,7 +74,9 @@
         "footer",
         "video",
         "history-timeline",
-        "proxy-button"
+        "proxy-button",
+        "quote",
+        "panel-block"
       ]
     },
     "proxy-text": {
@@ -85,6 +89,13 @@
       "definition": "history-timeline",
       "components": [
         "history-timeline-item"
+      ]
+    },
+    "panel-block": {
+      "description": "Panel Block (blocks/tcs-content/panel-block): tabs or accordion; its only children are Panel Items. Filter defined in _panel-block.json.",
+      "definition": "panel-block",
+      "components": [
+        "panel-item"
       ]
     }
   },
