@@ -25,13 +25,18 @@ export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondar
 export const TITLE_WEIGHTS = ['', 'title-regular'];
 export const DESCRIPTION_SIZES = ['', 'title-18'];
 /**
- * Background color: '' is Black (the model default), bg-dark is Dark, bg-dark-green is
- * Dark Green, bg-navy-color is Navy, bg-grey is Grey, bg-light is Light. Black and Dark
- * are both rgb(12 12 13), as the sheet asks.
+ * Background color: '' is Dark (the model default, rgb(12 12 13) as the sheet asks),
+ * bg-grey is Grey, bg-dark-blue is Dark Blue, bg-dark-green is Dark Green, bg-navy-color
+ * is Navy.
  */
-export const BACKGROUND_COLORS = ['', 'bg-dark', 'bg-dark-green', 'bg-navy-color', 'bg-grey', 'bg-light'];
+export const BACKGROUND_COLORS = ['', 'bg-grey', 'bg-dark-blue', 'bg-dark-green', 'bg-navy-color'];
+/**
+ * Saved values of removed Background colors: Light became Grey. (Black and the old
+ * Dark, bg-dark, were the default colour, so they fall back to '' on their own.)
+ */
+const BACKGROUND_ALIASES = new Map([['bg-light', 'bg-grey']]);
 /** The Background colors with dark text (theme-light); every other one has light text. */
-export const LIGHT_BACKGROUNDS = ['bg-grey', 'bg-light'];
+export const LIGHT_BACKGROUNDS = ['bg-grey'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 /** The Image animation values whose images follow the scroll (the parallax). */
 export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];
@@ -233,6 +238,16 @@ export function ctaClassesOf(cta) {
 }
 
 /**
+ * A saved Background color: a removed option's alias, else an offered value, else ''.
+ * @param {string} value
+ * @returns {string}
+ */
+function backgroundColorOf(value) {
+  const normalized = String(value ?? '').trim().toLowerCase();
+  return pick(BACKGROUND_ALIASES.get(normalized) ?? normalized, BACKGROUND_COLORS, '');
+}
+
+/**
  * The block settings, every unknown or missing value replaced by its model default.
  * @param {Object<string, string>} raw Text values by normalized key
  * @param {{cellHeading?: string}} [context] Tag of a heading inside the title cell
@@ -246,7 +261,7 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
     descriptionSize: pick(raw.descriptionsize, DESCRIPTION_SIZES, ''),
     primaryCta: normalizeCta(raw, 'primary', 'primary'),
     secondaryCta: normalizeCta(raw, 'secondary', 'secondary'),
-    backgroundColor: pick(raw.backgroundcolor, BACKGROUND_COLORS, ''),
+    backgroundColor: backgroundColorOf(raw.backgroundcolor),
     backgroundImageAlt: String(raw.backgroundimagealt ?? '').trim(),
     imageAnimation: pick(raw.imageanimation, IMAGE_ANIMATIONS, ''),
     imageColour: pick(raw.imagecolour, IMAGE_COLOURS, ''),
@@ -254,8 +269,8 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
 }
 
 /**
- * The global theme of a Background color: Grey and Light take the light colour roles
- * (theme-light), Black, Dark, Dark Green and Navy the dark ones (theme-dark: light
+ * The global theme of a Background color: Grey takes the light colour roles
+ * (theme-light), Dark, Dark Blue, Dark Green and Navy the dark ones (theme-dark: light
  * text, buttons and focus ring). Set on the block itself, so it doesn't follow its
  * section's Style Mode.
  * @param {string} backgroundColor From normalizeConfig

@@ -115,15 +115,17 @@
 /* ============================================== 03 background and texture */
 
 /*
- * Background color: Black, the default (section 02), and Dark are both
- * rgb(12 12 13) per the requirements sheet. Dark Green is #0f3d2e (the sheet gives no
- * value; chosen by the team). Navy [Figma: TCS Designs & Prototypes 163:30678] is
- * #011627. Black, Dark, Dark Green and Navy keep the theme-dark text and button roles.
- * Grey paints Surface/Canvas (Grey 050 with theme-light) and Light Surface/Panel
- * (white with theme-light); both keep the theme-light roles.
+ * Background color: Dark, the default (section 02), is rgb(12 12 13) per the
+ * requirements sheet. Dark Blue [Figma: TCS Designs & Prototypes 1:3114] is Blue 950
+ * #0a2132. Dark Green is #0f3d2e (the sheet gives no value; chosen by the team). Navy
+ * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Dark, Dark Blue, Dark Green
+ * and Navy keep the theme-dark text and button roles. Grey paints Surface/Canvas
+ * (Grey 050 with theme-light) and keeps the theme-light roles. Dark Blue and Navy
+ * also set their secondary button fill (section 05).
  */
-.image-composition.bg-dark {
-  --image-composition-background: var(--careers-dark-background);
+.image-composition.bg-dark-blue {
+  --image-composition-background: var(--color-blue-950);
+  --image-composition-cta-background: color-mix(in srgb, var(--careers-dark-background) 90%, transparent);
 }
 
 .image-composition.bg-dark-green {
@@ -134,12 +136,9 @@
   --image-composition-background: var(--color-surface-canvas);
 }
 
-.image-composition.bg-light {
-  --image-composition-background: var(--color-surface-panel);
-}
-
 .image-composition.bg-navy-color {
   --image-composition-background: var(--careers-navy-background);
+  --image-composition-cta-background: var(--color-blue-950);
 }
 
 .image-composition .image-composition-backdrop > * {
@@ -282,12 +281,14 @@
 }
 
 /*
- * On Black, Dark, Dark Green and Navy, secondary buttons (and the pause / play button)
- * sit on Grey 900 as in the approved Image Collage, not on the theme's blue canvas; the
- * border, text and hover stay the global ones.
+ * On the dark backgrounds, secondary buttons (and the pause / play button) get a fill
+ * that follows the Background color; the border, text and hover stay the global ones.
+ * Dark and Dark Green: Grey 900, as in the approved Image Collage (the fallback here).
+ * Dark Blue: the Dark colour at 90% [Figma: 1:3114, Background/Default/Secondary
+ * #0c0c0de5]. Navy: Blue 950 [Figma: 163:30678, #0a2132]. Both set in section 03.
  */
 .image-composition.theme-dark :is(a.button.secondary, button.button.secondary) {
-  background-color: var(--color-grey-900);
+  background-color: var(--image-composition-cta-background, var(--color-grey-900));
 }
 
 .image-composition.theme-dark :is(a.button.secondary, button.button.secondary):hover {

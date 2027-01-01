@@ -277,18 +277,23 @@
           "component": "select",
           "name": "backgroundColor",
           "label": "Background color",
-          "description": "The colour behind the collage. Black (default) and Dark: #0C0C0D, with light text. Dark Green: #0F3D2E, with light text. Navy: a deeper navy, with light text. Grey: light grey #F5F5F5, with dark text. Light: white, with dark text.",
+          "description": "The colour behind the collage. Dark (default): rgb(12 12 13), with light text. Grey: light grey #F5F5F5, with dark text. Dark Blue: #0A2132, with light text. Dark Green: #0F3D2E, with light text. Navy: a deeper navy, with light text.",
           "valueType": "string",
           "value": "",
           "options": [
             {
-              "name": "Black",
-              "value": ""
+              "name": "Grey",
+              "value": "bg-grey"
             },
 
             {
               "name": "Dark",
-              "value": "bg-dark"
+              "value": ""
+            },
+
+            {
+              "name": "Dark Blue",
+              "value": "bg-dark-blue"
             },
 
             {
@@ -299,16 +304,6 @@
             {
               "name": "Navy",
               "value": "bg-navy-color"
-            },
-
-            {
-              "name": "Grey",
-              "value": "bg-grey"
-            },
-
-            {
-              "name": "Light",
-              "value": "bg-light"
             }
           ]
         },

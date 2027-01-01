@@ -197,7 +197,7 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(config.imageColour, '');
     assert.equal(config.primaryCta.variant, 'primary');
     assert.equal(config.secondaryCta.variant, 'secondary');
-    // Black is the default
+    // Dark is the default
     assert.deepEqual(blockClassesOf(config), ['theme-dark']);
   });
 
@@ -225,15 +225,17 @@ describe('normalizeConfig / blockClassesOf', () => {
     );
   });
 
-  it('gives Grey and Light the light theme and Black, Dark, Dark Green and Navy the dark theme', () => {
+  it('gives Grey the light theme and Dark, Dark Blue, Dark Green and Navy the dark theme', () => {
     assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-dark']);
-    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark' })), ['theme-dark', 'bg-dark']);
+    assert.deepEqual(
+      blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark-blue' })),
+      ['theme-dark', 'bg-dark-blue'],
+    );
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark-green' })),
       ['theme-dark', 'bg-dark-green'],
     );
     assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-grey' })), ['theme-light', 'bg-grey']);
-    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-light' })), ['theme-light', 'bg-light']);
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'BG-NAVY-COLOR' })),
       ['theme-dark', 'bg-navy-color'],
@@ -253,8 +255,14 @@ describe('normalizeConfig / blockClassesOf', () => {
     const config = normalizeConfig({ backgroundcolor: 'bg-green', imageanimation: 'spin' });
     assert.equal(config.backgroundColor, '');
     assert.equal(config.imageAnimation, '');
-    // an earlier value no longer offered: the default, Black
+    // earlier values no longer offered: the default, Dark
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
+    // the old Dark option (same colour as the default) falls back to the default
+    assert.equal(normalizeConfig({ backgroundcolor: 'bg-dark' }).backgroundColor, '');
+    // Light was merged into Grey, so saved Light blocks show Grey
+    assert.equal(normalizeConfig({ backgroundcolor: 'bg-light' }).backgroundColor, 'bg-grey');
+    assert.equal(normalizeConfig({ backgroundcolor: ' BG-LIGHT ' }).backgroundColor, 'bg-grey');
+    assert.equal(normalizeConfig({ backgroundcolor: 'constructor' }).backgroundColor, '');
     // Semibold and Medium were the same as Default, so they became the Default option
     assert.equal(normalizeConfig({ titleweight: 'title-semibold' }).titleWeight, '');
     assert.equal(normalizeConfig({ descriptionsize: 'title-16' }).descriptionSize, '');
