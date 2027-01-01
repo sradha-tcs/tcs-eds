@@ -21,7 +21,10 @@
   display: none;
 }
 
-/* track name above the card (not in the Figma card): Heading 5 style, a <p> */
+/*
+ * track name above the card (not in the Figma card): rich text in the Heading 5
+ * style; the authored paragraphs keep their tags, bold, italic and links
+ */
 .audio-clip .audio-clip-name {
   margin: 0 0 var(--space-400);
   font-family: var(--font-family-heading);
@@ -29,6 +32,16 @@
   font-weight: var(--font-weight-heading-5);
   line-height: var(--line-height-heading-5);
   letter-spacing: var(--letter-spacing-heading-5);
+}
+
+.audio-clip .audio-clip-name > * {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.audio-clip .audio-clip-name > * + * {
+  margin-block-start: var(--space-200);
 }
 
 /* the card: 16px padding, 8px radius; time row, then 16px to the waveform */

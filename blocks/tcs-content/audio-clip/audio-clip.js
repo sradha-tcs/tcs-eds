@@ -13,7 +13,7 @@ import {
  *
  * Content contract (Universal Editor model "audio-clip", one field per row):
  *   1. audioFilePath: the audio file from AEM Assets (a link, or its path as text)
- *   2. audioTrackName: the track name (text)
+ *   2. audioTrackName: the track name (rich text: paragraphs, links, bold/italic)
  *   3. audioThumbnail + audioThumbnailAlt: an optional picture
  * Block classes: audio-dark-mode (default, the Figma card) | audio-light-mode;
  * skip-10|15|20|30 (default 20); hide-download; hide-share; audio-1 (Select
@@ -65,16 +65,21 @@ function iconButton(className, label) {
  */
 function readContent(block) {
   const rows = [...block.children];
-  const link = block.querySelector('a[href]');
+  // the audio link is in the first row only (the rich-text title may have links too)
+  const link = rows[0]?.querySelector('a[href]') || null;
   const pathText = rows[0]?.textContent.trim() || '';
   const path = /^(\/|https?:\/\/)\S+$/.test(pathText) ? pathText : '';
   const picture = block.querySelector('picture');
   const nameRow = rows.find((row) => row !== rows[0] && !row.querySelector('picture') && row.textContent.trim());
+  // the rich-text cell (in Universal Editor, the element with the field's data-aue-prop)
+  const nameSource = nameRow?.querySelector('[data-aue-prop]') || nameRow?.firstElementChild || nameRow;
+  const nameParts = nameSource?.children.length ? [...nameSource.children] : [nameSource];
   return {
     link,
     authoredSrc: link?.href || path,
-    nameSource: nameRow?.querySelector('[data-aue-prop]') || nameRow?.firstElementChild || nameRow,
-    name: nameRow?.textContent.trim() || '',
+    nameSource,
+    // plain text of the title (for the player's accessible name), one space between paragraphs
+    name: nameParts.map((part) => part?.textContent.trim() || '').filter(Boolean).join(' ').replace(/\s+/g, ' '),
     picture,
   };
 }
@@ -327,11 +332,12 @@ export default function decorate(block) {
   const player = el('div', 'audio-clip-player theme-light');
   const label = name || 'Audio';
 
-  // the track name, above the card
+  // the track name (rich text: the authored paragraphs, links and formatting), above the card
   let title = null;
   if (name) {
-    title = el('p', 'audio-clip-name', name);
-    if (nameSource) moveInstrumentation(nameSource, title);
+    title = el('div', 'audio-clip-name');
+    title.append(...nameSource.childNodes);
+    moveInstrumentation(nameSource, title);
   }
 
   // the small thumbnail, above the Play button (not in Figma: shown only when authored)

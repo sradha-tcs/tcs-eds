@@ -2897,10 +2897,11 @@
         ]
       },
       {
-        "component": "text",
+        "component": "richtext",
         "name": "audioTrackName",
         "label": "Audio Track Title",
-        "valueType": "string"
+        "valueType": "string",
+        "description": "The track name shown above the player. Bold, italic and links are kept."
       },
       {
         "component": "reference",

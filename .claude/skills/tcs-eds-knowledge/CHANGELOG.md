@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip title is rich text (verified on branch `feature/naveen` from `tcs-eds` `69df19f` + uncommitted changes)
+
+- **`audioTrackName`** is a `richtext` field (was `text`). The block keeps the authored
+  paragraphs, bold, italic and links in `div.audio-clip-name` above the card, in the
+  Heading 5 style; the player's accessible name is the title's plain text.
+- **Audio link** is read from the first row only, so a link in the title is never taken
+  as the audio file.
+
 ## 2027-01-01: Audio Clip total time, no hover, Figma sizes (verified on branch `feature/naveen` from `tcs-eds` `d34cf34` + uncommitted changes)
 
 - **Total time before Play:** the audio's metadata loads when the block comes near the

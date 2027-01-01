@@ -1017,8 +1017,8 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#readContent": {
       "stage": "Audio Clip `decorate()`",
-      "sideEffects": "none (reads the DOM)",
-      "returns": "Object (`link`, `authoredSrc`, `nameSource`, `name`, `picture`)"
+      "sideEffects": "none (reads the DOM; the audio link only from the first row, since the rich-text title may hold links)",
+      "returns": "Object (`link`, `authoredSrc`, `nameSource` (the rich-text cell), `name` (its plain text, paragraphs joined by a space), `picture`)"
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#buildThumbnail": {
       "stage": "Audio Clip `decorate()`",
@@ -1039,7 +1039,7 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the track name (`p.audio-clip-name`, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
+      "sideEffects": "adds the Style class (Dark Mode when missing); replaces the rows with the track name (`div.audio-clip-name` holding the authored rich text, above the card) and the card `.audio-clip-player.theme-light` (Figma action colours in any section); no audio: empties the block (editor hint in Universal Editor)",
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
     },
