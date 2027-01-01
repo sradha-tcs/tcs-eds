@@ -145,6 +145,19 @@
   padding-block-start: var(--space-400);
 }
 
+/* an item without a Description opens without an empty gap */
+.panel-block .panel-block-body:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------- description */
+
+/* Body 1 text from the page (global.css); the panel and body already give the spacing */
+.panel-block .panel-block-description {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
 /* --------------------------------------------------------------- editor */
 
 /* the hint of a Panel Block without Panel Items: only in Universal Editor edit mode */

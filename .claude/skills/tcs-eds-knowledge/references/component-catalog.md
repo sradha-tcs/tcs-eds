@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | f5508d3 2026-12-31 (+ uncommitted changes) |
+| [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 1b46be3 2027-01-01 (+ uncommitted changes) |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -211,7 +211,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Folder path | `blocks/tcs-content/panel-block/`; model file `blocks/tcs-content/panel-block/_panel-block.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
-| 6 | Business purpose | Panel Items shown as tabs (horizontal, or vertical: tab list left of the content on every screen size) or as an accordion with one item open at a time. Each item has a Title, a panel ID (deep link `#id`) and an Active Panel toggle. |
+| 6 | Business purpose | Panel Items shown as tabs (horizontal, or vertical: tab list left of the content on every screen size) or as an accordion with one item open at a time. Each item has a Title (tab label or accordion heading), a Description (the text shown in the panel or the opened item) and an Active Panel toggle. IDs come from the Titles, so `#id` links open an item. |
 | 7 | Authoring properties | model `panel-block` (tabs: Content, Styles, Additional properties): `tabsAriaLabel`, text, "Label"; `panelVariant`, select, "Panel Type", options `tabs` / `accordion`, default `"tabs"`; `tabsOrientation`, select, "Orientation", options `horizontal` / `vertical`, default `"horizontal"`, conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `panelVariant` = `"tabs"`, `tabsOrientation` = `"horizontal"` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
@@ -223,16 +223,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(width >= 75rem)` |
 | 17 | Accessibility requirements | WAI-ARIA tabs (automatic activation, roving tabindex, arrows wrap, Home/End; only the shown panel is a Tab stop and in the accessibility tree: hidden panels get `aria-hidden`) or native exclusive `<details name>` (summary exposes expanded/collapsed) with a JS fallback. The active tab has darker text and a 2px line in `--color-text-primary`, so the state is not shown by colour alone (1.4.1). axe 0 violations; accessibility tree, contrast, reflow 320px, 200% text, text spacing, target size and focus-not-obscured checked on 2027-01-01; not yet tested with a real screen reader (NVDA / JAWS / VoiceOver). (JS sets: `role`, `aria-hidden`, `aria-selected`, `aria-label`, `aria-orientation`, `aria-controls`, `aria-labelledby`) |
-| 18 | Crawlability | Titles are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported. |
+| 18 | Crawlability | Titles and Descriptions are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | Panels have no content yet: a Text field is deferred (block items can hold no components). An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The accordion value is `accordion` (dialog label "Accordian", Excel text); the first stored value `accordian` is still read as accordion. |
-| 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title, optionally an ID (e.g. `overview`) and Active Panel; choose Panel Type and Orientation on the Styles tab. |
-| 22 | Last verified revision | f5508d3 2026-12-31 (+ uncommitted changes) |
+| 20 | Known limitations | The Description is plain text (one text field); richer panel content is not supported yet. Deep-link rules are still to be decided (IDs come from the Titles for now). An item without a Title is skipped on published pages; in Universal Editor it shows as "Untitled Panel Item" so a just-added item can be selected (Title is required). The accordion value is `accordion` (dialog label "Accordian", Excel text); the first stored value `accordian` is still read as accordion. |
+| 21 | Example usage | Add > Panel Block in a section or Columns Container; add Panel Items, set each Title and Description, optionally Active Panel; choose Panel Type and Orientation on the Styles tab. |
+| 22 | Last verified revision | 1b46be3 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; one `hashchange` listener per page |
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), its own `decorate` |
-| 27 | Utility dependencies | `toClassName (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `initialIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `isActive (blocks/tcs-content/panel-block/panel-block-config.js)`, `nextTabIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `normalizePanelId (blocks/tcs-content/panel-block/panel-block-config.js)`, `resolveConfig (blocks/tcs-content/panel-block/panel-block-config.js)`, `uniqueId (blocks/tcs-content/panel-block/panel-block-config.js)` |
+| 27 | Utility dependencies | `toClassName (scripts/aem.js)`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `initialIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `isActive (blocks/tcs-content/panel-block/panel-block-config.js)`, `nextTabIndex (blocks/tcs-content/panel-block/panel-block-config.js)`, `resolveConfig (blocks/tcs-content/panel-block/panel-block-config.js)`, `uniqueId (blocks/tcs-content/panel-block/panel-block-config.js)` |
 | 28 | Shared function usage | none: nothing imports from this component |
 
 ## separator

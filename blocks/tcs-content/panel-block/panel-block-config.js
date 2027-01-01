@@ -15,9 +15,6 @@ export const DEFAULT_ORIENTATION = 'horizontal';
 /** Earlier stored values still read correctly: "accordian" (the first model value). */
 const ALIASES = new Map([['accordian', 'accordion']]);
 
-/** Panel ID rule of the Description field (without the optional leading #). */
-const PANEL_ID = /^[a-z0-9][a-z0-9-]*$/;
-
 /**
  * The block settings from the text of its single-cell rows, in authoring order:
  * Label, Panel Type, Orientation. With all three rows present they are read by
@@ -56,17 +53,6 @@ export function resolveConfig(values = []) {
  */
 export function isActive(text) {
   return (text ?? '').trim().toLowerCase() === 'true';
-}
-
-/**
- * The authored panel ID without its optional leading "#", or "" when it is
- * empty or doesn't follow the field's rule.
- * @param {string} [text] Cell text of the Description field
- * @returns {string}
- */
-export function normalizePanelId(text) {
-  const id = (text ?? '').trim().replace(/^#/, '');
-  return PANEL_ID.test(id) ? id : '';
 }
 
 /**

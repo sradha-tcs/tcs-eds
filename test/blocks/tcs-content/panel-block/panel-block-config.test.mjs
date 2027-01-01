@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_ORIENTATION, DEFAULT_VARIANT,
-  initialIndex, isActive, nextTabIndex, normalizePanelId, resolveConfig, uniqueId,
+  initialIndex, isActive, nextTabIndex, resolveConfig, uniqueId,
 } from '../../../../blocks/tcs-content/panel-block/panel-block-config.js';
 
 describe('resolveConfig', () => {
@@ -67,23 +67,6 @@ describe('isActive', () => {
     assert.equal(isActive(''), false);
     assert.equal(isActive(undefined), false);
     assert.equal(isActive('yes'), false);
-  });
-});
-
-describe('normalizePanelId', () => {
-  it('accepts the field rule, with or without #', () => {
-    assert.equal(normalizePanelId('overview'), 'overview');
-    assert.equal(normalizePanelId('#q3'), 'q3');
-    assert.equal(normalizePanelId(' 2026-results '), '2026-results');
-  });
-
-  it('rejects empty and invalid values', () => {
-    assert.equal(normalizePanelId(''), '');
-    assert.equal(normalizePanelId(undefined), '');
-    assert.equal(normalizePanelId('#'), '');
-    assert.equal(normalizePanelId('Our Services'), '');
-    assert.equal(normalizePanelId('-start'), '');
-    assert.equal(normalizePanelId('a"><script>'), '');
   });
 });
 

@@ -120,12 +120,8 @@
           "component": "text",
           "name": "description",
           "label": "Description",
-          "description": "Links to #ID open this tab (deep link), e.g. overview (lowercase, no spaces). Leave empty for an id from the Tabs ID.",
-          "valueType": "string",
-          "validation": {
-            "regExp": "^#?[a-z0-9][a-z0-9-]*$",
-            "customErrorMsg": "Lower-case letters, digits and hyphens, e.g. overview."
-          }
+          "description": "The text shown inside this item: in its tab panel (Tabs) or below the title when the item is opened (Accordian).",
+          "valueType": "string"
         },
         {
           "component": "boolean",

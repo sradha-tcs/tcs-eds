@@ -44,6 +44,12 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   `<!DOCTYPE html>` and with Adobe's default (blocking) robots.txt. Through a relay that adds
   the doctype, gzip and an allowing robots.txt (as production does), the test page scores
   100/100/100/100 on mobile and desktop (two runs each).
+- **Description is panel content, not an ID** (user decision): the Panel Item's Description
+  is shown as `p.panel-block-description` inside the tab panel or the accordion body (Body 1
+  text from the page). Its ID validation and deep-link note were removed; new note: "The
+  text shown inside this item: …". IDs come from the Titles only; `normalizePanelId` was
+  removed. Deep-link rules are to be decided later. An item without a Description opens
+  without an empty gap (`.panel-block-body:empty`).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

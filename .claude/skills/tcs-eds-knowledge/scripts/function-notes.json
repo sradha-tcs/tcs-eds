@@ -989,8 +989,8 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#readBlock": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "console warning for an item without Title (published pages, item skipped) or a panel ID already used on the page",
-      "limitations": "In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
+      "sideEffects": "console warning for an item without Title (published pages, item skipped)",
+      "limitations": "IDs come from the Titles (`toClassName`, unique on the page). In Universal Editor (`isEditor()`) an item without a Title is kept with the label \"Untitled Panel Item\", so its instrumentation stays and the author can select it (verified 2026-12-31). IDs inside the old copy of the same block (same `data-aue-resource`, Universal Editor update) are not counted, so IDs stay the same after an edit (verified 2026-12-31)."
     },
     "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
       "stage": "lazy: decorate and tab selection",
@@ -1025,6 +1025,10 @@
     "blocks/tcs-content/panel-block/panel-block.js#bindTabEvents": {
       "stage": "lazy: inside `buildTabs()`",
       "sideEffects": "one delegated click and keydown listener on the tab list and a `beforematch` listener on the panels (Find in page selects the tab)"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#descriptionFrom": {
+      "stage": "lazy: inside `buildTabs()` / `buildAccordion()`",
+      "sideEffects": "moves the Description cell's (and its paragraph's) instrumentation to the new `p.panel-block-description`; an empty Description gives no paragraph, except in Universal Editor"
     }
   }
 }

@@ -1,7 +1,7 @@
 import { toClassName } from '../../../scripts/aem.js';
 import { isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
-  initialIndex, isActive, nextTabIndex, normalizePanelId, resolveConfig, uniqueId,
+  initialIndex, isActive, nextTabIndex, resolveConfig, uniqueId,
 } from './panel-block-config.js';
 
 /*
@@ -9,21 +9,22 @@ import {
  *
  * Content contract (container block, _panel-block.json):
  *   single-cell rows   the block's fields: Label, Panel Type, Orientation
- *   multi-cell rows    one Panel Item each: Title | Description (panel ID) | Active Panel
+ *   multi-cell rows    one Panel Item each: Title | Description | Active Panel
  * Every row is optional; missing values fall back to Tabs, Horizontal, no label.
  * Without JavaScript the authored text stays readable in source order.
  *
  * Decorated markup
  *   Tabs        div.panel-block-tablist[role=tablist] > button.panel-block-tab[role=tab]
  *               div.panel-block-panels > div.panel-block-panel[role=tabpanel]
+ *                 > p.panel-block-description
  *   Accordion   details.panel-block-item[name] > summary.panel-block-summary
- *               + div.panel-block-body
+ *               + div.panel-block-body > p.panel-block-description
  * Block classes: the Panel Type (tabs | accordion; the older value "accordian" is read
  * as accordion) and, for tabs, the Orientation
  * (horizontal | vertical).
  *
- * Panel IDs: the Description (without "#"), else made from the Title, unique on
- * the page. A link to #id selects the tab or opens the accordion item.
+ * Panel IDs: made from the Title, unique on the page. A link to #id selects the tab
+ * or opens the accordion item.
  * Runs once per element (loadBlock status guard).
  */
 
@@ -51,6 +52,24 @@ function labelFrom(cell, className) {
 }
 
 /**
+ * The item's Description as a paragraph, keeping the cell's editor instrumentation.
+ * An empty Description gives no paragraph, except in the editor.
+ * @param {Element} [cell] The authored Description cell
+ * @returns {HTMLParagraphElement|null}
+ */
+function descriptionFrom(cell) {
+  const text = cell?.textContent.trim() ?? '';
+  if (!cell || (!text && !isEditor())) return null;
+  const p = document.createElement('p');
+  p.className = 'panel-block-description';
+  p.textContent = text;
+  moveInstrumentation(cell, p);
+  const paragraph = cell.querySelector(':scope > p');
+  if (paragraph) moveInstrumentation(paragraph, p);
+  return p;
+}
+
+/**
  * The block's settings and Panel Items, with unique panel IDs.
  * @param {Element} block
  * @returns {{ config: object, items: object[] }}
@@ -74,22 +93,17 @@ function readBlock(block) {
   // in the editor an item without a Title (e.g. just added) stays, so the author can select it
   const keepUntitled = isEditor();
   const items = rows.filter((row) => row.children.length > 1).flatMap((row) => {
-    const [titleCell, idCell, activeCell] = row.children;
+    const [titleCell, descriptionCell, activeCell] = row.children;
     if (!titleCell.textContent.trim() && !keepUntitled) {
       // eslint-disable-next-line no-console
       console.warn('[panel-block] a Panel Item without a Title is not shown.');
       return [];
     }
-    const authoredId = normalizePanelId(idCell?.textContent);
-    const id = uniqueId(authoredId || toClassName(titleCell.textContent) || 'panel', isTaken);
-    if (authoredId && id !== authoredId) {
-      // eslint-disable-next-line no-console
-      console.warn(`[panel-block] panel ID "${authoredId}" is already used on the page; this panel gets "${id}".`);
-    }
+    const id = uniqueId(toClassName(titleCell.textContent) || 'panel', isTaken);
     used.add(id);
     used.add(`${id}-tab`);
     return [{
-      row, titleCell, id, active: isActive(activeCell?.textContent),
+      row, titleCell, descriptionCell, id, active: isActive(activeCell?.textContent),
     }];
   });
   return { config, items };
@@ -196,6 +210,8 @@ function buildTabs(block, items, { label, orientation }, selected) {
     panel.id = item.id;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
+    const description = descriptionFrom(item.descriptionCell);
+    if (description) panel.append(description);
     setPanelVisible(panel, i === selected);
     panels.append(panel);
   });
@@ -225,6 +241,8 @@ function buildAccordion(block, items, opened) {
     summary.append(labelFrom(item.titleCell, 'panel-block-summary-label'));
     const body = document.createElement('div');
     body.className = 'panel-block-body';
+    const description = descriptionFrom(item.descriptionCell);
+    if (description) body.append(description);
     disclosure.append(summary, body);
     moveInstrumentation(item.row, disclosure);
     return disclosure;
