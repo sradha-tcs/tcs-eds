@@ -108,6 +108,8 @@ export function resolveSectionConfig(data = {}) {
   const image = imageSrc ? {
     src: imageSrc,
     alt: String(data.backgroundimagedescription || '').trim(),
+    // the theme overlay tints the image only with a Style colour; Default shows it as is
+    overlay: sectionStyle !== SECTION_DEFAULTS.sectionStyle,
   } : null;
 
   return {

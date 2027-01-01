@@ -98,11 +98,19 @@ describe('readValue', () => {
 describe('unchanged properties', () => {
   it('background image with alt text', () => {
     const c = resolveSectionConfig({ backgroundimage: '/media_1.jpg', backgroundimagedescription: ' Team ' });
-    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: 'Team' });
+    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: 'Team', overlay: false });
+  });
+  it('the overlay applies only with a Style colour, never with Default', () => {
+    const image = (sectionstyle) => resolveSectionConfig({ backgroundimage: '/media_1.jpg', sectionstyle }).image;
+    assert.equal(image('').overlay, false);
+    assert.equal(image(undefined).overlay, false);
+    assert.equal(image('bg-grey').overlay, true);
+    assert.equal(image('bg-dark').overlay, true);
+    assert.equal(image('bg-navy-color').overlay, false);
   });
   it('Image Overlay and Focal Point saved before their removal are ignored, without warnings', () => {
     const c = resolveSectionConfig({ backgroundimage: '/media_1.jpg', backgroundoverlay: 'false', backgroundposition: 'top' });
-    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: '' });
+    assert.deepEqual(c.image, { src: '/media_1.jpg', alt: '', overlay: false });
     assert.deepEqual(c.warnings, []);
   });
 });

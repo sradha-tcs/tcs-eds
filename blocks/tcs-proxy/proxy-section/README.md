@@ -134,8 +134,10 @@ Notes:
   Background Color fields are ignored, so a section saved as Dark Mode or Light grey
   shows no colour until an author picks Grey or Dark.
 - **Image Overlay and Image Focal Point removed (2026-12-31, on request):** every
-  background image has the theme overlay (`--color-surface-image-overlay`) so text stays
-  readable, and is cropped around its centre. Values saved earlier
+  background image is cropped around its centre. The theme overlay
+  (`--color-surface-image-overlay`, class `.has-background-overlay`) applies only with
+  Style Grey or Dark (2027-01-01, on request); with Default the image shows as is, so
+  the author must check the text contrast over it (WCAG 1.4.3). Values saved earlier
   (`backgroundOverlay`, `backgroundPosition`) stay in the content and are ignored.
 - **Default inherits:** no class, so the section shows the page background, and a
   fragment section inside a Dark section stays dark.
@@ -156,14 +158,14 @@ Notes:
 
 ### Colour roles (Figma TCS Design System V2, "Color roles")
 
-| Value | Token | Light | Dark |
+| Style | Global classes | Background | Image overlay |
 |---|---|---|---|
-| `light-panel` | `--color-surface-panel` | White | n/a |
-| `light-canvas` | `--color-surface-canvas` | Grey 050 | n/a |
-| `dark-canvas` | `--color-surface-canvas` | n/a | Blue 950 |
-| `dark-panel` | `--color-surface-panel` | n/a | Grey 900 |
+| Default (blank) | none | no colour (transparent) | none: the image shows as is |
+| Grey (`bg-grey`) | `.theme-light.light` | `--color-background-alt` = Grey 050 | 80% white |
+| Dark (`bg-dark`) | `.dark` | `--color-background-alt` = Blue 950 | 80% dark grey |
 
-Overlay: `--color-surface-image-overlay` (Figma "Surface/Hero image overlay"): 80% white, or 80% dark grey.
+Overlay: `--color-surface-image-overlay` (Figma "Surface/Hero image overlay"), class
+`.has-background-overlay`, set only with a Style colour.
 
 ## Validation
 
@@ -221,7 +223,7 @@ the next build, and the validation confirms they're present.
 
 - Style Default, Grey and Dark, with Fixed Width and Full Width; a section saved with the former Style Mode / Background Color (no colour).
 - Rounded Edge on and off, with and without a background image.
-- Background image, decorative and meaningful, in each Style (the overlay is always on; the image is centred).
+- Background image, decorative and meaningful, in each Style (overlay with Grey and Dark only, none with Default; the image is centred).
 - Width Type: a section saved with `contentWidth` (old), one saved with `sectionWidth`, and one with neither (Full Width).
 - Text width With Right Space below and above 75rem, with default content and a block in the section.
 - Anchor name: direct URL, in-page link, keyboard (Tab after following the link), a leading `#` or digit, a duplicate, and invalid input.

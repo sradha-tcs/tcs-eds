@@ -14,6 +14,7 @@
  *                     (colours, roles and band: global.css; Default: no class)
  *   Rounded Edge      .rounded-edge
  *   Background Image  .has-background-image > .section-background
+ *                     .has-background-overlay: Style Grey or Dark (Default: no overlay)
  */
 
 /*
@@ -84,8 +85,11 @@ main > .section > .section-background .section-background-image {
   object-position: center;
 }
 
-/* Theme overlay [figma: Surface/Hero image overlay], always on: keeps text readable over any image */
-main > .section > .section-background::after {
+/*
+ * Theme overlay [figma: Surface/Hero image overlay]: with a Style colour (Grey, Dark)
+ * it tints the image so text stays readable. Style Default shows the image as is.
+ */
+main > .section.has-background-overlay > .section-background::after {
   content: '';
   position: absolute;
   inset: 0;

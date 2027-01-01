@@ -161,6 +161,7 @@ async function validate() {
   textWidthClasses.forEach((value) => {
     check(new RegExp(`\\.${value}\\b`).test(css), `proxy-section.css styles .${value}`);
   });
+  check(/\.has-background-overlay\b/.test(css), 'proxy-section.css styles .has-background-overlay (image overlay)');
   check(same(optionValues('sectionStyle'), Object.keys(config.SECTION_STYLES)), 'Style options match section-config.js');
   check(field('sectionStyle').value === config.SECTION_DEFAULTS.sectionStyle, 'Style default matches');
   check((field('sectionStyle').options || []).every((o) => config.SECTION_STYLES[o.value]?.label === o.name), 'Style labels match');

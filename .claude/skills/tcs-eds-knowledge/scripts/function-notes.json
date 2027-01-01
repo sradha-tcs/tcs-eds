@@ -517,7 +517,7 @@
       "performance": "none"
     },
     "blocks/tcs-proxy/proxy-section/proxy-section.js#decorateBackgroundImage": {
-      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image` (the overlay is always on)",
+      "sideEffects": "prepends `div.section-background`; decorative image: `aria-hidden` layer with CSS variables set when the section is within 200px of the viewport (one observer, disconnected after use); meaningful image: `<picture>` with the alt text; adds `has-background-image`, plus `has-background-overlay` when the section has a Style colour (Grey, Dark)",
       "returns": "nothing",
       "accessibility": "decorative images are hidden from assistive technology; meaningful ones keep their alt text (`accessibility.md`)",
       "performance": "the first section loads its image eagerly (possible LCP), others lazily",

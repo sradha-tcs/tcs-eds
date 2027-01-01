@@ -151,6 +151,7 @@ function decorateBackgroundImage(section, image, eager) {
   }
 
   section.classList.add('has-background-image');
+  if (image.overlay) section.classList.add('has-background-overlay');
   section.prepend(layer);
 }
 

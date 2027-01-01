@@ -34,7 +34,7 @@ section-metadata rows ─► aem.js decorateSections ─► data-sectionwidth (o
 | Rounded Edge | `roundedEdge` (`false`) | `.rounded-edge` (`--section-border-radius` = `--radius-xl` 1.5rem [placeholder]); Fixed Width panels are capped at 1440px and centred | |
 | Background Image | `backgroundImage` (reference) | `.has-background-image` + `.section-background` layer (`z-index: -1`, cover); site media gets 750/2000px renditions; the first section loads eagerly (possible LCP) | |
 | Image Alt Text | `backgroundImageDescription` (shown when an image is set) | empty: decorative CSS background, layer `aria-hidden="true"`. Filled: `<picture>` with that alt text | |
-| Image overlay and position (no fields) | none: Image Overlay and Image Focal Point were removed on 2026-12-31; saved `backgroundoverlay` / `backgroundposition` values are ignored | always: `::after` scrim `--color-surface-image-overlay`; image cropped around its centre | `proxy-section.css` |
+| Image overlay and position (no fields) | none: Image Overlay and Image Focal Point were removed on 2026-12-31; saved `backgroundoverlay` / `backgroundposition` values are ignored | image cropped around its centre; `::after` scrim `--color-surface-image-overlay` only with Style Grey or Dark (`.has-background-overlay`); Style Default: no overlay, check text contrast | `proxy-section.css` |
 | Anchor name | `id` (regExp `^#?[a-z0-9][a-z0-9-]*$`) | section `id`, kept as typed without the optional `#` by `toAnchorId()`, unique (first wins; never takes an id another element owns); `scroll-margin-top: var(--sticky-header-offset)` | |
 
 Sections with a visible background (dark, light-canvas, image) become bands: margins 0,
@@ -86,7 +86,7 @@ a section has the TCS fields. Moving old sections to the new dialog means changi
 - **Change theme behaviour:**
   1. The tokens live in `global.css` (`.theme-light`, `.theme-dark`); the section maps to
      them.
-  2. Check both section models, each Style, nested fragments, images (overlay always on),
+  2. Check both section models, each Style, nested fragments, images (overlay with Grey and Dark, none with Default),
      and contrast (the Dark-over-image adjustment in `proxy-section.css`).
 - **Validate:**
   1. Run `npm run build:json` (section checks) and `npm run lint`.

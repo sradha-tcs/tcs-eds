@@ -685,7 +685,7 @@
         "component": "reference",
         "name": "backgroundImage",
         "label": "Background Image",
-        "description": "Shown behind the section content, cropped to fill the section. The background color stays as a fallback.",
+        "description": "Shown behind the section content, cropped to fill the section. With Style Grey or Dark it is tinted so text stays readable; with Default it shows as is, so check the text contrast.",
         "multi": false
       },
       {
@@ -840,7 +840,7 @@
         "component": "reference",
         "name": "backgroundImage",
         "label": "Background Image",
-        "description": "Shown behind the section content, cropped to fill the section. The background color stays as a fallback.",
+        "description": "Shown behind the section content, cropped to fill the section. With Style Grey or Dark it is tinted so text stays readable; with Default it shows as is, so check the text contrast.",
         "multi": false
       },
       {

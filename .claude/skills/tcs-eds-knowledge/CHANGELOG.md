@@ -2,6 +2,13 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
+
+- The theme overlay tints a background image only with Style Grey or Dark
+  (`resolveSectionConfig()` `image.overlay`, class `.has-background-overlay`). With Style
+  Default the image shows as is; the Background Image description asks authors to check
+  the text contrast.
+
 ## 2027-01-01: Proxy Section Style position and Default (verified on branch `feature/section` from `tcs-eds` `07f1f6f`)
 
 - **Style** is the first TCS field, right after Section Name (Proxy Section and Columns
