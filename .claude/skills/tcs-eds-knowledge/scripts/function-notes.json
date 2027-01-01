@@ -1049,6 +1049,11 @@
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "none (pure)"
     },
+    "blocks/tcs-content/conversation-canvas/canvas-config.js#promptList": {
+      "stage": "`decorate()` (search form)",
+      "sideEffects": "none (pure)",
+      "returns": "string[] (at least one prompt)"
+    },
     "blocks/tcs-content/conversation-canvas/canvas-config.js#toSitePath": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "none (pure)"
@@ -1238,6 +1243,11 @@
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildSearch": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
       "sideEffects": "none (returns the form)"
+    },
+    "blocks/tcs-content/conversation-canvas/conversation-canvas.js#textsOf": {
+      "stage": "`decorate()` (search form)",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "string[]"
     },
     "blocks/tcs-content/conversation-canvas/conversation-canvas.js#buildMenu": {
       "stage": "Conversation Canvas `decorate()` (eager in the first section, otherwise lazy)",
@@ -1474,6 +1484,27 @@
       "stage": "Footer `decorate()` (lazy, after `loadFooter()`)",
       "sideEffects": "none (reads the DOM)",
       "returns": "boolean"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#slideToNext": {
+      "stage": "every 3 s while the prompts rotate",
+      "sideEffects": "two Web Animations on the prompt text (out, then in) and its text"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#moveOn": {
+      "stage": "every 3 s while the prompts rotate",
+      "sideEffects": "moves the shared prompt counter on; skipped on hover, in a background tab and with reduced motion"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#stop": {
+      "stage": "first focus in any search bar",
+      "sideEffects": "stops the shared clock for good"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#startClock": {
+      "stage": "first search bar with two prompts or more",
+      "sideEffects": "one `setInterval` for all search bars"
+    },
+    "blocks/tcs-content/conversation-canvas/canvas-prompts.js#addPrompts": {
+      "stage": "`decorate()` (search form)",
+      "sideEffects": "adds the aria-hidden prompt to the field, sets the input placeholder, focusin and pointer listeners on the form",
+      "example": "addPrompts(field, input, ['Ask us a question', 'Ask us about our services'])"
     }
   }
 }

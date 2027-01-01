@@ -27,12 +27,14 @@
 
   /* Search bar colours (dark variants change them, section 8 and 9) */
   --conversation-canvas-bar-border: var(--color-border-strong);
-  --conversation-canvas-bar-background: var(--color-surface-image-overlay); /* 80% white */
+  --conversation-canvas-bar-background: var(--color-surface-panel); /* white, Figma "Prompt input" */
   --conversation-canvas-bar-text: var(--color-text-primary);
   --conversation-canvas-bar-icon: var(--prompt-bar-microphone-icon-color);
 
-  /* "Glass": the search bar and the pills are see-through and blur what is behind them */
+  /* "Glass": the pills are see-through and blur what is behind them; the search bar blurs
+     the page behind it too (it is only see-through in its dark variants) */
   --conversation-canvas-glass-blur: calc(3 * var(--blur-100)); /* 12px */
+  --conversation-canvas-bar-blur: 0.6875rem; /* 11px, Figma "Prompt input" */
   --conversation-canvas-pill-background: var(--footer-pill-background); /* 40% white */
 
   /* The page behind an open site menu: lightened and strongly blurred (section 6) */
@@ -312,12 +314,7 @@ main > .section.full-width .conversation-canvas {
 .conversation-canvas .icon-search { --conversation-canvas-icon: url('../../../icons/search-thin.svg'); }
 .conversation-canvas .icon-home { --conversation-canvas-icon: url('../../../icons/home.svg'); }
 
-.conversation-canvas .icon-mic {
-  --conversation-canvas-icon: url('../../../icons/mic.svg');
-
-  inline-size: var(--icon-size-s);
-  block-size: var(--icon-size-s);
-}
+.conversation-canvas .icon-mic { --conversation-canvas-icon: url('../../../icons/mic.svg'); }
 
 /* Round blue buttons (Figma "Circle Menu"): the menu button and Back (section 6) */
 .conversation-canvas .conversation-canvas-menu-toggle,
@@ -365,24 +362,31 @@ main > .section.full-width .conversation-canvas {
   display: none;
 }
 
-/* Search form (Figma "Prompt input"): 72px high, 2px grey border and a soft blue ring */
+/*
+ * Search form (Figma "Prompt input", 599 x 72px): white, a 2px grey border and a soft blue
+ * 4px ring. Inside it, Figma has 12px ("Prompt input") + 12px ("Input area CTA") + 8px
+ * ("Search") before the text and 12px + 12px after the buttons; the 2px border is part of
+ * those (Figma draws it inside), so the padding is 30px and 22px.
+ */
 .conversation-canvas .conversation-canvas-search {
   position: relative;
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--space-300); /* 12px, Figma: text to buttons */
   min-inline-size: 0;
-  padding: var(--space-400) var(--space-600) var(--space-400) var(--space-800);
+  block-size: 4.5rem; /* 72px */
+  padding-inline:
+    calc(var(--space-800) - var(--border-width-200))
+    calc(var(--space-600) - var(--border-width-200));
   border: var(--border-width-200) solid var(--conversation-canvas-bar-border);
   border-radius: var(--radius-full);
   background-color: var(--conversation-canvas-bar-background);
   box-shadow:
     0 0 0 var(--depth-100) var(--prompt-bar-ring-color),
-    var(--conversation-canvas-glow),
-    var(--shadow-l);
+    var(--conversation-canvas-glow);
   color: var(--conversation-canvas-bar-text);
-  backdrop-filter: blur(var(--conversation-canvas-glass-blur));
+  backdrop-filter: blur(var(--conversation-canvas-bar-blur));
 }
 
 /* Glow triggers (the glow itself: section 4) */
@@ -416,22 +420,57 @@ main > .section.full-width .conversation-canvas {
   }
 }
 
+/* The box around the field: the sliding prompts lie over the field (canvas-prompts.js) */
+.conversation-canvas .conversation-canvas-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* The question and the prompts: Figma "Label 1", in the text colour */
+.conversation-canvas .conversation-canvas-input,
+.conversation-canvas .conversation-canvas-prompts {
+  color: var(--conversation-canvas-bar-text);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+}
+
 .conversation-canvas .conversation-canvas-input {
   flex: 1;
   min-inline-size: 0;
   padding: 0;
   border: 0;
   background: none;
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-label-1);
-  line-height: var(--line-height-label-1);
   appearance: none;
 }
 
-/* Figma shows the hint in the text colour */
+/* The browser's own hint is see-through: the sliding prompt shows in its place */
 .conversation-canvas .conversation-canvas-input::placeholder {
-  color: var(--conversation-canvas-bar-text);
-  opacity: 1;
+  color: transparent;
+}
+
+/* The sliding prompt: it moves inside the field only, and the clicks go to the field */
+.conversation-canvas .conversation-canvas-prompts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-prompt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* It goes as soon as the field holds a question */
+.conversation-canvas .conversation-canvas-field:has(.conversation-canvas-input:not(:placeholder-shown)) .conversation-canvas-prompts {
+  visibility: hidden;
 }
 
 /* The focus ring goes around the whole bar instead of inside it */
@@ -467,6 +506,12 @@ main > .section.full-width .conversation-canvas {
 
 .conversation-canvas .conversation-canvas-voice {
   color: var(--conversation-canvas-bar-icon);
+}
+
+/* Figma: the microphone icon is 20px (the default icon size), the arrow 16px */
+.conversation-canvas .conversation-canvas-submit .conversation-canvas-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 .conversation-canvas .conversation-canvas-voice[aria-pressed='true'] {

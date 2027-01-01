@@ -20,7 +20,6 @@ export const BUTTON_ICONS = ['arrow-right', 'chevron-right', 'chevron-down', 'se
 
 /** Texts for screen readers and messages. Authors can change some in the dialog. */
 export const LABELS = Object.freeze({
-  searchPlaceholder: 'Ask us a question',
   searchButton: 'Submit',
   voiceButton: 'Search by voice',
   voiceListening: 'Listening… speak now.',
@@ -40,6 +39,36 @@ export const LABELS = Object.freeze({
   backToMain: 'Back to the main menu',
   backTo: (title) => `Back to ${title}`,
 });
+
+/**
+ * The prompts that slide in the empty search field when the author hasn't set "Search bar
+ * prompts" (Canvas specification, prompts 1 to 5).
+ */
+export const DEFAULT_PROMPTS = Object.freeze([
+  'Ask us about transformational AI',
+  'Ask us about our services',
+  'Ask for a session with our experts',
+  'Ask us how we can help your business',
+  'Ask us a question',
+]);
+
+/**
+ * The prompts of a search bar, in the order they are shown:
+ * - the water mark first (it also names the field for screen readers);
+ * - then the authored "Search bar prompts", or the DEFAULT_PROMPTS when there are none;
+ * - empty texts and repeats are left out (extra spaces don't make a prompt different).
+ * @param {string} waterMark "Search bar water mark" ('' when not set)
+ * @param {string[]} authored "Search bar prompts" ([] when not set)
+ * @returns {string[]} At least one prompt
+ */
+export function promptList(waterMark, authored) {
+  const others = authored.length ? authored : DEFAULT_PROMPTS;
+  // spaces are tidied first, so "transformational  AI" repeats "transformational AI"
+  const prompts = [waterMark, ...others]
+    .map((prompt) => prompt.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  return [...new Set(prompts)];
+}
 
 /** The site folder at the start of an AEM author page path: `/content/<site>` (not the DAM). */
 const AUTHOR_SITE_FOLDER = /^\/content\/(?!dam\/)[^/]+(?=\/|$)/;

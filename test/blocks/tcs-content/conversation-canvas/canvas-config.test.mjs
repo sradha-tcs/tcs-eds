@@ -6,8 +6,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LABELS, actionStyle, buildMenuTree, defaultMenuRoot, menuTitle, pageLink, parseMenuDepth,
-  toSitePath,
+  DEFAULT_PROMPTS, LABELS, actionStyle, buildMenuTree, defaultMenuRoot, menuTitle, pageLink,
+  parseMenuDepth, promptList, toSitePath,
 } from '../../../../blocks/tcs-content/conversation-canvas/canvas-config.js';
 
 /** The page paths of the site's query index (no titles), as on 2026-12-31. */
@@ -121,5 +121,25 @@ describe('menu labels', () => {
 
   it('names the Home pill', () => {
     assert.equal(LABELS.home, 'Home');
+  });
+});
+
+describe('search bar prompts', () => {
+  it('are the 5 standard prompts when nothing is authored', () => {
+    assert.deepEqual(promptList('', []), [...DEFAULT_PROMPTS]);
+    assert.equal(DEFAULT_PROMPTS.length, 5);
+  });
+
+  it('start with the water mark and leave out its repeat (extra spaces too)', () => {
+    const prompts = promptList('Ask us about transformational  AI', []);
+    assert.equal(prompts[0], 'Ask us about transformational AI');
+    assert.equal(prompts.length, 5);
+  });
+
+  it('use the authored prompts instead of the standard ones', () => {
+    assert.deepEqual(
+      promptList('Ask us a question', ['Ask about careers', ' ', 'Ask about careers']),
+      ['Ask us a question', 'Ask about careers'],
+    );
   });
 });

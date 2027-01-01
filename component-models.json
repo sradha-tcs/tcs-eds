@@ -3197,7 +3197,15 @@
             "name": "searchPlaceholder",
             "label": "Search bar water mark",
             "placeholder": "Ask us a question",
-            "description": "The hint shown in the empty field. It also names the field for screen readers."
+            "description": "The first hint shown in the empty field. It also names the field for screen readers."
+          },
+          {
+            "component": "text",
+            "valueType": "string",
+            "name": "searchPrompts",
+            "label": "Search bar prompts",
+            "multi": true,
+            "description": "More hints that slide in the empty field after the water mark, one every 3 seconds. Empty: the 5 standard TCS prompts."
           },
           {
             "component": "reference",

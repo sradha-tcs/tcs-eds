@@ -20,6 +20,7 @@ footer, a little narrower everywhere else.
 | `_conversation-canvas.json` | Universal Editor definitions (block + Conversation Canvas Button), models and filter |
 | `conversation-canvas.js` | `decorate(block)`: reads the rows and builds the Canvas; exports `setConversationCanvasFilters()` |
 | `canvas-search.js` | The search form: field, voice button, submit button |
+| `canvas-prompts.js` | The prompts that slide in the empty field (one clock for all search bars) |
 | `canvas-menu.js` | The site menu, built from `/query-index.json` |
 | `canvas-controller.js` | The floating journey on the page (measures, applies classes) |
 | `canvas-journey.js` | Pure: roles and journey state from the scroll position |
@@ -58,7 +59,8 @@ A key-value block: one row per field (`field name | value`), then one row per
 | Menu → Menu root path | `menuRootPath` | page | Empty: see "Site menu" |
 | Menu → Menu depth | `menuDepth` | number | 1 (default) to 3 |
 | Navigation style | `classes_navstyle` | select | Pills (empty), Text links `text-links`. Primary only. |
-| Search bar → water mark | `searchPlaceholder` | text | Hint in the field. It also names the field for screen readers. |
+| Search bar → water mark | `searchPlaceholder` | text | The first prompt in the field. It also names the field for screen readers. |
+| Search bar → prompts | `searchPrompts` | text, several values | More prompts that slide in after the water mark. Empty: the 5 standard prompts (below). |
 | Search bar → audio icon, alt text | `searchAudioIcon`, `searchAudioIconAlt` | image, text | Voice button icon and name (default "Search by voice") |
 | Search bar → button icon type | `searchButtonStyle` | select | `primary` (default), `secondary`, `tertiary` |
 | Search bar → button icon type hover text | `searchButtonTooltip` | text | Tooltip and name of the submit button (default "Submit") |
@@ -109,7 +111,12 @@ Default and Secondary:
         <button class="conversation-canvas-menu-toggle" aria-expanded aria-controls>…</button>
         <form class="conversation-canvas-search" role="search" [action]>
           <label class="visually-hidden" for>…</label>
-          <input class="conversation-canvas-input" type="search" name="q">
+          <div class="conversation-canvas-field">
+            <input class="conversation-canvas-input" type="search" name="q" placeholder>
+            <span class="conversation-canvas-prompts" aria-hidden="true">
+              <span class="conversation-canvas-prompt">Ask us about our services</span>
+            </span>
+          </div>
           <div class="conversation-canvas-controls">[voice button] <button type="submit">…</button></div>
           <p class="conversation-canvas-status" role="status"></p>
         </form>
@@ -145,6 +152,34 @@ The submit goes, in this order, to:
 An empty question shows "Please type a question first". The voice button shows only in
 browsers that can recognise speech (Web Speech API).
 
+### Search bar (Figma "Prompt input")
+
+599 × 72px, white, a 2px grey border, a soft blue 4px ring and an 11px background blur.
+32px before the text, 24px after the buttons, 12px between the text and the buttons. The
+microphone and submit buttons are 36px circles with a 20px and a 16px icon; the submit
+button is grey (Figma "Inactive") while the field is empty.
+
+### Rotating prompts
+
+- **What:** every 3 seconds the hint in the empty field slides up and out (0.2s) and the next
+  prompt slides up in from below (0.35s).
+- **Which:** the water mark first, then the Search bar prompts. Without authored prompts, the
+  5 standard ones (`DEFAULT_PROMPTS` in `canvas-config.js`):
+  1. Ask us about transformational AI
+  2. Ask us about our services
+  3. Ask for a session with our experts
+  4. Ask us how we can help your business
+  5. Ask us a question
+
+  Empty texts and repeats are left out (`promptList`).
+- **One clock:** all the search bars on the page show the same prompt, so the floating bar and
+  the Canvas it lands on never disagree.
+- **Pause and stop:** the prompts pause while the pointer is on a search bar, and stop for good
+  once the visitor clicks or tabs into any search bar. They don't move while the browser tab
+  is in the background.
+- **Hidden** as soon as the field holds a question.
+- **Reduced motion:** no rotation; the first prompt stays.
+
 ### Site menu
 
 - **Desktop only:** the menu button shows from 1200px.
@@ -163,8 +198,9 @@ browsers that can recognise speech (Web Speech API).
   behind the bar and the menu (darkens it for a Primary Canvas with BG Style Dark).
 - **Closing:** Escape (wherever the focus is), the menu button, a click on the blurred page,
   or moving the focus out of the bar and menu.
-- **Glass:** the search bar (80% white) and the menu and quick-action pills (40% white) are
-  see-through and blur what is behind them.
+- **Glass:** the menu and quick-action pills (40% white) are see-through and blur what is
+  behind them. The search bar is white (Figma "Prompt input"); only its dark variants (over a
+  dark part of the page, BG Style Dark) are see-through.
 - **Pages:** they come from `/query-index.json`, loaded the first time the menu opens (Primary
   loads it at once). Pages marked `noindex` and `/references/…` fragments are left out.
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
@@ -267,7 +303,7 @@ stays docked in the page until its slot leaves the top of the window.
 - **Look:** soft blue and yellow halos round the bar or pill, both at 30% (`#0076DF` and
   `#F5A623`, tokens `--canvas-glow-blue` and `--canvas-glow-yellow` in `styles/global.css`).
   They are blurred `box-shadow`s that circle the shape. A shadow only shows outside the
-  rounded shape, so the see-through bar and pills are not tinted inside.
+  rounded shape, so the bar and the see-through pills are not tinted inside.
 - **Variants:** 8. Each one changes the settings in section 1 of the CSS (colours, angle
   between the halos, distance, blur, spread, speed). Four lobes uses all four halos.
 - **When:** on hover on desktop (from 1200px, with a mouse), and on focus or tap below 1200px.
@@ -297,20 +333,24 @@ stays docked in the page until its slot leaves the top of the window.
   then the pills under the bar. Escape goes back from a section's row, then closes the menu
   and puts the focus back on its button. Tabbing out of the bar closes the
   menu, so the focus never lands on the blurred page (2.4.11 Focus Not Obscured).
-- **Contrast:** the see-through bar stays 80% opaque, and the page behind an open menu is
-  lightened (or darkened on dark), so text keeps its contrast.
+- **Contrast:** the bar is white (its dark variants 80% opaque), and the page behind an open
+  menu is lightened (or darkened on dark), so text keeps its contrast.
 - **Targets:** at least 36 × 36px, also on a compact bar.
 - **Focus moving:** the focus moves only while the visitor is typing and scrolls to another
   bar, and lands on the same question in that bar, so the visitor keeps their place (3.2.1,
   3.2.2). Without it, the typing would go into a field that had scrolled out of sight.
 - **Motion:** the glow runs only while hovered or focused; reduced motion is respected.
+- **Rotating prompts (2.2.2 Pause, Stop, Hide):** they pause on hover and stop for good when
+  the visitor uses a search bar; with reduced motion they don't move. The moving text is
+  `aria-hidden`: screen readers hear the field's label and placeholder (the first prompt),
+  which never change.
 
 ## AI crawlability
 
 - **In the initial HTML:** the title, text and quick-action links are authored content, in the
   initial HTML (key-value rows), and are readable without JavaScript.
 - **Built by JavaScript:** the search form, the site menu (a copy of the site navigation,
-  already in the sitemap) and the journey.
+  already in the sitemap) and the journey. The authored prompts are in the initial HTML.
 - **Answers:** AI answers for questions will come from an Edge Function (in
   `tcs-edge-function`, not in this repository) through the `conversation-canvas:search` event
   or the Search page.
@@ -336,6 +376,8 @@ second Canvas lower on the page and one in the footer. Check at 1440px:
 - the menu (open, Escape, outside click, a click on the blurred page, tabbing out);
 - the page behind the open menu is blurred, the header included;
 - hover glow on the bar and the pills;
+- the prompts: they slide up every 3 seconds, pause under the pointer, stop after a click in
+  a search bar;
 - the journey states while scrolling;
 - type in the header bar, scroll down: the bar floats with the question, the section and
   footer bars hold the same question and take the focus;

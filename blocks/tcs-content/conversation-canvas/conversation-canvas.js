@@ -19,7 +19,7 @@ import {
   hrefOf, imageOf, imgOf, isSafeUrl, normalizeKey, textOf,
 } from '../../../scripts/utils.js';
 import {
-  LABELS, MAX_ACTIONS, STYLES, actionStyle, pageLink, parseMenuDepth, toSitePath,
+  LABELS, MAX_ACTIONS, STYLES, actionStyle, pageLink, parseMenuDepth, promptList, toSitePath,
 } from './canvas-config.js';
 import buildSearchForm, { createIcon } from './canvas-search.js';
 import { createMenu, fillMenu, showMainMenu } from './canvas-menu.js';
@@ -28,7 +28,8 @@ import registerCanvas from './canvas-controller.js';
 /** The field rows the block reads, by normalized field name (see normalizeKey). */
 const FIELDS = [
   'bgstyle', 'backgroundimage', 'icon', 'iconalt', 'eyebrow', 'title', 'titlesize', 'text',
-  'menurootpath', 'menudepth', 'searchplaceholder', 'searchaudioicon', 'searchaudioiconalt',
+  'menurootpath', 'menudepth', 'searchplaceholder', 'searchprompts', 'searchaudioicon',
+  'searchaudioiconalt',
   'searchbuttonstyle', 'searchbuttontooltip', 'searchpage', 'searchbuttonicon',
 ];
 const TITLE_SIZES = ['bigger', 'medium'];
@@ -134,6 +135,19 @@ function buildIntro(fields) {
 }
 
 /**
+ * The texts of a field with several values ("Search bar prompts"): one list item each, or one
+ * paragraph each when the values came as paragraphs.
+ * @param {HTMLElement|undefined} cell
+ * @returns {string[]}
+ */
+function textsOf(cell) {
+  if (!cell) return [];
+  const items = cell.querySelectorAll('li');
+  const parts = items.length ? items : cell.querySelectorAll('p');
+  return [...parts].map((part) => part.textContent.trim()).filter(Boolean);
+}
+
+/**
  * The search form, from the Search bar fields.
  * @param {Object<string, HTMLElement>} fields
  * @param {string} id A unique id for the field
@@ -144,7 +158,7 @@ function buildSearch(fields, id) {
   const style = textOf(fields.searchbuttonstyle).toLowerCase();
   return buildSearchForm({
     id,
-    placeholder: textOf(fields.searchplaceholder),
+    prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),
     searchPage: page && isSafeUrl(page) ? pageLink(page, window.location.pathname) : '',
     buttonStyle: SEARCH_BUTTON_STYLES.includes(style) ? style : 'primary',
     buttonTooltip: textOf(fields.searchbuttontooltip),

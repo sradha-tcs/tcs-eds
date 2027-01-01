@@ -10,6 +10,7 @@
  *   3. nobody: the visitor is told that search isn't available yet.
  */
 import { LABELS } from './canvas-config.js';
+import addPrompts from './canvas-prompts.js';
 
 /**
  * A decorative icon drawn with CSS (see .conversation-canvas-icon in the block CSS), so it
@@ -84,7 +85,8 @@ function setUpVoice(button, input, announce) {
  * Builds the search form.
  * @param {Object} options
  * @param {string} options.id A unique id for the field
- * @param {string} [options.placeholder] "Search bar water mark"
+ * @param {string[]} options.prompts The hints for the empty field, the first one also names
+ *   it (see promptList in canvas-config.js)
  * @param {string} [options.searchPage] Link to the Search page ('' when not set)
  * @param {string} [options.buttonStyle] primary, secondary or tertiary
  * @param {string} [options.buttonTooltip] "Search bar button icon type hover text"
@@ -94,10 +96,10 @@ function setUpVoice(button, input, announce) {
  * @returns {HTMLFormElement}
  */
 export default function buildSearchForm({
-  id, placeholder, searchPage, buttonStyle = 'primary', buttonTooltip,
+  id, prompts, searchPage, buttonStyle = 'primary', buttonTooltip,
   buttonImage = null, voiceImage = null, voiceLabel,
 }) {
-  const hint = placeholder || LABELS.searchPlaceholder;
+  const hint = prompts[0];
 
   const form = document.createElement('form');
   form.className = 'conversation-canvas-search';
@@ -105,7 +107,7 @@ export default function buildSearchForm({
   form.method = 'get';
   if (searchPage) form.action = searchPage;
 
-  // the hint names the field for screen readers; sighted visitors see it as placeholder
+  // the first prompt names the field for screen readers; sighted visitors see it slide by
   const label = document.createElement('label');
   label.className = 'visually-hidden';
   label.htmlFor = id;
@@ -116,7 +118,6 @@ export default function buildSearchForm({
   input.id = id;
   input.type = 'search';
   input.name = 'q';
-  input.placeholder = hint;
   input.autocomplete = 'off';
   input.enterKeyHint = 'search';
 
@@ -163,6 +164,12 @@ export default function buildSearchForm({
     }
   });
 
-  form.append(label, input, controls, status);
+  // the box around the input holds the sliding prompts (canvas-prompts.js)
+  const field = document.createElement('div');
+  field.className = 'conversation-canvas-field';
+  field.append(input);
+
+  form.append(label, field, controls, status);
+  addPrompts(field, input, prompts);
   return form;
 }
