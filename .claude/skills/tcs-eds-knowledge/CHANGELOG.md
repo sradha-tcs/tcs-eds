@@ -2,6 +2,17 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip Speed border matched to Figma (verified on branch `feature/naveen` from `tcs-eds` `df5171e` + uncommitted changes)
+
+- **Speed box dashes** are drawn with four repeating gradients, because a CSS `dashed`
+  border draws short dashes: 4px dashes and gaps on mobile (Figma 4/4), 5px on tablet
+  and desktop (`--border-width-500`; Figma 5.4/5.4), 1px line (Figma 1.35px). The line
+  comes out of the padding, as Figma strokes don't add to the box (56px tall on
+  desktop). Forced colours: a plain dashed `ButtonText` border.
+- **80% opacity** on the whole Speed box, as in Figma: a block value
+  (`--audio-clip-speed-opacity`), since global styles have no opacity token (user rule:
+  values missing from `global.css` go in the block CSS; never edit `global.css`).
+
 ## 2027-01-01: Audio Clip title and description, Select Audio removed (verified on branch `feature/naveen` from `tcs-eds` `7178d93` + uncommitted changes)
 
 - **Title and description** above the card, as in the Figma header-body-text lockup

@@ -325,13 +325,41 @@
   cursor: default;
 }
 
-/* Speed: the Figma dashed box, no fill, square corners; 4px padding, Body 3 */
+/*
+ * Speed: the Figma dashed box, no fill; 4px padding, Body 3. Figma dashes are
+ * longer than a CSS dashed border draws: 4px dashes and gaps on mobile, 5px on
+ * tablet and desktop (Figma 5.4px), so they are drawn as four repeating
+ * gradients over a transparent 1px border (Figma 1.35px on tablet and desktop).
+ * The whole box (border and text) is at 80% opacity, as in Figma (block value:
+ * global styles have no opacity token).
+ */
 .audio-clip .audio-clip-speed {
-  border: var(--border-width-100) dashed currentcolor;
+  --audio-clip-speed-opacity: 0.8;
+  --audio-clip-dash: var(--space-100);
+  --audio-clip-dash-line: var(--border-width-100);
+  --audio-clip-dash-h: repeating-linear-gradient(
+    90deg,
+    currentcolor 0 var(--audio-clip-dash),
+    transparent 0 calc(var(--audio-clip-dash) * 2)
+  );
+  --audio-clip-dash-v: repeating-linear-gradient(
+    180deg,
+    currentcolor 0 var(--audio-clip-dash),
+    transparent 0 calc(var(--audio-clip-dash) * 2)
+  );
+
+  border: var(--audio-clip-dash-line) solid transparent;
   border-radius: 0;
-  padding: var(--space-100);
-  background-color: transparent;
+
+  /* Figma strokes don't add to the box: the line comes out of the padding */
+  padding: calc(var(--space-100) - var(--audio-clip-dash-line));
+  background:
+    var(--audio-clip-dash-h) top left / 100% var(--audio-clip-dash-line) no-repeat border-box,
+    var(--audio-clip-dash-h) bottom left / 100% var(--audio-clip-dash-line) no-repeat border-box,
+    var(--audio-clip-dash-v) top left / var(--audio-clip-dash-line) 100% no-repeat border-box,
+    var(--audio-clip-dash-v) top right / var(--audio-clip-dash-line) 100% no-repeat border-box;
   color: inherit;
+  opacity: var(--audio-clip-speed-opacity);
   font-size: var(--font-size-body-3);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body-3);
@@ -428,7 +456,11 @@
 
   /* Speed: 12 / 16 padding, 20/30 text on tablet */
   .audio-clip .audio-clip-speed {
-    padding: var(--space-300) var(--space-400);
+    --audio-clip-dash: var(--border-width-500);
+
+    padding:
+      calc(var(--space-300) - var(--audio-clip-dash-line))
+      calc(var(--space-400) - var(--audio-clip-dash-line));
     font-size: var(--font-size-scale-5);
     line-height: calc(var(--space-800) - var(--border-width-200));
     letter-spacing: 0;
@@ -449,6 +481,11 @@
 }
 
 @media (forced-colors: active) {
+  .audio-clip .audio-clip-speed {
+    border: var(--border-width-100) dashed ButtonText;
+    background: none;
+  }
+
   .audio-clip .audio-clip-player {
     border: var(--border-width-100) solid CanvasText;
   }
