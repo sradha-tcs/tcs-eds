@@ -29,7 +29,8 @@ Added 2026-12-30 (requested field list, names in tcs-corp style: lower case with
 so names never end in Adobe's reserved `Title` / `Type` suffixes). Each is stored on the
 page and written as page metadata, `<meta name="<field name>">`; read it at runtime with
 `getMetadata('<field name>')` from `scripts/aem.js`. Nothing in the code reads them yet,
-except `nav` and `footer` (header and footer already load their fragment from them).
+except `nav` and `footer` (header and footer already load their fragment from them) and
+`darkmode` (below).
 
 | Group | Fields (label: name) |
 |---|---|
@@ -40,10 +41,20 @@ except `nav` and `footer` (header and footer already load their fragment from th
 | Robots | Robots: `robots` (multiselect: noindex, nofollow, nosnippet, noimageindex, max-image-preview:large/standard/none; default max-image-preview:large) |
 | Site structure | Navigation Path: `nav`, Footer Path: `footer`, 404 Path: `error-page` |
 | Visibility | Hide in Nav: `hide-in-nav`, Hide Header: `hide-header`, Hide Footer: `hide-footer`, Hide Canvas: `hide-canvas` |
+| Colour scheme | Dark Mode: `darkmode` (boolean, off by default) |
 | Integrations | AEP DC SDK Script: `aep-dc-script` |
 | Authoring | Author ID: `author-list` (multi), Publish Date: `publish-date` (date), Audio File Path: `audio-file-path`, Reading Time: `reading-time` |
 | Locale | Region: `region`, Country: `country`, Language: `language` (one placeholder option each until the approved lists exist) |
 | Listings | Card Priority: `card-priority`, Featured: `featured`, Feature Type: `feature-type` (default none), Featured Image: `featured-image`, Featured Priority: `featured-priority`. The last three are shown only when Featured is on (condition `featured === true`); a value saved before Featured was turned off stays stored and still renders as metadata |
+
+**Dark Mode** (`darkmode`) sets the colour scheme the page starts in. `scripts/color-scheme.js`
+reads it with `getMetadata('darkmode')` in `loadEager()`, before the page appears, and sets
+`data-color-scheme="dark"` on `<html>` when it is on: the whole page, including sections
+and blocks authored as Light, takes the Dark colour roles of `styles/global.css`, and
+native browser UI follows (`color-scheme`). Off (the default, also for every existing
+page) keeps the page Light. Visitors can switch it for that page view with the Dark mode
+switch in the site header (not stored). The name is one lowercase word, so the JCR
+property, the meta name and the `getMetadata()` key are identical.
 
 Site settings (Navigation Path, Footer Path, 404 Path, AEP DC SDK Script, Region, Country,
 Language) are shown only when Page Type is Home (condition `page-type === "home"`). Edge

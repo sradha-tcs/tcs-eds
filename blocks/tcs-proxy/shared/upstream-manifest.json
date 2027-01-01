@@ -147,6 +147,7 @@
         "hide-header",
         "hide-footer",
         "hide-canvas",
+        "darkmode",
         "aep-dc-script",
         "author-list",
         "publish-date",
@@ -172,7 +173,7 @@
         }
       },
       "runtimeFiles": [],
-      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta). The TCS fields are written as page metadata (<meta name=\"<field name>\">), read with getMetadata(). No project decoration."
+      "rendering": "AEM writes jcr:title, jcr:description and keywords to the page <head> (title, description, keywords meta). The TCS fields are written as page metadata (<meta name=\"<field name>\">), read with getMetadata(). scripts/color-scheme.js reads darkmode in loadEager() and sets the page colour scheme (data-color-scheme on <html>). No project decoration."
     },
     "section": {
       "role": "Section container (AEM core/franklin/components/section/v1/section). Proxy: blocks/tcs-proxy/proxy-section (own README and checks).",

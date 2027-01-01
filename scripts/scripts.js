@@ -5,6 +5,7 @@ import {
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
+  getMetadata,
   waitForFirstImage,
   loadCSS,
   sampleRUM,
@@ -13,6 +14,8 @@ import {
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
 // Columns Container sections: their content wrapped in a columns-container block
 import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
+// Page colour scheme (Light / Dark), from the "Dark Mode" page property
+import { applyColorScheme, DARK_MODE_METADATA, resolveColorScheme } from './color-scheme.js';
 
 /**
  * Blocks that live in a grouping folder under /blocks.
@@ -353,6 +356,8 @@ export function decorateMain(main) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  // before the body appears, so a Dark Mode page never shows a light flash
+  applyColorScheme(resolveColorScheme(getMetadata(DARK_MODE_METADATA)));
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

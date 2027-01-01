@@ -23,7 +23,9 @@
  *
  * Modes: Mobile is the default (:root); Tablet from 37.5rem (600px) and
  * Desktop from 75rem (1200px) override only what changes (section 15). Colour
- * roles: Light is the default; Dark is opt-in (.theme-dark, section 02).
+ * roles: Light is the default; Dark is opt-in (.theme-dark, section 02), or
+ * for a whole page with the Dark Mode page property or the header switch
+ * (data-color-scheme on <html>, scripts/color-scheme.js).
  *
  * Loaded in the "global" cascade layer (styles/styles.css): every unlayered
  * rule, including all block CSS, overrides this file.
@@ -165,46 +167,46 @@
   --font-family-heading: var(--font-family-sans); /* Figma: Display/Display 1/Font family (+7) */
   --font-weight-display-1: var(--font-weight-medium); /* Figma: Display/Display 1/Font weight */
   --line-height-display-1: 1.2; /* Figma: Display/Display 1/Line height */
-  --letter-spacing-display-1: -0.0625rem; /* -1px; Figma: Display/Display 1/Letter spacing */
-  --font-size-display-2: var(--font-size-scale-8); /* Figma: Typography/Size/Display 2 */
+  --letter-spacing-display-1: -0.02em; /* -2%; Figma: Display/Display 1/Letter spacing */
+  --font-size-display-2: 2.375rem; /* 38px, no scale primitive; Figma: Typography/Size/Display 2 */
   --font-weight-display-2: var(--font-weight-medium); /* Figma: Display/Display 2/Font weight */
   --line-height-display-2: 1.2; /* Figma: Display/Display 2/Line height */
-  --letter-spacing-display-2: -0.0625rem; /* -1px; Figma: Display/Display 2/Letter spacing */
-  --font-size-display-3: var(--font-size-scale-6); /* Figma: Typography/Size/Display 3 */
+  --letter-spacing-display-2: -0.02em; /* -2%; Figma: Display/Display 2/Letter spacing */
+  --font-size-display-3: var(--font-size-scale-8); /* Figma: Typography/Size/Display 3 */
   --font-weight-display-3: var(--font-weight-medium); /* Figma: Display/Display 3/Font weight */
   --line-height-display-3: 1.2; /* Figma: Display/Display 3/Line height */
-  --letter-spacing-display-3: -0.0625rem; /* -1px; Figma: Display/Display 3/Letter spacing */
+  --letter-spacing-display-3: -0.02em; /* -2%; Figma: Display/Display 3/Letter spacing */
   --font-size-heading-1: var(--font-size-scale-8); /* Figma: Heading/Heading 1/Font size */
-  --font-weight-heading-1: var(--font-weight-semibold); /* Figma: Heading/Heading 1/Font weight */
+  --font-weight-heading-1: var(--font-weight-medium); /* Figma: Heading/Heading 1/Font weight */
   --line-height-heading-1: 1.2; /* Figma: Heading/Heading 1/Line height */
   --letter-spacing-heading-1: -0.03em; /* Figma: Heading/Heading 1/Letter spacing */
   --font-size-heading-2: var(--font-size-scale-7); /* Figma: Heading/Heading 2/Font size */
-  --font-weight-heading-2: var(--font-weight-semibold); /* Figma: Heading/Heading 2/Font weight */
+  --font-weight-heading-2: var(--font-weight-medium); /* Figma: Heading/Heading 2/Font weight */
   --line-height-heading-2: 1.2; /* Figma: Heading/Heading 2/Line height */
   --letter-spacing-heading-2: -0.025em; /* Figma: Heading/Heading 2/Letter spacing */
   --font-size-heading-3: var(--font-size-scale-6); /* Figma: Heading/Heading 3/Font size */
-  --font-weight-heading-3: var(--font-weight-semibold); /* Figma: Heading/Heading 3/Font weight */
+  --font-weight-heading-3: var(--font-weight-medium); /* Figma: Heading/Heading 3/Font weight */
   --line-height-heading-3: 1.2; /* Figma: Heading/Heading 3/Line height */
   --letter-spacing-heading-3: -0.02em; /* Figma: Heading/Heading 3/Letter spacing */
-  --font-size-heading-4: var(--font-size-scale-5); /* Figma: Heading/Heading 4/Font size */
-  --font-weight-heading-4: var(--font-weight-semibold); /* Figma: Heading/Heading 4/Font weight */
+  --font-size-heading-4: 1.375rem; /* 22px, no scale primitive; Figma: Heading/Heading 4/Font size */
+  --font-weight-heading-4: var(--font-weight-medium); /* Figma: Heading/Heading 4/Font weight */
   --line-height-heading-4: 1.2; /* Figma: Heading/Heading 4/Line height */
   --letter-spacing-heading-4: -0.015em; /* Figma: Heading/Heading 4/Letter spacing */
-  --font-size-heading-5: var(--font-size-scale-4); /* Figma: Heading/Heading 5/Font size */
-  --font-weight-heading-5: var(--font-weight-semibold); /* Figma: Heading/Heading 5/Font weight */
+  --font-size-heading-5: var(--font-size-scale-5); /* Figma: Heading/Heading 5/Font size */
+  --font-weight-heading-5: var(--font-weight-medium); /* Figma: Heading/Heading 5/Font weight */
   --line-height-heading-5: 1.2; /* Figma: Heading/Heading 5/Line height */
   --letter-spacing-heading-5: -0.01em; /* Figma: Heading/Heading 5/Letter spacing */
-  --font-size-body-1: var(--font-size-scale-4); /* Figma: Body/Body 1/Font size */
+  --font-size-body-1: var(--font-size-scale-5); /* Figma: Body/Body 1/Font size */
   --font-family-body: var(--font-family-sans); /* Figma: Body/Body 1/Font family (+3) */
-  --font-weight-body-1: var(--font-weight-medium); /* Figma: Body/Body 1/Font weight */
-  --line-height-body-1: 1.4; /* Figma: Body/Body 1/Line height */
+  --font-weight-body-1: var(--font-weight-regular); /* Figma: Body/Body 1/Font weight */
+  --line-height-body-1: 1.5; /* Figma: Body/Body 1/Line height */
   --letter-spacing-body-1: 0; /* Figma: Body/Body 1/Letter spacing */
   --font-size-body-2: var(--font-size-scale-3); /* Figma: Body/Body 2/Font size */
-  --font-weight-body-2: var(--font-weight-medium); /* Figma: Body/Body 2/Font weight */
-  --line-height-body-2: 1.375; /* Figma: Body/Body 2/Line height */
+  --font-weight-body-2: var(--font-weight-regular); /* Figma: Body/Body 2/Font weight */
+  --line-height-body-2: 1.5; /* Figma: Body/Body 2/Line height */
   --letter-spacing-body-2: -0.005em; /* Figma: Body/Body 2/Letter spacing */
   --font-size-body-3: var(--font-size-scale-2); /* Figma: Body/Body 3/Font size */
-  --font-weight-body-3: var(--font-weight-medium); /* Figma: Body/Body 3/Font weight */
+  --font-weight-body-3: var(--font-weight-regular); /* Figma: Body/Body 3/Font weight */
   --line-height-body-3: 1.6; /* Figma: Body/Body 3/Line height */
   --letter-spacing-body-3: 0.01em; /* Figma: Body/Body 3/Letter spacing */
   --font-size-label-1: var(--font-size-scale-3); /* Figma: Label/Label 1/Font size */
@@ -447,9 +449,14 @@
  * Dark roles [Figma: Color roles 2:25, Dark]. Opt-in only, never automatic:
  * class "theme-dark" on any element (the TCS proxy section sets it for Style
  * Mode), or the section style "dark".
+ * Page Dark Mode (page property or header switch, scripts/color-scheme.js) sets
+ * data-color-scheme="dark" on <html>: the whole page takes these roles, and so
+ * do elements authored as Light, so every section and block turns dark.
  */
 .theme-dark,
-main .section.dark {
+main .section.dark,
+:root[data-color-scheme='dark'],
+:root[data-color-scheme='dark'] .theme-light {
   --color-surface-canvas: var(--color-blue-950);
   --color-surface-panel: var(--color-blue-950);
   --color-text-primary: var(--color-white);
@@ -496,6 +503,15 @@ main .section.dark {
 
   background-color: var(--color-surface-canvas);
   color: var(--color-text-primary);
+}
+
+/*
+ * Page Dark Mode only: native UI (scrollbars, form controls, the canvas behind
+ * the page) follows the page. Not on .theme-dark sections, which keep the
+ * page's native UI. Light needs no rule: the browser default is light.
+ */
+:root[data-color-scheme='dark'] {
+  color-scheme: dark;
 }
 
 /* =========================================================================
@@ -574,7 +590,7 @@ h5 {
   letter-spacing: var(--letter-spacing-heading-5);
 }
 
-/* Figma has no Heading 6: the Heading 5 style at the mobile size [extension] */
+/* Figma has no Heading 6: the Heading 5 style, one step smaller (18px) [extension] */
 h6 {
   font-size: var(--font-size-heading-6);
   font-weight: var(--font-weight-heading-5);
@@ -943,14 +959,12 @@ button.button.tertiary:disabled {
   :root {
     --font-size-display-1: var(--font-size-scale-15);
     --font-size-display-2: var(--font-size-scale-13);
-    --font-size-display-3: var(--font-size-scale-9);
+    --font-size-display-3: var(--font-size-scale-10);
     --font-size-heading-1: var(--font-size-scale-10);
     --font-size-heading-2: var(--font-size-scale-8);
     --font-size-heading-3: var(--font-size-scale-7);
     --font-size-heading-4: var(--font-size-scale-6);
     --font-size-heading-5: 1.375rem; /* 22px */
-    --line-height-heading-5: calc(26 / 22);
-    --letter-spacing-heading-5: -0.0125rem; /* -0.2px */
     --editorial-section-heading-line-height: 2.8rem; /* 44.8px */
     --padding-lr: var(--space-600);
     --padding-tb: var(--space-2000);
@@ -990,8 +1004,11 @@ button.button.tertiary:disabled {
     --font-size-heading-3: var(--font-size-scale-8);
     --font-size-heading-4: var(--font-size-scale-7);
     --font-size-heading-5: var(--font-size-scale-6);
-    --line-height-heading-5: 1.2;
-    --letter-spacing-heading-5: -0.01em;
+    --font-size-body-1: 1.375rem; /* 22px */
+    --line-height-body-1: calc(32 / 22);
+    --font-size-body-2: var(--font-size-scale-4);
+    --line-height-body-2: calc(28 / 18);
+    --letter-spacing-body-2: -0.0044em; /* -0.44% */
     --editorial-section-heading-line-height: 3.5rem; /* 56px */
     --padding-lr: var(--space-2000);
     --padding-tb: var(--space-3000);
@@ -1070,9 +1087,9 @@ html {
   --line-height-display: var(--line-height-display-1);
   --line-height-heading: var(--line-height-heading-1);
   --letter-spacing-display: var(--letter-spacing-display-1);
-  --font-size-heading-6: 1.125rem; /* [extension] no Heading 6 in Figma: mobile Heading 5 (18px), all modes */
-  --line-height-heading-6: 1.2; /* [extension] mobile Heading 5 line height, all modes */
-  --letter-spacing-heading-6: -0.01em; /* [extension] mobile Heading 5 letter spacing, all modes */
+  --font-size-heading-6: 1.125rem; /* [extension] no Heading 6 in Figma: 18px, below mobile Heading 5 (20px), all modes */
+  --line-height-heading-6: 1.2; /* [extension] Heading 5 line height, all modes */
+  --letter-spacing-heading-6: -0.01em; /* [extension] Heading 5 letter spacing, all modes */
 
   /* Brand aliases (Light; restated in the theme blocks) */
   --color-primary: var(--color-action-primary); /* Figma: Action/Primary */

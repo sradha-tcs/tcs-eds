@@ -305,6 +305,14 @@
           "value": false
         },
         {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "darkmode",
+          "label": "Dark Mode",
+          "description": "Shows the whole page, including every section and block, in the Dark colour theme. Off shows the page in Light. Visitors can switch it for the page view with the Dark mode switch in the header.",
+          "value": false
+        },
+        {
           "component": "textarea",
           "valueType": "string",
           "name": "aep-dc-script",

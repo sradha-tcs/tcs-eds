@@ -285,6 +285,98 @@ header .nav-wrapper {
 /* tools */
 .header nav .nav-tools {
   grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: var(--space-400);
+}
+
+/*
+ * Dark Mode switch (header.js): label, then a track with a thumb that moves to
+ * the end when on. Position, not only colour, shows the state (WCAG 1.4.1).
+ * Track and thumb use the colour roles, so they follow the page scheme:
+ * off grey 600 on white 6.1:1; on blue 600 on white 7.5:1, blue 400 on blue 950 5.4:1.
+ */
+.header .nav-color-scheme {
+  --nav-color-scheme-track-width: var(--icon-size-l);
+  --nav-color-scheme-thumb-size: var(--space-400);
+  --nav-color-scheme-thumb-inset: var(--space-100);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-200);
+  margin: 0;
+  padding: var(--space-100) var(--space-200);
+  border: 0;
+  border-radius: var(--radius-s);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-label-1);
+  font-weight: var(--font-weight-label-1);
+  line-height: var(--line-height-label-1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* track */
+.header .nav-color-scheme::before {
+  content: '';
+  order: 1;
+  inline-size: var(--nav-color-scheme-track-width);
+  block-size: var(--icon-size-s);
+  border: var(--border-width-200) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* thumb, off: at the start of the track */
+.header .nav-color-scheme::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(
+    var(--space-200) + var(--nav-color-scheme-track-width)
+    - var(--nav-color-scheme-thumb-inset) - var(--nav-color-scheme-thumb-size)
+  );
+  inline-size: var(--nav-color-scheme-thumb-size);
+  block-size: var(--nav-color-scheme-thumb-size);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-strong);
+  translate: 0 -50%;
+  transition: inset-inline-end var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* on: filled track, thumb at the end */
+.header .nav-color-scheme[aria-checked='true']::before {
+  border-color: var(--color-action-primary);
+  background-color: var(--color-action-primary);
+}
+
+.header .nav-color-scheme[aria-checked='true']::after {
+  inset-inline-end: calc(var(--space-200) + var(--nav-color-scheme-thumb-inset));
+  background-color: var(--color-action-on-primary);
+}
+
+/* Windows high contrast: author colours are replaced, so draw with system colours */
+@media (forced-colors: active) {
+  .header .nav-color-scheme::before {
+    border-color: ButtonText;
+  }
+
+  .header .nav-color-scheme::after {
+    background-color: ButtonText;
+  }
+
+  .header .nav-color-scheme[aria-checked='true']::before {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .header .nav-color-scheme[aria-checked='true']::after {
+    background-color: HighlightText;
+  }
 }
 
 /* Header block in a page section: in the section's flow and container, menu opens inline */

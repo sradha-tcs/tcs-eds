@@ -268,14 +268,18 @@
      dark section they'd show white text on a light native control. The
      nearest theme wins, because a custom property inherits from the closest
      ancestor (a light fragment inside a dark section stays light).
+     Page Dark Mode (data-color-scheme on <html>) makes every section dark,
+     including Light ones, as in global.css.
      ======================================================================= */
-  .theme-dark,
-  main .section.dark {
-    --a11y-control-color-scheme: dark;
-  }
-
   .theme-light {
     --a11y-control-color-scheme: light;
+  }
+
+  .theme-dark,
+  main .section.dark,
+  :root[data-color-scheme='dark'],
+  :root[data-color-scheme='dark'] .theme-light {
+    --a11y-control-color-scheme: dark;
   }
 
   :where(input, select, textarea) {
