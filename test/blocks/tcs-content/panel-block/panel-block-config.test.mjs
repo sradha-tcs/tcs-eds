@@ -11,9 +11,20 @@ import {
 
 describe('resolveConfig', () => {
   it('reads Label, Panel Type and Orientation by position', () => {
-    assert.deepEqual(resolveConfig(['Our services', 'accordian', 'vertical']), {
-      label: 'Our services', variant: 'accordian', orientation: 'vertical',
+    assert.deepEqual(resolveConfig(['Our services', 'accordion', 'vertical']), {
+      label: 'Our services', variant: 'accordion', orientation: 'vertical',
     });
+  });
+
+  it('reads the earlier stored value "accordian" as accordion', () => {
+    assert.equal(resolveConfig(['', 'accordian', 'horizontal']).variant, 'accordion');
+    assert.equal(resolveConfig(['Accordian']).variant, 'accordion');
+  });
+
+  it('ignores names of built-in object properties', () => {
+    const config = resolveConfig(['Label', 'constructor', 'toString']);
+    assert.equal(config.variant, 'tabs');
+    assert.equal(config.orientation, 'horizontal');
   });
 
   it('keeps an empty Label', () => {
@@ -37,12 +48,12 @@ describe('resolveConfig', () => {
   });
 
   it('is case-insensitive and trims', () => {
-    const config = resolveConfig([' Label ', ' Accordian ', 'VERTICAL ']);
-    assert.deepEqual(config, { label: 'Label', variant: 'accordian', orientation: 'vertical' });
+    const config = resolveConfig([' Label ', ' Accordion ', 'VERTICAL ']);
+    assert.deepEqual(config, { label: 'Label', variant: 'accordion', orientation: 'vertical' });
   });
 
   it('recognises values when rows are missing', () => {
-    assert.deepEqual(resolveConfig(['accordian']), { label: '', variant: 'accordian', orientation: 'horizontal' });
+    assert.deepEqual(resolveConfig(['accordion']), { label: '', variant: 'accordion', orientation: 'horizontal' });
     assert.deepEqual(resolveConfig(['Alpha']), { label: 'Alpha', variant: 'tabs', orientation: 'horizontal' });
     assert.deepEqual(resolveConfig(['Alpha', 'vertical']), { label: 'Alpha', variant: 'tabs', orientation: 'vertical' });
   });

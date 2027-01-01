@@ -4,13 +4,16 @@
  *
  * Every option comes from a controlled list, so no authored text ever becomes a
  * class name; unknown or missing values fall back to the defaults. Stored values
- * follow the authoring model (_panel-block.json), including "accordian".
+ * follow the authoring model (_panel-block.json).
  */
 
-export const VARIANTS = ['tabs', 'accordian'];
+export const VARIANTS = ['tabs', 'accordion'];
 export const ORIENTATIONS = ['horizontal', 'vertical'];
 export const DEFAULT_VARIANT = 'tabs';
 export const DEFAULT_ORIENTATION = 'horizontal';
+
+/** Earlier stored values still read correctly: "accordian" (the first model value). */
+const ALIASES = new Map([['accordian', 'accordion']]);
 
 /** Panel ID rule of the Description field (without the optional leading #). */
 const PANEL_ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -25,7 +28,7 @@ const PANEL_ID = /^[a-z0-9][a-z0-9-]*$/;
  */
 export function resolveConfig(values = []) {
   const clean = values.map((value) => (value ?? '').trim());
-  const lower = (value) => value.toLowerCase();
+  const lower = (value) => ALIASES.get(value.toLowerCase()) ?? value.toLowerCase();
   let label = '';
   let variant = '';
   let orientation = '';

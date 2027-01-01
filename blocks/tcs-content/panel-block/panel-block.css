@@ -93,7 +93,7 @@
 
 /* ------------------------------------------------------------- accordion */
 
-.panel-block.accordian {
+.panel-block.accordion {
   display: flex;
   flex-direction: column;
   gap: var(--space-600);

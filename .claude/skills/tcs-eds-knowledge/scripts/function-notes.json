@@ -978,7 +978,7 @@
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
     },
     "blocks/tcs-content/panel-block/panel-block-config.js#resolveConfig": {
-      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal."
+      "limitations": "With 3+ single-cell rows the values are read by position (Label, Panel Type, Orientation); with fewer, by value. Unknown values fall back to tabs / horizontal; the earlier value `accordian` is read as `accordion` (Map lookup, so names like `constructor` are not matched)."
     },
     "blocks/tcs-content/panel-block/panel-block-config.js#nextTabIndex": {
       "exampleText": "nextTabIndex(\"ArrowRight\", 3, 4, \"horizontal\") → 0"
@@ -994,7 +994,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#setPanelVisible": {
       "stage": "lazy: decorate and tab selection",
-      "sideEffects": "sets `hidden` (`until-found` where supported) and removes the panel tabindex, or shows it with tabindex 0"
+      "sideEffects": "hidden panel: `hidden` (`until-found` where supported), `aria-hidden=\"true\"`, no tabindex; shown panel: none of these, tabindex 0"
     },
     "blocks/tcs-content/panel-block/panel-block.js#selectTab": {
       "stage": "on click, arrow/Home/End keys, `beforematch` (Find in page) and `hashchange`",
@@ -1002,7 +1002,7 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildTabs": {
       "stage": "lazy: inside `decorate()`",
-      "sideEffects": "moves each row's instrumentation to its tab button (`moveInstrumentation`); click and keydown listeners on the tab list, `beforematch` on the panels"
+      "sideEffects": "moves each row's instrumentation to its tab button (`moveInstrumentation`); listeners via `bindTabEvents()`"
     },
     "blocks/tcs-content/panel-block/panel-block.js#buildAccordion": {
       "stage": "lazy: inside `decorate()`",
@@ -1018,9 +1018,13 @@
     },
     "blocks/tcs-content/panel-block/panel-block.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds the variant class (`tabs` / `accordian`) and, for tabs, the orientation class; replaces the rows; adds one window `hashchange` listener per page",
+      "sideEffects": "adds the variant class (`tabs` / `accordion`) and, for tabs, the orientation class; replaces the rows; adds one window `hashchange` listener per page",
       "limitations": "Second call on the same element is prevented by the loadBlock status guard. No items: an editor-only hint.",
       "exampleText": "loaded by loadBlock(); authors insert a Panel Block and add Panel Items"
+    },
+    "blocks/tcs-content/panel-block/panel-block.js#bindTabEvents": {
+      "stage": "lazy: inside `buildTabs()`",
+      "sideEffects": "one delegated click and keydown listener on the tab list and a `beforematch` listener on the panels (Find in page selects the tab)"
     }
   }
 }

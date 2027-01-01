@@ -30,6 +30,21 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   `fit-content(33%)` from 75rem, so the content keeps room at 320px with 200% text
   (1.4.4 / 1.4.10). Orientation field note updated to match.
 
+## 2027-01-01: Panel Block quality pass (branch `feature/panel-block` from `f5508d3`)
+
+- **Accordion value `accordion`** (was `accordian`); the dialog label stays "Accordian" (Excel
+  text). `resolveConfig` still reads `accordian` as accordion (Map alias), so blocks saved
+  with the first value keep working. Class `.panel-block.accordion`.
+- **Hidden tab panels get `aria-hidden="true"`:** `hidden="until-found"` keeps the panel box,
+  which left empty tabpanels in the accessibility tree (checked with CDP
+  `Accessibility.getPartialAXTree`). Now only the selected panel is exposed; Find in page
+  (`beforematch`) still selects the tab.
+- **`bindTabEvents()`** split out of `buildTabs()` (all functions ≤ 45 lines).
+- **Lighthouse local-only losses explained and measured:** the local CLI serves drafts without
+  `<!DOCTYPE html>` and with Adobe's default (blocking) robots.txt. Through a relay that adds
+  the doctype, gzip and an allowing robots.txt (as production does), the test page scores
+  100/100/100/100 on mobile and desktop (two runs each).
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition

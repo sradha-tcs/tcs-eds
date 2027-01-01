@@ -16,9 +16,10 @@ import {
  * Decorated markup
  *   Tabs        div.panel-block-tablist[role=tablist] > button.panel-block-tab[role=tab]
  *               div.panel-block-panels > div.panel-block-panel[role=tabpanel]
- *   Accordian   details.panel-block-item[name] > summary.panel-block-summary
+ *   Accordion   details.panel-block-item[name] > summary.panel-block-summary
  *               + div.panel-block-body
- * Block classes: the Panel Type (tabs | accordian) and, for tabs, the Orientation
+ * Block classes: the Panel Type (tabs | accordion; the older value "accordian" is read
+ * as accordion) and, for tabs, the Orientation
  * (horizontal | vertical).
  *
  * Panel IDs: the Description (without "#"), else made from the Title, unique on
@@ -95,19 +96,22 @@ function readBlock(block) {
 }
 
 /**
- * Shows or hides a tab panel. Only the visible panel is a Tab-key stop: a panel
- * with hidden="until-found" keeps its own box (only its content is hidden), so it
- * would otherwise stay focusable.
+ * Shows or hides a tab panel. A panel with hidden="until-found" keeps its own box
+ * (only its content is hidden), so a hidden panel also loses its tabindex (no Tab-key
+ * stop) and gets aria-hidden (screen readers don't find empty panels); Find in page
+ * still reaches it.
  * @param {Element} panel
  * @param {boolean} visible
  */
 function setPanelVisible(panel, visible) {
   if (visible) {
     panel.removeAttribute('hidden');
+    panel.removeAttribute('aria-hidden');
     panel.tabIndex = 0;
     return;
   }
   panel.setAttribute('hidden', UNTIL_FOUND ? 'until-found' : '');
+  panel.setAttribute('aria-hidden', 'true');
   panel.removeAttribute('tabindex');
 }
 
@@ -127,6 +131,34 @@ function selectTab(block, index, focus = false) {
     if (selected && focus) tab.focus();
   });
   panels.forEach((panel, i) => setPanelVisible(panel, i === index));
+}
+
+/**
+ * Tab list events (one delegated listener each): click and arrow/Home/End keys select
+ * a tab; Find in page revealing a hidden panel selects its tab.
+ * @param {Element} block
+ * @param {Element} tablist
+ * @param {Element} panels
+ * @param {string} orientation "horizontal" or "vertical"
+ */
+function bindTabEvents(block, tablist, panels, orientation) {
+  const tabs = () => [...tablist.children];
+  tablist.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) selectTab(block, tabs().indexOf(tab));
+  });
+  tablist.addEventListener('keydown', (event) => {
+    const current = tabs().indexOf(event.target.closest('[role="tab"]'));
+    if (current < 0) return;
+    const next = nextTabIndex(event.key, current, tabs().length, orientation);
+    if (next < 0) return;
+    event.preventDefault();
+    selectTab(block, next, true);
+  });
+  panels.addEventListener('beforematch', (event) => {
+    const index = [...panels.children].indexOf(event.target.closest('[role="tabpanel"]'));
+    if (index >= 0) selectTab(block, index);
+  });
 }
 
 /**
@@ -168,24 +200,7 @@ function buildTabs(block, items, { label, orientation }, selected) {
     panels.append(panel);
   });
 
-  const tabs = () => [...tablist.children];
-  tablist.addEventListener('click', (event) => {
-    const tab = event.target.closest('[role="tab"]');
-    if (tab) selectTab(block, tabs().indexOf(tab));
-  });
-  tablist.addEventListener('keydown', (event) => {
-    const current = tabs().indexOf(event.target.closest('[role="tab"]'));
-    if (current < 0) return;
-    const next = nextTabIndex(event.key, current, tabs().length, orientation);
-    if (next < 0) return;
-    event.preventDefault();
-    selectTab(block, next, true);
-  });
-  // Find in page revealed a hidden panel: select its tab
-  panels.addEventListener('beforematch', (event) => {
-    const index = [...panels.children].indexOf(event.target.closest('[role="tabpanel"]'));
-    if (index >= 0) selectTab(block, index);
-  });
+  bindTabEvents(block, tablist, panels, orientation);
   return [tablist, panels];
 }
 
@@ -273,7 +288,7 @@ export default function decorate(block) {
   }
 
   const index = initialIndex(items, window.location.hash.slice(1));
-  block.replaceChildren(...(config.variant === 'accordian'
+  block.replaceChildren(...(config.variant === 'accordion'
     ? buildAccordion(block, items, index)
     : buildTabs(block, items, config, index)));
 
