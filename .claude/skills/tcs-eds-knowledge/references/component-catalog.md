@@ -22,17 +22,18 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 7c738f1 2026-12-31 |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 9a4f3ac 2027-01-01 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | 708a7d4 2026-12-31 (+ uncommitted changes) |
+| [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | 92b8fa5 2027-01-01 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
+| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 9707d00 2027-01-01 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 708a7d4 2026-12-31 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 708a7d4 2026-12-31 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 9a4f3ac 2027-01-01 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | 708a7d4 2026-12-31 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -85,7 +86,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"tablet"`, `containerAnimation` = `"animate-none"`, `containerHide` = `false` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button` |
+| 11 | Allowed children | filter `columns-container`: `column-break`, `proxy-text`, `proxy-title`, `proxy-image`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote` |
 | 12 | JavaScript dependencies | `blocks/tcs-containers/columns-container/columns-container.js` imports `scripts/scripts.js`, `blocks/tcs-containers/column-break/column-break.js` |
 | 13 | CSS dependencies | `blocks/tcs-containers/columns-container/columns-container.css`; global tokens: `--space-800`, `--space-0`, `--space-400`, `--space-1200`, `--space-1600`, `--layout-gutter`, `--component-gap`, `--border-width-100`, `--color-border-strong`, `--space-100`, `--color-text-secondary`, `--font-size-body-3`; block-local custom properties: `--columns-container-count`, `--columns-container-gap`, `--columns-container-template` |
 | 14 | Edge Function dependencies | none |
@@ -96,7 +97,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 7c738f1 2026-12-31 |
+| 22 | Last verified revision | 9a4f3ac 2027-01-01 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -195,7 +196,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Universal Editor markup and editing need verification on a published preview. Shared animation options do not provide motion speed or trigger; the shared animation does not stagger individual milestones. |
 | 21 | Example usage | Add History Timeline in a section or Columns Container, then add Milestone items. |
-| 22 | Last verified revision | 708a7d4 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 92b8fa5 2027-01-01 |
 | 23 | Related components | `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager for a first-section block, otherwise lazy: `loadBlock()` calls the block decorator. |
@@ -235,6 +236,39 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 26 | Decorator dependencies | `decorateBlock`, `loadBlock`, its own `decorate`; inside the dialog every page and section decorator (`loadFragment`) |
 | 27 | Utility dependencies | `buildBlock (scripts/aem.js)`, `decorateBlock (scripts/aem.js)`, `loadCSS (scripts/aem.js)`, `toClassName (scripts/aem.js)`, `getBlockPath (scripts/scripts.js)`, `isEditor (scripts/scripts.js)`, `loadBlock (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `loadFragment (blocks/tcs-containers/fragment/fragment.js)` |
 | 28 | Shared function usage | `createModal` by `blocks/tcs-content/video/video.js` |
+
+## quote
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Component name | Quote (`quote`) |
+| 2 | Component group | TCS Content (`tcs-content`) |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Folder path | `blocks/tcs-content/quote/`; model file `blocks/tcs-content/quote/_quote.json` |
+| 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
+| 6 | Business purpose | A quote card (optional rich-text quote with Figma SVG quotation marks that the Display Quotes toggle shows or hides, author name and designation) overlapping an optional image: Figma "Text & Image Overlap" (7813:14136). Desktop: image left or right, card overlapping it; tablet and mobile: card over the image's bottom (Image Position (Mobile) Top) or the card first, slightly overlapping the image's top by 24px (Bottom). BG Color White, Grey or Dark fills the whole block edge to edge across the section, with the Figma frame padding (desktop 120/80, tablet 40/24/24, mobile bottom 12); the card has the same colour. Resource: Madhumita. |
+| 7 | Authoring properties | model `quote` (tabs: Content, Additional properties): `quote`, richtext, "Quote"; `displayQuotes`, boolean, "Display Quotes", default `true`; `authorName`, text, "Quote Author Name"; `authorDesignation`, text, "Quote Author Designation"; `image`, reference, "Image"; `imageAlt`, text, "Image Alt Text"; `imagePosition`, select, "Image Position (Desktop)", options `right` / `left`, default `"right"`; `imagePositionMobile`, select, "Image Position (Mobile)", options `top` / `bottom`, default `"top"`; `bgColor`, select, "BG Color", options `bg-white` / `bg-grey` / `bg-dark`, default `"bg-white"`; `motionSpeed`, select, "Motion Speed", options `(empty)` / `motion-fast` / `motion-slow`, default `""`, conditional; `animationTrigger`, select, "Animation Trigger", options `(empty)` / `motion-on-load`, default `""`, conditional; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 8 | Default values | `displayQuotes` = `true`, `imagePosition` = `"right"`, `imagePositionMobile` = `"top"`, `bgColor` = `"bg-white"`, `motionSpeed` = `""`, `animationTrigger` = `""` |
+| 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
+| 10 | Allowed parents | `section`, `columns-container` |
+| 11 | Allowed children | none |
+| 12 | JavaScript dependencies | `blocks/tcs-content/quote/quote.js` imports `scripts/scripts.js`, `blocks/tcs-content/quote/quote-config.js` |
+| 13 | CSS dependencies | `blocks/tcs-content/quote/quote.css`; global tokens: `--color-surface-panel`, `--space-300`, `--padding-lr`, `--space-400`, `--color-text-primary`, `--color-surface-canvas`, `--layout-fixed-max-width`, `--z-index-raised`, `--line-height-display-1`, `--color-text-testimonial-quote`, `--font-size-display-1`, `--space-1000`, `--line-height-heading-4`, `--font-family-heading`, `--font-size-heading-3`, `--font-weight-medium`, `--line-height-heading-3`, `--letter-spacing-heading-3`, `--letter-spacing-heading-4`, `--space-600`, `--space-2000`, `--font-size-heading-4`, `--space-3000`; block-local custom properties: `--quote-frame-top`, `--quote-frame-x`, `--quote-frame-center`, `--quote-frame-bottom`, `--quote-bg`, `--quote-card-y`, `--quote-card-x`, `--quote-leading`, `--quote-trailing`, `--quote-mark-inset`, `--quote-attribution-clearance`, `--quote-attribution-size`, `--quote-card-inset`, `--quote-image-height`, `--quote-overlap`, `--quote-card-bottom-clearance` |
+| 14 | Edge Function dependencies | none |
+| 15 | API dependencies | none |
+| 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)`, `(forced-colors: active)` |
+| 17 | Accessibility requirements | `figure > blockquote + figcaption` in a card; quotation marks are the SVG icons `icons/quote-open.svg` / `icons/quote-close.svg` drawn as CSS masks (theme colour; CanvasText in forced colours) and not read aloud; typed marks are not repeated; DOM order follows the mobile image position; authored alt or empty (decorative), never the file name; text and marks on every card background meet WCAG AA. |
+| 18 | Crawlability | In the initial HTML as the authored key-value rows (quote text, author, image); the figure markup is added client-side. |
+| 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
+| 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
+| 21 | Example usage | Add > Quote in a section or a Columns Container; fill Quote, author and image in the Content tab; switch Display Quotes off to hide the quotation marks. |
+| 22 | Last verified revision | 9707d00 2027-01-01 |
+| 23 | Related components | `proxy-section`, `columns-container` |
+| 24 | Upstream Adobe dependencies | none |
+| 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; shared block animation, optionally on page load |
+| 26 | Decorator dependencies | `decorateBlock`, `loadBlock` (block options), its own `decorate` |
+| 27 | Utility dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `cardClassesOf (blocks/tcs-content/quote/quote-config.js)`, `classesOf (blocks/tcs-content/quote/quote-config.js)`, `isFileNameAlt (blocks/tcs-content/quote/quote-config.js)`, `normalizeConfig (blocks/tcs-content/quote/quote-config.js)`, `normalizeKey (blocks/tcs-content/quote/quote-config.js)`, `settingOf (blocks/tcs-content/quote/quote-config.js)`, `trimLeadingQuoteMarks (blocks/tcs-content/quote/quote-config.js)`, `trimTrailingQuoteMarks (blocks/tcs-content/quote/quote-config.js)` |
+| 28 | Shared function usage | none: nothing imports from this component |
 
 ## separator
 
@@ -415,7 +449,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 8 | Default values | `sectionStyle` = `""`, `sectionWidth` = `"full-width"`, `textWidth` = `"text-width-default"`, `roundedEdge` = `false`; template default Section Name `Proxy Section` |
 | 9 | Variations | none (no `classes` field) |
 | 10 | Allowed parents | `main` |
-| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button` |
+| 11 | Allowed children | filter `section`: `proxy-text`, `proxy-image`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `video`, `history-timeline`, `proxy-button`, `quote` |
 | 12 | JavaScript dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.js` imports `scripts/aem.js`, `blocks/tcs-proxy/proxy-section/section-config.js` |
 | 13 | CSS dependencies | `blocks/tcs-proxy/proxy-section/proxy-section.css`; global tokens: `--section-spacing`, `--section-border-radius`, `--layout-fixed-max-width`, `--color-surface-image-overlay`, `--color-action-hover`, `--color-text-secondary`, `--sticky-header-offset`; block-local custom properties: `--section-background-image`, `--section-background-image-wide` |
 | 14 | Edge Function dependencies | none |
@@ -426,7 +460,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | e0b02c9 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 9a4f3ac 2027-01-01 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `sectionWidth`, `textWidth`, `sectionStyle`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

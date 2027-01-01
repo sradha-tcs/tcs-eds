@@ -2,6 +2,100 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Quote image edge no longer shows beside the card (verified on branch `feature/quote` at `0c82507`, not committed)
+
+- **`quote`**: on tablet the card's side edges line up with the image's; at display
+  scaling where that edge falls between device pixels (125%, 150%), the image's edge
+  showed as a thin grey line along the overlapped part (reported in Universal Editor; reproduced
+  locally at 125% / 150%, luminance 218 / 228 instead of 255). The card now paints 1px of its
+  own colour around it (`box-shadow: 0 0 0 1px var(--quote-bg)`; dropped in forced colours).
+  No layout change. CSS only (`quote.css`).
+
+## 2027-01-01: Quote closing mark follows the quote text (verified on branch `feature/quote` at `aa8c124`, not committed)
+
+- **`quote`** tablet check against Figma (specimen 8525:43449 at 1024): image, card, quote
+  text (x 88, 848 wide, 4 lines), attribution, mark columns and glyphs already matched
+  within 1px (the rest is the font: Inter is not self-hosted, so text renders in
+  `inter-fallback`). The closing quotation mark was a card grid item placed
+  attributionClearance above the card bottom, so it matched Figma only with a two-line
+  attribution (mid-text without one, beside the attribution with a long one) and it made
+  short quote cards taller. It is now `.quote-text::after`, absolutely placed in the
+  trailing column from the quote's bottom (clearance - 40 - two Heading 4 lines), so it
+  sits on the quote's last line at every width; the Figma case renders exactly as before.
+  No line is drawn by the Quote CSS; in Universal Editor edit mode a Columns Container
+  column shows a dashed outline (editor only, left as is). CSS only (`quote.css`).
+
+## 2027-01-01: Quote BG Color on the whole block (verified on branch `feature/quote` at `9ca740f`, not committed)
+
+- **`quote`**: BG Color (`bg-white`, `bg-grey`, `bg-dark`) and its global theme class
+  (`theme-light` / `theme-dark`) are now on the block (`classesOf`), not on the card;
+  `cardClassesOf` returns only `quote-has-marks`. As in the Figma frame (component fill =
+  card fill), the colour fills the whole block with the component's outer padding (top /
+  bottom / lr: desktop 120 / 120 / 80, tablet 40 / 24 / 24, mobile 0 / 12 / 0 with an
+  image), and the card has the same colour (`--quote-bg`) so it blends in while still
+  covering the image. A Quote directly in a section spans the section edge to edge (the
+  wrapper's LR Padding and 1440px cap move into the block; in a Fixed Width section the
+  content keeps the cap). In a Columns Container column the frame adds no side padding.
+  Image, card and content sizes unchanged. Property name and values unchanged.
+
+## 2027-01-01: Quote mobile widths match Figma (verified on branch `feature/quote` at `90cef61`, not committed)
+
+- **`quote`** with an image, directly in a Fixed Width section: on mobile (below 37.5rem)
+  the section wrapper's LR Padding (16px each side) is removed, because Figma's
+  `Text-Image-Overlap/lr` is 0 on mobile. At 402px: image 402, card 378 (inset 12), quote
+  content 272, as in Figma (was 370 / 346 / 240). Tablet and desktop get the LR Padding
+  back (lr 24 / 80). Full Width sections, Columns Container columns and Quotes without an
+  image are unchanged. CSS only (`quote.css`).
+
+## 2026-12-31: Quote Image-Bottom slight overlap (verified on branch `feature/quote` at `e7c8f01`, not committed)
+
+- **`quote`** with Image Position (Mobile) Bottom: on mobile and tablet the card comes first
+  and its bottom edge overlaps the image's top by only Space/600 (24px) instead of the full
+  Figma overlap (204 / 180). Figma has no Image-Bottom specimen; 24px chosen by the
+  resource. Image heights (390 / 440), card widths and padding, Image Position (Mobile)
+  Top and desktop are unchanged. CSS only (`quote.css`).
+
+## 2026-12-31: Quote SVG quotation marks (verified on branch `feature/quote` at `5b37581`, not committed)
+
+- **`quote`** draws its quotation marks with the SVG icons `icons/quote-open.svg` and
+  `icons/quote-close.svg` (added in `5b37581`) as CSS masks in Text/Testimonial quote, so
+  they follow the card theme (Blue 600 on White/Grey, Blue 200 on Dark) and use CanvasText
+  in forced colours. Mark boxes, columns, glyph size and position match the former text
+  marks and Figma (31.125 of 96 wide, 21.2 of 96 inset). CSS only (`quote.css`); no model,
+  JS or layout change.
+
+## 2026-12-31: Quote Display Quotes toggle (verified on branch `feature/quote` at `2679c98`, not committed)
+
+- **`quote`** has a new Content-tab toggle **Display Quotes** (`displayQuotes`, boolean,
+  default `true`) right after Quote. Off: the card gets no `quote-has-marks` class, so both
+  CSS quotation marks and their columns go and the text uses the full card width; typed
+  marks are then kept as authored. Missing, empty or unknown values count as on (existing
+  Quotes keep their marks); the text "false" is off (`quote-config.js` `flag()`). The marks
+  class was renamed from `quote-has-text` to `quote-has-marks` (Quote only). No SVG icons,
+  overlap or other layout change.
+
+## 2026-12-31: Quote block matched to Figma (verified on branch `feature/quote` at `1914bed`, not committed)
+
+- **`quote`** follows Figma "Text & Image Overlap" (7813:14136) and its
+  `Breakpoints/Text-Image-Overlap` variables: card (`div.quote-card`) with CSS quotation
+  marks (Display 1, Text/Testimonial quote; typed marks not repeated), Heading 3 quote and
+  Heading 4 attribution at weight 500; image heights 390/440/869 and overlaps 204/180/204.
+  BG Color now styles the card only (block transparent). Quote field optional; Content tab
+  descriptions rewritten. Shared Additional properties unchanged.
+
+## 2026-12-31: Quote block (verified on branch `feature/quote` from `tcs-eds` `develop` `219eb7b`, not committed)
+
+- **New component `quote`** (TCS Content, resource: Madhumita): key-value block with the
+  requirement sheet's property names (`quote`, `authorName`, `authorDesignation`, `image`,
+  `imageAlt`, `imagePosition`, `imagePositionMobile`, `bgColor`), the shared Additional
+  properties tab, and two Quote-only options shown when an animation is chosen:
+  `motionSpeed` (`motion-fast` 300ms / `motion-slow` 900ms) and `animationTrigger`
+  (`motion-on-load`). Allowed in `section` and `columns-container` (filters and governance,
+  appended in order). Catalog and function notes added; `quote-config.js` unit-tested.
+- Agreed deviations from the sheet: shared Additional properties names kept (`classes_*`),
+  desktop breakpoint 75rem (not 1024px), BG Color Dark Green and Navy not offered yet,
+  parents Panel Container and Gen Carousel don't exist yet.
+
 ## 2027-01-01: Proxy Section image overlay only with a Style colour (verified on branch `feature/section` from `tcs-eds` `e0b02c9`)
 
 - The theme overlay tints a background image only with Style Grey or Dark

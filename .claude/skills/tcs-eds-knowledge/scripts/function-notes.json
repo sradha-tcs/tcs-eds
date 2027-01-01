@@ -157,6 +157,23 @@
         "accessibility": "semantic: a thematic break with an optional `aria-label`; decorative: hidden from assistive technology",
         "performance": "small and synchronous; one IntersectionObserver only when animated"
       }
+    },
+    "blocks/tcs-content/quote/quote-config.js": {
+      "summary": "Pure settings of the Quote block: the authored option rows (image positions, BG Color, Motion Speed, Animation Trigger) normalized against allowlists, the block classes, and the file-name alt test. No DOM. Unit-tested.",
+      "defaults": {
+        "owner": "TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop`",
+        "accessibility": "none (no visible output)",
+        "performance": "small and synchronous",
+        "tests": "`test/blocks/tcs-content/quote/quote-config.test.mjs` (`node --test test/`)"
+      }
+    },
+    "blocks/tcs-content/quote/quote.js": {
+      "summary": "Quote block: a key-value block decorated into an optional image plus `figure > blockquote + figcaption` (author name, designation), with image-position, background-theme and Quote-only motion classes.",
+      "defaults": {
+        "owner": "TCS (resource: Madhumita); Quote block, branch `feature/quote` from `develop`",
+        "accessibility": "semantic `figure`/`blockquote`/`figcaption`; reading order follows the mobile image position; authored alt or empty (decorative), never the file name; themes keep text contrast (AA)",
+        "performance": "no network requests; moves the authored picture (no new rendition); no layout reads"
+      }
     }
   },
   "functions": {
@@ -972,6 +989,88 @@
       "sideEffects": "none (reads the DOM)",
       "returns": "Object<string, string>",
       "limitations": "Reuses the shared helper (`JS-03`); a value with links gives their URLs (aem.js behaviour), which no Separator field uses."
+    },
+    "blocks/tcs-content/quote/quote-config.js#normalizeKey": {
+      "stage": "Quote `readRows()`",
+      "sideEffects": "none (pure)",
+      "returns": "string (lower case, letters and digits only)"
+    },
+    "blocks/tcs-content/quote/quote-config.js#settingOf": {
+      "stage": "Quote `readRows()`, `normalizeConfig()`",
+      "sideEffects": "none (pure)",
+      "returns": "string|undefined: the setting name for an option row"
+    },
+    "blocks/tcs-content/quote/quote-config.js#flag": {
+      "stage": "Quote `normalizeConfig()` (Display Quotes)",
+      "sideEffects": "none (pure)",
+      "returns": "boolean: true/yes/on/1 → true, false/no/off/0 → false (any case), a real boolean as is; otherwise the fallback"
+    },
+    "blocks/tcs-content/quote/quote-config.js#normalizeConfig": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "Object (`{ config, warnings }`)",
+      "limitations": "Unknown values fall back to the default with a warning; no authored text becomes a class. Display Quotes (toggle) is read with `flag()`: missing or empty is on; the text \"false\" is off."
+    },
+    "blocks/tcs-content/quote/quote-config.js#classesOf": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string[]: `quote-has-image|quote-no-image`, `quote-image-{right|left}`, `quote-image-mobile-{top|bottom}`, `bg-*`, `theme-light|theme-dark`, optional `motion-*`",
+      "limitations": "BG Color (`bg-*` and its `theme-*`) colours the whole block, as the Figma frame does. Never returns the global block option classes (`anchor-*`, `hide-block`, `animate-*`, `padding-*`, `margin-*`)."
+    },
+    "blocks/tcs-content/quote/quote-config.js#cardClassesOf": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string[]: empty or `quote-has-marks` (shows the quotation marks: the quote has text and Display Quotes is on)",
+      "limitations": "BG Color is not here: it is on the block (`classesOf`) and the card takes the same colour in CSS. Without `quote-has-marks` the card reserves no mark columns."
+    },
+    "blocks/tcs-content/quote/quote-config.js#isFileNameAlt": {
+      "stage": "Quote `buildMedia()`",
+      "sideEffects": "none (pure)",
+      "returns": "boolean: the alt is only the image file name"
+    },
+    "blocks/tcs-content/quote/quote-config.js#trimLeadingQuoteMarks": {
+      "stage": "Quote `trimTypedQuoteMarks()`",
+      "sideEffects": "none (pure)",
+      "returns": "string without leading double quotation marks (single quotes and apostrophes kept)"
+    },
+    "blocks/tcs-content/quote/quote-config.js#trimTrailingQuoteMarks": {
+      "stage": "Quote `trimTypedQuoteMarks()`",
+      "sideEffects": "none (pure)",
+      "returns": "string without trailing double quotation marks"
+    },
+    "blocks/tcs-content/quote/quote.js#readRows": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "none (reads the DOM)",
+      "returns": "Object (`{ raw, cells }`): option text and content cells"
+    },
+    "blocks/tcs-content/quote/quote.js#textOf": {
+      "stage": "Quote `buildMedia()`, `buildQuote()`",
+      "sideEffects": "none (pure)"
+    },
+    "blocks/tcs-content/quote/quote.js#trimTypedQuoteMarks": {
+      "stage": "Quote `buildQuote()`, published pages only (not in the editor), only when Display Quotes is on",
+      "sideEffects": "edits the first and last text nodes of the displayed quote: removes typed double quotation marks so they don't repeat the card's own marks; the authored content is unchanged"
+    },
+    "blocks/tcs-content/quote/quote.js#buildMedia": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "moves the authored picture and its instrumentation into `div.quote-media`; sets the img alt",
+      "returns": "HTMLDivElement|null"
+    },
+    "blocks/tcs-content/quote/quote.js#buildQuote": {
+      "stage": "Quote `decorate()`",
+      "sideEffects": "moves the rich-text nodes and instrumentation (`moveInstrumentation`) into `blockquote`; builds `figcaption` spans with `textContent`; trims typed quotation marks only when the card shows its own (Display Quotes on)",
+      "returns": "Object|null (`{ figure, hasText }`: `figure.quote-content`, and whether the quote has text)"
+    },
+    "blocks/tcs-content/quote/quote.js#playOnLoad": {
+      "stage": "after Quote `decorate()`, when its section is loaded (MutationObserver on `data-section-status`)",
+      "sideEffects": "adds the global `animate-in` class two frames after the section shows, if `setupBlockAnimation()` prepared the block",
+      "limitations": "Only with Animation Trigger \"On Page Load\". Inside a fragment the section may still be hidden when it fires; the quote then appears without the transition."
+    },
+    "blocks/tcs-content/quote/quote.js#decorate": {
+      "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
+      "sideEffects": "replaces the key-value rows with the image and `div.quote-card > figure.quote-content`; layout, BG Color with its theme and motion classes on the block, `quote-has-marks` on the card; logs invalid option values",
+      "limitations": "Second call is a no-op. Layout from the Figma \"Text-Image-Overlap\" variables; tablet 37.5rem, desktop 75rem (design system).",
+      "exampleText": "loaded by loadBlock(); authors insert a Quote and fill the Content tab"
     }
   }
 }
