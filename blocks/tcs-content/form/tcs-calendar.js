@@ -110,7 +110,10 @@ function build(input) {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'form-calendar-toggle';
-  toggle.setAttribute('aria-label', t('chooseDate'));
+  // named after its field, so two date fields' buttons are told apart ("Choose a date, Start")
+  const fieldLabel = wrapper?.querySelector(':scope > .field-label')?.textContent.trim();
+  const name = fieldLabel ? `${t('chooseDate')}, ${fieldLabel}` : t('chooseDate');
+  toggle.setAttribute('aria-label', name);
   toggle.setAttribute('aria-expanded', 'false');
   toggle.innerHTML = CALENDAR_ICON;
   const popup = document.createElement('div');
@@ -118,7 +121,7 @@ function build(input) {
   popup.id = `${input.id}-calendar`;
   popup.hidden = true;
   popup.setAttribute('role', 'dialog');
-  popup.setAttribute('aria-label', t('chooseDate'));
+  popup.setAttribute('aria-label', name);
   toggle.setAttribute('aria-controls', popup.id);
   popup.innerHTML = `
     <div class="form-calendar-header">

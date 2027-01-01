@@ -101,6 +101,8 @@ export default function decorate(panel, fd) {
       if (control.required) {
         control.required = false;
         control.dataset.entryRequired = 'true';
+        // still required to save an entry: tell assistive technology (not the browser's check)
+        control.setAttribute('aria-required', 'true');
       }
     });
   });

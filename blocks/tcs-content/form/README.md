@@ -93,6 +93,7 @@ Site additions to the field components:
 | Component | Field | Property | Values |
 | --------- | ----- | -------- | ------ |
 | Every field and Text | Show only if dropdown value equals | `dependsOn` | an option's text or value |
+| Text Input, Email, Telephone | Autocomplete | `autocomplete` | None (default), Full name, First name, Last name, Email, Phone, Organization, Job title, Street address, City, Postal code, Country, Date of birth |
 | Button (Form Button) | Link | `buttonLink` | a page or URL |
 | Button | Open in a new tab | `buttonNewTab` | on / off |
 | Button | Button style | `buttonStyle` | Default, Primary, Secondary, Tertiary, Outline |
@@ -174,12 +175,23 @@ Contact Cards by region, Back button).
 - Field Names: letters and digits, camelCase, unique in the form and the same in every
   language (the receiver reads them).
 - Every field has a visible Title; mark required fields with Required (the asterisk is added).
+- Set **Autocomplete** on every field that asks for the visitor's own details (name, email,
+  phone, organization, address). Browsers can then fill it in, and assistive technology can
+  identify it (WCAG 1.3.5). Leave it at None for anything else, e.g. a colleague's email.
 - Consent and privacy texts are approved for each language.
 
 ## Accessibility
 
-- Every field has its label, and its help text or error is linked to it. On submit, the first
-  invalid field gets the focus.
+- Every field has its label. An invalid field is marked `aria-invalid="true"`, and its error
+  is linked to it first (`aria-describedby`), so a screen reader reads "First name, invalid,
+  Please fill in this field." when it gets focus. On submit, the first invalid field gets the
+  focus. Help text and the counter stay linked.
+- Fields that ask for the visitor's details get an `autocomplete` token from the field's
+  Autocomplete setting (WCAG 1.3.5).
+- Saved Entries fields needed to save an entry are announced as required (`aria-required`).
+  They aren't required to send the form.
+- The calendar button and dialog are named after their field ("Choose a date, Available
+  from").
 - The outcome message gets the focus: role `status` on success, `alert` on failure.
 - The calendar is a dialog: arrows, Page Up / Page Down, Home / End, Escape (focus returns to
   its button). Unavailable days are announced.
@@ -188,7 +200,20 @@ Contact Cards by region, Back button).
   `#a32121` (7.5:1). Focus rings on every control. No transitions with reduced motion.
 - axe-core 4.14.1 (WCAG 2.2 AA and best practice), 31 December 2026, local preview: the three
   drafts at 375 and 1440px, before and after a failed submit, with the calendar open, and on
-  the thank-you message. Result: 0 violations.
+  the thank-you message. Result: 0 violations. axe doesn't catch an error that is visible but
+  not linked to its field; the manual review below found that.
+- Manual review, 1 January 2027, local preview:
+  - Names, roles and required states from the accessibility tree.
+  - Contrast of every text style: smallest text 6.1:1; errors 7.5:1; grey Send 5.3:1.
+  - Reflow at 320px; text spacing (1.4.12); high-contrast mode.
+  - Keyboard: dropdowns, calendar, Save Details, delete, Back.
+  - Status messages; target sizes (calendar buttons 24×24).
+  - Found and fixed: errors not linked to their fields and no `aria-invalid` (Adobe's code);
+    authored autocomplete ignored, with no setting to author it; Saved Entries fields not
+    announced as required; both calendar buttons named "Choose a date".
+- Not checked:
+  - A real screen reader (NVDA, JAWS, VoiceOver).
+  - Focus hidden under a sticky header (2.4.11): the drafts' header isn't sticky.
 - A full WCAG review of every AEM Forms component: Not recorded.
 
 ## Data Layer and Analytics
@@ -226,8 +251,14 @@ scrolling at any width.
   - `form.js`: `decorateSite` / `decorateSiteFields` after rendering (button styles and
     links, dropdown alignment, new-tab notes, conditions, the TCS header, the Submit URL).
   - `rules/index.js`: `getFormModel(formId)`.
-  - Models: `dependsOn` in the Basic fields and Text; the Button and Dropdown fields; the
-    titles and the model ids `form-accordion` / `form-modal`.
+  - `util.js`: `linkMessage`. `updateOrCreateInvalidMsg` links the error to the field
+    (first in `aria-describedby`) and sets or clears `aria-invalid`; radio and checkbox
+    groups on every input.
+  - `form.js` `createInput`: reads `autocomplete` (what the AEM Forms core components export)
+    as well as `autoComplete`.
+  - Models: `dependsOn` in the Basic fields and Text; the Button and Dropdown fields;
+    Autocomplete (`models/form-common/_autocomplete-fields.json`) in Text Input, Email and
+    Telephone; the titles and the model ids `form-accordion` / `form-modal`.
 - **Site files (linted, unit tested):**
   - `_form.json`: the form model and filter.
   - `tcs-utils.js`: placeholders with English fallbacks, `isSafeUrl`, `toPublishedPath`,
@@ -349,6 +380,9 @@ recorded (the branch isn't pushed).
   fields. Their cards show the values as typed (a dropdown shows its option's label).
 - The forms runtime's messages are English.
 - Universal Editor support is checked only by simulation in the local preview.
+- Autocomplete: the core components save and export `autocomplete` for Text Input (checked in
+  `adobe/aem-core-forms-components`). For Email and Telephone it's NOT VERIFIED on the author;
+  check the published form JSON once a form is authored.
 
 ## Related Documentation
 
@@ -362,4 +396,5 @@ recorded (the branch isn't pushed).
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | Accessibility review fixes: errors linked to their fields with `aria-invalid` (`util.js`); the Autocomplete setting on Text Input, Email and Telephone, read as `autocomplete` (`form.js`); Saved Entries fields announced as required; calendar buttons named after their field; autocomplete in the partnerships and internship drafts | User request ("check the accessibility of the forms") | 1 January 2027 |
 | Branch `feature/forms` | AEM Forms block added under `blocks/tcs-content/form` from `adobe-rnd/aem-boilerplate-forms` `172a99f`, with the TCS theme (Figma 9068-14622), the form properties (title, description, Back button, Submit URL), Show only if, Button Link / style, Dropdown Alignment, the site components Date Range, Score, Saved Entries and Contact Card, and Universal Editor support; offered in Sections and Columns Containers. Decision AD-02 (Proposed) | User request (prompt "build the Adaptive Forms block from scratch") | 31 December 2026 |

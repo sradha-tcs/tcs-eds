@@ -22,16 +22,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | ef5a0fd 2026-12-31 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
-| [form](#form) | TCS Content | `section`, `columns-container` | none | loadBlock() via BLOCK_PATHS `tcs-content/form` | not committed |
+| [form](#form) | TCS Content | `section`, `columns-container` | none | loadBlock() via BLOCK_PATHS `tcs-content/form` | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | ef5a0fd 2026-12-31 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -97,7 +97,7 @@ Groups with no components yet: Custom Form Components (`blocks/tcs-content/form/
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | ef5a0fd 2026-12-31 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -191,12 +191,12 @@ Groups with no components yet: Custom Form Components (`blocks/tcs-content/form/
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | same-site only: `fetch(path)` |
 | 16 | Responsive behaviour | media queries: `(width <= 768px)`, `(width >= 600px)`, `(width >= 1200px)`, `(width <= 599px)` |
-| 17 | Accessibility requirements | Labels, help text and errors linked by the forms runtime; the first invalid field gets the focus on submit; the outcome message is focused (role status / alert); the calendar is a keyboard dialog (arrows, Page Up / Down, Home / End, Escape); new-tab links are announced. axe-core 4.14.1 (WCAG 2.2 AA + best practice) on the three drafts at 375 and 1440px, empty and after a failed submit, the calendar open and the thank-you message: 0 violations (2026-12-31, local preview). The AEM Forms components themselves: no full WCAG review recorded. (JS sets: `aria-describedby`) |
+| 17 | Accessibility requirements | Labels linked by the forms runtime; an invalid field gets aria-invalid and its error first in aria-describedby (site change in util.js); the first invalid field gets the focus on submit; the outcome message is focused (role status / alert); Autocomplete setting on Text Input, Email and Telephone (WCAG 1.3.5); the calendar is a keyboard dialog named after its field; new-tab links announced. axe-core 4.14.1 (WCAG 2.2 AA + best practice): 0 violations on the three drafts (2026-12-31 and 2027-01-01, local preview). Manual review 2027-01-01: names, contrast (smallest text 6.1:1), reflow 320px, text spacing, forced colours, keyboard, status messages, target size. Not checked: a real screen reader; focus under a sticky header (2.4.11). (JS sets: `aria-describedby`) |
 | 18 | Crawlability | The form definition is JSON in the delivered HTML (`<pre><code>`); the fields are rendered client-side. Forms are interactive, not indexable content. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Needs the AEM Forms add-on on the author. The forms runtime's own messages are English. Saved Entries are sent only with a Submit URL. Pages with a form load the forms code: 37 files, 203 KB uncompressed on the main thread for the request draft (local preview, 2026-12-31; the worker's own requests not measured). Universal Editor support was checked by simulation in the local preview, not on the AEM author. |
 | 21 | Example usage | Add > Adaptive Form in a Section or Columns Container; set Form Title / Heading, Submit URL, Theme TCS; add the fields inside the form. Drafts: `drafts/form-aem-request.html`, `form-aem-partnerships.html`, `form-aem-internship.html`. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `columns-container`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | `scripts/aem.js` |
 | 25 | Lifecycle stage | lazy: `loadBlock()` -> `decorate()` (form.js, then `decorateSite`); the rules engine in a worker; theme CSS by `loadFormCustomStyles` |
@@ -394,7 +394,7 @@ Groups with no components yet: Custom Form Components (`blocks/tcs-content/form/
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | 87a72c7 2026-12-28 (+ uncommitted changes) |
+| 22 | Last verified revision | ef5a0fd 2026-12-31 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |

@@ -111,7 +111,7 @@ listed separately; their parent's entry names them where it matters.
 | [render](#blocks-tcs-content-form-tcs-calendar-js-render) | `blocks/tcs-content/form/tcs-calendar.js:69` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [moveFocus](#blocks-tcs-content-form-tcs-calendar-js-movefocus) | `blocks/tcs-content/form/tcs-calendar.js:98` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [build](#blocks-tcs-content-form-tcs-calendar-js-build) | `blocks/tcs-content/form/tcs-calendar.js:108` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorateCalendars](#blocks-tcs-content-form-tcs-calendar-js-decoratecalendars) | `blocks/tcs-content/form/tcs-calendar.js:211` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [decorateCalendars](#blocks-tcs-content-form-tcs-calendar-js-decoratecalendars) | `blocks/tcs-content/form/tcs-calendar.js:214` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [normalise](#blocks-tcs-content-form-tcs-conditions-js-normalise) | `blocks/tcs-content/form/tcs-conditions.js:15` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [conditionOf](#blocks-tcs-content-form-tcs-conditions-js-conditionof) | `blocks/tcs-content/form/tcs-conditions.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [matches](#blocks-tcs-content-form-tcs-conditions-js-matches) | `blocks/tcs-content/form/tcs-conditions.js:33` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -838,7 +838,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: ef5a0fd 2026-12-31.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -863,7 +863,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -888,7 +888,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:121`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -913,7 +913,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:157`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -938,7 +938,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:175`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -963,7 +963,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:125`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -988,7 +988,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:174`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -1013,7 +1013,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -1038,7 +1038,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1063,7 +1063,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1088,7 +1088,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:400`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1113,7 +1113,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:409`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1138,7 +1138,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1163,7 +1163,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1188,7 +1188,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:368`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1213,7 +1213,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:343`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1238,7 +1238,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1263,7 +1263,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1288,7 +1288,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1313,7 +1313,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:399`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1338,7 +1338,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:427`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1363,7 +1363,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:428`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1388,7 +1388,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `scripts/delayed.js`
 
@@ -1398,7 +1398,7 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: ef5a0fd 2026-12-31.
 
 ### formEditorSupport (editor-support.js) <a id="scripts-editor-support-js-formeditorsupport"></a>
 
@@ -1423,7 +1423,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:30`: `const { instrumentFormsIn } = await formEditorSupport();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### instrumentForms (editor-support.js) <a id="scripts-editor-support-js-instrumentforms"></a>
 
@@ -1448,7 +1448,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:69`: `await instrumentForms(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
@@ -1473,7 +1473,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:135`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
@@ -1498,7 +1498,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:68`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `scripts/editor-support-rte.js`
 
@@ -2080,7 +2080,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/form/components/contact-card/contact-card.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### listOf (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-listof"></a>
 
@@ -2105,7 +2105,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:31`: `const emails = listOf(propOf(fd, 'emails')).filter((email) => EMAIL.test(email));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### linkItem (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-linkitem"></a>
 
@@ -2130,7 +2130,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:45`: `` emails.forEach((email) => links.append(linkItem(`mailto:${email}`, email))); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorate (contact-card.js) <a id="blocks-tcs-content-form-components-contact-card-contact-card-js-decorate"></a>
 
@@ -2155,11 +2155,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/components/date-range/date-range.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### nearestStart (date-range.js) <a id="blocks-tcs-content-form-components-date-range-date-range-js-neareststart"></a>
 
@@ -2184,7 +2184,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:36`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorate (date-range.js) <a id="blocks-tcs-content-form-components-date-range-date-range-js-decorate"></a>
 
@@ -2209,11 +2209,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/components/saved-entries/saved-entries.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 
 ### fieldsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-fieldsof"></a>
 
@@ -2238,7 +2238,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:73`: `const ids = fieldsOf(panel).filter((wrapper) => wrapper.dataset.entryRequired === 'true').map((wrapper) => wrapper.dataset.id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### controlsOf (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-controlsof"></a>
 
@@ -2263,7 +2263,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:27`: `const controls = controlsOf(wrapper);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### readField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-readfield"></a>
 
@@ -2286,9 +2286,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:137`: `const fields = fieldsOf(panel).map(readField).filter(Boolean);` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:139`: `const fields = fieldsOf(panel).map(readField).filter(Boolean);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### clearField (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-clearfield"></a>
 
@@ -2311,9 +2311,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:197`: `fields.forEach(clearField);` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:199`: `fields.forEach(clearField);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### releaseRequired (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-releaserequired"></a>
 
@@ -2336,9 +2336,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:210`: `releaseRequired(panel, form());` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:212`: `releaseRequired(panel, form());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### decorate (saved-entries.js) <a id="blocks-tcs-content-form-components-saved-entries-saved-entries-js-decorate"></a>
 
@@ -2363,11 +2363,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/components/score/score.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### decorate (score.js) <a id="blocks-tcs-content-form-components-score-score-js-decorate"></a>
 
@@ -2392,11 +2392,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-buttons.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### buttonStyleOf (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-buttonstyleof"></a>
 
@@ -2421,7 +2421,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:47`: `` wrapper.classList.add(`button-style-${buttonStyleOf(fd)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### buttonLinkOf (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-buttonlinkof"></a>
 
@@ -2446,7 +2446,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:48`: `const link = buttonLinkOf(fd);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### styleButton (tcs-buttons.js) <a id="blocks-tcs-content-form-tcs-buttons-js-stylebutton"></a>
 
@@ -2471,11 +2471,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-calendar.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 
 ### monthGrid (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-monthgrid"></a>
 
@@ -2500,7 +2500,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:79`: `const weekdays = monthGrid(view.year, view.month)[0].map(({ iso }) => parseISODate(iso));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### isAvailable (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-isavailable"></a>
 
@@ -2525,7 +2525,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:82`: `const available = isAvailable(iso, min, max);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### CHEVRON (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-chevron"></a>
 
@@ -2548,9 +2548,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:125`: `<button type="button" class="form-calendar-nav" data-step="-1" aria-label="${t('previousMonth')}">${CHEVRON('left')}</button>` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:128`: `<button type="button" class="form-calendar-nav" data-step="-1" aria-label="${t('previousMonth')}">${CHEVRON('left')}</button>` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### closeCalendar (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-closecalendar"></a>
 
@@ -2573,9 +2573,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:140`: `if (openCalendar && openCalendar.popup !== popup) closeCalendar(false);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:143`: `if (openCalendar && openCalendar.popup !== popup) closeCalendar(false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### choose (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-choose"></a>
 
@@ -2598,9 +2598,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:166`: `choose(input, today);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:169`: `choose(input, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### render (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-render"></a>
 
@@ -2625,7 +2625,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:105`: `render(state)?.focus();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### moveFocus (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-movefocus"></a>
 
@@ -2648,9 +2648,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:159`: `moveFocus(state, 0, Number(nav.dataset.step));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:162`: `moveFocus(state, 0, Number(nav.dataset.step));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### build (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-build"></a>
 
@@ -2673,16 +2673,16 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:215`: `build(input);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:218`: `build(input);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### decorateCalendars (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-decoratecalendars"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorateCalendars`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:211` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-calendar.js:214` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Adds the site calendar to the date inputs of a form (once each), with or without a display format (the runtime then swaps the input between text and date). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2700,11 +2700,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:192`: `decorateCalendars(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/tcs-conditions.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### normalise (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-normalise"></a>
 
@@ -2729,7 +2729,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:34`: `const expected = normalise(condition);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### conditionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-conditionof"></a>
 
@@ -2754,7 +2754,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:149`: `condition: conditionOf(index.get(wrapper.dataset.id)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### matches (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-matches"></a>
 
@@ -2779,7 +2779,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:52`: `controller.id !== item.id && counts(controller) && matches(item.condition, controller)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### resolveShown (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-resolveshown"></a>
 
@@ -2804,7 +2804,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:161`: `const shown = resolveShown(conditionals, controllers);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### sharedSpan (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharedspan"></a>
 
@@ -2829,7 +2829,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:128`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### spanOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-spanof"></a>
 
@@ -2854,7 +2854,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### selectionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-selectionof"></a>
 
@@ -2879,7 +2879,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:99`: `.map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### controllersOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-controllersof"></a>
 
@@ -2904,7 +2904,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:160`: `const controllers = controllersOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### modelOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-modelof"></a>
 
@@ -2929,7 +2929,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:162`: `const model = await modelOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### setControlsDisabled (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled"></a>
 
@@ -2954,7 +2954,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:172`: `setControlsDisabled(wrapper, !visible);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### shareRow (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharerow"></a>
 
@@ -2979,7 +2979,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:175`: `shareRow(wrapper, controllers.find((controller) => matches(condition, controller)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### applyConditions (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-applyconditions"></a>
 
@@ -3004,7 +3004,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### hiddenNames (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-hiddennames"></a>
 
@@ -3029,11 +3029,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-dates.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### toISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-toisodate"></a>
 
@@ -3058,7 +3058,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:26`: `return toISODate(date) === match[0] ? date : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### parseISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-parseisodate"></a>
 
@@ -3083,7 +3083,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:31`: `const date = parseISODate(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### nextDay (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-nextday"></a>
 
@@ -3108,7 +3108,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:45`: `if (kind === 'end' && parseISODate(start) && start >= today) return nextDay(start);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### minDateFor (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-mindatefor"></a>
 
@@ -3133,7 +3133,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:37`: `const min = minDateFor(kind, start, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### dateProblem (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-dateproblem"></a>
 
@@ -3158,7 +3158,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:40`: `const problem = dateProblem(kind, dateValueOf(input), start, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### dateValueOf (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-datevalueof"></a>
 
@@ -3183,7 +3183,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:36`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### dateRangeKind (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-daterangekind"></a>
 
@@ -3208,11 +3208,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:30`: `const kind = dateRangeKind({ ...fd, ':type': 'date-range' }) || 'start';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-entries.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### isFilled (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-isfilled"></a>
 
@@ -3237,7 +3237,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-entries.js:25`: `&& fields.every((field) => field.valid !== false && (!field.required || isFilled(field.value)))` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### entryReady (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-entryready"></a>
 
@@ -3260,9 +3260,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:138`: `save.classList.toggle('is-ready', entryReady(fields));` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:140`: `save.classList.toggle('is-ready', entryReady(fields));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### minimumOf (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-minimumof"></a>
 
@@ -3287,7 +3287,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:97`: `panel.dataset.minEntries = minimumOf(fd);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### minimumProblem (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-minimumproblem"></a>
 
@@ -3312,7 +3312,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:155`: `const problem = minimumProblem(entriesOf(panel).length, Number(panel.dataset.minEntries ?? 1));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### entriesOf (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-entriesof"></a>
 
@@ -3335,9 +3335,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:142`: `list.replaceChildren(...entriesOf(panel).map((entry, index) => {` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:144`: `list.replaceChildren(...entriesOf(panel).map((entry, index) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### setEntries (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-setentries"></a>
 
@@ -3360,9 +3360,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:162`: `setEntries(panel, entries);` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:164`: `setEntries(panel, entries);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### inSavedEntries (tcs-entries.js) <a id="blocks-tcs-content-form-tcs-entries-js-insavedentries"></a>
 
@@ -3387,11 +3387,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-layout.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### alignmentOf (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentof"></a>
 
@@ -3416,7 +3416,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### alignmentClass (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentclass"></a>
 
@@ -3441,7 +3441,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### alignField (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignfield"></a>
 
@@ -3466,11 +3466,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-score.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### unitsOf (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-unitsof"></a>
 
@@ -3495,7 +3495,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-score.js:25`: `return unique.length ? unique : unitsOf(DEFAULT_UNITS);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### rangeOf (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-rangeof"></a>
 
@@ -3520,7 +3520,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-score.js:41`: `const range = rangeOf(unit);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### scoreProblem (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-scoreproblem"></a>
 
@@ -3545,7 +3545,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/score/score.js:48`: `const problem = scoreProblem(input.value, select.value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### formatScore (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-formatscore"></a>
 
@@ -3570,7 +3570,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:45`: `if (unit !== undefined && isFilled(value)) text = formatScore(value, unit);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### unitKey (tcs-score.js) <a id="blocks-tcs-content-form-tcs-score-js-unitkey"></a>
 
@@ -3595,11 +3595,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/score/score.js:25`: `select.name = unitKey(fd?.name || input.name);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-submit.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### formTitleOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-formtitleof"></a>
 
@@ -3624,7 +3624,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:211`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### submitUrlOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-submiturlof"></a>
 
@@ -3649,7 +3649,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:232`: `const url = submitUrlOf(formDef);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### collectData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-collectdata"></a>
 
@@ -3674,7 +3674,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### withoutHidden (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-withouthidden"></a>
 
@@ -3699,7 +3699,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:202`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### payloadOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-payloadof"></a>
 
@@ -3724,7 +3724,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:211`: `body: JSON.stringify(payloadOf(formTitleOf(formDef), data)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### modelOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-modelof"></a>
 
@@ -3749,7 +3749,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:197`: `const model = await modelOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### wrapperOf (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-wrapperof"></a>
 
@@ -3774,7 +3774,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:91`: `const wrapper = wrapperOf(form, field.id);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### fieldsFromModel (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfrommodel"></a>
 
@@ -3799,7 +3799,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:200`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### fieldsFromDom (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-fieldsfromdom"></a>
 
@@ -3824,7 +3824,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:200`: `const fields = model ? fieldsFromModel(form, model) : fieldsFromDom(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### savedEntriesData (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-savedentriesdata"></a>
 
@@ -3849,7 +3849,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:203`: `...savedEntriesData(form),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### validate (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-validate"></a>
 
@@ -3874,7 +3874,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:198`: `if (!(await validate(form, model))) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### showResult (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-showresult"></a>
 
@@ -3899,7 +3899,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:218`: `showResult(form, block, ok, reason);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### send (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-send"></a>
 
@@ -3924,7 +3924,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:241`: `send(form, formDef, block, url).catch(() => announce(form, t('submitError')));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### useSubmitUrl (tcs-submit.js) <a id="blocks-tcs-content-form-tcs-submit-js-usesubmiturl"></a>
 
@@ -3949,11 +3949,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-theme.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### backButtonEnabled (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backbuttonenabled"></a>
 
@@ -3978,7 +3978,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:66`: `const showBack = backButtonEnabled(props);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### homeOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-homeof"></a>
 
@@ -4003,7 +4003,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:50`: `return url && isSafeUrl(url, { links: true }) ? url : homeOf(pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### backHrefOf (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-backhrefof"></a>
 
@@ -4028,7 +4028,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:73`: `back.href = backHrefOf(props, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### isComplete (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-iscomplete"></a>
 
@@ -4053,7 +4053,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:166`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### buildHeader (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-buildheader"></a>
 
@@ -4078,7 +4078,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:184`: `const header = buildHeader(block, formDef);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### labelAsFirstOption (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-labelasfirstoption"></a>
 
@@ -4103,7 +4103,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:190`: `labelAsFirstOption(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### addCounters (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-addcounters"></a>
 
@@ -4128,7 +4128,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:191`: `addCounters(form, indexFields(formDef));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### requiredFields (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-requiredfields"></a>
 
@@ -4153,7 +4153,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:166`: `form.classList.toggle('form-incomplete', !(isComplete(requiredFields(form)) && entriesOk));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### trackCompleteness (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-trackcompleteness"></a>
 
@@ -4178,7 +4178,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:195`: `trackCompleteness(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### decorateTcsForm (tcs-theme.js) <a id="blocks-tcs-content-form-tcs-theme-js-decoratetcsform"></a>
 
@@ -4203,11 +4203,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/form/tcs-utils.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ### fill (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-fill"></a>
 
@@ -4232,7 +4232,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:58`: `return fill(placeholders[key] || FALLBACKS[key] || key, values);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### t (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-t"></a>
 
@@ -4257,7 +4257,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:198`: `` note.textContent = ` ${t('opensInNewTab')}`; `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### loadPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-loadplaceholders"></a>
 
@@ -4282,7 +4282,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:181`: `await loadPlaceholders();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### setPlaceholders (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-setplaceholders"></a>
 
@@ -4307,7 +4307,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### isSafeUrl (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-issafeurl"></a>
 
@@ -4332,7 +4332,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:33`: `if (!isSafeUrl(href, { links: true })) return null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### toPublishedPath (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-topublishedpath"></a>
 
@@ -4357,7 +4357,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:32`: `const href = toPublishedPath(raw);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### telHref (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-telhref"></a>
 
@@ -4382,7 +4382,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:32`: `const phones = listOf(propOf(fd, 'phones')).filter((phone) => telHref(phone));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### itemsOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-itemsof"></a>
 
@@ -4407,7 +4407,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:160`: `itemsOf(formDef).forEach((item) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### indexFields (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-indexfields"></a>
 
@@ -4432,7 +4432,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:162`: `if (itemsOf(item).length) indexFields(item, index);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### propOf (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-propof"></a>
 
@@ -4457,7 +4457,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/contact-card/contact-card.js:30`: `const name = String(propOf(fd, 'contactName') ?? '').trim();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### spanOfElement (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-spanofelement"></a>
 
@@ -4482,7 +4482,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:128`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### inEditor (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-ineditor"></a>
 
@@ -4505,9 +4505,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:129`: `if (inEditor(panel)) {` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:131`: `if (inEditor(panel)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### announceNewTab (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announcenewtab"></a>
 
@@ -4532,7 +4532,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-buttons.js:59`: `announceNewTab(anchor);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### liveRegion (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-liveregion"></a>
 
@@ -4557,7 +4557,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-utils.js:217`: `const region = liveRegion(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### announce (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-announce"></a>
 
@@ -4580,9 +4580,9 @@ NOT VERIFIED Last commit: not committed.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:165`: `announce(form(), t('entryDeleted'));` |
+| 18 | Usage example | `blocks/tcs-content/form/components/saved-entries/saved-entries.js:167`: `announce(form(), t('entryDeleted'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### addValidator (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-addvalidator"></a>
 
@@ -4607,7 +4607,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-range/date-range.js:66`: `addValidator(form, check);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ### runValidators (tcs-utils.js) <a id="blocks-tcs-content-form-tcs-utils-js-runvalidators"></a>
 
@@ -4632,7 +4632,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:142`: `let valid = runValidators(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
 ## `blocks/tcs-content/modal/modal.js`
 

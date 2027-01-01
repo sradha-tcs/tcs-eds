@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: forms accessibility review (verified on branch `feature/forms` at `ef5a0fd`, uncommitted)
+
+- **`form`:** errors linked to their fields with `aria-invalid` (site change in the vendored
+  `util.js`); Autocomplete setting on Text Input, Email and Telephone
+  (`blocks/tcs-content/form/models/form-common/_autocomplete-fields.json`), read as `autocomplete` in `form.js`
+  (the core components' export name; the boilerplate read only `autoComplete`); Saved
+  Entries fields `aria-required`; calendar buttons named after their field. Catalog note
+  and the block README updated.
+
 ## 2026-12-31: AEM Forms block (verified on branch `feature/forms` from `tcs-eds` `658db23`, uncommitted)
 
 - **New block `form`** (`blocks/tcs-content/form`, Adaptive Form): vendored from

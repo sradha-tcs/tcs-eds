@@ -180,7 +180,9 @@ function inputDecorator(field, element) {
       input.title = stripTags(field.tooltip, '');
     }
     input.readOnly = field.readOnly;
-    input.autocomplete = field.autoComplete ?? 'off';
+    // site change: AEM Forms core components export the property as `autocomplete` (lower case);
+    // the boilerplate read only `autoComplete`, so authored values were ignored (WCAG 1.3.5)
+    input.autocomplete = field.autoComplete || field.autocomplete || 'off';
     input.disabled = field.enabled === false;
     if (field.fieldType === 'drop-down' && field.readOnly) {
       input.disabled = true;

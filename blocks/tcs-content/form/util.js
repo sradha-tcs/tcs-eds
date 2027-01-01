@@ -163,6 +163,23 @@ export function createHelpText(fd) {
   return div;
 }
 
+// site addition: an error is linked to its field(s) (aria-describedby, first) and marks them
+// invalid (aria-invalid), so screen readers read it with the field (WCAG 1.3.1, 3.3.1, 4.1.2)
+function linkMessage(container, fieldElement, element, invalid) {
+  const controls = container.matches('fieldset')
+    ? [...container.querySelectorAll('input, select, textarea')]
+    : [fieldElement];
+  controls.filter(Boolean).forEach((control) => {
+    const ids = (control.getAttribute('aria-describedby') || '').split(' ')
+      .filter((id) => id && id !== element.id);
+    if (element.isConnected || element.parentElement) ids.unshift(element.id);
+    if (ids.length) control.setAttribute('aria-describedby', ids.join(' '));
+    else control.removeAttribute('aria-describedby');
+    if (invalid) control.setAttribute('aria-invalid', 'true');
+    else control.removeAttribute('aria-invalid');
+  });
+}
+
 export function updateOrCreateInvalidMsg(fieldElement, msg) {
   const container = getFieldContainer(fieldElement);
   let element = container.querySelector(':scope > .field-description');
@@ -180,6 +197,7 @@ export function updateOrCreateInvalidMsg(fieldElement, msg) {
     element.remove();
     container?.classList?.remove('field-invalid');
   }
+  linkMessage(container, fieldElement, element, !!msg); // site addition
   return element;
 }
 

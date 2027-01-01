@@ -36,7 +36,7 @@ module.exports = {
       'date-input': 22,
       'date-range': 21,
       'drop-down': 22,
-      email: 23,
+      email: 24, // + Autocomplete (site)
       'file-input': 21,
       'form-accordion': 12,
       'form-button': 11,
@@ -55,8 +55,8 @@ module.exports = {
       rating: 19,
       'saved-entries': 14,
       score: 21,
-      'telephone-input': 21,
-      'text-input': 24,
+      'telephone-input': 22, // + Autocomplete (site)
+      'text-input': 25, // + Autocomplete (site)
       tnc: 13,
       wizard: 12,
     }],

@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "component": "select",
+      "name": "autocomplete",
+      "label": "Autocomplete",
+      "valueType": "string",
+      "value": "",
+      "description": "What the field asks for, when it is the visitor's own information: browsers can fill it in and assistive technology can identify it (WCAG 1.3.5). None for anything else.",
+      "options": [
+        { "name": "None", "value": "" },
+        { "name": "Full name", "value": "name" },
+        { "name": "First name", "value": "given-name" },
+        { "name": "Last name", "value": "family-name" },
+        { "name": "Email", "value": "email" },
+        { "name": "Phone", "value": "tel" },
+        { "name": "Organization", "value": "organization" },
+        { "name": "Job title", "value": "organization-title" },
+        { "name": "Street address", "value": "street-address" },
+        { "name": "City", "value": "address-level2" },
+        { "name": "Postal code", "value": "postal-code" },
+        { "name": "Country", "value": "country-name" },
+        { "name": "Date of birth", "value": "bday" }
+      ]
+    }
+  ]
+}
