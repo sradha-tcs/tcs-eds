@@ -166,17 +166,16 @@ export function resolveJourney({
 
 /**
  * True when a Canvas's search bar is a little narrower ("compact"). The bar keeps its full
- * width at the page header (docked, or resting at the window bottom) and on the footer Canvas;
- * it is compact while it floats and on section Canvases. The Primary dock keeps its width.
+ * width in its place at the page header (the hero) and on the footer Canvas; it is compact
+ * while it floats and on section Canvases. The Primary dock keeps its width.
  * The CSS gives a compact bar its full width again while the visitor uses it (focus, menu).
  * @param {Object} canvas
  * @param {string} canvas.role A ROLES value
  * @param {boolean} canvas.floating True while its row floats at the bottom of the window
- * @param {boolean} canvas.atWindow True while a header bar rests at the window bottom
  * @returns {boolean}
  */
-export function isCompact({ role, floating, atWindow }) {
+export function isCompact({ role, floating }) {
   if (role === ROLES.DOCK) return false;
   if (role === ROLES.SECTION) return true;
-  return floating && !atWindow;
+  return floating;
 }

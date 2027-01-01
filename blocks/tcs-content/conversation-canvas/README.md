@@ -328,8 +328,11 @@ stays docked in the page until its slot leaves the top of the window.
 **Header Canvas:**
 - It floats once the page scrolls it more than 2px (`AT_LINE`) past the dock line, or past its
   place in a short hero (the same rule as every bar that floats).
-- While its slot is still below the dock line, the row rests at the bottom of the window
-  (`data-canvas-at-window`).
+
+**Only from where it is authored:** no bar shows before its own place. Until the page
+scrolls past a Canvas, its search bar and menu stay where they are authored, in the page
+(a Canvas in the middle of the page is docked in its section). Only then does it float, past
+the later Canvases, down to the footer Canvas, where it docks.
 
 **On the way:**
 - Only one search bar is in use at a time. The Canvas a floating bar is landing on hides its
@@ -339,7 +342,7 @@ stays docked in the page until its slot leaves the top of the window.
 - **Focus follows:** when another bar takes over while the visitor is typing, the focus moves
   to that bar, with the cursor at the end, so typing goes on without a click.
 - **Size** (`.conversation-canvas-compact`, `isCompact` in `canvas-journey.js`):
-  - full width at the page header (docked, or resting at the window bottom) and on the footer;
+  - full width in its place at the page header (the hero) and on the footer;
   - 90% of the width while floating and on section Canvases
     (`--conversation-canvas-compact-width`; about 608px instead of 675px on desktop): only the
     field gets narrower, the height (72px) and the round buttons don't change;

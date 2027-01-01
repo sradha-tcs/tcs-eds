@@ -64,6 +64,17 @@ describe('journey', () => {
     });
   });
 
+  it('shows no bar before the place it is authored (a Canvas below the first screen)', () => {
+    // a hero Canvas low in a long opening section, and a Canvas in the middle of the page
+    [canvas(ROLES.HEADER, 2400), canvas(ROLES.SECTION, 2400)].forEach((low) => {
+      const start = at(0, [low, canvas(ROLES.FOOTER, 3800)]);
+      assert.equal(start.owner, -1); // nothing floats
+      assert.equal(start.docked, -1); // and it stays in its place in the page
+      // it floats only once the page has scrolled past its place
+      assert.equal(at(2400 - 804 + AT_LINE + 1, [low, canvas(ROLES.FOOTER, 3800)]).owner, 0);
+    });
+  });
+
   it('a short hero bar floats once scrolled more than AT_LINE px', () => {
     assert.equal(at(AT_LINE).state, STATES.INITIAL);
     const result = at(AT_LINE + 1);
@@ -159,18 +170,17 @@ describe('footer lift', () => {
 
 describe('search bar width', () => {
   it('is full width at the page header and on the footer', () => {
-    assert.equal(isCompact({ role: ROLES.HEADER, floating: false, atWindow: false }), false);
-    assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: true }), false);
-    assert.equal(isCompact({ role: ROLES.FOOTER, floating: false, atWindow: false }), false);
+    assert.equal(isCompact({ role: ROLES.HEADER, floating: false }), false);
+    assert.equal(isCompact({ role: ROLES.FOOTER, floating: false }), false);
   });
 
   it('is a little narrower while floating and on section Canvases', () => {
-    assert.equal(isCompact({ role: ROLES.HEADER, floating: true, atWindow: false }), true);
-    assert.equal(isCompact({ role: ROLES.SECTION, floating: false, atWindow: false }), true);
-    assert.equal(isCompact({ role: ROLES.SECTION, floating: true, atWindow: false }), true);
+    assert.equal(isCompact({ role: ROLES.HEADER, floating: true }), true);
+    assert.equal(isCompact({ role: ROLES.SECTION, floating: false }), true);
+    assert.equal(isCompact({ role: ROLES.SECTION, floating: true }), true);
   });
 
   it('the Primary dock keeps its width', () => {
-    assert.equal(isCompact({ role: ROLES.DOCK, floating: true, atWindow: false }), false);
+    assert.equal(isCompact({ role: ROLES.DOCK, floating: true }), false);
   });
 });

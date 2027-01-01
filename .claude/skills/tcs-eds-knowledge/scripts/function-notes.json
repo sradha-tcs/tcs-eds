@@ -1193,11 +1193,6 @@
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "a 380 ms Web Animations move on the row and width change on its bar (skipped with reduced motion)"
     },
-    "blocks/tcs-content/conversation-canvas/canvas-controller.js#restsAtWindow": {
-      "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
-      "sideEffects": "none (reads layout)",
-      "returns": "boolean"
-    },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#fieldOf": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
       "sideEffects": "none (reads the DOM)",
@@ -1213,7 +1208,7 @@
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#update": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",
-      "sideEffects": "classes (`-floating`, `-approaching`, `-yielding`, `-compact`), `inert` and `data-canvas-at-window` on the blocks; `data-background` on the floating row; `data-canvas-journey-state` and `--conversation-canvas-lift` on `<html>`; moves the focus when another bar takes over"
+      "sideEffects": "classes (`-floating`, `-approaching`, `-yielding`, `-compact`), `inert` on the blocks; `data-background` on the floating row; `data-canvas-journey-state` and `--conversation-canvas-lift` on `<html>`; moves the focus when another bar takes over"
     },
     "blocks/tcs-content/conversation-canvas/canvas-controller.js#scheduleUpdate": {
       "stage": "after `decorate()`: on scroll, resize and body resize, once per animation frame",

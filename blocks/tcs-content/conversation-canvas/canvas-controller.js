@@ -8,7 +8,6 @@
  * - .conversation-canvas-approaching on the Canvas the floating row is about to dock on (its
  *   own row is hidden and inert, so only one search bar is ever in use);
  * - .conversation-canvas-yielding on a Primary (sticky) dock while another row is docked;
- * - data-canvas-at-window on a header Canvas whose row rests at the bottom of the window;
  * - .conversation-canvas-compact on a Canvas whose search bar is a little narrower;
  * - data-background="light|dark" on the floating row, from the page behind it;
  * - --conversation-canvas-lift on <html>: how far a floating row is lifted above the footer.
@@ -19,7 +18,7 @@
  * Not used in Universal Editor (canvas rows stay in place there).
  */
 import {
-  ROLES, STATES, assignRoles, isCompact, resolveJourney,
+  ROLES, assignRoles, isCompact, resolveJourney,
 } from './canvas-journey.js';
 import { TONES, toneAt, toneOf } from './canvas-tone.js';
 
@@ -224,17 +223,6 @@ function shareQuestion(source) {
   });
 }
 
-/**
- * True when a header Canvas rests at the bottom of the window: nothing else floats or is
- * docked, and its slot is still below the line where a floating row would sit.
- */
-function restsAtWindow(canvas, slotTop, result) {
-  if (canvas.role !== ROLES.HEADER || result.state !== STATES.INITIAL) return false;
-  if (result.owner >= 0 || result.docked >= 0 || slotTop === null) return false;
-  const dockLine = window.innerHeight - FLOAT_OFFSET - barHeight(canvas);
-  return slotTop - window.scrollY > dockLine;
-}
-
 /** Measures the page, resolves the journey and applies the result. */
 function update() {
   frameRequested = false;
@@ -254,12 +242,12 @@ function update() {
   let active = { row: null, floating: false };
 
   canvases.forEach((canvas, index) => {
-    const atWindow = restsAtWindow(canvas, measured[index].top, result);
-    // the Primary dock is always fixed; it gets .conversation-canvas-yielding instead
-    const floating = (index === result.owner && canvas.role !== ROLES.DOCK) || atWindow;
+    // A row floats only once the page has scrolled past its place (resolveJourney): before
+    // that it stays where it is authored. The Primary dock is always fixed; it gets
+    // .conversation-canvas-yielding instead.
+    const floating = index === result.owner && canvas.role !== ROLES.DOCK;
     setFloating(canvas, floating);
-    canvas.block.toggleAttribute('data-canvas-at-window', atWindow);
-    const compact = !!canvas.role && isCompact({ role: canvas.role, floating, atWindow });
+    const compact = !!canvas.role && isCompact({ role: canvas.role, floating });
     canvas.block.classList.toggle('conversation-canvas-compact', compact);
 
     const approaching = index === result.approaching;
