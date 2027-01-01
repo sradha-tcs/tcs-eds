@@ -119,9 +119,10 @@
  * requirements sheet. Dark Blue [Figma: TCS Designs & Prototypes 1:3114] is Blue 950
  * #0a2132. Dark Green is #0f3d2e (the sheet gives no value; chosen by the team). Navy
  * [Figma: TCS Designs & Prototypes 163:30678] is #011627. Dark, Dark Blue, Dark Green
- * and Navy keep the theme-dark text and button roles. Grey paints Surface/Canvas
- * (Grey 050 with theme-light) and keeps the theme-light roles. Dark Blue and Navy
- * also set their secondary button fill (section 05).
+ * and Navy are Dark mode: the theme-dark text and button roles. Light mode
+ * [Figma: TCS Design System V2 8635:12173] paints Surface/Canvas (Grey 050, #f5f5f5)
+ * with the theme-light roles; the dark mode is 9170:46442. Dark Blue and Navy also set
+ * their secondary button fill (section 05).
  */
 .image-composition.bg-dark-blue {
   --image-composition-background: var(--color-blue-950);
@@ -132,7 +133,7 @@
   --image-composition-background: var(--careers-dark-green-background);
 }
 
-.image-composition.bg-grey {
+.image-composition.theme-light {
   --image-composition-background: var(--color-surface-canvas);
 }
 
@@ -256,8 +257,16 @@
  * label (not for the no-arrow styles), and it is painted in the text colour with
  * icons/arrow-right.svg as a mask, as the approved Image Collage did. An <img> icon
  * could not follow the text colour. In forced colours (Windows high contrast) it is
- * painted in the system link colour, like the link text.
+ * painted in the system link colour, like the link text. The text is Body 3 (14px,
+ * 1.6, Medium), the team's choice, instead of the global Label 1.
  */
+.image-composition .image-composition-ctas a.button {
+  font-size: var(--font-size-body-3);
+  font-weight: var(--font-weight-body-3);
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
+}
+
 .image-composition .image-composition-ctas a.button:not(.no-arrow) {
   padding-inline-end: var(--space-400);
 }
@@ -281,18 +290,48 @@
 }
 
 /*
- * On the dark backgrounds, secondary buttons (and the pause / play button) get a fill
- * that follows the Background color; the border, text and hover stay the global ones.
+ * On the dark backgrounds, secondary buttons (and the pause / play button) get the
+ * Figma #f3f3f3 border [Figma: 1:3114, 163:30678] and a fill that follows the
+ * Background color; the text and hover stay the global ones.
  * Dark and Dark Green: Grey 900, as in the approved Image Collage (the fallback here).
  * Dark Blue: the Dark colour at 90% [Figma: 1:3114, Background/Default/Secondary
  * #0c0c0de5]. Navy: Blue 950 [Figma: 163:30678, #0a2132]. Both set in section 03.
  */
 .image-composition.theme-dark :is(a.button.secondary, button.button.secondary) {
+  border-color: var(--careers-cta-border-on-dark);
   background-color: var(--image-composition-cta-background, var(--color-grey-900));
 }
 
 .image-composition.theme-dark :is(a.button.secondary, button.button.secondary):hover {
   background-color: var(--color-secondary-hover-background);
+}
+
+/*
+ * CTA background color (Secondary Button CTAs only; Primary Buttons and the pause /
+ * play button keep the rules above): Dark Blue #0a2132 or Dark #0c0c0d at 90%
+ * [Figma: 163:30678 and 1:3114], with light text and the #f3f3f3 border on any
+ * Background color. On hover it inverts: a white fill with the fill colour as the
+ * text (the arrow follows the text colour). Default ('') keeps the rules above.
+ */
+.image-composition.cta-bg-dark-blue {
+  --image-composition-cta-fill: var(--color-blue-950);
+  --image-composition-cta-fill-solid: var(--color-blue-950);
+}
+
+.image-composition.cta-bg-dark {
+  --image-composition-cta-fill: color-mix(in srgb, var(--careers-dark-background) 90%, transparent);
+  --image-composition-cta-fill-solid: var(--careers-dark-background);
+}
+
+.image-composition:is(.cta-bg-dark-blue, .cta-bg-dark) .image-composition-ctas a.button.secondary {
+  border-color: var(--careers-cta-border-on-dark);
+  background-color: var(--image-composition-cta-fill);
+  color: var(--color-white);
+}
+
+.image-composition:is(.cta-bg-dark-blue, .cta-bg-dark) .image-composition-ctas a.button.secondary:hover {
+  background-color: var(--color-white);
+  color: var(--image-composition-cta-fill-solid);
 }
 
 /* ======================================================= 06 photo slots */

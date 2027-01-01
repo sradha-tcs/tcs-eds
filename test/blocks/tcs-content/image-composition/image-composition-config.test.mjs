@@ -225,7 +225,27 @@ describe('normalizeConfig / blockClassesOf', () => {
     );
   });
 
-  it('gives Grey the light theme and Dark, Dark Blue, Dark Green and Navy the dark theme', () => {
+  it('gives Light mode the light theme and Dark mode the dark theme', () => {
+    assert.equal(normalizeConfig({}).colorMode, '');
+    assert.deepEqual(blockClassesOf(normalizeConfig({ colormode: 'mode-light' })), ['theme-light']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ colormode: ' MODE-LIGHT ' })), ['theme-light']);
+    assert.deepEqual(blockClassesOf(normalizeConfig({ colormode: 'mode-dark' })), ['theme-dark']);
+    // Light mode has one background: a Background color saved for Dark mode is ignored
+    const light = normalizeConfig({ colormode: 'mode-light', backgroundcolor: 'bg-navy-color' });
+    assert.equal(light.backgroundColor, '');
+    assert.deepEqual(blockClassesOf(light), ['theme-light']);
+  });
+
+  it('shows blocks saved with the Grey or Light background before Mode existed in Light mode', () => {
+    ['bg-grey', 'bg-light', ' BG-LIGHT '].forEach((value) => {
+      const config = normalizeConfig({ backgroundcolor: value });
+      assert.equal(config.colorMode, 'mode-light', value);
+      assert.equal(config.backgroundColor, '', value);
+      assert.deepEqual(blockClassesOf(config), ['theme-light'], value);
+    });
+  });
+
+  it('gives Dark, Dark Blue, Dark Green and Navy the dark theme', () => {
     assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: '' })), ['theme-dark']);
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark-blue' })),
@@ -235,11 +255,23 @@ describe('normalizeConfig / blockClassesOf', () => {
       blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-dark-green' })),
       ['theme-dark', 'bg-dark-green'],
     );
-    assert.deepEqual(blockClassesOf(normalizeConfig({ backgroundcolor: 'bg-grey' })), ['theme-light', 'bg-grey']);
     assert.deepEqual(
       blockClassesOf(normalizeConfig({ backgroundcolor: 'BG-NAVY-COLOR' })),
       ['theme-dark', 'bg-navy-color'],
     );
+  });
+
+  it('adds the CTA background color class, and drops values that are not offered', () => {
+    assert.equal(normalizeConfig({}).ctaBackgroundColor, '');
+    assert.deepEqual(
+      blockClassesOf(normalizeConfig({ ctabackgroundcolor: 'cta-bg-dark-blue' })),
+      ['theme-dark', 'cta-bg-dark-blue'],
+    );
+    assert.deepEqual(
+      blockClassesOf(normalizeConfig({ colormode: 'mode-light', ctabackgroundcolor: ' CTA-BG-DARK ' })),
+      ['theme-light', 'cta-bg-dark'],
+    );
+    assert.equal(normalizeConfig({ ctabackgroundcolor: 'button-bg-white' }).ctaBackgroundColor, '');
   });
 
   it('marks a block with placed photos, so it keeps the collage height', () => {
@@ -259,10 +291,8 @@ describe('normalizeConfig / blockClassesOf', () => {
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-navy' }).backgroundColor, '');
     // the old Dark option (same colour as the default) falls back to the default
     assert.equal(normalizeConfig({ backgroundcolor: 'bg-dark' }).backgroundColor, '');
-    // Light was merged into Grey, so saved Light blocks show Grey
-    assert.equal(normalizeConfig({ backgroundcolor: 'bg-light' }).backgroundColor, 'bg-grey');
-    assert.equal(normalizeConfig({ backgroundcolor: ' BG-LIGHT ' }).backgroundColor, 'bg-grey');
     assert.equal(normalizeConfig({ backgroundcolor: 'constructor' }).backgroundColor, '');
+    assert.equal(normalizeConfig({ backgroundcolor: 'constructor' }).colorMode, '');
     // Semibold and Medium were the same as Default, so they became the Default option
     assert.equal(normalizeConfig({ titleweight: 'title-semibold' }).titleWeight, '');
     assert.equal(normalizeConfig({ descriptionsize: 'title-16' }).descriptionSize, '');

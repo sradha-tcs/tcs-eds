@@ -238,9 +238,32 @@ describe('image-composition decorate: background and classes', () => {
   it('sets the theme, background and image classes', async () => {
     const green = await render([row('backgroundColor', 'bg-dark-green'), item(1)]);
     ['theme-dark', 'bg-dark-green', 'has-photos'].forEach((name) => assert.ok(green.classList.contains(name), name));
+    const light = await render([row('colorMode', 'mode-light'), row('title', 'Title')]);
+    assert.ok(light.classList.contains('theme-light'));
+    assert.equal(light.classList.contains('theme-dark'), false);
+    assert.equal(light.classList.contains('has-photos'), false);
+  });
+
+  it('renders Dark Blue and Navy in Dark mode, and a saved Grey or Light in Light mode', async () => {
+    const darkBlue = await render([row('backgroundColor', 'bg-dark-blue'), row('title', 'Title')]);
+    ['theme-dark', 'bg-dark-blue'].forEach((name) => assert.ok(darkBlue.classList.contains(name), name));
+    const navy = await render([row('backgroundColor', 'bg-navy-color'), row('title', 'Title')]);
+    ['theme-dark', 'bg-navy-color'].forEach((name) => assert.ok(navy.classList.contains(name), name));
     const grey = await render([row('backgroundColor', 'bg-grey'), row('title', 'Title')]);
-    ['theme-light', 'bg-grey'].forEach((name) => assert.ok(grey.classList.contains(name), name));
-    assert.equal(grey.classList.contains('has-photos'), false);
+    assert.ok(grey.classList.contains('theme-light'));
+    assert.equal(grey.classList.contains('bg-grey'), false);
+    const light = await render([row('backgroundColor', 'bg-light'), row('title', 'Title')]);
+    assert.ok(light.classList.contains('theme-light'));
+    assert.equal(light.classList.contains('bg-light'), false);
+    // Mode is a setting, not a collage image
+    const mode = await render([row('colorMode', 'mode-light'), item(1)]);
+    assert.equal(mode.querySelectorAll('.image-composition-item[data-slot]').length, 1);
+  });
+
+  it('reads CTA background color as a setting, not as a collage image', async () => {
+    const block = await render([row('ctaBackgroundColor', 'cta-bg-dark'), row('title', 'Title'), item(1)]);
+    assert.ok(block.classList.contains('cta-bg-dark'));
+    assert.equal(block.querySelectorAll('.image-composition-item[data-slot]').length, 1);
   });
 
   it('builds the background image under its overlay, and a decorative texture', async () => {

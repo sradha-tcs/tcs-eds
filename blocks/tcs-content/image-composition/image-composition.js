@@ -1,8 +1,8 @@
 /*
  * Image Composition (tcs-content/image-composition)
- * A full-width band (Grey, Dark, Dark Blue, Dark Green or Navy background): centred
- * title, description and up to two calls to action, with nine Collage Image Items
- * placed around them.
+ * A full-width band (Dark mode: Dark, Dark Blue, Dark Green or Navy background; Light
+ * mode: light grey): centred title, description and up to two calls to action, with
+ * nine Collage Image Items placed around them.
  *
  * Authoring contract (_image-composition.json): a key-value block. Rows whose first
  * cell names a block property are settings; every other row is a Collage Image Item

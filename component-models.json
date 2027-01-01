@@ -3067,16 +3067,38 @@
       },
       {
         "component": "select",
-        "name": "backgroundColor",
-        "label": "Background color",
-        "description": "The colour behind the collage. Dark (default): rgb(12 12 13), with light text. Grey: light grey #F5F5F5, with dark text. Dark Blue: #0A2132, with light text. Dark Green: #0F3D2E, with light text. Navy: a deeper navy, with light text.",
+        "name": "colorMode",
+        "label": "Mode",
+        "description": "Dark mode (default): a dark Background color with light text and buttons. Light mode: light grey #F5F5F5 with dark text and buttons.",
         "valueType": "string",
         "value": "",
         "options": [
           {
-            "name": "Grey",
-            "value": "bg-grey"
+            "name": "Dark mode",
+            "value": ""
           },
+          {
+            "name": "Light mode",
+            "value": "mode-light"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "backgroundColor",
+        "label": "Background color",
+        "description": "The colour behind the collage in Dark mode, all with light text. Dark (default): rgb(12 12 13). Dark Blue: #0A2132. Dark Green: #0F3D2E. Navy: #011627.",
+        "valueType": "string",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "colorMode"
+            },
+            "mode-light"
+          ]
+        },
+        "options": [
           {
             "name": "Dark",
             "value": ""
@@ -3092,6 +3114,28 @@
           {
             "name": "Navy",
             "value": "bg-navy-color"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "ctaBackgroundColor",
+        "label": "CTA background color",
+        "description": "The fill of the Secondary Button CTAs (Primary Buttons keep their own colour). Default follows the Background color. Dark Blue: #0A2132. Dark (90%): #0C0C0D at 90%. Both have light text and turn white with dark text on hover.",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Dark Blue",
+            "value": "cta-bg-dark-blue"
+          },
+          {
+            "name": "Dark (90%)",
+            "value": "cta-bg-dark"
           }
         ]
       },

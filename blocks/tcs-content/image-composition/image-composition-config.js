@@ -25,18 +25,27 @@ export const CTA_STYLES = ['primary', 'primary-no-arrow', 'secondary', 'secondar
 export const TITLE_WEIGHTS = ['', 'title-regular'];
 export const DESCRIPTION_SIZES = ['', 'title-18'];
 /**
- * Background color: '' is Dark (the model default, rgb(12 12 13) as the sheet asks),
- * bg-grey is Grey, bg-dark-blue is Dark Blue, bg-dark-green is Dark Green, bg-navy-color
- * is Navy.
+ * Mode: '' is Dark mode (the model default: a dark Background color, theme-dark),
+ * mode-light is Light mode (light grey, theme-light).
  */
-export const BACKGROUND_COLORS = ['', 'bg-grey', 'bg-dark-blue', 'bg-dark-green', 'bg-navy-color'];
+export const COLOR_MODES = ['', 'mode-light'];
 /**
- * Saved values of removed Background colors: Light became Grey. (Black and the old
- * Dark, bg-dark, were the default colour, so they fall back to '' on their own.)
+ * Background color, Dark mode only: '' is Dark (the model default, rgb(12 12 13) as the
+ * sheet asks), bg-dark-blue is Dark Blue, bg-dark-green is Dark Green, bg-navy-color is
+ * Navy. (Black and the old Dark, bg-dark, were the default colour, so they fall back to
+ * '' on their own.)
  */
-const BACKGROUND_ALIASES = new Map([['bg-light', 'bg-grey']]);
-/** The Background colors with dark text (theme-light); every other one has light text. */
-export const LIGHT_BACKGROUNDS = ['bg-grey'];
+export const BACKGROUND_COLORS = ['', 'bg-dark-blue', 'bg-dark-green', 'bg-navy-color'];
+/**
+ * Saved Background colors that were light (Grey, and Light before it): the grey is now
+ * Light mode, so a block saved with them and no Mode shows Light mode.
+ */
+const LIGHT_MODE_BACKGROUNDS = ['bg-grey', 'bg-light'];
+/**
+ * CTA background color: '' follows the Background color (the block CSS), cta-bg-dark-blue
+ * is #0a2132, cta-bg-dark is #0c0c0d at 90%. Secondary Button CTAs only.
+ */
+export const CTA_BACKGROUND_COLORS = ['', 'cta-bg-dark-blue', 'cta-bg-dark'];
 export const IMAGE_ANIMATIONS = ['', 'images-float', 'images-zigzag-parallax', 'images-parallax'];
 /** The Image animation values whose images follow the scroll (the parallax). */
 export const PARALLAX_ANIMATIONS = ['images-parallax', 'images-zigzag-parallax'];
@@ -57,7 +66,7 @@ export const CONFIG_KEYS = [
   'title', 'titletype', 'description',
   'primaryctatext', 'primarycta', 'primaryctatarget', 'primaryctastyle',
   'secondaryctatext', 'secondarycta', 'secondaryctatarget', 'secondaryctastyle',
-  'titleweight', 'descriptionsize', 'backgroundcolor',
+  'titleweight', 'descriptionsize', 'colormode', 'backgroundcolor', 'ctabackgroundcolor',
   'backgroundimage', 'backgroundimagealt', 'textureimage',
   'imageanimation', 'imagecolour',
 ];
@@ -238,13 +247,15 @@ export function ctaClassesOf(cta) {
 }
 
 /**
- * A saved Background color: a removed option's alias, else an offered value, else ''.
- * @param {string} value
+ * The Mode: the authored one, else Light mode for a block saved with a light
+ * Background color before Mode existed, else Dark mode ('').
+ * @param {Object<string, string>} raw Text values by normalized key
  * @returns {string}
  */
-function backgroundColorOf(value) {
-  const normalized = String(value ?? '').trim().toLowerCase();
-  return pick(BACKGROUND_ALIASES.get(normalized) ?? normalized, BACKGROUND_COLORS, '');
+function colorModeOf(raw) {
+  const mode = pick(raw.colormode, COLOR_MODES, '');
+  if (mode) return mode;
+  return pick(raw.backgroundcolor, LIGHT_MODE_BACKGROUNDS, '') ? 'mode-light' : '';
 }
 
 /**
@@ -254,6 +265,7 @@ function backgroundColorOf(value) {
  * @returns {object}
  */
 export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
+  const colorMode = colorModeOf(raw);
   return {
     title: String(raw.title ?? '').trim(),
     titleType: headingLevel(raw.titletype, cellHeading),
@@ -261,7 +273,10 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
     descriptionSize: pick(raw.descriptionsize, DESCRIPTION_SIZES, ''),
     primaryCta: normalizeCta(raw, 'primary', 'primary'),
     secondaryCta: normalizeCta(raw, 'secondary', 'secondary'),
-    backgroundColor: backgroundColorOf(raw.backgroundcolor),
+    colorMode,
+    // Light mode has one background (light grey): the Background color is Dark mode only
+    backgroundColor: colorMode ? '' : pick(raw.backgroundcolor, BACKGROUND_COLORS, ''),
+    ctaBackgroundColor: pick(raw.ctabackgroundcolor, CTA_BACKGROUND_COLORS, ''),
     backgroundImageAlt: String(raw.backgroundimagealt ?? '').trim(),
     imageAnimation: pick(raw.imageanimation, IMAGE_ANIMATIONS, ''),
     imageColour: pick(raw.imagecolour, IMAGE_COLOURS, ''),
@@ -269,15 +284,14 @@ export function normalizeConfig(raw = {}, { cellHeading = '' } = {}) {
 }
 
 /**
- * The global theme of a Background color: Grey takes the light colour roles
- * (theme-light), Dark, Dark Blue, Dark Green and Navy the dark ones (theme-dark: light
- * text, buttons and focus ring). Set on the block itself, so it doesn't follow its
- * section's Style Mode.
- * @param {string} backgroundColor From normalizeConfig
+ * The global theme of a Mode: Light mode takes the light colour roles (theme-light),
+ * Dark mode the dark ones (theme-dark: light text, buttons and focus ring). Set on the
+ * block itself, so it doesn't follow its section's Style Mode.
+ * @param {string} colorMode From normalizeConfig
  * @returns {'theme-light'|'theme-dark'}
  */
-export function themeOf(backgroundColor) {
-  return LIGHT_BACKGROUNDS.includes(backgroundColor) ? 'theme-light' : 'theme-dark';
+export function themeOf(colorMode) {
+  return colorMode === 'mode-light' ? 'theme-light' : 'theme-dark';
 }
 
 /**
@@ -290,8 +304,9 @@ export function themeOf(backgroundColor) {
  */
 export function blockClassesOf(config, { hasBackgroundImage = false, hasPhotos = false } = {}) {
   return [
-    themeOf(config.backgroundColor),
+    themeOf(config.colorMode),
     config.backgroundColor,
+    config.ctaBackgroundColor,
     config.imageAnimation,
     config.imageColour,
     hasBackgroundImage ? 'has-background-image' : '',
