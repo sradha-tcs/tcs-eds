@@ -16,6 +16,9 @@
   --color-icon-on-brand: var(--color-action-on-primary);
   --icon-button-size: 2.75rem; /* 44px target (WCAG 2.5.8 needs 24px) */
 
+  /* Image slides: the screen height less the header and the controls below */
+  --gen-carousel-image-max-height: max(16rem, calc(100svh - var(--nav-height, 0rem) - var(--icon-button-size) - 2 * var(--space-400)));
+
   position: relative;
 }
 
@@ -185,8 +188,19 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
   width: 100%;
 }
 
+/*
+ * ...and never taller than the screen: a wide photo at full width (e.g. 16:9 at 1543px
+ * is 868px tall) ran off a 684px screen with the controls below it. The photo keeps
+ * filling the width; the top and bottom are trimmed (cover, centred or at
+ * --media-focal-point). The controls below the slides count against the height; the
+ * Counter with Arrows bar sits on the slide. 16rem floor for short landscape phones.
+ * The limit is --gen-carousel-image-max-height (set on .gen-carousel).
+ */
 .gen-carousel .gen-carousel-slide > .default-content-wrapper img {
   height: auto;
+  max-height: var(--gen-carousel-image-max-height);
+  object-fit: cover;
+  object-position: var(--media-focal-point, center);
 }
 
 /*
@@ -342,6 +356,7 @@ main > .section.gen-carousel-section:not([data-aue-resource]):has(> .gen-carouse
 .gen-carousel.arrows-counter {
   --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-300));
   --gen-carousel-counter-color: var(--color-text-on-neutral);
+  --gen-carousel-image-max-height: max(16rem, calc(100svh - var(--nav-height, 0rem))); /* bar on the slide */
 }
 
 /*

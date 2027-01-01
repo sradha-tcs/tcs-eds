@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Gen Carousel image slides fit the screen height (verified on branch `feature/gen-carousel` at `dd1c9f2`)
+
+- An Image slide is never taller than the screen (`--gen-carousel-image-max-height`:
+  100svh less the header and, except for Counter with Arrows, the controls below; 16rem
+  floor). It keeps filling the width; the top and bottom are trimmed (`object-fit: cover`,
+  centred or at `--media-focal-point`). Before, a 16:9 photo at 1543px (868px) ran off a
+  684px screen with the arrows below it. Verified at 1543x684, 1440x1200 and 375x740.
+
 ## 2027-01-01: Gen Carousel counter readable on image slides (verified on branch `feature/gen-carousel` at `61eaff9`)
 
 - Counter with Arrows: on an Image slide the bar gets the image overlay surface
