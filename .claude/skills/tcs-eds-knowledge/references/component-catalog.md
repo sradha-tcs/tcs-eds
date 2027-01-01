@@ -26,7 +26,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
-| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | f963499 2026-12-31 |
+| [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | f963499 2026-12-31 (+ uncommitted changes) |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -218,16 +218,16 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 10 | Allowed parents | `section`, `columns-container` |
 | 11 | Allowed children | none |
 | 12 | JavaScript dependencies | `blocks/tcs-content/quote/quote.js` imports `scripts/scripts.js`, `blocks/tcs-content/quote/quote-config.js` |
-| 13 | CSS dependencies | `blocks/tcs-content/quote/quote.css`; global tokens: `--space-300`, `--space-400`, `--z-index-raised`, `--color-surface-panel`, `--color-text-primary`, `--color-surface-canvas`, `--line-height-display-1`, `--color-text-testimonial-quote`, `--font-size-display-1`, `--space-1000`, `--font-family-heading`, `--font-size-heading-3`, `--font-weight-medium`, `--line-height-heading-3`, `--letter-spacing-heading-3`, `--line-height-heading-4`, `--letter-spacing-heading-4`, `--space-600`, `--space-2000`, `--font-size-heading-4`; block-local custom properties: `--quote-card-y`, `--quote-card-x`, `--quote-leading`, `--quote-trailing`, `--quote-mark-inset`, `--quote-attribution-clearance`, `--quote-attribution-size`, `--quote-card-inset`, `--quote-image-height`, `--quote-overlap`, `--quote-card-bottom-clearance` |
+| 13 | CSS dependencies | `blocks/tcs-content/quote/quote.css`; global tokens: `--space-300`, `--space-400`, `--z-index-raised`, `--color-surface-panel`, `--color-text-primary`, `--color-surface-canvas`, `--line-height-display-1`, `--color-text-testimonial-quote`, `--font-size-display-1`, `--space-1000`, `--font-family-heading`, `--font-size-heading-3`, `--font-weight-medium`, `--line-height-heading-3`, `--letter-spacing-heading-3`, `--line-height-heading-4`, `--letter-spacing-heading-4`, `--space-600`, `--space-2000`, `--font-size-heading-4`, `--padding-lr`; block-local custom properties: `--quote-card-y`, `--quote-card-x`, `--quote-leading`, `--quote-trailing`, `--quote-mark-inset`, `--quote-attribution-clearance`, `--quote-attribution-size`, `--quote-card-inset`, `--quote-image-height`, `--quote-overlap`, `--quote-card-bottom-clearance` |
 | 14 | Edge Function dependencies | none |
 | 15 | API dependencies | none |
 | 16 | Responsive behaviour | media queries: `(width >= 37.5rem)`, `(width >= 75rem)`, `(forced-colors: active)` |
 | 17 | Accessibility requirements | `figure > blockquote + figcaption` in a card; quotation marks are the SVG icons `icons/quote-open.svg` / `icons/quote-close.svg` drawn as CSS masks (theme colour; CanvasText in forced colours) and not read aloud; typed marks are not repeated; DOM order follows the mobile image position; authored alt or empty (decorative), never the file name; text and marks on every card background meet WCAG AA. |
 | 18 | Crawlability | In the initial HTML as the authored key-value rows (quote text, author, image); the figure markup is added client-side. |
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
-| 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma's mobile image is edge to edge; here it keeps the section margin. Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
+| 20 | Known limitations | BG Color Dark Green and Navy are not offered (no Figma tokens). Figma Heading 3/4 weight 500, Heading 4 mobile 22px and Display 1 letter spacing -2% differ from the global tokens and are set in the block. Inter is not self-hosted, so text wraps slightly differently from Figma. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. |
 | 21 | Example usage | Add > Quote in a section or a Columns Container; fill Quote, author and image in the Content tab; switch Display Quotes off to hide the quotation marks. |
-| 22 | Last verified revision | f963499 2026-12-31 |
+| 22 | Last verified revision | f963499 2026-12-31 (+ uncommitted changes) |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy: `loadBlock()` → `decorate()`; shared block animation, optionally on page load |

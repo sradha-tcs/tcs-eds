@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Quote mobile widths match Figma (verified on branch `feature/quote` at `90cef61`, not committed)
+
+- **`quote`** with an image, directly in a Fixed Width section: on mobile (below 37.5rem)
+  the section wrapper's LR Padding (16px each side) is removed, because Figma's
+  `Text-Image-Overlap/lr` is 0 on mobile. At 402px: image 402, card 378 (inset 12), quote
+  content 272, as in Figma (was 370 / 346 / 240). Tablet and desktop get the LR Padding
+  back (lr 24 / 80). Full Width sections, Columns Container columns and Quotes without an
+  image are unchanged. CSS only (`quote.css`).
+
 ## 2026-12-31: Quote Image-Bottom slight overlap (verified on branch `feature/quote` at `e7c8f01`, not committed)
 
 - **`quote`** with Image Position (Mobile) Bottom: on mobile and tablet the card comes first

@@ -32,6 +32,16 @@
   overflow-x: clip; /* no sideways scrolling, also while items slide in */
 }
 
+/*
+ * Mobile: Figma lr is 0, so with an image the block spans the screen (image
+ * 402 at 402, card inset by quoteLeft). The section wrapper's LR Padding
+ * (global.css) is removed here and restored from tablet (lr 24 / 80 = the
+ * gutter). Only for a Quote directly in a section, not in a column.
+ */
+main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) {
+  padding-inline: 0;
+}
+
 /* Image */
 .quote .quote-media {
   min-width: 0;
@@ -218,6 +228,11 @@
     --quote-trailing: 1.75rem; /* trailing 28 */
     --quote-attribution-clearance: var(--space-2000); /* attributionClearance 80 */
     --quote-attribution-size: var(--font-size-heading-4); /* 24 */
+  }
+
+  /* lr 24 (tablet) / 80 (desktop): the section's LR Padding again */
+  main > .section:not(.full-width) > .quote-wrapper:has(> .quote.quote-has-image) {
+    padding-inline: var(--padding-lr);
   }
 }
 
