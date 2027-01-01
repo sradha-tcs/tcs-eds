@@ -80,6 +80,12 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   Checked: axe 0 at 1440/375/320 px on load and after opening, no sideways scroll, lint,
   102/102 tests, builds 209/209 and 86/86, Lighthouse 100/100/100/100 mobile and desktop
   (two runs).
+- **Accordion description in the secondary grey** (user choice, Figma Content/Secondary
+  `#525252`): `.panel-block-body` uses the global role `--color-text-section-supporting`
+  (grey 700; grey 200 in dark sections), no block token. Contrast 7.81:1 light, 10.35:1
+  dark; axe 0; Lighthouse 100 on all four, mobile and desktop. Tab descriptions unchanged.
+  Not applied (kept from the design-system Accordion): the page's 40px item gap, 24px
+  semibold title and 16px description.
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

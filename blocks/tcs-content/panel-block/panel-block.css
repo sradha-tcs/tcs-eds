@@ -146,6 +146,7 @@
 /* 12px above the description (the title's own padding), 24px below it to the line */
 .panel-block .panel-block-body {
   padding-block-end: var(--space-600);
+  color: var(--color-text-section-supporting); /* Figma: Content/Secondary, #525252 */
 }
 
 /* an item without a Description opens without an empty gap */
