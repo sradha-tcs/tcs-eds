@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SPEEDS, codeAudioFileOf, formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel,
-  spokenTime, themeOf,
+  spokenTime, styleOf,
 } from '../../../../blocks/tcs-content/audio-clip/audio-clip-config.js';
 
 describe('skipSecondsOf', () => {
@@ -20,12 +20,12 @@ describe('skipSecondsOf', () => {
   });
 });
 
-describe('themeOf', () => {
-  it('maps the Style to the global theme', () => {
-    assert.equal(themeOf(['audio-dark-mode']), 'theme-dark');
-    assert.equal(themeOf(['audio-light-mode']), 'theme-light');
+describe('styleOf', () => {
+  it('reads the Style option', () => {
+    assert.equal(styleOf(['audio-clip', 'audio-dark-mode']), 'audio-dark-mode');
+    assert.equal(styleOf(['audio-clip', 'audio-light-mode']), 'audio-light-mode');
   });
-  it('defaults to dark', () => assert.equal(themeOf(['audio-clip']), 'theme-dark'));
+  it('defaults to Dark Mode', () => assert.equal(styleOf(['audio-clip', 'theme-dark']), 'audio-dark-mode'));
 });
 
 describe('codeAudioFileOf', () => {

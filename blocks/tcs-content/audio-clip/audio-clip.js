@@ -2,7 +2,7 @@ import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { getBlockPath, isEditor, moveInstrumentation } from '../../../scripts/scripts.js';
 import {
   codeAudioFileOf, formatTime, nextSpeed, playedBars, skipSecondsOf, speedLabel, spokenTime,
-  themeOf,
+  styleOf,
 } from './audio-clip-config.js';
 
 /*
@@ -14,14 +14,17 @@ import {
  *   1. audioFilePath: the audio file from AEM Assets (a link, or its path as text)
  *   2. audioTrackName: the track name (text)
  *   3. audioThumbnail + audioThumbnailAlt: an optional picture
- * Block classes: audio-dark-mode (default) | audio-light-mode -> theme-dark |
- * theme-light; skip-10|15|20|30 (default 20); hide-download; hide-share;
- * audio-1 (Select Audio: a file stored with the code, replaces audioFilePath).
+ * Block classes: audio-dark-mode (default, the Figma card) | audio-light-mode;
+ * skip-10|15|20|30 (default 20); hide-download; hide-share; audio-1 (Select
+ * Audio: a file stored with the code, replaces audioFilePath). The block also
+ * gets theme-light, so the Figma action colours (Action/Primary) hold inside a
+ * dark section too; the card colours are set in audio-clip.css.
  *
- * Crawlable: the track name stays visible text, the thumbnail an <img> with its
- * alt, and the <audio> keeps a real link to the file as fallback content (also
- * shown in the error message). Share is a static icon: no behaviour until the
- * design is defined (decorative, not a control).
+ * Crawlable: the track name stays in the DOM as text (visually hidden: the
+ * Figma card shows no title, the page title is authored outside the block), the
+ * thumbnail an <img> with its alt, and the <audio> keeps a real link to the
+ * file as fallback content (also shown in the error message). Share is a static
+ * icon: no behaviour until the design is defined (decorative, not a control).
  *
  * Runs once per element: a second call leaves the player unchanged.
  * TODO: localise the English labels when the site gets placeholders.
@@ -121,7 +124,6 @@ function skipButton(direction, seconds) {
   const number = el('span', 'audio-clip-skip-number', String(seconds));
   number.setAttribute('aria-hidden', 'true');
   button.append(number);
-  button.disabled = true;
   return button;
 }
 
@@ -180,8 +182,10 @@ function bindPlayer(block, {
     speed.textContent = `Speed ${speedLabel(audio.playbackRate)}`;
   });
 
+  // before the first Play the duration is unknown: the skip buttons still set
+  // the start position (the media element keeps it), the slider waits for it
   audio.addEventListener('loadedmetadata', () => {
-    [back, forward, seek.slider].forEach((control) => { control.disabled = false; });
+    seek.slider.disabled = false;
     render();
   });
   audio.addEventListener('timeupdate', render);
@@ -220,7 +224,8 @@ export default function decorate(block) {
     ? `${window.hlx.codeBasePath}/blocks/${getBlockPath('audio-clip')}/audio/${codeFile}`
     : authoredSrc;
 
-  block.classList.add(themeOf(block.classList));
+  // the Style class (Dark Mode when missing) and the light roles for the actions
+  block.classList.add(styleOf(block.classList), 'theme-light');
 
   if (!src) {
     block.replaceChildren();
@@ -234,18 +239,16 @@ export default function decorate(block) {
   const player = el('div', 'audio-clip-player');
   const label = name || 'Audio';
 
-  // the track: thumbnail and name (visible text)
-  const thumbnail = picture ? buildThumbnail(picture) : null;
-  if (thumbnail || name) {
-    const track = el('div', 'audio-clip-track');
-    if (thumbnail) track.append(thumbnail);
-    if (name) {
-      const title = el('p', 'audio-clip-name', name);
-      if (nameSource) moveInstrumentation(nameSource, title);
-      track.append(title);
-    }
-    player.append(track);
+  // the track name: text for screen readers and crawlers, not shown on the card
+  if (name) {
+    const title = el('p', 'audio-clip-name visually-hidden', name);
+    if (nameSource) moveInstrumentation(nameSource, title);
+    player.append(title);
   }
+
+  // the small thumbnail, above the Play button (not in Figma: shown only when authored)
+  const thumbnail = picture ? buildThumbnail(picture) : null;
+  if (thumbnail) player.append(thumbnail);
 
   // time, download and share
   const bar = el('div', 'audio-clip-bar-row');

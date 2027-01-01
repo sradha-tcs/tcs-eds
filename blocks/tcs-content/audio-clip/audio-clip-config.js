@@ -8,12 +8,12 @@
 export const SKIP_SECONDS = [10, 15, 20, 30];
 export const DEFAULT_SKIP_SECONDS = 20;
 
-/** Style: block class -> global theme class (styles/global.css). Dark is the default. */
-export const STYLE_THEMES = {
-  'audio-dark-mode': 'theme-dark',
-  'audio-light-mode': 'theme-light',
-};
-export const DEFAULT_THEME = 'theme-dark';
+/**
+ * Style: the block classes of the dialog. Dark Mode (the Figma design: black
+ * card, white text and icons, blue Play button) is the default.
+ */
+export const STYLES = ['audio-dark-mode', 'audio-light-mode'];
+export const DEFAULT_STYLE = 'audio-dark-mode';
 
 /**
  * Select Audio: block class -> audio file stored with the code in ./audio/.
@@ -40,13 +40,12 @@ export function skipSecondsOf(classes) {
 }
 
 /**
- * The theme class for the authored Style.
+ * The authored Style class.
  * @param {Iterable<string>} classes The block classes
- * @returns {string}
+ * @returns {string} audio-dark-mode (default) or audio-light-mode
  */
-export function themeOf(classes) {
-  const style = [...classes].find((name) => STYLE_THEMES[name]);
-  return style ? STYLE_THEMES[style] : DEFAULT_THEME;
+export function styleOf(classes) {
+  return [...classes].find((name) => STYLES.includes(name)) || DEFAULT_STYLE;
 }
 
 /**

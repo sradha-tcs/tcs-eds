@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Audio Clip styles matched to Figma (verified on branch `feature/naveen` from `tcs-eds` `70f93a3` + uncommitted changes)
+
+- **Dark Mode is the Figma card:** `--color-black` card, `--color-text-on-media` text and
+  icons, Action/Primary Play button (the block gets `theme-light`, so the action roles keep
+  the Figma values in any section; it no longer uses `theme-dark`, whose blue-950 card and
+  blue-400 button didn't match). Light Mode: `--color-surface-canvas`, text primary.
+- **Speed:** dashed 1px border in the text colour, no fill, square corners, 14px mobile /
+  22px desktop (sum of tokens: global Body 1 is 18px). **Waveform:** 62 white 1px lines at
+  every width. **Sizes:** Play 48 / 88px, waveform 52 / 108px, mobile icons 16px (Figma),
+  desktop icons 32px; the 88/108/52/22 values are sums of tokens.
+- **Track name** is visually hidden (the Figma card has no title; the page title is
+  authored outside). **Rewind/Forward** are no longer disabled before the first Play.
+
 ## 2026-12-31: Audio Clip block, phase 2 (verified on branch `feature/naveen` from `tcs-eds` `106a26b` + uncommitted changes)
 
 - **`audio-clip` (TCS Content):** the player card from Figma (Audio Clip 8842:10397) on a native

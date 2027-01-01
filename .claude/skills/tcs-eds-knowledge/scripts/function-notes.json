@@ -983,11 +983,6 @@
       "sideEffects": "none (pure)",
       "returns": "number (10, 15, 20 or 30; 20 when missing)"
     },
-    "blocks/tcs-content/audio-clip/audio-clip-config.js#themeOf": {
-      "stage": "Audio Clip `decorate()`",
-      "sideEffects": "none (pure)",
-      "returns": "string (`theme-dark` default, `theme-light`)"
-    },
     "blocks/tcs-content/audio-clip/audio-clip-config.js#codeAudioFileOf": {
       "stage": "Audio Clip `decorate()`",
       "sideEffects": "none (pure)",
@@ -1040,13 +1035,18 @@
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#bindPlayer": {
       "stage": "Audio Clip `decorate()`; then user events and `<audio>` events",
-      "sideEffects": "controls the audio; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link)"
+      "sideEffects": "controls the audio; Rewind/Forward before the first Play set the start position; pauses the other Audio Clips on play; fills the live region and disables the controls on error (focus moves to the download link)"
     },
     "blocks/tcs-content/audio-clip/audio-clip.js#decorate": {
       "stage": "lazy (eager in the first section): `loadBlock()` → `decorate()`",
-      "sideEffects": "adds `theme-dark`/`theme-light`; replaces the rows with `.audio-clip-player`; no audio: empties the block (editor hint in Universal Editor)",
+      "sideEffects": "adds the Style class (Dark Mode when missing) and `theme-light` (Figma action colours in any section); replaces the rows with `.audio-clip-player`; no audio: empties the block (editor hint in Universal Editor)",
       "limitations": "Second call is a no-op (guard on `.audio-clip-player`).",
       "exampleText": "loaded by loadBlock(); authors insert an Audio Clip and choose its audio"
+    },
+    "blocks/tcs-content/audio-clip/audio-clip-config.js#styleOf": {
+      "stage": "Audio Clip `decorate()`",
+      "sideEffects": "none (pure)",
+      "returns": "string (`audio-dark-mode` default, `audio-light-mode`)"
     }
   }
 }
