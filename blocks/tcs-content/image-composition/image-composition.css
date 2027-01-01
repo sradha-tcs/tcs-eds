@@ -7,7 +7,7 @@
  * centred 600-wide text column. The frame scales with the block and is never
  * narrower than --careers-collage-min-width (1024): below that it stays centred and
  * its sides are cropped, so the Figma slots need no breakpoint rules. Only Zig-zag
- * animation + parallax movement has its own photo positions, at every width (section 08).
+ * animation + parallax movement has its own photo positions, below 75rem (section 08).
  *
  * Photos never sit behind the text: slots above the text are pinned to the top of the
  * block, slots below it to the bottom, and the text column keeps clear of both. Longer
@@ -299,8 +299,8 @@
  * bottom (slots below it) in Figma px. Negative distances crop the photo at the edge.
  * Its motion (section 08), as the approved Image Collage: the depth (0 to 1), and the
  * zig-zag's duration and start in its cycle. Its Zig-zag animation + parallax movement
- * properties (section 08): position and size in % of the block below 37.5rem, then
- * from 37.5rem (tablet and desktop), and its layer.
+ * properties (section 08): its layer, and its position and size in % of the block
+ * below 37.5rem, then from 37.5rem (tablet; desktop keeps the Figma slot).
  *
  * The --image-composition-item-* overrides are unset except in Zig-zag animation +
  * parallax movement (section 08); otherwise the Figma slot values apply.
@@ -588,13 +588,15 @@
 }
 
 /*
- * Zig-zag animation + parallax movement: its image properties, as the approved Image
- * Collage, at every width (the Collage used them below 1024px only). The photos leave
- * the Figma slots for their own positions and sizes in % of the whole block (section
- * 06: phone values, then from 37.5rem the tablet and desktop values), with the frame
- * covering the block, and each one's depth sets its look: far photos smaller, fainter
- * and behind, near ones almost full size, clearer and in front. A look, not motion,
- * so also with reduced motion and in the editor.
+ * Zig-zag animation + parallax movement: the depth look, at every width. Each photo's
+ * depth (section 06) sets its layer, opacity (0.35 + 0.55 x depth) and scale
+ * (0.9 + 0.1 x depth): far photos smaller, fainter and behind, near ones almost full
+ * size, clearer and in front. The collage stays behind the content. A look, not
+ * motion, so also with reduced motion and in the editor.
+ *
+ * Below 75rem the photos also take the approved Image Collage's zig-zag positions and
+ * sizes, in % of the whole block (phone values, then from 37.5rem the tablet values),
+ * with the frame covering the block. From 75rem they keep the Figma slots (below).
  */
 .image-composition.images-zigzag-parallax {
   --image-composition-collage-start: 0;
@@ -679,13 +681,23 @@
 }
 
 /*
- * Desktop: photo 9's height in % of the block, like the other photos, so it keeps its
- * size relative to the block as the block grows; 282px of the 1024px-tall design
- * frame, so the same at 1440px.
+ * Desktop: the approved Figma composition. The photos go back to the Figma frame,
+ * slots and sizes (an unset override lets each rule fall back to its Figma value);
+ * only the depth look above (layer, opacity, scale) stays.
  */
 @media (width >= 75rem) {
-  .image-composition .image-composition-item[data-slot='9'] {
-    --image-composition-zigzag-height: 27.54%;
+  .image-composition.images-zigzag-parallax {
+    --image-composition-collage-start: initial;
+    --image-composition-collage-size: initial;
+    --image-composition-collage-shift: initial;
+  }
+
+  .image-composition.images-zigzag-parallax .image-composition-item[data-slot] {
+    --image-composition-item-left: initial;
+    --image-composition-item-top: initial;
+    --image-composition-item-end: initial;
+    --image-composition-item-width: initial;
+    --image-composition-item-height: initial;
   }
 }
 
@@ -724,11 +736,11 @@
 
 /* ============================================================ 09 tablet */
 
-/* Zig-zag animation + parallax movement: tablet and desktop photo positions from 37.5rem (section 08). */
+/* Zig-zag animation + parallax movement: tablet photo positions from 37.5rem (section 08). */
 
 /* =========================================================== 10 desktop */
 
-/* Zig-zag animation + parallax movement: photo 9's height in % of the block from 75rem (section 08). */
+/* Zig-zag animation + parallax movement: back to the Figma slots from 75rem (section 08). */
 
 /* ==================================================== 11 reduced motion */
 
