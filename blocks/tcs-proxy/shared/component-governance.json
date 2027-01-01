@@ -44,7 +44,6 @@
       "components": [
         "proxy-text",
         "proxy-image",
-        "proxy-button",
         "proxy-title",
         "fragment",
         "embed",
@@ -52,6 +51,11 @@
         "separator",
         "header",
         "footer",
+        "video",
+        "history-timeline",
+        "proxy-button",
+        "quote",
+        "panel-block",
         "conversation-canvas"
       ]
     },
@@ -63,13 +67,17 @@
         "proxy-text",
         "proxy-title",
         "proxy-image",
-        "proxy-button",
         "fragment",
         "embed",
         "modal",
         "separator",
         "header",
         "footer",
+        "video",
+        "history-timeline",
+        "proxy-button",
+        "quote",
+        "panel-block",
         "conversation-canvas"
       ]
     },
@@ -86,6 +94,25 @@
       "components": [
         "footer-link",
         "footer-social-media"
+      ]
+    },
+    "proxy-text": {
+      "description": "Proxy Text block: no children; its filter only sets the rich-text toolbar (rte). Filter defined in proxy-text.model.json.",
+      "definition": "proxy-text",
+      "components": []
+    },
+    "history-timeline": {
+      "description": "History Timeline milestones.",
+      "definition": "history-timeline",
+      "components": [
+        "history-timeline-item"
+      ]
+    },
+    "panel-block": {
+      "description": "Panel Block (blocks/tcs-content/panel-block): tabs or accordion; its only children are Panel Items. Filter defined in _panel-block.json.",
+      "definition": "panel-block",
+      "components": [
+        "panel-item"
       ]
     }
   },

@@ -119,7 +119,7 @@ Adobe's `decorateSections` (`scripts/aem.js`) works like this:
 - it marks the section `data-section-status="initialized"` and hides it until it loads.
 
 Then `decorateProxySections` maps the TCS data attributes to classes (`fixed-width`,
-`theme-dark`, `bg-*`, `rounded-edge`, `has-background-image`) and sets up the background
+`bg-grey theme-light light`, `bg-dark dark`, `rounded-edge`, `has-background-image`) and sets up the background
 image layer and the anchor id. Details: `section-development.md`.
 
 ### Universal Editor live updates

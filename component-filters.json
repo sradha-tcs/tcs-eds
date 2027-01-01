@@ -11,7 +11,6 @@
     "components": [
       "proxy-text",
       "proxy-image",
-      "proxy-button",
       "proxy-title",
       "fragment",
       "embed",
@@ -19,8 +18,69 @@
       "separator",
       "header",
       "footer",
+      "video",
+      "history-timeline",
+      "proxy-button",
+      "quote",
+      "panel-block",
       "conversation-canvas"
     ]
+  },
+  {
+    "id": "proxy-text",
+    "components": [],
+    "rte": {
+      "toolbar": {
+        "format": [
+          "bold",
+          "italic",
+          "underline",
+          "strike",
+          "code_inline"
+        ],
+        "blocks": [
+          "paragraph",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "list": [
+          "bullet_list",
+          "ordered_list"
+        ],
+        "indentation": [
+          "indent",
+          "outdent"
+        ],
+        "insert": [
+          "link",
+          "unlink",
+          "image",
+          "special_characters"
+        ],
+        "sr_script": [
+          "superscript",
+          "subscript"
+        ],
+        "editor": [
+          "removeformat",
+          "clean_unsupported_tags",
+          "paste_text"
+        ],
+        "sections": [
+          "format",
+          "blocks",
+          "list",
+          "indentation",
+          "insert",
+          "sr_script",
+          "editor"
+        ]
+      }
+    }
   },
   {
     "id": "columns-container",
@@ -29,13 +89,17 @@
       "proxy-text",
       "proxy-title",
       "proxy-image",
-      "proxy-button",
       "fragment",
       "embed",
       "modal",
       "separator",
       "header",
       "footer",
+      "video",
+      "history-timeline",
+      "proxy-button",
+      "quote",
+      "panel-block",
       "conversation-canvas"
     ]
   },
@@ -43,6 +107,18 @@
     "id": "conversation-canvas",
     "components": [
       "conversation-canvas-button"
+    ]
+  },
+  {
+    "id": "history-timeline",
+    "components": [
+      "history-timeline-item"
+    ]
+  },
+  {
+    "id": "panel-block",
+    "components": [
+      "panel-item"
     ]
   },
   {

@@ -1,0 +1,350 @@
+/*
+ * Quote: Figma "Text & Image Overlap" (TCS Design System V2, node 7813:14136).
+ * The values come from its "Breakpoints/Text-Image-Overlap" variables (named in
+ * the comments) in the modes Mobile (below 37.5rem), Tablet (37.5rem) and
+ * Desktop (75rem).
+ *
+ * Frame: as in Figma, BG Color fills the whole block, edge to edge across the
+ * section, with the component's outer padding (top, bottom, lr = the gutter)
+ * around the image and card; the content keeps the section's 1440px cap.
+ *
+ * Mobile and tablet: the image is full width at a fixed height (imageHeight) and
+ * the quote card overlaps its bottom (overlap), inset by quoteLeft/quoteInset.
+ * Image Position (Mobile) Bottom: the card first, slightly overlapping the
+ * image's top (24). quote.js puts the DOM in that order, so it is the reading
+ * order.
+ * Desktop: the image (702 of 1280) and the card (782 of 1280) overlap by 204;
+ * the card sits cardBottomClearance above the image bottom.
+ *
+ * BG Color (.quote.bg-*, with the global theme class that sets the colour
+ * roles and text colours) colours the block; the card has the same colour, so
+ * it blends in while it still covers the image it overlaps.
+ */
+.quote {
+  --quote-bg: var(--color-surface-panel); /* BG Color White; Dark: Blue 950 */
+  --quote-frame-top: 0rem; /* top 0 */
+  --quote-frame-bottom: var(--space-300); /* bottom 12 */
+  --quote-frame-x: var(--padding-lr); /* without an image: the gutter */
+  --quote-image-height: 24.375rem; /* imageHeight 390 */
+  --quote-overlap: 12.75rem; /* overlap 204 */
+  --quote-card-inset: var(--space-300); /* quoteLeft / quoteInset 12 */
+  --quote-card-x: var(--space-400); /* cardX 16 */
+  --quote-card-y: var(--space-400); /* cardY 16 */
+  --quote-leading: 1.5625rem; /* leading 25: opening mark column */
+  --quote-trailing: 1.5625rem; /* trailing 25: closing mark column */
+  --quote-attribution-clearance: 5.625rem; /* attributionClearance 90 */
+  --quote-attribution-size: 1.375rem; /* Heading 4, Mobile 22 (not on the type scale) */
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip; /* no sideways scrolling, also while items slide in */
+  padding:
+    var(--quote-frame-top)
+    max(var(--quote-frame-x), calc(var(--quote-frame-center, 0rem) + var(--quote-frame-x)))
+    var(--quote-frame-bottom);
+  background-color: var(--quote-bg);
+  color: var(--color-text-primary);
+}
+
+.quote.bg-grey {
+  --quote-bg: var(--color-surface-canvas);
+}
+
+/*
+ * A Quote directly in a section: the colour spans the section, so the
+ * wrapper's LR Padding and 1440px cap (global.css) move into the frame. In a
+ * Fixed Width section --quote-frame-center keeps the content within the cap.
+ */
+main > .section > .quote-wrapper {
+  max-width: none;
+  padding-inline: 0;
+}
+
+main > .section:not(.full-width) > .quote-wrapper {
+  --quote-frame-center: calc((100% - var(--layout-fixed-max-width)) / 2);
+}
+
+/* Image */
+.quote .quote-media {
+  min-width: 0;
+}
+
+.quote .quote-media picture,
+.quote .quote-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.quote .quote-media img {
+  object-fit: cover; /* Figma: image fill (crop, never distorted) */
+}
+
+/* Card: the block's BG Color, padding cardY / cardX, quotation mark columns */
+.quote .quote-card {
+  position: relative;
+  z-index: var(--z-index-raised); /* above the image */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-300); /* Figma: Space/300 */
+  min-width: 0;
+  padding: var(--quote-card-y) var(--quote-card-x);
+  background-color: var(--quote-bg);
+
+  /*
+   * 1px of the card's own colour around it: where the card's edge lines up
+   * with the image's (tablet) and falls between device pixels (e.g. 125%
+   * display scaling), the image's edge would otherwise show as a thin line
+   */
+  box-shadow: 0 0 0 1px var(--quote-bg);
+  color: var(--color-text-primary);
+}
+
+.quote .quote-card.quote-has-marks {
+  grid-template-columns: var(--quote-leading) minmax(0, 1fr) var(--quote-trailing);
+}
+
+/*
+ * Quotation marks: the SVG icons icons/quote-open.svg and icons/quote-close.svg
+ * (the closing one is already turned), drawn as a mask in Text/Testimonial quote
+ * so they follow the card theme. Each box is a Figma Display 1 text box (1.2em
+ * of the Display 1 size: 96 / 64 / 44px); the glyph is 31.125 of 96 wide and sits
+ * 21.2 of 96 inside the box, at the top (opening) or bottom (closing), as in
+ * Figma. Empty content: decorative, not read aloud.
+ *
+ * The opening mark is the card's first grid column, level with the quote's
+ * first line. The closing mark belongs to the quote text (.quote-text::after),
+ * in the trailing column level with its last line, whatever the attribution
+ * below: Figma places its box attributionClearance above the card content with
+ * a two-line attribution (Heading 4) 40 under the quote, so measured from the
+ * quote's bottom it ends clearance - 40 - 2 lines (mobile 2.8, tablet 17.6,
+ * desktop 17.2 below it).
+ */
+.quote .quote-card.quote-has-marks::before,
+.quote .quote-card.quote-has-marks .quote-text::after {
+  --quote-mark-inset: 0.2208em; /* 21.2 / 96 */
+
+  content: '';
+  display: block;
+  block-size: calc(var(--line-height-display-1) * 1em);
+  background-color: var(--color-text-testimonial-quote);
+  font-size: var(--font-size-display-1);
+  mask-repeat: no-repeat;
+  mask-size: 0.3242em auto; /* 31.125 / 96 */
+}
+
+.quote .quote-card.quote-has-marks::before {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  mask-image: url('../../../icons/quote-open.svg');
+  mask-position: 50% var(--quote-mark-inset);
+}
+
+.quote .quote-card.quote-has-marks .quote-text::after {
+  position: absolute;
+  inset-block-end: calc(
+    var(--quote-attribution-clearance) - var(--space-1000)
+    - 2 * var(--line-height-heading-4) * var(--quote-attribution-size)
+  );
+  inset-inline-start: calc(100% + var(--space-300)); /* the card's column gap */
+  inline-size: var(--quote-trailing);
+  mask-image: url('../../../icons/quote-close.svg');
+  mask-position: 50% calc(100% - var(--quote-mark-inset));
+}
+
+/* Quote and attribution: Heading 3 and Heading 4, Text/Primary, 40 apart */
+.quote .quote-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000); /* Figma: Space/1000 */
+  min-width: 0;
+  margin: 0;
+}
+
+.quote .quote-card.quote-has-marks > .quote-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.quote .quote-text {
+  position: relative; /* holds the closing quotation mark */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-3);
+  font-weight: var(--font-weight-medium); /* Figma Heading 3: 500 */
+  line-height: var(--line-height-heading-3);
+  letter-spacing: var(--letter-spacing-heading-3);
+  overflow-wrap: break-word;
+}
+
+.quote .quote-text > * {
+  margin-block: 0;
+}
+
+.quote .quote-text > * + * {
+  margin-block-start: var(--space-400);
+}
+
+.quote .quote-attribution {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--quote-attribution-size);
+  font-weight: var(--font-weight-medium); /* Figma Heading 4: 500 */
+  line-height: var(--line-height-heading-4);
+  letter-spacing: var(--letter-spacing-heading-4);
+  overflow-wrap: break-word;
+}
+
+.quote .quote-author-name,
+.quote .quote-author-designation {
+  display: block;
+}
+
+/*
+ * Overlap, mobile and tablet: image rows, then the card over the image's
+ * bottom. Mobile frame lr 0: the image spans the screen (402 at 402).
+ */
+.quote.quote-has-image {
+  --quote-frame-x: 0rem;
+
+  grid-template-columns: var(--quote-card-inset) minmax(0, 1fr) var(--quote-card-inset);
+  grid-template-rows:
+    calc(var(--quote-image-height) - var(--quote-overlap))
+    var(--quote-overlap)
+    auto;
+}
+
+.quote.quote-has-image > .quote-media {
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+}
+
+.quote.quote-has-image > .quote-card {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+
+/*
+ * Image Position (Mobile) Bottom: the card, then the image under it. Figma has
+ * no Image-Bottom specimen; the card's bottom edge only slightly overlaps the
+ * image's top (Space/600, 24px, mobile and tablet) instead of the full overlap.
+ */
+.quote.quote-has-image.quote-image-mobile-bottom {
+  --quote-overlap: var(--space-600); /* slight overlap 24 */
+
+  grid-template-rows:
+    auto
+    var(--quote-overlap)
+    calc(var(--quote-image-height) - var(--quote-overlap));
+}
+
+.quote.quote-has-image.quote-image-mobile-bottom > .quote-media {
+  grid-row: 2 / 4;
+}
+
+.quote.quote-has-image.quote-image-mobile-bottom > .quote-card {
+  grid-row: 1 / 3;
+}
+
+/* Motion Speed (Quote only): Medium is the global 600ms (block-options.css) */
+.quote.motion-fast.animate-ready {
+  --animation-duration: 300ms;
+}
+
+.quote.motion-slow.animate-ready {
+  --animation-duration: 900ms;
+}
+
+@media (width >= 37.5rem) {
+  .quote {
+    --quote-image-height: 27.5rem; /* imageHeight 440 */
+    --quote-overlap: 11.25rem; /* overlap 180 */
+    --quote-card-inset: 0; /* quoteLeft / quoteInset 0 */
+    --quote-card-x: var(--space-600); /* cardX 24 */
+    --quote-card-y: var(--space-600); /* cardY 24 */
+    --quote-leading: 1.75rem; /* leading 28 */
+    --quote-trailing: 1.75rem; /* trailing 28 */
+    --quote-attribution-clearance: var(--space-2000); /* attributionClearance 80 */
+    --quote-attribution-size: var(--font-size-heading-4); /* 24 */
+    --quote-frame-top: var(--space-1000); /* top 40 */
+    --quote-frame-bottom: var(--space-600); /* bottom 24 */
+  }
+
+  /* lr 24 (tablet) / 80 (desktop): the gutter, also with an image */
+  .quote.quote-has-image {
+    --quote-frame-x: var(--padding-lr);
+  }
+}
+
+@media (width >= 75rem) {
+  .quote {
+    --quote-card-x: var(--space-1000); /* cardX 40 */
+    --quote-card-y: var(--space-600); /* cardY 24 */
+    --quote-leading: 4.125rem; /* leading 66 */
+    --quote-trailing: 2.875rem; /* trailing 46 */
+    --quote-attribution-clearance: 5.625rem; /* attributionClearance 90 */
+    --quote-card-bottom-clearance: 11.4375rem; /* cardBottomClearance 183 */
+    --quote-attribution-size: var(--font-size-heading-4); /* 28 */
+    --quote-frame-top: var(--space-3000); /* top 120 */
+    --quote-frame-bottom: var(--space-3000); /* bottom 120 */
+  }
+
+  /* imageInset 578, overlap 204, quoteInset 498 (of 1280) */
+  .quote.quote-has-image,
+  .quote.quote-has-image.quote-image-mobile-bottom {
+    grid-template-columns: minmax(0, 578fr) minmax(0, 204fr) minmax(0, 498fr);
+    grid-template-rows: auto;
+  }
+
+  .quote.quote-has-image.quote-image-left,
+  .quote.quote-has-image.quote-image-left.quote-image-mobile-bottom {
+    grid-template-columns: minmax(0, 498fr) minmax(0, 204fr) minmax(0, 578fr);
+  }
+
+  /* imageHeight 869 at 702 wide: kept as a ratio so it scales below 1440 */
+  .quote.quote-has-image > .quote-media {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    align-self: start;
+    aspect-ratio: 702 / 869;
+  }
+
+  .quote.quote-has-image > .quote-card {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    align-self: end;
+    margin-block-end: var(--quote-card-bottom-clearance);
+  }
+
+  .quote.quote-has-image.quote-image-mobile-bottom > .quote-media,
+  .quote.quote-has-image.quote-image-mobile-bottom > .quote-card {
+    grid-row: 1;
+  }
+
+  .quote.quote-has-image.quote-image-left > .quote-media {
+    grid-column: 1 / 3;
+  }
+
+  .quote.quote-has-image.quote-image-left > .quote-card {
+    grid-column: 2 / 4;
+  }
+}
+
+/* In a column: the column sets the width, so the frame adds no side padding */
+.columns-container .quote,
+.columns-container .quote.quote-has-image {
+  --quote-frame-x: 0rem;
+}
+
+/* Windows high contrast: the quotation marks in the system text colour */
+@media (forced-colors: active) {
+  .quote .quote-card.quote-has-marks::before,
+  .quote .quote-card.quote-has-marks .quote-text::after {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "definitions": [
+    {
+      "title": "Quote",
+      "id": "quote",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Quote",
+              "model": "quote",
+              "key-value": true,
+              "displayQuotes": true,
+              "imagePosition": "right",
+              "imagePositionMobile": "top",
+              "bgColor": "bg-white"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "quote",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Content",
+          "name": "content"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "quote",
+          "label": "Quote",
+          "description": "Enter the quote text to display in the quote card."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "displayQuotes",
+          "label": "Display Quotes",
+          "value": true,
+          "description": "Show or hide quotation marks around the quote text."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "authorName",
+          "label": "Quote Author Name",
+          "description": "Enter the name of the person who said the quote."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "authorDesignation",
+          "label": "Quote Author Designation",
+          "description": "Enter the author's designation or job title."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "description": "Select an image to display alongside the quote.",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "description": "Describe the image for accessibility. Leave empty if the image is decorative."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "imagePosition",
+          "label": "Image Position (Desktop)",
+          "description": "Choose whether the image appears on the left or right of the quote on desktop.",
+          "value": "right",
+          "options": [
+            {
+              "name": "Right",
+              "value": "right"
+            },
+            {
+              "name": "Left",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "imagePositionMobile",
+          "label": "Image Position (Mobile)",
+          "description": "Choose whether the image appears above or below the quote on mobile and tablet.",
+          "value": "top",
+          "options": [
+            {
+              "name": "Top",
+              "value": "top"
+            },
+            {
+              "name": "Bottom",
+              "value": "bottom"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "bgColor",
+          "label": "BG Color",
+          "description": "Choose the background color of the quote card.",
+          "value": "bg-white",
+          "options": [
+            {
+              "name": "White (Default)",
+              "value": "bg-white"
+            },
+            {
+              "name": "Grey",
+              "value": "bg-grey"
+            },
+            {
+              "name": "Dark",
+              "value": "bg-dark"
+            }
+          ]
+        },
+        {
+          "...": "../../../models/_additional-properties.json#/fields"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "motionSpeed",
+          "label": "Motion Speed",
+          "description": "How fast the animation plays: Fast 0.3 s, Medium 0.6 s, Slow 0.9 s.",
+          "value": "",
+          "options": [
+            {
+              "name": "Medium",
+              "value": ""
+            },
+            {
+              "name": "Fast",
+              "value": "motion-fast"
+            },
+            {
+              "name": "Slow",
+              "value": "motion-slow"
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "!!": {
+                  "var": "classes_animation"
+                }
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  "animate-none"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "animationTrigger",
+          "label": "Animation Trigger",
+          "description": "When the animation plays: when the quote scrolls into view, or as soon as the page shows it.",
+          "value": "",
+          "options": [
+            {
+              "name": "On Scroll / Viewport Entry",
+              "value": ""
+            },
+            {
+              "name": "On Page Load",
+              "value": "motion-on-load"
+            }
+          ],
+          "condition": {
+            "and": [
+              {
+                "!!": {
+                  "var": "classes_animation"
+                }
+              },
+              {
+                "!==": [
+                  {
+                    "var": "classes_animation"
+                  },
+                  "animate-none"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
