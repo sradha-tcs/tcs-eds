@@ -2,14 +2,11 @@
 
 import { getId } from './util.js';
 
-function handleCheckboxAndRadio(field) {
+// site change: radio buttons are not used by the site (removed)
+function handleCheckbox(field) {
   // if fieldType is checkbox and value is not empty then convert it to enum.
-  if (field?.fieldType === 'checkbox' || field?.fieldType === 'radio') {
-    if (field.value) {
-      field.enum = [field.value];
-    } else if (field?.fieldType === 'checkbox') {
-      field.enum = ['on']; // default html value
-    }
+  if (field?.fieldType === 'checkbox') {
+    field.enum = field.value ? [field.value] : ['on']; // default html value
     if (field.checked?.toLowerCase() !== 'true') {
       delete field.value;
     }
@@ -102,7 +99,7 @@ function handleFranklinSpecialCases(item) {
   item.required = (item.required === 'x' || item.required === true);
 
   if (item.Max || item.Min || item?.constraintMessages?.max || item?.constraintMessages?.min) {
-    if (item.fieldType === 'number-input' || item.fieldType === 'date' || item.fieldType === 'range') {
+    if (item.fieldType === 'number-input' || item.fieldType === 'date') {
       item.maximum = item.Max;
       item.minimum = item.Min;
       setProperty(item.constraintMessages, 'maximum', item?.constraintMessages?.max);
@@ -193,14 +190,12 @@ export default class DocBasedFormToAF {
     return style;
   }
 
+  // site change: file, radio-group, checkbox-group and rating are not used by the site (removed)
   fieldMapping = new Map([
     ['text', 'text-input'],
     ['number', 'number-input'],
     ['datetime-local', 'date-input'],
-    ['file', 'file-input'],
     ['select', 'drop-down'],
-    ['radio-group', 'radio-group'],
-    ['checkbox-group', 'checkbox-group'],
     ['plain-text', 'plain-text'],
     ['plaintext', 'plain-text'],
     ['checkbox', 'checkbox'],
@@ -208,7 +203,6 @@ export default class DocBasedFormToAF {
     ['text-area', 'multiline-input'],
     ['fieldset', 'panel'],
     ['button', 'button'],
-    ['rating', 'number-input'],
   ]);
 
   /**
@@ -288,7 +282,7 @@ export default class DocBasedFormToAF {
   #handleField(field) {
     this.#transformFieldType(field);
     transformFlatToHierarchy(field);
-    handleCheckboxAndRadio(field);
+    handleCheckbox(field);
     handleMultiValues(field, 'enum');
     handleMultiValues(field, 'enumNames');
     handleFranklinSpecialCases(field);

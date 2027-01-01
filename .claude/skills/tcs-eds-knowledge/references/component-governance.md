@@ -13,7 +13,7 @@ the form rows re-checked 2026-12-31 on branch `feature/forms` (uncommitted, from
 | TCS Containers | `blocks/tcs-containers` | fragment | glob `../blocks/tcs-containers/**/_*.json#/definitions` |
 | TCS Content | `blocks/tcs-content` | form (Adaptive Form) | glob `../blocks/tcs-content/*/_*.json#/definitions` (one level: the form's field components under `form/components` must not land in this group) |
 | TCS Structure | `blocks/tcs-structure` | header, footer (no definitions: loaded by `loadHeader`/`loadFooter`, never insertable) | glob `../blocks/tcs-structure/**/_*.json#/definitions` |
-| Custom Form Components | `blocks/tcs-content/form/components` | range (Adobe's) and the site's date-range, score, saved-entries, contact-card; insertable only inside a form | one explicit reference per component `_<name>.json#/definitions` |
+| Custom Form Components | `blocks/tcs-content/form/components` | the site's date-range, score, saved-entries, contact-card; insertable only inside a form | one explicit reference per component `_<name>.json#/definitions` |
 
 The AEM Forms field components themselves (Text Input, Email, Panel, …) are registered by the
 form's `_form.json` and are insertable only inside a form (filter `form`). Models and filters
@@ -31,7 +31,7 @@ invisible, unloaded or not insertable.
 | `main` (page root, `data-aue-filter="main"`) | `proxy-section` | `models/_component-filters.json` |
 | `section` (every section, `data-aue-filter="section"`) | `proxy-text`, `proxy-image`, `proxy-button`, `proxy-title`, `fragment`, `embed`, `modal`, `separator`, `header`, `footer`, `form` | `filters` in `blocks/tcs-proxy/proxy-section/proxy-section.model.json` |
 | `columns-container` | as listed in the component catalog, `form` appended last | `filters` in `blocks/tcs-containers/columns-container/_columns-container.json` |
-| `form` (an Adaptive Form) | the 29 form components (Adobe's 25 + date-range, score, saved-entries, contact-card) | `filters` in `blocks/tcs-content/form/_form.json` |
+| `form` (an Adaptive Form) | the 15 form components (Adobe's checkbox, date-input, drop-down, email, form-button, form-reset-button, form-submit-button, number-input, plain-text, telephone-input, text-input + date-range, score, saved-entries, contact-card) | `filters` in `blocks/tcs-content/form/_form.json` |
 
 `sectionContainers: ["main"]` means sections can be added only to `main`.
 `pageLevelModels: ["page-metadata"]` means the page model is never an insertable component.

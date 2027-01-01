@@ -2,6 +2,19 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: 14 forms components removed (verified on branch `feature/forms` at `76243a0`, uncommitted)
+
+- **`form`:** Checkbox Group, File Attachment, Form Fragment, Form Image, Panel, Radio Group,
+  CAPTCHA, Accordion, Modal, Password, Rating, Terms and Conditions, Wizard and Range
+  removed (user request): their models, decorators, `integrations/recaptcha.js`, styles,
+  runtime code and editor support. Filter `form` and container `form` in
+  `component-governance.json`: 15 components. Range left the Custom Form Components group.
+  Panels still render (Saved Entries is one).
+- **Universal Editor (`universal-editor.md`):** the orphan-rule note re-counted (11 hits,
+  all `hideTitle` in forms models); the rule stays off.
+- Catalog note, `component-governance.md` and the block README updated; Lighthouse and the
+  file count recorded.
+
 ## 2027-01-01: forms accessibility review (verified on branch `feature/forms` at `ef5a0fd`, uncommitted)
 
 - **`form`:** errors linked to their fields with `aria-invalid` (site change in the vendored

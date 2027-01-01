@@ -36,7 +36,7 @@
           "name": "showWhen",
           "label": "Show when dropdown value equals",
           "valueType": "string",
-          "description": "Shown only while a dropdown or radio group of the form has this value (option text or value, upper / lower case ignored). Empty: always shown."
+          "description": "Shown only while a dropdown of the form has this value (option text or value, upper / lower case ignored). Empty: always shown."
         },
         {
           "component": "text",

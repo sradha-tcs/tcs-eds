@@ -40,10 +40,9 @@ function generateUnique() {
   return new Date().valueOf() + Math.random();
 }
 
+// site change: radio, file and repeatable fields are not used by the site (removed)
 function getFieldValue(fe, payload) {
-  if (fe.type === 'radio') {
-    return fe.form.elements[fe.name].value;
-  } if (fe.type === 'checkbox') {
+  if (fe.type === 'checkbox') {
     if (payload[fe.name]) {
       if (fe.checked) {
         return `${payload[fe.name]},${fe.value}`;
@@ -52,22 +51,16 @@ function getFieldValue(fe, payload) {
     } if (fe.checked) {
       return fe.value;
     }
-  } else if (fe.type !== 'file') {
-    return fe.value;
+    return null;
   }
-  return null;
+  return fe.value;
 }
 
 function constructPayload(form) {
   const payload = { __id__: generateUnique() };
   [...form.elements].forEach((fe) => {
     if (fe.name && !fe.matches('button') && !fe.disabled && fe.tagName !== 'FIELDSET') {
-      const value = getFieldValue(fe, payload);
-      if (fe.closest('.repeat-wrapper')) {
-        payload[fe.name] = payload[fe.name] ? `${payload[fe.name]},${fe.value}` : value;
-      } else {
-        payload[fe.name] = value;
-      }
+      payload[fe.name] = getFieldValue(fe, payload);
     }
   });
   return { payload };
@@ -93,14 +86,10 @@ async function prepareRequest(form) {
   return { headers, body, url };
 }
 
-async function submitDocBasedForm(form, captcha) {
+// site change: no CAPTCHA (removed)
+async function submitDocBasedForm(form) {
   try {
-    const { headers, body, url } = await prepareRequest(form, captcha);
-    let token = null;
-    if (captcha) {
-      token = await captcha.getToken();
-      body.data['g-recaptcha-response'] = token;
-    }
+    const { headers, body, url } = await prepareRequest(form);
     const response = await fetch(url, {
       method: 'POST',
       headers,
@@ -117,7 +106,7 @@ async function submitDocBasedForm(form, captcha) {
   }
 }
 
-export async function handleSubmit(e, form, captcha) {
+export async function handleSubmit(e, form) {
   e.preventDefault();
 
   const valid = form.checkValidity();
@@ -130,7 +119,7 @@ export async function handleSubmit(e, form, captcha) {
       form.querySelectorAll('.form-message.show').forEach((el) => el.classList.remove('show'));
 
       if (form.dataset.source === 'sheet') {
-        await submitDocBasedForm(form, captcha);
+        await submitDocBasedForm(form);
       }
     }
   } else {

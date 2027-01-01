@@ -2,15 +2,13 @@
 import { loadCSS } from '../../../scripts/aem.js';
 
 // site change: the site's Custom Form Components
-let customComponents = ['range', 'date-range', 'score', 'saved-entries', 'contact-card'];
-const OOTBComponentDecorators = ['accordion', 'file', 'modal', 'password', 'rating', 'repeat', 'tnc', 'toggleable-link', 'wizard'];
+let customComponents = ['date-range', 'score', 'saved-entries', 'contact-card'];
+// site change: Adobe's OOTB component decorators (accordion, file, modal, password,
+// rating, repeat, tnc, toggleable-link, wizard) and range are not used by the site
+// and were removed.
 
 export function setCustomComponents(components) {
   customComponents = components;
-}
-
-export function getOOTBComponents() {
-  return OOTBComponentDecorators;
 }
 
 export function getCustomComponents() {
@@ -64,20 +62,10 @@ async function loadComponent(componentName, element, fd, container, formId) {
  *
  * */
 export default async function componentDecorator(element, fd, container, formId) {
-  // Default mappings (e.g., file-input) should always run AFTER custom/OOTB component
-  // decorators to ensure custom component logic executes first.
-  const { ':type': type = '', fieldType } = fd;
+  const { ':type': type = '' } = fd;
 
-  if (type.endsWith('wizard')) {
-    await loadComponent('wizard', element, fd, container, formId);
-  }
-
-  if (getCustomComponents().includes(type) || getOOTBComponents().includes(type)) {
+  if (getCustomComponents().includes(type)) {
     await loadComponent(type, element, fd, container, formId);
-  }
-
-  if (fieldType === 'file-input') {
-    await loadComponent('file', element, fd, container, formId);
   }
 
   return null;

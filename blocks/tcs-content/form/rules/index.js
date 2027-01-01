@@ -23,19 +23,17 @@ import {
   createHelpText,
   createLabel,
   updateOrCreateInvalidMsg,
-  getCheckboxGroupValue,
   createDropdownUsingEnum,
-  createRadioOrCheckboxUsingEnum,
   fetchData,
 } from '../util.js';
 import registerCustomFunctions, { preloadFunctionScripts } from './functionRegistration.js';
 import { LOG_LEVEL } from '../constant.js';
-// site change: the block lives in blocks/tcs-content/form (TCS group folder)
-import { createOptimizedPicture } from '../../../../scripts/aem.js';
+
+// site change: the site does not use Adobe's File Attachment, Form Image, Radio Group, Checkbox
+// Group, Rating, Modal, CAPTCHA or repeatable panels; their view updates were removed
 
 const formSubscriptions = {};
 const formModels = {};
-const renderPromises = {};
 
 function disableElement(el, value) {
   el.toggleAttribute('disabled', value === true);
@@ -65,30 +63,18 @@ function handleActiveChild(id, form) {
   }
 }
 
-export async function fieldChanged(payload, form, generateFormRendition) {
+// site change: no repeatable panels, so no pending renditions to wait for
+export async function fieldChanged(payload, form) {
   const { changes, field: fieldModel } = payload;
   const {
-    id, name, fieldType, ':type': componentType, readOnly, type, displayValue, displayFormat, displayValueExpression,
-    activeChild, qualifiedName,
+    id, fieldType, readOnly, type, displayValue, displayFormat, displayValueExpression,
+    activeChild,
   } = fieldModel;
   const field = form.querySelector(`#${id}`);
-  if (!field) {
-    // Check if there's a pending render promise where qualifiedName is a substring
-    if (qualifiedName) {
-      const matchingKey = Object.keys(renderPromises).find((key) => qualifiedName.includes(key));
-      if (matchingKey) {
-        await renderPromises[matchingKey];
-        // Clear the promise after it's resolved
-        delete renderPromises[matchingKey];
-        // Retry field changed after the render is complete
-        await fieldChanged(payload, form, generateFormRendition);
-      }
-    }
-    return;
-  }
+  if (!field) return;
   const fieldWrapper = field?.closest('.field-wrapper');
   changes.forEach((change) => {
-    const { propertyName, currentValue, prevValue } = change;
+    const { propertyName, currentValue } = change;
     switch (propertyName) {
       case 'required':
         if (currentValue === true) {
@@ -100,33 +86,12 @@ export async function fieldChanged(payload, form, generateFormRendition) {
       case 'validationMessage':
         {
           const { validity } = payload.field;
-
-          // TODO: File inputs use DOM-based validation for file-specific constraints
-          // (accept, maxFileSize, minItems, maxItems) in file.js fileValidation().
-          // Worker still handles standard constraints like 'required' for file inputs.
-          // Skip worker validation ONLY if it's a file-specific validity state.
-          if (field.type === 'file' && validity && (
-            validity.acceptMismatch
-            || validity.fileSizeMismatch
-            || validity.minItemsMismatch
-            || validity.maxItemsMismatch
-          )) {
-            // File component handles file-specific validation, skip worker message
-            break;
-          }
-
           if (field.setCustomValidity) {
             if (currentValue && validity && validity.valid === false) {
               field.setCustomValidity(currentValue);
               updateOrCreateInvalidMsg(field, currentValue);
             } else if (!currentValue) {
               // Model says field is valid; clear DOM validation state
-              // For file inputs, only clear if there's no custom validity already set
-              // (file component may have set file-specific validation errors)
-              if (field.type === 'file' && field.validationMessage) {
-                // File component has validation error, don't override
-                break;
-              }
               field.setCustomValidity('');
               updateOrCreateInvalidMsg(field, '');
             }
@@ -150,62 +115,30 @@ export async function fieldChanged(payload, form, generateFormRendition) {
               field.value = valueToSet;
             }
           }
-        } else if (fieldType === 'radio-group' || fieldType === 'checkbox-group') {
-          field.querySelectorAll(`input[name=${id}_${name}]`).forEach((el) => {
-            const exists = (Array.isArray(valueToSet)
-              && valueToSet.some((x) => compare(x, el.value, type.replace('[]', ''))))
-              || compare(valueToSet, el.value, type);
-            el.checked = exists;
-          });
         } else if (fieldType === 'checkbox') {
           field.checked = compare(valueToSet, field.value, type);
         } else if (fieldType === 'plain-text') {
           field.innerHTML = valueToSet;
-        } else if (fieldType === 'image') {
-          const altText = field?.querySelector('img')?.alt || '';
-          field.querySelector('picture')?.replaceWith(createOptimizedPicture(valueToSet, altText));
-        } else if (field.type !== 'file') {
+        } else {
           field.value = valueToSet;
         }
         break;
       case 'visible':
         fieldWrapper.dataset.visible = currentValue;
-        if (fieldType === 'panel' && fieldWrapper.querySelector('dialog')) {
-          const dialog = fieldWrapper.querySelector('dialog');
-          if (currentValue === false && dialog.open) {
-            dialog.close(); // close triggers the event listener that removes the dialog overlay
-          }
-        }
         break;
       case 'enabled':
-        // If checkboxgroup/radiogroup/drop-down is readOnly then it should remain disabled.
-        if (fieldType === 'radio-group' || fieldType === 'checkbox-group') {
-          if (readOnly === false) {
-            field.querySelectorAll(`input[name=${id}_${name}]`).forEach((el) => {
-              disableElement(el, !currentValue);
-            });
-          }
-        } else if (fieldType === 'drop-down') {
+        // If a drop-down is readOnly then it should remain disabled.
+        if (fieldType === 'drop-down') {
           if (readOnly === false) {
             disableElement(field, !currentValue);
-          }
-        } else if (componentType === 'rating') {
-          if (readOnly === false) {
-            fieldWrapper.querySelector('.rating')?.classList.toggle('disabled', !currentValue);
           }
         } else {
           field.toggleAttribute('disabled', currentValue === false);
         }
         break;
       case 'readOnly':
-        if (fieldType === 'radio-group' || fieldType === 'checkbox-group') {
-          field.querySelectorAll(`input[name=${id}_${name}]`).forEach((el) => {
-            disableElement(el, currentValue);
-          });
-        } else if (fieldType === 'drop-down') {
+        if (fieldType === 'drop-down') {
           disableElement(field, currentValue);
-        } else if (componentType === 'rating') {
-          fieldWrapper.querySelector('.rating')?.classList.toggle('disabled', currentValue === true);
         } else {
           field.toggleAttribute('disabled', currentValue === true);
         }
@@ -241,15 +174,6 @@ export async function fieldChanged(payload, form, generateFormRendition) {
           }
         }
         break;
-      case 'items':
-        if (currentValue === null) {
-          const removeId = prevValue.id;
-          field?.querySelector(`#${removeId}`)?.remove();
-        } else {
-          const promise = generateFormRendition({ items: [currentValue] }, field?.querySelector('.repeat-wrapper'), form.dataset?.id);
-          renderPromises[currentValue?.qualifiedName] = promise;
-        }
-        break;
       case 'activeChild': handleActiveChild(activeChild, form);
         break;
       case 'valid':
@@ -269,9 +193,7 @@ export async function fieldChanged(payload, form, generateFormRendition) {
         break;
       case 'enum':
       case 'enumNames':
-        if (fieldType === 'radio-group' || fieldType === 'checkbox-group') {
-          createRadioOrCheckboxUsingEnum(fieldModel, field);
-        } else if (fieldType === 'drop-down') {
+        if (fieldType === 'drop-down') {
           createDropdownUsingEnum(fieldModel, field);
         }
         break;
@@ -294,10 +216,10 @@ function formChanged(payload, form) {
   });
 }
 
-function handleRuleEngineEvent(e, form, generateFormRendition) {
+function handleRuleEngineEvent(e, form) {
   const { type, payload } = e;
   if (type === 'fieldChanged') {
-    fieldChanged(payload, form, generateFormRendition);
+    fieldChanged(payload, form);
   } else if (type === 'change') {
     formChanged(payload, form);
   } else if (type === 'submitSuccess') {
@@ -307,22 +229,13 @@ function handleRuleEngineEvent(e, form, generateFormRendition) {
   }
 }
 
-function applyRuleEngine(htmlForm, form, captcha) {
+function applyRuleEngine(htmlForm, form) {
   htmlForm.addEventListener('change', (e) => {
     const field = e.target;
-    const { value, name, checked } = field;
+    const { value, checked } = field;
     const { id } = field.closest('.field-wrapper').dataset;
-    if ((field.type === 'checkbox' && field.dataset.fieldType === 'checkbox-group')) {
-      const val = getCheckboxGroupValue(name, htmlForm);
-      const el = form.getElement(id);
-      el.value = val;
-    } else if ((field.type === 'radio' && field.dataset.fieldType === 'radio-group')) {
-      const el = form.getElement(id);
-      el.value = value;
-    } else if (field.type === 'checkbox') {
+    if (field.type === 'checkbox') {
       form.getElement(id).value = checked ? value : field.dataset.uncheckedValue;
-    } else if (field.type === 'file') {
-      form.getElement(id).value = Array.from(e?.detail?.files || field.files || []);
     } else {
       form.getElement(id).value = value;
     }
@@ -332,19 +245,15 @@ function applyRuleEngine(htmlForm, form, captcha) {
   htmlForm.addEventListener('focusin', (e) => {
     const field = e.target;
     let { id } = field;
-    if (['radio', 'checkbox'].includes(field?.type)) {
+    if (field?.type === 'checkbox') {
       id = field.closest('.field-wrapper').dataset.id;
     }
     form.getElement(id)?.focus();
   });
 
-  htmlForm.addEventListener('click', async (e) => {
+  htmlForm.addEventListener('click', (e) => {
     if (e.target.tagName === 'BUTTON') {
       const element = form.getElement(e.target.id);
-      if (e.target.type === 'submit' && captcha) {
-        const token = await captcha.getToken();
-        form.getElement(captcha.id).value = token;
-      }
       if (element) {
         element.dispatch({ type: 'click' });
       }
@@ -396,14 +305,14 @@ function applyFieldChangeToFormModel(form, payload, onlyNotifyView = false) {
   }
 }
 
-export async function loadRuleEngine(formDef, htmlForm, captcha, genFormRendition, data) {
+export async function loadRuleEngine(formDef, htmlForm, data) {
   const ruleEngine = await import('./model/afb-runtime.min.js');
   const form = ruleEngine.restoreFormInstance(formDef, data, { logLevel: LOG_LEVEL });
   window.myForm = form;
   formModels[htmlForm.dataset?.id] = form;
   const subscriptions = formSubscriptions[htmlForm.dataset?.id];
   form.subscribe((e) => {
-    handleRuleEngineEvent(e, htmlForm, genFormRendition);
+    handleRuleEngineEvent(e, htmlForm);
     const fieldId = e.payload?.field?.id;
     if (fieldId) {
       const subs = formSubscriptions[htmlForm.dataset?.id];
@@ -418,7 +327,7 @@ export async function loadRuleEngine(formDef, htmlForm, captcha, genFormRenditio
     }
   }, 'fieldChanged');
   form.subscribe((e) => {
-    handleRuleEngineEvent(e, htmlForm, genFormRendition);
+    handleRuleEngineEvent(e, htmlForm);
   }, 'change');
   form.subscribe((e) => {
     handleRuleEngineEvent(e, htmlForm);
@@ -429,7 +338,7 @@ export async function loadRuleEngine(formDef, htmlForm, captcha, genFormRenditio
   form.subscribe((e) => {
     handleRuleEngineEvent(e, htmlForm);
   }, 'submitError');
-  applyRuleEngine(htmlForm, form, captcha);
+  applyRuleEngine(htmlForm, form);
   if (subscriptions) {
     subscriptions.forEach((subscription, id) => {
       const { callback, fieldDiv } = subscription;
@@ -457,8 +366,6 @@ async function initializeRuleEngineWorker(formDef, renderHTMLForm) {
       await loadRuleEngine(
         formState,
         response.form,
-        response.captcha,
-        response.generateFormRendition,
         data,
       );
     }
@@ -480,17 +387,13 @@ async function initializeRuleEngineWorker(formDef, renderHTMLForm) {
 
   return new Promise((resolve) => {
     let form,
-      captcha,
-      data,
-      generateFormRendition;
+      data;
     myWorker.addEventListener('message', async (e) => {
       // main thread starts html rendering
       if (e.data.name === 'renderForm') {
         const response = await renderHTMLForm(e.data.payload);
         form = response.form;
-        captcha = response.captcha;
         data = response.data;
-        generateFormRendition = response.generateFormRendition;
         form?.classList.add('loading');
         // informing the worker that html form rendition is complete
         myWorker.postMessage({
@@ -501,7 +404,7 @@ async function initializeRuleEngineWorker(formDef, renderHTMLForm) {
 
       if (e.data.name === 'restoreState') {
         const { state } = e.data.payload;
-        loadRuleEngine(state, form, captcha, generateFormRendition, data);
+        loadRuleEngine(state, form, data);
       }
 
       if (e.data.name === 'applyFieldChanges') {
@@ -511,14 +414,14 @@ async function initializeRuleEngineWorker(formDef, renderHTMLForm) {
           if (form && formModel) {
             await changes.reduce(
               (promise, payload) => promise.then(async () => {
-                await fieldChanged(payload, form, generateFormRendition);
+                await fieldChanged(payload, form);
                 applyFieldChangeToFormModel(formModel, payload, true);
               }),
               Promise.resolve(),
             );
           }
         } else if (changes) {
-          await fieldChanged(changes, form, generateFormRendition);
+          await fieldChanged(changes, form);
           if (formModel) applyFieldChangeToFormModel(formModel, changes, true);
         }
       }

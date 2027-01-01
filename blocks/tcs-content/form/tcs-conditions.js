@@ -1,6 +1,6 @@
 /**
  * Form block, "Show only if dropdown value equals" (site; field property `dependsOn`, the
- * Contact Card's `showWhen`): a field is shown only while a dropdown or radio group of the form
+ * Contact Card's `showWhen`): a field is shown only while a dropdown of the form
  * has that value (its option text or value, upper / lower case ignored). A hidden field is
  * hidden for the rules engine too (`visible`: not required, not validated), its controls are
  * disabled and its data is not sent (tcs-submit.js). Conditions chain: the value of a hidden
@@ -78,23 +78,16 @@ export function spanOf(classNames) {
 }
 
 function selectionOf(wrapper) {
-  const select = wrapper.querySelector('select');
-  if (select) {
-    const options = [...select.selectedOptions].filter((option) => option.value !== '');
-    return {
-      values: options.map((option) => option.value),
-      texts: options.map((option) => option.textContent),
-    };
-  }
-  const checked = [...wrapper.querySelectorAll('input[type="radio"]:checked')];
+  const options = [...(wrapper.querySelector('select')?.selectedOptions || [])]
+    .filter((option) => option.value !== '');
   return {
-    values: checked.map((input) => input.value),
-    texts: checked.map((input) => input.closest('.radio-wrapper, label, div')?.textContent || ''),
+    values: options.map((option) => option.value),
+    texts: options.map((option) => option.textContent),
   };
 }
 
 function controllersOf(form) {
-  return [...form.querySelectorAll('.drop-down-wrapper[data-id], .radio-group-wrapper[data-id]')]
+  return [...form.querySelectorAll('.drop-down-wrapper[data-id]')]
     .filter((wrapper) => wrapper.dataset.visible !== 'false' || wrapper.hasAttribute('data-condition-hidden'))
     .map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));
 }
@@ -182,7 +175,7 @@ export function applyConditions(form, formDef) {
     }
   };
   form.addEventListener('change', (event) => {
-    if (event.target.matches('select, input[type="radio"]')) evaluate();
+    if (event.target.matches('select')) evaluate();
   });
   evaluate();
 }

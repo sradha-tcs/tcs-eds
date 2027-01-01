@@ -148,7 +148,7 @@ export function createButton(fd) {
 function getFieldContainer(fieldElement) {
   const wrapper = fieldElement?.closest('.field-wrapper');
   let container = wrapper;
-  if ((fieldElement.type === 'radio' || fieldElement.type === 'checkbox') && wrapper.dataset.fieldset) {
+  if (fieldElement.type === 'checkbox' && wrapper.dataset.fieldset) {
     container = fieldElement?.closest(`fieldset[name=${wrapper.dataset.fieldset}]`);
   }
   return container;
@@ -215,28 +215,6 @@ export const validityKeyMsgMap = {
   valueMissing: { key: 'required' },
 };
 
-export function getCheckboxGroupValue(name, htmlForm) {
-  const val = [];
-  htmlForm.querySelectorAll(`input[name="${name}"]`).forEach((x) => {
-    if (x.checked) {
-      val.push(x.value);
-    }
-  });
-  return val;
-}
-
-function updateRequiredCheckboxGroup(name, htmlForm) {
-  const checkboxGroup = htmlForm.querySelectorAll(`input[name="${name}"]`) || [];
-  const value = getCheckboxGroupValue(name, htmlForm);
-  checkboxGroup.forEach((checkbox) => {
-    if (checkbox.checked || !value.length) {
-      checkbox.setAttribute('required', true);
-    } else {
-      checkbox.removeAttribute('required');
-    }
-  });
-}
-
 function getValidationMessage(fieldElement, wrapper) {
   const [invalidProperty] = Object.keys(validityKeyMsgMap)
     .filter((state) => fieldElement.validity[state]);
@@ -247,12 +225,7 @@ function getValidationMessage(fieldElement, wrapper) {
 
 export function checkValidation(fieldElement) {
   const wrapper = fieldElement.closest('.field-wrapper');
-  const isCheckboxGroup = fieldElement.dataset.fieldType === 'checkbox-group';
-  const required = wrapper?.dataset?.required;
-  if (isCheckboxGroup && required === 'true') {
-    updateRequiredCheckboxGroup(fieldElement.name, fieldElement.form);
-  }
-  if (fieldElement.validity.valid && fieldElement.type !== 'file') {
+  if (fieldElement.validity.valid) {
     removeInvalidMsg(fieldElement);
     return;
   }
@@ -261,25 +234,14 @@ export function checkValidation(fieldElement) {
   updateOrCreateInvalidMsg(fieldElement, message);
 }
 
-export function getSitePageName(path) {
-  if (path == null) return '';
-  const index = path.lastIndexOf('/jcr:content');
-  if (index === -1) {
-    return '';
-  }
-  const mpath = path.substring(0, index);
-  const pathArray = mpath.split('/');
-  return pathArray[pathArray.length - 1].replaceAll('-', '_');
-}
-
 export function extractIdFromUrl(url) {
   const segments = url?.split('/');
   return segments?.[segments.length - 1];
 }
+// site change: no Password, Range or File Attachment fields (removed)
 const constraintsDef = Object.entries({
-  'password|tel|email|text': [['maxLength', 'maxlength'], ['minLength', 'minlength'], 'pattern'],
-  'number|range|date': [['maximum', 'Max'], ['minimum', 'Min'], 'step'],
-  file: ['accept', 'Multiple'],
+  'tel|email|text': [['maxLength', 'maxlength'], ['minLength', 'minlength'], 'pattern'],
+  'number|date': [['maximum', 'Max'], ['minimum', 'Min'], 'step'],
   panel: [['maxOccur', 'data-max'], ['minOccur', 'data-min']],
 }).flatMap(([types, constraintDef]) => types.split('|')
   .map((type) => [type, constraintDef.map((cd) => (Array.isArray(cd) ? cd : [cd, cd]))]));
@@ -334,57 +296,6 @@ export function createRadioOrCheckbox(fd) {
   }
   wrapper.insertAdjacentElement('afterbegin', input);
   return wrapper;
-}
-
-export function createRadioOrCheckboxUsingEnum(fd, wrapper) {
-  const legend = wrapper.querySelector('legend');
-  wrapper.innerHTML = '';
-  if (legend) {
-    wrapper.append(legend);
-  }
-  const type = fd.fieldType.split('-')[0];
-  const isSameLength = fd.enum?.length === fd.enumNames?.length;
-  fd.enum.forEach((value, index) => {
-    let labelValues = fd?.enumNames;
-    if (!isSameLength) {
-      labelValues = fd?.enum;
-    }
-    const label = (typeof labelValues?.[index] === 'object' && labelValues?.[index] !== null) ? labelValues[index].value : labelValues?.[index] || value;
-    const id = getId(fd.name);
-    const field = createRadioOrCheckbox({
-      name: fd.name,
-      id,
-      label: { value: label },
-      fieldType: type,
-      enum: [value],
-      required: fd.required,
-    });
-    const { variant, 'afs:layout': layout } = fd.properties;
-    if (variant === 'cards') {
-      wrapper.classList.add(variant);
-    } else {
-      wrapper.classList.remove('cards');
-    }
-    if (layout?.orientation === 'horizontal') {
-      wrapper.classList.add('horizontal');
-    }
-    if (layout?.orientation === 'vertical') {
-      wrapper.classList.remove('horizontal');
-    }
-    field.classList.remove('field-wrapper', `field-${toClassName(fd.name)}`);
-    const input = field.querySelector('input');
-    input.id = id;
-    input.dataset.fieldType = fd.fieldType;
-    input.name = `${fd?.id}_${fd?.name}`; // since id is unique across radio/checkbox group
-    input.checked = Array.isArray(fd.value) ? fd.value.includes(value) : value === fd.value;
-    if ((index === 0 && type === 'radio') || type === 'checkbox') {
-      input.required = fd.required;
-    }
-    if (fd.enabled === false || fd.readOnly === true) {
-      input.setAttribute('disabled', 'disabled');
-    }
-    wrapper.appendChild(field);
-  });
 }
 
 export function createDropdownUsingEnum(fd, wrapper) {

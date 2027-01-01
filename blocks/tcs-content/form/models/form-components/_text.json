@@ -104,7 +104,7 @@
             "name": "dependsOn",
             "label": "Show only if dropdown value equals",
             "valueType": "string",
-            "description": "Site: show this field only while a dropdown or radio group of the form has this value (its option text or value, upper / lower case ignored), e.g. Other. Hidden: not required, not checked, not sent. Always shown in the editor."
+            "description": "Site: show this field only while a dropdown of the form has this value (its option text or value, upper / lower case ignored), e.g. Other. Hidden: not required, not checked, not sent. Always shown in the editor."
         }
       ]
     }

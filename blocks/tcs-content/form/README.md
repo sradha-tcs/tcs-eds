@@ -1,8 +1,8 @@
 # Form (AEM Forms)
 
 Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor. An **Adaptive Form**
-holds the AEM Forms field components (text, email, telephone, number, date, dropdown, checkbox,
-radio group, file, panels, repeatable panels, buttons) with rules and validation, in the site's
+holds the AEM Forms field components the site uses (text, multiline text, email, telephone,
+number, date, dropdown, checkbox, text, buttons) with rules and validation, in the site's
 form design (theme **TCS**, the default). Site additions add a title, description and Back
 button, a Submit URL, Show only if conditions, and four site components: Date Range, Score,
 Saved Entries and Contact Card.
@@ -14,7 +14,7 @@ Saved Entries and Contact Card.
 | Block type | AEM Forms container. The form definition (fields, rules, properties) is JSON in the block (`<pre><code>`) or behind a link, rendered by `form.js`. Not a block table |
 | Group | TCS Content (`blocks/tcs-content/form`), loaded through `BLOCK_PATHS` (`form: 'tcs-content/form'`) |
 | Status | Branch `feature/forms`; decision AD-02 **Proposed** (`.claude/skills/tcs-eds-knowledge/references/repository-boundaries.md`) |
-| Parent / children | Parents: Section, Columns Container (filters `section`, `columns-container`). Children: the 29 components of filter `form` |
+| Parent / children | Parents: Section, Columns Container (filters `section`, `columns-container`). Children: the 15 components of filter `form` (11 AEM Forms field components and the 4 site components) |
 | Source | Vendored from `adobe-rnd/aem-boilerplate-forms` commit `172a99f`, with the site changes listed under For Developers |
 | Owner / version / date | Not recorded / Not recorded / 31 December 2026 |
 
@@ -63,7 +63,7 @@ author, which this work didn't touch.
 | Mark as Unbound Form Element | `unboundFormElement` | The field works, but its value isn't sent | Helper fields only (e.g. Confirm email) |
 | Show Component | `visible` | Off: hidden and not validated | Fields a rule shows later |
 | Enable Component | `enabled` | Off: greyed out, can't be changed | Values to show but not edit |
-| Show only if dropdown value equals | `dependsOn` | Site addition: the field shows only for a dropdown or radio value. While hidden it isn't required, checked or sent | Conditional fields (Other → Please specify) |
+| Show only if dropdown value equals | `dependsOn` | Site addition: the field shows only for a dropdown value. While hidden it isn't required, checked or sent | Conditional fields (Other → Please specify) |
 | Help text (Help Content tab) | `description` | Text under the field, read with it (`aria-describedby`). An error replaces it while the field is invalid | Formats, examples, limits |
 | Short description (Help Content tab) | `tooltip` | The browser's hover tooltip only | Leave empty |
 
@@ -99,9 +99,15 @@ Site additions to the field components:
 | Button | Button style | `buttonStyle` | Default, Primary, Secondary, Tertiary, Outline |
 | Dropdown | Alignment | `dropdownAlignment` | Left (default), Center, Right |
 
-Titles: Adobe's Button, Image, Text and Modal are titled **Form Button**, **Form Image**,
-**Form Text** and **Form Modal**, so they don't share a title with the site's own components.
-The accordion and modal models are `form-accordion` and `form-modal` for the same reason.
+Titles: Adobe's Button and Text are titled **Form Button** and **Form Text**, so they don't
+share a title with the site's own components.
+
+Not offered (removed from the block on 1 January 2027, not needed on the site): Checkbox Group,
+File Attachment, Form Fragment, Form Image, Panel, Radio Group, CAPTCHA, Accordion, Modal,
+Password, Rating, Terms and Conditions, Wizard and Range. Their models, decorators, styles and
+runtime code are gone. A form authored with one of them before shows that field as a plain
+input or not at all; rebuild it with the components above. Panel is not offered on its own,
+but the block still renders panels, because Saved Entries is one.
 
 ## Variations
 
@@ -129,14 +135,14 @@ The accordion and modal models are `form-accordion` and `form-modal` for the sam
 | **Date Range** (`date-range`) | Date Input | Date range: Start / End | A Start date is today or later. An End date is after the nearest Start date above it in the same panel, else today or later. The calendar starts on the first allowed day. Earlier dates show `dateNotPast` / `dateAfterStart` |
 | **Score** (`score`) | Number Input | Units (`scoreUnits`, default `CGPA, Percentage`) | Number and unit side by side. CGPA 0–10, Percentage 0–100 (`fieldCgpa` / `fieldPercentage`). The unit is sent as `{Name}Unit` |
 | **Saved Entries** (`saved-entries`) | Panel | Save button label (`saveLabel`), Minimum entries (`minEntries`, default 1) | Save Details checks the panel's fields, saves them as a card (with a delete button) and empties them. Entries are sent as a list under the panel's Name. Fewer than the minimum blocks the send (`repeaterMinimum`) |
-| **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones | Shown while a dropdown or radio group has the value. Emails and phones become `mailto:` / `tel:` links. In Universal Editor it shows as "Contact Card: {Contact name}" with its own dialog |
+| **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones | Shown while a dropdown has the value. Emails and phones become `mailto:` / `tel:` links. In Universal Editor it shows as "Contact Card: {Contact name}" with its own dialog |
 
 Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js`
 (`customComponents`) and the `form` filter (`_form.json`).
 
 ### Show only if dropdown value equals
 
-The field shows only while a dropdown or radio group of the form has that value: the option's
+The field shows only while a dropdown of the form has that value: the option's
 text or value, case-insensitive. While hidden, the field isn't required, checked or sent: the
 runtime's `visible` is false, its controls are disabled, and `tcs-submit.js` leaves its data
 out. Conditions chain: a hidden dropdown's value doesn't count.
@@ -242,23 +248,33 @@ scrolling at any width.
 
 - **Vendored code:** `blocks/tcs-content/form` (form.js, components, models, rules, runtime)
   and `scripts/form-editor-support.js` / `.css` come from `adobe-rnd/aem-boilerplate-forms`
-  `172a99f`. Update them from the boilerplate, not by hand. Lint (`.eslintignore`,
+  `172a99f`, trimmed to the components the site uses (see "Removed components" below). When
+  updating from the boilerplate, keep the removals and the marked site edits. Lint (`.eslintignore`,
   `.stylelintignore`) and the function catalog leave them out. Every local edit is marked
   `// site change:` or `// site addition:`:
   - Paths: `blocks/form` → `blocks/tcs-content/form` (form.js, mappings.js, rules,
-    components/modal, scripts/form-editor-support.js).
-  - `mappings.js`: `customComponents` adds the four site components.
+    scripts/form-editor-support.js).
+  - `mappings.js`: `customComponents` is the four site components; no OOTB decorators.
+  - Removed components: the decorators `components/{accordion,file,modal,password,rating,
+    range,repeat,tnc,toggleable-link,wizard}`, `integrations/recaptcha.js`, the models
+    `_checkbox-group`, `_file-input`, `_fragment`, `_image`, `_panel`, `_radio-group`,
+    `_recaptcha`, and their code in `form.js` (radio / checkbox group, image, CAPTCHA,
+    file and repeatable panel rendering), `rules/index.js` (their view updates, the CAPTCHA
+    token on submit, repeatable `items`), `rules/functions.js` (`fetchCaptchaToken`),
+    `util.js`, `submit.js`, `transform.js` (their sheet types), `constant.js` (file
+    messages), `form.css`, `themes/dark/dark.css` and the editor support (wizard /
+    accordion navigation, fragment and repeat annotations, their styles).
   - `form.js`: `decorateSite` / `decorateSiteFields` after rendering (button styles and
     links, dropdown alignment, new-tab notes, conditions, the TCS header, the Submit URL).
   - `rules/index.js`: `getFormModel(formId)`.
   - `util.js`: `linkMessage`. `updateOrCreateInvalidMsg` links the error to the field
-    (first in `aria-describedby`) and sets or clears `aria-invalid`; radio and checkbox
-    groups on every input.
+    (first in `aria-describedby`) and sets or clears `aria-invalid`; a fieldset (Saved
+    Entries) on every input.
   - `form.js` `createInput`: reads `autocomplete` (what the AEM Forms core components export)
     as well as `autoComplete`.
   - Models: `dependsOn` in the Basic fields and Text; the Button and Dropdown fields;
     Autocomplete (`models/form-common/_autocomplete-fields.json`) in Text Input, Email and
-    Telephone; the titles and the model ids `form-accordion` / `form-modal`.
+    Telephone; the titles Form Button and Form Text.
 - **Site files (linted, unit tested):**
   - `_form.json`: the form model and filter.
   - `tcs-utils.js`: placeholders with English fallbacks, `isSafeUrl`, `toPublishedPath`,
@@ -272,7 +288,7 @@ scrolling at any width.
   - `themes/tcs/tcs.css`, `components/{date-range,score,saved-entries,contact-card}/`,
     `icons/trash.svg`.
 - **Universal Editor (`scripts/form-editor-support.js`, site changes):**
-  - `SITE_MODEL_IDS` and `SITE_TEXT_COMPONENTS` (the Contact Card dialog).
+  - `SITE_TEXT_COMPONENTS` (the Contact Card dialog).
   - Off-page rendering: an updated form or panel is rendered and annotated off the page,
     then swapped in at once (`renderOffPage`, `applyChanges`), so the content tree never sees
     a form without its fields.
@@ -287,7 +303,7 @@ scrolling at any width.
   `../blocks/*/*/_*.json`, `form` in the `section` and `columns-container` filters,
   `component-governance.json` (group, container `form`). `model-validator.js` compares
   `fd:viewType` in its duplicate check.
-- **Lint config:** the forms components' cell limits in `.eslintrc.js`;
+- **Lint config:** the cell limits of the 15 forms components in `.eslintrc.js`;
   `xwalk/no-orphan-collapsible-fields` is off. Adobe's forms models need `hideTitle` and
   similar names, and the rule has no per-model option.
 - **AEM author:** needs the AEM Forms add-on (`fd/franklin/components/form/v1/form`,
@@ -298,7 +314,7 @@ blocks/tcs-content/form/
 ├── README.md, _form.json
 ├── form.js, form.css, mappings.js, submit.js, transform.js, util.js, constant.js, functions.js  (vendored)
 ├── components/  (vendored + date-range, score, saved-entries, contact-card)
-├── models/, rules/, rules-doc/, integrations/  (vendored)
+├── models/, rules/, rules-doc/  (vendored)
 ├── themes/  (vendored + tcs/)
 └── tcs-buttons.js, tcs-calendar.js, tcs-conditions.js, tcs-dates.js, tcs-entries.js,
     tcs-layout.js, tcs-score.js, tcs-submit.js, tcs-theme.js, tcs-utils.js  (site)
@@ -344,7 +360,7 @@ Decision AD-02 (Proposed) in `.claude/skills/tcs-eds-knowledge/references/reposi
 | FORM-QA-02 | Submit URL | Fill in, submit | One POST of `{ formTitle, data }`, the thank-you message focused, `form:result { ok: true }` | Pass |
 | FORM-QA-03 | Failure | Endpoint answers 500 | The error message, values kept, `form:result { ok: false, reason: 'http-500' }` | Pass |
 | FORM-QA-04 | TCS theme | 375 / 768 / 1440px (and 599, 600, 1199, 1200) | Underlined 88px fields, rows 24 / 24 / 12px, pills, 846px content | Pass; compared by eye with the Figma frame |
-| FORM-QA-05 | Universal Editor | Add, edit, move fields | Fields stay annotated in the content tree; Accordion and Modal keep their dialogs | Simulated only (edit, update, failed update, preview); NOT RUN on the AEM author |
+| FORM-QA-05 | Universal Editor | Add, edit, move fields | Fields stay annotated in the content tree with their models | Simulated only (edit, update, failed update, preview; after the removal: annotations checked, 1 Jan 2027); NOT RUN on the AEM author |
 | FORM-QA-06 | Show only if | Choose / unchoose the value | The field shows / hides; hidden values not sent | Pass |
 | FORM-QA-07 | Date Range, Score | Past start, end before start, CGPA 11 | The messages; the calendar limits | Pass |
 | FORM-QA-08 | Saved Entries minimum | Submit with no entry, then save one | "Save at least 1 entries." and nothing sent; then the entry sent as a list | Pass |
@@ -362,9 +378,19 @@ Decision AD-02 (Proposed) in `.claude/skills/tcs-eds-knowledge/references/reposi
 ## Performance Considerations
 
 The forms code loads only on pages with a form, with the section that holds it. The rules
-engine runs in a worker. The request draft loads 37 forms files, 203 KB uncompressed on the
-main thread; the worker's own requests weren't measured. PageSpeed score of a form page: Not
-recorded (the branch isn't pushed).
+engine runs in a worker. After the component removal the request draft loads 36 forms files,
+537 KB uncompressed including the rules engine runtime (before: 38 files, 581 KB).
+
+Lighthouse 13.9.1 on the three drafts in the local preview (1 January 2027), mobile and
+desktop: Performance 100, Accessibility 100, Best Practices 96, SEO 100 (mobile LCP 1.2 s,
+TBT 0–70 ms, CLS 0). Best Practices loses 4 for the `placeholders.json` 404 (no placeholders
+sheet yet). SEO was measured without `is-crawlable`: the preview's robots.txt blocks all
+crawlers; the live site's robots.txt decides. PageSpeed Insights on a published page: Not
+recorded.
+
+AI crawlability: the fields are rendered in the browser from the form JSON, so crawlers that
+don't run JavaScript see only the page's default content and metadata. Give every form page a
+title and description (page metadata) and an introduction as default content above the form.
 
 ## Security and Privacy
 
@@ -396,5 +422,6 @@ recorded (the branch isn't pushed).
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| Branch `feature/forms` | 14 components removed from the block (Checkbox Group, File Attachment, Form Fragment, Form Image, Panel, Radio Group, CAPTCHA, Accordion, Modal, Password, Rating, Terms and Conditions, Wizard, Range) with their models, decorators, styles, runtime code and editor support; filter `form` now 15 components; draft meta descriptions; Lighthouse recorded | User request ("remove some fields or child blocks completely") | 1 January 2027 |
 | Branch `feature/forms` | Accessibility review fixes: errors linked to their fields with `aria-invalid` (`util.js`); the Autocomplete setting on Text Input, Email and Telephone, read as `autocomplete` (`form.js`); Saved Entries fields announced as required; calendar buttons named after their field; autocomplete in the partnerships and internship drafts | User request ("check the accessibility of the forms") | 1 January 2027 |
 | Branch `feature/forms` | AEM Forms block added under `blocks/tcs-content/form` from `adobe-rnd/aem-boilerplate-forms` `172a99f`, with the TCS theme (Figma 9068-14622), the form properties (title, description, Back button, Submit URL), Show only if, Button Link / style, Dropdown Alignment, the site components Date Range, Score, Saved Entries and Contact Card, and Universal Editor support; offered in Sections and Columns Containers. Decision AD-02 (Proposed) | User request (prompt "build the Adaptive Forms block from scratch") | 31 December 2026 |

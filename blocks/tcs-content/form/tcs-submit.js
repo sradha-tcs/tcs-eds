@@ -5,7 +5,7 @@
  *
  * - data: the fields' values under their Names; fields hidden by the rules or by Show only if
  *   and unbound fields are left out; Saved Entries as a list under the panel's Name; a Score's
- *   unit as `{Name}Unit`. File attachments are not sent (JSON).
+ *   unit as `{Name}Unit`.
  * - outcome: the thank-you message (or the form's Redirect URL) or an error message with the
  *   values kept, and a bubbling `form:result` event on the block, `detail: { ok, reason }`.
  *   Field values never go to the console or to the event.
@@ -19,7 +19,7 @@ import {
 } from './tcs-utils.js';
 import { stripTags, updateOrCreateInvalidMsg } from './util.js';
 
-const STATIC_TYPES = new Set(['button', 'plain-text', 'image', 'captcha', 'panel', 'form', 'file-input']);
+const STATIC_TYPES = new Set(['button', 'plain-text', 'panel', 'form']);
 
 /**
  * The title sent with the data: Form Title / Heading, else the form's title.
@@ -111,7 +111,6 @@ function fieldsFromDom(form) {
       let value = first?.value;
       if (first?.type === 'checkbox' && controls.length > 1) value = controls.filter((c) => c.checked).map((c) => c.value);
       else if (first?.type === 'checkbox') value = first.checked ? first.value : (first.dataset.uncheckedValue ?? '');
-      else if (first?.type === 'radio') value = controls.find((c) => c.checked)?.value ?? '';
       return {
         name: wrapper.getAttribute('name') || first?.name,
         value,

@@ -30,10 +30,10 @@ function readField(wrapper) {
   if (!first) return null;
   let value;
   let text;
-  if (first.type === 'radio' || first.type === 'checkbox') {
+  if (first.type === 'checkbox') {
     const checked = controls.filter((control) => control.checked);
-    value = first.type === 'checkbox' && controls.length > 1 ? checked.map((c) => c.value) : (checked[0]?.value ?? '');
-    text = checked.map((control) => control.closest('.radio-wrapper, .checkbox-wrapper')?.textContent?.trim() || control.value).join(', ');
+    value = controls.length > 1 ? checked.map((c) => c.value) : (checked[0]?.value ?? '');
+    text = checked.map((control) => control.closest('.checkbox-wrapper')?.textContent?.trim() || control.value).join(', ');
   } else if (first.tagName === 'SELECT') {
     value = first.value;
     text = first.selectedOptions[0]?.value ? first.selectedOptions[0].textContent : '';
@@ -60,7 +60,7 @@ function readField(wrapper) {
 
 function clearField({ controls }) {
   controls.forEach((control) => {
-    if (control.type === 'radio' || control.type === 'checkbox') control.checked = false;
+    if (control.type === 'checkbox') control.checked = false;
     else control.value = '';
     control.dispatchEvent(new Event('change', { bubbles: true }));
     control.setCustomValidity?.('');

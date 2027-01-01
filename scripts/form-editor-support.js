@@ -26,17 +26,11 @@ import decorate, {
 import { decorateTcsForm } from '../blocks/tcs-content/form/tcs-theme.js';
 import { applyConditions } from '../blocks/tcs-content/form/tcs-conditions.js';
 import { loadCSS } from './aem.js';
-import { handleAccordionNavigation } from '../blocks/tcs-content/form/components/accordion/accordion.js';
-import { createButton as createRepeatButton } from '../blocks/tcs-content/form/components/repeat/repeat.js';
 
+// site change: the site does not use Adobe's Wizard, Accordion, Modal, Form Fragment or
+// repeatable panels, so their editor handling (step and panel selection, fragment and repeat
+// annotations) was removed
 window.currentMode = 'preview';
-let activeWizardStep;
-let activeAccordionPanel;
-const OOTBViewTypeComponentsWithoutModel = ['wizard', 'toggleable-link', 'modal'];
-
-// site addition: the accordion and modal models are form-accordion and form-modal here, so their
-// ids don't collide with the site's own accordion and modal blocks
-const SITE_MODEL_IDS = { accordion: 'form-accordion', modal: 'form-modal' };
 
 // site addition: text components with their own dialog (annotated as a component, not as a
 // rich text Text): the model and the label in the content tree
@@ -78,46 +72,11 @@ export function getFieldById(panel, id, formFieldMap) {
   return field;
 }
 
-export function handleWizardNavigation(wizardEl, navigateTo) {
-  const existingSelectedEl = wizardEl.querySelector('.current-wizard-step');
-  existingSelectedEl.classList.remove('current-wizard-step');
-  navigateTo.classList.add('current-wizard-step');
-  activeWizardStep = navigateTo.dataset.id;
-  const navigateToMenuItem = wizardEl.querySelector(`li[data-index="${navigateTo.dataset.index}"]`);
-  const currentMenuItem = wizardEl.querySelector('.wizard-menu-active-item');
-  currentMenuItem.classList.remove('wizard-menu-active-item');
-  navigateToMenuItem.classList.add('wizard-menu-active-item');
-}
-
-function handleAccordionNavigationInEditor(accordionEl, navigateTo) {
-  handleAccordionNavigation(accordionEl, navigateTo, true);
-  activeAccordionPanel = navigateTo.dataset.id;
-}
-
-function annotateFormFragment(fragmentFieldWrapper, fragmentDefinition) {
-  if (!fragmentFieldWrapper || !fragmentDefinition || !fragmentDefinition.properties) {
-    console.warn('Invalid arguments passed to annotateFormFragment');
-    return;
-  }
-  if (!fragmentDefinition.properties['fd:path']) {
-    console.warn('Missing fd:path in fragmentDefinition properties');
-    return;
-  }
-  fragmentFieldWrapper.classList.add('fragment-wrapper', 'edit-mode');
-  fragmentFieldWrapper.setAttribute('data-aue-type', 'component');
-  fragmentFieldWrapper.setAttribute('data-aue-resource', `urn:aemconnection:${fragmentDefinition.properties['fd:path']}`);
-  fragmentFieldWrapper.setAttribute('data-aue-model', 'form-fragment');
-  fragmentFieldWrapper.setAttribute('data-aue-label', fragmentDefinition.label?.value || fragmentDefinition.name);
-}
-
 function getPropertyModel(fd) {
-  let model; // site change: mapped through SITE_MODEL_IDS
-  if (!fd[':type'] || fd[':type'].startsWith('core/fd/components') || OOTBViewTypeComponentsWithoutModel.includes(fd[':type'])) {
-    model = fd.fieldType === 'image' || fd.fieldType === 'button' ? `form-${fd.fieldType}` : fd.fieldType;
-  } else {
-    model = fd[':type'];
+  if (!fd[':type'] || fd[':type'].startsWith('core/fd/components')) {
+    return fd.fieldType === 'button' ? 'form-button' : fd.fieldType;
   }
-  return SITE_MODEL_IDS[model] || model;
+  return fd[':type'];
 }
 
 function annotateContainer(fieldWrapper, fd) {
@@ -129,36 +88,7 @@ function annotateContainer(fieldWrapper, fd) {
   fieldWrapper.setAttribute('data-aue-filter', 'form');
 }
 
-function annotateRepeatablePanel(fieldWrapper) {
-  const hasAddButton = fieldWrapper.querySelector('.repeat-actions .item-add');
-  const hasRemoveButton = fieldWrapper.querySelector('.item-remove');
-
-  if (!hasAddButton) {
-    let repeatActions = fieldWrapper.querySelector('.repeat-actions');
-    if (!repeatActions) {
-      repeatActions = document.createElement('div');
-      repeatActions.className = 'repeat-actions';
-      const legend = fieldWrapper.querySelector('legend');
-      if (legend) {
-        legend.insertAdjacentElement('afterend', repeatActions);
-      } else {
-        fieldWrapper.insertAdjacentElement('afterbegin', repeatActions);
-      }
-    }
-    const addButton = createRepeatButton('Add', 'add');
-    repeatActions.appendChild(addButton);
-  }
-
-  if (!hasRemoveButton) {
-    const removeButton = createRepeatButton('Delete', 'remove');
-    fieldWrapper.appendChild(removeButton);
-  }
-}
-
-export function getContainerChildNodes(container, fd) {
-  if (fd[':type'] === 'modal') {
-    return container.querySelector('.modal-content')?.childNodes;
-  }
+export function getContainerChildNodes(container) {
   return container.childNodes;
 }
 
@@ -185,24 +115,8 @@ function annotateItems(items, formDefinition, formFieldMap) {
             fieldWrapper.setAttribute('data-aue-label', 'Text');
             fieldWrapper.setAttribute('data-aue-prop', 'value');
           } else if (fd.fieldType === 'panel') {
-            if (fd.properties['fd:fragment']) {
-              annotateFormFragment(fieldWrapper, fd);
-            } else {
-              annotateContainer(fieldWrapper, fd);
-              if (fd.repeatable === true) {
-                annotateRepeatablePanel(fieldWrapper);
-              }
-              annotateItems(getContainerChildNodes(fieldWrapper, fd), formDefinition, formFieldMap);
-              // retain wizard step selection
-              if (activeWizardStep === fieldWrapper.dataset.id) {
-                handleWizardNavigation(fieldWrapper.parentElement, fieldWrapper);
-              }
-              /* Check if this panel is in an accordion
-                and should be expanded in authoring after a change */
-              if (activeAccordionPanel === fieldWrapper.dataset.id && fieldWrapper.parentElement.classList.contains('accordion')) {
-                handleAccordionNavigationInEditor(fieldWrapper.parentElement, fieldWrapper);
-              }
-            }
+            annotateContainer(fieldWrapper, fd);
+            annotateItems(getContainerChildNodes(fieldWrapper), formDefinition, formFieldMap);
           } else {
             fieldWrapper.setAttribute('data-aue-type', 'component');
             fieldWrapper.setAttribute('data-aue-resource', `urn:aemconnection:${fd.properties['fd:path']}`);
@@ -230,40 +144,6 @@ export function annotateFormForEditing(formEl, formDefinition) {
   }
   const formFieldMap = {};
   annotateItems(formEl.childNodes, formDefinition, formFieldMap);
-}
-
-function handleNavigation(container, resource, navigationHandler) {
-  const el = container.querySelector(`[data-aue-resource='${resource}']`);
-  if (!el) return;
-  if (el.parentElement === container) {
-    navigationHandler(container, el);
-  } else {
-    const directChild = Array.from(container.children)
-      .find((child) => child.contains(el) || child === el);
-    if (directChild) {
-      navigationHandler(container, directChild);
-    }
-  }
-}
-
-/**
- * Event listener for aue:ui-select, selection of a component
- */
-export function handleEditorSelect(event) {
-  const { target, detail } = event;
-  const { selected, resource } = detail;
-
-  // Handle fragment expansion when selected
-  if (target.classList.contains('fragment-wrapper') && target.classList.contains('edit-mode')) {
-    target.classList.toggle('fragment-expanded', selected);
-  }
-
-  if (selected && target.closest('.wizard') && !target.classList.contains('wizard')) {
-    handleNavigation(target.closest('.wizard'), resource, handleWizardNavigation);
-  }
-  if (selected && target.closest('.accordion')) {
-    handleNavigation(target.closest('.accordion'), resource, handleAccordionNavigationInEditor);
-  }
 }
 
 // site addition: renders a form block off the page (a copy of the block) and swaps the result in
@@ -443,7 +323,7 @@ export async function applyChanges(event) {
           const offParent = parent.cloneNode(false);
           try {
             await generateFormRendition(parentDef, offParent, formDef?.id, getItems);
-            annotateItems(getContainerChildNodes(offParent, parentDef), formDef, {});
+            annotateItems(getContainerChildNodes(offParent), formDef, {});
           } catch (error) {
             // eslint-disable-next-line no-console
             console.warn('Form update failed, rendering the form again:', error);
@@ -478,8 +358,6 @@ export function attachEventListners(main) {
     const applied = await applyChanges(event);
     if (!applied) window.location.reload();
   }));
-
-  main?.addEventListener('aue:ui-select', handleEditorSelect);
 
   document.body.addEventListener('aue:ui-preview', () => {
     window.currentMode = 'preview';

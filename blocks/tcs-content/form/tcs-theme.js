@@ -150,8 +150,7 @@ function requiredFields(form) {
       const controls = [...wrapper.querySelectorAll('input, select, textarea')].filter((control) => !control.disabled && control.type !== 'hidden');
       if (!controls.length) return { required: false, filled: true };
       const filled = controls.some((control) => {
-        if (control.type === 'checkbox' || control.type === 'radio') return control.checked;
-        if (control.type === 'file') return control.files?.length > 0;
+        if (control.type === 'checkbox') return control.checked;
         return String(control.value ?? '').trim() !== '';
       });
       return { required: true, filled };
@@ -184,7 +183,7 @@ export async function decorateTcsForm(block, formDef) {
   const header = buildHeader(block, formDef);
   if (header) form.insertAdjacentElement('beforebegin', header);
   // the label sits on the value's line while the field is empty (tcs.css :placeholder-shown)
-  const empty = ':not([placeholder], [type="checkbox"], [type="radio"], [type="file"], [type="date"])';
+  const empty = ':not([placeholder], [type="checkbox"], [type="date"])';
   form.querySelectorAll(`.field-wrapper > :is(input, textarea)${empty}`)
     .forEach((control) => control.setAttribute('placeholder', ' '));
   labelAsFirstOption(form);

@@ -1,10 +1,8 @@
 // site change: the block lives in blocks/tcs-content/form (TCS group folder)
-import { createOptimizedPicture, loadCSS } from '../../../scripts/aem.js';
-import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
+import { loadCSS } from '../../../scripts/aem.js';
 import {
   getSubmitBaseUrl, SUBMISSION_SERVICE, SUPPORTED_SUBMISSION_ACTION_TYPES,
 } from './constant.js';
-import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
 import { handleSubmit } from './submit.js';
 import DocBasedFormToAF from './transform.js';
@@ -22,10 +20,8 @@ import {
   createFieldWrapper,
   createHelpText,
   createLabel,
-  createRadioOrCheckboxUsingEnum,
   extractIdFromUrl,
   getHTMLRenderType,
-  getSitePageName,
   setConstraints,
   setPlaceholder,
   stripTags,
@@ -33,8 +29,9 @@ import {
   createInput,
 } from './util.js';
 
+// site change: the site does not use Adobe's CAPTCHA, File Attachment, Form Image, Radio Group,
+// Checkbox Group or repeatable panels (removed with their renderers)
 export const DELAY_MS = 0;
-let captchaField;
 let afModule;
 
 const withFieldWrapper = (element) => (fd) => {
@@ -69,32 +66,13 @@ function createLegend(fd) {
   return createLabel(fd, 'legend');
 }
 
-function createRepeatablePanel(wrapper, fd) {
-  setConstraints(wrapper, fd);
-  wrapper.dataset.repeatable = true;
-  wrapper.dataset.index = fd.index || 0;
-  if (fd.properties) {
-    Object.keys(fd.properties).forEach((key) => {
-      if (!key.startsWith('fd:')) {
-        wrapper.dataset[key] = fd.properties[key];
-      }
-    });
-  }
-  if ((!fd.index || fd?.index === 0) && fd.properties?.variant !== 'noButtons') {
-    insertAddButton(wrapper, wrapper);
-    insertRemoveButton(wrapper, wrapper);
-  }
-}
-
 function createFieldSet(fd) {
   const wrapper = createFieldWrapper(fd, 'fieldset', createLegend);
   wrapper.id = fd.id;
   wrapper.name = fd.name;
   if (fd.fieldType === 'panel') {
     wrapper.classList.add('panel-wrapper');
-  }
-  if (fd.repeatable === true) {
-    createRepeatablePanel(wrapper, fd);
+    setConstraints(wrapper, fd);
   }
   return wrapper;
 }
@@ -103,17 +81,6 @@ function setConstraintsMessage(field, messages = {}) {
   Object.keys(messages).forEach((key) => {
     field.dataset[`${key}ErrorMessage`] = messages[key];
   });
-}
-
-function createRadioOrCheckboxGroup(fd) {
-  const wrapper = createFieldSet({ ...fd });
-  createRadioOrCheckboxUsingEnum(fd, wrapper);
-  wrapper.dataset.required = fd.required;
-  if (fd.tooltip) {
-    wrapper.title = stripTags(fd.tooltip, '');
-  }
-  setConstraintsMessage(wrapper, fd.constraintMessages);
-  return wrapper;
 }
 
 function createPlainText(fd) {
@@ -129,15 +96,6 @@ function createPlainText(fd) {
   return wrapper;
 }
 
-function createImage(fd) {
-  const field = createFieldWrapper(fd);
-  field.id = fd?.id;
-  const imagePath = fd.value || fd.properties['fd:repoPath'] || '';
-  const altText = fd.altText || fd.name;
-  field.append(createOptimizedPicture(imagePath, altText));
-  return field;
-}
-
 const fieldRenderers = {
   'drop-down': createSelect,
   'plain-text': createPlainText,
@@ -145,10 +103,6 @@ const fieldRenderers = {
   button: createButton,
   multiline: createTextArea,
   panel: createFieldSet,
-  radio: createRadioOrCheckbox,
-  'radio-group': createRadioOrCheckboxGroup,
-  'checkbox-group': createRadioOrCheckboxGroup,
-  image: createImage,
   heading: createHeading,
 };
 
@@ -216,29 +170,18 @@ function inputDecorator(field, element) {
         isMobileTouch = false;
       });
       input.addEventListener('blur', () => handleFocusOut(input));
-    } else if (input.type !== 'file') {
+    } else {
       input.value = field.value ?? '';
-      if (input.type === 'radio' || input.type === 'checkbox') {
+      if (input.type === 'checkbox') {
         input.value = field?.enum?.[0] ?? 'on';
         input.checked = field.value === input.value;
       }
-    } else {
-      input.multiple = field.type === 'file[]';
     }
     if (field.required) {
       input.setAttribute('required', 'required');
     }
     if (field.description) {
       input.setAttribute('aria-describedby', `${field.id}-description`);
-    }
-    if (field.minItems) {
-      input.dataset.minItems = field.minItems;
-    }
-    if (field.maxItems) {
-      input.dataset.maxItems = field.maxItems;
-    }
-    if (field.maxFileSize) {
-      input.dataset.maxFileSize = field.maxFileSize;
     }
     if (field.default !== undefined) {
       input.setAttribute('value', field.default);
@@ -279,9 +222,7 @@ function renderField(fd) {
     field.append(createHelpText(fd));
     field.dataset.description = fd.description; // In case overriden by error message
   }
-  if (fd.fieldType !== 'radio-group' && fd.fieldType !== 'checkbox-group' && fd.fieldType !== 'captcha') {
-    inputDecorator(fd, field);
-  }
+  inputDecorator(fd, field);
   return field;
 }
 
@@ -289,13 +230,6 @@ export async function generateFormRendition(panel, container, formId, getItems =
   const items = getItems(panel) || [];
   const promises = items.map(async (field) => {
     field.value = field.value ?? '';
-    const { fieldType } = field;
-    if (fieldType === 'captcha') {
-      captchaField = field;
-      const element = createFieldWrapper(field);
-      element.textContent = 'CAPTCHA';
-      return element;
-    }
     const element = renderField(field);
     if (field.appliedCssClassNames) {
       element.className += ` ${field.appliedCssClassNames}`;
@@ -354,30 +288,14 @@ export async function createForm(formDef, data, source = 'aem') {
   const formId = extractIdFromUrl(formPath); // formDef.id returns $form after getState()
   await generateFormRendition(formDef, form, formId);
 
-  let captcha;
-  if (captchaField) {
-    let config = captchaField?.properties?.['fd:captcha']?.config;
-    if (!config) {
-      config = {
-        siteKey: captchaField?.value,
-        uri: captchaField?.uri,
-        version: captchaField?.version,
-      };
-    }
-    const pageName = getSitePageName(captchaField?.properties?.['fd:path']);
-    captcha = new GoogleReCaptcha(config, captchaField.id, captchaField.name, pageName);
-    captcha.loadCaptcha(form);
-  }
-
   // Only enable DOM validation for doc-based forms; edge forms use the model.
   if (source === 'sheet') {
     enableValidation(form);
   }
-  transferRepeatableDOM(form, formDef, form, formId);
 
   if (afModule && typeof Worker === 'undefined') {
     window.setTimeout(async () => {
-      afModule.loadRuleEngine(formDef, form, captcha, generateFormRendition, data);
+      afModule.loadRuleEngine(formDef, form, data);
     }, DELAY_MS);
   }
 
@@ -390,13 +308,11 @@ export async function createForm(formDef, data, source = 'aem') {
   });
 
   form.addEventListener('submit', (e) => {
-    handleSubmit(e, form, captcha);
+    handleSubmit(e, form);
   });
 
   return {
     form,
-    captcha,
-    generateFormRendition,
     data,
   };
 }
