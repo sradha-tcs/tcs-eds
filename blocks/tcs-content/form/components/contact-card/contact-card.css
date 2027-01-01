@@ -1,11 +1,17 @@
-/* Contact Card, a site component: a regional contact with mailto: / tel: links. */
+/* Contact Card, a site component: a regional contact with mailto: / tel: links, one per line,
+   on the form's background (no fill), aligned left (default) or right (Card alignment). */
 .form .contact-card {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-200);
-  padding: var(--space-400) var(--space-600);
-  border-radius: var(--radius-m);
-  background-color: var(--color-surface-canvas);
+  padding: 0;
+  background-color: transparent;
+}
+
+.form .form-card-right .contact-card {
+  align-items: flex-end;
+  text-align: end;
 }
 
 .form .contact-card-name {
@@ -17,8 +23,9 @@
 
 .form .contact-card-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-200) var(--space-600);
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--space-200);
   margin: 0;
   padding: 0;
   list-style: none;

@@ -5,7 +5,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { BUTTON_STYLES, buttonLinkOf, buttonStyleOf } from '../../../../blocks/tcs-content/form/tcs-buttons.js';
-import { ALIGNMENTS, alignmentClass, alignmentOf } from '../../../../blocks/tcs-content/form/tcs-layout.js';
+import {
+  ALIGNMENTS, alignmentClass, alignmentOf, cardAlignmentOf,
+} from '../../../../blocks/tcs-content/form/tcs-layout.js';
 
 describe('buttonStyleOf', () => {
   it('reads a known style, case-insensitive', () => {
@@ -49,5 +51,15 @@ describe('alignment', () => {
     assert.equal(alignmentClass('right', 4), 'form-align-right');
     assert.equal(alignmentClass('right', 12), '');
     assert.equal(alignmentClass('left', 6), '');
+  });
+});
+
+describe('Contact Card alignment', () => {
+  it('is left unless set to right', () => {
+    assert.equal(cardAlignmentOf({}), 'left');
+    assert.equal(cardAlignmentOf({ properties: { cardAlignment: 'left' } }), 'left');
+    assert.equal(cardAlignmentOf({ properties: { cardAlignment: 'Right' } }), 'right');
+    assert.equal(cardAlignmentOf({ cardAlignment: 'right' }), 'right');
+    assert.equal(cardAlignmentOf({ properties: { cardAlignment: 'center' } }), 'left');
   });
 });

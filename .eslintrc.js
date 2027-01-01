@@ -31,7 +31,7 @@ module.exports = {
       'columns-container': 17,
       form: 9,
       checkbox: 20,
-      'contact-card': 6,
+      'contact-card': 7, // + Card alignment (site)
       'date-input': 23, // + Date type (site)
       'drop-down': 22,
       email: 24, // + Autocomplete (site)

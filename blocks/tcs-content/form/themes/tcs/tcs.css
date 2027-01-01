@@ -457,13 +457,14 @@ main .form.theme-tcs .plain-text-wrapper {
   letter-spacing: 0.0375rem; /* 0.6px */
 }
 
-main .form.theme-tcs .plain-text-wrapper p {
+/* the Contact Card (a Text) keeps its own name and link styles (components/contact-card) */
+main .form.theme-tcs .plain-text-wrapper:not(.contact-card-wrapper) p {
   margin: 0;
   color: inherit;
   font-size: inherit;
 }
 
-main .form.theme-tcs .plain-text-wrapper a {
+main .form.theme-tcs .plain-text-wrapper:not(.contact-card-wrapper) a {
   color: inherit;
   font-weight: var(--font-weight-semibold);
   text-decoration: underline;
@@ -775,6 +776,16 @@ main .form.theme-tcs .form-calendar button:focus-visible {
 
   main .form.theme-tcs form .field-wrapper.form-align-right {
     justify-self: end;
+  }
+
+  /* Contact Card alignment: Left (default) starts the card on a row of its own at the left
+     edge; Right ends it at the row's right edge (beside the dropdown before it when both fit) */
+  main .form.theme-tcs form .field-wrapper.contact-card-wrapper:not(.form-card-right) {
+    grid-column: 1 / span var(--form-span, 12);
+  }
+
+  main .form.theme-tcs form .field-wrapper.form-card-right {
+    grid-column: span var(--form-field-span, 12) / -1;
   }
 
   main .form.theme-tcs .submit-wrapper {

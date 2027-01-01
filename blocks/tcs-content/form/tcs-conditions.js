@@ -5,8 +5,9 @@
  * hidden for the rules engine too (`visible`: not required, not validated), its controls are
  * disabled and its data is not sent (tcs-submit.js). Conditions chain: the value of a hidden
  * dropdown doesn't count. A shown field right after the dropdown that shows it shares that
- * dropdown's row from 600px (the dropdown narrows to the columns the field leaves). In Universal
- * Editor every field stays shown.
+ * dropdown's row from 600px (the dropdown narrows to the columns the field leaves), except a
+ * Contact Card aligned left, which starts its own row. In Universal Editor every field stays
+ * shown.
  */
 import {
   indexFields, inEditor, propOf, spanOfElement,
@@ -118,11 +119,14 @@ function setControlsDisabled(wrapper, hidden) {
 function shareRow(wrapper, controller, shown) {
   const dropdown = controller?.wrapper;
   if (!dropdown) return;
-  const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));
+  // a Contact Card aligned left starts its own row at the left (tcs-layout.js), so it never
+  // shares the dropdown's row
+  const span = wrapper.matches('.contact-card-wrapper:not(.form-card-right)')
+    ? null : sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));
   if (shown && span !== null && wrapper.previousElementSibling === dropdown) {
     dropdown.classList.add('form-shares-row');
     dropdown.style.setProperty('--form-shared-span', span);
-  } else if (!shown && wrapper.previousElementSibling === dropdown) {
+  } else if ((!shown || span === null) && wrapper.previousElementSibling === dropdown) {
     dropdown.classList.remove('form-shares-row');
     dropdown.style.removeProperty('--form-shared-span');
   }

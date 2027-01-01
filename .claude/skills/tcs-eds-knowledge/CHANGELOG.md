@@ -2,6 +2,14 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Contact Card updated (verified on branch `feature/forms` at `d857978`, uncommitted)
+
+- **`form`, Contact Card:** emails and phones one per line; the name in brand blue (the TCS
+  theme's Text rules now skip `.contact-card-wrapper`); transparent background; new Card
+  alignment (`cardAlignment`, Left / Right; `tcs-layout.js` `cardAlignmentOf`). A Left card
+  starts its own row, so Show only if no longer puts it beside its dropdown
+  (`tcs-conditions.js`). Cell limit `contact-card` 7. Catalog note and README updated.
+
 ## 2027-01-01: Date Input and Date Range merged (verified on branch `feature/forms` at `a969574`, uncommitted)
 
 - **`form`:** Date Input has a site Date type (`dateType`: General date, the default, any

@@ -112,19 +112,19 @@ listed separately; their parent's entry names them where it matters.
 | [moveFocus](#blocks-tcs-content-form-tcs-calendar-js-movefocus) | `blocks/tcs-content/form/tcs-calendar.js:99` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [build](#blocks-tcs-content-form-tcs-calendar-js-build) | `blocks/tcs-content/form/tcs-calendar.js:109` | no | no | NOT VERIFIED | NOT VERIFIED |
 | [decorateCalendars](#blocks-tcs-content-form-tcs-calendar-js-decoratecalendars) | `blocks/tcs-content/form/tcs-calendar.js:216` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalise](#blocks-tcs-content-form-tcs-conditions-js-normalise) | `blocks/tcs-content/form/tcs-conditions.js:15` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [conditionOf](#blocks-tcs-content-form-tcs-conditions-js-conditionof) | `blocks/tcs-content/form/tcs-conditions.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [matches](#blocks-tcs-content-form-tcs-conditions-js-matches) | `blocks/tcs-content/form/tcs-conditions.js:33` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [resolveShown](#blocks-tcs-content-form-tcs-conditions-js-resolveshown) | `blocks/tcs-content/form/tcs-conditions.js:47` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [sharedSpan](#blocks-tcs-content-form-tcs-conditions-js-sharedspan) | `blocks/tcs-content/form/tcs-conditions.js:68` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [spanOf](#blocks-tcs-content-form-tcs-conditions-js-spanof) | `blocks/tcs-content/form/tcs-conditions.js:75` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [selectionOf](#blocks-tcs-content-form-tcs-conditions-js-selectionof) | `blocks/tcs-content/form/tcs-conditions.js:80` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [controllersOf](#blocks-tcs-content-form-tcs-conditions-js-controllersof) | `blocks/tcs-content/form/tcs-conditions.js:89` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [modelOf](#blocks-tcs-content-form-tcs-conditions-js-modelof) | `blocks/tcs-content/form/tcs-conditions.js:95` | no | yes | NOT VERIFIED | NOT VERIFIED |
-| [setControlsDisabled](#blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled) | `blocks/tcs-content/form/tcs-conditions.js:104` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [shareRow](#blocks-tcs-content-form-tcs-conditions-js-sharerow) | `blocks/tcs-content/form/tcs-conditions.js:118` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [applyConditions](#blocks-tcs-content-form-tcs-conditions-js-applyconditions) | `blocks/tcs-content/form/tcs-conditions.js:136` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [hiddenNames](#blocks-tcs-content-form-tcs-conditions-js-hiddennames) | `blocks/tcs-content/form/tcs-conditions.js:184` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalise](#blocks-tcs-content-form-tcs-conditions-js-normalise) | `blocks/tcs-content/form/tcs-conditions.js:16` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [conditionOf](#blocks-tcs-content-form-tcs-conditions-js-conditionof) | `blocks/tcs-content/form/tcs-conditions.js:23` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [matches](#blocks-tcs-content-form-tcs-conditions-js-matches) | `blocks/tcs-content/form/tcs-conditions.js:34` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [resolveShown](#blocks-tcs-content-form-tcs-conditions-js-resolveshown) | `blocks/tcs-content/form/tcs-conditions.js:48` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [sharedSpan](#blocks-tcs-content-form-tcs-conditions-js-sharedspan) | `blocks/tcs-content/form/tcs-conditions.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [spanOf](#blocks-tcs-content-form-tcs-conditions-js-spanof) | `blocks/tcs-content/form/tcs-conditions.js:76` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [selectionOf](#blocks-tcs-content-form-tcs-conditions-js-selectionof) | `blocks/tcs-content/form/tcs-conditions.js:81` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [controllersOf](#blocks-tcs-content-form-tcs-conditions-js-controllersof) | `blocks/tcs-content/form/tcs-conditions.js:90` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [modelOf](#blocks-tcs-content-form-tcs-conditions-js-modelof) | `blocks/tcs-content/form/tcs-conditions.js:96` | no | yes | NOT VERIFIED | NOT VERIFIED |
+| [setControlsDisabled](#blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled) | `blocks/tcs-content/form/tcs-conditions.js:105` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [shareRow](#blocks-tcs-content-form-tcs-conditions-js-sharerow) | `blocks/tcs-content/form/tcs-conditions.js:119` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [applyConditions](#blocks-tcs-content-form-tcs-conditions-js-applyconditions) | `blocks/tcs-content/form/tcs-conditions.js:140` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [hiddenNames](#blocks-tcs-content-form-tcs-conditions-js-hiddennames) | `blocks/tcs-content/form/tcs-conditions.js:188` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [toISODate](#blocks-tcs-content-form-tcs-dates-js-toisodate) | `blocks/tcs-content/form/tcs-dates.js:13` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [parseISODate](#blocks-tcs-content-form-tcs-dates-js-parseisodate) | `blocks/tcs-content/form/tcs-dates.js:23` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [nextDay](#blocks-tcs-content-form-tcs-dates-js-nextday) | `blocks/tcs-content/form/tcs-dates.js:31` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -139,9 +139,10 @@ listed separately; their parent's entry names them where it matters.
 | [entriesOf](#blocks-tcs-content-form-tcs-entries-js-entriesof) | `blocks/tcs-content/form/tcs-entries.js:45` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [setEntries](#blocks-tcs-content-form-tcs-entries-js-setentries) | `blocks/tcs-content/form/tcs-entries.js:50` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [inSavedEntries](#blocks-tcs-content-form-tcs-entries-js-insavedentries) | `blocks/tcs-content/form/tcs-entries.js:55` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [alignmentOf](#blocks-tcs-content-form-tcs-layout-js-alignmentof) | `blocks/tcs-content/form/tcs-layout.js:15` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [alignmentClass](#blocks-tcs-content-form-tcs-layout-js-alignmentclass) | `blocks/tcs-content/form/tcs-layout.js:26` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [alignField](#blocks-tcs-content-form-tcs-layout-js-alignfield) | `blocks/tcs-content/form/tcs-layout.js:36` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignmentOf](#blocks-tcs-content-form-tcs-layout-js-alignmentof) | `blocks/tcs-content/form/tcs-layout.js:19` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignmentClass](#blocks-tcs-content-form-tcs-layout-js-alignmentclass) | `blocks/tcs-content/form/tcs-layout.js:30` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [cardAlignmentOf](#blocks-tcs-content-form-tcs-layout-js-cardalignmentof) | `blocks/tcs-content/form/tcs-layout.js:40` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [alignField](#blocks-tcs-content-form-tcs-layout-js-alignfield) | `blocks/tcs-content/form/tcs-layout.js:50` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [unitsOf](#blocks-tcs-content-form-tcs-score-js-unitsof) | `blocks/tcs-content/form/tcs-score.js:20` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [rangeOf](#blocks-tcs-content-form-tcs-score-js-rangeof) | `blocks/tcs-content/form/tcs-score.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [scoreProblem](#blocks-tcs-content-form-tcs-score-js-scoreproblem) | `blocks/tcs-content/form/tcs-score.js:39` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -2159,7 +2160,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ## `blocks/tcs-content/form/components/date-input/date-input.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: d857978 2027-01-01.
 
 ### nearestStart (date-input.js) <a id="blocks-tcs-content-form-components-date-input-date-input-js-neareststart"></a>
 
@@ -2184,7 +2185,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:39`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### decorate (date-input.js) <a id="blocks-tcs-content-form-components-date-input-date-input-js-decorate"></a>
 
@@ -2209,7 +2210,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ## `blocks/tcs-content/form/components/saved-entries/saved-entries.js`
 
@@ -2475,7 +2476,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ## `blocks/tcs-content/form/tcs-calendar.js`
 
-NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: d857978 2027-01-01.
 
 ### monthGrid (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-monthgrid"></a>
 
@@ -2500,7 +2501,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:80`: `const weekdays = monthGrid(view.year, view.month)[0].map(({ iso }) => parseISODate(iso));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### isAvailable (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-isavailable"></a>
 
@@ -2525,7 +2526,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:83`: `const available = isAvailable(iso, min, max);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### CHEVRON (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-chevron"></a>
 
@@ -2550,7 +2551,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:129`: `<button type="button" class="form-calendar-nav" data-step="-1" aria-label="${t('previousMonth')}">${CHEVRON('left')}</button>` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### closeCalendar (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-closecalendar"></a>
 
@@ -2575,7 +2576,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:144`: `if (openCalendar && openCalendar.popup !== popup) closeCalendar(false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### choose (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-choose"></a>
 
@@ -2600,7 +2601,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:170`: `choose(input, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### render (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-render"></a>
 
@@ -2625,7 +2626,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:106`: `render(state)?.focus();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### moveFocus (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-movefocus"></a>
 
@@ -2650,7 +2651,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:163`: `moveFocus(state, 0, Number(nav.dataset.step));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### build (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-build"></a>
 
@@ -2675,7 +2676,7 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-calendar.js:220`: `build(input);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### decorateCalendars (tcs-calendar.js) <a id="blocks-tcs-content-form-tcs-calendar-js-decoratecalendars"></a>
 
@@ -2700,18 +2701,18 @@ NOT VERIFIED Last commit: 76243a0 2027-01-01 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-theme.js:191`: `decorateCalendars(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 76243a0 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ## `blocks/tcs-content/form/tcs-conditions.js`
 
-NOT VERIFIED Last commit: a969574 2027-01-01.
+NOT VERIFIED Last commit: a969574 2027-01-01 (+ uncommitted changes).
 
 ### normalise (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-normalise"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalise`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:15` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:16` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2727,16 +2728,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:34`: `const expected = normalise(condition);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:35`: `const expected = normalise(condition);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### conditionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-conditionof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `conditionOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:22` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:23` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The condition of a field definition ('' when it has none). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2752,16 +2753,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:142`: `condition: conditionOf(index.get(wrapper.dataset.id)),` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:146`: `condition: conditionOf(index.get(wrapper.dataset.id)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### matches (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-matches"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `matches`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:33` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:34` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when a controller's selection matches a condition. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2777,16 +2778,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:52`: `controller.id !== item.id && counts(controller) && matches(item.condition, controller)));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:53`: `controller.id !== item.id && counts(controller) && matches(item.condition, controller)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### resolveShown (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-resolveshown"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `resolveShown`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:47` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:48` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The ids of the conditional fields to show. Chains: starts with every conditional field hidden and shows those a shown controller matches, until nothing changes. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2802,16 +2803,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:154`: `const shown = resolveShown(conditionals, controllers);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:158`: `const shown = resolveShown(conditionals, controllers);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### sharedSpan (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharedspan"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `sharedSpan`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:68` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:69` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The span a dropdown keeps when the field it shows (fieldSpan columns) shares its row. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2827,16 +2828,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:121`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:125`: `? null : sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### spanOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-spanof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `spanOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:75` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:76` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The span of a col-N class list (12 without one). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2854,14 +2855,14 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### selectionOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-selectionof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `selectionOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:80` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:81` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2877,16 +2878,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:92`: `.map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:93`: `.map((wrapper) => ({ id: wrapper.dataset.id, wrapper, ...selectionOf(wrapper) }));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### controllersOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-controllersof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `controllersOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:89` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:90` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2902,16 +2903,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:153`: `const controllers = controllersOf(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:157`: `const controllers = controllersOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### modelOf (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-modelof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `modelOf`, async, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:95` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:96` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2927,16 +2928,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:155`: `const model = await modelOf(form);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:159`: `const model = await modelOf(form);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### setControlsDisabled (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-setcontrolsdisabled"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `setControlsDisabled`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:104` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:105` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2952,16 +2953,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:165`: `setControlsDisabled(wrapper, !visible);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:169`: `setControlsDisabled(wrapper, !visible);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### shareRow (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-sharerow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `shareRow`, module-private |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:118` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:119` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2977,16 +2978,16 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:168`: `shareRow(wrapper, controllers.find((controller) => matches(condition, controller)` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:172`: `shareRow(wrapper, controllers.find((controller) => matches(condition, controller)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### applyConditions (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-applyconditions"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `applyConditions`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:136` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:140` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Applies the Show only if conditions of a rendered form and keeps them up to date. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3004,14 +3005,14 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ### hiddenNames (tcs-conditions.js) <a id="blocks-tcs-content-form-tcs-conditions-js-hiddennames"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `hiddenNames`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:184` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-conditions.js:188` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The names of the fields Show only if hides now. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3029,11 +3030,11 @@ NOT VERIFIED Last commit: a969574 2027-01-01.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-submit.js:201`: `...withoutHidden(collectData(fields), hiddenNames(form)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | a969574 2027-01-01 |
+| 20 | Last verified revision | a969574 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/tcs-dates.js`
 
-NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
+NOT VERIFIED Last commit: d857978 2027-01-01.
 
 ### toISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-toisodate"></a>
 
@@ -3058,7 +3059,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:27`: `return toISODate(date) === match[0] ? date : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### parseISODate (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-parseisodate"></a>
 
@@ -3083,7 +3084,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:32`: `const date = parseISODate(value);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### nextDay (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-nextday"></a>
 
@@ -3108,7 +3109,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/tcs-dates.js:46`: `if (kind === 'end' && parseISODate(start) && start >= today) return nextDay(start);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### minDateFor (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-mindatefor"></a>
 
@@ -3133,7 +3134,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:40`: `const min = minDateFor(kind, start, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### dateProblem (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-dateproblem"></a>
 
@@ -3158,7 +3159,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:46`: `const problem = dateProblem(kind, dateValueOf(input), start, today);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### dateValueOf (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-datevalueof"></a>
 
@@ -3183,7 +3184,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:39`: `const start = kind === 'end' ? dateValueOf(nearestStart(element)) : '';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ### dateKind (tcs-dates.js) <a id="blocks-tcs-content-form-tcs-dates-js-datekind"></a>
 
@@ -3208,7 +3209,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/form/components/date-input/date-input.js:32`: `const kind = dateKind(fd) || 'general';` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | d857978 2027-01-01 |
 
 ## `blocks/tcs-content/form/tcs-entries.js`
 
@@ -3391,14 +3392,14 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 
 ## `blocks/tcs-content/form/tcs-layout.js`
 
-NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
+NOT VERIFIED Last commit: ef5a0fd 2026-12-31 (+ uncommitted changes).
 
 ### alignmentOf (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `alignmentOf`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:15` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:19` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The alignment of a field definition (`left` when unset or unknown). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3414,16 +3415,16 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:60`: `const className = alignmentClass(alignmentOf(fd), span);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### alignmentClass (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignmentclass"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `alignmentClass`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:26` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:30` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The alignment class of a dropdown with a span, or '' when none applies (Left, or full width). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3439,24 +3440,49 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:39`: `const className = alignmentClass(alignmentOf(fd), span);` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:60`: `const className = alignmentClass(alignmentOf(fd), span);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
+
+### cardAlignmentOf (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-cardalignmentof"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `cardAlignmentOf`, exported |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:40` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The alignment of a Contact Card definition (`left` when unset or unknown). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `fd`: {object} fd |
+| 8 | Return value | {'left'\|'right'} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `propOf (blocks/tcs-content/form/tcs-utils.js)` |
+| 11 | Consumers | alignField |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-layout.js:52`: `const right = cardAlignmentOf(fd) === 'right';` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ### alignField (tcs-layout.js) <a id="blocks-tcs-content-form-tcs-layout-js-alignfield"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `alignField`, exported |
-| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:36` |
+| 2 | Source file | `blocks/tcs-content/form/tcs-layout.js:50` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Applies a dropdown's alignment to its rendered wrapper. |
+| 4 | Purpose | Applies a dropdown's or a Contact Card's alignment to its rendered wrapper. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `wrapper`: {HTMLElement} wrapper; `fd`: {object} fd |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `alignmentOf`, `alignmentClass`, `spanOfElement (blocks/tcs-content/form/tcs-utils.js)` |
+| 10 | Dependencies | `alignmentOf`, `alignmentClass`, `cardAlignmentOf`, `spanOfElement (blocks/tcs-content/form/tcs-utils.js)` |
 | 11 | Consumers | none found in the repository |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3466,7 +3492,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | ef5a0fd 2026-12-31 |
+| 20 | Last verified revision | ef5a0fd 2026-12-31 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/form/tcs-score.js`
 
@@ -4480,7 +4506,7 @@ NOT VERIFIED Last commit: ef5a0fd 2026-12-31.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:121`: `const span = sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
+| 18 | Usage example | `blocks/tcs-content/form/tcs-conditions.js:125`: `? null : sharedSpan(spanOfElement(dropdown), spanOfElement(wrapper));` |
 | 19 | Known limitations | none known |
 | 20 | Last verified revision | ef5a0fd 2026-12-31 |
 
