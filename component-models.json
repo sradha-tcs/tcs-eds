@@ -1024,8 +1024,8 @@
       },
       {
         "component": "tab",
-        "label": "Additional",
-        "name": "additionalTab"
+        "label": "Additional properties",
+        "name": "additional-properties"
       },
       {
         "component": "text",

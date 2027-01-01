@@ -744,7 +744,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c11e86b 2026-12-31 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 942b4c5 2027-01-01.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -769,7 +769,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -794,7 +794,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:124`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -819,7 +819,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:160`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -844,7 +844,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:178`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -869,7 +869,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:128`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -894,7 +894,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:177`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -919,7 +919,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -944,7 +944,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -969,7 +969,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:407`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -994,7 +994,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:404`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1019,7 +1019,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:413`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1044,7 +1044,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1069,7 +1069,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1094,7 +1094,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:372`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1119,7 +1119,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:346`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1144,7 +1144,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1169,7 +1169,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1194,7 +1194,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:430`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1219,7 +1219,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:403`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1244,7 +1244,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:431`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1269,7 +1269,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:432`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1294,7 +1294,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:435`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `scripts/delayed.js`
 
@@ -1304,7 +1304,7 @@ No functions.
 
 ## `scripts/editor-support.js`
 
-Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Universal Editor live updates. Loaded only in the editor (the author adds it to the page), never on published pages. Adobe boilerplate plus two TCS changes: the loaders come from `scripts/scripts.js`, and `decorateProxySections()` runs after `decorateSections()`. Last commit: 942b4c5 2027-01-01.
 
 ### applyChanges (editor-support.js) <a id="scripts-editor-support-js-applychanges"></a>
 
@@ -1329,7 +1329,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:120`: `promiseChanges$ = applyChanges(event);` |
 | 19 | Known limitations | Blocks are re-decorated on a fresh element, never twice on the same one: block `decorate` must work on a fresh copy (`JS-09`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### attachEventListeners (editor-support.js) <a id="scripts-editor-support-js-attacheventlisteners"></a>
 
@@ -1354,7 +1354,7 @@ Universal Editor live updates. Loaded only in the editor (the author adds it to 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/editor-support.js:56`: `attachEventListeners(newMain);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `scripts/editor-support-rte.js`
 
@@ -1441,7 +1441,7 @@ Column Break item of a Columns Container: marks where a column starts and labels
 
 ## `blocks/tcs-containers/columns-container/columns-config.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 942b4c5 2027-01-01.
 
 ### text (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-text"></a>
 
@@ -1466,7 +1466,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-config.js:56`: `.filter(([key, { values }]) => values.includes(text(data[key])))` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### hasLayout (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-haslayout"></a>
 
@@ -1491,7 +1491,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:44`: `|| hasLayout(section.dataset);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### layoutClasses (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-layoutclasses"></a>
 
@@ -1516,7 +1516,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | `test/blocks/tcs-containers/columns-container/columns-config.test.mjs` |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-config.js:93`: `return [...layoutClasses(data), ...optionClasses(data)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### optionClasses (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-optionclasses"></a>
 
@@ -1541,7 +1541,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | `test/blocks/tcs-containers/columns-container/columns-config.test.mjs` |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-config.js:93`: `return [...layoutClasses(data), ...optionClasses(data)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### columnsClasses (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-columnsclasses"></a>
 
@@ -1566,7 +1566,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | `test/blocks/tcs-containers/columns-container/columns-config.test.mjs` |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:91`: `block.classList.add('columns-container', ...columnsClasses(section.dataset));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### sectionClasses (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-sectionclasses"></a>
 
@@ -1591,7 +1591,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | `test/blocks/tcs-containers/columns-container/columns-config.test.mjs` |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:88`: `section.classList.add('columns-container-section', ...sectionClasses(section.dataset));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### backgroundImageOf (columns-config.js) <a id="blocks-tcs-containers-columns-container-columns-config-js-backgroundimageof"></a>
 
@@ -1616,11 +1616,11 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | `test/blocks/tcs-containers/columns-container/columns-config.test.mjs` |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:108`: `const image = backgroundImageOf(section.dataset);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `blocks/tcs-containers/columns-container/columns-container.js`
 
-Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: 0ec8e14 2026-12-27 (+ uncommitted changes).
+Columns Container block (synthetic, built by `columns-sections.js`): groups the section content into columns at each Column Break. Last commit: 942b4c5 2027-01-01.
 
 ### perRow (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-perrow"></a>
 
@@ -1645,7 +1645,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:96`: `` block.classList.add(`columns-container-${perRow(block, shown.length)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0ec8e14 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### createColumn (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-createcolumn"></a>
 
@@ -1670,7 +1670,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:80`: `if (marker || !columns.length) columns.push(createColumn(marker));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0ec8e14 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### hint (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-hint"></a>
 
@@ -1695,7 +1695,7 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-container.js:91`: `column.append(hint('Add the components of this column after it.'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0ec8e14 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorate (columns-container.js) <a id="blocks-tcs-containers-columns-container-columns-container-js-decorate"></a>
 
@@ -1720,11 +1720,11 @@ Columns Container block (synthetic, built by `columns-sections.js`): groups the 
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | loaded by loadBlock() on the block built by buildColumnsSections(); authors add a Columns Container section |
 | 19 | Known limitations | Second call is a no-op (columns or the empty hint found; verified). Column Break anchor and hide changes in the editor show after the section re-renders. |
-| 20 | Last verified revision | 0ec8e14 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `blocks/tcs-containers/columns-container/columns-sections.js`
 
-Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only. Last commit: deb1e63 2026-12-27 (+ uncommitted changes).
+Page-level step of the Columns Container section: wraps the content of each Columns Container section in one synthetic `columns-container` block. Called from `decorateMain()` and the editor section update only. Last commit: 942b4c5 2027-01-01.
 
 ### isColumnsSection (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-iscolumnssection"></a>
 
@@ -1749,7 +1749,7 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-containers/columns-container/columns-sections.js:85`: `if (!isColumnsSection(section)) return;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### prepareColumnsSections (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-preparecolumnssections"></a>
 
@@ -1774,7 +1774,7 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | Whether AEM renders the `classes_*` fields of a section model as section-metadata rows or as classes is NOT VERIFIED; both are read. Idempotent (only sections without `data-section-status`). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### buildColumnsSections (columns-sections.js) <a id="blocks-tcs-containers-columns-container-columns-sections-js-buildcolumnssections"></a>
 
@@ -1799,7 +1799,7 @@ Page-level step of the Columns Container section: wraps the content of each Colu
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js` `decorateMain()`: `buildColumnsSections(main);` |
 | 19 | Known limitations | Idempotent: skips a section that already has `.columns-container-wrapper` (verified, migration round). |
-| 20 | Last verified revision | deb1e63 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `blocks/tcs-containers/embed/embed-url.js`
 
@@ -2656,7 +2656,7 @@ NOT VERIFIED Last commit: c11e86b 2026-12-31.
 
 ## `blocks/tcs-proxy/proxy-section/proxy-section.js`
 
-TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 1bef22d 2026-12-27 (+ uncommitted changes).
+TCS Proxy Section: maps the TCS section properties to classes, the background image layer and the anchor id. Runs after Adobe's `decorateSections()` from `decorateMain()` and from `editor-support.js`. Last commit: 942b4c5 2027-01-01.
 
 ### warn (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-warn"></a>
 
@@ -2681,7 +2681,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:63`: `warn(id` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateAnchor (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateanchor"></a>
 
@@ -2706,7 +2706,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:178`: `decorateAnchor(section);` |
 | 19 | Known limitations | For a section that isn't in the document yet (fragment), uniqueness is checked inside the fragment only, so a fragment can repeat a page anchor (G-22, validation R3-4). |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### imageSources (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-imagesources"></a>
 
@@ -2731,7 +2731,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:116`: `const sources = imageSources(image.src);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### cssUrl (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-cssurl"></a>
 
@@ -2756,7 +2756,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:143`: `layer.style.setProperty('--section-background-image', cssUrl(sources.narrow));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateBackgroundImage (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decoratebackgroundimage"></a>
 
@@ -2781,7 +2781,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:177`: `if (config.image) decorateBackgroundImage(section, config.image, eager);` |
 | 19 | Known limitations | Skips sections that already have a background layer (idempotent). The image is added by JavaScript, so it isn't in the initial HTML. |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### enhanceSection (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-enhancesection"></a>
 
@@ -2806,7 +2806,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-proxy/proxy-section/proxy-section.js:193`: `enhanceSection(section, section === firstSection);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ### decorateProxySections (proxy-section.js) <a id="blocks-tcs-proxy-proxy-section-proxy-section-js-decorateproxysections"></a>
 
@@ -2831,7 +2831,7 @@ TCS Proxy Section: maps the TCS section properties to classes, the background im
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateProxySections(main)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 1bef22d 2026-12-27 (+ uncommitted changes) |
+| 20 | Last verified revision | 942b4c5 2027-01-01 |
 
 ## `blocks/tcs-proxy/proxy-section/section-config.js`
 

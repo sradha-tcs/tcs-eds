@@ -135,42 +135,7 @@
           ]
         },
         {
-          "component": "tab",
-          "label": "Additional",
-          "name": "additionalTab"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_anchor"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_hide-block"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_animation"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_paddingLeft"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_paddingRight"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_paddingTop"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_paddingBottom"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_marginLeft"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_marginRight"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_marginTop"
-        },
-        {
-          "...": "../../../models/_additional-properties.json#/fields/classes_marginBottom"
+          "...": "../../../models/_additional-properties.json#/fields"
         }
       ]
     }

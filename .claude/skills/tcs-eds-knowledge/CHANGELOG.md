@@ -7,9 +7,9 @@ Each entry: date, change, the repository revision the affected knowledge was ver
 - **`columns-container` model:** the Proxy Section field import is gone. Own tabs:
   Content (`containerBgColor`, `sectionWidth` default `full-width`, `backgroundImage`,
   `backgroundImageAlt`), Layout (unchanged fields; `columnsFrom` default now `desktop` in
-  the model and the template) and Additional (the shared `classes_*` fields referenced one
-  by one, as Column Break does). `containerAnimation` / `containerHide` removed from the
-  dialog; saved values still apply.
+  the model and the template) and Additional properties (the whole shared tab, one
+  `_additional-properties.json#/fields` import, as Modal and the other blocks do).
+  `containerAnimation` / `containerHide` removed from the dialog; saved values still apply.
 - **Runtime:** `prepareColumnsSections()` (new, before `decorateSections()` in
   `decorateMain()` and editor section updates) marks the sections; `decorateProxySections()`
   skips `.columns-container-section`; `buildColumnsSections()` applies the Content classes

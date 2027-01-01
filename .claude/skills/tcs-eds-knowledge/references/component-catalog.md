@@ -22,7 +22,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | c11e86b 2026-12-31 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 942b4c5 2027-01-01 (+ uncommitted changes) |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [modal](#modal) | TCS Content | `section`, `columns-container` | `modal` | loadBlock() via BLOCK_PATHS `tcs-content/modal` | deb1e63 2026-12-27 |
@@ -31,7 +31,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `button` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | c11e86b 2026-12-31 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 942b4c5 2027-01-01 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | none | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -80,7 +80,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 4 | Folder path | `blocks/tcs-containers/columns-container/`; model file `blocks/tcs-containers/columns-container/_columns-container.json` |
 | 5 | Static or dynamic | static (class 1, `repository-boundaries.md`) |
 | 6 | Business purpose | A section type that lays its components out in up to 4 columns; each Column Break starts a column. Its own tabs, no Proxy Section fields: Content (BG Color, Width Type, Background Image and alt text), Layout (columns per row, gap, alignment, side by side from desktop (75rem, the default for new containers) or tablet (37.5rem)) and Additional (the shared Anchor ID, Hide block, Animation, Padding and Margin options, applied to the synthetic block). |
-| 7 | Authoring properties | model `columns-container` (tabs: Content, Layout, Additional): `containerBgColor`, select, "BG Color", options `(empty)` / `bg-grey` / `bg-dark` / `bg-dark-green` / `bg-navy-color`, default `""`; `sectionWidth`, select, "Width Type", options `full-width` / `fixed-width`, default `"full-width"`; `backgroundImage`, reference, "Background Image"; `backgroundImageAlt`, text, "Image alt text"; `columnsPerRow`, select, "Columns per row", options `auto` / `1` / `2` / `3` / `4`, default `"auto"`; `columnsGap`, select, "Gap", options `none` / `small` / `medium` / `large` / `xlarge`, default `"medium"`; `columnsAlign`, select, "Vertical alignment", options `top` / `middle` / `bottom` / `stretch`, default `"top"`; `columnsFrom`, select, "Side by side from", options `tablet` / `desktop`, default `"desktop"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
+| 7 | Authoring properties | model `columns-container` (tabs: Content, Layout, Additional properties): `containerBgColor`, select, "BG Color", options `(empty)` / `bg-grey` / `bg-dark` / `bg-dark-green` / `bg-navy-color`, default `""`; `sectionWidth`, select, "Width Type", options `full-width` / `fixed-width`, default `"full-width"`; `backgroundImage`, reference, "Background Image"; `backgroundImageAlt`, text, "Image alt text"; `columnsPerRow`, select, "Columns per row", options `auto` / `1` / `2` / `3` / `4`, default `"auto"`; `columnsGap`, select, "Gap", options `none` / `small` / `medium` / `large` / `xlarge`, default `"medium"`; `columnsAlign`, select, "Vertical alignment", options `top` / `middle` / `bottom` / `stretch`, default `"top"`; `columnsFrom`, select, "Side by side from", options `tablet` / `desktop`, default `"desktop"`; plus the 11 shared block options of the Additional properties tab (`models/_additional-properties.json`) |
 | 8 | Default values | `containerBgColor` = `""`, `sectionWidth` = `"full-width"`, `columnsPerRow` = `"auto"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"desktop"` |
 | 9 | Variations | none (no `classes` field); shared block options (anchor, hide, animation, padding, margin) are not variations |
 | 10 | Allowed parents | `main` |
@@ -95,7 +95,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 942b4c5 2027-01-01 (+ uncommitted changes) |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `prepareColumnsSections()` before `decorateSections()` and `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -392,7 +392,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | c11e86b 2026-12-31 (+ uncommitted changes) |
+| 22 | Last verified revision | 942b4c5 2027-01-01 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `contentWidth`, `styleMode`, `backgroundColorLight`, `backgroundColorDark`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `backgroundOverlay`, `backgroundPosition`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
