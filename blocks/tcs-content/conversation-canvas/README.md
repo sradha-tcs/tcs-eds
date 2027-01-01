@@ -240,8 +240,9 @@ button is grey (Figma "Inactive") while the field is empty.
 
   A page is found by the last part of its path or by its title written the same way
   (`events`, `news-events` or "News & Events" all take the 5th place on level 1).
-- **Names:** the page's title in the index, else the last part of its path written out
-  (`who-we-are` → "Who we are"). The index has no titles today, so `/events` shows "Events".
+- **Names:** the page's title in the index (the Title of its page properties, indexed from
+  `og:title` by `helix-query.yaml`), else the last part of its path written out
+  (`who-we-are` → "Who we are"). A page gets its title in the index when it is published.
 - **Empty root:** without a Menu root path, the menu starts at the top folder of the current
   page and steps down while a level has only one page (`/us` → `/us/en` → `/us/en/home`).
 - **Levels:** Menu depth sets how many page levels the menu lists (1, 2, 3 or more). Level 1

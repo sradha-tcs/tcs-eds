@@ -2197,7 +2197,7 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/conversation-canvas/canvas-config.js`
 
-Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 03a951f 2027-01-01 (+ uncommitted changes).
+Pure settings and rules of the Conversation Canvas: labels, link safety, site paths, the menu tree from the query index and the quick-action style. No DOM. Unit-tested. Last commit: 0702687 2027-01-01.
 
 ### promptList (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-promptlist"></a>
 
@@ -2222,7 +2222,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:161`: `prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### parseMenuDepth (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-parsemenudepth"></a>
 
@@ -2247,7 +2247,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:186`: `depth: parseMenuDepth(textOf(fields.menudepth)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### toSitePath (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-tositepath"></a>
 
@@ -2272,7 +2272,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:334`: `const currentPath = toSitePath(window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### pageLink (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-pagelink"></a>
 
@@ -2297,7 +2297,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:112`: `link.href = pageLink(page.path, window.location.pathname);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### childrenOf (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-childrenof"></a>
 
@@ -2322,7 +2322,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:148`: `let children = childrenOf(paths, root);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### defaultMenuRoot (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-defaultmenuroot"></a>
 
@@ -2347,7 +2347,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:336`: `const menuRoot = toSitePath(root) || defaultMenuRoot(paths, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### menuTitle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutitle"></a>
 
@@ -2372,7 +2372,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:254`: `title: menuTitle(byPath.get(path)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### asPageName (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-aspagename"></a>
 
@@ -2397,7 +2397,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:215`: `const names = [path.split('/').filter(Boolean).pop(), asPageName(title)];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### menuPlace (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menuplace"></a>
 
@@ -2422,7 +2422,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `menuPlace({ path: '/us/en/home/events', title: 'Events' }, 1) // 4` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### inMenuOrder (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-inmenuorder"></a>
 
@@ -2447,7 +2447,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:252`: `const branch = (parent, level) => inMenuOrder(childrenOf(paths, parent).map((path) => ({` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildMenuTree (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-buildmenutree"></a>
 
@@ -2472,7 +2472,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:337`: `const pages = buildMenuTree(rows, menuRoot, depth);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### menuTrail (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-menutrail"></a>
 
@@ -2497,7 +2497,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:309`: `const trail = menuTrail(pages, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### rowFor (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-rowfor"></a>
 
@@ -2522,7 +2522,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-config.js:312`: `if (page.children.length) return { owner: rowFor(trail), suggestions: false };` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### openingView (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-openingview"></a>
 
@@ -2547,7 +2547,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:346`: `const opening = openingView(pages, currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### previousView (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-previousview"></a>
 
@@ -2572,7 +2572,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:141`: `const target = previousView(view).owner.at(-1);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### actionStyle (canvas-config.js) <a id="blocks-tcs-content-conversation-canvas-canvas-config-js-actionstyle"></a>
 
@@ -2597,7 +2597,7 @@ Pure settings and rules of the Conversation Canvas: labels, link safety, site pa
 | 17 | Existing tests | `test/blocks/tcs-content/conversation-canvas/canvas-config.test.mjs` (`node --test test/`) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:285`: `const { view, type, icon } = actionStyle(values, formatting);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 03a951f 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-controller.js`
 
@@ -3209,7 +3209,7 @@ Pure rules of the floating journey: the role of each Canvas and, for one scroll 
 
 ## `blocks/tcs-content/conversation-canvas/canvas-menu.js`
 
-The Canvas site menu: one row of pills under the bar, built from the query index. The row depends on the current page (main row, a page's sub-pages, or suggestion pills at the last level); from level 2 a chevron opens a panel of sub-pages on hover or click; Back goes up one level (Figma "Navigation", 11:90). Last commit: 0d977bc 2026-12-31 (+ uncommitted changes).
+The Canvas site menu: one row of pills under the bar, built from the query index. The row depends on the current page (main row, a page's sub-pages, or suggestion pills at the last level); from level 2 a chevron opens a panel of sub-pages on hover or click; Back goes up one level (Figma "Navigation", 11:90). Last commit: 0702687 2027-01-01.
 
 ### fetchQueryIndex (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fetchqueryindex"></a>
 
@@ -3234,7 +3234,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:333`: `const rows = await fetchQueryIndex();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### containsPath (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-containspath"></a>
 
@@ -3259,7 +3259,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:91`: `return page.path === path || page.children.some((child) => containsPath(child, path));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### listItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-listitem"></a>
 
@@ -3284,7 +3284,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:174`: `return listItem(link);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### menuLink (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-menulink"></a>
 
@@ -3309,7 +3309,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:172`: `const link = menuLink(child, 'conversation-canvas-nav-panel-link', currentPath);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### homePill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-homepill"></a>
 
@@ -3334,7 +3334,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:289`: `if (home) list.append(listItem(homePill(home, currentPath)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### backPill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-backpill"></a>
 
@@ -3359,7 +3359,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:286`: `list.append(listItem(backPill(view)), ...suggestions);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### subPagesPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-subpagespanel"></a>
 
@@ -3384,7 +3384,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:201`: `return listItem(pill, subPagesPanel(page, panelId, currentPath));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### groupItem (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-groupitem"></a>
 
@@ -3409,7 +3409,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:295`: `` const item = groupItem(page, `${nav.id}-panel-${index + 1}`, currentPath); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### suggestionPill (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-suggestionpill"></a>
 
@@ -3434,7 +3434,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:285`: `const suggestions = MENU_SUGGESTIONS.map((text) => listItem(suggestionPill(text)));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### showPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showpanel"></a>
 
@@ -3459,7 +3459,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:239`: `if (menu.panel && menu.panel.item !== item) showPanel(menu.panel.item, false);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### setPanel (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-setpanel"></a>
 
@@ -3484,7 +3484,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:255`: `setPanel(nav, item, open?.item === item && open.pinned);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### watchHover (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-watchhover"></a>
 
@@ -3509,7 +3509,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:296`: `watchHover(nav, item);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### showView (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-showview"></a>
 
@@ -3534,7 +3534,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:309`: `showView(nav, previousView(menus.get(nav).view));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### goBack (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-goback"></a>
 
@@ -3559,7 +3559,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/canvas-menu.js:382`: `goBack(nav);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### resetMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-resetmenu"></a>
 
@@ -3584,7 +3584,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `resetMenu(nav)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### fillMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-fillmenu"></a>
 
@@ -3609,7 +3609,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:190`: `filled = filled || fillMenu(nav, options);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### createMenu (canvas-menu.js) <a id="blocks-tcs-content-conversation-canvas-canvas-menu-js-createmenu"></a>
 
@@ -3634,7 +3634,7 @@ The Canvas site menu: one row of pills under the bar, built from the query index
 | 17 | Existing tests | none (DOM; the tree rules are tested in canvas-config; checked on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:183`: `` const nav = createMenu(`${id}-menu`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 0d977bc 2026-12-31 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ## `blocks/tcs-content/conversation-canvas/canvas-prompts.js`
 
@@ -4000,7 +4000,7 @@ Pure colour rules: whether the page behind a floating search bar is light or dar
 
 ## `blocks/tcs-content/conversation-canvas/conversation-canvas.js`
 
-Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: 8a40c0c 2027-01-01 (+ uncommitted changes).
+Conversation Canvas block: reads the key-value rows and builds the Default, Secondary or Primary (sticky) Canvas; exports `setConversationCanvasFilters` for the Secondary suggestions. Last commit: 0702687 2027-01-01.
 
 ### nextId (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-nextid"></a>
 
@@ -4025,7 +4025,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:378`: `const id = nextId();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### readRows (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-readrows"></a>
 
@@ -4050,7 +4050,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:471`: `const { fields, items } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildBackground (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildbackground"></a>
 
@@ -4075,7 +4075,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:385`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildIntro (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildintro"></a>
 
@@ -4100,7 +4100,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:385`: `const parts = [buildBackground(fields), buildIntro(fields), slot];` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### textsOf (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-textsof"></a>
 
@@ -4125,7 +4125,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:161`: `prompts: promptList(textOf(fields.searchplaceholder), textsOf(fields.searchprompts)),` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildSearch (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildsearch"></a>
 
@@ -4150,7 +4150,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:265`: `` bar.append(toggle, buildSearch(fields, `${id}-question`)); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildMenu (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildmenu"></a>
 
@@ -4175,7 +4175,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:262`: `const { backdrop, toggle, nav } = buildMenu(row, fields, id, loadMenuNow);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildRow (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildrow"></a>
 
@@ -4200,7 +4200,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:379`: `const row = buildRow(fields, { id });` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildAction (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildaction"></a>
 
@@ -4225,7 +4225,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:342`: `const action = buildAction(item, pills);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildEditorHint (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildeditorhint"></a>
 
@@ -4250,7 +4250,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:344`: `return item.dataset.aueResource ? buildEditorHint(item) : null;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### buildActions (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-buildactions"></a>
 
@@ -4275,7 +4275,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:393`: `parts.push(buildActions(block, items));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### joinsJourney (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-joinsjourney"></a>
 
@@ -4300,7 +4300,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:396`: `if (joinsJourney(block)) {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### decoratePanel (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decoratepanel"></a>
 
@@ -4325,7 +4325,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:473`: `else decoratePanel(block, fields, items);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### decoratePrimary (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorateprimary"></a>
 
@@ -4350,7 +4350,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `blocks/tcs-content/conversation-canvas/conversation-canvas.js:472`: `if (block.classList.contains(STYLES.PRIMARY)) decoratePrimary(block, fields);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### setConversationCanvasFilters (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-setconversationcanvasfilters"></a>
 
@@ -4375,7 +4375,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `setConversationCanvasFilters(block, ['Careers', { label: 'Investors', href: '/us/en/home/investors' }])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ### decorate (conversation-canvas.js) <a id="blocks-tcs-content-conversation-canvas-conversation-canvas-js-decorate"></a>
 
@@ -4400,7 +4400,7 @@ Conversation Canvas block: reads the key-value rows and builds the Default, Seco
 | 17 | Existing tests | none (DOM; checked manually on the local preview) |
 | 18 | Usage example | `` called by `loadBlock()`; not called directly `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 8a40c0c 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 0702687 2027-01-01 |
 
 ## `blocks/tcs-content/modal/modal.js`
 

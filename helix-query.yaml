@@ -8,6 +8,10 @@ indices:
       - '/**.json'
     target: /query-index.json
     properties:
+      # the page title from the page properties (used by the Conversation Canvas menu pills)
+      title:
+        select: head > meta[property="og:title"]
+        value: attribute(el, "content")
       lastModified:
         select: none
         value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
