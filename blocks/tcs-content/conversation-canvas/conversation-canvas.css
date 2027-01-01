@@ -145,6 +145,11 @@ main > .section.full-width .conversation-canvas {
   line-height: var(--line-height-display-1);
   letter-spacing: var(--letter-spacing-display-1);
   text-wrap: balance;
+
+  /* Figma shows the title on 2 balanced lines ("Let’s build the / future together") on
+     tablet and desktop. 12em is narrower than the whole title and wider than each half, in
+     any font, so it always breaks in 2; em follows the title size at every breakpoint. */
+  max-inline-size: 12em;
 }
 
 .conversation-canvas .conversation-canvas-title-bigger {

@@ -52,7 +52,7 @@ A key-value block: one row per field (`field name | value`), then one row per
 | BG Background Image | `backgroundImage` | image | Replaces the glows. Decorative (`alt=""`). |
 | Icon, Icon Alt Text | `icon`, `iconAlt` | image, text | No alt text: the icon is decoration. |
 | Eyebrow | `eyebrow` | text | |
-| Title | `title` | text | Always a level 2 heading. |
+| Title | `title` | text | Always a level 2 heading. At most 12 times its text size wide, in balanced lines, so "Let’s build the future together" is on 2 lines at every screen size (Figma). |
 | Title Type | `titleSize` | select | Default (empty), Bigger Title `bigger`, Medium Title `medium`. Only the size changes. |
 | Text | `text` | rich text | |
 | Menu → Menu root path | `menuRootPath` | page | Empty: see "Site menu" |
