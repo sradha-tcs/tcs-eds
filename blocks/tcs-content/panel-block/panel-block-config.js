@@ -66,16 +66,13 @@ export function uniqueId(base, isTaken) {
 }
 
 /**
- * The item shown or opened first: the one the URL hash names, else the first
- * item with Active Panel on, else the first item.
- * @param {{ id: string, active: boolean }[]} items The block's items, in order
- * @param {string} [hashId] The URL hash without "#"
+ * The item shown or opened first: the first item with Active Panel on, else the first
+ * item.
+ * @param {{ active: boolean }[]} items The block's items, in order
  * @returns {number} The item index, or -1 when there are no items
  */
-export function initialIndex(items, hashId = '') {
+export function initialIndex(items) {
   if (!items.length) return -1;
-  const fromHash = hashId ? items.findIndex((item) => item.id === hashId) : -1;
-  if (fromHash >= 0) return fromHash;
   const active = items.findIndex((item) => item.active);
   return active >= 0 ? active : 0;
 }

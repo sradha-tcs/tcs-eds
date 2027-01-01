@@ -22,8 +22,8 @@ import {
  * Block classes: the Panel Type (tabs | accordion) and, for tabs, the Orientation
  * (horizontal | vertical).
  *
- * Panel IDs: made from the Title, unique on the page. A link to #id selects the tab
- * or opens the accordion item.
+ * Tab IDs: made from the Title, unique on the page; they link each tab to its panel.
+ * Links to the block use its Anchor ID (Additional properties), not the items.
  * Universal Editor: a Panel Item's instrumentation is on the element that holds its
  * Description (the tab panel, or the details), so the content tree and edits match the
  * item; selecting an item shows it, and an edit keeps the item shown.
@@ -35,7 +35,6 @@ const UNTIL_FOUND = 'onbeforematch' in HTMLElement.prototype;
 /** Label of a Panel Item without a Title, shown only in Universal Editor so it can be selected. */
 const UNTITLED = 'Untitled Panel Item';
 let groupCount = 0;
-let hashListening = false;
 let selectListening = false;
 
 /**
@@ -262,7 +261,6 @@ function buildAccordion(block, items, opened) {
   const details = items.map((item, i) => {
     const disclosure = document.createElement('details');
     disclosure.className = 'panel-block-item';
-    disclosure.id = item.id;
     disclosure.name = group;
     disclosure.open = i === opened;
     const summary = document.createElement('summary');
@@ -288,39 +286,6 @@ function buildAccordion(block, items, opened) {
 }
 
 /**
- * Shows a Panel Item: selects its tab or opens its accordion item.
- * @param {Element} target A tab panel or an accordion item of a Panel Block
- * @returns {Element|null} The element to scroll to, or null when target is neither
- */
-function showItem(target) {
-  const block = target.closest('.panel-block');
-  if (!block) return null;
-  if (target.matches('.panel-block-item')) {
-    target.open = true;
-    return target;
-  }
-  if (target.matches('[role="tabpanel"]')) {
-    selectTab(block, [...target.parentElement.children].indexOf(target));
-    return block;
-  }
-  return null;
-}
-
-/**
- * Selects the tab or opens the accordion item the URL hash names, if it is in a Panel Block.
- */
-function showFromHash() {
-  let id = '';
-  try {
-    id = decodeURIComponent(window.location.hash.slice(1));
-  } catch {
-    return; // a malformed hash names no item
-  }
-  const target = id && document.getElementById(id);
-  if (target) showItem(target)?.scrollIntoView();
-}
-
-/**
  * Universal Editor: selecting a Panel Item (canvas or content tree) shows its tab or
  * opens it, so a hidden item can be seen and edited.
  * @param {CustomEvent} event aue:ui-select
@@ -330,7 +295,12 @@ function showSelected(event) {
   if (!resource) return;
   const element = document.querySelector(`[data-aue-resource="${CSS.escape(resource)}"]`);
   const item = element?.closest('.panel-block-panel, .panel-block-item');
-  if (item) showItem(item);
+  if (!item) return;
+  if (item.matches('.panel-block-item')) {
+    item.open = true;
+    return;
+  }
+  selectTab(item.closest('.panel-block'), [...item.parentElement.children].indexOf(item));
 }
 
 /**
@@ -349,19 +319,14 @@ function shownBefore(block) {
 }
 
 /**
- * The page-wide listeners, added once for all Panel Blocks: #id links, and in
- * Universal Editor the selection of a Panel Item.
+ * Universal Editor only: one page-wide listener for the selection of a Panel Item,
+ * added once for all Panel Blocks.
  */
 function listenOnce() {
-  if (!hashListening) {
-    hashListening = true;
-    window.addEventListener('hashchange', showFromHash);
-  }
-  if (!selectListening && isEditor()) {
-    selectListening = true;
-    // capture: also reached when the editor dispatches the event on main
-    document.addEventListener('aue:ui-select', showSelected, true);
-  }
+  if (selectListening || !isEditor()) return;
+  selectListening = true;
+  // capture: also reached when the editor dispatches the event on main
+  document.addEventListener('aue:ui-select', showSelected, true);
 }
 
 /**
@@ -392,7 +357,7 @@ export default function decorate(block) {
   // after an edit in Universal Editor, keep showing the item the author was on
   const kept = shownBefore(block);
   const keptIndex = kept ? items.findIndex((item) => item.row.dataset.aueResource === kept) : -1;
-  const index = keptIndex >= 0 ? keptIndex : initialIndex(items, window.location.hash.slice(1));
+  const index = keptIndex >= 0 ? keptIndex : initialIndex(items);
   block.replaceChildren(...(config.variant === 'accordion'
     ? buildAccordion(block, items, index)
     : buildTabs(block, items, config, index)));

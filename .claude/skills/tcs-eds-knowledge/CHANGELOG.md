@@ -97,6 +97,18 @@ Each entry: date, change, the repository revision the affected knowledge was ver
   tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at 1440/375/320
   px, editor mode (Untitled Panel Item, Title and Description under each item), Lighthouse
   100/100/100/100 mobile and desktop (two runs).
+- **No item-level links** (user decision: the shared Anchor ID links to the block; verified
+  that `anchor-*` on a Panel Block sets its id and the link scrolls it clear of the
+  header, via `block-options.css`). Removed `showFromHash()`, the `hashchange` listener,
+  `showItem()` (folded into `showSelected()`), the hash argument of `initialIndex()` and
+  its test, the accordion items' ids and the block's own `scroll-margin` rules. Tab
+  panels keep their Title-based ids for `aria-controls` / `aria-labelledby`. Note:
+  Chromium still reveals a `hidden=until-found` panel on a link to its id (native
+  fragment navigation fires `beforematch`, the same path as Find in page); kept, as
+  turning it off would drop Find in page for hidden tabs. Checked: 15/15 panel-block and
+  100/100 unit tests, lint and strict complexity 0, builds 209/209 and 86/86, axe 0 at
+  1440/375/320 px, editor selection still shows the tab / opens the item, Lighthouse
+  100/100/100/100 mobile and desktop (two runs).
 
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 

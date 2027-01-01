@@ -77,23 +77,12 @@ describe('uniqueId', () => {
 });
 
 describe('initialIndex', () => {
-  const items = [
-    { id: 'a', active: false },
-    { id: 'b', active: true },
-    { id: 'c', active: true },
-  ];
-
-  it('prefers the item named by the URL hash', () => {
-    assert.equal(initialIndex(items, 'c'), 2);
-  });
-
-  it('else the first active item', () => {
-    assert.equal(initialIndex(items), 1);
-    assert.equal(initialIndex(items, 'unknown'), 1);
+  it('prefers the first item with Active Panel on', () => {
+    assert.equal(initialIndex([{ active: false }, { active: true }, { active: true }]), 1);
   });
 
   it('else the first item, and -1 without items', () => {
-    assert.equal(initialIndex([{ id: 'a', active: false }, { id: 'b', active: false }]), 0);
+    assert.equal(initialIndex([{ active: false }, { active: false }]), 0);
     assert.equal(initialIndex([]), -1);
   });
 });

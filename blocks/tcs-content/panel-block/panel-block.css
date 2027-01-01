@@ -5,10 +5,6 @@
  * No hover style (agreed design). Focus uses the global :focus-visible ring.
  */
 
-.panel-block {
-  scroll-margin-block-start: var(--sticky-header-offset);
-}
-
 /* ------------------------------------------------------------------ tabs */
 
 .panel-block.tabs .panel-block-tablist {
@@ -103,7 +99,6 @@
    the title and the line (Figma: "List Item - Accordian", 4453:80496) */
 .panel-block .panel-block-item {
   border-block-end: var(--border-width-100) solid var(--color-border-strong);
-  scroll-margin-block-start: var(--sticky-header-offset);
 }
 
 .panel-block .panel-block-summary {
