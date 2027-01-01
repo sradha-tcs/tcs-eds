@@ -7,7 +7,9 @@ import {
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
 import decorateProxySections from '../blocks/tcs-proxy/proxy-section/proxy-section.js';
-import buildColumnsSections from '../blocks/tcs-containers/columns-container/columns-sections.js';
+import buildColumnsSections, {
+  prepareColumnsSections,
+} from '../blocks/tcs-containers/columns-container/columns-sections.js';
 import {
   decorateButtons,
   decorateMain,
@@ -83,6 +85,7 @@ async function applyChanges(event) {
           decorateButtons(newSection);
           decorateIcons(newSection);
           decorateRichtext(newSection);
+          prepareColumnsSections(parentElement);
           decorateSections(parentElement);
           decorateProxySections(parentElement);
           buildColumnsSections(parentElement);

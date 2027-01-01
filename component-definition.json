@@ -104,10 +104,11 @@
                   "name": "Columns Container",
                   "model": "columns-container",
                   "filter": "columns-container",
+                  "sectionWidth": "full-width",
                   "columnsPerRow": "auto",
                   "columnsGap": "medium",
                   "columnsAlign": "top",
-                  "columnsFrom": "tablet"
+                  "columnsFrom": "desktop"
                 }
               }
             }

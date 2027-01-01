@@ -2,6 +2,23 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-01: Columns Container without Proxy Section fields (verified on branch `feature/bala` from `tcs-eds` `a93c053`, uncommitted)
+
+- **`columns-container` model:** the Proxy Section field import is gone. Own tabs:
+  Content (`containerBgColor`, `sectionWidth` default `full-width`, `backgroundImage`,
+  `backgroundImageAlt`), Layout (unchanged fields; `columnsFrom` default now `desktop` in
+  the model and the template) and Additional (the shared `classes_*` fields referenced one
+  by one, as Column Break does). `containerAnimation` / `containerHide` removed from the
+  dialog; saved values still apply.
+- **Runtime:** `prepareColumnsSections()` (new, before `decorateSections()` in
+  `decorateMain()` and editor section updates) marks the sections; `decorateProxySections()`
+  skips `.columns-container-section`; `buildColumnsSections()` applies the Content classes
+  and reuses the now exported `decorateBackgroundImage()`. Class mapping moved to the pure
+  `columns-config.js` (unit-tested).
+- **NOT VERIFIED:** whether AEM renders `classes_*` fields of a section model as
+  section-metadata rows or as classes of the section-metadata element; both are read.
+  Dark Green uses an inline placeholder colour until a TCS token exists.
+
 ## 2026-12-31: conditional page properties (verified on branch `feature/page-property` from `tcs-eds` `88184dd`)
 
 - **`proxy-page`:** Feature Type, Featured Image and Featured Priority have the condition
