@@ -246,16 +246,17 @@
 
 /*
  * Buttons: the global primary and secondary buttons, with the arrow of the Figma CTAs
- * [24px arrow, 24 / 16 inline padding], as the approved Image Collage drew it: a mask
- * in the text colour. The no-arrow styles leave it out. In forced colours (Windows
- * high contrast) it is painted in the system link colour, like the link text.
+ * [24px arrow, 24 / 16 inline padding]: the script adds the icon element after the
+ * label (not for the no-arrow styles), and it is painted in the text colour with
+ * icons/arrow-right.svg as a mask, as the approved Image Collage did. An <img> icon
+ * could not follow the text colour. In forced colours (Windows high contrast) it is
+ * painted in the system link colour, like the link text.
  */
 .image-composition .image-composition-ctas a.button:not(.no-arrow) {
   padding-inline-end: var(--space-400);
 }
 
-.image-composition .image-composition-ctas a.button:not(.no-arrow)::after {
-  content: '';
+.image-composition .image-composition-cta-icon {
   flex: none;
   inline-size: var(--icon-size-s);
   block-size: var(--icon-size-s);
@@ -267,7 +268,7 @@
 }
 
 @media (forced-colors: active) {
-  .image-composition .image-composition-ctas a.button:not(.no-arrow)::after {
+  .image-composition .image-composition-cta-icon {
     forced-color-adjust: none;
     background-color: linktext;
   }

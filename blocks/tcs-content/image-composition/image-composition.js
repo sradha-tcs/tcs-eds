@@ -324,6 +324,12 @@ function buildCta(cta, cell, textCell) {
   } else {
     link.textContent = cta.text;
   }
+  if (cta.arrow) {
+    // the arrow icon (icons/arrow-right.svg, painted in the text colour by the CSS)
+    const icon = element('span', 'image-composition-cta-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    link.append(icon);
+  }
   link.href = cta.href;
   if (cta.newWindow) {
     link.target = '_blank';
