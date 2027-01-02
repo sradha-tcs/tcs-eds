@@ -3583,7 +3583,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/stats/stats.js`
 
-NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
+NOT VERIFIED Last commit: b1271a4 2027-01-02.
 
 ### normalizeKey (stats.js) <a id="blocks-tcs-content-stats-stats-js-normalizekey"></a>
 
@@ -3608,7 +3608,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:60`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### styleOf (stats.js) <a id="blocks-tcs-content-stats-stats-js-styleof"></a>
 
@@ -3633,7 +3633,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:137`: `` block.classList.add(`stats-${styleOf(style)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### hasContent (stats.js) <a id="blocks-tcs-content-stats-stats-js-hascontent"></a>
 
@@ -3658,7 +3658,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:86`: `return items.filter((nodes) => nodes.some(hasContent));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### readRows (stats.js) <a id="blocks-tcs-content-stats-stats-js-readrows"></a>
 
@@ -3683,7 +3683,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:135`: `const { list, style } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### groupByRule (stats.js) <a id="blocks-tcs-content-stats-stats-js-groupbyrule"></a>
 
@@ -3708,7 +3708,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:98`: `return [...only.children].flatMap((li) => groupByRule(li));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### splitItems (stats.js) <a id="blocks-tcs-content-stats-stats-js-splititems"></a>
 
@@ -3733,7 +3733,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### buildItem (stats.js) <a id="blocks-tcs-content-stats-stats-js-builditem"></a>
 
@@ -3758,7 +3758,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ### decorate (stats.js) <a id="blocks-tcs-content-stats-stats-js-decorate"></a>
 
@@ -3783,7 +3783,7 @@ NOT VERIFIED Last commit: 2ff4122 2027-01-02 (+ uncommitted changes).
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 2ff4122 2027-01-02 (+ uncommitted changes) |
+| 20 | Last verified revision | b1271a4 2027-01-02 |
 
 ## `blocks/tcs-content/video/video-config.js`
 
