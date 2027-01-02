@@ -834,7 +834,7 @@ Adobe's EDS library, byte-identical to the Adobe baseline. Read-only (`CORE-01`)
 
 ## `scripts/scripts.js`
 
-Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: c11ba44 2027-01-01 (+ uncommitted changes).
+Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-folder loaders, block anchor and animation options, the Proxy Section hook). Calls `loadPage()` when imported. Last commit: 2ff4122 2027-01-02.
 
 ### getBlockPath (scripts.js) <a id="scripts-scripts-js-getblockpath"></a>
 
@@ -859,7 +859,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `getBlockPath('fragment') // 'tcs-containers/fragment'` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### isEditor (scripts.js) <a id="scripts-scripts-js-iseditor"></a>
 
@@ -884,7 +884,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:133`: `|| isEditor()` |
 | 19 | Known limitations | Exported (migration round) so blocks use the same test (`JS-03`). True only once AEM has added `data-aue-*` attributes. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### decorateBlockAnchor (scripts.js) <a id="scripts-scripts-js-decorateblockanchor"></a>
 
@@ -909,7 +909,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:180`: `decorateBlockAnchor(block);` |
 | 19 | Known limitations | Uses a different rule from the section Anchor Name (`anchor-` prefix, `ANCHOR_CLASS`) and only checks ids already in the document, so a fragment decorated before insertion isn't checked against the page (see G-22). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### scrollToBlockAnchor (scripts.js) <a id="scripts-scripts-js-scrolltoblockanchor"></a>
 
@@ -934,7 +934,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:198`: `scrollToBlockAnchor(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### getAnimationItems (scripts.js) <a id="scripts-scripts-js-getanimationitems"></a>
 
@@ -959,7 +959,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:137`: `const items = getAnimationItems(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### setupBlockAnimation (scripts.js) <a id="scripts-scripts-js-setupblockanimation"></a>
 
@@ -984,7 +984,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:197`: `setupBlockAnimation(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadBlock (scripts.js) <a id="scripts-scripts-js-loadblock"></a>
 
@@ -1009,7 +1009,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadBlock(block)` |
 | 19 | Known limitations | The status guard is the only idempotency guard for block `decorate` functions: never call a block's `decorate` directly (validation R3-4). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadSection (scripts.js) <a id="scripts-scripts-js-loadsection"></a>
 
@@ -1034,7 +1034,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `await loadSection(main.querySelector('.section'), waitForFirstImage)` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadSections (scripts.js) <a id="scripts-scripts-js-loadsections"></a>
 
@@ -1059,7 +1059,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:426`: `await loadSections(main);` |
 | 19 | Known limitations | Matches `div.section` at any depth, so nested fragment sections are matched too (already loaded, skipped by the status guard). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadHeader (scripts.js) <a id="scripts-scripts-js-loadheader"></a>
 
@@ -1084,7 +1084,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:423`: `loadHeader(doc.querySelector('header'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadFooter (scripts.js) <a id="scripts-scripts-js-loadfooter"></a>
 
@@ -1109,7 +1109,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:432`: `loadFooter(doc.querySelector('footer'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### moveAttributes (scripts.js) <a id="scripts-scripts-js-moveattributes"></a>
 
@@ -1134,7 +1134,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveAttributes(from, to, ['id', 'class'])` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### moveInstrumentation (scripts.js) <a id="scripts-scripts-js-moveinstrumentation"></a>
 
@@ -1159,7 +1159,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `moveInstrumentation(img, picture.querySelector('img'))` |
 | 19 | Known limitations | Not used by any block yet (no content block exists). Required by `UE-06` whenever a block replaces an authored element. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadFonts (scripts.js) <a id="scripts-scripts-js-loadfonts"></a>
 
@@ -1184,7 +1184,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:391`: `loadFonts();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### buildAutoBlocks (scripts.js) <a id="scripts-scripts-js-buildautoblocks"></a>
 
@@ -1209,7 +1209,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:366`: `buildAutoBlocks(main);` |
 | 19 | Known limitations | Auto-blocking must be explicit and documented (`ARCH-08`). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### decorateButtons (scripts.js) <a id="scripts-scripts-js-decoratebuttons"></a>
 
@@ -1234,7 +1234,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateButtons(main)` |
 | 19 | Known limitations | Runs on block content too, before block decoration. A block that wants plain links must undo it (the header does for the brand link). Idempotent (verified, round 3). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### decorateMain (scripts.js) <a id="scripts-scripts-js-decoratemain"></a>
 
@@ -1259,7 +1259,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `decorateMain(main)` |
 | 19 | Known limitations | Every page-level decorator added here must also be added to the matching `editor-support.js` branches (`UE-07`). Idempotent as a whole (verified, round 3). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadEager (scripts.js) <a id="scripts-scripts-js-loadeager"></a>
 
@@ -1284,7 +1284,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:449`: `await loadEager(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### autolinkModals (scripts.js) <a id="scripts-scripts-js-autolinkmodals"></a>
 
@@ -1309,7 +1309,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:422`: `autolinkModals(doc);` |
 | 19 | Known limitations | Any same-origin path containing `/modal/` opens as a dialog (convention from the source project). Not crawlable as part of the host page: the dialog content is its own page. |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadLazy (scripts.js) <a id="scripts-scripts-js-loadlazy"></a>
 
@@ -1334,7 +1334,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:450`: `await loadLazy(document);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadDelayed (scripts.js) <a id="scripts-scripts-js-loaddelayed"></a>
 
@@ -1359,7 +1359,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:451`: `loadDelayed();` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### loadPage (scripts.js) <a id="scripts-scripts-js-loadpage"></a>
 
@@ -1384,7 +1384,7 @@ Page entry point: Adobe boilerplate plus TCS additions (`BLOCK_PATHS`, grouped-f
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `scripts/scripts.js:454`: `loadPage();` |
 | 19 | Known limitations | Runs once per document. Importing `scripts.js` from a block does not run it again (ES modules are evaluated once). |
-| 20 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ## `scripts/delayed.js`
 
@@ -3583,7 +3583,7 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/stats/stats.js`
 
-NOT VERIFIED Last commit: not committed.
+NOT VERIFIED Last commit: 2ff4122 2027-01-02.
 
 ### normalizeKey (stats.js) <a id="blocks-tcs-content-stats-stats-js-normalizekey"></a>
 
@@ -3608,7 +3608,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:60`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### styleOf (stats.js) <a id="blocks-tcs-content-stats-stats-js-styleof"></a>
 
@@ -3633,7 +3633,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:137`: `` block.classList.add(`stats-${styleOf(style)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### hasContent (stats.js) <a id="blocks-tcs-content-stats-stats-js-hascontent"></a>
 
@@ -3658,7 +3658,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:86`: `return items.filter((nodes) => nodes.some(hasContent));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### readRows (stats.js) <a id="blocks-tcs-content-stats-stats-js-readrows"></a>
 
@@ -3683,7 +3683,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:135`: `const { list, style } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### groupByRule (stats.js) <a id="blocks-tcs-content-stats-stats-js-groupbyrule"></a>
 
@@ -3708,7 +3708,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:98`: `return [...only.children].flatMap((li) => groupByRule(li));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### splitItems (stats.js) <a id="blocks-tcs-content-stats-stats-js-splititems"></a>
 
@@ -3733,7 +3733,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### buildItem (stats.js) <a id="blocks-tcs-content-stats-stats-js-builditem"></a>
 
@@ -3758,7 +3758,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ### decorate (stats.js) <a id="blocks-tcs-content-stats-stats-js-decorate"></a>
 
@@ -3783,7 +3783,7 @@ NOT VERIFIED Last commit: not committed.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | not committed |
+| 20 | Last verified revision | 2ff4122 2027-01-02 |
 
 ## `blocks/tcs-content/video/video-config.js`
 

@@ -22,7 +22,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | Component | Group | Insertable in | Model | Loaded by | Last changed |
 |---|---|---|---|---|---|
 | [column-break](#column-break) | TCS Containers | `columns-container` | `column-break` | loadBlock() via BLOCK_PATHS `tcs-containers/column-break` | deb1e63 2026-12-27 |
-| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | c11ba44 2027-01-01 (+ uncommitted changes) |
+| [columns-container](#columns-container) | TCS Containers | `main` | `columns-container` | loadBlock() via BLOCK_PATHS `tcs-containers/columns-container` | 2ff4122 2027-01-02 |
 | [embed](#embed) | TCS Containers | `section`, `columns-container` | `embed` | loadBlock() via BLOCK_PATHS `tcs-containers/embed` | deb1e63 2026-12-27 |
 | [fragment](#fragment) | TCS Containers | `section`, `columns-container` | `fragment` | loadBlock() via BLOCK_PATHS `tcs-containers/fragment` | f681399 2026-12-27 |
 | [history-timeline](#history-timeline) | TCS Content | `section`, `columns-container` | `history-timeline` | loadBlock() via BLOCK_PATHS `tcs-content/history-timeline` | 92b8fa5 2027-01-01 |
@@ -30,12 +30,12 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 8df2c03 2027-01-01 |
 | [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 9707d00 2027-01-01 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [stats](#stats) | TCS Content | `section`, `columns-container` | `stats` | loadBlock() via BLOCK_PATHS `tcs-content/stats` | not committed |
+| [stats](#stats) | TCS Content | `section`, `columns-container` | `stats` | loadBlock() via BLOCK_PATHS `tcs-content/stats` | 2ff4122 2027-01-02 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 708a7d4 2026-12-31 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 708a7d4 2026-12-31 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
 | [proxy-page](#proxy-page) | TCS Proxy | not insertable | `page-metadata` | n/a (page model) | 9bb2e91 2026-12-31 |
-| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | c11ba44 2027-01-01 (+ uncommitted changes) |
+| [proxy-section](#proxy-section) | TCS Proxy | `main` | `proxy-section` | decorateProxySections() | 2ff4122 2027-01-02 |
 | [proxy-text](#proxy-text) | TCS Proxy | `section`, `columns-container` | `proxy-text` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-text` | 708a7d4 2026-12-31 |
 | [proxy-title](#proxy-title) | TCS Proxy | `section`, `columns-container` | `title` | n/a (default content) | b63124c 2026-12-27 |
 | [footer](#footer) | TCS Structure | `section`, `columns-container` | `footer` | loadBlock() via BLOCK_PATHS `tcs-structure/footer` | 87a72c7 2026-12-28 |
@@ -99,7 +99,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Column and container spacing options of the source were dropped (section spacing applies). The source "large" breakpoint maps to desktop (75rem). Containers saved with "Side by side from: Desktop" stay stacked below 75rem, so Columns per row has no visible effect in a narrower editor canvas. Column Break anchor/hide edits show after the section re-renders in the editor. |
 | 21 | Example usage | Add > Columns Container (on the page); then Add > Column Break and components inside it. |
-| 22 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 2ff4122 2027-01-02 |
 | 23 | Related components | `column-break`, `proxy-section` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | eager: `buildColumnsSections()` in `decorateMain()`; then `loadBlock()` → `decorate()` of the synthetic block |
@@ -363,7 +363,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | The Stat Title field is stored as `statValue` (Excel `statTitle` fails `xwalk/no-orphan-collapsible-fields`; user decision 2027-01-02). Figma has only the 2-per-row layout; 3 and 4 Column use its item and gap values. Stat Info Body 1 (20/30, desktop 22/32, weight 400) and Display 1 letter spacing -2% differ from the global tokens and are set in the block. A Stat Info List item with an empty Stat Title shows the first Stat Info paragraph as the figure (composite multifield output can't tell them apart). The statInfoList multifield is a composite container field, not block items (UE-05), as specified. Inter is not self-hosted. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. Universal Editor output of the composite multifield not yet verified on an author. |
 | 21 | Example usage | Add > Stats in a section or a Columns Container; add Stat Info List items with a Stat Title (e.g. 40%) and Stat Info (e.g. Cost Reduction); pick 2, 3 or 4 Column on the Style tab. |
-| 22 | Last verified revision | not committed |
+| 22 | Last verified revision | 2ff4122 2027-01-02 |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; shared block animation with Motion Speed and Animation Trigger |
@@ -528,7 +528,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | Two section models coexist: new sections use `proxy-section` (no Style field); sections created before PR #9 use Adobe's `section` model (Section Name, Style only) and keep their saved TCS values. Dark Mode has no None option. New blocks can't yet be added to the section filter without failing check:section-model (risk R-11). |
 | 21 | Example usage | Select Main > Add > TCS Proxy > Proxy Section; set its properties, then add children. |
-| 22 | Last verified revision | c11ba44 2027-01-01 (+ uncommitted changes) |
+| 22 | Last verified revision | 2ff4122 2027-01-02 |
 | 23 | Related components | `proxy-text`, `proxy-title`, `proxy-image`, `proxy-button`, `fragment` |
 | 24 | Upstream Adobe dependencies | `models/_section.json` (last changed upstream in `b8486fc`); TCS extensions: `sectionWidth`, `textWidth`, `sectionStyle`, `roundedEdge`, `backgroundImage`, `backgroundImageDescription`, `id` |
 | 25 | Lifecycle stage | eager: `decorateMain()` → Adobe `decorateSections()` then `decorateProxySections()`; also for every fragment and editor section update |
