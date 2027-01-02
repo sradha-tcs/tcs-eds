@@ -97,31 +97,41 @@
   letter-spacing: var(--letter-spacing-body-3);
 }
 
-/* Year button, then the applied filters: 24px apart (Figma Frame 3205) */
+/* Year dropdown, then the filters row: 24px apart (Figma Frame 3205) */
 .corporate-actions .corporate-actions-controls {
   display: flex;
   flex-direction: column;
   gap: var(--space-600);
 }
 
-/* Year: the Figma Menu item (text and chevron, a Border/Strong line under it) opening a panel */
+/* Year dropdown: text and chevron on a line, 12px inset (Figma Menu item) */
 .corporate-actions .corporate-actions-year {
   position: relative;
   align-self: start;
   padding: var(--space-300);
 }
 
-.corporate-actions .corporate-actions-year-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-300);
+.corporate-actions .corporate-actions-year::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--space-300) * 2);
+  inset-inline-end: var(--space-300);
+  inline-size: var(--icon-size-s);
+  block-size: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../../icons/chevron-down.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.corporate-actions .corporate-actions-select {
+  appearance: none;
   min-inline-size: calc(var(--space-1600) * 2); /* Figma: 127px */
   margin: 0;
   border: 0;
   border-block-end: var(--border-width-100) solid var(--color-border-strong);
   border-radius: 0;
-  padding: var(--space-300) 0;
+  padding-block: var(--space-300);
+  padding-inline: 0 calc(var(--icon-size-s) + var(--space-300));
   background-color: transparent;
   color: var(--color-text-primary);
   font-family: var(--font-family-body);
@@ -129,130 +139,7 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body-3);
   letter-spacing: var(--letter-spacing-body-3);
-  text-align: start;
   cursor: pointer;
-}
-
-.corporate-actions .corporate-actions-year-toggle::after {
-  content: '';
-  flex: none;
-  inline-size: var(--icon-size-s);
-  block-size: var(--icon-size-s);
-  background-color: currentcolor;
-  mask: url('../../../icons/chevron-down.svg') center / contain no-repeat;
-}
-
-.corporate-actions .corporate-actions-year-toggle[aria-expanded='true']::after {
-  transform: rotate(180deg);
-}
-
-/* the panel of years, over the content below it */
-.corporate-actions .corporate-actions-year-panel {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline-start: 0;
-  z-index: var(--z-index-dropdown);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-400);
-  inline-size: max-content;
-  max-inline-size: min(calc(100vw - var(--space-600) * 2), calc(var(--space-1600) * 8));
-  border: var(--border-width-100) solid var(--color-border-default);
-  padding: var(--space-600);
-  background-color: var(--color-surface-panel);
-  box-shadow: var(--shadow-m);
-}
-
-.corporate-actions .corporate-actions-year-panel[hidden] {
-  display: none;
-}
-
-.corporate-actions .corporate-actions-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-300);
-}
-
-.corporate-actions .corporate-actions-tag[hidden],
-.corporate-actions .corporate-actions-more[hidden],
-.corporate-actions .corporate-actions-filters[hidden] {
-  display: none;
-}
-
-/* More / Less: a text button in Action/Primary */
-.corporate-actions .corporate-actions-more {
-  margin: 0;
-  border: 0;
-  padding: 0;
-  background-color: transparent;
-  color: var(--color-action-primary);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-label-1);
-  line-height: var(--line-height-label-1);
-  letter-spacing: var(--letter-spacing-label-1);
-  cursor: pointer;
-}
-
-.corporate-actions .corporate-actions-more:hover {
-  text-decoration-line: underline;
-}
-
-.corporate-actions .corporate-actions-panel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-600);
-}
-
-/* Apply Filters: the primary button; Clear: a text button */
-.corporate-actions :is(.corporate-actions-apply, .corporate-actions-panel-clear) {
-  margin: 0;
-  border: var(--border-width-100) solid var(--color-action-primary);
-  border-radius: var(--radius-full);
-  padding: var(--space-300) var(--space-800);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-label-1);
-  font-weight: var(--font-weight-label-1);
-  line-height: var(--line-height-label-1);
-  letter-spacing: var(--letter-spacing-label-1);
-  cursor: pointer;
-}
-
-.corporate-actions .corporate-actions-apply {
-  background-color: var(--color-action-primary);
-  color: var(--color-action-on-primary);
-}
-
-.corporate-actions .corporate-actions-panel-clear {
-  border-color: transparent;
-  padding-inline: 0;
-  background-color: transparent;
-  color: var(--color-action-primary);
-}
-
-.corporate-actions .corporate-actions-apply:disabled {
-  border-color: var(--color-border-default);
-  background-color: var(--color-border-default);
-  color: var(--color-text-section-supporting);
-}
-
-.corporate-actions .corporate-actions-panel-clear:disabled {
-  color: var(--color-text-section-supporting);
-}
-
-.corporate-actions .corporate-actions-apply:not(:disabled):hover {
-  border-color: var(--color-action-hover);
-  background-color: var(--color-action-hover);
-}
-
-.corporate-actions .corporate-actions-panel-clear:not(:disabled):hover {
-  text-decoration-line: underline;
-}
-
-.corporate-actions :is(.corporate-actions-apply, .corporate-actions-panel-clear):disabled {
-  cursor: default;
 }
 
 /* Filters: the label, the chips and the clear button, 12px apart */
@@ -303,20 +190,6 @@
   border-color: var(--color-action-primary);
   background-color: var(--color-action-primary);
   color: var(--color-action-on-primary);
-}
-
-/* an applied year: the year, then an x that removes it */
-.corporate-actions .corporate-actions-applied {
-  gap: var(--space-200);
-  padding-inline-end: var(--space-600);
-}
-
-.corporate-actions .corporate-actions-chip-remove {
-  flex: none;
-  inline-size: var(--space-400);
-  block-size: var(--space-400);
-  background-color: currentcolor;
-  mask: url('../../../icons/close.svg') center / contain no-repeat;
 }
 
 /* Icon Button: clears the filters */
@@ -443,36 +316,13 @@
   color: var(--color-text-secondary);
 }
 
-.corporate-actions .corporate-actions-status[hidden] {
-  display: none;
-}
-
-/* the results count, then the pagination on the right; Body 3 type */
-.corporate-actions .corporate-actions-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-400);
-}
-
-.corporate-actions .corporate-actions-results {
-  margin: 0;
-  color: var(--color-text-section-supporting);
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-body-3);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-body-3);
-  letter-spacing: var(--letter-spacing-body-3);
-}
-
+/* Pagination: Previous, pages, Next on the right; Body 3 type */
 .corporate-actions .corporate-actions-pagination {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-200);
-  margin-inline-start: auto;
   font-family: var(--font-family-body);
   font-size: var(--font-size-body-3);
   font-weight: var(--font-weight-regular);
@@ -545,20 +395,16 @@
   color: var(--color-text-section-supporting);
 }
 
-.corporate-actions :is(.corporate-actions-year-toggle, .corporate-actions-chip, .corporate-actions-more, .corporate-actions-apply, .corporate-actions-panel-clear, .corporate-actions-clear, .corporate-actions-download, .corporate-actions-page, .corporate-actions-page-step):focus-visible {
+.corporate-actions :is(.corporate-actions-select, .corporate-actions-chip, .corporate-actions-clear, .corporate-actions-download, .corporate-actions-page, .corporate-actions-page-step):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
 /* high-contrast mode: masked icons take the system text colour */
 @media (forced-colors: active) {
-  .corporate-actions .corporate-actions-year-toggle::after,
-  .corporate-actions :is(.corporate-actions-clear-icon, .corporate-actions-download-icon, .corporate-actions-chip-remove, .corporate-actions-page-arrow) {
+  .corporate-actions .corporate-actions-year::after,
+  .corporate-actions :is(.corporate-actions-clear-icon, .corporate-actions-download-icon, .corporate-actions-page-arrow) {
     background-color: CanvasText;
-  }
-
-  .corporate-actions .corporate-actions-year-panel {
-    border-color: CanvasText;
   }
 
   .corporate-actions .corporate-actions-chip[aria-pressed='true'],

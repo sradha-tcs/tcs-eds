@@ -8,12 +8,9 @@ export const TITLE_TYPES = new Set([
   'body1', 'body2', 'body3',
 ]);
 
-// tcs.com (investor-relations/view-all-corporate-actions) shows 10 documents a page
-export const DEFAULT_ITEMS_PER_PAGE = 10;
+// Figma (TCS Design System V2, Corporate Actions 8826:12711) shows 15 rows a page
+export const DEFAULT_ITEMS_PER_PAGE = 15;
 export const ITEMS_PER_PAGE = [10, 15, 20, 25];
-
-// the Year panel shows this many years until More is chosen, as on tcs.com
-export const VISIBLE_YEARS = 5;
 
 export function normalizeKey(value) {
   return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -89,6 +86,16 @@ const monthFormat = (locale, month, style) => {
 };
 
 /**
+ * The month's name in the page language, e.g. "January" (month chips).
+ * @param {number} month 1-12
+ * @param {string} [locale] the page language
+ * @returns {string}
+ */
+export function monthName(month, locale) {
+  return monthFormat(locale, month, 'long');
+}
+
+/**
  * A date as in the Figma design, day month year: "17 Aug 2026" (the month
  * abbreviated in the page language).
  * @param {{ year: number, month: number, day: number }} date
@@ -97,22 +104,6 @@ const monthFormat = (locale, month, style) => {
  */
 export function formatDate({ year, month, day }, locale) {
   return `${String(day).padStart(2, '0')} ${monthFormat(locale, month, 'short')} ${year}`;
-}
-
-/**
- * Newest first, as on tcs.com: by date, then by year for items without a
- * date (after dated items of the same year); equal items keep their order.
- * @param {{ year: string, date: Object|null }} a an item
- * @param {{ year: string, date: Object|null }} b an item
- * @returns {number} for Array.prototype.sort
- */
-export function compareNewestFirst(a, b) {
-  const key = ({ year, date }) => (date
-    ? [date.year, date.month, date.day]
-    : [Number.parseInt(year, 10) || 0, 0, 0]);
-  const [first, second] = [key(a), key(b)];
-  const index = first.findIndex((part, position) => part !== second[position]);
-  return index < 0 ? 0 : second[index] - first[index];
 }
 
 /**

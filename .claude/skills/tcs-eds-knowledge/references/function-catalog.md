@@ -86,18 +86,17 @@ listed separately; their parent's entry names them where it matters.
 | [decorate](#blocks-tcs-containers-embed-embed-js-decorate) | `blocks/tcs-containers/embed/embed.js:87` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [loadFragment](#blocks-tcs-containers-fragment-fragment-js-loadfragment) | `blocks/tcs-containers/fragment/fragment.js:18` | yes | yes | lazy: fragment block, header, footer | Adobe boilerplate, import paths changed by TCS |
 | [decorate](#blocks-tcs-containers-fragment-fragment-js-decorate) | `blocks/tcs-containers/fragment/fragment.js:44` | yes | yes | lazy (or eager in the first section): `loadBlock()` | Adobe boilerplate, import paths changed by TCS |
-| [normalizeKey](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:18` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeTitleType](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:22` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [headingTag](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-headingtag) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:32` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [safeHttpUrl](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:36` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [normalizeItemsPerPage](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizeitemsperpage) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:52` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [parseDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-parsedate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:67` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [monthFormat](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthformat) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:82` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [formatDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-formatdate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:98` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [compareNewestFirst](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-comparenewestfirst) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:109` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [pageWindow](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-pagewindow) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:125` | yes | no | NOT VERIFIED | NOT VERIFIED |
-| [button](#blocks-tcs-content-corporate-actions-corporate-actions-js-button) | `blocks/tcs-content/corporate-actions/corporate-actions.js:29` | no | no | lazy: `loadBlock()` → `decorate()` | TCS |
-| [decorate](#blocks-tcs-content-corporate-actions-corporate-actions-js-decorate) | `blocks/tcs-content/corporate-actions/corporate-actions.js:41` | yes | no | lazy: `loadBlock()` → `decorate()` | TCS |
+| [normalizeKey](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:15` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeTitleType](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:19` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [headingTag](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-headingtag) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:29` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [safeHttpUrl](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:33` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeItemsPerPage](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizeitemsperpage) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:49` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [parseDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-parsedate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:64` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [monthFormat](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthformat) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:79` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [monthName](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthname) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:94` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [formatDate](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-formatdate) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:105` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [pageWindow](#blocks-tcs-content-corporate-actions-corporate-actions-config-js-pagewindow) | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:116` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-corporate-actions-corporate-actions-js-decorate) | `blocks/tcs-content/corporate-actions/corporate-actions.js:23` | yes | no | lazy: `loadBlock()` → `decorate()` | TCS |
 | [readContent](#blocks-tcs-content-history-timeline-history-timeline-js-readcontent) | `blocks/tcs-content/history-timeline/history-timeline.js:37` | no | no | block load: eager in the first section, otherwise lazy | TCS |
 | [decorateMilestone](#blocks-tcs-content-history-timeline-history-timeline-js-decoratemilestone) | `blocks/tcs-content/history-timeline/history-timeline.js:53` | no | no | block load: eager in the first section, otherwise lazy | TCS |
 | [createButton](#blocks-tcs-content-history-timeline-history-timeline-js-createbutton) | `blocks/tcs-content/history-timeline/history-timeline.js:92` | no | no | block load: eager in the first section, otherwise lazy | TCS |
@@ -2030,14 +2029,14 @@ Fragment block and the shared fragment loader. Adobe boilerplate (only the impor
 
 ## `blocks/tcs-content/corporate-actions/corporate-actions-config.js`
 
-NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
+NOT VERIFIED Last commit: ac3e04e 2027-01-01 (+ uncommitted changes).
 
 ### normalizeKey (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizekey"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeKey`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:18` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:15` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2053,16 +2052,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:54`: `settings[normalizeKey(keyCell.textContent)] = valueCell;` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:36`: `settings[normalizeKey(keyCell.textContent)] = valueCell;` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### normalizeTitleType (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizetitletype"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeTitleType`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:22` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:19` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2078,16 +2077,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:78`: `const titleType = normalizeTitleType(textOf('titletype', 'heading1'));` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:44`: `const titleType = normalizeTitleType(textOf('titletype', 'heading1'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### headingTag (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-headingtag"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `headingTag`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:32` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:29` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The heading element of a title type: h2-h6 as chosen; Heading 1 style, Display and Body styles are an h2 (the page has its own h1). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2103,16 +2102,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:95`: `const heading = document.createElement(headingTag(titleType));` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:67`: `const heading = document.createElement(headingTag(titleType));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### safeHttpUrl (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-safehttpurl"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `safeHttpUrl`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:36` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:33` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2128,16 +2127,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:107`: `const href = safeHttpUrl(link?.getAttribute('href') || pdfCell.textContent.trim());` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:79`: `const href = safeHttpUrl(link?.getAttribute('href') || pdfCell.textContent.trim());` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### normalizeItemsPerPage (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-normalizeitemsperpage"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeItemsPerPage`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:52` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:49` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Documents per page: an ITEMS_PER_PAGE entry, 0 for All (no pagination), or the default for an empty or unknown value. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2153,16 +2152,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:79`: `const perPage = normalizeItemsPerPage(textOf('itemsperpage'));` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:51`: `const perPage = normalizeItemsPerPage(textOf('itemsperpage'));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### parseDate (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-parsedate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `parseDate`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:67` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:64` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The calendar date of an authored Date: the date part of an ISO value (2026-08-17 or 2026-08-17T00:00:00.000Z, as Universal Editor saves it), otherwise any date the browser can read, in UTC, so the day never shifts with the visitor's time zone. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2178,16 +2177,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:103`: `const date = parseDate(dateCell?.textContent);` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:75`: `const date = parseDate(dateCell?.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### monthFormat (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthformat"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `monthFormat`, module-private |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:82` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:79` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | NOT VERIFIED |
 | 5 | Ownership | NOT VERIFIED |
@@ -2196,23 +2195,48 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | formatDate |
+| 11 | Consumers | monthName, formatDate |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | has try/catch (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:99`: `` return `${String(day).padStart(2, '0')} ${monthFormat(locale, month, 'short')} ${year}`; `` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:95`: `return monthFormat(locale, month, 'long');` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
+
+### monthName (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-monthname"></a>
+
+| # | Item | Value |
+|---|---|---|
+| 1 | Function name | `monthName`, exported |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:94` |
+| 3 | Repository | `sradha-tcs/tcs-eds` |
+| 4 | Purpose | The month's name in the page language, e.g. "January" (month chips). |
+| 5 | Ownership | NOT VERIFIED |
+| 6 | Lifecycle stage | NOT VERIFIED |
+| 7 | Input parameters | `month`: {number} month 1-12; `locale`: {string} [locale] the page language |
+| 8 | Return value | {string} |
+| 9 | Side effects | NOT VERIFIED |
+| 10 | Dependencies | `monthFormat` |
+| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
+| 12 | Related blocks | none |
+| 13 | Related variations | none |
+| 14 | Error handling | no explicit handling (derived from the code) |
+| 15 | Accessibility | NOT VERIFIED |
+| 16 | Performance | NOT VERIFIED |
+| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:213`: `buttons.push(chip(monthName(month, locale), state.months.has(month), () => {` |
+| 19 | Known limitations | none known |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### formatDate (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-formatdate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `formatDate`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:98` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:105` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | A date as in the Figma design, day month year: "17 Aug 2026" (the month abbreviated in the page language). |
 | 5 | Ownership | NOT VERIFIED |
@@ -2228,41 +2252,16 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:119`: `time.textContent = formatDate(date, locale);` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:91`: `time.textContent = formatDate(date, locale);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
-
-### compareNewestFirst (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-comparenewestfirst"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `compareNewestFirst`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:109` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | Newest first, as on tcs.com: by date, then by year for items without a date (after dated items of the same year); equal items keep their order. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `a`; `b` |
-| 8 | Return value | {number} for Array.prototype.sort |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | `blocks/tcs-content/corporate-actions/corporate-actions.js` |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:142`: `}).filter(Boolean).sort(compareNewestFirst);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ### pageWindow (corporate-actions-config.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-config-js-pagewindow"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `pageWindow`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:125` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions-config.js:116` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The page buttons to show: every page up to 7 pages, otherwise the first, the last and the current one with its neighbours, with "gap" between. |
 | 5 | Ownership | NOT VERIFIED |
@@ -2278,45 +2277,20 @@ NOT VERIFIED Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:283`: `pageWindow(state.page, pages).forEach((page) => {` |
+| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:246`: `pageWindow(state.page, pages).forEach((page) => {` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/corporate-actions/corporate-actions.js`
 
-TCS Corporate Actions block: decorates the authored heading/settings and Corporate Action item rows into a native year select and PDF link list. Last commit: 08fe074 2027-01-01 (+ uncommitted changes).
-
-### button (corporate-actions.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-js-button"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `button`, module-private |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:29` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | A button with a class and text. |
-| 5 | Ownership | TCS |
-| 6 | Lifecycle stage | lazy: `loadBlock()` → `decorate()` |
-| 7 | Input parameters | `className`: {string} className the class; `text = ''`: {string} [text] the text |
-| 8 | Return value | {HTMLButtonElement} |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | none |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | corporate-actions |
-| 13 | Related variations | titleType and shared block options |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | native select and links, live status, visible focus |
-| 16 | Performance | small; DOM-only filtering with no fetch |
-| 17 | Existing tests | `test/blocks/tcs-content/corporate-actions/corporate-actions-config.test.mjs` |
-| 18 | Usage example | `blocks/tcs-content/corporate-actions/corporate-actions.js:153`: `const toggle = button('corporate-actions-year-toggle');` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+TCS Corporate Actions block: decorates the authored heading/settings and Corporate Action item rows into a native year select and PDF link list. Last commit: ac3e04e 2027-01-01 (+ uncommitted changes).
 
 ### decorate (corporate-actions.js) <a id="blocks-tcs-content-corporate-actions-corporate-actions-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:41` |
+| 2 | Source file | `blocks/tcs-content/corporate-actions/corporate-actions.js:23` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Decorates the block. |
 | 5 | Ownership | TCS |
@@ -2324,7 +2298,7 @@ TCS Corporate Actions block: decorates the authored heading/settings and Corpora
 | 7 | Input parameters | `block`: {Element} block The Corporate Actions block |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `button`, `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `compareNewestFirst (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `formatDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `headingTag (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeItemsPerPage (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeKey (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeTitleType (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `pageWindow (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `parseDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `safeHttpUrl (blocks/tcs-content/corporate-actions/corporate-actions-config.js)` |
+| 10 | Dependencies | `isEditor (scripts/scripts.js)`, `moveInstrumentation (scripts/scripts.js)`, `formatDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `headingTag (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `monthName (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeItemsPerPage (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeKey (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `normalizeTitleType (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `pageWindow (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `parseDate (blocks/tcs-content/corporate-actions/corporate-actions-config.js)`, `safeHttpUrl (blocks/tcs-content/corporate-actions/corporate-actions-config.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | corporate-actions |
 | 13 | Related variations | titleType and shared block options |
@@ -2334,7 +2308,7 @@ TCS Corporate Actions block: decorates the authored heading/settings and Corpora
 | 17 | Existing tests | `test/blocks/tcs-content/corporate-actions/corporate-actions-config.test.mjs` |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 08fe074 2027-01-01 (+ uncommitted changes) |
+| 20 | Last verified revision | ac3e04e 2027-01-01 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/history-timeline/history-timeline.js`
 

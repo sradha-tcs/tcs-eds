@@ -2,6 +2,11 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-02: Corporate Actions matches Figma only (branch `feature/5-blocks`, after `ac3e04e`)
+
+- Back to the Figma TCS Design System V2 `8826:12711` behaviour, without the tcs.com additions of `ac3e04e`: the Year dropdown, the always-visible Filters row (the chosen year and month chips, multi-select) with the round clear-filters button, date | title | download rows in the authored order with download links, and 15 per page by default. Removed the Year panel (More / Less, Apply Filters), the removable applied chips, the results count, the newest-first sort, the new-tab links and the Labels tab. `corporate-actions-config.js` has `monthName` again instead of `compareNewestFirst` / `VISIBLE_YEARS`.
+- High-contrast mode: the chevron rule is split out of `:is()` (a pseudo-element is not allowed there).
+
 ## 2027-01-01: Corporate Actions matches Figma and works like tcs.com (working tree on `feature/5-blocks`, after `08fe074`)
 
 - Look: Figma TCS Design System V2 `8826:12711`: title in Heading 1 style (new Title type `heading1`, the new default; rendered as an h2), an underlined Year button, pill chips, a round funnel button that clears the filters (replacing the Clear Filters link), rows date | title | download with Border/Strong lines, and Previous / pages / Next pagination.

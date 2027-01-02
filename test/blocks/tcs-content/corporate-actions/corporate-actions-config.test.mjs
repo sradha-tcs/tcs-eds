@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   DEFAULT_ITEMS_PER_PAGE,
-  VISIBLE_YEARS,
-  compareNewestFirst,
   formatDate,
   headingTag,
+  monthName,
   normalizeItemsPerPage,
   normalizeKey,
   normalizeTitleType,
@@ -36,16 +35,12 @@ describe('corporate actions configuration', () => {
     assert.equal(headingTag('h4'), 'h4');
   });
 
-  it('reads Items per page, with 10 (tcs.com) as the default', () => {
-    assert.equal(DEFAULT_ITEMS_PER_PAGE, 10);
-    assert.equal(normalizeItemsPerPage('15'), 15);
+  it('reads Items per page, with 15 (Figma) as the default', () => {
+    assert.equal(DEFAULT_ITEMS_PER_PAGE, 15);
+    assert.equal(normalizeItemsPerPage('10'), 10);
     assert.equal(normalizeItemsPerPage('All'), 0);
-    assert.equal(normalizeItemsPerPage(''), 10);
-    assert.equal(normalizeItemsPerPage('7'), 10);
-  });
-
-  it('shows the first 5 years before More, as on tcs.com', () => {
-    assert.equal(VISIBLE_YEARS, 5);
+    assert.equal(normalizeItemsPerPage(''), 15);
+    assert.equal(normalizeItemsPerPage('7'), 15);
   });
 });
 
@@ -59,22 +54,11 @@ describe('corporate actions dates', () => {
     assert.equal(parseDate('soon'), null);
   });
 
-  it('formats dates as in Figma, in the page language', () => {
+  it('formats dates as in Figma and names months in the page language', () => {
     assert.equal(formatDate({ year: 2026, month: 8, day: 17 }, 'en'), '17 Aug 2026');
     assert.equal(formatDate({ year: 2026, month: 1, day: 5 }, 'en-US'), '05 Jan 2026');
-    assert.equal(formatDate({ year: 2026, month: 2, day: 1 }, 'not a locale!'), '01 Feb 2026');
-  });
-
-  it('sorts newest first; an item without a date counts as the start of its year', () => {
-    const items = [
-      { year: '2024', date: { year: 2024, month: 3, day: 1 } },
-      { year: '2025', date: null },
-      { year: '2025', date: { year: 2025, month: 7, day: 9 } },
-      { year: '2024', date: { year: 2024, month: 3, day: 20 } },
-      { year: '2026', date: null },
-    ];
-    const order = items.sort(compareNewestFirst).map((item) => item.date?.day ?? item.year);
-    assert.deepEqual(order, ['2026', 9, '2025', 20, 1]);
+    assert.equal(monthName(2, 'en'), 'February');
+    assert.equal(monthName(2, 'not a locale!'), 'February');
   });
 });
 
@@ -98,15 +82,12 @@ describe('corporate actions model', () => {
     assert.equal(fields.find((field) => field.name === 'year').required, false);
   });
 
-  it('defaults new blocks to the Figma design and the tcs.com page size', () => {
+  it('defaults new blocks to the Figma design', () => {
     const fields = fieldsOf('corporate-actions');
     const field = (name) => fields.find((entry) => entry.name === name);
     assert.equal(field('titleType').value, 'heading1');
-    assert.equal(field('itemsPerPage').value, '10');
+    assert.equal(field('itemsPerPage').value, '15');
     assert.deepEqual(field('itemsPerPage').options.map((option) => option.value), ['10', '15', '20', '25', 'all']);
-    [
-      'applyFiltersLabel', 'moreLabel', 'lessLabel', 'removeFilterLabel', 'resultLabel', 'resultsLabel',
-      'noResultsLabel', 'newTabLabel', 'previousLabel', 'nextLabel', 'paginationLabel',
-    ].forEach((name) => assert.ok(field(name), name));
+    ['previousLabel', 'nextLabel', 'paginationLabel'].forEach((name) => assert.ok(field(name)));
   });
 });

@@ -4744,7 +4744,7 @@
         "label": "Year Label",
         "valueType": "string",
         "value": "Year",
-        "description": "The text of the Year button that opens the year panel, and its accessible name. e.g. Year"
+        "description": "Shown in the year dropdown when no year is chosen (all years), and its accessible name. e.g. Year"
       },
       {
         "component": "reference",
@@ -4768,7 +4768,7 @@
         "label": "Filters Label",
         "valueType": "string",
         "value": "Filters",
-        "description": "The label before the chips of the applied years. e.g. Filters"
+        "description": "The label before the filter chips. e.g. Filters"
       },
       {
         "component": "reference",
@@ -4776,7 +4776,7 @@
         "label": "Filters Icon",
         "valueType": "string",
         "multi": false,
-        "description": "Select the icon of the round button that clears all filters. A funnel is shown when empty."
+        "description": "Select the icon of the round clear-filters button. A funnel is shown when empty."
       },
       {
         "component": "text",
@@ -4784,7 +4784,7 @@
         "label": "Clear Filters Label",
         "valueType": "string",
         "value": "Clear Filters",
-        "description": "Clears all years: the round button next to the chips and the button in the Year panel. e.g. Clear Filters"
+        "description": "The accessible name and tooltip of the round button that clears the year and month filters."
       },
       {
         "component": "reference",
@@ -4799,8 +4799,8 @@
         "name": "itemsPerPage",
         "label": "Items per page",
         "valueType": "string",
-        "value": "10",
-        "description": "How many documents a page shows (10, as on tcs.com); more pages get Previous / page / Next.",
+        "value": "15",
+        "description": "How many documents a page shows before Previous / Next pagination.",
         "options": [
           {
             "name": "10",
@@ -4825,75 +4825,6 @@
         ]
       },
       {
-        "component": "tab",
-        "label": "Labels",
-        "name": "labels"
-      },
-      {
-        "component": "text",
-        "name": "applyFiltersLabel",
-        "label": "Apply Filters Label",
-        "valueType": "string",
-        "value": "Apply Filters",
-        "description": "The button that applies the years chosen in the Year panel. e.g. Apply Filters"
-      },
-      {
-        "component": "text",
-        "name": "moreLabel",
-        "label": "More Label",
-        "valueType": "string",
-        "value": "More",
-        "description": "Shows the remaining years in the Year panel (the first 5 are shown). e.g. More"
-      },
-      {
-        "component": "text",
-        "name": "lessLabel",
-        "label": "Less Label",
-        "valueType": "string",
-        "value": "Less",
-        "description": "Shows only the first 5 years again. e.g. Less"
-      },
-      {
-        "component": "text",
-        "name": "removeFilterLabel",
-        "label": "Remove Filter Label",
-        "valueType": "string",
-        "value": "Remove",
-        "description": "Read before a year on its filter chip by screen readers. e.g. Remove"
-      },
-      {
-        "component": "text",
-        "name": "resultLabel",
-        "label": "Result Label (one)",
-        "valueType": "string",
-        "value": "result",
-        "description": "Shown after the number when one document matches. e.g. result"
-      },
-      {
-        "component": "text",
-        "name": "resultsLabel",
-        "label": "Results Label",
-        "valueType": "string",
-        "value": "results",
-        "description": "Shown after the number of documents. e.g. results"
-      },
-      {
-        "component": "text",
-        "name": "noResultsLabel",
-        "label": "No Results Message",
-        "valueType": "string",
-        "value": "No corporate actions found.",
-        "description": "Shown when no document matches the filters."
-      },
-      {
-        "component": "text",
-        "name": "newTabLabel",
-        "label": "New Tab Text",
-        "valueType": "string",
-        "value": "PDF, opens in a new tab",
-        "description": "Read after each document title by screen readers. e.g. PDF, opens in a new tab"
-      },
-      {
         "component": "text",
         "name": "previousLabel",
         "label": "Previous Label",
@@ -4915,7 +4846,7 @@
         "label": "Pagination Label",
         "valueType": "string",
         "value": "Pages",
-        "description": "The accessible name of the pagination, and read before each page number. e.g. Pages"
+        "description": "The accessible name of the pagination. e.g. Pages"
       },
       {
         "component": "tab",
