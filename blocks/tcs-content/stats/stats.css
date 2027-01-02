@@ -1,24 +1,22 @@
 /*
- * Stats (Figma TCS Design System V2 > Text & editorial > 2-Column Editorial >
- * "Text + Stats", desktop 9190:14299, tablet 9190:14342, mobile 9190:14385).
+ * Stats (Figma TCS Design System V2 > Components > "as-is component Mapping to new
+ * components" > Stats Card 7813:16798: desktop 1440, tablet 1024, mobile 402).
  *
- * Each statistic: Stat Info (Body 1) above Stat Title (Display 1, statistic accent),
- * 4px apart; statistics 24px apart in both directions. Colours follow the light and
- * dark roles (a dark section switches them).
+ * Each statistic: Stat Info (overline, Body 3) above Stat Title (the figure, Display 1,
+ * statistic accent), 8px apart, left aligned. Colours follow the light and dark roles
+ * (a dark section switches them).
  *
- * Columns: the Style sets the most per row on desktop (2, 3 or 4); tablet keeps them
- * while each is at least 10rem wide, mobile shows at most 2 (the Figma mobile layout).
- * A column never gets narrower than --stats-item-min, so the block also fits a narrow
- * Columns Container column: it shows fewer per row instead of overflowing.
- * Figma only has the 2-per-row layout; 3 and 4 use the same item and gap values.
+ * Statistics per row: mobile 1 (16px apart); tablet 2 (16px apart, the Figma 2 x 2
+ * tablet layout for every Style); desktop the Style: 2, 3 or 4 (24px apart).
+ * Further items continue on new rows. A column is never narrower than
+ * --stats-item-min, so in a narrow Columns Container column the block shows fewer
+ * per row instead of squeezing the figures; it never overflows its container.
  */
 
 .stats {
-  --stats-columns: 2;
-  --stats-gap: var(--space-600);
-  --stats-item-min: 7.5rem;
-  --stats-info-size: var(--font-size-scale-5);
-  --stats-info-line-height: 1.875rem;
+  --stats-columns: 1;
+  --stats-gap: var(--space-400);
+  --stats-item-min: 10rem;
 }
 
 /*
@@ -37,7 +35,7 @@ main > .section.full-width > .stats-wrapper > .stats {
     auto-fill,
     minmax(
       max(
-        var(--stats-item-min),
+        min(var(--stats-item-min), 100%),
         calc((100% - (var(--stats-columns) - 1) * var(--stats-gap)) / var(--stats-columns))
       ),
       1fr
@@ -52,17 +50,21 @@ main > .section.full-width > .stats-wrapper > .stats {
 .stats .stats-item {
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--space-200);
   min-width: 0;
 }
 
+/*
+ * Figma colours the overline Monochrome/Grey 400 (#949494): 3.0:1 on white, under the
+ * WCAG 2.2 AA 4.5:1 for 14px text. Text/Secondary (6.0:1) is the nearest AA role.
+ */
 .stats .stats-info {
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   font-family: var(--font-family-body);
-  font-size: var(--stats-info-size);
+  font-size: var(--font-size-body-3);
   font-weight: var(--font-weight-regular);
-  line-height: var(--stats-info-line-height);
-  letter-spacing: 0;
+  line-height: var(--line-height-body-3);
+  letter-spacing: var(--letter-spacing-body-3);
   overflow-wrap: break-word;
 }
 
@@ -70,8 +72,9 @@ main > .section.full-width > .stats-wrapper > .stats {
   margin: 0;
 }
 
+/* several rich-text paragraphs or a list stay readable as separate lines */
 .stats .stats-info > * + * {
-  margin-top: var(--space-200);
+  margin-top: var(--space-100);
 }
 
 .stats .stats-title {
@@ -81,13 +84,20 @@ main > .section.full-width > .stats-wrapper > .stats {
   font-size: var(--font-size-display-1);
   font-weight: var(--font-weight-display-1);
   line-height: var(--line-height-display-1);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.02em; /* Figma Display 1: -2%; the global token is -1px */
   overflow-wrap: anywhere;
 }
 
 @media (width >= 37.5rem) {
   .stats {
-    --stats-item-min: 10rem;
+    --stats-columns: 2;
+  }
+}
+
+@media (width >= 75rem) {
+  .stats {
+    --stats-gap: var(--space-600);
+    --stats-item-min: 15rem;
   }
 
   .stats.stats-3-column {
@@ -96,13 +106,5 @@ main > .section.full-width > .stats-wrapper > .stats {
 
   .stats.stats-4-column {
     --stats-columns: 4;
-  }
-}
-
-@media (width >= 75rem) {
-  .stats {
-    --stats-item-min: 15rem;
-    --stats-info-size: 1.375rem;
-    --stats-info-line-height: 2rem;
   }
 }

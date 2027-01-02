@@ -2,6 +2,15 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-02: Stats matched to the Figma Stats Card (verified on branch `feature/quote` at `12d0299`, not committed)
+
+- **`stats`**: styled from Figma Stats Card 7813:16798 (the as-is Stats mapping) instead of the
+  "Text + Stats" editorial specimen. Per row: mobile 1, tablet 2, desktop 2/3/4 by Style; gaps
+  16px (mobile, tablet) and 24px (desktop); Stat Info is the 14px overline (Body 3 tokens,
+  weight regular) 8px above the figure. Measured 370x83, 480x107, 302x146 against Figma
+  370x84, 480x108, 302x147 (Figma rounds each line box up).
+- Overline colour: Text/Secondary instead of Figma Grey 400 (3.0:1 fails WCAG 1.4.3).
+
 ## 2027-01-02: Stats block (verified on branch `feature/quote` from `tcs-eds` `develop` `14ece6e`, not committed)
 
 - **New block `stats`** (`blocks/tcs-content/stats/`: `_stats.json`, `stats.js`, `stats.css`;

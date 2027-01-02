@@ -1,8 +1,8 @@
 import { moveInstrumentation } from '../../../scripts/scripts.js';
 
 /*
- * Stats: a grid of statistics (Figma "Text + Stats"), each a figure with what it
- * measures above it. No counters and no units are added: the figure is shown exactly
+ * Stats: a grid of statistics (Figma "Stats Card" 7813:16798), each a figure with what
+ * it measures above it. No counters and no units are added: the figure is shown exactly
  * as authored.
  *
  * Content contract (key-value block, _stats.json): one row per property, key | value.
