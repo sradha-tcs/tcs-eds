@@ -30,7 +30,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | [panel-block](#panel-block) | TCS Content | `section`, `columns-container` | `panel-block` | loadBlock() via BLOCK_PATHS `tcs-content/panel-block` | 8df2c03 2027-01-01 |
 | [quote](#quote) | TCS Content | `section`, `columns-container` | `quote` | loadBlock() via BLOCK_PATHS `tcs-content/quote` | 9707d00 2027-01-01 |
 | [separator](#separator) | TCS Content | `section`, `columns-container` | `separator` | loadBlock() via BLOCK_PATHS `tcs-content/separator` | deb1e63 2026-12-27 |
-| [stats](#stats) | TCS Content | `section`, `columns-container` | `stats` | loadBlock() via BLOCK_PATHS `tcs-content/stats` | 94b37c8 2027-01-02 (+ uncommitted changes) |
+| [stats](#stats) | TCS Content | `section`, `columns-container` | `stats` | loadBlock() via BLOCK_PATHS `tcs-content/stats` | 2138e00 2027-01-02 |
 | [video](#video) | TCS Content | `section`, `columns-container` | `video` | loadBlock() via BLOCK_PATHS `tcs-content/video` | 708a7d4 2026-12-31 |
 | [proxy-button](#proxy-button) | TCS Proxy | `section`, `columns-container` | `proxy-button` | loadBlock() via BLOCK_PATHS `tcs-proxy/proxy-button` | 708a7d4 2026-12-31 |
 | [proxy-image](#proxy-image) | TCS Proxy | `section`, `columns-container` | `image` | n/a (default content) | b63124c 2026-12-27 |
@@ -363,7 +363,7 @@ Adobe baseline: `https://github.com/adobe-rnd/aem-boilerplate-xwalk` at `941e2bc
 | 19 | Existing tests | none: no unit-test framework in the repo; model checks via `npm run build:json` cover models and registration |
 | 20 | Known limitations | The Stat Title field is stored as `statValue` (Excel `statTitle` fails `xwalk/no-orphan-collapsible-fields`; user decision 2027-01-02). The Figma overline colour Grey 400 (#949494, 3.0:1) fails WCAG AA for 14px text; the block uses Text/Secondary (6.0:1). Figma has the 4-per-row Stats Card; 2 and 3 Column use its item and gap values (3 Column matches the Figma 3 Column Slot, 411px). Display 1 letter spacing -2% differs from the global token and is set in the block. A Stat Info List item with an empty Stat Title shows the first Stat Info paragraph as the figure (composite multifield output can't tell them apart). The statInfoList multifield is a composite container field, not block items (UE-05), as specified. Inter is not self-hosted. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. Universal Editor output of the composite multifield not yet verified on an author. |
 | 21 | Example usage | Add > Stats in a section or a Columns Container; add Stat Info List items with a Stat Title (e.g. 40%) and Stat Info (e.g. Cost Reduction); pick 2, 3 or 4 Column on the Style tab. |
-| 22 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
+| 22 | Last verified revision | 2138e00 2027-01-02 |
 | 23 | Related components | `proxy-section`, `columns-container` |
 | 24 | Upstream Adobe dependencies | none |
 | 25 | Lifecycle stage | lazy (eager in the first section): `loadBlock()` → `decorate()`; shared block animation with Motion Speed and Animation Trigger |
