@@ -1,11 +1,12 @@
 import { moveInstrumentation } from '../../../scripts/scripts.js';
 
 /*
- * Stats: a grid of statistics (Figma "Stats Card" 7813:16798), each a figure with what
- * it measures above it. No counters and no units are added: the figure is shown exactly
- * as authored.
+ * Stats: an optional heading over a grid of statistics (Figma "Stats Card" 7813:16798),
+ * each a figure with what it measures above it. No counters and no units are added: the
+ * figure is shown exactly as authored.
  *
  * Content contract (key-value block, _stats.json): one row per property, key | value.
+ *   statHeading    optional Heading (rich text); its paragraphs become lines of one <h2>
  *   statInfoList   the Stat Info List multifield. Each item is its Stat Title (statValue,
  *                  text, one paragraph; not "statTitle": xwalk lint reserves the …Title
  *                  suffix for links) then its Stat Info (statInfo, rich text). AEM
@@ -16,13 +17,14 @@ import { moveInstrumentation } from '../../../scripts/scripts.js';
  * classes and are handled by scripts.js and styles/block-options.css.
  *
  * Decorated markup
- *   ul.stats-list > li.stats-item > div.stats-info (rich text) + p.stats-title
+ *   [h2.stats-heading] + ul.stats-list > li.stats-item > div.stats-info (rich text)
+ *   + p.stats-title
  * The info comes first, as in Figma, so the reading order matches what is seen.
  * Block class: stats-2-column | stats-3-column | stats-4-column.
  *
  * An item whose Stat Title is empty can't be told apart from one whose Stat Info starts
  * with a plain paragraph: its first paragraph is shown as the figure.
- * Runs once per element (loadBlock status guard and the stats-list check below).
+ * Runs once per element (loadBlock status guard and the heading / list check below).
  */
 
 const STYLES = ['2-column', '3-column', '4-column'];
@@ -47,21 +49,46 @@ const hasContent = (node) => node.textContent.trim() !== ''
   || (node.nodeType === Node.ELEMENT_NODE && !!node.querySelector('img, picture, svg'));
 
 /**
- * The block's authored cells: the Stat Info List cell and the Style text.
+ * The block's authored cells: the Heading and Stat Info List cells and the Style text.
  * @param {Element} block The block element
- * @returns {{ list: Element|undefined, style: string }}
+ * @returns {{ heading: Element|undefined, list: Element|undefined, style: string }}
  */
 function readRows(block) {
+  let heading;
   let list;
   let style = '';
   [...block.children].forEach((row) => {
     const [keyCell, valueCell] = row.children;
     if (!keyCell || !valueCell) return;
     const key = normalizeKey(keyCell.textContent);
-    if (key === 'statinfolist') list = valueCell;
+    if (key === 'statheading') heading = valueCell;
+    else if (key === 'statinfolist') list = valueCell;
     else if (key === 'statstyle') style = valueCell.textContent;
   });
-  return { list, style };
+  return { heading, list, style };
+}
+
+/**
+ * The Heading as one <h2>, keeping its inline formatting and line breaks. Each
+ * authored paragraph (or heading) becomes a line of it.
+ * @param {Element|undefined} cell The Heading value cell
+ * @returns {HTMLHeadingElement|null} null when the Heading is empty
+ */
+function buildHeading(cell) {
+  if (!cell || !hasContent(cell)) return null;
+  const h2 = document.createElement('h2');
+  h2.className = 'stats-heading';
+  const lines = [...cell.children].filter(hasContent);
+  if (!lines.length) {
+    h2.append(...cell.childNodes);
+  } else {
+    lines.forEach((line, i) => {
+      if (i) h2.append(document.createElement('br'));
+      h2.append(...line.childNodes);
+    });
+  }
+  moveInstrumentation(cell, h2);
+  return h2;
 }
 
 /**
@@ -130,21 +157,23 @@ function buildItem(nodes) {
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  if (block.querySelector(':scope > .stats-list')) return;
+  if (block.querySelector(':scope > :is(.stats-heading, .stats-list)')) return;
 
-  const { list, style } = readRows(block);
+  const { heading, list, style } = readRows(block);
   block.classList.remove(...STYLE_CLASSES);
   block.classList.add(`stats-${styleOf(style)}`);
 
-  const items = splitItems(list).map(buildItem);
-  if (!items.length) {
-    block.replaceChildren();
-    return;
-  }
+  const parts = [];
+  const h2 = buildHeading(heading);
+  if (h2) parts.push(h2);
 
-  const ul = document.createElement('ul');
-  ul.className = 'stats-list';
-  if (list) moveInstrumentation(list, ul);
-  ul.append(...items);
-  block.replaceChildren(ul);
+  const items = splitItems(list).map(buildItem);
+  if (items.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'stats-list';
+    if (list) moveInstrumentation(list, ul);
+    ul.append(...items);
+    parts.push(ul);
+  }
+  block.replaceChildren(...parts);
 }

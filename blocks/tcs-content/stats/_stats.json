@@ -28,6 +28,13 @@
           "name": "content"
         },
         {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "statHeading",
+          "label": "Heading",
+          "description": "Optional heading above the statistics, e.g. TCS at a glance. Shift+Enter starts a new line in the heading."
+        },
+        {
           "component": "container",
           "name": "statInfoList",
           "label": "Stat Info List",
