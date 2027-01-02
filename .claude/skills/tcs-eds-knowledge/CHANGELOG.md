@@ -2,6 +2,23 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
+## 2027-01-02: Stats block (verified on branch `feature/quote` from `tcs-eds` `develop` `14ece6e`, not committed)
+
+- **New block `stats`** (`blocks/tcs-content/stats/`: `_stats.json`, `stats.js`, `stats.css`;
+  TCS Content, static, key-value). Content: `statInfoList` composite multifield (`statValue`
+  text, label Stat Title; `statInfo` rich text); Style: `statStyle` 2-column / 3-column (default) / 4-column;
+  Additional: the shared fields by pointer plus `classes_motionSpeed` and
+  `classes_animationTrigger` (the Proxy Button pattern, handled by `scripts.js` and
+  `block-options.css`). Registered in `BLOCK_PATHS`; appended to the section filter,
+  `columns-container` and governance.
+- **`statValue`** instead of the Excel name `statTitle` (user decision 2027-01-02):
+  `xwalk/no-orphan-collapsible-fields` treats a `…Title` suffix as a link title of `stat`.
+- Figma: only "Text + Stats" (2 per row) exists; sizes from 9190:14299 / 14342 / 14385.
+  Display 1 sizes match `--font-size-display-1`; Body 1 (20/30, 22/32, weight 400) and the
+  -2% letter spacing are set in the block.
+- Comments in `scripts/scripts.js` and `styles/block-options.css` now name Stats as well as
+  Proxy Button for Motion Speed and Animation Trigger.
+
 ## 2026-12-31: Panel Block (verified on branch `feature/panel-block` from `tcs-eds` `658db23`, uncommitted)
 
 - **New block `panel-block`** (`blocks/tcs-content/panel-block/`, TCS Content, static): Panel

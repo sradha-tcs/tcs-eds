@@ -55,7 +55,8 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "stats"
       ]
     },
     "columns-container": {
@@ -76,7 +77,8 @@
         "history-timeline",
         "proxy-button",
         "quote",
-        "panel-block"
+        "panel-block",
+        "stats"
       ]
     },
     "proxy-text": {

@@ -1,0 +1,108 @@
+/*
+ * Stats (Figma TCS Design System V2 > Text & editorial > 2-Column Editorial >
+ * "Text + Stats", desktop 9190:14299, tablet 9190:14342, mobile 9190:14385).
+ *
+ * Each statistic: Stat Info (Body 1) above Stat Title (Display 1, statistic accent),
+ * 4px apart; statistics 24px apart in both directions. Colours follow the light and
+ * dark roles (a dark section switches them).
+ *
+ * Columns: the Style sets the most per row on desktop (2, 3 or 4); tablet keeps them
+ * while each is at least 10rem wide, mobile shows at most 2 (the Figma mobile layout).
+ * A column never gets narrower than --stats-item-min, so the block also fits a narrow
+ * Columns Container column: it shows fewer per row instead of overflowing.
+ * Figma only has the 2-per-row layout; 3 and 4 use the same item and gap values.
+ */
+
+.stats {
+  --stats-columns: 2;
+  --stats-gap: var(--space-600);
+  --stats-item-min: 7.5rem;
+  --stats-info-size: var(--font-size-scale-5);
+  --stats-info-line-height: 1.875rem;
+}
+
+/*
+ * Full Width section: block wrappers have no gutter (global.css), so the statistics
+ * keep the page gutter and the Fixed Width cap (the Figma frame: 1440px, 80/24/16px).
+ */
+main > .section.full-width > .stats-wrapper > .stats {
+  max-width: var(--layout-fixed-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.stats .stats-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        var(--stats-item-min),
+        calc((100% - (var(--stats-columns) - 1) * var(--stats-gap)) / var(--stats-columns))
+      ),
+      1fr
+    )
+  );
+  gap: var(--stats-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats .stats-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  min-width: 0;
+}
+
+.stats .stats-info {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--stats-info-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--stats-info-line-height);
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+.stats .stats-info > * {
+  margin: 0;
+}
+
+.stats .stats-info > * + * {
+  margin-top: var(--space-200);
+}
+
+.stats .stats-title {
+  margin: 0;
+  color: var(--color-text-statistic-accent);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display-1);
+  font-weight: var(--font-weight-display-1);
+  line-height: var(--line-height-display-1);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 37.5rem) {
+  .stats {
+    --stats-item-min: 10rem;
+  }
+
+  .stats.stats-3-column {
+    --stats-columns: 3;
+  }
+
+  .stats.stats-4-column {
+    --stats-columns: 4;
+  }
+}
+
+@media (width >= 75rem) {
+  .stats {
+    --stats-item-min: 15rem;
+    --stats-info-size: 1.375rem;
+    --stats-info-line-height: 2rem;
+  }
+}

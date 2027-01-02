@@ -34,6 +34,7 @@ const BLOCK_PATHS = {
   'proxy-button': 'tcs-proxy/proxy-button',
   'proxy-text': 'tcs-proxy/proxy-text',
   'panel-block': 'tcs-content/panel-block',
+  stats: 'tcs-content/stats',
 };
 
 /**
@@ -60,7 +61,7 @@ const ANIMATION_TYPES = [
 // keep in sync with --animation-duration in styles/block-options.css
 const ANIMATION_DURATION_MS = 600;
 // Motion Speed and Animation Trigger: optional classes, offered only by the
-// blocks whose dialog has those fields (today Proxy Button); without them a
+// blocks whose dialog has those fields (today Proxy Button and Stats); without them a
 // block animates at the default speed when it scrolls into view
 const MOTION_SPEEDS_MS = { 'motion-fast': 300, 'motion-slow': 900 };
 const MOTION_ON_LOAD = 'motion-on-load';

@@ -252,6 +252,21 @@
       "crawlability": "Titles and Descriptions are in the initial HTML as the authored rows; tabs, panels and disclosures are built client-side. Hidden tab panels use `hidden=until-found` where supported.",
       "lifecycle": "lazy (eager in the first section): `loadBlock()` → `decorate()`; in Universal Editor one `aue:ui-select` listener per page",
       "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
+    },
+    "stats": {
+      "classification": "static (class 1, `repository-boundaries.md`)",
+      "edgeFunctions": "none",
+      "purpose": "A grid of statistics (Figma \"Text + Stats\", 2-Column Editorial 9190:14299 / 14342 / 14385): each Stat Info List item shows its Stat Info (rich text, Body 1) above its Stat Title (the figure exactly as authored, Display 1, statistic accent colour), 4px apart, 24px between items. Style 2, 3 (default) or 4 Column sets the most items per row on desktop; further items wrap. Tablet keeps the Style while each column is at least 10rem; mobile shows at most 2 per row; a narrow container (Columns Container column) shows fewer per row instead of overflowing.",
+      "accessibility": "`ul.stats-list > li.stats-item > div.stats-info + p.stats-title`: DOM order is the visual order (info, then figure); rich text kept as authored; no ARIA; no motion of its own (shared block animation, skipped with reduced motion); light and dark roles meet WCAG AA; no horizontal scroll at 320px; long figures wrap (`overflow-wrap: anywhere`).",
+      "limitations": "The Stat Title field is stored as `statValue` (Excel `statTitle` fails `xwalk/no-orphan-collapsible-fields`; user decision 2027-01-02). Figma has only the 2-per-row layout; 3 and 4 Column use its item and gap values. Stat Info Body 1 (20/30, desktop 22/32, weight 400) and Display 1 letter spacing -2% differ from the global tokens and are set in the block. A Stat Info List item with an empty Stat Title shows the first Stat Info paragraph as the figure (composite multifield output can't tell them apart). The statInfoList multifield is a composite container field, not block items (UE-05), as specified. Inter is not self-hosted. Allowed in Proxy Section and Columns Container; Panel Container and Gen Carousel don't exist yet. Universal Editor output of the composite multifield not yet verified on an author.",
+      "related": [
+        "proxy-section",
+        "columns-container"
+      ],
+      "example": "Add > Stats in a section or a Columns Container; add Stat Info List items with a Stat Title (e.g. 40%) and Stat Info (e.g. Cost Reduction); pick 2, 3 or 4 Column on the Style tab.",
+      "crawlability": "In the initial HTML as the authored key-value rows (the Stat Info List items separated by <hr>); the list markup is built client-side.",
+      "lifecycle": "lazy (eager in the first section): `loadBlock()` → `decorate()`; shared block animation with Motion Speed and Animation Trigger",
+      "decorators": "`decorateBlock`, `loadBlock` (block options), its own `decorate`"
     }
   }
 }

@@ -22,7 +22,8 @@
       "history-timeline",
       "proxy-button",
       "quote",
-      "panel-block"
+      "panel-block",
+      "stats"
     ]
   },
   {
@@ -98,7 +99,8 @@
       "history-timeline",
       "proxy-button",
       "quote",
-      "panel-block"
+      "panel-block",
+      "stats"
     ]
   },
   {
