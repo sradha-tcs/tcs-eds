@@ -147,15 +147,14 @@ listed separately; their parent's entry names them where it matters.
 | [renderDecorations](#blocks-tcs-content-separator-separator-js-renderdecorations) | `blocks/tcs-content/separator/separator.js:43` | no | no | Separator `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [initializeAnimation](#blocks-tcs-content-separator-separator-js-initializeanimation) | `blocks/tcs-content/separator/separator.js:53` | no | no | Separator `decorate()`; the class change when it scrolls into view | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
 | [decorate](#blocks-tcs-content-separator-separator-js-decorate) | `blocks/tcs-content/separator/separator.js:71` | yes | no | lazy (eager in the first section): `loadBlock()` → `decorate()` | TCS, migrated from `sradha-tcs/tcs-corp` (read-only source, `e160bec`), adapted for TCS |
-| [normalizeKey](#blocks-tcs-content-stats-stats-js-normalizekey) | `blocks/tcs-content/stats/stats.js:35` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [styleOf](#blocks-tcs-content-stats-stats-js-styleof) | `blocks/tcs-content/stats/stats.js:42` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [hasContent](#blocks-tcs-content-stats-stats-js-hascontent) | `blocks/tcs-content/stats/stats.js:48` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [readRows](#blocks-tcs-content-stats-stats-js-readrows) | `blocks/tcs-content/stats/stats.js:56` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildHeading](#blocks-tcs-content-stats-stats-js-buildheading) | `blocks/tcs-content/stats/stats.js:77` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [groupByRule](#blocks-tcs-content-stats-stats-js-groupbyrule) | `blocks/tcs-content/stats/stats.js:100` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [splitItems](#blocks-tcs-content-stats-stats-js-splititems) | `blocks/tcs-content/stats/stats.js:121` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [buildItem](#blocks-tcs-content-stats-stats-js-builditem) | `blocks/tcs-content/stats/stats.js:135` | no | no | NOT VERIFIED | NOT VERIFIED |
-| [decorate](#blocks-tcs-content-stats-stats-js-decorate) | `blocks/tcs-content/stats/stats.js:159` | yes | no | NOT VERIFIED | NOT VERIFIED |
+| [normalizeKey](#blocks-tcs-content-stats-stats-js-normalizekey) | `blocks/tcs-content/stats/stats.js:33` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [styleOf](#blocks-tcs-content-stats-stats-js-styleof) | `blocks/tcs-content/stats/stats.js:40` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [hasContent](#blocks-tcs-content-stats-stats-js-hascontent) | `blocks/tcs-content/stats/stats.js:46` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [readRows](#blocks-tcs-content-stats-stats-js-readrows) | `blocks/tcs-content/stats/stats.js:54` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [groupByRule](#blocks-tcs-content-stats-stats-js-groupbyrule) | `blocks/tcs-content/stats/stats.js:73` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [splitItems](#blocks-tcs-content-stats-stats-js-splititems) | `blocks/tcs-content/stats/stats.js:94` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [buildItem](#blocks-tcs-content-stats-stats-js-builditem) | `blocks/tcs-content/stats/stats.js:108` | no | no | NOT VERIFIED | NOT VERIFIED |
+| [decorate](#blocks-tcs-content-stats-stats-js-decorate) | `blocks/tcs-content/stats/stats.js:132` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [settingOf](#blocks-tcs-content-video-video-config-js-settingof) | `blocks/tcs-content/video/video-config.js:59` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [parseBoolean](#blocks-tcs-content-video-video-config-js-parseboolean) | `blocks/tcs-content/video/video-config.js:69` | yes | no | NOT VERIFIED | NOT VERIFIED |
 | [normalizeConfig](#blocks-tcs-content-video-video-config-js-normalizeconfig) | `blocks/tcs-content/video/video-config.js:81` | yes | no | NOT VERIFIED | NOT VERIFIED |
@@ -3584,14 +3583,14 @@ Separator block: one native `<hr>` (semantic or decorative) styled by classes; C
 
 ## `blocks/tcs-content/stats/stats.js`
 
-NOT VERIFIED Last commit: 94b37c8 2027-01-02.
+NOT VERIFIED Last commit: 94b37c8 2027-01-02 (+ uncommitted changes).
 
 ### normalizeKey (stats.js) <a id="blocks-tcs-content-stats-stats-js-normalizekey"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `normalizeKey`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:35` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:33` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | "statInfoList", "Stat Info List" → "statinfolist" |
 | 5 | Ownership | NOT VERIFIED |
@@ -3607,16 +3606,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:63`: `const key = normalizeKey(keyCell.textContent);` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:60`: `const key = normalizeKey(keyCell.textContent);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### styleOf (stats.js) <a id="blocks-tcs-content-stats-stats-js-styleof"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `styleOf`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:42` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:40` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The authored Style, or 3-column when it is empty or unknown. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3632,16 +3631,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:164`: `` block.classList.add(`stats-${styleOf(style)}`); `` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:137`: `` block.classList.add(`stats-${styleOf(style)}`); `` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### hasContent (stats.js) <a id="blocks-tcs-content-stats-stats-js-hascontent"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `hasContent`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:48` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:46` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | True when the node holds visible content (text or media). |
 | 5 | Ownership | NOT VERIFIED |
@@ -3650,29 +3649,29 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 8 | Return value | NOT VERIFIED |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | none |
-| 11 | Consumers | buildHeading, groupByRule, buildItem |
+| 11 | Consumers | groupByRule, buildItem |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
 | 14 | Error handling | no explicit handling (derived from the code) |
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:78`: `if (!cell || !hasContent(cell)) return null;` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:86`: `return items.filter((nodes) => nodes.some(hasContent));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### readRows (stats.js) <a id="blocks-tcs-content-stats-stats-js-readrows"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `readRows`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:56` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:54` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The block's authored cells: the Heading and Stat Info List cells and the Style text. |
+| 4 | Purpose | The block's authored cells: the Stat Info List cell and the Style text. |
 | 5 | Ownership | NOT VERIFIED |
 | 6 | Lifecycle stage | NOT VERIFIED |
 | 7 | Input parameters | `block`: {Element} block The block element |
-| 8 | Return value | {{ heading: Element\|undefined, list: Element\|undefined, style: string }} |
+| 8 | Return value | {{ list: Element\|undefined, style: string }} |
 | 9 | Side effects | NOT VERIFIED |
 | 10 | Dependencies | `normalizeKey` |
 | 11 | Consumers | decorate |
@@ -3682,41 +3681,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:162`: `const { heading, list, style } = readRows(block);` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:135`: `const { list, style } = readRows(block);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
-
-### buildHeading (stats.js) <a id="blocks-tcs-content-stats-stats-js-buildheading"></a>
-
-| # | Item | Value |
-|---|---|---|
-| 1 | Function name | `buildHeading`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:77` |
-| 3 | Repository | `sradha-tcs/tcs-eds` |
-| 4 | Purpose | The Heading as one <h2>, keeping its inline formatting and line breaks. Each authored paragraph (or heading) becomes a line of it. |
-| 5 | Ownership | NOT VERIFIED |
-| 6 | Lifecycle stage | NOT VERIFIED |
-| 7 | Input parameters | `cell`: {Element\|undefined} cell The Heading value cell |
-| 8 | Return value | {HTMLHeadingElement\|null} null when the Heading is empty |
-| 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `hasContent`, `moveInstrumentation (scripts/scripts.js)` |
-| 11 | Consumers | decorate |
-| 12 | Related blocks | none |
-| 13 | Related variations | none |
-| 14 | Error handling | no explicit handling (derived from the code) |
-| 15 | Accessibility | NOT VERIFIED |
-| 16 | Performance | NOT VERIFIED |
-| 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:167`: `const h2 = buildHeading(heading);` |
-| 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### groupByRule (stats.js) <a id="blocks-tcs-content-stats-stats-js-groupbyrule"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `groupByRule`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:100` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:73` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | Splits a cell's child nodes into items at each <hr>. Loose text becomes a paragraph; whitespace and empty items are dropped. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3732,16 +3706,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:125`: `return [...only.children].flatMap((li) => groupByRule(li));` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:98`: `return [...only.children].flatMap((li) => groupByRule(li));` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### splitItems (stats.js) <a id="blocks-tcs-content-stats-stats-js-splititems"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `splitItems`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:121` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:94` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | The items of the Stat Info List cell, each as its elements in authored order. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3757,16 +3731,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:170`: `const items = splitItems(list).map(buildItem);` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### buildItem (stats.js) <a id="blocks-tcs-content-stats-stats-js-builditem"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `buildItem`, module-private |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:135` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:108` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | One statistic: its info (rich text, kept as authored) above its figure. |
 | 5 | Ownership | NOT VERIFIED |
@@ -3782,16 +3756,16 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 15 | Accessibility | NOT VERIFIED |
 | 16 | Performance | NOT VERIFIED |
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
-| 18 | Usage example | `blocks/tcs-content/stats/stats.js:170`: `const items = splitItems(list).map(buildItem);` |
+| 18 | Usage example | `blocks/tcs-content/stats/stats.js:139`: `const items = splitItems(list).map(buildItem);` |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ### decorate (stats.js) <a id="blocks-tcs-content-stats-stats-js-decorate"></a>
 
 | # | Item | Value |
 |---|---|---|
 | 1 | Function name | `decorate (default export)`, exported |
-| 2 | Source file | `blocks/tcs-content/stats/stats.js:159` |
+| 2 | Source file | `blocks/tcs-content/stats/stats.js:132` |
 | 3 | Repository | `sradha-tcs/tcs-eds` |
 | 4 | Purpose | loads and decorates the block |
 | 5 | Ownership | NOT VERIFIED |
@@ -3799,7 +3773,7 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 7 | Input parameters | `block`: {Element} block The block element |
 | 8 | Return value | nothing |
 | 9 | Side effects | NOT VERIFIED |
-| 10 | Dependencies | `styleOf`, `readRows`, `buildHeading`, `splitItems`, `buildItem`, `moveInstrumentation (scripts/scripts.js)` |
+| 10 | Dependencies | `styleOf`, `readRows`, `splitItems`, `buildItem`, `moveInstrumentation (scripts/scripts.js)` |
 | 11 | Consumers | `scripts/scripts.js` `loadBlock` (dynamic import) |
 | 12 | Related blocks | none |
 | 13 | Related variations | none |
@@ -3809,7 +3783,7 @@ NOT VERIFIED Last commit: 94b37c8 2027-01-02.
 | 17 | Existing tests | none (no unit-test framework, `TEST-05`) |
 | 18 | Usage example | NOT VERIFIED |
 | 19 | Known limitations | none known |
-| 20 | Last verified revision | 94b37c8 2027-01-02 |
+| 20 | Last verified revision | 94b37c8 2027-01-02 (+ uncommitted changes) |
 
 ## `blocks/tcs-content/video/video-config.js`
 

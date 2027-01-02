@@ -2,7 +2,6 @@
  * Stats (Figma TCS Design System V2 > Components > "as-is component Mapping to new
  * components" > Stats Card 7813:16798: desktop 1440, tablet 1024, mobile 402).
  *
- * Optional heading (h2.stats-heading) above the list of statistics.
  * Each statistic: Stat Info (overline, Body 3) above Stat Title (the figure, Display 1,
  * statistic accent), 8px apart, left aligned. Colours follow the light and dark roles
  * (a dark section switches them).
@@ -28,22 +27,6 @@ main > .section.full-width > .stats-wrapper > .stats {
   max-width: var(--layout-fixed-max-width);
   margin-inline: auto;
   padding-inline: var(--layout-gutter);
-}
-
-/*
- * Heading: Figma Heading 1 (32 / 40 / 48px, line height 1.2, -3%) at weight 500 (the
- * global Heading 1 token is 600); an <h2> in the page outline. Natural wrapping as in
- * Figma (no balancing); 20px above the statistics on mobile, 40px from tablet.
- */
-.stats .stats-heading {
-  margin: 0 0 var(--space-500);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-heading-1);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-heading-1);
-  letter-spacing: var(--letter-spacing-heading-1);
-  text-wrap: wrap;
-  overflow-wrap: break-word;
 }
 
 .stats .stats-list {
@@ -108,10 +91,6 @@ main > .section.full-width > .stats-wrapper > .stats {
 @media (width >= 37.5rem) {
   .stats {
     --stats-columns: 2;
-  }
-
-  .stats .stats-heading {
-    margin-block-end: var(--space-1000);
   }
 }
 

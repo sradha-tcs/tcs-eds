@@ -2,16 +2,12 @@
 
 Each entry: date, change, the repository revision the affected knowledge was verified against.
 
-## 2027-01-02: Stats heading (verified on branch `feature/quote` at `6ba5874`, not committed)
+## 2027-01-02: Stats heading removed (verified on branch `feature/quote` at `d4baea0`, not committed)
 
-- **`stats`**: new optional Content field **Heading** (`statHeading`, rich text; user decision:
-  the Figma Stats Card heading "TCS at a glance / Global scale. Local impact" belongs to the
-  block). Rendered as one `h2.stats-heading`; authored paragraphs and line breaks become lines.
-  Figma Heading 1 look: `--font-size-heading-1` (32/40/48), `--line-height-heading-1`,
-  `--letter-spacing-heading-1`, weight 500 (token 600), natural wrapping (no `balance`); 20px
-  (mobile) / 40px (tablet, desktop) above the statistics. Measured 1280x115, 976x96, 370x115
-  (3 lines) against Figma 1280x116, 976x96, 370x116.
-- With a Heading the block animation staggers heading, then list (block children).
+- **`stats`**: the optional Heading field (`statHeading`, added in `94b37c8`) is removed again
+  (user decision: the block needs no main heading). `_stats.json`, `stats.js`, `stats.css`
+  and `component-models.json` are back to `6ba5874`; a section heading above the statistics is
+  authored with the existing heading components.
 
 ## 2027-01-02: Stats matched to the Figma Stats Card (verified on branch `feature/quote` at `12d0299`, not committed)
 
